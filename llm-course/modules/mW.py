@@ -59,6 +59,25 @@ script("W3-your-own-test", title="Your own test", yt="Test AI Models Yourself: 2
  ("answer", "Add harder ones. The best source is real work, where something went wrong.", 1),
  ("end", "Twenty real examples beat any ranking, for your work.", 1)])
 
+script("W4-a-model-as-the-judge", title="A model as the judge", yt="Can AI Judge AI? Place Bias, Tested | ABC of LLMs W4",
+ about="Nobody can read thousands of answers by hand, so teams ask a model to mark them. It works surprisingly well, but a judge has habits of its own. In our own test with three small open models, swapping the order of two answers changed the winner in 6 to 10 of 20 cases. This lesson shows how to use a judge and how to keep it honest. " + DAY,
+ learn=["How a model can compare two answers", "How often strong judges agree with people: over 80%", "Place bias: when the first answer wins because it is first", "Three ways to keep a judge honest"],
+ refs=["Zheng and others, Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (2023): https://arxiv.org/abs/2306.05685", "Our test, 22 December 2026: 20 questions, one answer each from Llama 3.2 (3B) and Gemma 3 (4B); judges Qwen 3.5 (4B), Gemma 3 (4B) and Llama 3.2 (3B), run with Ollama, temperature 0. Each pair was judged in both orders. The choice followed the place, not the answer, in 7, 6 and 10 of 20 pairs. Then empty words were added to one of two copies of the same answer: the padded copy was picked in 1, 16 and 13 of 40 tries. Two of the judges marked their own answers too, which is a weak point of this small test."],
+ tags=["LLM as a judge", "AI evaluation", "position bias"],
+ lines=[
+ ("open", "You have a thousand answers to check, and no time to read them all. Could another model mark them for you?", .8, "Who marks the answers?"),
+ ("how", "Yes. Show the judge the question and two answers. Then ask, which is better?", 1),
+ ("good", "It works well. In one study, strong judges agreed with people more than eighty percent of the time. That is about as often as people agree with each other.", 1),
+ ("test", "But is the judge fair? We tried it. Twenty questions, two answers each. Then we swapped the two answers, and asked again.", 1.1, "Is it fair?"),
+ ("order", "A fair judge keeps its choice. Ours often did not. In seven, six, and ten of the twenty, only the place decided. Mostly, the first place won.", 1.3),
+ ("long", "Older studies found that judges also like long answers. So we took two copies of one answer, and added empty words to one of them. This time, it did not help much. The padded copy was picked less than half the time.", 1.1),
+ ("fix", "So ask twice, with the answers swapped. Count a win only if it wins both times. If not, call it a tie.", 1.1, "Keep it honest"),
+ ("list", "Tell the judge what good means. Is it true? Does it answer the question? Is it short?", 1),
+ ("check", "And mark some answers yourself first. Then compare. If you and the judge disagree a lot, do not use it.", 1),
+ ("quiz", "Your turn. The judge picks the first answer. You swap them. Again it picks the first. Which answer is better?", 4.5, "Your turn"),
+ ("answer", "We do not know. It chose the place, not the answer. Call it a tie.", 1),
+ ("end", "Use the judge. But judge it too.", 1)])
+
 script("W5-after-launch", title="After launch", yt="Your AI App Is Live. Now Watch These 4 Things | ABC of LLMs W5",
  about="A test before launch is not enough, because real people ask what you never thought of. This lesson shows the four things to watch when an AI app is live: quality, cost, speed and feedback, and how a bad answer becomes tomorrow's test.",
  learn=["Four dials to watch: quality, cost, speed, feedback", "Why the average hides slow answers", "How a complaint becomes a test example", "Why to change one thing at a time"],
@@ -135,6 +154,30 @@ const R2 = sc("again-0.1", "size-0.3"); const ring = G(R2); add("path", { d: "M0
 const Z = sc("size-0.1", "quiz-0.4"); [["17", 0, BLUE, 330], ["15", 1, RED, 790]].forEach(([n, i, c, x]) => { const g = G(Z); dot(0, 0, 150, c, g); T(0, 44, n, "xl on", g); mv(g, [x, 420, 1], ["size:swap", 1.4, [i ? 330 : 790, 420, 1]]); }); ap(T(560, 740, "20 messages", "lg", Z), "size:use-1.2"); ap(T(560, 850, "big decision: 100 or more", "red", Z), "size:big-0.2");
 const Q = sc("quiz-0.1", "end-0.4"); ["model A", "model B", "model C"].forEach((s, i) => { const y = 220 + i * 210; T(110, y + 18, s, "", Q, "start"); box(330, y - 45, 560, 90, GREEN, Q, { rx: 8 }); ap(T(920, y + 22, "20", "lg", Q, "start"), "quiz-0.1", "answer:harder-0.1"); const cut = box([700, 540, 620][i], y - 45, [190, 350, 270][i], 90, PALE, Q, { rx: 4 }); ap(cut, "answer:harder-0.1"); }); ap(T(560, 860, "with harder ones you see a difference", "q", Q), "answer:harder");
 run((t) => put(ring, 560, 480, 1, t * 40));""")
+
+# ---------------------------------------------------------------- W4
+page("W4-a-model-as-the-judge", "A model as the judge", "how-0.3",
+ d(330,"say","question + two answers: which is better?","how","good-0.3") + d(330,"say","good judges agree with people: over 80%","good","test-0.3") + d(530,"mid q","Zheng and others, 2023","good","test-0.3")
+ + d(330,"say","the same answers, swapped","test","order-0.3") + d(270,"say","does it keep its choice?","order","long-0.3") + d(620,"mid q","our own test, small open models, December 2026","order","fix-0.3")
+ + d(270,"say","one answer with empty words added","long","fix-0.3")
+ + d(330,"say red","ask twice, swapped","fix","list-0.3") + d(330,"say","give it a checklist","list","check-0.3") + d(330,"say","and check the judge","check","quiz-0.4"),
+ [(400,"say","First place wins, both times. Who is better?")], [(640,"say red","Nobody. It likes first place.","answer")],
+ "Use the judge. But judge it too.", "W5 After launch", BUILD + r"""
+const ORD = [[0,1,0,0,0,0,0,0,1,0,0,0,0,1,1,0,1,1,0,1],[0,1,0,1,1,0,0,0,1,0,0,1,0,0,1,0,0,0,0,0],[0,1,0,1,1,0,1,1,0,1,0,0,0,1,1,1,0,0,1,0]], OM = ["order:seven", "order:six", "order:ten"], PAD = [1, 16, 13];
+const ans = (p, n, c, w = 340, h = 300, k = 4) => { const g = G(p); box(-w / 2, -h / 2, w, h, CREAM, g, { rx: 20, stroke: c, "stroke-width": 8 }); for (let i = 0; i < k; i++) ln(`M${-w / 2 + 40} ${-h / 2 + 60 + i * 55}H${w / 2 - [40, 80, 110, 130, 60, 40, 90][i]}`, GREY, 10, g); T(w / 2 - 40, h / 2 - 28, n, "bare", g).setAttribute("style", `fill:${c}`); return g; };
+const judge = (p, x, y, s) => { const g = G(p); face(put(bot(g), 0, 0, 1)); add("path", { d: "M-95 -42Q-108 -96 -58 -92Q0 -122 58 -92Q108 -96 95 -42Q102 40 78 74Q92 0 74 -52Q0 -74 -74 -52Q-92 0 -78 74Q-102 40 -95 -42Z", fill: "#fffdf7", stroke: INK, "stroke-width": 5 }, g); put(g, x, y, s); return g; };
+const A = sc(0.1, "how-0.3"); const rr = rng(4), pg = Array.from({ length: 30 }, (_, i) => { const g = G(A); sheet(-55, -70, 110, 140, g); for (let k = 0; k < 4; k++) ln(`M-35 ${-40 + k * 26}H${[35, 20, 35, 10][k]}`, GREY, 6, g); put(g, 200 + rr() * 720, 240 + rr() * 480, 1, -20 + rr() * 40); return ap(g, `open+${(i * 0.06).toFixed(2)}`); }); ap(T(560, 900, "1,000 answers", "lg", A), "open:thousand-0.2");
+const H = sc("how-0.1", "good-0.3"); put(ans(H, "A", BLUE), 290, 240); ap(put(ans(H, "B", RED), 830, 240), "how:two-0.2"); judge(H, 560, 640, 1.2); ap(T(560, 900, "“A is better.”", "lg blue", H), "how:better-0.2");
+const G1 = sc("good-0.1", "test-0.3"); for (let i = 0; i < 100; i++) { const x = 130 + (i % 10) * 88, y = 120 + Math.floor(i / 10) * 76; box(x, y, 70, 58, SOFT, G1, { rx: 8 }); const e = box(x, y, 70, 58, GREEN, G1, { rx: 8 }); ANIM.push(() => op(e, i < 80 ? go(`good:eighty+${(i * 0.008).toFixed(2)}`, 0.2) : 0)); } T(560, 950, "same choice as a person", "", G1);
+const S = sc("test-0.1", "order-0.3"); T(290, 110, "first", "", S); T(830, 110, "second", "", S); const s1 = mv(ans(S, "A", BLUE), [290, 310, 1], ["test:swapped-0.3", 1.2, [830, 310, 1]]), s2 = mv(ans(S, "B", RED), [830, 310, 1], ["test:swapped-0.3", 1.2, [290, 310, 1]]); judge(S, 560, 700, 1.2); ap(T(560, 950, "20 questions", "", S), "test:questions-0.2");
+const names = ["Qwen 3.5 (4B)", "Gemma 3 (4B)", "Llama 3.2 (3B)"];
+const O = sc("order-0.1", "long-0.3", true); names.forEach((s, i) => { const y = 130 + i * 260, g = G(O); T(110, y, s, "", g, "start"); [...ORD[i]].sort().forEach((v, j) => { const x = 110 + (j % 20) * 45; box(x, y + 35, 38, 80, SOFT, g, { rx: 6 }); const e = box(x, y + 35, 38, 80, v ? RED : GREEN, g, { rx: 6 }); ANIM.push((t) => op(e, t > at("end-0.3") ? 1 : go(`${OM[i]}+${(j * 0.03).toFixed(2)}`, 0.2))); }); }); ap(T(110, 920, "green: the same answer wins twice", "sm", O, "start"), "order-0.1"); ap(T(110, 975, "red: only the place decides", "sm", O, "start"), "order-0.1");
+const N2 = sc("long-0.1", "fix-0.3"); put(ans(N2, "A", BLUE, 300, 250, 3), 290, 200, 0.95); const lg = G(N2); put(ans(lg, "A+", RED, 300, 370, 5), 0, 0); T(0, 165, "", "", lg); put(lg, 830, 230, 0.95); names.forEach((s, i) => { const y = 530 + i * 150; T(110, y, s, "", N2, "start"); hbar(110, y + 50, 780, 56, SOFT, N2, "long-0.1", "", 0.1); hbar(110, y + 50, 780 * PAD[i] / 40, 56, RED, N2, `long:picked+${i * 0.3}`, "", 0.8); ap(T(920, y + 68, PAD[i] + "", "lg", N2, "start"), `long:picked+${0.5 + i * 0.3}`); }); T(560, 985, "times the padded one won, of 40", "sm q", N2);
+const F = sc("fix-0.1", "list-0.3"); [["A", "B", 200, "fix:twice-0.2"], ["B", "A", 520, "fix:swapped-0.3"]].forEach(([a, b, y, m]) => { const g = G(F), c = { A: BLUE, B: RED }; put(ans(g, a, c[a], 260, 230, 3), 260, y); put(ans(g, b, c[b], 260, 230, 3), 580, y); T(790, y + 20, "→  A", "lg blue", g, "start"); ap(g, m); }); ap(tick(230, 800, F, GREEN, 2), "fix:both-0.2"); ap(T(330, 820, "A wins both: count it", "", F, "start"), "fix:both-0.2"); ap(T(330, 910, "different? a tie", "q", F, "start"), "fix:tie-0.2");
+const L4 = sc("list-0.1", "check-0.3"); sheet(150, 100, 820, 760, L4); T(560, 200, "What is good?", "lg bare", L4); [["Is it true?", "list:true-0.2"], ["Does it answer the question?", "list:answer-0.2"], ["Is it short?", "list:short-0.2"]].forEach(([s, m], i) => { const g = G(L4), y = 350 + i * 170; box(210, y - 40, 70, 70, "none", g, { rx: 10, stroke: INK, "stroke-width": 7 }); tick(245, y - 5, g, GREEN, 1.1); T(320, y + 16, s, "bare", g, "start"); ap(g, m); });
+const C = sc("check-0.1", "quiz-0.4"); T(300, 110, "you", "blue", C); T(660, 110, "the judge", "red", C); const mine = "ABAABB", his = "ABABBB"; [...mine].forEach((v, i) => { const y = 200 + i * 125; ap(T(300, y, v, "lg", C), `check:mark+${i * 0.15}`); ap(T(660, y, his[i], "lg", C), `check:compare+${i * 0.15}`); ap(mine[i] === his[i] ? tick(880, y - 14, C, GREEN, 1.3) : cross(880, y - 14, C, RED, 1.1), `check:compare+${0.4 + i * 0.15}`); });
+const Q = sc("quiz-0.1", "end-0.4"); [["A", "B", 230], ["B", "A", 600]].forEach(([a, b, y], i) => { const c = { A: BLUE, B: RED }; put(ans(Q, a, c[a], 300, 250, 3), 280, y); put(ans(Q, b, c[b], 300, 250, 3), 700, y); ap(box(110, y - 145, 340, 290, "none", Q, { rx: 26, stroke: GOLD, "stroke-width": 16 }), i ? "quiz:again-0.2" : "quiz:first-0.2"); }); ap(T(490, 860, "a tie", "lg red", Q), "answer:tie-0.2");
+run();""")
 
 # ---------------------------------------------------------------- W5
 page("W5-after-launch", "After launch", "dials-0.3",
