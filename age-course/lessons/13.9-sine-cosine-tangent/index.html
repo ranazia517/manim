@@ -1,1 +1,46 @@
-<div id="root" data-duration="1"></div><audio data-duration="1">
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>13.9 Sine, cosine, tangent</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 13; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="161.78" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="160.38" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const R = Math.PI / 180, right = (p, c = "#fdf0cf") => { const g = G(p); g.f = shape("", c, g); g.a = ln("", C.ink, 14, g); g.h = ln("", C.ink, 14, g); g.o = ln("", C.ink, 14, g); g.w = P.wedge(g, C.gold); g.q = P.square(g, 40, C.ink, 7); g.go = (x, y, H, d, cols = [C.ink, C.ink, C.ink]) => { const X = x + H * Math.cos(d * R), Y = y - H * Math.sin(d * R); set(g.f, { d: `M${x} ${y}H${X}V${Y}Z` }); set(g.a, { d: `M${x} ${y}H${X}`, stroke: cols[0] }); set(g.h, { d: `M${x} ${y}L${X} ${Y}`, stroke: cols[2] }); set(g.o, { d: `M${X} ${y}V${Y}`, stroke: cols[1] }); g.w.go(x, y, 0, d, Math.min(130, H * 0.3)); g.q.go(X, y, 180, 1); return [X, Y]; }; return g; };
+const A = P.paper(); const bt = ["sin", "cos", "tan"].map((n, i) => { const g = put(G(A), 560 + i * 400, 520); box(-150, -100, 300, 200, [C.red, C.blue, C.leaf][i], g, 34, { stroke: C.ink, "stroke-width": 10 }); say(0, 34, n, 120, C.white, g); return g; }), wA = P.lines(A, [[960, 860, 110, C.ink, "only fractions", "ask:fractions"]]);
+const B = P.paper(), tB = [right(B), right(B), right(B)], wB = P.lines(B, [[330, 960, 100, C.ink, "1/2", "rat:two"], [830, 960, 100, C.ink, "3/6", "rat:six"], [1430, 960, 100, C.ink, "5/10", "rat:ten"], [560, 200, 120, C.red, "always 0.5", "rat:always"], [560, 370, 110, C.leaf, "sin 30° = 0.5", "sin:sine"]]);
+const D = P.paper(), tD = right(D), wD = P.lines(D, [[1040, 560, 90, C.red, "opposite", "nam:opposite"], [560, 990, 90, C.blue, "adjacent", "nam:adjacent"], [430, 480, 90, "#b3860f", "hypotenuse", "nam:hypotenuse"]]), fD = [["sin", "opposite", "hypotenuse", "thr2:sine"], ["cos", "adjacent", "hypotenuse", "thr2:cosine"], ["tan", "opposite", "adjacent", "thr2:tangent"]].map(([n, a, b, r], i) => { const g = G(D); say(1370, 310 + i * 280, `${n} =`, 100, C.ink, g); say(1650, 260 + i * 280, a, 76, a === "opposite" ? C.red : C.blue, g); ln(`M1480 ${284 + i * 280}H1820`, C.ink, 7, g); say(1650, 350 + i * 280, b, 76, b === "adjacent" ? C.blue : "#b3860f", g); g.r = r; return g; });
+const E = P.paper(), arc = ln("M880 860A560 560 0 0 0 320 300", "#cbbf9f", 8, E), tE = right(E), nE = ["sin", "cos", "tan"].map((n, i) => P.word(E, 1420, 320 + i * 200, 120, [C.red, C.blue, C.leaf][i])), dg = P.word(E, 1420, 150, 100), wE = P.lines(E, [[1420, 960, 90, C.leaf, "tan is the slope", "tan:slope"]]);
+const F = P.paper(), tF = right(F), wF = P.lines(F, [[430, 480, 100, "#b3860f", "5 m", "use:five"], [980, 650, 110, C.red, "?", "use:high", "cal:three"], [1000, 650, 100, C.red, "3.2 m", "cal:three"], [1460, 330, 100, C.ink, "sin 40° ≈ 0.64", "cal:point"], [1460, 520, 110, C.leaf, "5 × 0.64 = 3.2", "cal:times"], [1460, 800, 90, C.red, "test: sin 30 = 0.5", "trap:thirty"]]);
+const Y = P.ask(), tY = right(Y), wY = P.lines(Y, [[770, 860, 84, C.ink, "10 m", "you:ten"], [1090, 590, 110, C.red, "?", "you:opposite", "yes:ten"], [1110, 590, 90, C.leaf, "10 m", "yes:ten"], [1390, 400, 100, C.leaf, "tan 45° = 1", "yes:one"]]), st = stars(18);
+film("Sine, cosine, tangent", (t) => {
+  const s = scenes([[A], [B, "thr-0.2"], [D, "nam-0.2"], [E, "mov-0.2"], [F, "use-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { bt.forEach((g, i) => op(g, go(["ask:sin", "ask:cos", "ask:tan"][i], 0.3))); wA.go(); }
+  if (s === 1) { [[220, 170, "thr:draw"], [580, 420, "thr:bigger"], [1060, 760, "thr:huge"]].forEach(([x, H, r], i) => { tB[i].go(x, 860, H, 30, [C.ink, C.red, C.gold]); op(tB[i], go(r, 0.4)); }); wB.go(); }
+  if (s === 2) { tD.go(200, 880, 850, 38, [t > at("nam:adjacent") ? C.blue : C.ink, t > at("nam:opposite") ? C.red : C.ink, t > at("nam:hypotenuse") ? C.gold : C.ink]); fD.forEach((g) => op(g, go(g.r, 0.4))); wD.go(); }
+  if (s === 3) { const k = clamp((t - at("mov:sine")) / (at("mov:nought#2") - at("mov:sine"))), a = t > at("mov:forty-five") - 0.6 ? 85 - 40 * go("mov:forty-five-0.6", 0.6) : 3 + 82 * k, f = (v) => v.toFixed(2); tE.go(320, 860, 560, a, [C.blue, C.red, C.gold]); dg.show(`${Math.round(a)}°`, 1); nE[0].show(`sin = ${f(Math.sin(a * R))}`, 1); nE[1].show(`cos = ${f(Math.cos(a * R))}`, 1); nE[2].show(`tan = ${f(Math.tan(a * R))}`, go("tan:tangent", 0.3)); wE.go(); }
+  if (s === 4) { tF.go(200, 860, 860, 40, [C.ink, C.red, C.gold]); wF.go(); }
+  if (s === 5) { tY.go(560, 760, 594, 45, [C.ink, C.ink, C.ink]); Y.go(); wY.go(); }
+  st.burst(s === 1 ? "rat:always" : "yes:one", s === 1 ? 560 : 1390, s === 1 ? 240 : 420, 400);
+});
+}
+</script>
+</body>
+</html>
