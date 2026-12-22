@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>2.4 The dot product</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<style>
+  :root {
+    --paper: #f4efe4; --ink: #22252b; --quiet: #5c5a55; --rule: #d9d1c0;
+    --you: #c8381a; --maya: #1f5fa8; --shadow: #e2a413; --shadow-ink: #805600;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+  #root { position: absolute; inset: 0; background: var(--paper); color: var(--ink); font-family: "EB Garamond", serif; }
+  #plane { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  #plane text { font-family: "EB Garamond", serif; font-size: 54px; paint-order: stroke; stroke: var(--paper); stroke-width: 12px; stroke-linejoin: round; }
+  .panel { position: absolute; left: 1150px; width: 670px; top: 0; height: 1080px; opacity: 0; }
+  .panel > * { position: absolute; }
+  .you { color: var(--you); } .maya { color: var(--maya); } .shade { color: var(--shadow-ink); }
+  .q { color: var(--quiet); }
+  .num { font-variant-numeric: lining-nums tabular-nums; }
+  .big { font-size: 170px; line-height: 1; font-weight: 500; }
+  .mid { font-size: 58px; line-height: 1.2; }
+  .small { font-size: 46px; line-height: 1.25; }
+  #table { top: 330px; left: 0; width: 670px; font-size: 64px; }
+  .row { display: grid; grid-template-columns: 200px 100px 60px 100px 60px 130px; height: 96px; align-items: center; text-align: center; }
+  .row > :first-child { text-align: left; font-size: 46px; color: var(--quiet); }
+  .head { font-size: 46px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="117.41" data-width="1920" data-height="1080">
+  <svg id="plane" viewBox="0 0 1920 1080" aria-label="Two arrows on a grid">
+    <defs>
+      <clipPath id="frame"><rect x="80" y="60" width="960" height="960" /></clipPath>
+    </defs>
+    <g id="grid"></g>
+    <text id="ax" x="1016" y="600" text-anchor="end" fill="#5c5a55">action</text>
+    <text id="ay" x="584" y="112" fill="#5c5a55">romance</text>
+    <g id="field"></g>
+    <g id="rays" stroke="#e2a413" stroke-width="5" clip-path="url(#frame)"></g>
+    <path id="legs" fill="none" stroke="#c8381a" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round" />
+    <path id="arc" fill="none" stroke="#22252b" stroke-width="4" />
+    <text id="theta" text-anchor="middle" font-style="italic" fill="#22252b">θ</text>
+    <path id="square" fill="none" stroke="#22252b" stroke-width="4" />
+    <path id="a" fill="#c8381a" />
+    <line id="cast" stroke="#e2a413" stroke-width="20" stroke-linecap="round" />
+    <path id="b" fill="#1f5fa8" />
+    <circle cx="560" cy="540" r="10" fill="#22252b" />
+    <text id="la" text-anchor="middle" fill="#c8381a">You</text>
+    <text id="lb" text-anchor="middle" fill="#1f5fa8">Maya</text>
+    <text id="ls" text-anchor="middle" fill="#805600">shadow</text>
+  </svg>
+
+  <div class="panel" id="p-title">
+    <div class="mid q num" style="top:380px">2.4</div>
+    <div style="top:450px;width:670px;font-size:130px;line-height:1">The dot product</div>
+  </div>
+
+  <div class="panel" id="p-table">
+    <div id="table" class="num">
+      <div class="row head"><span></span><span class="you" id="h1">You</span><span></span><span class="maya" id="h2">Maya</span><span></span><span></span></div>
+      <div class="row"><span id="r1">action</span><span class="you" id="a1">3</span><span id="x1">×</span><span class="maya" id="m1">2</span><span id="e1">=</span><span id="s1">6</span></div>
+      <div class="row"><span id="r2">romance</span><span class="you" id="a2">1</span><span id="x2">×</span><span class="maya" id="m2">2</span><span id="e2">=</span><span id="s2">2</span></div>
+    </div>
+    <div id="line" style="top:632px;left:520px;width:130px;height:4px;background:var(--ink)"></div>
+    <div id="eight" class="num big" style="top:650px;left:470px;width:230px;text-align:center">8</div>
+    <div id="askt" class="mid" style="top:690px;left:0;width:640px">How much do you agree?</div>
+    <div id="dott" class="mid" style="top:705px;left:0;width:440px">the dot product</div>
+  </div>
+
+  <div class="panel" id="p-turn">
+    <div class="mid" style="top:300px"><span class="you">You</span> · <span class="maya">Maya</span></div>
+    <div id="live" class="num big" style="top:380px;white-space:nowrap">8.0</div>
+    <div style="top:640px;left:0;width:640px;height:4px;background:var(--ink)"></div>
+    <div style="top:622px;left:318px;width:4px;height:40px;background:var(--ink)"></div>
+    <div id="bar" style="top:630px;left:320px;width:320px;height:24px;background:var(--ink);transform-origin:0 50%"></div>
+    <div class="small q num" style="top:672px;left:270px;width:100px;text-align:center">0</div>
+    <div class="small q" style="top:672px;left:0">disagree</div>
+    <div class="small q" style="top:672px;left:440px;width:200px;text-align:right">agree</div>
+  </div>
+
+  <div class="panel num" id="p-shadow">
+    <div id="sh1" class="mid" style="top:330px;width:640px"><span class="shade">shadow</span><span id="shv" class="shade" style="position:absolute;right:0">2.53</span></div>
+    <div id="sh2" class="mid" style="top:430px;width:640px">× <span class="you">your length</span><span class="you" style="position:absolute;right:0">3.16</span></div>
+    <div id="sh3" style="top:526px;width:640px;height:4px;background:var(--ink)"></div>
+    <div id="sh4" class="big" style="top:550px;width:640px;text-align:right;white-space:nowrap">8.0</div>
+  </div>
+
+  <div class="panel" id="p-formula">
+    <div style="top:400px;font-size:92px;white-space:nowrap"><i class="you">a</i> · <i class="maya">b</i> = <span id="f1" class="you">|<i>a</i>|</span> <span id="f2" class="shade">|<i>b</i>| cos <i>θ</i></span></div>
+    <div id="g2" class="mid shade" style="top:580px;left:0">|<i>b</i>| cos <i>θ</i> is the shadow</div>
+    <div id="g1" class="mid you" style="top:670px;left:0">|<i>a</i>| is your length</div>
+  </div>
+
+  <div class="panel num" id="p-cos">
+    <div class="mid" style="top:270px"><i class="you">a</i> · <i class="maya">b</i></div>
+    <div id="cd" class="big" style="top:340px;white-space:nowrap">8.0</div>
+    <div id="cw" style="top:560px;width:640px;height:320px">
+      <div class="mid" style="white-space:nowrap"><i class="you">a</i> · <i class="maya">b</i> ÷ ( |<i class="you">a</i>| |<i class="maya">b</i>| )</div>
+      <div id="cc" class="big">0.89</div>
+      <div id="cs" class="mid">cosine similarity</div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-many">
+    <div id="k1" class="mid" style="top:300px">films</div>
+    <div id="k2" class="mid" style="top:390px">web pages</div>
+    <div id="k3" class="mid" style="top:480px">words</div>
+    <div id="u1" class="mid q" style="top:300px;left:270px;white-space:nowrap">recommenders</div>
+    <div id="u2" class="mid q" style="top:390px;left:270px;white-space:nowrap">search engines</div>
+    <div id="u3" class="mid q" style="top:480px;left:270px;white-space:nowrap">language models</div>
+    <div id="k4" style="top:620px;width:620px;font-size:72px;line-height:1.15">Which arrows agree with <span class="you">this one</span>?</div>
+  </div>
+
+  <div class="panel num" id="p-quiz">
+    <div class="mid q" style="top:300px">Your turn</div>
+    <div style="top:390px;font-size:92px;white-space:nowrap"><span class="you">(3, 1)</span> · <span class="maya">(1, −3)</span></div>
+    <div id="wait" style="top:540px;width:640px;height:10px;background:var(--ink);transform-origin:0 50%"></div>
+    <div id="z1" class="mid" style="top:560px;white-space:nowrap">3 × 1 + 1 × (−3)</div>
+    <div id="z2" class="big" style="top:650px">0</div>
+  </div>
+
+  <div class="panel" id="p-end">
+    <div style="top:350px;width:640px;font-size:92px;line-height:1.1">One number for how much two arrows agree</div>
+    <div class="mid q" style="top:730px">Next: 2.5 Projection</div>
+  </div>
+
+  <audio id="voice" class="clip" data-start="0" data-duration="115.91" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const Q = window.CUES, OX = 560, OY = 540, U = 150, R = Math.PI / 180;
+  const at = (id) => Q[id][0], end = (id) => Q[id][1];
+  const ease = (x) => { x = Math.min(1, Math.max(0, x)); return x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2; };
+  const go = (t, start, d = 0.6) => ease((t - start) / d);
+  const show = (t, from, to, d = 0.5) => go(t, from, d) * (1 - go(t, to, d));
+  const op = (id, v) => { $(id).style.opacity = v; };
+  const fix = (v, n) => { const s = (Math.abs(v) < 0.5 * 10 ** -n ? 0 : v).toFixed(n); return s.replace("-", "−"); };
+  // A value that eases from keyframe to keyframe: [start time, seconds, value].
+  const track = (t, first, keys) => keys.reduce((v, [s, d, to]) => v + (to - v) * go(t, s, d), first);
+  const X = (x) => OX + x * U, Y = (y) => OY - y * U;
+
+  const NS = "http://www.w3.org/2000/svg";
+  const add = (parent, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  for (let i = -3; i <= 3; i++) {
+    const s = i ? { stroke: "#d9d1c0", "stroke-width": 3 } : { stroke: "#22252b", "stroke-width": 3 };
+    add($("grid"), "line", { x1: X(i), x2: X(i), y1: Y(3.1), y2: Y(-3.1), ...s });
+    add($("grid"), "line", { y1: Y(i), y2: Y(i), x1: X(-3.1), x2: X(3.1), ...s });
+  }
+  // Arrow outline from the origin, w = shaft width.
+  const arrow = (len, ang, w) => {
+    const L = len * U, h = Math.min(w * 3.4, L * 0.6), c = Math.cos(ang), s = Math.sin(ang);
+    if (L < 1) return "";
+    return "M" + [[0, -w / 2], [L - h, -w / 2], [L - h, -w * 1.45], [L, 0], [L - h, w * 1.45], [L - h, w / 2], [0, w / 2]]
+      .map(([x, y]) => `${(OX + x * c - y * s).toFixed(2)} ${(OY - x * s - y * c).toFixed(2)}`).join("L") + "Z";
+  };
+
+  const LA = Math.sqrt(10), AA = Math.atan2(1, 3), D = AA / R; // your arrow: (3, 1)
+  const LB = Math.sqrt(8);                                     // Maya's arrow: (2, 2)
+
+  // A fixed scatter of other arrows (golden-angle spacing, no random numbers).
+  const field = Array.from({ length: 44 }, (_, i) => {
+    const ang = i * 137.508 * R, len = 1.1 + 1.75 * ((i * 0.414214) % 1);
+    return { ang, len, agree: Math.cos(ang - AA), el: add($("field"), "path", { fill: "#5c5a55" }) };
+  });
+  const rays = Array.from({ length: 9 }, (_, i) => ({ d: 0.35 + i * 0.32, el: add($("rays"), "line", { "stroke-linecap": "round" }) }));
+
+  const label = (id, len, ang, side, gap) => {
+    const x = X(len * Math.cos(ang)) + gap * Math.cos(ang + side * 90 * R), y = Y(len * Math.sin(ang)) - gap * Math.sin(ang + side * 90 * R);
+    $(id).setAttribute("x", x.toFixed(2)); $(id).setAttribute("y", (y + 14).toFixed(2));
+  };
+
+  function render(t) {
+    // Maya's arrow: direction in degrees, and length.
+    const quiz = t >= at("quiz") - 0.3;
+    const deg = quiz ? Math.atan2(-3, 1) / R : track(t, 45, [
+      [at("turn") + 1.6, 2.2, 75], [at("same") + 0.2, 2.2, D], [at("right") - 0.1, 1.8, D + 90],
+      [at("opp"), 2.4, D + 180], [at("why") + 1.2, 1.5, 45], [at("noshadow") + 0.6, 1.8, D + 90], [at("formula") - 0.4, 1.5, 45]]);
+    const grow = quiz ? go(t, at("quiz") + 2.2, 0.9) * LA : track(t, 0, [[at("maya") + 0.3, 0.9, LB],
+      [at("long") + 1.2, 1.6, 3.7], [at("cosine") + 1.6, 1.6, 1.8], [at("cosine") + 3.6, 1.4, LB]]);
+    const ang = deg * R, len = grow, dot = LA * len * Math.cos(ang - AA), cast = len * Math.cos(ang - AA);
+
+    // Your arrow and its three-right, one-up legs.
+    const la = go(t, at("you2") + 4.1, 0.8) * LA;
+    $("a").setAttribute("d", arrow(la, AA, 16));
+    const right = go(t, at("you2") + 1.95, 1.1) * 3, up = go(t, at("you2") + 3.5, 0.6);
+    $("legs").setAttribute("d", `M${OX} ${OY}H${X(right)}V${Y(up)}`);
+    op("legs", show(t, at("you2") + 1.9, at("maya"), 0.3));
+    label("la", LA, AA, -1, quiz ? 84 : 70); op("la", go(t, at("you2") + 4.6, 0.4));
+
+    const many = show(t, at("many"), at("quiz") - 0.8);
+    const bOn = quiz ? 1 - go(t, at("end") + 60) : 1 - go(t, at("many"), 0.5);
+    $("b").setAttribute("d", arrow(len, ang, 16)); op("b", bOn);
+    $("lb").textContent = quiz ? "(1, −3)" : t >= at("formula") + 0.6 ? "b" : "Maya";
+    $("la").textContent = quiz ? "(3, 1)" : t >= at("formula") + 0.6 && t < at("many") ? "a" : "You";
+    label("lb", len, ang, 1, quiz ? 112 : 84); op("lb", bOn * (quiz ? go(t, at("quiz") + 2.6, 0.4) : go(t, at("maya") + 0.8, 0.4)));
+
+    // Axis names arrive as they are spoken and leave before Maya's arrow swings past them.
+    const axes = 1 - go(t, at("turn") + 0.8);
+    op("ax", go(t, at("you1") + 0.3) * axes); op("ay", go(t, at("you1") + 1.7) * axes);
+    for (const id of ["la", "lb"]) $(id).style.fontStyle = $(id).textContent.length === 1 ? "italic" : "normal";
+
+    // The light and the shadow it casts along your arrow.
+    const lit = show(t, at("why") + 2.6, at("long") - 0.2);
+    const c = Math.cos(AA), s = Math.sin(AA);
+    const fall = go(t, at("why") + 2.8, 1.6);
+    rays.forEach(({ d, el }, i) => {
+      const x = d * c, y = d * s, h = 3.6, tip = h * (1 - fall) + 0.12 * fall;
+      el.setAttribute("x1", X(x - h * s)); el.setAttribute("y1", Y(y + h * c));
+      el.setAttribute("x2", X(x - tip * s)); el.setAttribute("y2", Y(y + tip * c));
+    });
+    op("rays", 0.4 * show(t, at("why") + 2.8, at("times") - 0.2));
+    const reach = cast * go(t, at("shadow") + 0.5, 1);
+    $("cast").setAttribute("x1", OX); $("cast").setAttribute("y1", OY);
+    $("cast").setAttribute("x2", X(reach * c)); $("cast").setAttribute("y2", Y(reach * s));
+    op("cast", lit * (t > at("shadow") + 0.5 && reach > 0.02 ? 1 : 0));
+    label("ls", 1.35, AA, -1, 66); op("ls", lit * go(t, at("shadow") + 0.9, 0.4) * Math.min(1, Math.max(0, cast - 0.6)));
+
+    // The angle.
+    const arcOn = show(t, at("formula") + 0.8, at("many")), r = 0.75;
+    $("arc").setAttribute("d", `M${X(r * c)} ${Y(r * s)}A${r * U} ${r * U} 0 0 0 ${X(r * Math.cos(ang))} ${Y(r * Math.sin(ang))}`);
+    op("arc", arcOn);
+    $("theta").setAttribute("x", X(1.0 * Math.cos((AA + ang) / 2))); $("theta").setAttribute("y", Y(1.0 * Math.sin((AA + ang) / 2)) + 12); op("theta", arcOn);
+
+    // Right-angle mark.
+    const sq = Math.max(show(t, at("right") + 1.5, at("opp") - 0.1, 0.3), show(t, at("noshadow") + 2.2, at("formula") - 0.5, 0.3), go(t, at("answer") + 2.9, 0.4));
+    const n = quiz ? -1 : 1, k = 0.3;
+    $("square").setAttribute("d", `M${X(k * c)} ${Y(k * s)}L${X(k * c - n * k * s)} ${Y(k * s + n * k * c)}L${X(-n * k * s)} ${Y(n * k * c)}`);
+    op("square", sq);
+
+    // The crowd of arrows, then the ones that agree.
+    const pick = go(t, at("use") + 5.4, 1.2);
+    field.forEach((f, i) => {
+      f.el.setAttribute("d", arrow(f.len * go(t, at("many") + 0.3 + i * 0.045, 0.6), f.ang, 8));
+      const good = f.agree > 0.85;
+      f.el.setAttribute("fill", good && pick > 0.5 ? "#1f5fa8" : "#5c5a55");
+      f.el.style.opacity = many * (good ? 0.55 + 0.45 * pick : 0.55 - 0.42 * pick);
+    });
+
+    // Right-hand side.
+    const panel = (id, from, to) => op(id, show(t, from, to, 0.4));
+    panel("p-title", 0.1, at("you2") + 0.7);
+    panel("p-table", at("you2") + 1, at("turn") + 1);
+    const w = (id, when) => op(id, go(t, when, 0.35));
+    w("h1", at("you2") + 1); w("r1", at("you2") + 1.4); w("a1", at("you2") + 2.2); w("r2", at("you2") + 3.4); w("a2", at("you2") + 3.7);
+    w("h2", at("maya") + 0.4); w("m1", at("maya") + 1.6); w("m2", at("maya") + 2.0);
+    w("x1", at("mulA") + 1.9); w("e1", at("mulA") + 2.6); w("s1", at("mulA") + 2.8);
+    w("x2", at("mulR") + 1.9); w("e2", at("mulR") + 2.6); w("s2", at("mulR") + 2.8);
+    w("line", at("sum") + 0.1); w("eight", at("sum") + 0.8);
+    op("askt", show(t, at("ask"), at("dot") - 0.2, 0.35)); w("dott", at("dot") + 0.4);
+
+    panel("p-turn", at("turn") + 1.5, at("why") + 0.4);
+    $("live").textContent = fix(dot, 1);
+    $("bar").style.transform = `scaleX(${dot / (LA * LB)})`;
+
+    panel("p-shadow", at("shadow") + 0.4, at("formula") - 0.1);
+    $("shv").textContent = fix(cast, 2); $("sh4").textContent = fix(dot, 1);
+    w("sh1", at("shadow") + 1.6); w("sh2", at("times") + 1.4); w("sh3", at("times") + 2.4); w("sh4", at("times") + 2.8);
+
+    panel("p-formula", at("formula") + 0.3, at("long") - 0.2);
+    w("g2", at("parts") + 0.8); w("g1", at("parts") + 3.8);
+
+    panel("p-cos", at("long") + 0.4, at("many") - 0.1);
+    $("cd").textContent = fix(dot, 1);
+    w("cw", at("cosine") + 0.6); w("cs", at("cosine") + 4);
+    $("cc").textContent = fix(Math.cos(ang - AA), 2);
+
+    panel("p-many", at("many") + 0.3, at("quiz") - 0.6);
+    w("k1", at("many") + 1.9); w("k2", at("many") + 2.6); w("k3", at("many") + 3.4); w("k4", at("use") + 5.2);
+    w("u1", at("use") + 0.1); w("u2", at("use") + 1.2); w("u3", at("use") + 2.4);
+
+    panel("p-quiz", at("quiz") + 0.1, at("end") - 0.4);
+    $("wait").style.transform = `scaleX(${1 - Math.min(1, Math.max(0, (t - end("quiz")) / (at("answer") - end("quiz"))))})`;
+    op("wait", t > end("quiz") - 0.3 && t < at("answer") ? 1 : 0);
+    w("z1", at("answer")); w("z2", at("answer") + 1.4);
+
+    panel("p-end", at("end"), window.TOTAL + 9);
+  }
+
+  const clock = { set time(v) { this.now = v; render(v); }, get time() { return this.now || 0; }, now: 0 };
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo(clock, { time: 0 }, { time: window.TOTAL, duration: window.TOTAL, ease: "none" }, 0);
+  render(0);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+})();
+</script>
+</body>
+</html>
