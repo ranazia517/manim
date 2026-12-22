@@ -1,1 +1,65 @@
-<div id="root" data-duration="1"></div><audio data-duration="1">
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>2.5 Projection</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="85.94" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="slide-0.3">2.5</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="slide-0.3">Projection</div>
+    <div class="mid q" style="top: 360px;" data-in="slide" data-out="shadow-0.3">distance to the dog</div>
+    <div class="big" style="top: 430px;" data-in="slide" data-out="shadow-0.3"><span id='dist'>0</span></div>
+    <div class="say" style="top: 660px;" data-in="right:closest" data-out="shadow-0.3">closest at a right angle</div>
+    <div class="say" style="top: 400px;" data-in="shadow:projection" data-out="how-0.3"><span class='shade'>projection</span>: the shadow on the path</div>
+    <div class="eq" style="top: 230px;" data-in="how:two" data-out="left-0.3">path <span class='red'>(2, 1)</span></div>
+    <div class="eq" style="top: 335px;" data-in="how:three" data-out="left-0.3">dog <span class='blue'>(3, 4)</span></div>
+    <div class="eq" style="top: 480px;" data-in="dot:two" data-out="left-0.3">2×3 + 1×4 = 10</div>
+    <div class="eq" style="top: 585px;" data-in="div:four" data-out="left-0.3">2×2 + 1×1 = 5</div>
+    <div class="eq" style="top: 690px;" data-in="div:ten" data-out="left-0.3">10 ÷ 5 = 2</div>
+    <div class="eq" style="top: 835px;" data-in="spot:four" data-out="left-0.3">shadow <span class='shade'>(4, 2)</span></div>
+    <div class="eq" style="top: 330px;" data-in="left:minus" data-out="ml-0.3">left over (−1, 2)</div>
+    <div class="eq" style="top: 440px;" data-in="left:dot" data-out="ml-0.3">−1×2 + 2×1 = 0</div>
+    <div class="say" style="top: 600px;" data-in="split:along" data-out="ml-0.3"><span class='shade'>along</span> + across</div>
+    <div class="say" style="top: 400px;" data-in="ml:best" data-out="quiz-0.4">the best guess is a <span class='shade'>shadow</span></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">Project (3, 5) onto the flat axis</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer:three" data-out="end-0.4"><span class='shade'>(3, 0)</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Closest you can get, and the rest at a right angle</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 2.6 Span, basis and dimension</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="84.44" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+
+const G = add("g", {}), P = plane({ x: [-1, 6], y: [-1, 6], parent: G });
+const road = add("path", { d: `M${P.X(-1)} ${P.Y(-0.5)}L${P.X(6)} ${P.Y(3)}`, stroke: PALE, "stroke-width": 34 }, G), shade = add("path", { stroke: GOLD, "stroke-width": 34 }, G);
+const gap = add("path", { stroke: INK, "stroke-width": 8, "stroke-dasharray": "4 15", "stroke-linecap": "round" }, G), corner = add("path", { fill: "none", stroke: INK, "stroke-width": 6 }, G), toDog = add("path", { fill: BLUE }, G), u2 = add("path", { fill: RED, "fill-opacity": 0.55 }, G), u1 = add("path", { fill: RED }, G), rest = add("path", { fill: INK }, G);
+const you = add("circle", { r: 22, fill: RED }, G), dog = add("circle", { cx: P.X(3), cy: P.Y(4), r: 24, fill: BLUE }, G), dl = add("text", { x: P.X(3), y: P.Y(4) - 42, "text-anchor": "middle", class: "blue", text: "dog" }, G), yl = add("text", { "text-anchor": "middle", class: "red", text: "you" }, G);
+const M = add("g", {}); add("path", { d: "M110 760L420 480L1010 560L700 880Z", fill: "#efd08c", "fill-opacity": 0.6, stroke: GOLD, "stroke-width": 5 }, M); const ms = add("path", { fill: GOLD }, M), md = add("path", { stroke: INK, "stroke-width": 8, "stroke-dasharray": "4 15", "stroke-linecap": "round", d: "M760 190V640" }, M), my = add("path", { fill: BLUE }, M);
+add("text", { x: 560, y: 960, "text-anchor": "middle", class: "shade", text: "what the model can say" }, M); add("text", { x: 740, y: 160, "text-anchor": "middle", class: "blue", text: "the data" }, M); const mt = add("text", { x: 790, y: 700, "text-anchor": "middle", text: "best guess" }, M);
+const H = add("g", {}), Q = plane({ x: [-1, 6], y: [-1, 6], parent: H }), qs = add("path", { stroke: GOLD, "stroke-width": 30 }, H), qd = add("path", { stroke: INK, "stroke-width": 8, "stroke-dasharray": "4 15", "stroke-linecap": "round" }, H); add("path", { fill: BLUE, d: Q.vec(0, 0, 3, 5, 18) }, H); add("text", { x: Q.X(3), y: Q.Y(5) - 28, "text-anchor": "middle", class: "blue", text: "(3, 5)" }, H);
+lesson((t) => {
+  set(G, { o: show(0.1, "ml-0.3") }); const s = track(0.4, ["slide:along", 2.6, 2.8], ["right", 1.1, 2]), x = 2 * s, y = s, near = go("how", 0.5);
+  set(you, { cx: P.X(x), cy: P.Y(y), o: go(0.5) * (1 - near) }); set(yl, { x: P.X(x) + 34, y: P.Y(y) + 74, o: go(0.5) * (1 - go("shadow")) }); set(dog, { r: 24 * go("path:dog", 0.4) }); set(dl, { o: go("path:dog") });
+  set(gap, { d: `M${P.X(x)} ${P.Y(y)}L${P.X(3)} ${P.Y(4)}`, o: go("path:closest") * (1 - go("left:from")) }); $("dist").textContent = Math.hypot(3 - x, 4 - y).toFixed(2);
+  const c = 0.32, e = [2 / Math.sqrt(5), 1 / Math.sqrt(5)], n = [-e[1], e[0]]; set(corner, { d: `M${P.X(4 - c * e[0])} ${P.Y(2 - c * e[1])}L${P.X(4 - c * e[0] + c * n[0])} ${P.Y(2 - c * e[1] + c * n[1])}L${P.X(4 + c * n[0])} ${P.Y(2 + c * n[1])}`, o: go("right:angle") });
+  const a = go("shadow:projection-0.5", 0.8); set(toDog, { d: P.vec(0, 0, 3 * a, 4 * a, 16) }); const h = go("shadow:shadow", 1.1); set(shade, { d: `M${P.X(0)} ${P.Y(0)}L${P.X(4 * h)} ${P.Y(2 * h)}`, o: h > 0 ? 1 : 0 });
+  const p = go("how:path", 0.8), q = go("spot:two", 0.8); set(u1, { d: P.vec(0, 0, 2 * p, p, 14), o: 1 - go("split") }); set(u2, { d: P.vec(2, 1, 2 + 2 * q, 1 + q, 14), o: 1 - go("split") });
+  const l = go("left:from", 1); set(rest, { d: P.vec(4, 2, 4 - l, 2 + 2 * l, 16) });
+  set(M, { o: show("ml", "quiz-0.4") }); const k = go("ml:data", 0.9), z = go("ml:shadow", 1); set(my, { d: arrow(330, 670, 330 + 430 * k, 670 - 480 * k, 18) }); set(ms, { d: arrow(330, 670, 330 + 430 * z, 670 - 25 * z, 22) }); set(md, { o: z }); set(mt, { o: z });
+  set(H, { o: go("quiz", 0.4) }); const w = go("answer", 0.9); set(qd, { d: `M${Q.X(3)} ${Q.Y(5)}V${Q.Y(5 - 5 * w)}`, o: w > 0 ? 1 : 0 }); set(qs, { d: `M${Q.X(0)} ${Q.Y(0)}H${Q.X(3 * go("answer+0.6", 0.8))}`, o: go("answer+0.6", 0.1) });
+});
+</script>
+</body>
+</html>

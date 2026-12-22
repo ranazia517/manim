@@ -1,1 +1,70 @@
-<div id="root" data-duration="1"></div><audio data-duration="1">
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>2.6 Span, basis and dimension</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="83.12" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="span-0.3">2.6</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="span-0.3">Span, basis and dimension</div>
+    <div class="say" style="top: 330px;" data-in="span:span" data-out="basis-0.3"><span class='shade'>span</span>: everything you can reach</div>
+    <div class="eq" style="top: 560px;" data-in="third:first" data-out="indep-0.2"><b>w</b> = <span class='red'><b>u</b></span> + <span class='blue'><b>v</b></span></div>
+    <div class="say" style="top: 680px;" data-in="dep:dependent" data-out="indep-0.2">dependent</div>
+    <div class="say" style="top: 560px;" data-in="indep:independent" data-out="basis-0.3">independent: no copies</div>
+    <div class="say" style="top: 330px;" data-in="basis:basis" data-out="dim-0.3">a <span class='shade'>basis</span>: one address for each point</div>
+    <div class="eq" style="top: 590px;" data-in="addr:two" data-out="dim-0.3"><span class='red'>2</span> and <span class='blue'>3</span></div>
+    <div class="mid q" style="top: 695px;" data-in="addr:two" data-out="dim-0.3">of u and v</div>
+    <div class="eq" style="top: 790px;" data-in="std:one" data-out="dim-0.3">1 and 5</div>
+    <div class="mid q" style="top: 895px;" data-in="std:one" data-out="dim-0.3">across and up</div>
+    <div class="say" style="top: 330px;" data-in="dim:count" data-out="ml-0.3"><span class='shade'>dimension</span>: arrows in a basis</div>
+    <div class="say" style="top: 400px;" data-in="ml:hundred" data-out="quiz-0.4">100 columns, but nearly flat</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">(2, 1) and (4, 2)</div>
+    <div class="say" style="top: 490px;" data-in="quiz+1.5" data-out="end-0.4">independent?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="big" style="top: 640px;" data-in="answer" data-out="end-0.4">no</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">A basis: the fewest arrows that reach everything</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 2.7 Lines, planes and hyperplanes</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="81.62" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const iso = (x, y, z) => [560 + (x - y) * 390, 790 + (x + y - 1) * 170 - z * 480], isoPath = (ps) => 'M' + ps.map((p) => iso(...p).map((v) => v.toFixed(1)).join(' ')).join('L');
+
+const G = add("g", {}), cp = add("clipPath", { id: "box" }, G); add("rect", { x: 95, y: 75, width: 930, height: 930 }, cp); const P = plane({ x: [-4, 5], y: [-3, 6], parent: G });
+const mesh = add("g", { "clip-path": "url(#box)" }, G); for (let k = -9; k <= 9; k++) { add("path", { d: `M${P.X(-k - 20)} ${P.Y(k - 10)}L${P.X(-k + 20)} ${P.Y(k + 10)}`, stroke: GOLD, "stroke-width": 4 }, mesh); add("path", { d: `M${P.X(2 * k - 12)} ${P.Y(k + 12)}L${P.X(2 * k + 12)} ${P.Y(k - 12)}`, stroke: GOLD, "stroke-width": 4 }, mesh); }
+const track1 = add("path", { stroke: GOLD, "stroke-width": 16 }, G), pr = add("path", { fill: "none", stroke: INK, "stroke-width": 7, "stroke-dasharray": "4 15", "stroke-linecap": "round" }, G);
+const W = add("path", { fill: INK }, G), steps = [0, 1, 2, 3, 4].map((i) => add("path", { fill: i < 2 ? RED : BLUE, "fill-opacity": 0.65 }, G)), v = add("path", { fill: BLUE }, G), u = add("path", { fill: RED }, G), pt = add("circle", { cx: P.X(1), cy: P.Y(5), r: 22, fill: INK }, G);
+const tu = add("text", { x: P.X(2) + 20, y: P.Y(1) + 56, class: "red", "font-weight": 600, text: "u" }, G), tv = add("text", { x: P.X(-1) - 46, y: P.Y(1) - 14, class: "blue", "font-weight": 600, text: "v" }, G), tw = add("text", { x: P.X(1) + 26, y: P.Y(2) - 14, "font-weight": 600, text: "w" }, G);
+const Dm = add("g", {}), row = (y, n, name, w, draw) => { const e = add("g", { "data-in": w }, Dm); draw(e); add("text", { x: 620, y: y + 28, class: "lg", text: n }, e); add("text", { x: 700, y: y + 24, class: "q", text: name }, e); return e; };
+row(190, 1, "a line", "dim:one", (e) => { add("path", { d: "M130 190H560", stroke: PALE, "stroke-width": 8 }, e); add("path", { d: arrow(345, 190, 520, 190, 16), fill: RED }, e); });
+row(480, 2, "a plane", "dim:two#2", (e) => { add("path", { d: "M130 580L260 390H560L430 580Z", fill: "none", stroke: PALE, "stroke-width": 8 }, e); add("path", { d: arrow(300, 510, 460, 510, 16), fill: RED }, e); add("path", { d: arrow(300, 510, 390, 410, 16), fill: BLUE }, e); });
+row(820, 3, "a room", "dim:three", (e) => { add("path", { d: "M170 960V760H430V960ZM170 760L270 680H530L430 760M530 680V880L430 960", fill: "none", stroke: PALE, "stroke-width": 8 }, e); add("path", { d: arrow(250, 900, 400, 900, 16), fill: RED }, e); add("path", { d: arrow(250, 900, 330, 835, 16), fill: BLUE }, e); add("path", { d: arrow(250, 900, 250, 770, 16), fill: GOLD }, e); });
+const M = add("g", {}), sheet = add("path", { d: isoPath([[0, 0, 0.25], [1, 0, 0.55], [1, 1, 0.85], [0, 1, 0.55]]) + "Z", fill: "#efd08c", "fill-opacity": 0.55, stroke: GOLD, "stroke-width": 5 }, M), cloud = [];
+for (const e of [[[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1], [0, 0, 1]], [[1, 0, 0], [1, 0, 1]], [[1, 1, 0], [1, 1, 1]], [[0, 1, 0], [0, 1, 1]]]) add("path", { d: isoPath(e), fill: "none", stroke: PALE, "stroke-width": 4 }, M);
+for (let i = 0; i < 46; i++) { const a = (i * 0.618034 + 0.1) % 1, c = (i * 0.754878 + 0.3) % 1, z = 0.25 + 0.3 * a + 0.3 * c + 0.05 * Math.sin(i * 7.3), [x, y] = iso(0.05 + 0.9 * a, 0.05 + 0.9 * c, z); cloud.push(add("circle", { cx: x, cy: y, r: 12, fill: INK }, M)); }
+const H = add("g", {}), Q = plane({ x: [-1, 6], y: [-1, 6], parent: H }), ql = add("path", { d: `M${Q.X(-1)} ${Q.Y(-0.5)}L${Q.X(6)} ${Q.Y(3)}`, stroke: GOLD, "stroke-width": 14 }, H); add("path", { fill: BLUE, d: Q.vec(0, 0, 4, 2, 20) }, H); add("path", { fill: RED, d: Q.vec(0, 0, 2, 1, 20) }, H);
+lesson((t) => {
+  set(G, { o: show(0.1, "dim-0.3") }); const k = track(1, ["one:stretch", 0.8, 2], ["one:shrink", 0.6, 0.5], ["one:flip", 0.8, -1.5], ["span", 0.8, 1]);
+  const a0 = go(0.4, 0.8), inv = go("std", 0.6); set(u, { d: P.vec(0, 0, 2 * k * a0, k * a0, 20), o: 1 - inv }); const l = go("one:reach", 1.2); set(track1, { d: `M${P.X(0 - 4 * l)} ${P.Y(-2 * l)}L${P.X(5 * l)} ${P.Y(2.5 * l)}`, o: l > 0 ? 0.75 * (1 - go("two:plane", 0.8)) : 0 });
+  const b = go("two:second", 1); set(v, { d: P.vec(0, 0, -b, b, 20), o: 1 - inv }); set(mesh, { o: 0.75 * go("two:whole", 1) * (1 - inv) });
+  const c = go("third:third", 1); set(W, { d: P.vec(0, 0, c, 2 * c, 20), o: 1 - go("indep") }); set(pr, { d: `M${P.X(2)} ${P.Y(1)}L${P.X(1)} ${P.Y(2)}L${P.X(-1)} ${P.Y(1)}`, o: show("third:first", "indep") });
+  set(tu, { o: show("two:second", "addr") }); set(tv, { o: show("two:second+0.6", "addr") }); set(tw, { o: show("third:third+0.6", "indep") });
+  // Walk to the point: two of u, three of v; then one across and five up.
+  set(pt, { o: go("basis:every") }); steps.forEach((e, i) => { const s = go(i < 2 ? `addr:two+${i * 0.45}` : `addr:three+${(i - 2) * 0.4}`, 0.5), x = i < 2 ? 2 * i : 4 - (i - 2), y = i < 2 ? i : i, dx = i < 2 ? 2 : -1; const m = go("std:one", 0.8), n = go("std:five", 1); if (t < at("std")) set(e, { d: P.vec(x, y, x + dx * s, y + s, 16), o: s > 0 ? 1 : 0 }); else set(e, { d: i === 0 ? P.vec(0, 0, m, 0, 16) : i === 4 ? P.vec(1, 0, 1, 5 * n, 16) : "", o: 1 }); });
+  set(Dm, { o: show("dim:basis", "ml-0.3") }); set(M, { o: show("ml", "quiz-0.4") }); cloud.forEach((e, i) => set(e, { o: go(`ml:rows+${(i * 0.02).toFixed(2)}`, 0.3) })); set(sheet, { o: go("ml:sheet", 0.8) });
+  set(H, { o: go("quiz", 0.4) }); set(ql, { o: go("answer:second") });
+});
+</script>
+</body>
+</html>
