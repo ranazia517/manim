@@ -118,6 +118,11 @@
   // A ring drawn round something to point at it.
   const ring = (p = "art", c = C.red) => { const e = oval(0, 0, 10, 10, "none", p, { stroke: c, "stroke-width": 12, "stroke-dasharray": "1", pathLength: 1 }); e.show = (x, y, rx, ry, k) => { set(e, { cx: x, cy: y, rx, ry, "stroke-dashoffset": 1 - k }); op(e, k > 0.01 ? 1 : 0); }; return e; };
 
+  // Hops from place to place: starts at [x, y], then [[moment, seconds, x, y], ...]; h is how high each hop goes.
+  const trip = ([x, y], list, h = 200) => { let u = 0; for (const [r, d, X, Y] of list) { const k = go(r, d); x += (X - x) * k; y += (Y - y) * k; u += 4 * k * (1 - k); } return [x, y - h * u]; };
+  // Shows one scene at a time: [[drawing, moment it starts], ...], the first from the beginning. Gives the number of the scene.
+  const scenes = (list) => { const i = Math.max(0, list.findLastIndex(([, r]) => T >= (r === undefined ? -1 : at(r)))); list.forEach(([g]) => op(g, g === list[i][0] ? 1 : 0)); return i; };
+
   // The opening card and the goodbye, the same in every lesson.
   const film = (name, draw) => {
     const card = G(), pane = box(0, 0, 1920, 1080, "#ffd88a", card, 0), spots = Array.from({ length: 26 }, (_, i) => dot((i * 397) % 1920, (i * 251) % 1080, 26 + ((i * 13) % 30), ["#ffcb66", "#ffe3a8"][i % 2], card));
@@ -128,5 +133,5 @@
       if (out < 1) { put(t1, 0, 0); a.pose({ x: 640, y: 960, s: 1.7, rh: undefined, lh: wave(-1), mood: "open", up: hop(0.5, 40) }); b.pose({ x: 1280, y: 960, s: 1.7, rh: wave(1), mood: "open", up: hop(0.75, 40) }); c.pose({ x: 960, y: 960, s: 1.7, flap: t > 0.9 && t < 1.7, up: hop(0.95, 120, 0.7) }); spots.forEach((s, i) => set(s, { cy: ((i * 251) % 1080) + 12 * Math.sin(t * 2 + i) })); }
     });
   };
-  window.K = { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow: window.L.arrow, claps, badge, counter, stars, ring, film, now: () => T };
+  window.K = { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow: window.L.arrow, claps, badge, counter, stars, ring, trip, scenes, film, now: () => T };
 })();

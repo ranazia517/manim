@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>4.10 Making five</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="71.38" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="69.98" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film } = K;
+{ // the lesson
+const A = G(), R = room(A); op(R.window, 0); const str = ln("M250 370Q960 440 1670 370", C.dark, 12, A), nb = [badge(0, 0, 76, A), badge(0, 0, 76, A)], plus = say(960, 230, "", 130, C.ink, A), top = badge(960, 180, 115, A), b = [0, 1, 2, 3, 4].map((i) => P.bead(A, [C.red, C.blue, C.gold, C.green, "#b56fc0"][i], 74)); dot(250, 370, 20, C.dark, A); dot(1670, 370, 20, C.dark, A); const noor = kid("noor", A), pp = pip(A), hat = P.hat(A, C.leaf);
+const B = G(); box(0, 0, 1920, 1080, "#ffd88a", B, 0); const hand = palm(B), hl = badge(420, 420, 120, B), hr = badge(1500, 420, 120, B), st = stars();
+film("Making five", (t) => {
+  R.go(); scenes([[A], [B, "fing-0.4"], [A, "pip-0.4"], [B, "you-0.4"]]); const late = t > at("pip") - 0.4, m1 = go("move:move-0.1", 0.7), m2 = go("move2:move-0.1", 0.7), bk = go("back:push-0.1", 0.7), hd = go("pip.end-0.3", 0.6), Y = (x) => 370 + 35 * (1 - ((x - 960) / 710) ** 2), W = ["cnt:one", "cnt:two", "cnt:three", "cnt:four", "cnt:five"];
+  const xs = b.map((_, i) => 960 + (i - 2) * 152); const L0 = [400, 552], late_ = late ? go("pip-0.3", 0.01) * hd : 0; b.forEach((e, i) => { let x = xs[i]; if (!late) { if (i === 0) x += (L0[0] - x) * m1 * (1 - bk); if (i === 1) x += (L0[1] - x) * m2 * (1 - bk); if (i > 1) x += 150 * m1 * (1 - bk); if (i === 1) x += 150 * m1 * (1 - m2) * (1 - bk); } else if (i < 2) x += (L0[i] - x) * hd; else x += 150 * hd; put(e, x, Y(x) + hop(W[i], 60, 0.4) + (late ? 0 : hop("back:five", 40))); });
+  const hl0 = late ? go("pip.end-0.5", 0.5) * (1 - go("show-0.1", 0.5)) : 0; put(hat, 476, 462 - 420 * (1 - hl0), 2.35, 0, 3.1); op(hat, late && hl0 > 0.01 ? 1 : 0); if (late) b.slice(0, 2).forEach((e) => op(e, hl0 > 0.97 ? 0 : 1)); else b.forEach((e) => op(e, 1));
+  const p1 = t < at("move2") - 0.2 ? pop("one:one", 0.35) : t < at("back") - 0.2 ? pop("two:two", 0.35) : late ? pop(t > at("show") - 0.05 ? "show:two" : "hide:many", 0.35) : 0, p2 = t < at("move2") - 0.2 ? pop("one:four", 0.35) : t < at("back") - 0.2 ? pop("two:three", 0.35) : late ? pop("hide:three", 0.35) : 0, two = late || t > at("move2") - 0.2;
+  nb[0].show(late && t < at("show") - 0.05 ? "?" : two ? 2 : 1, p1, C.red); put(nb[0], two ? 476 : 400, late ? 615 : 590, Math.max(0.001, p1 * 1.15)); nb[1].show(two ? 3 : 4, p2, C.blue); put(nb[1], two ? 1262 : 1186, 590, Math.max(0.001, p2 * 1.15)); const five = t < at("move") ? pop("cnt:five", 0.3) : late ? pop("show:five", 0.35) : t < at("move2") - 0.2 ? pop("one:five", 0.35) : t < at("back") - 0.2 ? pop("two:five", 0.35) : pop("back:five", 0.35); top.show(5, five, C.leaf);
+  noor.pose({ x: 960, y: 1030, s: 1.45, look: [t > at("move") && t < at("back") ? -0.6 : late && t < at("show") ? -0.7 : 0, -0.7], mood: during("hide", 0, 2.6) ? "hmm" : "open", lh: during("move", 0, 0.8) || during("move2", 0, 0.8) ? [-90, -230] : undefined, rh: during("back", 0, 0.6) ? [90, -230] : undefined, up: hop("show", 40) }); pp.pose({ x: late ? 330 : 1640, y: 1020, s: 1.6, look: [late ? 0.6 : -0.8, -0.5], talk: during("pip") || during("pip2"), up: hop("pip", 60) + hop("pip2", 60) });
+  put(hand, 960, 590, 1.35); const end = t > at("you") - 0.4; if (!end) { const f = go("hand:one", 0.4), two_ = pop("fing:two-0.1", 0.3); hand.show([two_, two_, f, f, f]); hl.show(2, pop("fing:two", 0.3), C.red); hr.show(t > at("hand:one") ? 5 : 3, t > at("hand:one") ? pop("hand:one", 0.3) : pop("fing:three", 0.3), t > at("hand:one") ? C.leaf : C.blue); if (t > at("hand:one")) hl.show("", 0); }
+  else { const f = (d) => pop("four" + d, 0.3); hand.show([pop("you:one-0.1", 0.3), f("+0.0"), f("+0.15"), f("+0.3"), f("+0.45")]); hl.show(1, pop("you:one", 0.3), C.red); hr.show(t < at("four") ? "?" : 4, t < at("four") ? pop("you:many", 0.3) : pop("four", 0.3), C.blue); }
+  st.burst(end ? "four" : t > at("pip") ? "show" : "hand", 960, 420, 620);
+});
+}
+</script>
+</body>
+</html>

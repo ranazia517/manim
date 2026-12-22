@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>4.12 Smooth and rough</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="71.98" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="70.58" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film } = K;
+{ // the lesson
+const A = G(), R = room(A); op(R.window, 0); box(0, 750, 1920, 330, "#dba876", A, 0); const tile = G(A); box(560, 900, 1400, 180, "#bfe0ee", tile, 0); for (let x = 560; x < 1920; x += 170) ln(`M${x} 900V1080`, C.white, 8, tile); ln("M560 903H1920", C.white, 12, tile); ln("M640 1000l60 -50M1000 1010l60 -50M1420 1000l60 -50", C.white, 12, tile, { opacity: 0.8 });
+const rug = G(A); box(560, 904, 1400, 176, "#a0522d", rug, 0); for (let i = 0; i < 68; i++) ln(`M${566 + i * 20} 912q${i % 2 ? 8 : -8} -12 ${i % 3 ? 4 : -4} -24`, ["#a0522d", "#b9683f"][i % 2], 13, rug); for (let i = 0; i < 60; i++) ln(`M${590 + ((i * 211) % 1300)} ${940 + ((i * 53) % 120)}q8 -10 16 0`, "#c98055", 7, rug);
+const sami = kid("sami", A); shape("M250 560L600 902H250Z", C.wood, A, { stroke: C.dark, "stroke-width": 10 }); const car = P.car(A, C.red), fl = [P.flag(A, C.blue), P.flag(A, C.red)], ar = [shape("", C.blue, A, { stroke: C.white, "stroke-width": 7 }), shape("", C.red, A, { stroke: C.white, "stroke-width": 7 })], pp = pip(A);
+const lens = G(A), id = "feel"; const cp = add("clipPath", { id }, lens); add("circle", { cx: 0, cy: 0, r: 215 }, cp); dot(0, 0, 230, C.white, lens); const inn = G(lens); inn.setAttribute("clip-path", "url(#feel)"); const ls = G(inn), lr = G(inn); box(-230, -230, 460, 460, "#bfe0ee", ls, 0); ln("M-150 130L-30 10M-60 150L110 -20", C.white, 20, ls, { opacity: 0.9 }); box(-230, -230, 460, 460, "#a0522d", lr, 0); for (let i = 0; i < 90; i++) ln(`M${-215 + (i % 10) * 48 + (Math.floor(i / 10) % 2) * 22} ${-190 + Math.floor(i / 10) * 50}q10 -26 24 -4`, "#c98055", 13, lr); const hand = palm(inn, "#b97f55", C.blue);
+const B = G(), R2 = room(B, "#d7e8f0", "#6fa8d6"), n2 = kid("noor", B);
+// Down the ramp, then along the floor until it stops. Gives [x, y, angle].
+const ride = (q, far, T) => { if (q < 0) return [330, 640, 44]; if (q < 0.75) { const k = (q / 0.75) ** 2; return [330 + 270 * k, 640 + 262 * k, 44]; } const u = clamp((q - 0.75) / T), k = 1 - (1 - u) ** 2, a = 44 * (1 - clamp((q - 0.75) / 0.12)); return [600 + (far - 600) * k, 902, a]; };
+film("Smooth and rough", (t) => {
+  R.go(); R2.go(); scenes([[A], [B, "hands-0.4"]]); const rough = t > at("rug") - 0.1 && t < at("pip") - 0.3 || t > at("rug2") - 0.1, sw = go("rug-0.1", 0.5) * (1 - go("pip-0.4", 0.5)) + go("rug2-0.1", 0.4); op(rug, sw > 0.01 ? 1 : 0); put(rug, 1400 * (1 - Math.min(1, sw)), 0);
+  const second = t > at("far.end") + 0.2, q = second ? t - at("go2:go") : t - at("go:go"), [x, y, a] = ride(q, second ? 960 : 1690, second ? 1.3 : 2.5), gone = go("pip-0.5", 0.5); put(car, x + 900 * gone, y, 0.8, a); car.go(second ? x : x); op(car, gone < 1 ? 1 : 0);
+  const F = [pop("far", 0.4), pop("soon", 0.4)], cl = 1 - gone; fl.forEach((f, i) => { put(f, i ? 1080 : 1810, 898, 1.15 * Math.max(0.001, F[i] * cl)); op(f, F[i] * cl); }); ar.forEach((e, i) => { const k = go(i ? "both:rough-0.1" : "both:smooth-0.1", 0.7) * cl, X = 600 + (i ? 470 : 1200) * k; set(e, { d: arrow(600, i ? 610 : 480, X, i ? 610 : 480, 40) }); op(e, k > 0.02 ? 1 : 0); });
+  const L1 = show("tile:feel-0.4", "go-0.3", 0.35), L2 = show("rug:feel-0.4", "guess-0.2", 0.35), l = Math.max(L1, L2); put(lens, 1250, 400, Math.max(0.001, l)); op(lens, l); op(ls, L1 >= L2 ? 1 : 0); op(lr, L2 > L1 ? 1 : 0); hand.show([1, 1, 1, 1, 1]); put(hand, 90 * Math.sin(t * 3.4), 110 + (L2 > L1 ? 7 * Math.sin(t * 40) : 0), 0.72, -14);
+  const pk = go("pip-0.3", 0.5), s1 = t - at("wee"), pq = t > at("rug2") - 0.1 ? t - at("rug2.end-0.2") : -9, sl = 1 - (1 - clamp(s1 / 1.9)) ** 2, s2 = 1 - (1 - clamp(pq / 0.7)) ** 2; const px = t > at("rug2") - 0.1 ? 720 + 260 * s2 : 720 + 980 * sl, mv = (s1 > 0 && s1 < 1.9) || (pq > 0 && pq < 0.7); op(pp, pk); pp.pose({ x: px, y: 902 - 400 * (1 - pk), s: 1.6, look: [0.6, 0], tilt: mv ? -10 : pq > 0.7 ? shake("stop-0.2", 12, 0.8, 3) : 0, talk: during("pip") || during("wee") || during("stop"), flap: pk > 0 && pk < 1, up: hop("pip", 50) });
+  sami.pose({ x: 130, y: 1000, s: 1.6, look: [0.9, 0], rh: q < 0 && t > at("tile") - 0.2 && t < at("pip") - 0.4 ? [104, -200] : undefined, mood: during("guess", 0, 1.5) ? "hmm" : during("far") || during("soon") || during("wee") ? "open" : "smile" });
+  const rb = t > at("hands:rub") - 0.2 && t < at("you") - 0.2, e = t > at("bye"), d = rb ? 12 * Math.sin(t * 22) : 0; n2.pose({ x: 960, y: 1000, s: 2.5, look: [0, rb ? 0.5 : 0], lh: rb ? [-9 + d, -128 - d] : undefined, rh: e ? wave(1) : rb ? [9 - d, -128 + d] : undefined, mood: "open" });
+});
+}
+</script>
+</body>
+</html>

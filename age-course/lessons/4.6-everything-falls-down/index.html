@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>4.6 Everything falls down</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="74.21" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="72.81" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film } = K;
+{ // the lesson
+const A = G(), M = meadow(A), noor = kid("noor", A), th = [P.ball(A, C.red, 52), P.spoon(A), P.feather(A)], pf = Array.from({ length: 6 }, () => dot(0, 0, 14, C.cream, A));
+const B = G(), M2 = meadow(B), n2 = kid("noor", B), barL = box(0, -14, 500, 28, C.wood, B, 12), barR = box(0, -14, 500, 28, C.wood, B, 12), posts = [ln("M720 950V400", C.dark, 26, B), ln("M1765 950V400", C.dark, 26, B)], t3 = [P.ball(B, C.red, 60), P.spoon(B), P.feather(B)], air = [0, 1, 2].map(() => P.arrowUp(B, C.blue));
+const D = G(), M3 = meadow(D), dn = [0, 1, 2].map(() => P.arrowUp(D, C.red)), pp = pip(D), n3 = kid("noor", D), s3 = kid("sami", D);
+film("Everything falls down", (t) => {
+  M.go(); M2.go(); M3.go(); const sc = scenes([[A], [B, "all-0.4"], [D, "up-0.4"]]), hx = 860, hy = 545, fl = 955;
+  const F = [["hold-0.2", "drop-0.45", "spoon-0.4"], ["spoon-0.1", "drop2-0.45", "fea-0.4"], ["fea-0.1", "float-0.2", "all"]]; let holding = 0;
+  th.forEach((e, i) => { const a = pop(F[i][0], 0.4), q = t - at(F[i][1]); let x = hx + 44, y = hy - 30, r = 0; if (q < 0 && a > 0) holding = 1; const G0 = fl - [52, 24, 26][i]; if (i < 2) { const f = clamp(q / 0.5); y += (G0 - y) * f * f; if (q > 0.5 && i === 0) y -= 110 * Math.abs(Math.sin((q - 0.5) * 6)) * Math.exp(-(q - 0.5) * 2.4); r = i === 1 ? f * 180 : 0; } else { const f = clamp(q / 4.2); y += (G0 - y) * f; x += 150 * Math.sin(f * 15) * (q > 0 ? 1 - f * 0.4 : 0); r = q > 0 ? -28 * Math.cos(f * 15) * (1 - f) : 0; } put(e, x, y, 1.35 * Math.max(0.001, a), r); op(e, a > 0 && t < at(F[i][2]) + (i < 2 ? 0 : 9) ? 1 : 0); });
+  const land = ["drop+0.05", "drop2+0.05"].find((r) => t > at(r) && t < at(r) + 0.5); pf.forEach((e, i) => { const q = land ? (t - at(land)) / 0.5 : 1; op(e, 1 - q); set(e, { cx: 904 + (i - 2.5) * 60 * (0.6 + q), cy: fl - 10 - 40 * q * (1 - q) * 4 * 0.4 }); });
+  const wait = during("hold", 0, 1.4) || during("spoon", 0, 1) || during("fea", 0, 1); noor.pose({ x: 600, y: 975, s: 2.1, look: [0.8, wait ? -0.1 : 0.7], rh: holding ? [124, -204] : t < at("hold") - 0.2 ? undefined : [118, -196], mood: wait ? "hmm" : "open" });
+  // Two trap doors open, and everything on them drops.
+  const g0 = t - at("all:go"), o = clamp(g0 / 0.16); barL.setAttribute("transform", `translate(735 400) rotate(${95 * o})`); barR.setAttribute("transform", `translate(1750 400) rotate(${180 - 95 * o})`);
+  t3.forEach((e, i) => { const x0 = [890, 1190, 1480][i], y0 = [340, 372, 366][i], a = pop(["all-0.2", "all", "all+0.2"][i], 0.4), G0 = fl - [60, 26, 30][i]; let y = y0, x = x0, r = 0; if (g0 > 0) { if (i < 2) { const f = clamp(g0 / 0.55); y = y0 + (G0 - y0) * f * f; if (g0 > 0.55 && !i) y -= 90 * Math.abs(Math.sin((g0 - 0.55) * 6)) * Math.exp(-(g0 - 0.55) * 2.6); } else { const T0 = Math.min(3.4, at("down:last") - at("all:go")), f = clamp(g0 / T0); y = y0 + (G0 - y0) * f; x = x0 + 70 * Math.sin(f * 14); r = -25 * Math.cos(f * 14) * (1 - f); } }
+    if (i === 2) { const u = show("air-0.1", "up-0.5", 0.6); y -= 300 * u - 16 * u * Math.sin(t * 2.5); r += 12 * u * Math.sin(t * 2); air.forEach((w, j) => { op(w, u * (0.5 + 0.5 * Math.sin(t * 5 - j))); put(w, x + (j - 1) * 90, y + 130 + 12 * Math.sin(t * 5), 0.8 + 0.001); }); } put(e, x, y, 1.45 * Math.max(0.001, a), r); });
+  n2.pose({ x: 330, y: 980, s: 1.9, look: [0.9, g0 > 0 && g0 < 3 ? 0.3 : -0.4], mood: g0 > 0 ? "open" : "smile", rh: t < at("all.end") + 0.5 ? [104, -200] : undefined });
+  const q = t - at("plop-0.45"), f = clamp(q / 0.45), end = t > at("you") - 0.3, py = 430 + 24 * Math.sin(t * 5); pp.pose({ x: 960, y: q > 0 ? py + (985 - py) * f * f : t > at("pip") - 0.5 ? py + 560 * (1 - go("pip-0.5", 0.6)) : 985, s: 2, talk: during("pip") || during("plop"), flap: t > at("pip") - 0.5 && q < 0, mood: q > 0 && q < 1.4 ? "shut" : "smile", look: [0, q > 0 ? 0.4 : -0.2], tilt: f >= 1 ? shake("plop", 10, 0.8, 4) : 0 });
+  const nk = show("no", "pip-0.5", 0.4); dn.forEach((e, i) => { put(e, [560, 960, 1360][i], 420 + 30 * Math.sin(t * 5 + i), 2.1 * Math.max(0.001, nk), 180); op(e, nk); });
+  const jm = end ? -190 * Math.abs(Math.sin((t - at("you:jump")) * 3.6)) * (t > at("you:jump") && t < at("bye") ? 1 : 0) : 0, hi = jm < -10; n3.pose({ x: 400, y: 985, s: 1.7, look: [0.5, during("up", 0, 1.5) ? -0.9 : 0], up: jm, lh: hi ? [-88, -235] : undefined, rh: t > at("bye") ? wave(1) : hi ? [88, -235] : undefined, mood: during("up", 0, 1.5) ? "hmm" : during("no") || end ? "open" : "smile" }); s3.pose({ x: 1520, y: 985, s: 1.7, look: [-0.5, during("up", 0, 1.5) ? -0.9 : 0], up: jm * 0.9, lh: t > at("bye") ? wave(-1) : hi ? [-88, -235] : undefined, rh: hi ? [88, -235] : undefined, mood: during("up", 0, 1.5) ? "hmm" : during("no") || end ? "open" : "smile" });
+});
+}
+</script>
+</body>
+</html>

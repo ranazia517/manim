@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>4.8 Longer, shorter, taller</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="66.1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="64.70" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film } = K;
+{ // the lesson
+const A = G(), R = room(A); op(R.window, 0); box(200, 150, 1520, 700, "#cfe3c4", A, 40, { stroke: C.leaf, "stroke-width": 12 }); const wall = ln("M420 210V800", C.red, 14, A), sn = [C.red, C.blue, C.green].map((c) => P.snake(A, c)), LEN = [520, 760, 980], pa = pip(A);
+const B = G(), M = meadow(B), hl = [0, 1, 2].map((i) => ln("", [C.red, C.dark, C.blue][i], 9, B, { "stroke-dasharray": "22 18" })), crate = G(B); box(-130, -400, 260, 400, C.wood, crate, 14); ln("M-130 -400L130 0M130 -400L-130 0", C.dark, 14, crate); box(-130, -400, 260, 400, "none", crate, 14, { stroke: C.dark, "stroke-width": 14 }); const noor = kid("noor", B), bear = P.bear(B), pp = pip(B);
+const D = G(), R2 = room(D, "#d7e8f0", "#6fa8d6"), n2 = kid("noor", D), mum = kid("mum", D), st = stars();
+film("Longer, shorter, taller", (t) => {
+  R.go(); M.go(); R2.go(); scenes([[A], [B, "tall-0.4"], [D, "you-0.4"]]); const k = go("line:line-0.1", 1.3), X0 = [1080, 700, 500];
+  op(wall, go("line-0.1", 0.4)); sn.forEach((s, i) => { const mine = during(["ord:short", "ord:longer", "ord:longest"][i], 0, 0.3) || (i === 2 && during("green:green", 0, 0.6)) || (i === 0 && during("green:red", 0, 0.8)), x = X0[i] + (440 - X0[i]) * k; put(s, x - 1500 * (1 - go(["sn-0.3", "sn", "sn+0.3"][i], 1)), 320 + 185 * i, mine ? 1.04 : 1); s.go(LEN[i]); });
+  pa.pose({ x: 1790, y: 1040, s: 1.3, look: [-0.9, -0.5], up: hop("green", 40) });
+  const T2 = go("tall-0.2", 0.5); noor.pose({ x: 420, y: 985, s: 1.55, look: [0.9, -0.5], mood: during("tall", 0, 2) ? "hmm" : "open" }); put(bear, 860, 990, 2.15); bear.go({ up: during("bear") ? 1 : 0 });
+  const pk = go("pip-0.4", 0.6), slide = go("fair-0.1", 0.7), py = 985 - 400 * 1.02 * (1 - clamp((slide - 0.45) / 0.35) ** 2) ; put(crate, 1420 + 800 * (1 - pk) + 700 * slide, 985); pp.pose({ x: 1420 + 800 * (1 - pk), y: slide > 0 ? py : 985 - 408, s: 1.8, look: [-0.8, slide ? -0.6 : 0.3], talk: during("pip"), flap: slide > 0.4 && slide < 0.95, up: hop("pip", 60), mood: "smile" });
+  // Dashed lines at the top of each head.
+  const H = [985 - 1.55 * 294, 990 - 2.15 * 308, slide > 0.9 ? 985 - 1.8 * 140 : 577 - 1.8 * 140], sh = [go("bear-0.3", 0.5), go("bear-0.3", 0.5), slide > 0 && slide < 1 ? 0 : go("pip.end-0.3", 0.4)]; hl.forEach((e, i) => { const x = [420, 860, 1420][i]; set(e, { d: `M${x - 190} ${H[i]}H${x + 190}` }); op(e, sh[i]); });
+  const e = t > at("bye"); n2.pose({ x: 800, y: 1000, s: 1.7, look: [0.6, -0.7], mood: "open", lh: e ? wave(-1) : undefined }); mum.pose({ x: 1160, y: 1000, s: 2.35, look: [-0.7, 0.6], rh: e ? wave(1) : undefined }); st.burst("green", 1330, 690, 420);
+});
+}
+</script>
+</body>
+</html>

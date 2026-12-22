@@ -68,7 +68,7 @@ def page(slug, js):
 <script>
 document.fonts.load('700 100px "Baloo 2"');
 const {{ $, at, go, line, show, track, set, add, clamp }} = L;
-const {{ C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, film }} = K;
+const {{ C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film }} = K;
 {{ // the lesson
 {js.strip()}
 }}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>4.11 Sharing fairly</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="68.71" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="67.31" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film } = K;
+{ // the lesson
+const R = room(); op(R.window, 0); const mum = kid("mum"), noor = kid("noor"), sami = kid("sami"); box(120, 790, 1680, 46, C.wood, "art", 16); box(190, 836, 46, 260, C.dark, "art", 0); box(1684, 836, 46, 260, C.dark, "art", 0); const pp = pip(), PX = [600, 1330, 1080], pool = P.plate("art", 380), pl = PX.map(() => P.plate("art", 250)), b = Array.from({ length: 6 }, () => P.berry("art", 40)), n = [0, 1, 2].map(() => badge(0, 0, 72)), st = stars();
+const home = (i) => [870 + (i % 3) * 90, i < 3 ? 738 : 664], slot = (w, j, m) => [PX[w] + (j - (m - 1) / 2) * 84, 738], slot4 = (j) => [PX[1] - 42 + (j % 2) * 84, j < 2 ? 738 : 662];
+film("Sharing fairly", (t) => {
+  R.go(); const three = t > at("pip.end") - 0.1, k3 = go("pip-0.3", 0.5), D = ["three:one", "three:one#2", "three:one#3", "again:one", "again:one#2", "again:one#3"], to3 = [0, 2, 1, 0, 2, 1];
+  b.forEach((e, i) => { const r = `r${Math.floor(i / 2) + 1}:one${i % 2 ? "#2" : ""}`, h = home(i), g = i < 4 ? slot4(i) : slot(0, i - 4, 2); const [x, y] = trip(h, [["grab:" + (i < 4 ? "four" : "two") + `+${(i % 4) * 0.08}`, 0.5, ...g], ["start:back-0.1", 0.6, ...h], [r + "-0.2", 0.5, ...slot(i % 2, Math.floor(i / 2), 3)], ["pip.end-0.1", 0.6, h[0], h[1] - 330], [D[i] + "-0.2", 0.5, ...slot(to3[i], Math.floor(i / 3), 2)]], 150);
+    const eat = to3[i] === 2 ? go(i < 3 ? "pip2:yum" : "pip2:yum+0.3", 0.25) : 0; put(e, x, y + (during("six", 0, 0.5) ? hop("six:six", 30) : 0), 1.05 * Math.max(0.001, pop(`six+${(i * 0.08).toFixed(2)}`, 0.4) * (1 - eat))); });
+  const m = 1 - k3, sad = t > at("grab.end") - 0.2 && t < at("start"); op(mum, m); mum.pose({ x: 960, y: 1010 + 200 * k3, s: 2.45, look: [0, 0.5], mood: sad ? "hmm" : "smile" }); put(pool, 960, 776); put(pl[0], PX[0], 776); put(pl[1], PX[1], 776); put(pl[2], PX[2], 776, Math.max(0.001, k3 * 0.8)); op(pl[2], k3);
+  if (three) put(pool, 960, 776 - 330 * go("pip.end-0.1", 0.6)); op(pool, 1 - go("again:one#3", 0.4));
+  const yay = during("t", 0, 1) || during("two", 0, 1.2) || t > at("bye"); noor.pose({ x: 330, y: 1010, s: 1.95, look: [0.7, 0.4], mood: sad ? "sad" : yay ? "open" : "smile", lh: t > at("bye") ? wave(-1) : undefined }); sami.pose({ x: 1590, y: 1010, s: 1.95, look: [-0.7, 0.4], mood: yay || during("grab") ? "open" : t > at("no") && t < at("start") ? "oh" : "smile", rh: t > at("bye") ? wave(1) : undefined });
+  op(pp, k3); pp.pose({ x: 850, y: 794 - 500 * (1 - k3), s: 1.75, look: [0.6, 0.3], talk: during("pip") || during("pip2"), flap: k3 > 0 && k3 < 1, up: hop("pip.end", 50) + hop("pip2", 60) });
+  const c1 = t < at("start") ? [["grab.end-0.2", 2], ["grab.end-0.2", 4]] : t < at("pip") ? [["t:three", 3], ["t:three#2", 3]] : [["two:two", 2], ["two:two", 2], ["two:two", 2]], fin = t < at("start") ? 1 : t < at("pip") ? 1 - go("pip-0.4", 0.3) : 1 - go("you-0.2", 0.3); n.forEach((e, i) => { const q = c1[i]; const s = q ? pop(q[0], 0.35) * fin * (i === 2 ? 1 - go("pip2:yum", 0.3) : 1) : 0; e.show(q ? q[1] : "", s, t < at("start") ? C.red : C.leaf); put(e, PX[i], t < at("start") && i === 1 ? 540 : 610, Math.max(0.001, s)); });
+  st.burst(t < at("pip") ? "t:fair" : "two", 960, 380, 620);
+});
+}
+</script>
+</body>
+</html>
