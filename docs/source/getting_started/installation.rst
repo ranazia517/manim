@@ -92,21 +92,13 @@ These pages describe the current source, so this is the recommended way to insta
    git clone https://github.com/3b1b/manim.git
    cd manim
 
-   # Install python requirements
-   pip install -r requirements.txt
-
-   # Install manimgl
+   # Install manimgl and its python requirements
    pip install -e .
 
    # Try it out
    manimgl example_scenes.py OpeningManimExample
    # or
    manim-render example_scenes.py OpeningManimExample
-
-.. note::
-
-   Do not skip ``requirements.txt``. It includes ``av``, which manimlib imports
-   on startup but which ``pip install -e .`` does not currently install by itself.
 
 If the example scene plays in a window and no error message appears,
 then you have successfully installed everything manim requires. That scene uses
@@ -126,7 +118,6 @@ From source (Windows)
 
    git clone https://github.com/3b1b/manim.git
    cd manim
-   pip install -r requirements.txt
    pip install -e .
    manimgl example_scenes.py OpeningManimExample
 
@@ -142,7 +133,6 @@ For Anaconda
    cd manim
    conda create -n manim python=3.10
    conda activate manim
-   pip install -r requirements.txt
    pip install -e .
 
 From PyPI
