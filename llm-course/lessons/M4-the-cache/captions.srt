@@ -1,0 +1,47 @@
+1
+00:00:00,800 --> 00:00:07,072
+Imagine reading a book aloud. But before each new word, you must read the whole book again, from page one.
+
+2
+00:00:07,972 --> 00:00:14,521
+A simple language model would work just like that. For every new token, it looks at all the tokens before it.
+
+3
+00:00:15,521 --> 00:00:24,183
+Say it reads a hundred tokens and writes a hundred more. Then it would process almost fifteen thousand tokens. For an answer of a hundred.
+
+4
+00:00:25,283 --> 00:00:36,483
+But the old tokens have not changed. So their results have not changed. The trick is to keep them. For each token, the model saves two small lists, called the key and the value.
+
+5
+00:00:37,683 --> 00:00:44,083
+This store is the K V cache. Now each new token is processed only once, and it looks up the rest.
+
+6
+00:00:45,083 --> 00:00:56,133
+We tried it with a small model, GPT-2, on one computer core. It wrote a hundred new tokens. Without the cache, it took about fifty seconds. With the cache, about six.
+
+7
+00:00:57,333 --> 00:01:05,611
+There is a price. The store takes memory, and it grows with every token. That is one reason why very long texts are expensive.
+
+8
+00:01:06,711 --> 00:01:15,927
+The same idea works between questions. If many questions begin with the same long text, the service can keep that work. This is prompt caching.
+
+9
+00:01:17,027 --> 00:01:27,928
+In December twenty twenty six, Anthropic, Google, OpenAI and DeepSeek all charge much less for text that is already in the cache. Often a tenth, or even less.
+
+10
+00:01:29,028 --> 00:01:36,324
+Your turn. You ask fifty questions about one long book. What comes first in each message, the book or the question?
+
+11
+00:01:40,824 --> 00:01:44,259
+The book. The start stays the same, so the work can be kept.
+
+12
+00:01:45,259 --> 00:01:47,648
+Do the work once. Keep it. Look it up.
