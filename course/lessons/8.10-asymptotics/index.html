@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>8.10 Asymptotics</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="104.25" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="small-0.3">8.10</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="small-0.3">Asymptotics</div>
+    <div class="say" style="top: 330px;" data-in="small" data-out="func-0.3"><span id='n'>3</span> gaps timed</div>
+    <div class="say" style="top: 430px;" data-in="grow" data-out="func-0.3">typical error <span class='red' id='er'>0</span></div>
+    <div class="say" style="top: 620px;" data-in="mle:bell" data-out="width-0.3">a bell, centred on the truth</div>
+    <div class="eq" style="top: 620px;" data-in="width:variance" data-out="func-0.3">variance ≈ <span class='op'><span style='border-bottom:5px solid;padding:0 14px 0.12em'>1</span><span><i>n</i>&thinsp;<i>I</i></span></span></div>
+    <div class="small q" style="top: 810px;" data-in="width:run" data-out="func-0.3">best possible, in the long run</div>
+    <div class="say" style="top: 330px;" data-in="func:square" data-out="line-0.3">area = side<sup>2</sup></div>
+    <div class="say" style="top: 330px;" data-in="line" data-out="ex-0.3">close up, the curve is a line</div>
+    <div class="say" style="top: 540px;" data-in="line:stretches" data-out="ex-0.3">its <span class='shade'>slope</span> stretches the bell</div>
+    <div class="say" style="top: 330px;" data-in="ex" data-out="name-0.3">side <span class='blue'>3 ± 0.1</span></div>
+    <div class="say" style="top: 430px;" data-in="ex:slope" data-out="name-0.3">slope 2 × 3 = <span class='shade'>6</span></div>
+    <div class="eq" style="top: 560px;" data-in="ex:nine" data-out="name-0.3">area <span class='red'>9 ± 0.6</span></div>
+    <div class="say" style="top: 330px;" data-in="name:spread" data-out="fail-0.3"><span class='red'>spread out</span> = <span class='shade'>slope</span> × <span class='blue'>spread in</span></div>
+    <div class="mid q" style="top: 560px;" data-in="name:delta" data-out="fail-0.3">the delta method</div>
+    <div class="say" style="top: 330px;" data-in="fail:zero" data-out="ml-0.3">slope zero: no bell</div>
+    <div class="say" style="top: 480px;" data-in="fail:small" data-out="ml-0.3">little data</div>
+    <div class="say" style="top: 630px;" data-in="fail:edge" data-out="ml-0.3">truth at an edge</div>
+    <div class="say" style="top: 330px;" data-in="ml:error" data-out="quiz-0.4">the error bars in a fit</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">side 5 ± 0.2</div>
+    <div class="say" style="top: 490px;" data-in="quiz+1.5" data-out="end-0.4">area 25 ± … ?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="mid" style="top: 630px;" data-in="answer:times" data-out="end-0.4">slope 10 × 0.2</div>
+    <div class="big" style="top: 710px;" data-in="answer:five" data-out="end-0.4"><span class='red' style='font-size:150px'>25 ± 2</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Estimates become bells, and slopes stretch them</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 8.11 Robust statistics and missing data</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="102.75" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const INK = "#22252b", RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", RULE = "#d9d1c0", PAPER = "#f4efe4", BOX = [130, 75, 880, 860];
+const pen = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, p);
+const dash = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-dasharray": "4 16", "stroke-linecap": "round" }, p);
+const fill = (c, o, p = "art") => add("path", { fill: c, "fill-opacity": o }, p);
+const dot = (c, p = "art", r = 19) => add("circle", { r, fill: c }, p);
+const rect = (x, y, w, h, c, p = "art", o = 1, rx = 0) => add("rect", { x, y, width: Math.max(0, w), height: Math.max(0, h), fill: c, "fill-opacity": o, rx }, p);
+const txt = (x, y, s, cls = "", p = "art", a = "middle") => { const e = add("text", { x, y, "text-anchor": a, class: cls }, p); e.innerHTML = s; return e; };
+const poly = (a) => "M" + a.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L");
+const span = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+const under = (P, f, a, b, n = 120) => (b - a < 1e-6 ? "" : poly([[P.X(a), P.Y(0)], ...span(n + 1, (i) => { const x = a + ((b - a) * i) / n; return [P.X(x), P.Y(f(x))]; }), [P.X(b), P.Y(0)]]) + "Z");
+const ticks = (P, xs, ys, y0 = 0, x0 = 0, f = (v) => String(v).replace("-", "−")) => { for (const v of xs) txt(P.X(v), P.Y(y0) + 58, f(v), "sm q", P.g); for (const v of ys) txt(P.X(x0) - 18, P.Y(v) + 15, f(v), "sm q", P.g, "end"); };
+const sum = (a) => a.reduce((x, y) => x + y, 0), mean = (a) => sum(a) / a.length, median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+// Random numbers that are the same every time, uniform and bell shaped.
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let x = Math.imul(s ^ (s >>> 15), 1 | s); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+const bellof = (r) => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r());
+const normal = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const lgam = (z) => { if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgam(1 - z); z -= 1; let x = 0.99999999999980993; [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7].forEach((c, i) => { x += c / (z + i + 1); }); const t = z + 7.5; return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x); };
+const beta = (a, b) => (p) => (p <= 0 || p >= 1 ? 0 : Math.exp(lgam(a + b) - lgam(a) - lgam(b) + (a - 1) * Math.log(p) + (b - 1) * Math.log(1 - p)));
+const binom = (n, p, k) => Math.exp(lgam(n + 1) - lgam(k + 1) - lgam(n - k + 1) + k * Math.log(p) + (n - k) * Math.log(1 - p));
+// A coin that shows H or T.
+const coin = (x, y, h, p = "art", r = 38) => { const g = add("g", {}, p); add("circle", { cx: x, cy: y, r, fill: h ? RED : BLUE }, g); const e = txt(x, y + r * 0.38, h ? "H" : "T", "on", g); e.style.fontSize = r * 1.15 + "px"; return g; };
+
+const F = add("g", {}), r = rng(19), gaps = span(9, () => -Math.log(1 - r())), tot = sum(gaps); let acc = 0; add("line", { x1: 105, x2: 1015, y1: 540, y2: 540, stroke: INK, "stroke-width": 5 }, F); const bus = gaps.map((g) => { acc += g; const x = 130 + (acc / tot) * 830, e = add("g", {}, F); rect(x - 34, 460, 68, 52, RED, e, 1, 10); rect(x - 24, 470, 48, 16, PAPER, e); add("circle", { cx: x - 17, cy: 516, r: 9, fill: INK }, e); add("circle", { cx: x + 17, cy: 516, r: 9, fill: INK }, e); return e; }); txt(560, 640, "buses, as time goes by", "sm q", F);
+const G = add("g", {}), P = plane({ x: [0, 4], y: [0, 4.3], step: [1, 0], box: [130, 75, 860, 800], parent: G }); add("line", { x1: 130, x2: 990, y1: 875, y2: 875, stroke: INK, "stroke-width": 5 }, G); ticks(P, [0, 1, 2, 3, 4], []); txt(560, 1010, "estimated buses a minute", "sm q", G); set(dash(GOLD, 9, G), { d: `M${P.X(1)} 875V75` }); txt(P.X(1) + 24, 130, "the truth", "shade", G, "start");
+const ex = (n) => (x) => (x <= 0 ? 0 : Math.exp(n * Math.log(n) - lgam(n) - (n + 1) * Math.log(x) - n / x)), gf = fill(RED, 0.2, G), gc = pen(RED, 11, G), nb = dash(INK, 8, G), nl = txt(P.X(1.75), P.Y(2.4), "dotted: a perfect bell", "sm", G, "start"), wb = set(pen(BLUE, 12, G), { d: `M${P.X(0.9)} ${P.Y(2.42)}H${P.X(1.1)}` }), high = txt(P.X(2.6), P.Y(0.62), "far too high", "red", G), hf = fill(RED, 0.5, G);
+const S = add("g", {}), sq = add("path", { fill: BLUE, "fill-opacity": 0.2, stroke: BLUE, "stroke-width": 9 }, S), sl = txt(500, 940, "side", "blue", S), sa = txt(500, 590, "area", "bare", S);
+// A bell on the side goes through the curve and comes out as a bell on the area.
+const D = add("g", { "clip-path": "url(#cl)" }), clip = add("clipPath", { id: "cl" }); rect(60, 40, 990, 1000, INK, clip); const dax = pen(INK, 5, D), dc = pen(INK, 10, D), dt = dash(GOLD, 9, D), dx = add("path", { fill: BLUE, "fill-opacity": 0.35, stroke: BLUE, "stroke-width": 7 }, D), dy = add("path", { fill: RED, "fill-opacity": 0.35, stroke: RED, "stroke-width": 7 }, D), dg = pen("#8b8678", 5, D), dp = dot(INK, D, 18), t3 = txt(0, 0, "3", "blue", D), t9 = txt(0, 0, "9", "bare", D, "end"), lside = txt(1000, 1000, "side", "blue", D, "end"), larea = txt(110, 130, "area", "red", D, "start");
+const O = add("g", {}), V = plane({ x: [-3, 3], y: [0, 5], step: [0, 0], box: [230, 130, 760, 560], parent: O }); set(pen(INK, 10, O), { d: V.path((x) => x * x, -2.2, 2.2) }); set(dash(GOLD, 9, O), { d: `M${V.X(-1.6)} 690H${V.X(1.6)}` }); set(add("path", { fill: BLUE, "fill-opacity": 0.35, stroke: BLUE, "stroke-width": 7 }, O), { d: poly(span(81, (i) => { const x = -2.4 + i * 0.06; return [V.X(x), 940 - 190 * Math.exp(-0.5 * (x / 0.7) ** 2)]; })) + "Z" }); set(add("path", { fill: RED, "fill-opacity": 0.35, stroke: RED, "stroke-width": 7 }, O), { d: poly([[225, 690], ...span(90, (i) => { const y = 0.03 + i * 0.045; return [225 - Math.min(130, (46 * Math.exp(-y / 0.98)) / Math.sqrt(y)), V.Y(y)]; }), [225, V.Y(4.1)]]) + "Z" }); txt(560, 1005, "in: a bell", "blue", O); txt(110, 105, "out: not a bell", "red", O, "start");
+const L_ = add("g", {}); rect(95, 250, 930, 500, "none", L_, 1, 16).setAttribute("stroke", "#b9b09c"); L_.lastChild.setAttribute("stroke-width", 6); [["", "estimate", "± error"], ["price", "−2.31", "0.42"], ["income", "0.87", "0.11"], ["age", "0.05", "0.09"]].forEach((row, i) => row.forEach((c, j) => { const e = txt([140, 640, 980][j], 340 + i * 115, c, "mono" + (j === 2 ? " red" : i ? "" : " q"), L_, j ? "end" : "start"); e.style.fontSize = "46px"; }));
+const Z = add("g", {}), z0 = 170, z1 = 860, sz = (v) => (v / 5.2) * 640; const zb = add("path", { fill: RED, "fill-opacity": 0.35 }, Z), zq = add("path", { fill: BLUE, "fill-opacity": 0.15, stroke: BLUE, "stroke-width": 9 }, Z); set(zq, { d: `M${z0} ${z1}h${sz(5)}v${-sz(5)}h${-sz(5)}Z` }); set(zb, { "fill-rule": "evenodd", d: `M${z0} ${z1}h${sz(5.2)}v${-sz(5.2)}h${-sz(5.2)}ZM${z0} ${z1}h${sz(4.8)}v${-sz(4.8)}h${-sz(4.8)}Z` }); txt(z0 + sz(2.5), 935, "5 ± 0.2", "blue", Z); const za = txt(z0 + sz(2.5), 580, "area?", "bare", Z);
+lesson((t) => {
+  set(F, { o: show(0.1, "small-0.3") }); bus.forEach((e, i) => set(e, { o: go(at("bus") + i * 0.3, 0.2) }));
+  set(G, { o: show("small", "func-0.3") }); const n = Math.exp(track(Math.log(3), ["grow:ten", 0.9, Math.log(10)], ["grow:thirty", 0.9, Math.log(30)], ["grow:hundred", 4, Math.log(100)])), f = ex(n); set(gc, { d: P.path(f, 0.02, 4, 260) }); set(gf, { d: under(P, f, 0.01, 4, 240) }); set(high, { o: show("small:far", "grow-0.2") }); set(hf, { d: under(P, f, 1.9, 4), o: show("small:far", "grow-0.2") });
+  set(nb, { d: P.path((x) => normal(x, 1, 0.1), 0.6, 0.6 + 0.8 * go("mle:almost", 2)), o: go("mle:almost", 0.1) }); set(nl, { o: go("mle:maximum") }); set(wb, { o: go("width:width") }); $("n").textContent = Math.round(n); $("er").textContent = Math.sqrt(n * n / ((n - 1) ** 2 * (n - 2)) + 1 / (n - 1) ** 2).toFixed(2);
+  set(S, { o: show("func", "line-0.3") }); const w = 560 + 26 * Math.sin((t - at("func")) * 2.2); set(sq, { d: `M220 860h${w}v${-w}h${-w}Z`, "fill-opacity": 0.1 + 0.2 * go("func:square") }); set(sa, { o: go("func:area") });
+  // Zoom from the whole curve to the stretch around side 3.
+  set(D, { o: show("line-0.2", "fail-0.3") }); const z = go("line:zoom", 1.8), hx = 3.6 - 2.96 * z, x0 = 3 - hx * (0.833 + (0.5 - 0.833) * z), x1 = x0 + hx, hy = 13 - 9.16 * z, y0 = 9 - hy * (9 / 13 + (0.5 - 9 / 13) * z), X = (x) => 230 + ((x - x0) / (x1 - x0)) * 770, Y = (y) => 830 - ((y - y0) / hy) * 750; set(dax, { d: "M230 80V830H1000" }); set(dc, { d: poly(span(161, (i) => { const x = x0 + ((x1 - x0) * i) / 160; return [X(x), Y(x * x)]; })) }); set(dt, { d: poly([[X(3 - hx / 2), Y(9 - 3 * hx)], [X(3 + hx / 2), Y(9 + 3 * hx)]]), o: go("line:nearly") }); set(dp, { cx: X(3), cy: Y(9) });
+  const bo = go("line:stretches"), bell = (m, s, map) => span(101, (i) => { const u = -3.2 + i * 0.064; return map(m + u * s, Math.exp(-0.5 * u * u)); }); set(dx, { d: poly(bell(3, 0.1, (v, h) => [X(v), 938 - 100 * h])) + "Z", o: go("line:line") * 1 }); set(dy, { d: poly(bell(9, 0.6, (v, h) => [215 - 120 * h, Y(v)])) + "Z", o: bo });
+  set(dg, { d: `M${X(2.9)} 930V${Y(8.4)}H222M${X(3.1)} 930V${Y(9.6)}H222`, o: go("ex:tenth") }); set(t3, { x: X(3), y: 1000, o: go("ex:three") }); set(t9, { x: 165, y: Y(9) + 16, "text-anchor": "middle", o: go("ex:nine") }); set(lside, { o: 1 }); set(larea, { x: 250, y: 120, o: 1 });
+  set(O, { o: show("fail", "ml-0.3") }); set(L_, { o: show("ml", "quiz-0.4") });
+  set(Z, { o: go("quiz") }); set(zb, { o: go("answer:times") }); set(za, { text: t > at("answer:five") ? "25 ± 2" : "area?" });
+});
+</script>
+</body>
+</html>
