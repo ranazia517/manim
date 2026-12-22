@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>9.5 Mutual information</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="98.59" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="sky-0.3">9.5</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="sky-0.3">Mutual information</div>
+    <div class="say" style="top: 330px;" data-in="sky:three-0.2" data-out="less-0.3">cloudy: 3 in 4</div>
+    <div class="say" style="top: 430px;" data-in="sky:one-0.2" data-out="less-0.3">clear: 1 in 4</div>
+    <div class="mid q" style="top: 330px;" data-in="less" data-out="overlap-0.3">still unsure</div>
+    <div class="eq" style="top: 400px;" data-in="less:point" data-out="overlap-0.3"><span class='blue'>0.81 bits</span></div>
+    <div class="mid q" style="top: 560px;" data-in="gain" data-out="overlap-0.3">the sky told you</div>
+    <div class="eq" style="top: 630px;" data-in="gain:fifth" data-out="overlap-0.3"><span class='shade'>0.19 bits</span></div>
+    <div class="say" style="top: 330px;" data-in="overlap:mutual" data-out="indep-0.3">mutual information<br>= the overlap</div>
+    <div class="say" style="top: 560px;" data-in="both:both" data-out="indep-0.3">the same both ways</div>
+    <div class="say" style="top: 330px;" data-in="indep:overlap-0.6" data-out="bend-0.3">unrelated:<br>no overlap</div>
+    <div class="say" style="top: 330px;" data-in="bend:zero-0.4" data-out="chain-0.3">correlation: 0</div>
+    <div class="say" style="top: 430px;" data-in="bend:x" data-out="chain-0.3"><span class='shade'>yet <i>x</i> gives you <i>y</i></span></div>
+    <div class="say" style="top: 330px;" data-in="chain:wrong" data-out="dpi-0.3">wrong 1 time in 10,<br>at every step</div>
+    <div class="say" style="top: 330px;" data-in="dpi:lose" data-out="ml-0.3">It can only go down.</div>
+    <div class="mid q" style="top: 540px;" data-in="dpi:data" data-out="ml-0.3">the data processing inequality</div>
+    <div class="say" style="top: 330px;" data-in="ml:never" data-out="quiz-0.4">features: less,<br>but easier to use</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">A fair coin, and a perfect note.</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer:one" data-out="end-0.4"><span class='shade'>1 bit</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Mutual information: how much less unsure</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 9.6 Maximum entropy</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="97.09" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595", GREY = "#8b8a86";
+const lg2 = (x) => Math.log(x) / Math.LN2, P1 = [0.5, 0.25, 0.125, 0.125], Q1 = [0.125, 0.125, 0.25, 0.5], sum = (a) => a.reduce((s, v) => s + v, 0);
+const mid = (x, y, text, cls = "", parent = "art") => add("text", { x, y, text, class: cls, "text-anchor": "middle" }, parent);
+// Weather drawings, about 100 px wide, centred on 0, 0. Place them with put().
+const icon = (k, parent = "art") => {
+  const g = add("g", {}, parent);
+  const cloud = (y, s) => add("path", { d: "M-40 24a23 23 0 0 1 3-46a31 31 0 0 1 58-7a27 27 0 0 1 20 53Z", fill: k === "cloud" ? GREY : "#c4c0b6", transform: `translate(0 ${y}) scale(${s})` }, g);
+  if (k === "sun") { for (let i = 0; i < 8; i++) add("line", { x1: 38, x2: 50, y1: 0, y2: 0, stroke: GOLD, "stroke-width": 9, "stroke-linecap": "round", transform: `rotate(${i * 45})` }, g); add("circle", { r: 28, fill: GOLD }, g); }
+  if (k === "cloud") cloud(4, 1);
+  if (k === "rain") { cloud(-14, 0.95); [-22, 2, 26].forEach((x) => add("line", { x1: x, y1: 22, x2: x - 9, y2: 46, stroke: BLUE, "stroke-width": 8, "stroke-linecap": "round" }, g)); }
+  if (k === "snow") for (let i = 0; i < 3; i++) add("path", { d: "M-44 0H44M-30 -12L-18 0L-30 12M30 -12L18 0L30 12", fill: "none", stroke: BLUE, "stroke-width": 7, "stroke-linecap": "round", transform: `rotate(${i * 60 + 90})` }, g);
+  return g;
+};
+const put = (e, x, y, s = 1, o = 1) => set(e, { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(3)})`, o });
+const KIND = ["sun", "cloud", "rain", "snow"];
+// Boxes whose width is a chance and whose height is a number of bits.
+const boxes = (parent, { x = 190, y = 850, w = 800, h = 215, fill = [RED, RED, RED, RED], axis = 3 } = {}) => {
+  const g = add("g", {}, parent);
+  for (let k = 0; k <= axis; k++) { add("line", { x1: x - 14, x2: x + w, y1: y - k * h, y2: y - k * h, stroke: k ? RULE : INK, "stroke-width": 4 }, g); add("text", { x: x - 28, y: y - k * h + 16, "text-anchor": "end", class: "sm q", text: k }, g); }
+  add("text", { x: x - 70, y: y - axis * h - 40, class: "sm q", text: "bits" }, g);
+  const rs = KIND.map((_, i) => add("rect", { fill: fill[i], stroke: PAPER, "stroke-width": 6 }, g)), ic = KIND.map((k) => icon(k, g));
+  return { g, rs, draw: (ws, hs, o = [1, 1, 1, 1]) => { let a = x; ws.forEach((p, i) => { set(rs[i], { x: a, y: y - hs[i] * h, width: p * w, height: Math.max(0, hs[i] * h), o: hs[i] > 0.001 ? o[i] : 0 }); put(ic[i], a + (p * w) / 2, y + 64, Math.min(1, (p * w) / 118), o[i]); a += p * w; }); } };
+};
+const mixA = (a, b, s) => a.map((v, i) => v + (b[i] - v) * s);
+const bump = (m, s) => (x) => Math.exp(-((x - m) ** 2) / 2 / s / s) / s / Math.sqrt(2 * Math.PI);
+const area = (P, f, a, b, n = 160) => { let d = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(b)} ${P.Y(0)}Z`; };
+// The code tree: 0 is sun, 10 cloud, 110 rain, 111 snow.
+const tree = (parent) => {
+  const g = add("g", {}, parent), N = { "": [430, 130], 0: [220, 370], 1: [600, 370], 10: [430, 610], 11: [760, 610], 110: [600, 850], 111: [920, 850] }, es = {};
+  for (const k of ["0", "1", "10", "11", "110", "111"]) { const [a, c] = N[k.slice(0, -1)], [x, y] = N[k]; es[k] = add("line", { x1: a, y1: c, x2: x, y2: y, "stroke-linecap": "round" }, g); }
+  for (const k of ["0", "1", "10", "11", "110", "111"]) { const [a, c] = N[k.slice(0, -1)], [x, y] = N[k]; mid((a + x) / 2 + (x > a ? 46 : -46), (c + y) / 2 + 8, k.slice(-1), "", g); }
+  ["", "1", "11"].forEach((k) => add("circle", { cx: N[k][0], cy: N[k][1], r: 15, fill: INK }, g));
+  const ends = ["0", "10", "110", "111"], ic = ends.map((k, i) => { add("circle", { cx: N[k][0], cy: N[k][1] + 38, r: 76, fill: PAPER }, g); const e = icon(KIND[i], g); return [e, N[k][0], N[k][1] + 40]; });
+  // lit: how strongly each of the four paths is drawn, 0 to 1.
+  return { g, draw: (lit) => { for (const k in es) { const on = Math.max(...ends.map((c, i) => (c.startsWith(k) ? lit[i] : 0))); set(es[k], { stroke: on > 0.5 ? RED : INK, "stroke-width": 6 + 12 * on }); } ic.forEach(([e, x, y], i) => put(e, x, y, 1.1 + 0.3 * lit[i])); } };
+};
+
+const A = add("g", {}), full = add("rect", { x: 120, y: 160, width: 880, height: 120, fill: BLUE }, A), told = add("rect", { x: 120 + 880 * 0.811, y: 160, width: 880 * 0.189, height: 120, fill: GOLD }, A), fl = add("text", { x: 120, y: 125, text: "what you do not know about the rain" }, A);
+const rowsW = [["cloud", [1, 1, 1, 0], 480], ["sun", [1, 0, 0, 0], 760]].map(([k, v, y], q) => { const g = add("g", {}, A), e = icon(k, g); put(e, 200, y + 40, 1.6); return { g, ds: v.map((w, i) => { const x = 440 + i * 165; return w ? add("path", { d: `M${x} ${y - 25}Q${x + 52} ${y + 45} ${x + 40} ${y + 72}A43 43 0 0 1 ${x - 40} ${y + 72}Q${x - 52} ${y + 45} ${x} ${y - 25}Z`, fill: BLUE }, g) : add("circle", { cx: x, cy: y + 45, r: 40, fill: "none", stroke: GREY, "stroke-width": 8, "stroke-dasharray": "14 12" }, g); }) }; });
+const B = add("g", {}), sk = add("rect", { y: 390, height: 170, fill: INK, "fill-opacity": 0.75 }, B), rn = add("rect", { y: 390, height: 170, fill: BLUE, "fill-opacity": 0.8 }, B), ov = add("rect", { y: 390, height: 170, fill: GOLD }, B), s1 = mid(0, 350, "the sky", "", B), s2 = mid(0, 350, "the rain", "blue", B), s3 = mid(0, 640, "shared", "shade", B), ar = add("path", { fill: GOLD }, B), ar2 = add("path", { fill: GOLD }, B);
+const C = add("g", {}), P = plane({ x: [-1.2, 1.2], y: [-0.3, 1.5], step: [0.5, 0.5], parent: C }), pts = Array.from({ length: 21 }, (_, i) => { const x = -1 + i * 0.1; return add("circle", { cx: P.X(x), cy: P.Y(x * x), r: 17, fill: BLUE }, C); }), fl0 = add("line", { x1: P.X(-1.2), x2: P.X(1.2), y1: P.Y(0.367), y2: P.Y(0.367), stroke: GREY, "stroke-width": 8, "stroke-dasharray": "20 16" }, C), probe = add("path", { fill: "none", stroke: GOLD, "stroke-width": 12 }, C), pd = add("circle", { r: 26, fill: RED }, C); add("text", { x: P.X(1.17), y: P.Y(0) + 62, "text-anchor": "end", class: "q", text: "x" }, C); add("text", { x: P.X(0) + 24, y: P.Y(1.38), class: "q", text: "y" }, C);
+const D = add("g", {}), I = [1, 0.531, 0.32, 0.198], ppl = I.map((v, i) => { const x = 200 + i * 240, g = add("g", {}, D); add("circle", { cx: x, cy: 190, r: 44, fill: INK }, g); add("path", { d: `M${x - 72} 330Q${x - 66} 246 ${x} 246Q${x + 66} 246 ${x + 72} 330Z`, fill: INK }, g); if (i) add("path", { d: arrow(x - 172, 200, x - 72, 200, 12), fill: GREY }, g); return { g, v, x, r: add("rect", { x: x - 70, width: 140, fill: GOLD }, g), n: mid(x, 0, ["1 bit", "0.53", "0.32", "0.20"][i], "", g) }; }); add("line", { x1: 110, x2: 1010, y1: 920, y2: 920, stroke: INK, "stroke-width": 5 }, D); const trend = add("path", { d: "M200 470Q520 640 960 800", fill: "none", stroke: RED, "stroke-width": 12, "stroke-dasharray": "900" }, D);
+const E = add("g", {}), px = Array.from({ length: 49 }, (_, i) => { const c = i % 7, q = Math.floor(i / 7), on = [[2, 1], [3, 1], [4, 1], [4, 2], [4, 3], [3, 4], [3, 5]].some(([a, b]) => a === c && b === q); return add("rect", { x: 110 + c * 42, y: 250 + q * 42, width: 40, height: 40, fill: on ? INK : RULE }, E); }); const fe = [0.9, 0.35, 0.7, 0.2].map((v, i) => add("rect", { x: 530, y: 265 + i * 72, width: 150 * v, height: 50, fill: RED }, E)), ans = mid(920, 460, "7", "xl", E); [[430, 510], [715, 840]].forEach(([a, b]) => add("path", { d: arrow(a, 400, b, 400, 14), fill: GREY }, E)); mid(257, 640, "raw data", "", E); mid(610, 640, "features", "red", E); mid(920, 640, "answer", "", E); const eb = [[257, 1], [610, 0.8]].map(([x, v]) => [add("rect", { x: x - 90, width: 180, fill: GOLD }, E), v]); const el = mid(560, 980, "what each knows about the answer", "shade", E);
+const Z = add("g", {}); add("circle", { cx: 300, cy: 380, r: 150, fill: GOLD }, Z); add("circle", { cx: 300, cy: 380, r: 122, fill: "none", stroke: PAPER, "stroke-width": 7 }, Z); mid(300, 422, "H", "xl bare", Z); add("path", { d: arrow(490, 380, 640, 380, 16), fill: GREY }, Z); add("rect", { x: 680, y: 220, width: 270, height: 320, fill: "#fffdf7", stroke: INK, "stroke-width": 6 }, Z); mid(815, 410, "heads", "lg bare", Z); const zb = add("rect", { x: 120, y: 700, height: 130, fill: GOLD }, Z), zl = mid(560, 785, "all of it shared", "bare", Z);
+lesson((t) => {
+  set(A, { o: show(0.1, "overlap-0.3") }); set(full, { width: 880 * go(0.4, 1) }); set(told, { o: go("less:less", 0.8) }); rowsW.forEach(({ g, ds }, q) => { set(g, { o: go(q ? "sky:clear" : "sky:cloudy") }); ds.forEach((e, i) => set(e, { o: go(`${q ? "sky:clear" : "sky:cloudy"}+${0.2 + i * 0.15}`) })); });
+  set(B, { o: show("overlap-0.2", "bend-0.3") }); const K = 460, ap = go("indep:other", 1.1), x1 = 143 - 20 * ap, x2 = 143 + 0.811 * K + (0.189 * K - 20) * ap + 10 * ap; set(sk, { x: x1, width: K * go("overlap:one", 0.6) }); set(rn, { x: x2, width: K * go("overlap:other", 0.6) }); set(s1, { x: x1 + 180, o: go("overlap:one") }); set(s2, { x: x2 + 280, o: go("overlap:other") }); const w = Math.max(0, x1 + K - x2); set(ov, { x: x2, width: w, o: go("overlap:mutual") }); set(s3, { x: x2 + w / 2, o: go("overlap:overlap") * (1 - ap) });
+  const bo = show("both", "indep"); set(ar, { d: arrow(300, 730, 300 + 480 * go("both:both", 0.9), 730, 16), o: bo }); set(ar2, { d: arrow(820, 810, 820 - 480 * go("both:tells", 0.9), 810, 16), o: bo });
+  set(C, { o: show("bend-0.2", "chain-0.3") }); pts.forEach((e, i) => set(e, { o: go(0) * go(`bend+${(i * 0.04).toFixed(2)}`, 0.3) })); set(fl0, { o: go("bend:correlation#2") }); const xx = -0.8 + 1.5 * go("bend:tells", 1.6); set(probe, { d: `M${P.X(xx)} ${P.Y(0)}V${P.Y(xx * xx)}H${P.X(0)}`, o: go("bend:x") }); set(pd, { cx: P.X(xx), cy: P.Y(xx * xx), o: go("bend:x") });
+  set(D, { o: show("chain-0.2", "ml-0.3") }); ppl.forEach(({ g, v, r, n }, i) => { set(g, { o: go(`chain+${i * 0.3}`) }); const h = 450 * v * go(["chain:person", "drop:half", "drop:third", "drop:fifth"][i], 0.7); set(r, { y: 920 - h, height: h }); set(n, { y: 920 - h - 22, o: h > 40 ? 1 : 0 }); }); set(trend, { "stroke-dashoffset": 900 * (1 - go("dpi:lose", 1)), o: 0 });
+  set(E, { o: show("ml-0.2", "quiz-0.4") }); eb.forEach(([e, v], i) => { const h = 210 * v * go(i ? "ml:features+0.5" : "ml:never", 0.8); set(e, { y: 910 - h, height: h }); }); set(el, { o: go("ml:never") });
+  set(Z, { o: go("quiz", 0.4) }); set(zb, { width: 880 * go("answer:one", 0.9) }); set(zl, { o: go("answer:everything") });
+});
+</script>
+</body>
+</html>
