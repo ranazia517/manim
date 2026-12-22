@@ -1,7 +1,7 @@
 """Module M, Memory: words and pictures of its four lessons."""
 from kit2 import *
 
-TA, TB, WA, WB = 100, 10, "x", "x"  # our test, in seconds
+TA, TB, WA, WB = 50, 6, "fifty", "six"  # our test, in seconds
 CL = "Anthropic, models overview and pricing, seen 22 December 2026: https://platform.claude.com/docs/en/about-claude/models/overview"
 GE = "Google, Gemini API, long context, seen 22 December 2026: https://ai.google.dev/gemini-api/docs/long-context"
 OA = "OpenAI, models, seen 22 December 2026: https://developers.openai.com/api/docs/models"
@@ -67,7 +67,7 @@ script("M3-why-it-forgets", title="Why it forgets, and memory features", yt="Why
 script("M4-the-cache", title="The cache that saves time", yt="KV Cache and Prompt Caching, Simply | ABC of LLMs M4",
  about="A model writes one token at a time, and each new token looks back at all the others. Doing that work again and again would be terribly slow. The cache keeps it. See the difference in a real test, and why the same idea makes long chats cheaper.",
  learn=["What work is repeated for every token", "What the KV cache keeps", "How much time it saved in a real test", "What prompt caching does to the price"],
- refs=["Our own test: GPT-2 Large, 100 new tokens after a text of 100, with and without the cache: https://huggingface.co/openai-community/gpt2-large", "Anthropic, prompt caching, seen 22 December 2026: https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+ refs=["Our own test: GPT-2, one processor core, 100 new tokens after a text of 100, with and without the cache (about 50 and 6 seconds of computing): https://huggingface.co/openai-community/gpt2", "Anthropic, prompt caching, seen 22 December 2026: https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
        "Google, Gemini API pricing, seen 22 December 2026: https://ai.google.dev/gemini-api/docs/pricing", OA, DS],
  tags=["KV cache", "prompt caching", "LLM inference", "AI cost"],
  lines=[
@@ -76,7 +76,7 @@ script("M4-the-cache", title="The cache that saves time", yt="KV Cache and Promp
  ("count", "Say it reads a hundred tokens and writes a hundred more. Then it would process almost fifteen thousand tokens. For an answer of a hundred.", 1.1, "So much work"),
  ("keep", "But the old tokens have not changed. So their results have not changed. The trick is to keep them. For each token, the model saves two small lists, called the key and the value.", 1.2, "Keep the results"),
  ("name", "This store is the K V cache. Now each new token is processed only once, and it looks up the rest.", 1, "The KV cache"),
- ("test", "@T@", 1.2, "Our test"),
+ ("test", "We tried it with a small model, GPT-2, on one computer core. It wrote a hundred new tokens. Without the cache, it took about fifty seconds. With the cache, about six.", 1.2, "Our test"),
  ("room", "There is a price. The store takes memory, and it grows with every token. That is one reason why very long texts are expensive.", 1.1),
  ("prompt", "The same idea works between questions. If many questions begin with the same long text, the service can keep that work. This is prompt caching.", 1.1, "Prompt caching"),
  ("price", "In December twenty twenty six, Anthropic, Google, OpenAI and DeepSeek all charge much less for text that is already in the cache. Often a tenth, or even less.", 1.1),
@@ -150,10 +150,10 @@ page("M3-why-it-forgets", "Why it forgets, and memory features", "clear-0.3",
  [(400,"say","Which one stays out?")], [(640,"say red","the password","answer")],
  "The model forgets. The app takes notes.", "M4 The cache that saves time", KIT2 + r"""
 const chat = (p, x, y, w, s, c, cls = "on") => { const g = G(p); box(x, y, w, 100, c, g, { rx: 30 }); T(x + 36, y + 67, s, cls, g, "start"); return g; }, day = (p, x, s) => { const g = G(p); T(x, 110, s, "lg", g); sheet(x - 220, 150, 440, 700, g); return g; };
-const A = G(), a1 = day(A, 325, "Monday"), a2 = day(A, 800, "Tuesday"); const am = put(cat(a1), 325, 700, 0.01), ac = [[a1, 125, 200, 380, "My dog is Momo.", BLUE, "sm on"], [a1, 125, 330, 300, "Hello, Momo!", SOFT, "sm bare"], [a2, 600, 200, 390, "What is my dog called?", BLUE, "sm on"], [a2, 600, 330, 330, "I do not know.", SOFT, "sm bare"]].map(([p, x, y, w, s, c, k]) => chat(p, x, y, w, s, c, k));
+const A = G(), a1 = day(A, 325, "Monday"), a2 = day(A, 800, "Tuesday"); const am = put(cat(a1), 325, 700, 0.01), ac = [[a1, 125, 200, 380, "My dog is Momo.", BLUE, "sm on"], [a1, 125, 330, 300, "Hello, Momo!", SOFT, "sm bare"], [a2, 600, 200, 390, "My dog’s name?", BLUE, "sm on"], [a2, 600, 330, 330, "I do not know.", SOFT, "sm bare"]].map(([p, x, y, w, s, c, k]) => chat(p, x, y, w, s, c, k));
 const dog = (p) => { const g = G(p); add("path", { d: "M-80 -40Q-120 -70 -110 20Q-104 60 -70 40ZM80 -40Q120 -70 110 20Q104 60 70 40Z", fill: "#805600" }, g); add("ellipse", { cx: 0, cy: 0, rx: 82, ry: 88, fill: "#d9a066" }, g); dot(-30, -15, 11, INK, g); dot(30, -15, 11, INK, g); add("ellipse", { cx: 0, cy: 28, rx: 20, ry: 14, fill: INK }, g); ln("M0 40V54Q-16 70 -30 58M0 54Q16 70 30 58", INK, 7, g); return g; }; op(am, 0); const dg = put(dog(a1), 325, 640, 1.2), dq = T(800, 670, "?", "xl red", a2);
-const B = G(), bb = put(bot(B), 300, 380, 1.6), bn = Array.from({ length: 12 }, (_, i) => { const [x, y] = cell(i, 4, 170, 640, 88, 62); return T(x, y, ["0.31", "−1.2", "0.08", "2.4", "−0.7", "1.1", "0.52", "−0.3", "0.9", "−2.1", "0.17", "0.6"][i], "sm q", B); }), bl = put(padlock(B), 300, 890, 0.9), bd = G(B); box(600, 720, 410, 34, "#805600", bd, { rx: 8 }); box(640, 754, 28, 170, "#805600", bd); box(942, 754, 28, 170, "#805600", bd); const bp = [0, 1, 2].map((i) => put(doc(130, 170, B, ["#cfe0ea", CREAM, "#cfe0ea"][i]), 690 + i * 115, 620, 1, [-7, 3, 8][i])), be = T(805, 640, "empty", "lg q", B);
-const NB = (p) => { const g = G(p); box(-220, -290, 440, 580, "#805600", g, { rx: 24 }); box(-190, -265, 395, 530, "#f4e3b8", g, { rx: 12 }); ln("M-205 -210H-165M-205 -130H-165M-205 -50H-165M-205 30H-165M-205 110H-165M-205 190H-165", INK, 11, g); T(20, -190, "notebook", "bare", g); return g; }, NL = ["Has a dog", "called Momo.", "Likes short", "answers."];
+const B = G(), bb = put(bot(B), 300, 380, 1.6), bn = Array.from({ length: 12 }, (_, i) => { const [x, y] = cell(i, 4, 138, 640, 110, 62); return T(x, y, ["0.31", "−1.2", "0.08", "2.4", "−0.7", "1.1", "0.52", "−0.3", "0.9", "−2.1", "0.17", "0.6"][i], "sm q", B); }), bl = put(padlock(B), 300, 890, 0.9), bd = G(B); box(600, 720, 410, 34, "#805600", bd, { rx: 8 }); box(640, 754, 28, 170, "#805600", bd); box(942, 754, 28, 170, "#805600", bd); const bp = [0, 1, 2].map((i) => put(doc(130, 170, B, ["#cfe0ea", CREAM, "#cfe0ea"][i]), 690 + i * 115, 620, 1, [-7, 3, 8][i])), be = T(805, 640, "empty", "lg q", B);
+const NB = (p) => { const g = G(p); box(-220, -290, 440, 580, "#805600", g, { rx: 24 }); box(-190, -265, 395, 530, "#f4e3b8", g, { rx: 12 }); ln("M-215 -210H-183M-215 -130H-183M-215 -50H-183M-215 30H-183M-215 110H-183M-215 190H-183", INK, 11, g); T(20, -190, "notebook", "bare", g); return g; }, NL = ["Has a dog", "called Momo.", "Likes short", "answers."];
 const C = G(), cc = [chat(C, 110, 190, 390, "My dog is Momo.", BLUE, "sm on"), chat(C, 110, 320, 320, "Hello, Momo!", SOFT, "sm bare")], cn = put(NB(C), 790, 470), ct = para(630, 370, NL, "bare", C, "start", 80), cq = put(G(C), 0, 0); box(-11, -150, 22, 150, GOLD, cq); add("path", { d: "M-11 0H11L0 32Z", fill: INK }, cq); const cwho = put(tag("the app", INK, C, "on", 90), 290, 640), cb = T(560, 540, "", "", C);
 const D = G(); box(110, 760, 900, 40, "#805600", D, { rx: 8 }); box(160, 800, 32, 170, "#805600", D); box(928, 800, 32, 170, "#805600", D); const db = put(bot(D), 330, 470, 1.5), dn = G(D); sheet(-190, -110, 380, 220, dn, "#f4e3b8"); T(0, -20, "Has a dog", "bare", dn); T(0, 55, "called Momo.", "bare", dn); const dh = G(D); bubble(450, 130, 560, 140, dh, "l"); T(730, 222, "How is Momo today?", "bare", dh);
 const E = G(), en = put(NB(E), 380, 480), et = para(220, 380, NL, "bare", E, "start", 80), ea = [["read", BLUE], ["change", "#805600"], ["delete", RED]].map(([s, c], i) => put(tile(280, 130, s, c, E, "lg on"), 840, 290 + i * 190)), es = ln("M215 520H480M215 600H400", RED, 12, E);
@@ -176,7 +176,7 @@ lesson((t) => {
 # ---------------------------------------------------------------- M4
 page("M4-the-cache", "The cache that saves time", "again-0.3",
  d(330,"say","every token,<br>every time","again:every-0.3","keep-0.3") + d(560,"eq red","14,950","count:fifteen-0.4","keep-0.3") + d(680,"mid q","tokens to process,<br>for 100 new ones","count:fifteen-0.4","keep-0.3") + d(330,"say","keep the results","keep:trick-0.3","test-0.3") + d(450,"say red","KV cache","name:store-0.2","test-0.3")
- + d(300,"mid q","GPT-2 Large,<br>100 new tokens","test","room-0.3") + d(330,"say","the store takes room","room","prompt-0.3") + d(330,"say","prompt caching","prompt:this-0.3","quiz-0.4") + d(450,"mid q","seen 22 December 2026","price","quiz-0.4"),
+ + d(300,"mid q","GPT-2, one core,<br>100 new tokens","test","room-0.3") + d(330,"say","the store takes room","room","prompt-0.3") + d(330,"say","prompt caching","prompt:this-0.3","quiz-0.4") + d(450,"mid q","seen 22 December 2026","price","quiz-0.4"),
  [(400,"say","50 questions, one book."), (490,"say","What comes first?")], [(640,"eq red","the book","answer")],
  "Do the work once. Keep it. Look it up.", "N1 Mixture of experts", KIT2 + r"""
 const A = G(), ab = G(A); add("path", { d: "M560 300C460 230 280 230 150 280V800C280 750 460 750 560 820C660 750 840 750 970 800V280C840 230 660 230 560 300Z", fill: CREAM, stroke: INK, "stroke-width": 9, "stroke-linejoin": "round" }, ab); ln("M560 300V820", INK, 7, ab); const al = Array.from({ length: 14 }, (_, i) => { const L2 = i < 7, y = 350 + (i % 7) * 58; return ln(L2 ? `M210 ${y}H500` : `M620 ${y}H910`, GREY, 14, ab); }), rd = ln("", RED, 14, A), aw = T(560, 950, "", "lg", A);
