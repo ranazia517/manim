@@ -12,6 +12,8 @@ PLAN = json.loads((HOME / "plan.json").read_text())
 EYFS = "Department for Education, Early years foundation stage framework (England): https://www.gov.uk/government/publications/early-years-foundation-stage-framework--2"
 WHO = "World Health Organization, screen time under 5: https://www.who.int/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more"
 
+NC = "Department for Education, National curriculum in England, {0} programmes of study: https://www.gov.uk/government/publications/national-curriculum-in-england-{1}-programmes-of-study"
+
 
 def script(slug, title, yt, about, home, learn, lines, sounds=(), tags=(), refs=(), speed=0.76, slower=1.45):
     """lines: (id, words, pause after); pauses are stretched by `slower`, to give small children time. Words that start with "Pip:" are spoken by Pip.
@@ -20,6 +22,7 @@ def script(slug, title, yt, about, home, learn, lines, sounds=(), tags=(), refs=
     (here / "assets").mkdir(parents=True, exist_ok=True)
     k = next(i for i, p in enumerate(PLAN) if p["lesson"] == num)
     assert PLAN[k]["title"] == title, (PLAN[k]["title"], title)
+    sources = [EYFS, WHO] if int(num.split(".")[0]) < 6 else [NC.format("mathematics", "mathematics") if PLAN[k]["subject"] == "Math" else NC.format("science", "science")]
     out = []
     for i, (key, text, pause) in enumerate(lines):
         o = {"id": key, "text": text, "pause": round(pause * slower, 2)}
@@ -31,7 +34,7 @@ def script(slug, title, yt, about, home, learn, lines, sounds=(), tags=(), refs=
     out[0]["chapter"] = title
     o = {"title": f"{num} {title}", "voice": "af_heart", "speed": speed, "lead_in": 2.75, "tail": 1.4,
          "youtube": {"title": yt, "about": f"{about}\n\nFor grown-ups, away from the screen: {home}", "learn": learn,
-                     "references": [*refs, EYFS, WHO], "tags": list(tags), "next": f'{PLAN[k + 1]["lesson"]} {PLAN[k + 1]["title"]}'},
+                     "references": [*refs, *sources], "tags": list(tags), "next": f'{PLAN[k + 1]["lesson"]} {PLAN[k + 1]["title"]}'},
          "sounds": [["0.35", "jingle", 0.5], ["2.0", "whoosh", 0.5], *map(list, sounds)], "lines": out}
     (here / "script.json").write_text(json.dumps(o, indent=1, ensure_ascii=False) + "\n")
     if not (here / "index.html").exists():
@@ -54,6 +57,7 @@ def page(slug, js):
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <script src="assets/cues.js"></script>
 <script src="assets/lesson.js"></script>
+<script>window.AGE = {slug.split(".")[0]};</script>
 <script src="assets/kids.js"></script>
 <script src="assets/props.js"></script>
 <link rel="stylesheet" href="assets/lesson.css" />
@@ -68,7 +72,7 @@ def page(slug, js):
 <script>
 document.fonts.load('700 100px "Baloo 2"');
 const {{ $, at, go, line, show, track, set, add, clamp }} = L;
-const {{ C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film }} = K;
+const {{ C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash }} = K, {{ now }} = K;
 {{ // the lesson
 {js.strip()}
 }}
