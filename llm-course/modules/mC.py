@@ -1,0 +1,91 @@
+"""Module C, Your first conversations: words and pictures of its five lessons."""
+from kit import *
+
+script("C1-your-first-prompt", title="Your first prompt", yt="How to Write Your First AI Prompt (No Tricks Needed) | ABC of LLMs C1",
+ about="A prompt is just the message you send. You do not need code words. You need to say what you want, what you have, and what the limits are. We turn a two-word question into one that gets dinner on the table.",
+ learn=["What a prompt is", "Why a vague question gets a vague answer", "Three things to say: what you want, what you have, your limits", "Why everyday words are enough"],
+ refs=["OpenAI, Prompt engineering guide: https://platform.openai.com/docs/guides/prompt-engineering", "Anthropic, Prompt engineering overview: https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview", "Google, Gemini prompting strategies: https://ai.google.dev/gemini-api/docs/prompting-strategies", "The answers shown in this lesson are examples written for the video."],
+ tags=["how to use ChatGPT", "first prompt", "prompt for beginners", "AI for beginners"],
+ lines=[
+ ("open", "Open any chatbot, and you see an empty box. The message you write there is called a prompt.", .8, "The empty box"),
+ ("vague", "Let's try one. Dinner ideas. You send it, and back comes a list that could be for anybody.", .9),
+ ("why", "That is no surprise. The model cannot see your kitchen. It only knows the words you give it.", .9, "What to say"),
+ ("want", "So tell it three things. First, what you want. A dinner for four people.", .7),
+ ("have", "Second, what you have. Eggs, rice and tomatoes.", .7),
+ ("limit", "Third, your limits. Twenty minutes, and no oven.", .8),
+ ("good", "Now the answer fits. Fried rice with egg and tomato, ready in twenty minutes.", 1),
+ ("plain", "You need no code words. Write the way you would ask a helpful neighbor. Small spelling mistakes are fine too.", .9, "Everyday words"),
+ ("quiz", "Your turn. Someone writes, Help me with a birthday. What would you add?", 4.5, "Your turn"),
+ ("answer", "Maybe this. A party for a seven year old, ten children, indoors, on a small budget.", 1),
+ ("end", "Say what you want, what you have, and your limits.", 1)])
+
+script("C2-say-who-it-is-for", title="Say who it is for", yt="One Question, Three Very Different AI Answers | ABC of LLMs C2",
+ about="The same question can have many good answers. A child, a student and a busy friend each need a different one. Learn the four small words that change everything: goal, audience, length and tone.",
+ learn=["Why one question has many good answers", "How naming the reader changes the words", "How to set the length and the tone", "A sentence you can reuse"],
+ refs=["OpenAI, Prompt engineering guide: https://platform.openai.com/docs/guides/prompt-engineering", "NASA Space Place, Why is the sky blue?: https://spaceplace.nasa.gov/blue-sky/en/", "The answers shown in this lesson are examples written for the video."],
+ tags=["prompting", "audience", "tone", "AI writing", "how to prompt"],
+ lines=[
+ ("open", "Why is the sky blue? One question. But who is asking?", .8, "Who is asking?"),
+ ("child", "For a child of five, you might say, sunlight has all the colors, and the air throws the blue around the most.", .8),
+ ("student", "For a student before an exam, you would add scattering, and wavelength.", .8),
+ ("friend", "And a busy friend wants just one line. Air scatters blue light more than red.", .9),
+ ("same", "All three are right. The model can write any of them. It just needs to know who will read it.", .9, "Four things to say"),
+ ("four", "So say four things. The goal, the reader, the length, and the tone.", 1),
+ ("use", "Here is one. Write a thank-you note, to my old teacher, in four sentences, warm but not silly.", 1.2),
+ ("change", "Now change one word. Make it funny, and you get a new note. Everything else stays.", .9),
+ ("quiz", "Your turn. Write that I am sick today. Which of the four matters most here?", 4.5, "Your turn"),
+ ("answer", "The reader. A note to your boss and a note to your best friend sound very different.", 1),
+ ("end", "Tell it who will read it.", 1)])
+
+script("C3-ask-again", title="Ask again", yt="Stop Rewriting Your Prompt. Just Ask Again. | ABC of LLMs C3",
+ about="The first answer is a first draft. You can say what is wrong, ask for less, ask for more, and shape it step by step. And you will learn the moment when it is better to start a new chat.",
+ learn=["Why the first answer is only a draft", "How to correct a chatbot in a few words", "Why very long chats can go wrong", "When to start a new chat"],
+ refs=["Laban et al., LLMs Get Lost In Multi-Turn Conversation (2025): https://arxiv.org/abs/2505.06120", "Liu et al., Lost in the Middle: How Language Models Use Long Contexts (2023): https://arxiv.org/abs/2307.03172", "The answers shown in this lesson are examples written for the video."],
+ tags=["follow-up questions", "chat with AI", "new chat", "how to use AI"],
+ lines=[
+ ("open", "You asked, and the answer is almost right. Do not start over. Just reply.", .8, "The first draft"),
+ ("plan", "Say you asked for a day out with your grandmother. Back comes a museum, a tower and a long walk.", .9),
+ ("less", "You write, less walking please. The long walk becomes a boat ride.", .9, "Shape it"),
+ ("more", "You write, add a place for lunch. Now there is a table by the river.", .9),
+ ("wrong", "And if something is wrong, say so. The museum is closed on Mondays. It should fix the plan.", .9),
+ ("how", "Each message builds on the ones before, because the whole chat is read again every time.", .9),
+ ("long", "That is also the catch. In a very long chat, old wishes and old mistakes stay in the pile, and they can confuse the model.", 1, "When to start fresh"),
+ ("fresh", "So for a new topic, open a new chat. Bring only what matters.", .9),
+ ("quiz", "Your turn. You have planned the day out. Now you need a letter for a job. Same chat, or a new one?", 4.5, "Your turn"),
+ ("answer", "A new one. The job letter does not need the boat ride.", 1),
+ ("end", "The first answer is a draft. Reply, fix, and start fresh.", 1)])
+
+script("C4-speak-show-and-share", title="Speak, show and share", yt="Talk to AI, Show It a Photo, Give It a File | ABC of LLMs C4",
+ about="You do not have to type. Many chatbots can listen, look at a photo and read a file. See what that is good for, from a plant with sick leaves to a letter of thirty pages, and what to cover up before you share.",
+ learn=["How to talk instead of type", "What a photo can do that words cannot", "How to ask about a long file", "What to check, and what to cover first"],
+ refs=["OpenAI Help Center, ChatGPT voice and image features: https://help.openai.com/", "Google, Gemini Apps Help: https://support.google.com/gemini/", "Anthropic, Claude Help Center: https://support.claude.com/", "The answers shown in this lesson are examples written for the video. What each app can do changes often, so check its help pages."],
+ tags=["ChatGPT voice", "AI photo", "upload PDF to AI", "multimodal AI"],
+ lines=[
+ ("open", "Typing is not the only way in. Many chatbots can also listen, look and read.", .8, "Three more ways in"),
+ ("speak", "Press the microphone, and just talk. That helps small children, tired eyes, and hands that are busy cooking.", .9),
+ ("show", "Or take a photo. Here is my plant. What are these brown spots? That is hard to put into words, and easy to show.", 1),
+ ("menu", "The same trick reads a menu in another language, or a strange button on a washing machine.", .9),
+ ("file", "And you can share a file. Thirty pages, and you ask, what do I have to do, and by when?", .9, "Share a file"),
+ ("three", "Out come three lines, and the page where each one stands. Now you can look for yourself.", 1),
+ ("care", "Two warnings. It can misread a blurry photo. And it sees everything you share, so cover names and numbers first.", 1, "Two warnings"),
+ ("quiz", "Your turn. Your heater shows a blinking code that you do not know. What is the fastest way to ask?", 4.5, "Your turn"),
+ ("answer", "Take a photo of the display, and ask what the code means. Then check it in the manual.", 1),
+ ("end", "Speak it, show it, or share it. Then check it.", 1)])
+
+script("C5-check-the-answer", title="Check the answer", yt="3 Quick Ways to Check an AI Answer | ABC of LLMs C5",
+ about="A chatbot sounds just as sure when it is wrong. You do not need to check everything, but you do need to know how. Here are three quick tests, and one rule for the things that really matter.",
+ learn=["Why a confident voice proves nothing", "Test 1: open the source", "Test 2: look in a second place", "Test 3: try it yourself", "When to ask a person instead"],
+ refs=["Stanford History Education Group, Civic Online Reasoning, on reading sideways: https://cor.inquirygroup.org/", "Wineburg and McGrew, Lateral Reading (2019): https://doi.org/10.1177/016146811912101102", "The answers shown in this lesson are examples written for the video."],
+ tags=["fact checking", "AI mistakes", "is ChatGPT right", "verify AI answers"],
+ lines=[
+ ("open", "One of these two answers is wrong. Can you hear which one?", .8, "Which one is wrong?"),
+ ("same", "The heart of an adult beats about seventy times a minute. Or, about twenty times a minute. Both sound just as sure.", 1.2),
+ ("so", "It is the second one that is wrong. The voice does not tell you. So here are three quick tests.", .9),
+ ("source", "One. Ask, where is this from? Then open the page, and see if it really says that.", .9, "Three quick tests"),
+ ("second", "Two. Look in a second place. A school book, an official page, someone who knows.", .9),
+ ("self", "Three. Try it yourself. Put two fingers on your wrist, and count for thirty seconds. Then double it.", 1.2),
+ ("small", "You do not have to check a joke, or a story. Check what you will act on.", .9, "What to check"),
+ ("big", "And for your health, your money, or the law, ask a person who is trained for it.", 1),
+ ("quiz", "Your turn. The chatbot says your train leaves at nine forty. How do you check?", 4.5, "Your turn"),
+ ("answer", "Open the railway's own page. It is the second place, and it is up to date.", 1),
+ ("end", "Open the source. Look twice. Try it yourself.", 1)])
