@@ -43,7 +43,12 @@ def script(slug, title, yt, about, home, learn, lines, sounds=(), tags=(), refs=
 
 def page(slug, js):
     here = HOME / "lessons" / slug
-    title = next(p["title"] for p in PLAN if p["lesson"] == slug.split("-")[0])
+    lesson = next(p for p in PLAN if p["lesson"] == slug.split("-")[0])
+    title = lesson["title"]
+    paper = int(slug.split(".")[0]) >= 9
+    kid = '"EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums' if paper else '"Baloo 2", sans-serif; font-weight: 700'
+    load = '500 100px "EB Garamond"' if paper else '700 100px "Baloo 2"'
+    baloo = "" if paper else '\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />'
     cues = here / "assets/cues.js"
     total = float(re.search(r"TOTAL = ([\d.]+)", cues.read_text())[1]) if cues.exists() else 1
     for f in ("kids.js", "props.js"):
@@ -57,12 +62,11 @@ def page(slug, js):
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <script src="assets/cues.js"></script>
 <script src="assets/lesson.js"></script>
-<script>window.AGE = {slug.split(".")[0]};</script>
+<script>window.AGE = {slug.split(".")[0]};{f' window.SUBJECT = "{lesson["subject"]}";' if paper else ""}</script>
 <script src="assets/kids.js"></script>
 <script src="assets/props.js"></script>
-<link rel="stylesheet" href="assets/lesson.css" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
-<style>#art text.kid {{ font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }}</style>
+<link rel="stylesheet" href="assets/lesson.css" />{baloo}
+<style>#art text.kid {{ font-family: {kid}; stroke: none; }}</style>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{total}" data-width="1920" data-height="1080">
@@ -70,7 +74,7 @@ def page(slug, js):
   <audio id="voice" class="clip" data-start="0" data-duration="{total - 1.4:.2f}" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
 </div>
 <script>
-document.fonts.load('700 100px "Baloo 2"');
+document.fonts.load('{load}');
 const {{ $, at, go, line, show, track, set, add, clamp }} = L;
 const {{ C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash }} = K, {{ now }} = K;
 {{ // the lesson

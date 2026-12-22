@@ -4,7 +4,7 @@
 (() => {
   const { at, go, line, show, track, set, add, clamp } = window.L;
   const C = { red: "#d8432a", blue: "#2467b3", gold: "#f0b429", ink: "#2b2a33", green: "#5da34b", leaf: "#3f8f4a", sky: "#cfe8f2", grass: "#94c973", hill: "#b4d98f", wood: "#c98a3c", dark: "#8a5a33", cream: "#fff8e8", pink: "#f3a6a0", white: "#ffffff", grey: "#9aa3ad" };
-  const BOOK = (window.AGE || 5) >= 6, UP = BOOK ? 30 : 0; // ages 6 to 8: a storybook look, and children with longer legs and smaller heads
+  const AGE = window.AGE || 5, PAPER = AGE >= 9, BOOK = AGE >= 6, UP = PAPER ? 46 : BOOK ? 30 : 0; if (PAPER) Object.assign(C, { red: "#c8381a", blue: "#1f5fa8", gold: "#e2a413", ink: "#22252b", leaf: "#3a7d44", cream: "#fbf7ee" }); // ages 6 to 8: a storybook look, and children with longer legs and smaller heads
   let T = 0; // the time of the frame being drawn
   const G = (p = "art") => add("g", {}, p);
   const put = (e, x, y, s = 1, a = 0, sy) => { e.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a.toFixed(2)}) scale(${s.toFixed(4)} ${(sy ?? s).toFixed(4)})`); return e; };
@@ -72,7 +72,7 @@
       put(body, 0, breathe * 0.4);
       const L = lh ? [lh[0], lh[1] + UP] : [-66 - 3 * breathe * 0.4 - step * 10, -84], R = rh ? [rh[0], rh[1] + UP] : [66 + 3 * breathe * 0.4 - step * 10, -84];
       [L, R].forEach(([hx, hy], i) => { const sx = i ? 33 : -33, sy = -136, d = Math.hypot(hx - sx, hy - sy), b = Math.max(0, 74 - d) * 0.55, o = i ? 1 : -1, mx = (sx + hx) / 2 + o * b, my = (sy + hy) / 2 + b * 0.7; set(arms[i].a, { d: `M${sx} ${sy}Q${mx} ${my} ${hx} ${hy}` }); set(arms[i].b, { cx: hx, cy: hy }); });
-      const hs = UP && !mum ? 0.9 : 1; put(head, 0, -204 - 10 * hs + breathe, hs, tilt + 1.6 * Math.sin(T * 1.1 + seed)); if (tail) put(tail, 0, breathe - 214 * (1 - hs), hs, 0);
+      const hs = UP && !mum ? (PAPER ? 0.8 : 0.9) : 1; put(head, 0, -204 - 10 * hs + breathe, hs, tilt + 1.6 * Math.sin(T * 1.1 + seed)); if (tail) put(tail, 0, breathe - 214 * (1 - hs), hs, 0);
       put(face, look[0] * 13, look[1] * 9);
       const shut = (T + seed * 2) % 3.9 > 3.76 || mood === "shut" ? 0.12 : 1; eyes.forEach((e) => put(e, e.x, 0, 1, 0, shut));
       const oh = mood === "oh" || mood === "open"; brows.forEach((b) => put(b, 0, mood === "oh" ? -8 : mood === "sad" ? 2 : 0));
@@ -130,7 +130,16 @@
   const scenes = (list) => { const i = Math.max(0, list.findLastIndex(([, r]) => T >= (r === undefined ? -1 : at(r)))); list.forEach(([g]) => op(g, g === list[i][0] ? 1 : 0)); return i; };
 
   // The opening card and the goodbye, the same in every lesson.
+  // Ages 9 and up: cream squared paper, and a title page in book type. Noor and Sami only open and close the lesson.
+  const squares = (g, step = 120) => { let d = ""; for (let x = step / 2; x < 1920; x += step) d += `M${x} 0V1080`; for (let y = step / 2; y < 1080; y += step) d += `M0 ${y}H1920`; return ln(d, "#e6dfcf", 3, g); };
+  const paperFilm = (name, draw) => {
+    const card = G(); box(0, 0, 1920, 1080, "#f4efe4", card, 0); squares(card); const w = name.length, z = w > 28 ? 80 : w > 23 ? 92 : w > 19 ? 112 : w > 15 ? 128 : w > 11 ? 150 : 190;
+    const t0 = say(150, 330, `Age ${AGE}  ·  ${window.SUBJECT || "Math"}`, 62, "#6b6860", card, { "text-anchor": "start" }), t1 = say(146, 500, name, z, C.ink, card, { "text-anchor": "start" }), rule = ln("M150 580H1050", C.red, 9, card, { pathLength: 1, "stroke-dasharray": 1 }), a = kid("noor", card), b = kid("sami", card); ln("M0 1010H1920", "#d9d1c0", 6, card);
+    window.L.lesson((t) => { T = t; bursts.forEach((g) => op(g, 0)); draw(t); const out = go(2.0, 0.55); op(card, out < 1 ? 1 : 0); put(card, 0, -1130 * out);
+      if (out < 1) { set(rule, { "stroke-dashoffset": 1 - go(0.4, 0.9) }); a.pose({ x: 1400, y: 960, s: 1.45, lh: wave(-1), mood: "open" }); b.pose({ x: 1700, y: 960, s: 1.45, rh: wave(1), mood: "open" }); } });
+  };
   const film = (name, draw) => {
+    if (PAPER) return paperFilm(name, draw);
     const card = G(), pane = box(0, 0, 1920, 1080, BOOK ? "#e9d3a6" : "#ffd88a", card, 0), spots = Array.from({ length: 26 }, (_, i) => dot((i * 397) % 1920, (i * 251) % 1080, 26 + ((i * 13) % 30), (BOOK ? ["#e2c68f", "#f1e0bb"] : ["#ffcb66", "#ffe3a8"])[i % 2], card));
     if (BOOK) { box(70, 60, 1780, 960, C.cream, card, 36, { stroke: C.dark, "stroke-width": 10 }); box(100, 90, 1720, 900, "none", card, 22, { stroke: C.gold, "stroke-width": 7 }); for (const [x, y] of [[100, 90], [1820, 90], [100, 990], [1820, 990]]) { dot(x, y, 34, C.gold, card); dot(x, y, 18, C.cream, card); } wash(card, [[960, 860, 760, 130, "#94c973", 0.7]]); }
     const t1 = say(960, 330, name, name.length > 30 ? 92 : name.length > 25 ? 108 : name.length > 22 ? 128 : 150, C.ink, card), a = kid("noor", card), b = kid("sami", card), c = pip(card), last = () => window.TOTAL;
@@ -142,10 +151,10 @@
   };
   // A few friends who stay where they are: crew(p, { noor: [x, y, size], pip: [...] }), then go({ noor: { mood: ... } }) in every frame.
   // They look at the middle, Pip's beak moves when Pip speaks, and all of them wave at "Bye-bye".
-  const last = Object.keys(window.CUES || {}).at(-1), BYE = `${last}:bye-bye`, chat = Object.keys(window.CUES || {}).filter((k) => /^pip\d*$|^pd$|^rem$/.test(k));
+  const last = Object.keys(window.CUES || {}).at(-1), BYE = PAPER ? `${last}` : `${last}:bye-bye`, chat = Object.keys(window.CUES || {}).filter((k) => /^pip\d*$|^pd$|^rem$/.test(k));
   const crew = (p, who) => { const e = Object.entries(who).map(([k, v]) => [k, v, k === "pip" ? pip(p) : kid(k, p)]), g = { bye: BYE };
     g.go = (more = {}) => { const b = T >= at(BYE) - 0.15; e.forEach(([k, [x, y, s = 1.5], d], i) => { const m = more[k] || {}, X = m.x ?? x, side = X < 960 ? 1 : -1; if (m.hide) return op(d, 0); op(d, 1);
       d.pose(k === "pip" ? { x, y, s, look: [side * 0.6, -0.2], talk: chat.some((c) => during(c)), ...m, ...(b ? { up: hop(BYE, 90), flap: 1 } : {}) } : { x, y, s, look: [side * 0.7, -0.15], ...m, ...(b ? { mood: "open", lh: side < 0 ? wave(-1) : undefined, rh: side > 0 ? wave(1) : undefined } : {}) }); }); };
     e.forEach(([k, , d]) => { g[k] = d; }); return g; };
-  window.K = { crew, wash, BOOK, C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow: window.L.arrow, claps, badge, counter, stars, ring, trip, scenes, film, now: () => T };
+  window.K = { squares, PAPER, crew, wash, BOOK, C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow: window.L.arrow, claps, badge, counter, stars, ring, trip, scenes, film, now: () => T };
 })();
