@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>13.2 Feature maps and basis functions</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="77.26" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="no-0.3">13.2</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="no-0.3">Feature maps and basis functions</div>
+    <div class="say" style="top: 330px;" data-in="no" data-out="lift-0.3">one number:<br>no cut works</div>
+    <div class="eq" style="top: 330px;" data-in="lift:square" data-out="bumps-0.3"><i>x</i> → (<i>x</i>, <span class='red'><i>x</i>²</span>)</div>
+    <div class="say" style="top: 470px;" data-in="cut:straight" data-out="bumps-0.3">one straight cut works</div>
+    <div class="say" style="top: 700px;" data-in="name:feature" data-out="bumps-0.3"><span class='shade'>feature map</span></div>
+    <div class="say" style="top: 330px;" data-in="bumps:weight" data-out="many-0.3">curve = weights × bumps</div>
+    <div class="say" style="top: 600px;" data-in="fit:plain" data-out="many-0.3">the weights still come in straight</div>
+    <div class="say" style="top: 330px;" data-in="many:hits" data-out="nn-0.3">one bump per point: hits all, learns nothing</div>
+    <div class="say" style="top: 330px;" data-in="nn:learns" data-out="quiz-0.4">a neural network learns its features</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">the features are <i>x</i> and <i>x</i>².<br>For <i>x</i> = −3?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='red'>(−3, 9)</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Bend the inputs, and the model can stay straight</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 13.3 Bayesian linear regression</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="75.76" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+
+const A = grp(), P = plane({ x: [-4.6, 4.6], y: [-1.6, 17.5], step: [0, 0], box: [95, 75, 930, 880], parent: A }), fine = box(95, P.Y(2.5), 930, P.Y(-1.6) - P.Y(2.5), BLUE, A, { "fill-opacity": 0.12 }); base(95, 1025, P.Y(0), A); T(130, P.Y(0) + 72, "cold", "q", A, "start"); T(990, P.Y(0) + 72, "hot", "q", A, "end"); const par = ln("", PALE, 8, A), cutv = ln("", INK, 9, A, { "stroke-dasharray": "4 18" }), cuth = ln("", INK, 10, A), ys = T(560, 130, "distance from the middle, squared", "q", A), rooms = Array.from({ length: 9 }, (_, i) => add("circle", { cx: P.X(i - 4), fill: Math.abs(i - 4) < 1.5 ? BLUE : RED }, A)), qm = T(P.X(-3) + 44, P.Y(9) + 18, "?", "lg", A, "start");
+const B = grp(), Q = plane({ x: [0, 10], y: [-1, 6], step: [0, 0], box: [95, 90, 930, 860], parent: B }); base(95, 1025, Q.Y(0), B);
+const pts = [[0.6, 1.2], [1.8, 2.9], [3, 3.6], [4.2, 2.6], [5.3, 1.6], [6.5, 2.1], [7.7, 3.9], [8.8, 4.9], [9.5, 4.4]], cen = [0.5, 2.3, 4.1, 5.9, 7.7, 9.5], bmp = (x, c, w) => Math.exp(-0.5 * ((x - c) / w) ** 2);
+const solve = (M, v) => { const n = v.length, m = M.map((q, i) => [...q, v[i]]); for (let i = 0; i < n; i++) { for (let j = i + 1; j < n; j++) { const k = m[j][i] / m[i][i]; for (let c = i; c <= n; c++) m[j][c] -= k * m[i][c]; } } const x = Array(n).fill(0); for (let i = n - 1; i >= 0; i--) { let s = m[i][n]; for (let j = i + 1; j < n; j++) s -= m[i][j] * x[j]; x[i] = s / m[i][i]; } return x; };
+const W = 1.15, F = pts.map(([x]) => cen.map((c) => bmp(x, c, W))), w = solve(cen.map((_, i) => cen.map((_, j) => F.reduce((s, f) => s + f[i] * f[j], i === j ? 0.02 : 0))), cen.map((_, i) => F.reduce((s, f, k) => s + f[i] * pts[k][1], 0)));
+const hump = cen.map((_, i) => ln("", [BLUE, GOLD, "#7a7f8a"][i % 3], 7, B, { "stroke-opacity": 0.8 })), sum = ln("", RED, 13, B), spiky = ln("", RED, 11, B), pd = pts.map(([x, y]) => add("circle", { cx: Q.X(x), cy: Q.Y(y), fill: INK }, B));
+const N = grp(), xs = [560], hid = [250, 420, 590, 760], wires = hid.flatMap((y) => [ln(`M230 505L560 ${y}`, "#8b887f", 6, N), ln(`M560 ${y}L890 505`, "#8b887f", 6, N)]); add("circle", { cx: 230, cy: 505, r: 70, fill: BLUE }, N); T(230, 522, "x", "on", N); const hs = hid.map((y, i) => { const e = grp(N); add("circle", { cx: 560, cy: y, r: 74, fill: "#fffdf7", stroke: GOLD, "stroke-width": 9 }, e); return ln("", INK, 7, e); }); add("circle", { cx: 890, cy: 505, r: 70, fill: RED }, N); T(890, 522, "y", "on", N); T(560, 905, "learned features", "shade", N);
+lesson((t) => {
+  const quiz = t > at("quiz-0.4"); set(A, { o: show(0.1, "bumps-0.3") + go("quiz", 0.4) }); const k = go("lift:rise-0.4", 1.4), cx = track(-3.4, ["room:one", 1.2, -1.5], ["room:separate", 1, 1.5], ["no:wherever", 1.4, 3.4], ["no:cut", 1, -1.5]);
+  rooms.forEach((e, i) => { const v = i - 4; set(e, { cy: P.Y(v * v * k), r: (quiz && v === -3 ? 32 : 26) * go(0.4 + i * 0.12, 0.4), o: quiz && v !== -3 ? 0.35 : 1 }); }); set(par, { d: P.path((x) => x * x * k, -4.18, 4.18), o: go("lift:rise") }); set(cutv, { d: `M${P.X(cx)} ${P.Y(0) + 60}V${P.Y(5)}`, o: show("room:cut-0.3", "lift-0.2") }); const h = quiz ? 0 : go("cut:straight", 0.9); set(cuth, { d: h ? `M95 ${P.Y(2.5)}H${95 + 930 * h}` : "" }); set(fine, { o: quiz ? 0 : go("cut:below") }); set(ys, { o: quiz ? 0 : go("lift:distance") }); set(qm, { text: t > at("answer") ? "9" : "?", o: quiz ? go("quiz:minus") : 0 });
+  set(B, { o: show("bumps", "nn-0.3") }); const g1 = go("fit:turn-0.3", 1.6), m = go("many:narrow", 1.2), wt = w.map((v) => mix(1, v, g1)); hump.forEach((e, i) => set(e, { d: Q.path((x) => wt[i] * bmp(x, cen[i], W), 0, 10), o: go(`bumps:row+${i * 0.15}`) * (1 - m) })); set(sum, { d: Q.path((x) => wt.reduce((s, v, i) => s + v * bmp(x, cen[i], W), 0), 0, 10), o: go("bumps:add") * (1 - m) }); set(spiky, { d: Q.path((x) => pts.reduce((s, [c, y]) => s + y * bmp(x, c, 0.13), 0), 0, 10, 700), o: m }); pd.forEach((e, i) => set(e, { r: 20 * go(`fit+${i * 0.08}`, 0.3) }));
+  set(N, { o: show("nn", "quiz-0.4") }); const v = go("nn:learns", 1.6); hs.forEach((e, i) => { let q = ""; for (let j = 0; j <= 30; j++) { const x = -1 + j / 15, y = mix(0.15 * Math.sin(9 * x + i), [Math.tanh(3 * x), Math.exp(-6 * x * x), Math.max(0, x), Math.sin(4 * x)][i] * 0.9, v); q += `${j ? "L" : "M"}${(560 + 48 * x).toFixed(1)} ${(hid[i] + 6 - 34 * y).toFixed(1)}`; } set(e, { d: q }); });
+});
+</script>
+</body>
+</html>

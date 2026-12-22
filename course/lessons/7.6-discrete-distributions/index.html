@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>7.6 Discrete distributions</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="86.74" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="bern:bernoulli-0.6">7.6</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="bern:bernoulli-0.6">Discrete distributions</div>
+    <div class="say" style="top: 330px;" data-in="bern:bernoulli" data-out="bin-0.3"><span class='red'>Bernoulli</span>: one try</div>
+    <div class="say" style="top: 330px;" data-in="bin:binomial" data-out="geo-0.3"><span class='red'>binomial</span>: how many heads in 10 flips</div>
+    <div class="eq" style="top: 640px;" data-in="bias:bias" data-out="geo-0.3">chance of heads<br><span id='pp'>50%</span></div>
+    <div class="say" style="top: 330px;" data-in="geo:geometric" data-out="cat-0.3"><span class='red'>geometric</span>: how long until the first heads</div>
+    <div class="say" style="top: 330px;" data-in="cat:categorical" data-out="ml-0.3"><span class='red'>categorical</span>: one roll</div>
+    <div class="say" style="top: 560px;" data-in="cat:multinomial" data-out="ml-0.3"><span class='red'>multinomial</span>: the counts of many rolls</div>
+    <div class="say" style="top: 330px;" data-in="ml:categorical" data-out="poi-0.3">the next word: one categorical draw</div>
+    <div class="say" style="top: 330px;" data-in="poi:poisson" data-out="quiz-0.4"><span class='red'>Poisson</span>: how many arrive in one hour</div>
+    <div class="eq" style="top: 560px;" data-in="zero:five" data-out="quiz-0.4">none: 5%</div>
+    <div class="say" style="top: 700px;" data-in="limit:binomial" data-out="quiz-0.4">binomial with many rare tries</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">goals in a football match. Which one?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='red'>Poisson</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Learn the question each one answers</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 7.7 Continuous distributions</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="85.24" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const choose = (n, k) => { let c = 1; for (let i = 0; i < k; i++) c = (c * (n - i)) / (i + 1); return c; };
+
+const poisson = (k, m) => { let v = Math.exp(-m); for (let i = 1; i <= k; i++) v *= m / i; return v; }, binom = (k, n, p) => (k > n ? 0 : choose(n, k) * p ** k * (1 - p) ** (n - k));
+const A = grp(), ab = bars(2, 260, 340, 260, 850, BLUE, A); base(130, 1000, 853, A); T(390, 930, "tails", "", A); T(730, 930, "heads", "", A); const coin = add("ellipse", { cx: 560, cy: 170, ry: 80, fill: GOLD, stroke: INK, "stroke-width": 7 }, A);
+const B = grp(), bb = bars(11, 110, 82, 66, 850, BLUE, B); base(95, 1025, 853, B); for (let i = 0; i <= 10; i++) T(143 + i * 82, 920, i, "sm q", B); const bq = T(553, 755 + 260 - 20, "number of heads", "q", B), q25 = T(143 + 5 * 82, 0, "25%", "red", B);
+const D = grp(), db = bars(8, 130, 110, 86, 850, BLUE, D); base(110, 1010, 853, D); const seq = Array.from({ length: 8 }, (_, i) => { T(173 + i * 110, 920, i + 1, "sm q", D); return T(173 + i * 110, 0, ["1/2", "1/4", "1/8", "1/16", "", "", "", ""][i], "sm", D); }); T(560, 995, "flips until the first heads", "q", D);
+const E = grp(), eb = bars(6, 150, 145, 110, 850, BLUE, E), rand = rng(11), rolls = Array.from({ length: 60 }, () => Math.floor(rand() * 6)), one = box(485, 110, 150, 150, "#fffdf7", E, { rx: 22, stroke: INK, "stroke-width": 7 }), face = T(560, 214, "", "lg", E); base(130, 1000, 853, E); for (let i = 0; i < 6; i++) T(205 + i * 145, 930, i + 1, "", E);
+const W = grp(); T(130, 200, "Once upon a …", "lg", W, "start"); const word = [["time", 0.82], ["midnight", 0.08], ["dream", 0.04], ["hill", 0.02], ["…", 0.04]].map(([w, p], i) => { const y = 340 + i * 130; T(350, y + 18, w, "", W, "end"); return [box(390, y - 38, 0, 76, i ? INK : RED, W), p]; });
+const F = grp(); ln("M130 170H1000", INK, 6, F); for (const [x, s] of [[130, "0 min"], [1000, "60 min"]]) { ln(`M${x} 150V190`, INK, 6, F); T(x, 245, s, "sm q", F); } const hits = [0.18, 0.44, 0.83].map((v) => add("circle", { cx: 130 + 870 * v, cy: 170, fill: RED }, F)), fb = bars(9, 130, 98, 78, 850, BLUE, F), fz = box(130, 0, 78, 0, RED, F); base(110, 1010, 853, F); for (let i = 0; i < 9; i++) T(169 + i * 98, 920, i, "sm q", F); T(560, 995, "emails in one hour", "q", F); const out = Array.from({ length: 9 }, (_, i) => box(130 + i * 98, 0, 78, 0, "none", F, { stroke: INK, "stroke-width": 6 })), nt = T(960, 360, "", "", F, "end");
+const H = grp(); ln("M130 540H1000", INK, 6, H); for (const [x, s] of [[130, "kick-off"], [1000, "90 min"]]) { ln(`M${x} 515V565`, INK, 6, H); T(x, 630, s, "sm q", H); } const goals = [0.13, 0.56, 0.71].map((v) => add("circle", { cx: 130 + 870 * v, cy: 540, fill: RED }, H));
+lesson((t) => {
+  set(A, { o: show(0.1, "bin-0.3") }); set(coin, { rx: 80 * Math.abs(Math.cos(Math.min(1, t / 2.2) * 5 * Math.PI)) + 1 }); const p1 = track(0.5, ["bern:number", 0.9, 0.7], ["bern:chance", 1, 0.5]), up = go("bern:heads", 0.8); ab(0, 550 * (1 - p1) * up * 1.2); ab(1, 550 * p1 * up * 1.2);
+  set(B, { o: show("bin", "geo-0.3") }); const p = track(0.5, ["bias:bias", 1.4, 0.8], ["bias:moves", 1.2, 0.3]); for (let k = 0; k <= 10; k++) bb(k, 2000 * binom(k, 10, p) * go(`bin:count+${k * 0.05}`, 0.6)); set(q25, { y: 850 - 2000 * 0.246 - 24, o: show("bin:four", "bias-0.3") }); $("pp").textContent = Math.round(100 * p) + "%";
+  set(D, { o: show("geo", "cat-0.3") }); for (let k = 0; k < 8; k++) { const m = k === 0 ? "geo:half" : k === 1 ? "geo:quarter" : `geo:each+${(k - 2) * 0.25}`, h = 1250 * 0.5 ** (k + 1) * go(m, 0.6); db(k, h); set(seq[k], { y: 850 - h - 20, o: go(m, 0.6) }); }
+  set(E, { o: show("cat", "ml-0.3") }); const n = 1 + Math.floor(59 * line("cat:roll#2", 3)); for (let i = 0; i < 6; i++) eb(i, t < at("cat:roll") ? 0 : 29 * rolls.slice(0, n).filter((v) => v === i).length); set(face, { text: t < at("cat:roll") ? "?" : rolls[n - 1] + 1 });
+  set(W, { o: show("ml", "poi-0.3") }); word.forEach(([e, q], i) => set(e, { width: 600 * q * go(`ml:draws+${i * 0.1}`, 0.7) }));
+  set(F, { o: show("poi", "quiz-0.4") }); hits.forEach((e, i) => set(e, { r: 24 * go(`poi:any+${i * 0.35}`, 0.3) })); for (let k = 0; k < 9; k++) fb(k, 2200 * poisson(k, 3) * go(`poi:many+${k * 0.06}`, 0.6)); const z = go("zero:five", 0.4), h0 = 2200 * poisson(0, 3); set(fz, { y: 850 - h0, height: h0, o: z });
+  const u = go("limit:many", 2.2), nn = Math.round(6 * Math.exp(u * Math.log(200 / 6))); out.forEach((e, k) => { const h = 2200 * binom(k, nn, 3 / nn); set(e, { y: 850 - h, height: h, o: go("limit:binomial") }); }); set(nt, { text: `${nn} tries`, o: go("limit:binomial") });
+  set(H, { o: go("quiz", 0.4) }); goals.forEach((e, i) => set(e, { r: 28 * go(`quiz:goals+${i * 0.4}`, 0.3) }));
+});
+</script>
+</body>
+</html>

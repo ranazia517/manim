@@ -1,0 +1,99 @@
+{
+ "title": "18.7 Build an autograd engine",
+ "voice": "af_heart",
+ "speed": 0.95,
+ "lead_in": 0.8,
+ "tail": 1.5,
+ "youtube": {
+  "title": "Build Your Own Autograd Engine in 30 Lines | ML Math 18.7",
+  "about": "Libraries such as PyTorch find gradients on their own. How? Each number remembers where it came from. This lesson builds a tiny engine that does the same: a value, two operations, and one walk backward.",
+  "learn": [
+   "Why a number should remember its parents",
+   "The local rule for plus and for times",
+   "Why gradients are added, not replaced",
+   "Finding the right order to go backward",
+   "How this grows into a real library"
+  ],
+  "references": [
+   "Andrej Karpathy, micrograd: https://github.com/karpathy/micrograd",
+   "Baydin, Pearlmutter, Radul and Siskind, Automatic differentiation in machine learning: a survey: https://arxiv.org/abs/1502.05767",
+   "PyTorch, Autograd mechanics: https://docs.pytorch.org/docs/stable/notes/autograd.html"
+  ],
+  "tags": [
+   "autograd",
+   "automatic differentiation",
+   "micrograd",
+   "pytorch from scratch",
+   "computational graph"
+  ],
+  "next": "19.1 Vanishing and exploding gradients"
+ },
+ "lines": [
+  {
+   "id": "idea",
+   "text": "You will never do backpropagation by hand again. Let us build a machine that does it.",
+   "pause": 0.7,
+   "chapter": "The idea"
+  },
+  {
+   "id": "value",
+   "text": "The trick is a number that remembers. It holds its value, its gradient, and the numbers it was made from.",
+   "pause": 1
+  },
+  {
+   "id": "make",
+   "text": "So when you multiply two of them, the result knows its parents. Do some more math, and a graph grows by itself.",
+   "pause": 1.1
+  },
+  {
+   "id": "rule",
+   "text": "Each operation also stores its own small rule. A plus passes the gradient on. A times multiplies it by the other side.",
+   "pause": 1.1,
+   "chapter": "Small rules"
+  },
+  {
+   "id": "add",
+   "text": "Watch out for one thing. If a number is used twice, the blame comes from two sides. So add the gradients. Never overwrite them.",
+   "pause": 1.1,
+   "chapter": "Add, never overwrite"
+  },
+  {
+   "id": "order",
+   "text": "And the order matters. A number may pass its gradient on only when all of it has arrived. So sort the graph, and walk it from the end to the start.",
+   "pause": 1.2,
+   "chapter": "The right order"
+  },
+  {
+   "id": "run",
+   "text": "Start with a one at the end. Then each value calls its rule, one after the other. Now every number has its gradient.",
+   "pause": 1.2
+  },
+  {
+   "id": "train",
+   "text": "Put it in a loop. Compute, go backward, take a small step. And the loss goes down.",
+   "pause": 1.1,
+   "chapter": "It learns"
+  },
+  {
+   "id": "ml",
+   "text": "PyTorch does the same, with big arrays instead of single numbers, and many more operations.",
+   "pause": 0.9
+  },
+  {
+   "id": "quiz",
+   "text": "Your turn. Take a times a, and add a. With a equal to three, what is the gradient of a?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "answer",
+   "text": "Seven. Three from one side, three from the other, and one from the plus.",
+   "pause": 0.8
+  },
+  {
+   "id": "end",
+   "text": "Remember your parents, and pass the blame back.",
+   "pause": 1
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>13.3 Bayesian linear regression</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="79.03" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="one-0.3">13.3</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="one-0.3">Bayesian linear regression</div>
+    <div class="say" style="top: 330px;" data-in="one:measurement" data-out="two-0.3">one point: fewer lines are left</div>
+    <div class="say" style="top: 330px;" data-in="two:second" data-out="space-0.3">two points: the slope is held too</div>
+    <div class="say" style="top: 330px;" data-in="space:single" data-out="pred-0.3">one line = one point (start, slope)</div>
+    <div class="say" style="top: 590px;" data-in="gauss:gaussian" data-out="pred-0.3"><span class='shade'>a Gaussian</span>, before and after</div>
+    <div class="say" style="top: 330px;" data-in="pred:near" data-out="ridge-0.3">near the data: sure</div>
+    <div class="say" style="top: 440px;" data-in="pred:far" data-out="ridge-0.3">far away: <span class='red'>not sure</span></div>
+    <div class="say" style="top: 330px;" data-in="ridge:peak" data-out="ml-0.3">the peak: <span class='shade'>ridge regression</span></div>
+    <div class="say" style="top: 590px;" data-in="ridge:pulls" data-out="ml-0.3">pulled a little towards zero</div>
+    <div class="say" style="top: 400px;" data-in="ml:scarce" data-out="quiz-0.4">good for little data and costly mistakes</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">belief: 0, weight 1<br>data: 8, weight 3</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='op'><span style='border-bottom:5px solid;padding:0 14px'>1×0 + 3×8</span><span>4</span></span> = <span class='red'>6</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Keep all the lines, and weigh them</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 13.4 Logistic regression</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="77.53" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+
+const A = grp(), P = plane({ x: [-3, 5], y: [-4, 5], parent: A }), S = grp(), Q = plane({ x: [-3, 3], y: [-3, 3], parent: S }), D = [[0.6, 1.4], [2.6, 2.3]], beta = 1 / 0.45, n = gauss(rng(21)), zs = Array.from({ length: 30 }, () => [n(), n()]);
+// The belief after seeing k1 of the first and k2 of the second measurement.
+const post = (k1, k2) => { let a = 1, c = 0, e = 1, u = 0, v = 0; [[...D[0], k1], [...D[1], k2]].forEach(([x, y, k]) => { a += k * beta; c += k * beta * x; e += k * beta * x * x; u += k * beta * y; v += k * beta * x * y; }); const det = a * e - c * c, V = [e / det, -c / det, a / det], m = [V[0] * u + V[1] * v, V[1] * u + V[2] * v], l = Math.sqrt(V[0]), q = V[1] / l, r = Math.sqrt(V[2] - q * q); return { m, V, at: (z) => [m[0] + l * z[0], m[1] + q * z[0] + r * z[1]] }; };
+const bandp = add("path", { fill: GOLD, "fill-opacity": 0.28 }, A), lines = zs.map((_, i) => ln("", [BLUE, "#7a7f8a", GOLD][i % 3], 5, A, { "stroke-opacity": 0.55 })), mid = ln("", RED, 11, A), dd = D.map(([x, y]) => add("circle", { cx: P.X(x), cy: P.Y(y), fill: INK, stroke: "#f4efe4", "stroke-width": 5 }, A));
+const ell = [2, 1].map(() => add("path", { fill: RED, "fill-opacity": 0.12, stroke: RED, "stroke-width": 6 }, S)), ws = zs.map(() => add("circle", { r: 11, fill: INK, "fill-opacity": 0.55 }, S)), ls = [1.4 - (0.9 / 2) * 0.6, 0.45], full = post(1, 1), lsd = add("circle", { cx: Q.X(ls[0]), cy: Q.Y(ls[1]), r: 20, fill: BLUE }, S), lsl = T(Q.X(ls[0]) + 34, Q.Y(ls[1]) - 24, "least squares", "blue", S, "start"), zero = add("circle", { cx: Q.X(0), cy: Q.Y(0), r: 16, fill: INK }, S), zl = T(Q.X(0) - 26, Q.Y(0) + 62, "zero", "", S, "end"), pk = add("circle", { cx: Q.X(full.m[0]), cy: Q.Y(full.m[1]), r: 20, fill: RED }, S), pl = T(Q.X(full.m[0]) + 10, Q.Y(full.m[1]) + 104, "peak", "red", S, "start"); T(1010, 1056, "start", "q", S, "end"); T(115, 125, "slope", "q", S, "start");
+const H = grp(), X = (v) => 170 + v * 90; base(120, 1000, 600, H); [0, 2, 4, 6, 8].forEach((v) => { ln(`M${X(v)} 590V612`, INK, 5, H); T(X(v), 672, v, "sm q", H); }); const w1 = grp(H), w2 = grp(H), tri = add("path", { fill: RED }, H), tx = T(0, 850, "6", "lg red", H); box(X(0) - 50, 490, 100, 100, BLUE, w1, { rx: 10 }); T(X(0), 562, "1", "on lg", w1); T(X(0), 450, "belief", "", w1); [0, 1, 2].forEach((i) => box(X(8) - 50, 490 - i * 108, 100, 100, INK, w2, { rx: 10 })); T(X(8), 346, "3", "on lg", w2); T(X(8), 232, "data", "", w2);
+lesson((t) => {
+  set(A, { o: Math.max(show(0.1, "space-0.3"), show("pred", "ridge-0.3"), show("ml", "quiz-0.4")) }); const sp = t > at("space-0.2") && t < at("pred-0.3"), k1 = sp ? go("space:each", 0.9) : go("one:unlikely-0.8", 1.2), k2 = sp ? go("space:squeezes-0.1", 1) : go("two:slope-0.3", 1.2), b0 = post(k1, k2), pr = go("pred");
+  zs.forEach((z, i) => { const [a, c] = b0.at(z), g1 = go(`prior:lines+${(i * 0.05).toFixed(2)}`, 0.5); set(lines[i], { d: P.path((x) => a + c * x, -3, 5, 240), o: g1 * (1 - 0.6 * pr) }); set(ws[i], { cx: Q.X(a), cy: Q.Y(c), o: go(`space:point+${i * 0.02}`) * (1 - go("ridge") * 0.7) }); });
+  const f = (x) => full.m[0] + full.m[1] * x, sd = (x) => 2 * Math.sqrt(full.V[0] + 2 * x * full.V[1] + x * x * full.V[2]); let q = ""; for (let i = 0; i <= 60; i++) { const x = -3 + (8 * i) / 60; q += `${i ? "L" : "M"}${P.X(x).toFixed(1)} ${P.Y(Math.min(5, f(x) + sd(x))).toFixed(1)}`; } for (let i = 60; i >= 0; i--) { const x = -3 + (8 * i) / 60; q += `L${P.X(x).toFixed(1)} ${P.Y(Math.max(-4, f(x) - sd(x))).toFixed(1)}`; } set(bandp, { d: q + "Z", o: go("pred:fan") }); set(mid, { d: `M${P.X(-3)} ${P.Y(f(-3))}L${P.X(5)} ${P.Y(f(5))}`, o: pr }); dd.forEach((e, i) => set(e, { r: 24 * go(i ? "two" : "one:measurement-0.3", 0.4) }));
+  set(S, { o: Math.max(show("space", "pred-0.3"), show("ridge", "ml-0.3")) }); ell.forEach((e, k) => { let s = ""; const b1 = sp ? b0 : full; for (let i = 0; i <= 80; i++) { const a = (i / 80) * 2 * Math.PI, [x, y] = b1.at([(k ? 1 : 2) * Math.cos(a), (k ? 1 : 2) * Math.sin(a)]); s += `${i ? "L" : "M"}${Q.X(x).toFixed(1)} ${Q.Y(y).toFixed(1)}`; } set(e, { d: s + "Z", o: go("space:cloud") }); }); const rr = go("ridge:ridge"); set(pk, { o: go("ridge:peak") }); set(pl, { o: go("ridge:peak") }); for (const e of [lsd, lsl]) set(e, { o: rr }); for (const e of [zero, zl]) set(e, { o: go("ridge:first") });
+  set(H, { o: go("quiz", 0.4) }); set(w1, { o: go("quiz:zero") }); set(w2, { o: go("quiz:eight") }); const v = X(track(4, ["answer-0.1", 0.9, 6])); set(tri, { d: `M${v} 700l48 78h-96Z`, o: go("quiz:where") }); set(tx, { x: v, o: go("answer") });
+});
+</script>
+</body>
+</html>

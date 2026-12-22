@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>23.6 Q-learning and deep Q-networks</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="pick-0.3">23.6</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="pick-0.3">Q-learning and deep <span style='white-space:nowrap'>Q-networks</span></div>
+    <div class="say" style="top: 330px;" data-in="pick:highest" data-out="upd-0.3">take the action with the highest <span class='red'>Q</span></div>
+    <div class="say" style="top: 330px;" data-in="upd:target" data-out="big-0.3">target = reward + best next <span class='red'>Q</span></div>
+    <div class="say" style="top: 560px;" data-in="upd:target" data-out="big-0.3">2 + 6 = 8</div>
+    <div class="say" style="top: 680px;" data-in="upd:bit" data-out="big-0.3">move a bit towards it</div>
+    <div class="say" style="top: 330px;" data-in="big:screens" data-out="net-0.3">too many states for a table</div>
+    <div class="say" style="top: 330px;" data-in="net:button" data-out="trick-0.3">screen in,<br>one Q for each button out</div>
+    <div class="say" style="top: 330px;" data-in="trick:memory" data-out="ml-0.3">1. a memory of old steps, mixed at random</div>
+    <div class="say" style="top: 620px;" data-in="target:frozen" data-out="ml-0.3">2. a frozen copy for the target</div>
+    <div class="say" style="top: 330px;" data-in="ml:pixels" data-out="quiz-0.4">from pixels and score alone</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">Q = 2, reward 1,<br>best next 5. Move half.</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">2 + ½ (6 − 2) = <span class='red'>4</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Reward, plus the best that comes next</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 23.7 The policy gradient theorem</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="1" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const star = (x, y, r0, p, fill = GOLD) => add("path", { d: "M" + Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? r0 * 0.45 : r0; return `${(x + q * Math.cos(a)).toFixed(1)} ${(y + q * Math.sin(a)).toFixed(1)}`; }).join("L") + "Z", fill, stroke: INK, "stroke-width": 5, "stroke-linejoin": "round" }, p);
+const robot = (p, s = 1) => { const e = grp(p), g = grp(e); ln("M0 -52V-78", INK, 8, g); add("circle", { cx: 0, cy: -84, r: 10, fill: RED }, g); box(-52, -52, 104, 96, RED, g, { rx: 22 }); for (const x of [-20, 20]) add("circle", { cx: x, cy: -10, r: 12, fill: "#f4efe4" }, g); g.setAttribute("transform", `scale(${s})`); return (x, y, o = 1) => set(e, { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, o }); };
+const world = (cols, rows, s, x0, y0, p, walls = []) => { const X = (i) => x0 + s * (i + 0.5), Y = (j) => y0 + s * (j + 0.5), cell = []; for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) cell.push(box(x0 + i * s, y0 + j * s, s, s, walls.some(([a, c]) => a === i && c === j) ? INK : "#fffdf7", p, { stroke: "#bdb5a2", "stroke-width": 4 })); return { X, Y, cell, at: (i, j) => cell[j * cols + i] }; };
+const ray = (x, y, d, L, w, p, fill = INK) => { const [a, c] = [[0, -1], [1, 0], [0, 1], [-1, 0]][d]; return add("path", { d: arrow(x, y, x + a * L, y + c * L, w), fill }, p); };
+
+const A = grp(), tri = [["M560 540L190 170H930Z", 560, 300, "7"], ["M560 540L930 170V910Z", 800, 566, "4"], ["M560 540L930 910H190Z", 560, 830, "2"], ["M560 540L190 910V170Z", 320, 566, "1"]].map(([q, x, y, v]) => [add("path", { d: q, fill: "#fffdf7", stroke: INK, "stroke-width": 7 }, A), T(x, y, v, "lg bare", A)]), rob = robot(A);
+const diag = (q, rw, nx, bi) => { const e = grp(); box(110, 420, 210, 210, "#fffdf7", e, { rx: 18, stroke: RED, "stroke-width": 9 }); const qt = T(215, 560, q, "xl bare", e); T(215, 700, "Q now", "q", e); add("path", { d: arrow(340, 525, 640, 525, 16), fill: INK }, e); const rt = T(490, 480, "+" + rw, "lg", e); T(490, 610, "reward", "q", e); const b1 = nx.map((v, i) => { const y = 260 + i * 160; const g1 = box(670, y, 62 * v * 0.8, 100, i === bi ? RED : "#b9cbe0", e, { rx: 8 }); T(690 + 62 * v * 0.8, y + 72, v, "lg", e, "start"); return g1; }); T(670, 220, "Q in the next state", "q", e, "start"); return { e, qt, b1 }; }, U = diag("3", "2", [4, 6, 1, 2], 1), H = diag("2", "1", [3, 1, 5, 2], 2);
+const B = grp(), tb = []; for (let i = 0; i < 28; i++) for (let j = 0; j < 28; j++) tb.push([box(0, 0, 10, 10, (i * 7 + j * 3) % 5 ? "#b9cbe0" : BLUE, B), i, j]);
+const N = grp(), scr = box(100, 340, 330, 400, INK, N, { rx: 14 }), pad = [box(0, 0, 16, 90, "#f4efe4", N), box(0, 0, 16, 90, "#f4efe4", N)], ball = box(0, 0, 20, 20, GOLD, N), nn1 = [270, 420, 570, 720, 870].map((y) => [520, y]), nn2 = [340, 480, 620, 760].map((y) => [700, y]); nn1.forEach(([x, y]) => { ln(`M430 540L${x} ${y}`, "#8b887f", 4, N); nn2.forEach(([a, c]) => ln(`M${x} ${y}L${a} ${c}`, "#8b887f", 4, N)); }); [...nn1, ...nn2].forEach(([x, y], i) => add("circle", { cx: x, cy: y, r: 34, fill: i < 5 ? GOLD : BLUE }, N)); const nb = nn2.map(([, y], i) => { T(1010, y + 16, ["↑", "↓", "←", "→"][i], "lg bare", N); return box(760, y - 34, 100, 68, i ? "#b9cbe0" : RED, N, { rx: 6 }); });
+const M = grp(), mem = Array.from({ length: 32 }, (_, i) => box(120 + (i % 8) * 110, 130 + (i >> 3) * 90, 98, 78, "#dce6f1", M, { rx: 10, stroke: "#8b887f", "stroke-width": 4 })), rnd = rng(77), pickn = Array.from({ length: 30 }, () => Array.from({ length: 5 }, () => Math.floor(32 * rnd()))); T(120, 100, "old steps", "q", M, "start"); const cp = [[300, "learning", RED], [800, "frozen copy", BLUE]].map(([x, s, c], k) => { const e = grp(M); [640, 740, 840].forEach((y) => [690, 790].forEach((z) => ln(`M${x - 90} ${y}L${x + 90} ${z}`, "#8b887f", 5, e))); const o = [[-90, 640], [-90, 740], [-90, 840], [90, 690], [90, 790]].map(([a, y]) => add("circle", { cx: x + a, cy: y, r: 32, fill: c }, e)); T(x, 960, s, k ? "blue" : "red", e); return [e, o]; }), sync = add("path", { d: arrow(460, 740, 640, 740, 16), fill: INK }, M);
+lesson((t) => {
+  set(A, { o: show(0.1, "upd-0.3") }); tri.forEach(([p, x], i) => { set(x, { o: go(`q:number+${(i * 0.25).toFixed(2)}`) }); set(p, { fill: !i && t > at("pick:highest") ? "#f3b7a7" : "#fffdf7" }); }); rob(560, 550, 1);
+  set(U.e, { o: show("upd", "big-0.3") }); set(U.qt, { text: t > at("upd:move+0.4") ? "4" : "3" }); U.b1.forEach((e, i) => set(e, { stroke: INK, "stroke-width": i === 1 ? 9 * go("upd:best") : 0 }));
+  set(B, { o: show("big", "net-0.3") }); const n = track(4, ["big:video-0.3", 3.5, 28]); tb.forEach(([e, i, j]) => { const s = 860 / n; set(e, { x: 130 + i * s, y: 110 + j * s, width: Math.max(0, Math.min(860 - i * s, s - Math.max(2, s * 0.08))), height: Math.max(0, Math.min(860 - j * s, s - Math.max(2, s * 0.08))), o: i < n - 0.02 && j < n - 0.02 && i * s < 855 && j * s < 855 ? 1 : 0 }); });
+  set(N, { o: show("net", "trick-0.3") + show("ml", "quiz-0.4") }); const wv = (s) => 1 - Math.abs(((s % 2) + 2) % 2 - 1), bx = 125 + 270 * wv(t * 0.55), by = 370 + 320 * wv(t * 0.43 + 0.3), py = (v) => Math.max(355, Math.min(635, v - 40)); set(ball, { x: bx - 10 + 0, y: by }); set(pad[0], { x: 112, y: py(by) }); set(pad[1], { x: 402, y: py(by) }); nb.forEach((e, i) => set(e, { width: (70 + 110 * wv(t * (0.4 + 0.13 * i) + i)) * go("net+0.3"), fill: "#b9cbe0" })); { const w = nb.map((e) => Number(e.getAttribute("width"))), j = w.indexOf(Math.max(...w)); set(nb[j], { fill: RED }); }
+  set(M, { o: show("trick", "ml-0.3") }); const pk = pickn[Math.max(0, Math.floor((t - at("trick")) / 0.9)) % 30]; mem.forEach((e, i) => set(e, { o: go(at("trick") + i * 0.03, 0.3), fill: t > at("trick:random") && pk.includes(i) ? RED : "#dce6f1" })); cp.forEach(([e], i) => set(e, { o: go(i ? "target:frozen" : "target") })); set(sync, { o: go("target:refresh") });
+  set(H.e, { o: go("quiz", 0.4) }); set(H.qt, { text: t > at("answer") ? "4" : "2" });
+});
+</script>
+</body>
+</html>

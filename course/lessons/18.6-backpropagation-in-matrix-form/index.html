@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.6 Backpropagation in matrix form</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="mat-0.3">18.6</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="mat-0.3"><span style='font-size:100px'>Backpropagation</span> in matrix form</div>
+    <div class="eq" style="top: 330px;" data-in="mat:matrix" data-out="outer-0.3"><i>z</i> = W <i>x</i></div>
+    <div class="say" style="top: 480px;" data-in="fwd:row" data-out="outer-0.3">forward: along a <span class='red'>row</span></div>
+    <div class="say" style="top: 600px;" data-in="col:column" data-out="outer-0.3">backward: along a <span class='blue'>column</span></div>
+    <div class="eq" style="top: 740px;" data-in="col:transpose" data-out="outer-0.3">W<sup>T</sup> × blame</div>
+    <div class="say" style="top: 330px;" data-in="outer:blame" data-out="bend-0.3">one weight: <span class='red'>blame</span> × <span class='blue'>input</span></div>
+    <div class="say" style="top: 330px;" data-in="bend:slope" data-out="rules-0.3">ReLU slope: 1 or 0</div>
+    <div class="say" style="top: 300px;" data-in="rules:bend" data-out="shape-0.3">1. the bend: <span class='shade'>× slope</span></div>
+    <div class="say" style="top: 420px;" data-in="rules:weights" data-out="shape-0.3">2. weights: <span class='red'>blame</span> × <span class='blue'>input</span></div>
+    <div class="say" style="top: 620px;" data-in="rules:layer" data-out="shape-0.3">3. back: W<sup>T</sup> × <span class='red'>blame</span></div>
+    <div class="say" style="top: 330px;" data-in="shape:shape" data-out="batch-0.3">same shape as the weights</div>
+    <div class="say" style="top: 330px;" data-in="batch:stack" data-out="quiz-0.4">one column for each example</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">5 numbers in, 3 out.<br>How big is the gradient?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">3 × 5 = <span class='red'>15</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Slope, input, transpose</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 18.7 Build an autograd engine</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="1" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const net = (sizes, xs, p, r0 = 44, gap = 190, cy = 540) => { const pos = sizes.map((n, k) => Array.from({ length: n }, (_, i) => [xs[k], cy + (i - (n - 1) / 2) * gap])), wires = pos.slice(1).map((q, k) => q.map((b) => pos[k].map((a) => ln(`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`, "#8b887f", 5, p)))), dots = pos.map((q, k) => q.map(([x, y]) => add("circle", { cx: x, cy: y, r: r0, fill: k ? (k === sizes.length - 1 ? RED : GOLD) : BLUE }, p))); return { pos, wires, dots }; };
+
+const A = grp(), M = net([2, 3], [250, 870], A, 58, 175, 290), Wv = [[2, 1], [0, 3], [1, -1]], xi = [T(250, 290 - 87 + 18, "1", "on", A), T(250, 290 + 87 + 18, "2", "on", A)], bl = [0, 1, 2].map((i) => T(985, 290 + (i - 1) * 175 + 22, ["3", "−1", "2"][i], "lg red", A));
+const grid = (x, y, v, s, p, cls = "") => { const e = grp(p); return { e, c: v.map((q, i) => q.map((z, j) => [box(x + j * s, y + i * s, s - 10, s - 10, "#fffdf7", e, { rx: 12, stroke: INK, "stroke-width": 5 }), T(x + j * s + s / 2 - 5, y + i * s + s / 2 + 14, fix(z), "bare " + cls, e)])) }; }, W0 = grid(430, 610, Wv, 130, A); T(390, 820, "W", "lg", W0.e, "end");
+const B = grp(), bx = [1, 2], bb = [3, -1, 2], tab = grid(420, 340, bb.map((a) => bx.map((c) => a * c)), 190, B, "lg"), hx = bx.map((v, j) => T(420 + j * 190 + 90, 290, v, "lg blue", B)), hb = bb.map((v, i) => T(350, 340 + i * 190 + 118, fix(v), "lg red", B)); T(505 + 95, 170, "input", "blue", B); T(260, 650, "blame", "red", B, "end");
+const E = grp(), en = [0, 1, 2].map((i) => { const y = 230 + i * 300, e = grp(E); T(170, y + 26, fix(bb[i]), "lg red", e); T(330, y + 26, "×", "lg", e); add("circle", { cx: 520, cy: y, r: 88, fill: "#fffdf7", stroke: GOLD, "stroke-width": 9 }, e); T(520, y + 28, i === 1 ? "0" : "1", "lg bare shade", e); T(690, y + 26, "=", "lg", e); T(860, y + 26, i === 1 ? "0" : fix(bb[i]), "lg red", e); return e; }); T(520, 90, "slope", "shade", E);
+const Sh = grp(), s1 = grid(130, 330, Wv, 140, Sh), s2 = grid(650, 330, bb.map((a) => bx.map((c) => a * c)), 140, Sh); T(265, 280, "W", "lg", Sh); T(785, 280, "gradient", "red", s2.e); T(265, 840, "3 × 2", "q", Sh); T(785, 840, "3 × 2", "red", s2.e);
+const X = grp(), blank = (x, y, n, m, s, c) => { const e = grp(X); return Array.from({ length: m }, (_, j) => { const h = grp(e); for (let i = 0; i < n; i++) box(x + j * s, y + i * s, s - 8, s - 8, c, h, { rx: 8, "fill-opacity": 0.75 }); return h; }); }, bw = blank(110, 390, 3, 2, 84, GOLD), bxs = blank(312, 432, 2, 4, 84, BLUE), bz = blank(735, 408, 3, 4, 72, RED); T(190, 730, "W", "", X); T(478, 730, "examples", "blue", X); T(880, 730, "outputs", "red", X); T(692, 540, "=", "lg", X);
+const H = grp(), hn = net([5, 3], [190, 520], H, 40, 165), hg = grid(640, 420, Array(3).fill(Array(5).fill(0)), 78, H); hg.c.flat().forEach(([, q]) => q.remove());
+lesson((t) => {
+  set(A, { o: Math.max(show(0.1, "table-0.3")) }); M.dots.forEach((q, k) => q.forEach((e, i) => set(e, { o: go(k ? `layer:three+${(i * 0.15).toFixed(2)}` : `layer:two+${(i * 0.2).toFixed(1)}`) }))); xi.forEach((e, i) => set(e, { o: go(`layer:two+${(i * 0.2).toFixed(1)}`) })); set(W0.e, { o: go("mat:matrix-0.3") }); bl.forEach((e) => set(e, { o: go("fwd:backward") }));
+  const row = show("fwd:along-0.4", "fwd:backward-0.2"), cl = show("fwd:backward", "outer-0.2"), sg = go("outer:one-0.3"); M.wires[0].forEach((q, i) => q.forEach((e, j) => { const hot = sg ? (i === 0 && j === 1 ? sg : 0) : Math.max(i === 0 ? row : 0, j === 0 ? cl : 0), col = sg ? GOLD : i === 0 && row > 0.05 ? RED : BLUE; set(e, { o: go(`layer:wire+${((i + j) * 0.1).toFixed(1)}`), stroke: hot > 0.3 ? col : "#8b887f", "stroke-width": 5 + 8 * hot }); }));
+  W0.c.forEach((q, i) => q.forEach(([e], j) => { const a = sg ? (i === 0 && j === 1 ? sg : 0) : Math.max(i === 0 ? row : 0, j === 0 ? cl : 0); set(e, { fill: a > 0.3 ? (sg ? "#f0d9a0" : row > 0.05 ? "#f3c9be" : "#c5d6ea") : "#fffdf7" }); }));
+  set(B, { o: show("table", "bend-0.3") + show("rules", "shape-0.3") }); const all = t > at("rules-0.4"); tab.c.forEach((q, i) => q.forEach((v, j) => set(v[1], { o: all ? 1 : go(i ? `table:row+${((2 * i + j - 2) * 0.35).toFixed(2)}` : j ? "table:six" : "table:three#2") })));
+  set(E, { o: show("bend", "rules-0.3") }); en.forEach((e, i) => set(e, { o: go(`bend:multiply+${(i * 0.4).toFixed(1)}`) })); set(Sh, { o: show("shape", "batch-0.3") }); set(s2.e, { o: go("shape:gradient") });
+  set(X, { o: show("batch", "quiz-0.4") }); [bxs, bz].forEach((q, k) => q.forEach((e, i) => set(e, { o: go(`batch:stack+${(i * 0.35 + k * 0.15).toFixed(2)}`) })));
+  set(H, { o: go("quiz", 0.4) }); hg.c.flat().forEach(([e], i) => set(e, { fill: RED, stroke: "none", o: go(`answer+${(i * 0.05).toFixed(2)}`, 0.3) }));
+});
+</script>
+</body>
+</html>

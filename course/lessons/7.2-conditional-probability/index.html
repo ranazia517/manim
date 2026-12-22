@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>7.2 Conditional probability and independence</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="81.78" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="look-0.3">7.2</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="look-0.3">Conditional probability and independence</div>
+    <div class="eq" style="top: 330px;" data-in="look" data-out="name-0.3">rain: <span class='blue'>30%</span></div>
+    <div class="eq" style="top: 480px; font-size: 76px" data-in="given:among" data-out="name-0.3">rain, given clouds:</div>
+    <div class="big" style="top: 590px;" data-in="given:half" data-out="name-0.3"><span class='blue'>50%</span></div>
+    <div class="eq" style="top: 330px;" data-in="name:conditional" data-out="coin-0.3">P(<span class='blue'>rain</span> | clouds)</div>
+    <div class="eq" style="top: 500px;" data-in="rule:both" data-out="coin-0.3">= <span class='op'><span style='border-bottom:5px solid;padding:0 14px'>both</span><span>clouds</span></span> = <span class='op'><span style='border-bottom:5px solid;padding:0 14px'>25</span><span>50</span></span></div>
+    <div class="eq" style="top: 760px; font-size: 84px" data-in="prod:times" data-out="coin-0.3">both = 0.5 × 0.5</div>
+    <div class="say" style="top: 330px;" data-in="ind:independent" data-out="ml-0.3"><span class='shade'>independent</span>: knowing one tells you nothing about the other</div>
+    <div class="eq" style="top: 640px;" data-in="ind:multiply" data-out="ml-0.3">just multiply</div>
+    <div class="say" style="top: 400px;" data-in="ml:chain" data-out="quiz-0.4">a chain of conditional chances</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">P(clouds | <span class='blue'>rain</span>)</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='op'><span style='border-bottom:5px solid;padding:0 14px'>25</span><span>30</span></span> = <span class='op'><span style='border-bottom:5px solid;padding:0 14px'>5</span><span>6</span></span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">New knowledge shrinks the world. Then count again</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 7.3 Bayes’ rule</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="80.28" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+
+const G = grp(), S = 84, x0 = 140, y0 = 150, cells = [], cloudWash = box(x0 - 8, y0 - 8, 5 * S + 8, 10 * S + 16, "#b9b7b0", G, { rx: 12 });
+let nr = 0, nd = 0; for (let j = 0; j < 10; j++) for (let i = 0; i < 10; i++) { const cloudy = i < 5, rain = cloudy ? j >= 5 : j === 9, e = grp(G), x = x0 + i * S, y = y0 + j * S; box(x + 5, y + 5, S - 10, S - 10, "#fffdf7", e, { rx: 9, stroke: PALE, "stroke-width": 3 }); const k = rain ? nr++ : nd++, bl = rain ? box(x + 5, y + 5, S - 10, S - 10, BLUE, e, { rx: 9 }) : null, coin = k % 2 ? null : add("circle", { cx: x + S / 2, cy: y + S / 2, r: 0, fill: GOLD, stroke: INK, "stroke-width": 3 }, e); cells.push({ e, bl, coin, cloudy, rain, i, j }); }
+const cl = T(x0 + 2.5 * S, 118, "clouds", "", G), cr = T(x0 + 7.5 * S, 118, "clear", "q", G), key = T(x0 + 7.5 * S, 118, "", "q", G);
+const M = grp(), steps = [["P(the)", 230], ["× P(cat | the)", 400], ["× P(sat | the cat)", 570], ["× P(on | the cat sat)", 740]].map(([s, y]) => T(130, y, s, "lg", M, "start"));
+lesson((t) => {
+  set(G, { o: show(0.1, "ml-0.3") + go("quiz", 0.4) }); const quiz = t > at("quiz-0.3"), cloud = quiz ? go("quiz:cloudy") : show("look:clouds", "coin-0.3"), only = quiz ? 0 : show("given:other", "coin-0.4", 0.7), wet = quiz ? go("quiz:given", 0.7) : 0;
+  set(cloudWash, { o: cloud * 0.9, y: y0 - 8 + 5 * S * wet, height: 10 * S + 16 - 5 * S * wet }); set(cl, { o: cloud }); set(cr, { o: cloud });
+  cells.forEach((c, n) => { set(c.e, { o: go(0.3 + n * 0.012, 0.3) * (1 - 0.85 * only * (c.cloudy ? 0 : 1)) * (1 - 0.8 * wet * (c.rain ? 0 : 1)) }); if (c.bl) set(c.bl, { o: quiz ? 1 : go(`days:thirty+${(c.i + c.j) * 0.03}`, 0.3) }); if (c.coin) set(c.coin, { r: 19 * show(`coin:heads+${(c.i + c.j) * 0.04}`, "ml-0.4", 0.3) }); });
+  set(M, { o: show("ml", "quiz-0.4") }); steps.forEach((e, i) => set(e, { o: go(["ml", "ml:chain", "ml:next", "ml:given"][i]) }));
+});
+</script>
+</body>
+</html>

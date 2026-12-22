@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>28.3 Instruments, confounding and causal discovery</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="inst-0.3">28.3</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="inst-0.3">Instruments, confounding and causal discovery</div>
+    <div class="say" style="top: 330px;" data-in="inst:chosen" data-out="div-0.3"><span class='shade'>instrument</span>: a push that chance decided</div>
+    <div class="say" style="top: 520px;" data-in="path:only" data-out="div-0.3">only one way to health</div>
+    <div class="eq" style="top: 330px;" data-in="div:one" data-out="jump-0.3"><span class='op'><span style='border-bottom:5px solid;padding:0 14px'>+6 points</span><span>+2 hours</span></span> = <span class='red'>3</span></div>
+    <div class="say" style="top: 560px;" data-in="warn:breaks" data-out="jump-0.3">no other way allowed</div>
+    <div class="say" style="top: 330px;" data-in="jump:almost" data-out="disc-0.3">49 or 50: almost the same people</div>
+    <div class="say" style="top: 520px;" data-in="jump:jump" data-out="disc-0.3">the <span class='red'>jump</span> is the effect</div>
+    <div class="say" style="top: 330px;" data-in="disc:cannot" data-out="vee-0.3">one link: which way?</div>
+    <div class="say" style="top: 330px;" data-in="vee:independent" data-out="quiz-0.4">A and B unrelated, both linked to C</div>
+    <div class="say" style="top: 520px;" data-in="vee:point" data-out="quiz-0.4">so both arrows point in</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">+½ hour, +2 points.<br>One full hour gives?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">2 / ½ = <span class='red'>4</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Find a push that you understand</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 28.4 Uncertainty</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="1" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const node = (x, y, s, c, p, w = 240) => { const e = grp(p); box(x - w / 2, y - 56, w, 112, c, e, { rx: 56 }); T(x, y + 16, s, "on", e); return e; };
+const link = (x1, y1, x2, y2, p, c = INK, w = 14) => add("path", { d: arrow(x1, y1, x2, y2, w), fill: c }, p);
+const cut = (x, y, p, s = 44) => ln(`M${x - s} ${y - s}L${x + s} ${y + s}M${x + s} ${y - s}L${x - s} ${y + s}`, RED, 17, p);
+const man = (x, y, c, p, s = 1) => { const e = grp(p), f = [add("circle", { cx: 0, cy: -46, r: 25, fill: c }, e), add("path", { d: "M-40 52V22A40 40 0 0 1 40 22V52Z", fill: c }, e)]; e.setAttribute("transform", `translate(${x} ${y}) scale(${s})`); return { e, put: (u, v, o = 1) => set(e, { transform: `translate(${u.toFixed(1)} ${v.toFixed(1)}) scale(${s})`, o }), paint: (k) => f.forEach((q) => set(q, { fill: k })) }; };
+
+const A = grp(); node(480, 700, "exercise", BLUE, A, 280); node(900, 700, "health", RED, A, 240); const hq = node(690, 280, "food ?", "#8b887f", A, 260), ha = [link(640, 350, 520, 630, A, "#8b887f"), link(740, 350, 860, 630, A, "#8b887f")]; link(630, 700, 765, 700, A); const let1 = grp(A); box(75, 640, 180, 122, "#fffdf7", let1, { rx: 10, stroke: INK, "stroke-width": 9 }); ln("M78 646L165 712L252 646", INK, 9, let1); link(265, 700, 330, 700, let1, GOLD, 18); T(165, 840, "letter", "shade", let1); const nol = grp(A); ln("M210 620C260 460 400 330 550 290", "#8b887f", 9, nol, { "stroke-dasharray": "4 22" }); cut(340, 410, nol, 36); const wr = add("path", { d: "M170 790C260 960 760 980 880 780", fill: "none", stroke: RED, "stroke-width": 13, "stroke-dasharray": "4 24", "stroke-linecap": "round" }, A);
+const B = grp(); base(110, 1010, 850, B); const b1 = box(230, 850 - 200, 220, 200, BLUE, B), b2 = box(670, 850 - 600, 220, 600, RED, B); T(340, 930, "exercise", "", B); T(780, 930, "health", "", B); const bt = [T(340, 615, "+2 h", "lg", B), T(780, 215, "+6", "lg", B)], bd = [1, 2].map((i) => ln(`M670 ${850 - i * 300}H890`, "#f4efe4", 10, B)), wn = grp(B); ln("M110 480H1010", RED, 0.01, wn);
+const D = grp(), P = plane({ x: [40, 60], y: [0, 10], step: [5, 2], box: [150, 110, 840, 780], parent: D }), un = gauss(rng(8)), rr = rng(2), f = (x) => 2.6 + 0.09 * (x - 40) + (x >= 50 ? 2.6 : 0), dp = Array.from({ length: 70 }, () => { const x = 40.3 + 19.4 * rr(); return add("circle", { cx: P.X(x), cy: P.Y(f(x) + 0.55 * Math.max(-2, Math.min(2, un()))), r: 13, fill: x >= 50 ? RED : BLUE, "fill-opacity": 0.6 }, D); }); ln(`M${P.X(50)} 110V890`, INK, 7, D, { "stroke-dasharray": "4 20" }); for (const v of [40, 50, 60]) T(P.X(v), 950, v, "", D); T(570, 1020, "points in the test", "q", D); const dl = [ln(P.path(f, 40, 49.99), BLUE, 13, D), ln(P.path(f, 50, 60), RED, 13, D)], dj = add("path", { d: arrow(P.X(50), P.Y(3.5), P.X(50), P.Y(6.05), 20), fill: GOLD }, D), dz = box(P.X(48.4), 110, P.X(51.6) - P.X(48.4), 780, GOLD, D, { "fill-opacity": 0.2 }), pl = [T(P.X(44.5), 180, "no place", "blue", D), T(P.X(55.5), 180, "a place", "red", D)];
+const E = grp(), nn = [[250, 340, "A", BLUE], [870, 340, "B", BLUE], [560, 780, "C", RED]].map(([x, y, s, c]) => { const e = grp(E); add("circle", { cx: x, cy: y, r: 100, fill: c }, e); T(x, y + 32, s, "xl on", e); return e; }), e1 = ln("M365 340H755", INK, 13, E), e2 = [ln("M330 435L480 690", INK, 13, E), ln("M790 435L640 690", INK, 13, E)], e3 = [link(330, 430, 492, 700, E, RED, 18), link(790, 430, 628, 700, E, RED, 18)], tw = [link(420, 250, 700, 250, E, GOLD, 16), link(700, 430, 420, 430, E, GOLD, 16)], qm = T(560, 200, "?", "xl", E), nt = cut(560, 340, E);
+const H = grp(); base(110, 1010, 850, H); box(230, 850 - 150, 220, 150, BLUE, H); const hb = box(670, 0, 220, 0, RED, H), hh = box(230, 550, 220, 150, "none", H, { stroke: BLUE, "stroke-width": 7, "stroke-dasharray": "4 18" }), h1 = T(340, 0, "", "lg", H), h2 = T(780, 0, "", "lg", H); T(340, 930, "reading", "", H); T(780, 930, "test", "", H);
+lesson((t) => {
+  set(A, { o: show(0.1, "div-0.3") + show("warn", "jump-0.3") }); set(hq, { o: go("hid:hidden") }); ha.forEach((e) => set(e, { o: go("hid:hidden") })); set(let1, { o: go("inst:letter") }); set(nol, { o: go("path:nothing") }); set(wr, { o: go("warn:eat") });
+  set(B, { o: show("div", "warn-0.3") }); set(b1, { o: go("div:two") }); set(bt[0], { o: go("div:two") }); set(b2, { o: go("div:six") }); set(bt[1], { o: go("div:six") }); bd.forEach((e, i) => set(e, { o: i ? 0 : go("div:one") })); set(wn, { o: 0 });
+  set(D, { o: show("jump", "disc-0.3") }); dp.forEach((e, i) => set(e, { o: go(at("jump:everyone") + i * 0.03, 0.3) })); dl.forEach((e) => set(e, { o: go("jump:around") })); set(dz, { o: show("jump:around", "disc-0.3") }); set(dj, { o: go("jump:jump") }); pl.forEach((e, i) => set(e, { o: go(i ? "jump:place" : "jump:nobody") }));
+  set(E, { o: show("disc", "quiz-0.4") }); const v = go("vee", 0.7); set(nn[2], { o: v }); set(e1, { o: go("disc:two") * (1 - go("vee:independent")) }); set(nt, { o: 0 }); tw.forEach((e, i) => set(e, { o: show(at("disc:which") + 0.3 * i, "vee-0.3") })); set(qm, { o: show("disc:which", "vee-0.3") }); const pin = go("vee:arrows"); e2.forEach((e) => set(e, { o: go("vee:linked") * (1 - pin) })); e3.forEach((e) => set(e, { o: pin }));
+  set(H, { o: go("quiz", 0.4) }); const a = go("answer", 0.9), hv = mix(260, 520, a); set(hb, { y: 850 - hv, height: hv, o: go("quiz:two") }); set(h1, { y: 850 - 150 * (1 + a) - 34, text: a > 0.5 ? "1 h" : "½ h" }); set(h2, { y: 850 - hv - 34, text: a > 0.5 ? "+4" : "+2", o: go("quiz:two") }); set(hh, { o: a });
+});
+</script>
+</body>
+</html>

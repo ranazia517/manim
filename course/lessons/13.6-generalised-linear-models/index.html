@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>13.6 Generalised linear models</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="84.1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="line-0.3">13.6</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="line-0.3">Generalised linear models</div>
+    <div class="say" style="top: 330px;" data-in="line:fewer" data-out="exp-0.3">a line: fewer than <span class='blue'>zero</span> customers</div>
+    <div class="eq" style="top: 330px;" data-in="exp:exponential" data-out="recipe-0.3">e<sup>score</sup></div>
+    <div class="say" style="top: 470px;" data-in="exp:negative" data-out="recipe-0.3">always above zero</div>
+    <div class="say" style="top: 660px;" data-in="noise:spread" data-out="recipe-0.3"><span class='shade'>Poisson</span>: more customers, more spread</div>
+    <div class="say" style="top: 330px;" data-in="recipe:recipe" data-out="fam-0.3">one recipe,<br>three parts</div>
+    <div class="say" style="top: 330px;" data-in="fam" data-out="grad-0.3">a whole family of models</div>
+    <div class="say" style="top: 330px;" data-in="grad:gradient" data-out="ml-0.3">the same gradient:</div>
+    <div class="say" style="top: 480px;" data-in="grad:prediction" data-out="ml-0.3">(<span class='red'>prediction</span> − truth) × <span class='blue'>input</span></div>
+    <div class="say" style="top: 330px;" data-in="ml:force" data-out="quiz-0.4">do not force a line: change the last step</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">20 at 30°, doubling every 10°. At 40°?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">20 × 2 = <span class='red'>40</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">A straight score, a bend, and the right noise</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 13.7 Generative classifiers</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="82.60" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+
+const A = grp(), P = plane({ x: [0, 42], y: [-7, 44], step: [10, 10], box: [170, 90, 840, 850], parent: A }); for (const v of [10, 20, 30, 40]) { T(P.X(v), P.Y(0) + 62, v + "°", "sm q", A); T(150, P.Y(v) + 16, v, "sm q", A, "end"); } T(185, 65, "customers in an hour", "q", A, "start");
+const red0 = box(170, P.Y(0), 840, P.Y(-7) - P.Y(0), BLUE, A, { "fill-opacity": 0.13 }), fact = (n) => (n < 2 ? 1 : n * fact(n - 1)), pois = [[10, 5], [20, 10], [30, 20]].map(([x, l]) => { const e = grp(A); for (let k = 0; k < 36; k++) { const p = (Math.exp(-l) * l ** k) / fact(k); if (p > 0.002) box(P.X(x) + 4, P.Y(k) - 7, 820 * p, 14, GOLD, e, { "fill-opacity": 0.75 }); } return e; });
+const fl = ln("", INK, 10, A), cu = ln("", RED, 12, A), pt = [[10, 5], [20, 10], [30, 20]].map(([x, y]) => add("circle", { cx: P.X(x), cy: P.Y(y), fill: INK }, A)), ob = add("circle", { cx: P.X(30), cy: P.Y(31), r: 22, fill: INK }, A), ms = ln(`M${P.X(30)} ${P.Y(20) - 14}V${P.Y(31) + 24}`, RED, 11, A, { "stroke-dasharray": "4 18" }), inp = ln(`M170 ${P.Y(0)}H${P.X(30)}`, BLUE, 16, A), qd = add("circle", { cx: P.X(40), fill: RED }, A), qt = T(P.X(40) - 36, 0, "?", "lg red", A, "end"), f = (x) => 5 * 2 ** ((x - 10) / 10), hy = (s) => 5 * 2 ** ((s - 10) / 10);
+// Small pictures of the parts, 180 wide, around (x, y).
+const icon = (k, x, y, p) => { const e = grp(p), q = (fn) => { let s = ""; for (let i = 0; i <= 40; i++) { const v = -1 + i / 20; s += `${i ? "L" : "M"}${(x + 90 * v).toFixed(1)} ${(y + 55 - 110 * fn(v)).toFixed(1)}`; } return s; }; const c = { line: [(v) => (v + 1) / 2, INK], sig: [(v) => 1 / (1 + Math.exp(-6 * v)), RED], exp: [(v) => Math.exp(2.3 * (v - 1)), RED], bell: [(v) => Math.exp(-6 * v * v), GOLD] }[k]; if (k === "coin") { box(x - 70, y - 15, 50, 70, GOLD, e); box(x + 20, y - 55, 50, 110, GOLD, e); } else if (k === "pois") [0.25, 0.6, 1, 0.9, 0.6, 0.35, 0.15].forEach((v, i) => box(x - 88 + i * 26, y + 55 - 110 * v, 20, 110 * v, GOLD, e)); else ln(q(c[0]), c[1], 10, e); ln(`M${x - 100} ${y + 58}H${x + 100}`, "#8b887f", 4, e); return e; };
+const S = grp(), rec = [["line", "a straight score"], ["exp", "a bend"], ["bell", "the noise"]].map(([k, s], i) => { const e = grp(S), y = 110 + i * 305; box(110, y, 900, 230, "#fffdf7", e, { rx: 20, stroke: [INK, RED, GOLD][i], "stroke-width": 7 }); icon(k, 290, y + 112, e); T(460, y + 134, s, "lg bare", e, "start"); if (i) add("path", { d: arrow(560, y - 70, 560, y - 8, 14), fill: INK }, e); return e; });
+const H = grp(), fam = [["linear regression", "as it is", "line", "a bell", "bell"], ["logistic regression", "sigmoid", "sig", "a coin flip", "coin"], ["Poisson regression", "exponential", "exp", "Poisson", "pois"]].map(([n, a, k1, c, k2], i) => { const y = 90 + i * 320, h = grp(H), l = grp(H), m = grp(H); T(120, y + 30, n, "shade", h, "start"); icon(k1, 250, y + 125, l); T(250, y + 236, a, "sm q", l); icon(k2, 760, y + 125, m); T(760, y + 236, c, "sm q", m); T(505, y + 145, "+", "lg", m); return [h, l, m]; }), last = box(620, 60, 285, 0, "none", H, { rx: 20 });
+lesson((t) => {
+  const quiz = t > at("quiz-0.4"), g1 = t > at("grad-0.3"); set(A, { o: Math.max(show(0.1, "recipe-0.3"), show("grad", "ml-0.3"), show("quiz")) }); const L1 = quiz || g1 ? 0 : go("line:straight", 0.9), k = go("exp:pass", 1.2); set(fl, { d: L1 ? `M${P.X(0)} ${P.Y(-3.33)}L${P.X(42 * L1)} ${P.Y(-3.33 + 0.75 * 42 * L1)}` : "", o: 1 - k });
+  set(red0, { o: quiz || g1 ? 0 : show("line:cold", "exp:pass") }); set(cu, { d: P.path((x) => mix(-3.33 + 0.75 * x, f(x), quiz || g1 ? 1 : k), 0, quiz ? mix(30, 41.3, go("answer", 0.8)) : 41.3), o: quiz || g1 ? 1 : k ? 1 : 0 });
+  pt.forEach((e, i) => set(e, { r: 22 * go(["shop:five", "shop:ten#2", "shop:twenty#2"][i], 0.4), o: g1 && !quiz ? 0 : 1 })); pois.forEach((e, i) => set(e, { o: quiz || g1 ? 0 : go(`noise:randomness+${(i * 0.4).toFixed(1)}`) }));
+  const u = t < at("ml") ? 1 : 0; set(ob, { o: u * go("grad:truth") }); set(ms, { o: u * go("grad:truth+0.3") }); set(inp, { o: u * go("grad:input") }); const v = quiz ? go("answer", 0.8) : g1 ? 0 : 0; set(qd, { cx: P.X(quiz ? 40 : 30), cy: P.Y(quiz ? 40 : 20), r: 24 * (quiz ? v : g1 ? go("grad:prediction") : 0) }); set(qt, { y: quiz && t > at("answer") ? P.Y(40) + 10 : P.Y(6), text: t > at("answer") ? "40" : "?", x: t > at("answer") ? P.X(40) - 40 : P.X(40) + 18, o: quiz ? go("quiz:forty") : 0 });
+  set(S, { o: show("recipe", "fam-0.3") }); rec.forEach((e, i) => set(e, { o: go(["recipe:straight", "recipe:function", "recipe:distribution"][i]) }));
+  set(H, { o: Math.max(show("fam", "grad-0.3"), show("ml", "quiz-0.4")) }); fam.forEach((q, i) => q.forEach((e, j) => set(e, { o: go([["fam:linear", "fam:score", "fam:bell"], ["fam:logistic", "fam:sigmoid", "fam:coin"], ["fam:counts", "fam:exponential", "fam:poisson"]][i][j]) })));
+});
+</script>
+</body>
+</html>
