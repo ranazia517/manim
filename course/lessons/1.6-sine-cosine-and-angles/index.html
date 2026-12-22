@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>1.6 Sine, cosine and angles</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="81.45" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="sine-0.3">1.6</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="sine-0.3">Sine, cosine and angles</div>
+    <div class="eq" style="top: 330px;" data-in="sine:sine" data-out="trace-0.3">sin <i>θ</i> = <span class='red' id='sv'>0</span></div>
+    <div class="mid q" style="top: 440px;" data-in="sine:sine" data-out="trace-0.3">how high</div>
+    <div class="eq" style="top: 570px;" data-in="cosine:cosine" data-out="trace-0.3">cos <i>θ</i> = <span class='blue' id='cv'>0</span></div>
+    <div class="mid q" style="top: 680px;" data-in="cosine:across" data-out="trace-0.3">how far across</div>
+    <div class="say" style="top: 400px;" data-in="trace:circle" data-out="rad-0.3"><span class='red'>sine</span>: starts at zero</div>
+    <div class="say" style="top: 510px;" data-in="cwave" data-out="rad-0.3"><span class='blue'>cosine</span>: starts at the top</div>
+    <div class="say" style="top: 330px;" data-in="rad:radius" data-out="pyth-0.3">one <span class='shade'>radian</span>: a radius, bent along the edge</div>
+    <div class="eq" style="top: 620px;" data-in="full:two" data-out="pyth-0.3">full turn = 2π</div>
+    <div class="mid q" style="top: 730px;" data-in="full:two" data-out="pyth-0.3">about 6.28 radians</div>
+    <div class="eq" style="top: 400px;" data-in="pyth:squares" data-out="amp-0.3"><span class='blue'>cos</span><sup>2</sup><i>θ</i> + <span class='red'>sin</span><sup>2</sup><i>θ</i> = 1</div>
+    <div class="eq" style="top: 400px;" data-in="amp" data-out="ml-0.3"><span class='red' id='am'>1</span> × sin(<span class='blue' id='fr'>1</span> × <i>x</i>)</div>
+    <div class="mid" style="top: 540px;" data-in="amp:taller" data-out="ml-0.3"><span class='red'>outside: taller</span></div>
+    <div class="mid" style="top: 620px;" data-in="freq:faster" data-out="ml-0.3"><span class='blue'>inside: faster</span></div>
+    <div class="say" style="top: 360px;" data-in="ml:tell" data-out="quiz-0.4">each position gets its own mix of waves</div>
+    <div class="mid" style="top: 560px;" data-in="ml:tell" data-out="quiz-0.4">wave 1: <span id='w0'>0</span></div>
+    <div class="mid" style="top: 635px;" data-in="ml:tell" data-out="quiz-0.4">wave 2: <span id='w1'>0</span></div>
+    <div class="mid" style="top: 710px;" data-in="ml:tell" data-out="quiz-0.4">wave 3: <span id='w2'>0</span></div>
+    <div class="mid" style="top: 785px;" data-in="ml:tell" data-out="quiz-0.4">wave 4: <span id='w3'>0</span></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">cos(half a turn) = ?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="big" style="top: 620px;" data-in="answer" data-out="end-0.4">−1</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Sine is how high. Cosine is how far across</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 1.7 Sums, products and indices</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="79.95" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const W = add("g", {}), INK = "#22252b", RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413";
+const axis = add("path", { stroke: "#d9d1c0", "stroke-width": 4 }, W), ring = add("circle", { fill: "none", stroke: INK, "stroke-width": 7 }, W);
+const spokes = add("path", { stroke: "#d9d1c0", "stroke-width": 5 }, W);
+const arc = add("path", { fill: "none", stroke: INK, "stroke-width": 5 }, W);
+const across = add("line", { stroke: BLUE, "stroke-width": 13, "stroke-linecap": "round" }, W), high = add("line", { stroke: RED, "stroke-width": 13, "stroke-linecap": "round" }, W);
+const arm = add("line", { stroke: INK, "stroke-width": 8 }, W);
+const bend = add("path", { fill: "none", stroke: GOLD, "stroke-width": 18, "stroke-linecap": "round" }, W), laps = [0, 1, 2, 3, 4, 5, 6].map((i) => add("path", { fill: "none", stroke: i % 2 ? "#805600" : GOLD, "stroke-width": 18 }, W));
+const link = add("line", { stroke: RED, "stroke-width": 4, "stroke-dasharray": "4 12" }), rider = add("circle", { r: 24, fill: INK }, W);
+const tS = add("text", { class: "red", text: "sin" }, W), tC = add("text", { class: "blue", "text-anchor": "middle", text: "cos" }, W), t1 = add("text", { "text-anchor": "middle", text: "1" }, W), th = add("text", { "font-style": "italic", "text-anchor": "middle", text: "θ" }, W);
+const sw = add("path", { fill: "none", stroke: RED, "stroke-width": 9 }), cw = add("path", { fill: "none", stroke: BLUE, "stroke-width": 9 }), base = add("line", { x1: 530, x2: 1025, y1: 540, y2: 540, stroke: "#d9d1c0", "stroke-width": 4 });
+const G = add("g", {}), P = plane({ x: [0, 4 * Math.PI], y: [-3, 3], step: [Math.PI, 1], parent: G }), shaped = add("path", { fill: "none", stroke: RED, "stroke-width": 10 }, G);
+const M = add("g", {}), rows = [4, 2, 1, 0.5].map((f, i) => ({ f, y: 200 + i * 220, dot: null })), cur = add("line", { y1: 90, y2: 960, stroke: GOLD, "stroke-width": 8 }, M);
+for (const r of rows) { add("path", { d: "M" + Array.from({ length: 301 }, (_, k) => `${(100 + k * 3.08).toFixed(1)} ${(r.y - 75 * Math.sin((k / 300) * 2 * Math.PI * r.f)).toFixed(1)}`).join("L"), fill: "none", stroke: BLUE, "stroke-width": 7 }, M); r.dot = add("circle", { r: 18, fill: GOLD }, M); }
+lesson((t) => {
+  const small = show("trace-0.5", "rad-0.6", 0.9), cx = 560 - 270 * small, r = 380 - 195 * small, cy = 540, deg = Math.PI / 180;
+  const quiz = t > at("quiz-0.5");
+  const a = quiz ? Math.PI * go("quiz:half", 1.2) : t < at("trace-0.3") ? track(0, ["ride", 2.6, 52 * deg]) : t < at("rad-0.6") ? track(52 * deg, ["trace-0.3", 0.8, 0]) + 2 * Math.PI * line("trace:let", at("trace.end") + 1.6 - at("trace:let")) : track(0, ["pyth-0.4", 1.2, 48 * deg]);
+  const x = cx + r * Math.cos(a), y = cy - r * Math.sin(a);
+  set(W, { o: show(0.1, "amp-0.3") + go("quiz", 0.4) });
+  set(ring, { cx, cy, r }); set(axis, { d: `M${cx - r} ${cy}H${cx + r}M${cx} ${cy - r}V${cy + r}` });
+  set(spokes, { d: [0, 1, 2, 3].map((k) => `M${cx + r * Math.cos(a + k * 45 * deg)} ${cy - r * Math.sin(a + k * 45 * deg)}L${cx - r * Math.cos(a + k * 45 * deg)} ${cy + r * Math.sin(a + k * 45 * deg)}`).join(""), o: 1 - go("sine-0.3") });
+  set(rider, { cx: x, cy: y, r: 24 - 6 * small });
+  const radian = show("rad", "pyth-0.4");
+  set(arm, { x1: cx, y1: cy, x2: x, y2: y, o: quiz ? 1 - go("answer", 0.4) : show("sine-0.3", "rad-0.3") + go("pyth-0.4") });
+  const sO = quiz ? 0 : show("sine:height", "rad-0.4") + go("pyth:other"), cO = quiz ? go("answer") : show("cosine", "trace-0.4") + go("pyth:cosine");
+  set(high, { x1: x, x2: x, y1: cy, y2: y, o: sO }); set(across, { x1: cx, x2: x, y1: cy, y2: cy, o: cO });
+  set(tS, { x: x + 22, y: (cy + y) / 2 + 14, o: sO * (1 - small) }); set(tC, { x: (cx + x) / 2, y: cy + 66, o: cO * (1 - small) });
+  set(t1, { x: (cx + x) / 2 - 34, y: (cy + y) / 2 - 26, o: quiz ? 0 : go("pyth:long") });
+  const n = 0.2 * r; set(arc, { d: `M${cx + n} ${cy}A${n} ${n} 0 ${a > Math.PI ? 1 : 0} 0 ${cx + n * Math.cos(a)} ${cy - n * Math.sin(a)}`, o: quiz ? 0 : (show("sine:angle", "trace-0.4") + go("pyth")) }); set(th, { x: cx + 1.55 * n * Math.cos(a / 2), y: cy - 1.55 * n * Math.sin(a / 2) + 14, o: quiz ? 0 : show("sine:angle", "trace-0.4") + go("pyth") });
+  // The radius, standing at the edge, bends until it lies along the wheel.
+  const k = go("rad:bend", 1.6), pts = Array.from({ length: 41 }, (_, i) => { const s = i / 40, q = Math.max(k, 1e-4); return `${(cx + r - (r * (1 - Math.cos(s * q))) / q).toFixed(1)} ${(cy - (r * Math.sin(s * q)) / q).toFixed(1)}`; });
+  const lift = go("rad:take", 0.8);
+  set(bend, { d: lift < 1 ? `M${cx + r * lift} ${cy}L${cx + r * lift + r * (1 - lift)} ${cy - r * lift}` : "M" + pts.join("L"), o: show("rad:take", "pyth-0.4") });
+  laps.forEach((e, i) => { const s = i, f = Math.min(i + go(`full:turn+${i * 0.32}`, 0.3), 2 * Math.PI); set(e, { d: f > s ? `M${cx + r * Math.cos(s)} ${cy - r * Math.sin(s)}A${r} ${r} 0 0 0 ${cx + r * Math.cos(f)} ${cy - r * Math.sin(f)}` : "", o: i ? show("full", "pyth-0.4") : 0 }); });
+  // The trace.
+  const run = t < at("trace") ? 0 : t < at("rad") ? a : 0, wx = (v) => 530 + (v / (2 * Math.PI)) * 480, tr = show("trace", "rad-0.4");
+  const wave = (f, to) => "M" + Array.from({ length: 121 }, (_, i) => { const v = (to * i) / 120; return `${wx(v).toFixed(1)} ${(cy - 185 * f(v)).toFixed(1)}`; }).join("L");
+  set(sw, { d: wave(Math.sin, run), o: tr }); set(base, { o: tr }); set(cw, { d: wave(Math.cos, 2 * Math.PI * go("cwave", 1.8)), o: tr * go("cwave", 0.1) });
+  set(link, { x1: x, y1: y, x2: wx(run), y2: y, o: tr * (1 - go("trace.end", 1.6)) });
+  $("sv").textContent = fix(Math.sin(a), 2); $("cv").textContent = fix(Math.cos(a), 2);
+  const A = track(1, ["amp:taller-0.5", 1.4, 2.5], ["freq", 0.9, 1]), F = track(1, ["freq:faster-0.6", 1.8, 3]);
+  set(G, { o: show("amp", "ml-0.3") }); set(shaped, { d: P.path((v) => A * Math.sin(F * v), 0, 4 * Math.PI, 400) }); $("am").textContent = fix(A, 1); $("fr").textContent = fix(F, 1);
+  set(M, { o: show("ml", "quiz-0.4") }); const c = 0.06 + 0.62 * line("ml:tell", 4.2); set(cur, { x1: 100 + 924 * c, x2: 100 + 924 * c, o: go("ml:tell") });
+  rows.forEach((q, i) => { const v = Math.sin(c * 2 * Math.PI * q.f); set(q.dot, { cx: 100 + 924 * c, cy: q.y - 75 * v, o: go("ml:tell") }); $(`w${i}`).textContent = fix(v, 2); });
+});
+</script>
+</body>
+</html>

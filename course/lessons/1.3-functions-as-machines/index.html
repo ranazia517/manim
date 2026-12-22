@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>1.3 Functions as machines</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="83.39" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="rule">1.3</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="rule">Functions as machines</div>
+    <div class="eq" style="top: 320px;" data-in="rule:f" data-out="chain-0.3"><i>f</i>(<i>x</i>) = 2<i>x</i> + 1</div>
+    <div class="eq" style="top: 470px;" data-in="feed:three" data-out="domain-0.3"><span class='blue'>1</span> → <span class='red'>3</span></div>
+    <div class="eq" style="top: 565px;" data-in="feed:five" data-out="domain-0.3"><span class='blue'>2</span> → <span class='red'>5</span></div>
+    <div class="eq" style="top: 660px;" data-in="feed:seven" data-out="domain-0.3"><span class='blue'>3</span> → <span class='red'>7</span></div>
+    <div class="say" style="top: 480px;" data-in="domain:domain" data-out="chain-0.3"><span class='blue'>domain</span>: what can go in</div>
+    <div class="say" style="top: 680px;" data-in="domain:range" data-out="chain-0.3"><span class='red'>range</span>: what can come out</div>
+    <div class="eq" style="top: 320px;" data-in="chain" data-out="inverse-0.3"><i>f</i>(<i>x</i>) = 2<i>x</i> + 1</div>
+    <div class="eq" style="top: 430px;" data-in="chain:squares" data-out="inverse-0.3"><i>g</i>(<i>x</i>) = <i>x</i><sup>2</sup></div>
+    <div class="eq" style="top: 610px;" data-in="two:twenty" data-out="inverse-0.3"><i>g</i>(<i>f</i>(2)) = 25</div>
+    <div class="eq" style="top: 720px;" data-in="order:nine" data-out="inverse-0.3"><i>f</i>(<i>g</i>(2)) = 9</div>
+    <div class="eq" style="top: 330px;" data-in="inverse:five" data-out="square-0.3">5 → 2</div>
+    <div class="mid" style="top: 460px;" data-in="inverse:halve" data-out="square-0.3"><i>f</i><sup> −1</sup>(<i>y</i>) = (<i>y</i> − 1) ÷ 2</div>
+    <div class="eq" style="top: 330px;" data-in="square:three" data-out="net-0.3">3<sup>2</sup> = 9</div>
+    <div class="eq" style="top: 440px;" data-in="square:minus" data-out="net-0.3">(−3)<sup>2</sup> = 9</div>
+    <div class="say" style="top: 600px;" data-in="square:two" data-out="net-0.3">two inputs, one output: no way back</div>
+    <div class="say" style="top: 400px;" data-in="net" data-out="quiz-0.4">a neural network is a long chain of functions</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4"><i>g</i>(<i>f</i>(1)) = ?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="big" style="top: 600px;" data-in="answer:nine" data-out="end-0.4">9</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">One input, one output, and you can chain them</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 1.4 Lines, parabolas and polynomials</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="81.89" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const single = add("g", {});
+const box = (g, cx, w, name, what) => {
+  add("rect", { x: cx - w / 2, y: 400, width: w, height: 280, rx: 16, fill: "#22252b" }, g);
+  add("text", { x: cx, y: 530, "text-anchor": "middle", class: "xl on", "font-style": "italic", text: name }, g);
+  return add("text", { x: cx, y: 630, "text-anchor": "middle", class: "on", text: what }, g);
+};
+const belt = (g) => add("line", { x1: 95, x2: 1025, y1: 610, y2: 610, stroke: "#d9d1c0", "stroke-width": 16, "stroke-linecap": "round" }, g);
+belt(single);
+const what = box(single, 560, 330, "f", "× 2, then + 1");
+const pair = add("g", {}); belt(pair);
+const fBox = add("g", {}, pair), gBox = add("g", {}, pair);
+box(fBox, 0, 230, "f", "×2, +1"); box(gBox, 0, 230, "g", "square");
+// A ball that carries a number along the belt; it hides behind the boxes.
+const ball = add("g", {}), disc = add("circle", { cx: 0, cy: 0, r: 58, fill: "#1f5fa8" }, ball), num = add("text", { x: 0, y: 26, "text-anchor": "middle", class: "lg on" }, ball);
+$("art").insertBefore(ball, single);
+const carry = (stops, from, to) => {
+  // stops: [x, value]; the value changes inside each box.
+  const s = clamp((now - from) / (to - from)); let x = 0, v = stops[0][1];
+  const xa = stops[0][0], xb = stops.at(-1)[0]; x = xa + (xb - xa) * s;
+  stops.forEach(([p, val], i) => { if (x >= p) v = val; });
+  set(ball, { transform: `translate(${x} 545)`, o: Math.min(1, s * 8) * (now < to + 0.9 ? 1 : Math.max(0, 1 - (now - to - 0.9) * 3)) });
+  num.textContent = String(v).replace("-", "−"); disc.setAttribute("fill", v === stops[0][1] && x < stops[1][0] ? "#1f5fa8" : "#c8381a");
+};
+let now = 0;
+const G = add("g", {}), P = plane({ x: [-1, 4], y: [-1, 9], parent: G });
+for (const v of [1, 2, 3]) add("text", { x: P.X(v), y: P.Y(0) + 56, "text-anchor": "middle", class: "sm q", text: v }, G);
+for (const v of [3, 5, 7]) add("text", { x: P.X(0) - 20, y: P.Y(v) + 15, "text-anchor": "end", class: "sm q", text: v }, G);
+const dom = add("line", { y1: P.Y(0), y2: P.Y(0), stroke: "#1f5fa8", "stroke-width": 18 }, G), ran = add("line", { x1: P.X(0), x2: P.X(0), stroke: "#c8381a", "stroke-width": 18 }, G);
+const curve = add("path", { fill: "none", stroke: "#22252b", "stroke-width": 9, "stroke-linecap": "round" }, G);
+const dots = [[1, 3], [2, 5], [3, 7]].map(([x, y]) => add("circle", { cx: P.X(x), cy: P.Y(y), fill: "#22252b" }, G));
+const H = add("g", {}), Q = plane({ x: [-4, 4], y: [-1, 10], parent: H });
+for (const v of [-3, 3]) add("text", { x: Q.X(v), y: Q.Y(0) + 60, "text-anchor": "middle", class: "blue", text: fix(v) }, H);
+add("text", { x: Q.X(0) + 16, y: Q.Y(9) - 16, class: "red", text: "9" }, H);
+const para = add("path", { fill: "none", stroke: "#22252b", "stroke-width": 9 }, H);
+const back = [1, -1].map((s) => add("path", { fill: "none", stroke: "#e2a413", "stroke-width": 9 }, H));
+const N = add("g", {}), layers = [3, 5, 5, 5, 2], X = (i) => 150 + i * 205, Y = (i, j) => 540 + (j - (layers[i] - 1) / 2) * 170, wires = [], nodes = [];
+layers.forEach((c, i) => { if (i) for (let a = 0; a < layers[i - 1]; a++) for (let b = 0; b < c; b++) wires.push([i, add("line", { x1: X(i - 1), y1: Y(i - 1, a), x2: X(i), y2: Y(i, b), "stroke-width": 4 }, N)]); });
+layers.forEach((c, i) => { for (let j = 0; j < c; j++) nodes.push([i, add("rect", { x: X(i) - 38, y: Y(i, j) - 38, width: 76, height: 76, rx: 10 }, N)]); });
+lesson((t) => {
+  now = t;
+  set(single, { o: show(0.2, "graph-0.2") + show("inverse", "square-0.3") });
+  what.textContent = t > at("inverse-0.5") ? (t > at("inverse:take") ? "− 1, then ÷ 2" : "run backwards") : t > at("rule:doubles") ? "× 2, then + 1" : "";
+  set(pair, { o: show("chain", "inverse-0.3") + go("quiz", 0.4) });
+  const sw = t > at("quiz-0.5") ? 0 : go("order", 1.2);
+  set(fBox, { transform: `translate(${340 + 440 * sw} ${-160 * Math.sin(Math.PI * sw)})` }); set(gBox, { transform: `translate(${780 - 440 * sw} ${160 * Math.sin(Math.PI * sw)})`, o: go("chain:second") });
+  if (t < at("rule")) carry([[110, 1], [560, 3], [1000, 3]], at("machine:number"), at("machine.end"));
+  else if (t < at("feed:two-0.35")) carry([[110, 1], [560, 3], [1000, 3]], at("feed"), at("feed:three"));
+  else if (t < at("feed:three#2-0.75")) carry([[110, 2], [560, 5], [1000, 5]], at("feed:two-0.35"), at("feed:five"));
+  else if (t < at("chain")) carry([[110, 3], [560, 7], [1000, 7]], at("feed:three#2-0.7"), at("feed:seven"));
+  else if (t < at("order:two-0.2")) carry([[110, 2], [340, 5], [780, 25], [1000, 25]], at("two"), at("two:twenty"));
+  else if (t < at("inverse")) carry([[110, 2], [340, 4], [780, 9], [1000, 9]], at("order:two-0.1"), at("order:nine"));
+  else if (t < at("quiz")) carry([[1000, 5], [560, 2], [110, 2]].map(([x, v]) => [x, v]), at("inverse:five"), at("inverse:five") + 1);
+  else carry([[110, 1], [340, 3], [780, 9], [1000, 9]], at("answer"), at("answer:nine"));
+  if (t >= at("inverse") && t < at("quiz")) { // right to left
+    const s = clamp((t - at("inverse:take")) / (at("inverse:two") - at("inverse:take"))), x = 1000 - 890 * s;
+    set(ball, { transform: `translate(${x} 545)`, o: show("inverse:take", "square-0.3") }); num.textContent = x > 560 ? "5" : "2"; disc.setAttribute("fill", x > 560 ? "#c8381a" : "#1f5fa8");
+  }
+  set(G, { o: show("graph", "chain-0.3") });
+  dots.forEach((e, i) => set(e, { r: 17 * go(`graph+${0.3 + i * 0.5}`, 0.4) }));
+  set(curve, { d: P.path((x) => 2 * x + 1, -1, -1 + 5 * go("graph:fill", 2)) });
+  const a = go("domain:domain", 0.9), b = go("domain:range", 0.9);
+  set(dom, { x1: P.X(-1), x2: P.X(-1 + 5 * a), o: a > 0 ? 1 : 0 }); set(ran, { y1: P.Y(-1), y2: P.Y(-1 + 10 * b), o: b > 0 ? 1 : 0 });
+  set(H, { o: show("square", "net-0.3") });
+  set(para, { d: Q.path((x) => x * x, -3.16, -3.16 + 6.32 * go("square", 1.2)) });
+  back.forEach((e, i) => { const s = i ? -1 : 1, k = go(i ? "square:minus" : "square:three", 0.9); set(e, { d: `M${Q.X(0)} ${Q.Y(9)}H${Q.X(3 * s * Math.min(1, k * 2))}V${Q.Y(9 - 9 * Math.max(0, k * 2 - 1))}`, o: k > 0 ? 1 : 0 }); });
+  set(N, { o: show("net", "quiz-0.4") });
+  const wave = line("net+0.6", 3.2) * 5;
+  wires.forEach(([i, e]) => set(e, { stroke: wave > i - 0.3 ? "#c8381a" : "#d9d1c0" })); nodes.forEach(([i, e]) => set(e, { fill: wave > i ? "#c8381a" : "#22252b" }));
+});
+</script>
+</body>
+</html>

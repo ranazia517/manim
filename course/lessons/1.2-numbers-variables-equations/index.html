@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>1.2 Numbers, variables and equations</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="86.07" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="taxi:costs">1.2</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="taxi:costs">Numbers, variables and equations</div>
+    <div class="mid" style="top: 330px;" data-in="taxi:two" data-out="x-0.3"><span class='red'>$2</span> to get in</div>
+    <div class="mid" style="top: 420px;" data-in="taxi:three" data-out="x-0.3"><span class='blue'>$3</span> for each km</div>
+    <div class="say" style="top: 570px;" data-in="paid:how" data-out="x-0.3">How far did you go?</div>
+    <div class="mid" style="top: 330px;" data-in="x:x" data-out="ineq-0.3"><i>x</i> = distance in km</div>
+    <div class="eq" style="top: 450px;" data-in="eqn" data-out="ineq-0.3"><span class='blue'>3<i>x</i></span> + <span class='red'>2</span> = 11</div>
+    <div class="eq" style="top: 560px;" data-in="sub:both" data-out="ineq-0.3"><span class='blue'>3<i>x</i></span> = 9</div>
+    <div class="eq" style="top: 670px;" data-in="div:so" data-out="ineq-0.3"><span class='blue'><i>x</i></span> = 3</div>
+    <div class="eq" style="top: 330px;" data-in="ineq:fourteen" data-out="flip-0.3">3<i>x</i> + 2 ≤ 14</div>
+    <div class="eq" style="top: 440px;" data-in="ineq:same" data-out="flip-0.3">3<i>x</i> ≤ 12</div>
+    <div class="eq" style="top: 550px;" data-in="ineq:x" data-out="flip-0.3"><span class='shade'><i>x</i> ≤ 4</span></div>
+    <div class="eq" style="top: 330px;" data-in="flip:two" data-out="abs-0.3"><span class='blue'>2</span> &lt; <span class='red'>3</span></div>
+    <div class="mid q" style="top: 450px;" data-in="flip:multiply" data-out="abs-0.3">multiply by −1</div>
+    <div class="eq" style="top: 540px;" data-in="flip:minus#2" data-out="abs-0.3"><span class='blue'>−2</span> &gt; <span class='red'>−3</span></div>
+    <div class="eq" style="top: 330px;" data-in="abs:two" data-out="err-0.3">|3| = 3</div>
+    <div class="eq" style="top: 450px;" data-in="abs:whichever" data-out="err-0.3">|−3| = 3</div>
+    <div class="mid q" style="top: 330px;" data-in="err" data-out="quiz-0.4">|guess − truth|</div>
+    <div class="eq" style="top: 430px;" data-in="err:ten" data-out="quiz-0.4">|10 − 7| = 3</div>
+    <div class="eq" style="top: 550px;" data-in="err:four" data-out="quiz-0.4">|4 − 7| = 3</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">2<i>x</i> − 1 = 7</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 520px;" data-in="answer:two" data-out="end-0.4">2<i>x</i> = 8</div>
+    <div class="eq" style="top: 630px;" data-in="answer:x#2" data-out="end-0.4"><i>x</i> = 4</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">An equation is a balance. Keep it level</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 1.3 Functions as machines</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="84.57" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+// The taxi ride.
+const ride = add("g", {});
+add("line", { x1: 130, x2: 1000, y1: 640, y2: 640, stroke: "#22252b", "stroke-width": 8, "stroke-linecap": "round" }, ride);
+const driven = add("line", { x1: 130, y1: 640, y2: 640, stroke: "#1f5fa8", "stroke-width": 14, "stroke-linecap": "round" }, ride);
+const cab = add("g", {}, ride);
+add("path", { d: "M-80 0V-42L-48 -50L-28 -88H34L58 -50L84 -42V0Z", fill: "#e2a413" }, cab);
+for (const x of [-44, 48]) add("circle", { cx: x, cy: 0, r: 19, fill: "#22252b" }, cab);
+const fare = add("text", { x: 560, y: 400, "text-anchor": "middle", class: "xl" }, ride);
+const far = add("text", { x: 560, y: 740, "text-anchor": "middle", class: "lg blue", text: "? km" }, ride);
+// The scale: three x-boxes and 2 on the left, 9 + 2 on the right.
+const scale = add("g", {});
+add("path", { d: "M560 470L500 880H620Z", fill: "#d9d1c0" }, scale);
+const beam = add("g", {}, scale);
+add("line", { x1: 130, x2: 990, y1: 470, y2: 470, stroke: "#22252b", "stroke-width": 14, "stroke-linecap": "round" }, beam);
+const S = 72, box = (x, y, w, h, col, text) => {
+  const g = add("g", {}, beam);
+  add("rect", { x, y, width: w, height: h, rx: 6, fill: col, stroke: "#f4efe4", "stroke-width": 5 }, g);
+  if (text) add("text", { x: x + w / 2, y: y + h / 2 + 26, "text-anchor": "middle", class: "lg on", "font-style": "italic", text }, g);
+  return g;
+};
+const col = (side, i) => (side ? 700 : 160) + i * 92;
+const xs = [0, 1, 2].map((i) => box(col(0, i), 463 - 3 * S, 86, 3 * S, "#1f5fa8", "x"));
+const units = [0, 1, 2].map((i) => [0, 1, 2].map((j) => box(col(1, i) + 7, 463 - (j + 1) * S, S, S, "#22252b")));
+const twoL = [0, 1].map((i) => box(col(0, i) + 7, 463 - 4 * S, S, S, "#c8381a"));
+const twoR = [0, 1].map((i) => box(col(1, i) + 7, 463 - 4 * S, S, S, "#c8381a"));
+// Number lines.
+const g1 = add("g", {}), A = numline({ x0: 0, x1: 6, parent: g1 });
+const upto = add("line", { x1: A(0), y1: 540, y2: 540, stroke: "#e2a413", "stroke-width": 26, "stroke-linecap": "round" }, g1);
+const stop4 = add("circle", { cy: 540, r: 24, fill: "#e2a413", cx: A(4) }, g1);
+const g2 = add("g", {}), B = numline({ x0: -4, x1: 4, parent: g2 });
+const span = add("path", { fill: "none", stroke: "#e2a413", "stroke-width": 12 }, g2), span2 = add("path", { fill: "none", stroke: "#e2a413", "stroke-width": 12 }, g2);
+const p2 = add("circle", { cy: 540, r: 24, fill: "#1f5fa8" }, g2), p3 = add("circle", { cy: 540, r: 24, fill: "#c8381a" }, g2);
+const g3 = add("g", {}), C = numline({ x0: 0, x1: 12, step: 1, parent: g3 });
+add("circle", { cx: C(7), cy: 540, r: 24, fill: "#22252b" }, g3);
+add("text", { x: C(7), y: 690, "text-anchor": "middle", text: "truth" }, g3);
+const guesses = [[10, "err:ten"], [4, "err:four"]].map(([v, m]) => {
+  const g = add("g", { "data-in": m, "data-out": "quiz-0.4" }, g3);
+  add("circle", { cx: C(v), cy: 540, r: 24, fill: "#c8381a" }, g);
+  add("text", { x: C(v), y: 690, "text-anchor": "middle", class: "red", text: "guess" }, g);
+  add("path", { d: `M${C(7)} 480V450H${C(v)}V480`, fill: "none", stroke: "#e2a413", "stroke-width": 12 }, g);
+  add("text", { x: (C(7) + C(v)) / 2, y: 415, "text-anchor": "middle", class: "lg shade", text: "3" }, g);
+});
+const g4 = add("g", {}), D = numline({ x0: 0, x1: 6, parent: g4 }), sol = add("circle", { cy: 540, r: 26, fill: "#1f5fa8" }, g4);
+lesson((t) => {
+  set(ride, { o: 1 - go("eqn-0.4", 0.4) });
+  const s = line("taxi:three", at("paid:eleven") - at("taxi:three")), px = 130 + 740 * s;
+  set(cab, { transform: `translate(${px} 620)` }); set(driven, { x2: px });
+  set(fare, { text: `$${Math.round(2 + 9 * s)}`, o: go("taxi:two") }); set(far, { o: go("paid:how") });
+  far.textContent = t > at("x:x") ? "x km" : "? km";
+  set(scale, { o: show("eqn", "ineq-0.3") });
+  const gone = go("sub", 0.7), goneR = go("sub+0.7", 0.7);
+  beam.setAttribute("transform", `rotate(${4 * (gone - goneR) + 1.2 * Math.exp(-Math.max(0, t - at("eqn")) * 1.2) * Math.sin((t - at("eqn")) * 5)} 560 470)`);
+  twoL.forEach((e) => set(e, { o: 1 - gone, transform: `translate(0 ${-120 * gone})` }));
+  twoR.forEach((e) => set(e, { o: 1 - goneR, transform: `translate(0 ${-120 * goneR})` }));
+  const part = go("div:three", 0.7), drop = go("div:keep", 0.7);
+  xs.forEach((e, i) => set(e, { o: i ? 1 - drop : 1, transform: `translate(${(i - 1) * 22 * part} 0)` }));
+  units.forEach((c, i) => c.forEach((e) => set(e, { o: i ? 1 - drop : 1, transform: `translate(${(i - 1) * 22 * part} 0)` })));
+  set(g1, { o: show("ineq", "flip-0.3") });
+  set(upto, { x2: A(4 * go("ineq:x", 1.2)), o: go("ineq:x", 0.2) }); set(stop4, { o: go("ineq:x+1", 0.3) });
+  set(g2, { o: show("flip", "err-0.3") });
+  const m = go("flip:multiply", 1.6), abs = go("abs", 0.4);
+  set(p2, { cx: B(2 - 4 * m), cy: 540 - 220 * Math.sin(Math.PI * m), o: go("flip:two") * (1 - abs) });
+  set(p3, { cx: B(abs > 0.5 ? 3 : 3 - 6 * m), cy: 540 - (abs > 0.5 ? 0 : 330 * Math.sin(Math.PI * m)), o: go("flip:three") });
+  set(span, { d: `M${B(0)} 480V450H${B(3 * go("abs:two", 0.8))}V480`, o: go("abs:two", 0.2) });
+  set(span2, { d: `M${B(0)} 480V450H${B(-3 * go("abs:whichever", 0.8))}V480`, o: go("abs:whichever", 0.2) });
+  if (abs > 0.5 && t > at("abs:whichever")) set(p2, { cx: B(-3), cy: 540, fill: "#c8381a", o: go("abs:whichever") }); else set(p2, { fill: "#1f5fa8" });
+  set(g3, { o: show("err", "quiz-0.4") });
+  set(g4, { o: go("quiz", 0.4) }); set(sol, { cx: D(4 * go("answer:x#2", 0.9)), o: go("answer:x#2", 0.2) });
+});
+</script>
+</body>
+</html>
