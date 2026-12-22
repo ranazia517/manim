@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1920, height=1080" />
-<title>7.15 Convergence, the law of large numbers and the central limit theorem</title>
+<title>7.15 The law of large numbers</title>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <script src="assets/cues.js"></script>
 <script src="assets/lesson.js"></script>
@@ -14,7 +14,7 @@
   <svg id="art" viewBox="0 0 1920 1080"></svg>
   <div class="side">
     <div class="mid q" style="top: 380px;" data-in="0.1" data-out="settle:settles-0.5">7.15</div>
-    <div class="title" style="top: 450px;" data-in="0.1" data-out="settle:settles-0.5">Convergence, the law of large numbers and the central limit theorem</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="settle:settles-0.5">The law of large numbers</div>
     <div class="say" style="top: 330px;" data-in="lln:law" data-out="root-0.3"><span class='shade'>law of large numbers</span></div>
     <div class="say" style="top: 520px;" data-in="conv:rare" data-out="root-0.3">converge: leaving the band gets as rare as you like</div>
     <div class="eq" style="top: 330px;" data-in="root:square" data-out="one-0.3">error ≈ <span class='op'><span style='border-bottom:5px solid;padding:0 14px'>σ</span><span>√<i>n</i></span></span></div>
@@ -24,10 +24,10 @@
     <div class="say" style="top: 520px;" data-in="why:pushes" data-out="fail-0.3">many small, independent pushes make a bell</div>
     <div class="say" style="top: 400px;" data-in="fail:never" data-out="quiz-0.4">wild values: the average never settles</div>
     <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
-    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">an error 10 times smaller. How much more data?</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">10 × less error. How much more data?</div>
     <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
-    <div class="eq" style="top: 640px;" data-in="answer:root" data-out="end-0.4">√100 = 10</div>
-    <div class="eq" style="top: 760px;" data-in="answer" data-out="end-0.4"><span class='red'>100 times</span></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='red'>100 times</span></div>
+    <div class="eq" style="top: 760px;" data-in="answer:root" data-out="end-0.4">√100 = 10</div>
     <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">One roll is chance. A thousand are a pattern</div>
     <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 7.16 Markov chains</div>
   </div>
@@ -52,12 +52,12 @@ const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
 const A = grp(), P = plane({ x: [0, 400], y: [1, 6], step: [100, 1], box: [130, 90, 860, 800], parent: A }), bandA = box(130, P.Y(3.8), 860, P.Y(3.2) - P.Y(3.8), GOLD, A, { "fill-opacity": 0.35 }), target = ln(`M130 ${P.Y(3.5)}H990`, INK, 5, A, { "stroke-dasharray": "3 14" }); for (let v = 1; v <= 6; v++) T(110, P.Y(v) + 16, v, "sm q", A, "end"); for (const v of [100, 200, 300, 400]) T(P.X(v), 955, v, "sm q", A); T(560, 1030, "number of rolls", "q", A);
 const runs = Array.from({ length: 7 }, (_, k) => { const u = rng(40 + k); let s = 0; return { avg: Array.from({ length: 400 }, (_, i) => { s += 1 + Math.floor(6 * u()); return s / (i + 1); }), e: ln("", [RED, BLUE, GOLD, INK, "#7a7f8a", BLUE, GOLD][k], k ? 6 : 10, A) }; }); A.appendChild(runs[0].e);
 const pathOf = (V, a, n) => { let q = ""; for (let i = 0; i < n; i++) q += `${i ? "L" : "M"}${V.X(i + 1).toFixed(1)} ${V.Y(a[i]).toFixed(1)}`; return q; };
-const E = grp(), Q = plane({ x: [0, 420], y: [0, 0.6], step: [100, 0.2], box: [150, 120, 850, 740], parent: E }), er = ln(Q.path((x) => 1.708 / Math.sqrt(x), 8.2, 420, 300), BLUE, 12, E), mark = [[100, 0.171, "0.17"], [400, 0.0854, "0.085"]].map(([x, y, s]) => { const e = grp(E); add("circle", { cx: Q.X(x), cy: Q.Y(y), r: 20, fill: RED }, e); T(Q.X(x), Q.Y(y) - 40, s, "red", e); return e; }); for (const v of [100, 200, 300, 400]) T(Q.X(v), Q.Y(0) + 62, v, "sm q", E); T(575, Q.Y(0) + 140, "number of rolls", "q", E); T(170, 160, "typical error", "q", E, "start");
+const E = grp(), Q = plane({ x: [0, 420], y: [0, 0.6], step: [100, 0.2], box: [150, 120, 850, 740], parent: E }), er = ln(Q.path((x) => 1.708 / Math.sqrt(x), 8.2, 420, 300), BLUE, 12, E), mark = [[100, 0.171, "0.17"], [400, 0.0854, "0.085"]].map(([x, y, s]) => { const e = grp(E); add("circle", { cx: Q.X(x), cy: Q.Y(y), r: 20, fill: RED }, e); T(Q.X(x), Q.Y(y) - 40, s, "red", e); return e; }); for (const v of [100, 200, 300, 400]) T(Q.X(v), Q.Y(0) + 62, v, "sm q", E); T(575, Q.Y(0) + 140, "number of rolls", "q", E); T(240, 160, "typical error", "q", E, "start");
 const conv = (a, c) => { const o = Array(a.length + c.length - 1).fill(0); a.forEach((x, i) => c.forEach((y, j) => (o[i + j] += x * y))); return o; }, power = (d, n) => { let o = d; for (let i = 1; i < n; i++) o = conv(o, d); return o; };
 // A bar chart of the sum of n draws, squeezed to the same width: middle four spreads each way.
 const hist = (d, n, fill, wide) => { const e = grp(), o = power(d, n), m = o.reduce((a, p, i) => a + p * i, 0), sd = Math.sqrt(o.reduce((a, p, i) => a + p * (i - m) ** 2, 0)), w = wide / sd, peak = Math.max(...o); o.forEach((p, i) => { const x = 560 + (i - m) * w; if (p > peak * 0.002 && x > 90 && x < 1030) { const h = (560 * p) / w * (wide / 128) * 1.75 * 128 / 1; const hh = Math.min(700, (p / w) * 128 * 1350 / 1 * 1); box(x - w / 2 + Math.min(5, w * 0.08), 860 - hh, w - Math.min(10, w * 0.16), hh, fill, e); } }); base(95, 1025, 863, e); return e; };
 const die = Array(6).fill(1 / 6), odd = [0.5, 0.25, 0.12, 0.07, 0.04, 0.02], D = [1, 2, 3, 10].map((n) => hist(die, n, BLUE, 128)), O = [1, 3, 8, 40].map((n) => hist(odd, n, RED, 128)), bellO = grp(), BP = plane({ x: [-3.6328, 3.6328], y: [0, 0.52], step: [0, 0], box: [95, 158, 930, 702], parent: bellO }), bl = ln(BP.path((x) => bell(x), -3.6, 3.6), INK, 9, bellO);
-const F = grp(), W = plane({ x: [0, 400], y: [-12, 12], step: [100, 4], box: [130, 90, 860, 800], parent: F }), wild = [3, 14].map((sd, k) => { const u = rng(sd); let s = 0; return { avg: Array.from({ length: 400 }, (_, i) => { s += Math.tan(Math.PI * (u() - 0.5)); return Math.max(-11.9, Math.min(11.9, s / (i + 1))); }), e: ln("", [RED, BLUE][k], 8, F) }; }); T(560, 1000, "number of draws", "q", F);
+const F = grp(), W = plane({ x: [0, 400], y: [-12, 12], step: [100, 4], box: [130, 90, 860, 800], parent: F }), wild = [64, 132].map((sd, k) => { const u = rng(sd); let s = 0; return { avg: Array.from({ length: 400 }, (_, i) => { s += Math.tan(Math.PI * (u() - 0.5)); return Math.max(-11.9, Math.min(11.9, s / (i + 1))); }), e: ln("", [RED, BLUE][k], 8, F) }; }); T(560, 1000, "number of draws", "q", F);
 const H = grp(), few = Array.from({ length: 100 }, (_, i) => box(150 + (i % 10) * 82, 130 + Math.floor(i / 10) * 82, 66, 66, i ? "#b9cbe0" : BLUE, H, { rx: 9 }));
 lesson((t) => {
   set(A, { o: show(0.1, "root-0.3") }); runs.forEach((q, k) => { const n = k ? Math.floor(400 * line(`lln+${k * 0.25}`, 2.6)) : Math.floor(400 * Math.pow(line("roll:again", at("settle.end") - at("roll:again")), 1.7)) ; set(q.e, { d: pathOf(P, q.avg, n), o: k ? 0.75 : 1 }); }); set(target, { o: go("settle:three") }); set(bandA, { o: go("conv:band") });

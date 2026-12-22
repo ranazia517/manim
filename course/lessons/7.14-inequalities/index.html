@@ -29,8 +29,8 @@
     <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">average 5 minutes. Who waits 50 or more?</div>
     <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
     <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">at most <span class='op'><span style='border-bottom:5px solid;padding:0 14px'>5</span><span>50</span></span> = <span class='red'>10%</span></div>
-    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Know a little, and you can still promise something</div>
-    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 7.15 Convergence and the law of large numbers</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Know a little, promise something</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 7.15 The law of large numbers</div>
   </div>
   <audio id="voice" class="clip" data-start="0" data-duration="1" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
 </div>
@@ -58,11 +58,11 @@ const lump = (x) => 0.76 * bell(x, 0, 0.35) + 0.12 * bell(x, 2.6, 0.32) + 0.12 *
 const J = grp(), Q = plane({ x: [0, 7], y: [0, 42], step: [1, 10], box: [150, 75, 850, 860], parent: J }), cu = ln("", BLUE, 12, J), ch = ln(`M${Q.X(2)} ${Q.Y(4)}L${Q.X(6)} ${Q.Y(36)}`, RED, 9, J), pts = [[2, 4], [6, 36]].map(([x, y]) => add("circle", { cx: Q.X(x), cy: Q.Y(y), r: 18, fill: INK }, J)), dn = add("circle", { cx: Q.X(4), cy: Q.Y(16), r: 22, fill: BLUE }, J), up = add("circle", { cx: Q.X(4), cy: Q.Y(20), r: 22, fill: RED }, J), t16 = T(Q.X(4) + 34, Q.Y(16) + 40, "16", "blue", J, "start"), t20 = T(Q.X(4) - 34, Q.Y(20) - 10, "20", "red", J, "end"); for (const v of [2, 4, 6]) T(Q.X(v), Q.Y(0) + 66, v, "", J); for (const v of [10, 20, 30, 40]) T(Q.X(0) - 16, Q.Y(v) + 16, v, "sm q", J, "end");
 const M = grp(), rowsM = [["Markov", "an average"], ["Chebyshev", "an average and a spread"], ["Jensen", "a curve that bends up"]].map(([a, c], i) => { const e = grp(M), y = 200 + i * 270; box(130, y, 860, 210, "#fffdf7", e, { rx: 20, stroke: PALE, "stroke-width": 5 }); T(180, y + 95, a, "lg", e, "start"); T(180, y + 165, c, "q", e, "start"); return e; });
 lesson((t) => {
-  set(A.e, { o: show(0.1, "cheb-0.3") }); const mv = go("wait:forty", 1), pt = [mix(6, 0, go("mark", 1)), mix(9, 0, go("mark", 1)), mix(12, 0, go("mark", 1)), mix(13, 40, go("mark", 1))]; A.men.forEach((m, i) => set(m, { transform: `translate(${A.X(pt[i]) + (i < 3 ? (i - 1) * 74 * go("mark", 1) : 0)} 640)`, o: go(0.3 + i * 0.3) })); set(A.tri, { o: 0 });
+  set(A.e, { o: show(0.1, "cheb-0.3") }); const mv = go("wait:forty", 1), mk1 = go("mark", 1), pt = [4, 8, 12, 16].map((v, i) => mix(v, i < 3 ? 0 : 40, mk1)); A.men.forEach((m, i) => set(m, { transform: `translate(${A.X(pt[i])} ${640 - (i < 3 ? 152 * i * mk1 : 0)})`, o: go(0.3 + i * 0.3) })); set(A.tri, { o: 0 });
   set(B, { o: show("cheb", "jen-0.3") }); const k = go("any:shape", 1.5), f = (x) => mix(bell(x), odd(x), k); set(cb, { d: P.path(f, -4, 4, 320) }); set(ins, { d: under(P, f, -2, 2, 240), o: go("cheb:quarters") }); mk.forEach((e) => set(e, { o: go("cheb:deviations") })); $("sh").textContent = Math.round(100 * share(f)) + "%";
   set(J, { o: show("jen", "ml-0.3") }); set(cu, { d: Q.path((x) => x * x, 0, 6.45 * go("jen:square", 1.2)) }); pts.forEach((e, i) => set(e, { o: go(i ? "jen:six" : "jen:two") })); set(dn, { o: go("jen:sixteen") }); set(t16, { o: go("jen:sixteen") }); set(up, { o: go("chord:twenty") }); set(t20, { o: go("chord:twenty") }); set(ch, { o: go("chord:average") });
   set(M, { o: show("ml", "quiz-0.4") }); rowsM.forEach((e, i) => set(e, { o: go(`ml+${0.2 + i * 0.35}`) }));
-  set(H.e, { o: go("quiz", 0.4) }); const a = go("answer", 1); H.men.forEach((m, i) => set(m, { transform: `translate(${mix(H.X(5) + (i - 4.5) * 40, i === 9 ? H.X(50) : H.X(0) + (i % 3) * 66 - 10, a)} ${640 - (i === 9 ? 0 : Math.floor(i / 3) * 155 * a)})` })); set(H.tri, { o: 0 });
+  set(H.e, { o: go("quiz", 0.4) }); const a = go("answer", 1); H.men.forEach((m, i) => set(m, { transform: `translate(${mix(H.X(5) + (i % 5 - 2) * 48, i === 9 ? H.X(50) : H.X(0) + (i % 3 - 1) * 46, a)} ${640 - 96 * mix(Math.floor(i / 5), i === 9 ? 0 : Math.floor(i / 3), a)}) scale(0.62)` })); set(H.tri, { o: 0 });
 });
 </script>
 </body>

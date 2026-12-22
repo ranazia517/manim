@@ -24,10 +24,10 @@
     <div class="say" style="top: 660px;" data-in="stat:stationary" data-out="ml-0.3"><span class='shade'>stationary distribution</span></div>
     <div class="say" style="top: 400px;" data-in="ml:share" data-out="quiz-0.4">time spent on a page = its rank</div>
     <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
-    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">both stay the same 8 times out of 10. How often sunny?</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">both stay the same: 0.8.<br>How often is it sunny?</div>
     <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
     <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='red'>50%</span></div>
-    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Only today matters. In the long run, not even today</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Only today matters. Later, not even that</div>
     <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 7.17 Random processes</div>
   </div>
   <audio id="voice" class="clip" data-start="0" data-duration="1" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
@@ -59,7 +59,7 @@ lesson((t) => {
   set(G, { o: show(0.1, "step-0.3") }); const m = ["walk:rain", "walk:sun", "walk:sun#2", "walk:sun#3", "walk:rain#2"], route = "rsssr"; let x = 790, y = 600; for (let i = 1; i < 5; i++) { const k = go(`${m[i]}-0.2`, 0.5), a = spot[route[i - 1]], c = spot[route[i]]; if (k > 0) { x = mix(a[0], c[0], k); y = 600 - (a === c ? 210 : 170) * Math.sin(Math.PI * k) * (route[i] === "r" ? -0.9 : 1); } } set(who, { cx: x, cy: y, o: show("walk:rainy", "matrix-0.3") }); days.forEach((e, i) => set(e, { o: show(m[i], "matrix-0.3") }));
   set(S, { o: show("step", "ml-0.3") }); const stage = [go("step", 0.4), go("step:fifty", 0.5), go("step:seventy", 0.5), go("step:seventy#2", 0.5), ...[0, 1, 2, 3, 4].map((i) => go(`long:climbs+${i * 0.35}`, 0.4))]; seq.forEach((q, s) => { const ks = s ? q.v.map((_, i) => go(`other:sunny+${i * 0.3}`, 0.4)) : stage; let path = ""; q.v.forEach((v, i) => { if (ks[i] > 0) { const k = ks[i], a = q.v[Math.max(0, i - 1)]; path += `${i ? "L" : "M"}${P.X(i - (i ? 1 - k : 0))} ${P.Y(mix(a, v, k))}`; } set(q.d[i], { r: 17 * ks[i] }); }); set(q.l, { d: path }); });
   $("pr").textContent = t < at("step:seventy") ? "50%" : t < at("step:seventy#2") ? "70%" : "78%"; set(lim, { o: go("long:stops") }); set(l56, { o: go("long:five") });
-  set(N, { o: show("ml", "quiz-0.4") }); const g1 = go("ml:share", 1.2); page.forEach(([e, l], i) => { set(e, { r: mix(62, 36 + 190 * rank[i], g1) }); set(l, { text: Math.round(100 * rank[i]) + "%", o: g1 }); }); const w = Math.max(0, Math.min(11.99, (t - at("ml:clicks")) / 0.55)), i0 = Math.floor(w), k1 = Math.min(1, (w - i0) * 1.6), [ax, ay] = at2[trip[i0]], [bx, by] = at2[trip[i0 + 1]]; set(hop, { cx: mix(ax, bx, k1), cy: mix(ay, by, k1) - 78, o: go("ml:clicks") });
+  set(N, { o: show("ml", "quiz-0.4") }); const g1 = go("ml:share", 1.2); page.forEach(([e, l], i) => { set(e, { r: mix(62, 36 + 190 * rank[i], g1) }); set(l, { text: Math.round(100 * rank[i]) + "%", o: g1 }); }); const w = Math.max(0, Math.min(11.99, (t - at("ml:clicks")) / 0.55)), i0 = Math.floor(w), k1 = Math.min(1, (w - i0) * 1.6), [ax, ay] = at2[trip[i0]], [bx, by] = at2[trip[i0 + 1]]; set(hop, { cx: mix(ax, bx, k1), cy: mix(ay, by, k1) - 78, o: show("ml:clicks", "ml:share") });
   set(H, { o: go("quiz", 0.4) }); hs.forEach((e) => set(e, { o: go("answer") }));
 });
 </script>
