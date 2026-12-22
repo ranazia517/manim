@@ -1,1 +1,45 @@
-<div id="root" data-duration="1"></div><audio data-duration="1">
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>14.32 Circle theorems, part 2</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 14; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="173.0" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="171.60" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const ON = (cx, cy, R) => (a) => [cx + R * Math.cos(a / 57.29578), cy - R * Math.sin(a / 57.29578)], dir = (p, q) => Math.atan2(p[1] - q[1], q[0] - p[0]) * 57.29578, seg = (...l) => l.map(([a, b]) => `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`).join("");
+const ang = (w, v, p, q, R, k = 1) => { let a = dir(v, p), b = dir(v, q), d = ((b - a) % 360 + 360) % 360; if (d > 180) { a = b; d = 360 - d; } w.go(v[0], v[1], a, a + d * k, R); return [v, a + d / 2, d]; }, tag = (w, [v, m], r, txt, k = 1, c = C.ink) => w.show(txt, k, c, v[0] + r * Math.cos(m / 57.29578), v[1] - r * Math.sin(m / 57.29578));
+
+const O = [620, 560], R = 380, on = ON(620, 560, R), mkc = (p) => dot(...O, R, "none", p, { stroke: C.ink, "stroke-width": 11 }), dt = (p, n) => Array.from({ length: n }, () => dot(0, 0, 15, C.ink, p)), pos = (l, q) => l.forEach((e, i) => { op(e, q[i] ? 1 : 0); if (q[i]) set(e, { cx: q[i][0], cy: q[i][1] }); });
+const A = P.paper(), wd = [P.wedge(A, C.gold), P.wedge(A, "#8fc0e8")], wc = [P.wedge(A, C.gold, 0.45), P.wedge(A, "#8fc0e8", 0.45)]; mkc(A); const lA = ln("", C.red, 12, A), lA2 = ln("", C.ink, 8, A), dA = dt(A, 5), tA = Array.from({ length: 4 }, () => P.word(A, 0, 0, 76)), wA = P.lines(A, [[1480, 280, 100, C.ink, "2a + 2b = 360°", "cyc:three"], [1480, 480, 120, C.leaf, "a + b = 180°", "cyc:plus"]]);
+const B = P.paper(), cB = mkc(B), lB = ln("", C.red, 13, B), rB = ln("", C.blue, 11, B), sB = [P.square(B, 46), P.square(B, 46)], dB = dt(B, 4), wB = P.lines(B, [[1490, 240, 80, C.ink, "tangent and radius: 90°", "tan:right", "two"], [1480, 420, 84, C.ink, "the shortest way", "whe:shortest", "two"], [1480, 240, 96, C.ink, "two tangents:", "two", "cho"], [1480, 370, 96, C.leaf, "equally long", "two:equally", "cho"], [1490, 240, 80, C.ink, "it cuts the chord in half", "cho:half"], [1480, 430, 96, C.blue, "5² − 4² = 9", "cal:four"], [1480, 590, 110, C.leaf, "distance 3", "cal:three"]]), tB = Array.from({ length: 3 }, () => P.word(B, 0, 0, 72));
+const D = P.paper(), wD = [P.wedge(D, C.gold), P.wedge(D, C.gold), P.wedge(D, "#8fc0e8")]; mkc(D); const lD = ln("", C.ink, 11, D), tD = ln("", C.red, 13, D), dD = dt(D, 3), wDt = P.lines(D, [[1480, 260, 96, C.ink, "the two are equal", "alt:same"], [1480, 460, 84, C.blue, "blue + gold = 90°", "al2:this"], [1480, 580, 84, C.blue, "here and there", "al2:these"], [1480, 830, 84, C.red, "write down the theorem", "trap:write"]]);
+const Y = P.ask(), oY = [780, 590], onY = ON(780, 590, 170), wYw = [P.wedge(Y, C.gold), P.wedge(Y, "#8fc0e8")], cY = dot(...oY, 170, "none", Y, { stroke: C.ink, "stroke-width": 9 }), lY = ln("", C.ink, 8, Y), sY = [P.square(Y, 30), P.square(Y, 30)], tY = [P.word(Y, 0, 0, 56), P.word(Y, 0, 0, 56)], wY = P.lines(Y, [[960, 330, 90, C.red, "360 − 90 − 90 − 40", "yes:three"], [960, 910, 130, C.leaf, "140°", "yes:hundred#2"]]), st = stars(18);
+film("Circle theorems, part 2", (t) => {
+  const s = scenes([[A], [B, "tan-0.2"], [D, "alt-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const f = t < at("cyc") ? 1 : 0, w = 24 * Math.sin((t - at("ask")) * 0.8) * f, q = [on(110 + w), on(200), on(275 - w), on(5)]; set(lA, { d: `M${q.join("L")}Z` }); pos(dA, [...q, O]); const a = ang(wd[0], q[0], q[1], q[3], 90), b = ang(wd[1], q[2], q[3], q[1], 90), k = go("cyc:centre", 0.4), k2 = go("cyc:centre#2", 0.4), n1 = Math.round(a[2]); tag(tA[0], a, 145, f ? n1 + "°" : "a", 1, C.ink); tag(tA[1], b, 145, f ? 180 - n1 + "°" : "b", 1, C.ink); set(lA2, { d: k ? seg([q[1], O], [q[3], O]) : "" }); const big = 2 * a[2]; wc[0].go(O[0], O[1], 200, 365, 74, k); wc[1].go(O[0], O[1], 5, 200, 74, k2); tA[2].show("2a", k, C.ink, O[0] + 20, O[1] + 128); tA[3].show("2b", k2, C.ink, O[0] - 20, O[1] - 118); wA.go(); }
+  if (s === 1) { const hat = t > at("two") - 0.1, ch = t > at("cho") - 0.1; tB.forEach((w) => w.show("", 0)); if (!hat) { const T1 = on(270); set(lB, { d: "M140 940H1100" }); set(rB, { d: seg([O, T1]) }); sB[0].go(T1[0], T1[1], -90, go("tan:right", 0.4)); sB[1].go(0, 0, 0, 0); pos(dB, [O, T1]); set(cB, { r: R }); } else if (!ch) { const r = 250, z = ON(620, 700, r), E = [620, 160], h = Math.acos(r / 540) * 57.29578, p = z(90 + h), q = z(90 - h); set(cB, { cy: 700, r }); set(lB, { d: seg([E, p], [E, q]) }); set(rB, { d: seg([[620, 700], p], [[620, 700], q]) }); const k = go("two:right-angled", 0.4); sB[0].go(p[0], p[1], -h, k); sB[1].go(q[0], q[1], h + 90, k); pos(dB, [E, p, q, [620, 700]]); } else { set(cB, { cy: 560, r: R }); const y = 560 + R * 0.6, k = go("cho:right", 0.6); set(lB, { d: `M${620 - R * 0.8} ${y}H${620 + R * 0.8}` }); set(rB, { d: `M620 560V${560 + R * 0.6 * k}` + (go("cal:radius", 0.3) ? `M620 560L${620 + R * 0.8} ${y}` : "") }); sB[0].go(620, y, -90, go("cho:right", 0.5)); sB[1].go(0, 0, 0, 0); pos(dB, [O]); tB[0].show("5", go("cal:five", 0.3), C.blue, 800, 640); tB[1].show("4", go("cal:four", 0.3), C.red, 780, y + 52); tB[2].show("3", go("cal:three", 0.3), C.leaf, 575, 680); } wB.go(); }
+  if (s === 2) { const T1 = on(270), Cc = on(20), u = go("al2:semicircle", 0.8), E = on(t < at("al2") ? 135 + 22 * Math.sin(t) : 135 + (90 - 135) * u), rt = [1100, 940]; set(tD, { d: "M140 940H1100" }); set(lD, { d: seg([T1, Cc], [Cc, E], [E, T1]) }); pos(dD, [T1, Cc, E]); ang(wD[0], T1, rt, Cc, 120); ang(wD[1], E, T1, Cc, 120); const b = go("al2:one", 0.4); if (b) ang(wD[2], T1, Cc, E, 90, b); else wD[2].go(0, 0, 0, 0, 1, 0); wDt.go(); }
+  if (s === 3) { const L = 170 / Math.sin(20 / 57.29578), E = [780 + L, 590], a = onY(70), b = onY(-70); set(lY, { d: seg([oY, a], [oY, b], [a, E], [b, E]) }); tag(tY[0], ang(wYw[0], E, a, b, 110), 165, "40°"); sY[0].go(a[0], a[1], 20, go("yes:ninety", 0.3)); sY[1].go(b[0], b[1], -110, go("yes:ninety", 0.3)); tag(tY[1], ang(wYw[1], oY, a, b, 60), 108, t > at("yes:hundred#2") ? "140°" : "?", 1, C.red); Y.go(); wY.go(); }
+  st.burst(s === 0 ? "cyc:plus" : "yes:hundred#2", s ? 960 : 1480, s ? 890 : 480, 380);
+});
+}
+</script>
+</body>
+</html>

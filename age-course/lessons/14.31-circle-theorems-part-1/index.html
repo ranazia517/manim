@@ -1,1 +1,46 @@
-<div id="root" data-duration="1"></div><audio data-duration="1">
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>14.31 Circle theorems, part 1</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 14; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="161.52" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="160.12" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const ON = (cx, cy, R) => (a) => [cx + R * Math.cos(a / 57.29578), cy - R * Math.sin(a / 57.29578)], dir = (p, q) => Math.atan2(p[1] - q[1], q[0] - p[0]) * 57.29578, seg = (...l) => l.map(([a, b]) => `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`).join("");
+const ang = (w, v, p, q, R, k = 1) => { let a = dir(v, p), b = dir(v, q), d = ((b - a) % 360 + 360) % 360; if (d > 180) { a = b; d = 360 - d; } w.go(v[0], v[1], a, a + d * k, R); return [v, a + d / 2, d]; }, tag = (w, [v, m], r, txt, k = 1, c = C.ink) => w.show(txt, k, c, v[0] + r * Math.cos(m / 57.29578), v[1] - r * Math.sin(m / 57.29578));
+
+const O = [680, 560], at1 = ON(680, 560, 400), A = P.paper(), wd = [P.wedge(A, C.gold), P.wedge(A, "#8fc0e8")], w2 = [P.wedge(A, C.gold), P.wedge(A, "#a9d089"), P.wedge(A, C.gold), P.wedge(A, "#a9d089")], ci = dot(...O, 400, "none", A, { stroke: C.ink, "stroke-width": 11 }), l1 = ln("", C.red, 11, A), l2 = ln("", C.blue, 11, A), l3 = ln("", C.ink, 8, A, { "stroke-dasharray": "18 12" }), dts = Array.from({ length: 4 }, () => dot(0, 0, 16, C.ink, A)), tg = Array.from({ length: 7 }, () => P.word(A, 0, 0, 72)), wA = P.lines(A, [[1510, 280, 100, C.red, "still 50°", "ask:still", "cen"], [1510, 280, 90, C.ink, "centre = 2 × edge", "cen:double", "pro"], [1510, 260, 84, C.ink, "equal sides:", "pro:equal", "pr3"], [1510, 370, 84, C.ink, "equal base angles", "pr2:equal", "pr3"], [1510, 560, 84, C.blue, "outer angle: 2a", "pr2:two", "pr3"], [1510, 280, 96, C.ink, "edge: a + b", "pr3:edge", "sam"], [1510, 440, 96, C.blue, "centre: 2a + 2b", "pr3:centre", "sam"], [1510, 640, 120, C.leaf, "double!", "pr3:double", "sam"], [1510, 280, 90, C.leaf, "the centre stays,", "sam:centre", "sem"], [1510, 390, 90, C.leaf, "so its half stays", "sam:half", "sem"], [1510, 280, 90, C.blue, "centre: 180°", "sem:hundred", "use"], [1510, 430, 100, C.red, "edge: 90°", "sem:ninety", "use"], [1510, 650, 100, C.leaf, "Thales", "tha:thales", "use"]]);
+const B = P.paper(), pl = dot(680, 560, 380, "#e9f1f6", B, { stroke: C.blue, "stroke-width": 14 }), sh = shape("", "#fffdf6", B, { stroke: C.ink, "stroke-width": 7, opacity: 0.9 }), dl = [ln("", C.red, 10, B), ln("", C.red, 10, B)], cB = dot(680, 560, 18, C.gold, B, { stroke: C.ink, "stroke-width": 6 }), wB = P.lines(B, [[1520, 330, 90, C.ink, "corner on the edge", "use:corner"], [1520, 480, 90, C.red, "a diameter", "use:diameter"], [1520, 640, 90, C.leaf, "twice: the centre", "use:twice"], [1520, 880, 84, C.red, "the same arc!", "trap:same"]]);
+const Y = P.ask(), oY = [960, 560], aY = ON(960, 560, 230), wY0 = [P.wedge(Y, "#8fc0e8"), P.wedge(Y, C.gold)], cY = dot(...oY, 230, "none", Y, { stroke: C.ink, "stroke-width": 9 }), lY = ln("", C.ink, 8, Y), tY = [P.word(Y, 0, 0, 56), P.word(Y, 0, 0, 56)], wY = P.lines(Y, [[960, 900, 130, C.leaf, "65°", "yes:sixty-five"]]), st = stars(18);
+film("Circle theorems, part 1", (t) => {
+  const s = scenes([[A], [B, "use-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const pf = t > at("pro") - 0.1 && t < at("sam") - 0.1, sm = go("sem", 0.9), a0 = 220 - 40 * sm, b0 = 320 + 40 * sm, a = at1(a0), b = at1(b0), mv = t < at("cen") ? 90 + 62 * Math.sin((t - at("ask")) * 0.9) : pf ? 80 : t < at("sam") ? 90 : 90 + 62 * Math.sin((t - at("sam")) * 0.9), T1 = at1(mv), c = go("cen:join", 0.6); set(l1, { d: seg([a, T1], [b, T1]) }); set(l2, { d: c ? seg([a, O], [b, O]) : "" }); [a, b, T1, O].forEach((p, i) => { set(dts[i], { cx: p[0], cy: p[1] }); op(dts[i], i < 3 || c ? 1 : 0); });
+    const N = at1(mv + 180), pk = pf ? go("pro:line", 0.5) : 0; set(l3, { d: pk ? `M${T1[0]} ${T1[1]}L${T1[0] + (N[0] - T1[0]) * pk} ${T1[1] + (N[1] - T1[1]) * pk}` : "" });
+    if (!pf) { w2.forEach((w) => w.go(0, 0, 0, 0, 1, 0)); const e = ang(wd[0], T1, a, b, 120); tag(tg[0], e, 185, sm > 0.98 ? "90°" : sm ? "" : "50°", 1, C.red); if (c) { const m = ang(wd[1], O, a, b, 90); if (sm > 0.98) { m[1] = 270; wd[1].go(O[0], O[1], 180, 360, 90); } tag(tg[1], m, 165, sm > 0.98 ? "180°" : sm ? "" : "100°", c, C.blue); } else { wd[1].go(0, 0, 0, 0, 1, 0); tg[1].show("", 0); } [2, 3, 4, 5, 6].forEach((i) => tg[i].show("", 0)); }
+    else { wd.forEach((w) => w.go(0, 0, 0, 0, 1, 0)); const k = go("pr2:base", 0.4), o = go("pr2:outer", 0.4), k2 = go("pr2:other", 0.4); tg[0].show("", 0); tg[1].show("", 0); const A1 = ang(w2[0], T1, a, O, 130, k), A2 = ang(w2[2], a, O, T1, 110, k), B1 = ang(w2[1], T1, O, b, 130, k2), B2 = ang(w2[3], b, T1, O, 110, k2); tag(tg[2], A1, 180, "a", k); tag(tg[3], A2, 160, "a", k); tag(tg[4], B1, 180, "b", k2); tag(tg[5], B2, 160, "b", k2); const M = [(a[0] + N[0] + O[0]) / 3, (a[1] + N[1] + O[1]) / 3]; tg[1].show("2a", o, C.blue, O[0] - 58, O[1] + 150); tg[6].show("2b", k2, C.blue, O[0] + 78, O[1] + 140); }
+    wA.go(); }
+  if (s === 1) { const o = ON(680, 560, 380), two = t > at("use:twice"), th = two ? 200 : 70, cn = o(th), q = two ? 24 : -28, d1 = th + 180 + q - 45 + 45, u = (z) => [Math.cos(z / 57.29578), -Math.sin(z / 57.29578)], e1 = th + 180 - 45 + q, e2 = th + 180 + 45 + q, chord = (z) => { const v = u(z), w = [cn[0] - 680, cn[1] - 560], L = -2 * (v[0] * w[0] + v[1] * w[1]); return [cn[0] + v[0] * L, cn[1] + v[1] * L]; }, p1 = chord(e1), p2 = chord(e2), k = go(two ? "use:twice" : "use:lay", 0.6), S1 = 900, v1 = u(e1), v2 = u(e2), P1 = [cn[0] + v1[0] * S1 * 0.98, cn[1] + v1[1] * S1 * 0.98], P2 = [cn[0] + v2[0] * 720, cn[1] + v2[1] * 720]; set(sh, { d: `M${cn}L${P1}L${[P1[0] + P2[0] - cn[0], P1[1] + P2[1] - cn[1]]}L${P2}Z` }); op(sh, 0.8 * k); const D1 = two ? 1 : go("use:diameter", 0.6), mk = (l, a, b, z) => set(l, { d: z ? `M${a}L${a[0] + (b[0] - a[0]) * z} ${a[1] + (b[1] - a[1]) * z}` : "" }); if (!two) { B.d = [p1, p2]; mk(dl[0], p1, p2, D1); mk(dl[1], p1, p2, 0); } else { const c2 = o(70), f = (z) => { const v = u(z), w = [c2[0] - 680, c2[1] - 560], L = -2 * (v[0] * w[0] + v[1] * w[1]); return [c2[0] + v[0] * L, c2[1] + v[1] * L]; }; mk(dl[0], f(70 + 180 - 45 - 28), f(70 + 180 + 45 - 28), 1); mk(dl[1], p1, p2, go("use:twice+0.6", 0.6)); } op(cB, go("use:twice+1.2", 0.3)); if (t > at("trap")) op(sh, 0); wB.go(); }
+  if (s === 2) { const a = aY(205), b = aY(335), T1 = aY(80); set(lY, { d: seg([a, oY], [b, oY], [a, T1], [b, T1]) }); tag(tY[0], ang(wY0[0], oY, a, b, 60), 110, "130°"); tag(tY[1], ang(wY0[1], T1, a, b, 70), 118, t > at("yes:sixty-five") ? "65°" : "?", 1, C.red); Y.go(); wY.go(); }
+  st.burst(s === 0 ? "sem:right" : "yes:sixty-five", s ? 960 : 1510, s ? 880 : 430, 360);
+});
+}
+</script>
+</body>
+</html>

@@ -1,1 +1,41 @@
-<div id="root" data-duration="1"></div><audio data-duration="1">
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>14.42 Cumulative graphs and box plots</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 14; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="166.88" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="165.48" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const PTS = [[35, 0], [40, 4], [45, 16], [50, 36], [55, 60], [60, 74], [65, 78.5], [70, 80]], X = (m) => 280 + (m - 35) * 28, Yv = (n) => 700 - n * 7, SL = PTS.map((p, i) => { if (!i) return 0.25; if (i === PTS.length - 1) return 0.1; return (PTS[i + 1][1] - PTS[i - 1][1]) / 10; }), F = (m) => { let i = 0; while (i < PTS.length - 2 && m > PTS[i + 1][0]) i++; const [a, u] = PTS[i], [b, v] = PTS[i + 1], h = b - a, q = (m - a) / h, q2 = q * q, q3 = q2 * q; return u * (2 * q3 - 3 * q2 + 1) + h * SL[i] * (q3 - 2 * q2 + q) + v * (3 * q2 - 2 * q3) + h * SL[i + 1] * (q3 - q2); }, inv = (n) => { let a = 35, b = 70; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (F(m) < n) a = m; else b = m; } return a; };
+const A = P.paper(); for (let n = 0; n <= 80; n += 20) { ln(`M280 ${Yv(n)}H1290`, "#e2d7bb", 4, A); say(215, Yv(n) + 16, n, 48, C.leaf, A); } for (let m = 35; m <= 70; m += 5) { ln(`M${X(m)} 700V130`, "#e2d7bb", 4, A); say(X(m), 758, m, 48, C.blue, A); } ln("M280 110V700H1310", C.ink, 10, A); say(1400, 758, "min", 54, C.blue, A); say(300, 90, "runners so far", 54, C.leaf, A, { style: `font-size:54px;fill:${C.leaf};text-anchor:start` });
+const cv = ln("", C.red, 14, A), dA = PTS.slice(1).map(() => dot(0, 0, 17, C.gold, A, { stroke: C.ink, "stroke-width": 5 })), rd = [0, 1, 2].map((i) => ln("", [C.blue, C.leaf, C.leaf][i], 9, A, { "stroke-dasharray": "18 12" })), bx = P.rects(A, 1), wk = ln("", C.ink, 11, A), wA = P.lines(A, [[1620, 220, 84, C.ink, "cumulative:", "cum:cumulative", "med"], [1620, 330, 84, C.ink, "so far", "cum:cumulative", "med"], [1620, 220, 84, C.blue, "median: 51 min", "med:fifty-one"], [1620, 380, 76, C.leaf, "quartiles: 46, 55", "qua:fifty-five"], [1620, 540, 76, C.red, "the middle half:", "iqr:middle"], [1620, 640, 84, C.red, "9 minutes", "iqr:middle"], [1620, 900, 90, C.ink, "a box plot", "box:plot"]]);
+const B = P.paper(), rB = P.rects(B, 2), kB = ln("", C.ink, 11, B), wB = P.lines(B, [[1560, 330, 84, C.blue, "a better median", "com:median"], [1560, 640, 84, C.leaf, "narrow: steady", "com:steady"], [960, 910, 90, C.red, "each part holds a quarter", "trap:quarter"], [960, 130, 96, C.ink, "compare two things", "com:two#2"]]);
+const Y = P.ask(), rY = P.rects(Y, 1), kY = ln("", C.ink, 10, Y), wY = P.lines(Y, [[720, 580, 70, C.ink, "12", "you:twelve"], [870, 580, 70, C.ink, "15", "you:fifteen"], [1120, 580, 70, C.ink, "20", "you:twenty"], [960, 720, 100, C.red, "20 − 12 = 8", "yes:minus"], [960, 880, 100, C.leaf, "above 20: a quarter", "yes:quarter"]]), st = stars(18);
+film("Cumulative graphs and box plots", (t) => {
+  const s = scenes([[A], [B, "com-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const r = ["cou:four", "cou:sixteen", "cou:thirty-six", "cou:sixty", "cou:seventy-four", "cou:seventy", "cou:eighty"]; dA.forEach((e, i) => { const [m, n] = PTS[i + 1]; set(e, { cx: X(m), cy: Yv(n) }); op(e, i === 5 ? go("cou:seventy", 0.3) : go(r[i], 0.3)); }); const k = go("dra:join", 2); let d = ""; for (let i = 0; i <= 140 * k; i++) { const m = 35 + i / 4; d += `${i ? "L" : "M"}${X(m).toFixed(1)} ${Yv(F(m)).toFixed(1)}`; } set(cv, { d: k ? d : "" }); [["med:across", 40], ["qua:twenty", 20], ["qua:sixty", 60]].forEach(([q, n], i) => { const u = go(q, 1.2), m = X(inv(n)), a = clamp(u * 2), b = clamp(u * 2 - 1), dn = go("box", 0.6); set(rd[i], { d: u ? `M280 ${Yv(n)}H${280 + (m - 280) * a}${b ? `V${Yv(n) + (700 - Yv(n)) * b + 170 * dn}` : ""}` : "" }); }); const c = go("box:box", 0.6), a = X(inv(20)), b = X(inv(60)), m = X(inv(40)), w = go("box:whiskers", 0.6); bx.go([[a, 845, b - a, 110, "#fdf0cf", "", c]]); set(wk, { d: c ? `M${a} 845H${b}V955H${a}Z` + (go("box:line", 0.3) ? `M${m} 845V955` : "") + (w ? `M${a} 900H${a - (a - X(37)) * w}M${b} 900H${b + (X(70) - b) * w}M${X(37)} 870V930M${X(70)} 870V930` : "") : "" }); wA.go(); }
+  if (s === 1) { const bp = (y, l) => `M${l[1]} ${y}H${l[3]}V${y + 130}H${l[1]}ZM${l[2]} ${y}V${y + 130}M${l[0]} ${y + 65}H${l[1]}M${l[3]} ${y + 65}H${l[4]}M${l[0]} ${y + 30}V${y + 100}M${l[4]} ${y + 30}V${y + 100}`, a = [180, 320, 500, 860, 1160], b = [420, 560, 640, 730, 860]; rB.go([[320, 270, 540, 130, "#cfe0f0", "", 1], [560, 570, 170, 130, "#d5e8cb", "", 1]]); set(kB, { d: bp(270, a) + bp(570, b) }); wB.go(); }
+  if (s === 2) { rY.go([[720, 380, 400, 130, "#fdf0cf", "", 1]]); set(kY, { d: "M720 380H1120V510H720ZM870 380V510M560 445H720M1120 445H1360M560 410V480M1360 410V480" }); Y.go(); wY.go(); }
+  st.burst(s === 0 ? "box:plot" : "yes:quarter", s ? 960 : 1620, s ? 860 : 880, 360);
+});
+}
+</script>
+</body>
+</html>
