@@ -296,7 +296,7 @@ page("2.6-span-basis-dimension", "Span, basis and dimension", "span-0.3",
  d(330,"say",g("span") + ": everything you can reach","span:span","basis-0.3") + d(560,"eq","<b>w</b> = " + r("<b>u</b>") + " + " + b("<b>v</b>"),"third:first","indep-0.2") + d(680,"say","dependent","dep:dependent","indep-0.2") + d(560,"say","independent: no copies","indep:independent","basis-0.3")
  + d(330,"say","a " + g("basis") + ": one address for each point","basis:basis","dim-0.3") + d(590,"eq",r("2") + " and " + b("3"),"addr:two","dim-0.3") + d(695,"mid q","of u and v","addr:two","dim-0.3") + d(790,"eq","1 and 5","std:one","dim-0.3") + d(895,"mid q","across and up","std:one","dim-0.3")
  + d(330,"say",g("dimension") + ": arrows in a basis","dim:count","ml-0.3") + d(400,"say","100 columns, but nearly flat","ml:hundred","quiz-0.4"),
- [(385,"eq","(2, 1) and (4, 2)"),(490,"say","independent?")], [(640,"big","no","answer")],
+ [(375,"eq","(2, 1) and (4, 2)"),(468,"say","independent?")], [(640,"big","no","answer")],
  "A basis: the fewest arrows that reach everything", "2.7 Lines, planes and hyperplanes", C + ISO + r'''
 const G = add("g", {}), cp = add("clipPath", { id: "box" }, G); add("rect", { x: 95, y: 75, width: 930, height: 930 }, cp); const P = plane({ x: [-4, 5], y: [-3, 6], parent: G });
 const mesh = add("g", { "clip-path": "url(#box)" }, G); for (let k = -9; k <= 9; k++) { add("path", { d: `M${P.X(-k - 20)} ${P.Y(k - 10)}L${P.X(-k + 20)} ${P.Y(k + 10)}`, stroke: GOLD, "stroke-width": 4 }, mesh); add("path", { d: `M${P.X(2 * k - 12)} ${P.Y(k + 12)}L${P.X(2 * k + 12)} ${P.Y(k - 12)}`, stroke: GOLD, "stroke-width": 4 }, mesh); }
@@ -307,9 +307,9 @@ const Dm = add("g", {}), row = (y, n, name, w, draw) => { const e = add("g", { "
 row(190, 1, "a line", "dim:one", (e) => { add("path", { d: "M130 190H560", stroke: PALE, "stroke-width": 8 }, e); add("path", { d: arrow(345, 190, 520, 190, 16), fill: RED }, e); });
 row(480, 2, "a plane", "dim:two#2", (e) => { add("path", { d: "M130 580L260 390H560L430 580Z", fill: "none", stroke: PALE, "stroke-width": 8 }, e); add("path", { d: arrow(300, 510, 460, 510, 16), fill: RED }, e); add("path", { d: arrow(300, 510, 390, 410, 16), fill: BLUE }, e); });
 row(820, 3, "a room", "dim:three", (e) => { add("path", { d: "M170 960V760H430V960ZM170 760L270 680H530L430 760M530 680V880L430 960", fill: "none", stroke: PALE, "stroke-width": 8 }, e); add("path", { d: arrow(250, 900, 400, 900, 16), fill: RED }, e); add("path", { d: arrow(250, 900, 330, 835, 16), fill: BLUE }, e); add("path", { d: arrow(250, 900, 250, 770, 16), fill: GOLD }, e); });
-const M = add("g", {}), sheet = add("path", { d: isoPath([[0, 0, 0.25], [1, 0, 0.55], [1, 1, 0.85], [0, 1, 0.55]]) + "Z", fill: "#efd08c", "fill-opacity": 0.55, stroke: GOLD, "stroke-width": 5 }, M), cloud = [];
+const M = add("g", {}), sheet = add("path", { d: isoPath([[0, 0, 0.45], [1, 0, 0.8], [1, 1, 0.6], [0, 1, 0.25]]) + "Z", fill: "#efd08c", "fill-opacity": 0.55, stroke: GOLD, "stroke-width": 5 }, M), cloud = [];
 for (const e of [[[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1], [0, 0, 1]], [[1, 0, 0], [1, 0, 1]], [[1, 1, 0], [1, 1, 1]], [[0, 1, 0], [0, 1, 1]]]) add("path", { d: isoPath(e), fill: "none", stroke: PALE, "stroke-width": 4 }, M);
-for (let i = 0; i < 46; i++) { const a = (i * 0.618034 + 0.1) % 1, c = (i * 0.754878 + 0.3) % 1, z = 0.25 + 0.3 * a + 0.3 * c + 0.05 * Math.sin(i * 7.3), [x, y] = iso(0.05 + 0.9 * a, 0.05 + 0.9 * c, z); cloud.push(add("circle", { cx: x, cy: y, r: 12, fill: INK }, M)); }
+for (let i = 0; i < 46; i++) { const a = (i * 0.618034 + 0.1) % 1, c = (i * 0.754878 + 0.3) % 1, z = 0.45 + 0.35 * a - 0.2 * c + 0.05 * Math.sin(i * 7.3), [x, y] = iso(0.05 + 0.9 * a, 0.05 + 0.9 * c, z); cloud.push(add("circle", { cx: x, cy: y, r: 12, fill: INK }, M)); }
 const H = add("g", {}), Q = plane({ x: [-1, 6], y: [-1, 6], parent: H }), ql = add("path", { d: `M${Q.X(-1)} ${Q.Y(-0.5)}L${Q.X(6)} ${Q.Y(3)}`, stroke: GOLD, "stroke-width": 14 }, H); add("path", { fill: BLUE, d: Q.vec(0, 0, 4, 2, 20) }, H); add("path", { fill: RED, d: Q.vec(0, 0, 2, 1, 20) }, H);
 lesson((t) => {
   set(G, { o: show(0.1, "dim-0.3") }); const k = track(1, ["one:stretch", 0.8, 2], ["one:shrink", 0.6, 0.5], ["one:flip", 0.8, -1.5], ["span", 0.8, 1]);
@@ -332,22 +332,23 @@ page("2.7-lines-planes-hyperplanes", "Lines, planes and hyperplanes", "normal-0.
  "A flat cut is one arrow and one number", "2.8 Vector spaces and subspaces", C + ISO + r'''
 const G = add("g", {}), cp = add("clipPath", { id: "box" }, G); add("rect", { x: 95, y: 75, width: 930, height: 930 }, cp); const wash = add("g", { "clip-path": "url(#box)" }, G), hot = add("path", { fill: RED, "fill-opacity": 0.14 }, wash), cold = add("path", { fill: BLUE, "fill-opacity": 0.14 }, wash);
 const P = plane({ x: [0, 9], y: [0, 9], parent: G }), clip = add("g", { "clip-path": "url(#box)" }, G), cut = add("path", { stroke: INK, "stroke-width": 11 }, clip), nor = add("path", { fill: RED }, G);
-add("text", { x: 1010, y: 985, "text-anchor": "end", class: "q", text: "exclamation marks" }, G); add("text", { x: 115, y: 130, class: "q", text: "links" }, G);
-const spam = [[4, 5], [7, 5], [3, 7], [8, 3], [5, 7.4], [2, 5.6], [7.4, 7.2], [5.4, 4]], ham = [[1, 1.2], [2.6, 1.6], [3.4, 0.9], [0.8, 2.9], [5, 0.8], [1.7, 2.6]];
+add("text", { x: 1025, y: 1056, "text-anchor": "end", class: "q", text: "exclamation marks" }, G); add("text", { x: 115, y: 130, class: "q", text: "links" }, G);
+const spam = [[4, 5], [7, 5], [3, 7], [8, 3], [5, 7.4], [2, 5.6], [7.4, 7.2], [5.4, 4]], ham = [[1, 1.2], [2.6, 1.6], [3.4, 0.9], [0.8, 2.9], [5, 0.8], [1.2, 2]];
 const dots = [...spam.map((p) => [...p, RED]), ...ham.map((p) => [...p, BLUE])].map(([x, y, f]) => add("circle", { cx: P.X(x), cy: P.Y(y), fill: f }, G));
 const eights = [[2, 3], [4, 2], [6, 1]].map(([x, y]) => { const e = add("g", {}, G); add("circle", { cx: P.X(x), cy: P.Y(y), r: 13, fill: GOLD }, e); add("text", { x: P.X(x) - 14, y: P.Y(y) + 62, "text-anchor": "middle", class: "shade", text: "8" }, e); return e; });
 const probe = (x, y) => { const e = add("g", {}, G); add("circle", { cx: P.X(x), cy: P.Y(y), r: 30, fill: "#f4efe4", stroke: INK, "stroke-width": 9 }, e); add("text", { x: P.X(x), y: P.Y(y) + 17, "text-anchor": "middle", class: "sm bare", text: "?" }, e); return [e, e.firstChild, e.lastChild]; }, p1 = probe(6, 3), p2 = probe(2, 2);
 const B = add("g", {}), lines3 = [[[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1], [0, 0, 1]], [[1, 0, 0], [1, 0, 1]], [[1, 1, 0], [1, 1, 1]], [[0, 1, 0], [0, 1, 1]]]; for (const e of lines3) add("path", { d: isoPath(e), fill: "none", stroke: PALE, "stroke-width": 5 }, B);
-const pts3 = [[0.2, 0.2, 0.3], [0.5, 0.2, 0.2], [0.15, 0.6, 0.15], [0.4, 0.45, 0.1], [0.1, 0.3, 0.6], [0.3, 0.1, 0.55], [0.9, 0.8, 0.7], [0.7, 0.9, 0.5], [0.8, 0.5, 0.9], [0.5, 0.9, 0.8], [0.95, 0.6, 0.4], [0.7, 0.7, 0.95]], under = [], over = [];
+const pts3 = [[0.2, 0.2, -0.3], [0.55, 0.2, -0.35], [0.15, 0.65, -0.25], [0.45, 0.5, -0.3], [0.8, 0.45, -0.4], [0.7, 0.85, -0.35], [0.9, 0.75, 0.2], [0.6, 0.9, 0.3], [0.75, 0.3, 0.2], [0.35, 0.75, 0.35], [0.2, 0.35, 0.3], [0.5, 0.45, 0.35]].map(([x, y, h]) => [x, y, 0.45 + 0.35 * x - 0.2 * y + h]), under = [], over = [];
 const point = (p, col) => { const [x, y] = iso(...p); return add("circle", { cx: x, cy: y, r: 17, fill: col }, B); }; pts3.slice(0, 6).forEach((p) => under.push(point(p, BLUE)));
-const wall = add("path", { d: isoPath([[1, 0.5, 0], [0.5, 1, 0], [0, 1, 0.5], [0, 0.5, 1], [0.5, 0, 1], [1, 0, 0.5]]) + "Z", fill: "#efd08c", "fill-opacity": 0.75, stroke: INK, "stroke-width": 7 }, B); pts3.slice(6).forEach((p) => over.push(point(p, RED)));
+const wall = add("path", { d: isoPath([[0, 0, 0.45], [1, 0, 0.8], [1, 1, 0.6], [0, 1, 0.25]]) + "Z", fill: "#efd08c", "fill-opacity": 0.75, stroke: INK, "stroke-width": 7 }, B); pts3.slice(6).forEach((p) => over.push(point(p, RED)));
 lesson((t) => {
   const quiz = t > at("quiz-0.4"); set(G, { o: show(0.1, "plane-0.3") + go("ml", 0.4) });
   dots.forEach((e, i) => set(e, { r: 19 * go(`mail:point+${(i * 0.06).toFixed(2)}`, 0.3) }));
   const th = track(Math.atan2(2, 1), ["turn", 1.1, 0.45], ["turn:turns", 1.1, 1.9], ["turn:change-0.4", 0.7, Math.atan2(2, 1)], ["ml-0.2", 0.1, 0.2], ["ml:finding-0.6", 1.8, Math.atan2(2, 1)]), c = track(8 / Math.sqrt(5), ["turn:line#2-0.3", 0.9, 5.6], ["turn:line#2+0.7", 0.9, 8 / Math.sqrt(5)], ["ml-0.2", 0.1, 6], ["ml:finding-0.6", 1.8, 8 / Math.sqrt(5)]);
   const n = [Math.cos(th), Math.sin(th)], mid = [n[0] * c, n[1] * c], far = (s, d) => [P.X(mid[0] - n[1] * s + n[0] * d), P.Y(mid[1] + n[0] * s + n[1] * d)].map((v) => v.toFixed(1)).join(" "), k = 14 * go("cut:line", 1);
   set(cut, { d: `M${far(-k, 0)}L${far(k, 0)}`, o: k > 0 ? 1 : 0 }); set(hot, { d: `M${far(-20, 0)}L${far(20, 0)}L${far(20, 20)}L${far(-20, 20)}Z`, o: go("cut:side") }); set(cold, { d: `M${far(-20, 0)}L${far(20, 0)}L${far(20, -20)}L${far(-20, -20)}Z`, o: go("cut:side") });
-  // The normal starts where the line passes (4, 2) when it is x + 2y = 8.
+  // The normal starts at (2.4, 2.8) on the line x + 2y = 8.
+  const m = Math.sqrt(5) * go("normal:arrow", 0.9);
   const off = track(-0.894, ["turn", 0.8, 0]), q = [mid[0] - n[1] * off, mid[1] + n[0] * off]; set(nor, { d: P.vec(q[0], q[1], q[0] + n[0] * m, q[1] + n[1] * m, 18), o: m > 0 ? 1 : 0 });
   eights.forEach((e, i) => set(e, { o: show(`score:every+${i * 0.25}`, "side") }));
   const seen = go("test:spam", 0.3); set(p1[0], { o: show("test:six", "turn") }); set(p1[1], { fill: seen > 0.5 ? RED : "#f4efe4" }); set(p1[2], { o: 1 - seen });
@@ -383,7 +384,7 @@ lesson((t) => {
   const c = track(0, ["sub:line+0.6", 0.8, 1], ["sub:add", 0.7, 1.7], ["sub:scale", 0.8, -1.5], ["sub:leave", 0.8, 1]), dead = track(1, ["shift:shrink", 1.8, 0]); set(v1, off > 0.01 ? { d: Q.vec(0, 0, 2 * dead, 3 * dead, 18), o: go("shift:fails") } : { d: Q.vec(0, 0, 2 * c, c, 18), o: 1 }); set(v2, { o: 0 }); set(zt, { o: go("shift:zero") }); set(zero, { r: 18 + 10 * go("shift:zero"), fill: t > at("shift:zero") ? RED : INK });
   set(I, { o: show("inner", "cs-0.3") }); set(i1, { o: go("inner:waves") }); set(i2, { o: go("inner:waves+0.3") }); set(prod, { "stroke-dasharray": `${go("inner:multiply", 1.6)} 1`, o: go("inner:multiply", 0.1) }); const ar = go("inner:area", 0.7); set(up, { o: ar }); set(dn, { o: ar }); [...plus, ...minus].forEach((e) => set(e, { o: go("orth:areas") }));
   const quiz = t > at("quiz-0.5"); set(K, { o: show("cs", "tri-0.3") + go("quiz", 0.4) }); const w = quiz ? track(1.1, ["answer:two", 1.4, 0]) : track(1.35, ["cs:never", 1.4, 0.5], ["cs:bigger", 1.2, 0], ["cs:multiplied", 1.4, 1]), kx = 300 + 440 * Math.cos(w), ky = 540 - 440 * Math.sin(w);
-  set(kv, { d: arrow(300, 540, kx, ky, 20) }); set(kt, { x: 300 + 300 * Math.cos(w) - 60 * Math.sin(w), y: 540 - 300 * Math.sin(w) - 60 - 20 * Math.cos(w), o: w > 1.15 ? 1 : 1 }); set(sh, { d: `M300 540H${kx}` }); $("ip").textContent = fix(6 * Math.cos(w), 1);
+  set(kv, { d: arrow(300, 540, kx, ky, 20) }); set(kt, { x: kx, y: ky - 42 }); set(sh, { d: `M300 540H${kx}` }); $("ip").textContent = fix(6 * Math.cos(w), 1);
   set(T, { o: show("tri", "ml-0.3") }); const bx = 460 + 160 * go("tri:straight", 1.6), by = track(300, ["tri:going", 1.6, 700], ["tri:that", 1.4, 420]), r = go("tri:detour", 1); set(t2, { d: `M160 780L${bx} ${by}L960 780`, o: r }); set(tb, { cx: bx, cy: by, o: r }); $("de").textContent = ((Math.hypot(bx - 160, by - 780) + Math.hypot(960 - bx, by - 780)) / 100).toFixed(1); $("st").textContent = "8.0";
   set(M, { o: show("ml", "quiz-0.4") }); set(tl, { o: go("ml:geometry") });
 });''')

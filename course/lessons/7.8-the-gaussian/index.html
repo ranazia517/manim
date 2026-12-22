@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>7.8 The Gaussian</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="two-0.3">7.8</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="two-0.3">The Gaussian</div>
+    <div class="say" style="top: 330px;" data-in="two:mean" data-out="build-0.3">mean <span class='red'>μ</span>: where</div>
+    <div class="say" style="top: 450px;" data-in="two:standard" data-out="build-0.3">standard deviation <span class='blue'>σ</span>: how wide</div>
+    <div class="eq" style="top: 330px;" data-in="build:distance" data-out="rule-0.3"><i>x</i></div>
+    <div class="eq" style="top: 440px;" data-in="build:square" data-out="rule-0.3"><i>x</i>²</div>
+    <div class="eq" style="top: 550px;" data-in="build:minus" data-out="rule-0.3">−½<i>x</i>²</div>
+    <div class="eq" style="top: 660px;" data-in="build:exponential" data-out="rule-0.3"><span class='red'>e<sup>−½<i>x</i>²</sup></span></div>
+    <div class="eq" style="top: 810px;" data-in="norm:number" data-out="rule-0.3">× <span class='op'><span style='border-bottom:5px solid;padding:0 14px'>1</span><span>√(2π)</span></span></div>
+    <div class="eq" style="top: 330px;" data-in="rule:sixty" data-out="z-0.3">1σ: 68%</div>
+    <div class="eq" style="top: 440px;" data-in="rule:ninety" data-out="z-0.3">2σ: 95%</div>
+    <div class="eq" style="top: 550px;" data-in="rule:nearly" data-out="z-0.3">3σ: 99.7%</div>
+    <div class="eq" style="top: 330px;" data-in="z:sixteen" data-out="sum-0.3">186 − 170 = 16</div>
+    <div class="eq" style="top: 440px;" data-in="z:two" data-out="sum-0.3">16 ÷ 8 = <span class='red'>2</span></div>
+    <div class="eq" style="top: 620px;" data-in="std:subtract" data-out="sum-0.3"><i>z</i> = <span class='op'><span style='border-bottom:5px solid;padding:0 14px'><i>x</i> − μ</span><span>σ</span></span></div>
+    <div class="say" style="top: 330px;" data-in="sum:variances" data-out="quiz-0.4">variances add</div>
+    <div class="eq" style="top: 450px;" data-in="sum:five" data-out="quiz-0.4">3² + 4² = <span class='red'>5²</span></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">mean 100, σ = 15.<br>Above 130?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">≈ <span class='red'>2 in 100</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">A mean, a spread, and the square of the distance</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 7.9 Joint, marginal and conditional distributions</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="1" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+
+const A = grp(), P = plane({ x: [-6, 6], y: [0, 0.85], step: [0, 0], box: [95, 170, 930, 660], parent: A }), hb = bars(23, P.X(-5.75) , P.X(0.5) - P.X(0), 34, P.Y(0), "#b9cbe0", A), ca = ln("", RED, 11, A), mu = ln("", RED, 6, A, { "stroke-dasharray": "3 14" }), sg = add("path", { fill: BLUE }, A), ml = T(0, P.Y(0) + 72, "μ", "red lg", A), sl = T(0, 0, "σ", "blue", A); base(95, 1025, P.Y(0), A);
+const B = grp(), Q = plane({ x: [-3, 3], y: [-4.5, 4.5], step: [1, 1], parent: B }), cb = ln("", RED, 12, B), fill = add("path", { fill: "#e9b9aa" }, B);
+const D = grp(), S = plane({ x: [-4, 4], y: [0, 0.44], step: [0, 0], box: [95, 170, 930, 620], parent: D }), zones = [[3, "#f6e3dc"], [2, "#eeb9a9"], [1, RED]].map(([k, f]) => [k, add("path", { fill: f }, D)]); const cd = ln(S.path((x) => bell(x), -4, 4), INK, 9, D); base(95, 1025, S.Y(0), D); const tk = [-3, -2, -1, 0, 1, 2, 3].map((v) => [T(S.X(v), S.Y(0) + 66, v ? `${v < 0 ? "−" : ""}${Math.abs(v)}σ` : "mean", "sm q", D), T(S.X(v), S.Y(0) + 66, 170 + 8 * v, "sm", D), T(S.X(v), S.Y(0) + 66, fix(v), "sm", D)]), who = add("circle", { cx: S.X(2), cy: S.Y(0), r: 22, fill: BLUE, stroke: "#f4efe4", "stroke-width": 5 }, D), jump = add("path", { fill: BLUE }, D), jt = T(S.X(1), S.Y(0) - 110, "16", "blue", D);
+const E = grp(), rt = [[230, 850], [710, 850], [710, 490]]; ln("M230 850H710V490Z", INK, 7, E); T(470, 925, "4", "lg", E); T(770, 690, "3", "lg", E); const five = T(425, 640, "5", "lg red", E), hyp = ln("M230 850L710 490", RED, 14, E); const R1 = plane({ x: [-14, 14], y: [0, 0.14], step: [0, 0], box: [130, 90, 860, 300], parent: E }), e3 = ln(R1.path((x) => bell(x, 0, 3), -14, 14), BLUE, 9, E), e4 = ln(R1.path((x) => bell(x, 0, 4), -14, 14), GOLD, 9, E), e5 = ln("", RED, 11, E); base(130, 990, R1.Y(0), E);
+const H = grp(), V = plane({ x: [-4, 4], y: [0, 0.44], step: [0, 0], box: [95, 170, 930, 620], parent: H }), hot = add("path", { fill: RED }, H); ln(V.path((x) => bell(x), -4, 4), INK, 9, H); base(95, 1025, V.Y(0), H); for (const [v, s] of [[-2, 70], [0, 100], [2, 130]]) { T(V.X(v), V.Y(0) + 66, s, "", H); ln(`M${V.X(v)} ${V.Y(0) - 12}v24`, INK, 5, H); } const pc = T(V.X(2.9), V.Y(0.09), "2.3%", "red", H);
+lesson((t) => {
+  set(A, { o: show(0.1, "build-0.3") }); const m = track(0, ["two:slides", 0.9, 2.2], ["two:slides+1", 0.8, 0]), s = track(1.2, ["two:wide", 0.8, 1.9], ["two:narrow", 0.8, 0.6]), jit = [0.9, 1.1, 0.96, 1.05, 0.93, 1.04, 1.07, 0.95]; for (let i = 0; i < 23; i++) hb(i, (P.Y(0) - P.Y(bell(-5.5 + i * 0.5, 0, 1.2))) * jit[i % 8] * go(`bell:bars+${(i * 0.05).toFixed(2)}`, 0.5) * (1 - go("two", 0.6)));
+  set(ca, { d: P.path((x) => bell(x, m, s), -6, -6 + 12 * go("bell:gaussian-0.6", 1.2), 240) }); set(mu, { d: `M${P.X(m)} ${P.Y(0)}V${P.Y(bell(0, 0, s))}`, o: go("two:mean") }); set(ml, { x: P.X(m), o: go("two:mean") }); const hy = P.Y(bell(s, 0, s)); set(sg, { d: arrow(P.X(m), hy, P.X(m + s), hy, 12), o: go("two:standard") }); set(sl, { x: P.X(m + s / 2), y: hy + 62, o: go("two:standard") });
+  set(B, { o: show("build", "rule-0.3") }); const q1 = go("build:square", 0.9), q2 = go("build:minus", 0.9), q3 = go("build:exponential", 1), q4 = go("norm:makes", 0.8), fn = (x) => { let v = mix(Math.abs(x), x * x, q1); v = mix(v, -0.5 * x * x, q2); return mix(v, Math.exp(-0.5 * x * x), q3) * mix(1, 0.3989, q4); }; const w = 3 * go("build:start", 1); set(cb, { d: Q.path(fn, -w, w, 200) }); set(fill, { d: under(Q, fn, -3, 3), o: go("norm:area") });
+  set(D, { o: show("rule", "sum-0.3") }); const zz = 1 - go("z", 0.5); zones.forEach(([k, e]) => { const o = go(["rule:sixty", "rule:ninety", "rule:nearly"][k - 1], 0.7); set(e, { d: under(S, (x) => bell(x), -k, k), o: o * (0.25 + 0.75 * zz) }); }); const sd = go("std:divide", 0.5); tk.forEach(([a, c, e]) => { set(a, { o: zz }); set(c, { o: (1 - zz) * (1 - sd) }); set(e, { o: sd }); }); set(who, { o: go("z:someone") }); set(jump, { d: arrow(S.X(0), S.Y(0) - 80, S.X(2) , S.Y(0) - 80, 12), o: show("z:sixteen", "std:divide") }); set(jt, { o: show("z:sixteen", "std:divide") });
+  set(E, { o: show("sum", "quiz-0.4") }); const k5 = go("sum:bell", 1); set(e5, { d: R1.path((x) => bell(x, 0, 5), -14, -14 + 28 * k5) }); set(five, { o: go("sum:five") }); set(hyp, { o: go("sum:five") });
+  set(H, { o: go("quiz", 0.4) }); const h = go("answer:two", 1); set(hot, { d: under(V, (x) => bell(x), 2, 2 + 2 * h) }); set(pc, { o: go("answer:hundred") });
+});
+</script>
+</body>
+</html>
