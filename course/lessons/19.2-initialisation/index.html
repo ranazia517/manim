@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>19.2 Initialisation</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="90.85" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="zero-0.3">19.2</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="zero-0.3">Initialisation</div>
+    <div class="say" style="top: 330px;" data-in="zero" data-out="rand-0.3">all zero? Then every unit is the same</div>
+    <div class="say" style="top: 330px;" data-in="rand" data-out="rand:watch-0.6">make them random</div>
+    <div class="say" style="top: 330px;" data-in="rand:watch-0.4" data-out="small-0.3">watch the spread</div>
+    <div class="say" style="top: 330px;" data-in="small" data-out="large-0.3">too small</div>
+    <div class="say" style="top: 330px;" data-in="large" data-out="right-0.3">too big</div>
+    <div class="say" style="top: 330px;" data-in="right" data-out="unit-0.3">just right</div>
+    <div class="mid q" style="top: 330px;" data-in="unit" data-out="xavier-0.3">spread of the output</div>
+    <div class="eq" style="top: 400px;" data-in="add:output-0.3" data-out="xavier-0.3"><span class='shade'><i>n</i></span> · <span class='red'>var(<i>w</i>)</span> · 1</div>
+    <div class="eq" style="top: 600px;" data-in="solve:variance-0.3" data-out="xavier-0.3"><span class='red'>var(<i>w</i>)</span> = 1/<i>n</i></div>
+    <div class="mid q" style="top: 330px;" data-in="xavier" data-out="relu-0.3">Xavier</div>
+    <div class="eq" style="top: 400px;" data-in="xavier:average-0.5" data-out="relu-0.3">2 / (<i>n</i><sub>in</sub> + <i>n</i><sub>out</sub>)</div>
+    <div class="mid q" style="top: 330px;" data-in="relu" data-out="quiz-0.4">He, for ReLU</div>
+    <div class="eq" style="top: 400px;" data-in="relu:two-0.3" data-out="quiz-0.4"><span class='red'>var(<i>w</i>)</span> = 2/<i>n</i></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">ReLU, 200 inputs</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">2 / 200 = <span class='red'>0.01</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Keep the spread of the signal the same</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 19.3 Normalisation</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="89.35" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595", GREY = "#8b8a86", WHITE = "#fffdf7", SAND = "#e9e2d2";
+const mid = (x, y, text, cls = "", parent = "art") => add("text", { x, y, text, class: cls, "text-anchor": "middle" }, parent), sum = (a) => a.reduce((s, v) => s + v, 0), seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+// Random numbers that are the same every time.
+const uni = (i, s = 0) => { let h = (i * 374761393 + s * 668265263 + 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 15), 2246822519); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const nrm = (i, s = 0) => Math.sqrt(-2 * Math.log(uni(i, s) + 1e-12)) * Math.cos(6.283185307 * uni(i, s + 7919)), bell = (x, m = 0, s = 1) => Math.exp(-((x - m) ** 2) / 2 / s / s);
+const area = (P, f, a, b, n = 160) => { let d = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(b)} ${P.Y(0)}Z`; };
+const col = (a, b, s) => { const h = (c, i) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16); return `rgb(${[0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * clamp(s))).join(",")})`; };
+let count = 0;
+const clip = (parent, [x, y, w, h]) => { const id = "clip" + count++; add("rect", { x, y, width: w, height: h }, add("clipPath", { id }, parent)); return add("g", { "clip-path": `url(#${id})` }, parent); };
+const curve = (parent, stroke, w = 12, more = {}) => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, parent), dash = { "stroke-dasharray": "16 13" };
+const dot = (parent, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, parent), box = (parent, x, y, w, h, fill, rx = 10, more = {}) => add("rect", { x, y, width: w, height: h, fill, rx, ...more }, parent);
+const pathOf = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+// Bars for a signal that starts at 1 on the right and is multiplied by f at every layer on its way to the left.
+const chain = (parent, n, fill = RED, base = 930, top = 780) => { const w = 930 / n, bs = seq(n, (i) => { box(parent, 95 + i * w + 4, base, w - 8, 34, SAND, 6); return box(parent, 95 + i * w + 4, base, w - 8, 0, fill, 4); }); return (f, upto = n) => { const mx = Math.max(1.6, f ** n); bs.forEach((e, i) => { const k = n - i, h = Math.max(2, (top * f ** k) / mx); set(e, { y: base - 8 - h, height: h, o: clamp(upto - k + 1) }); }); }; };
+// Layers of units with lines between them.
+const net = (parent, sizes, [x, y, w, h], rad = 30, fill = BLUE) => { const at2 = sizes.map((n, l) => seq(n, (i) => [x + (w * l) / (sizes.length - 1), y + (h * (i + 0.5)) / n])), lines = sizes.slice(1).map((n, l) => seq(sizes[l], (i) => seq(n, (j) => add("line", { x1: at2[l][i][0], y1: at2[l][i][1], x2: at2[l + 1][j][0], y2: at2[l + 1][j][1], stroke: GREY, "stroke-width": 4 }, parent)))), units = at2.map((a) => a.map(([p, q]) => dot(parent, p, q, rad, fill))); return { at2, lines, units }; };
+
+const A = add("g", {}), NN = net(A, [4, 4, 4], [180, 130, 760, 820], 58, SAND), WT = seq(32, (i) => 0.6 * nrm(i, 7)), V0 = [0.6, -1.2, 0.9, 0.3], V1 = seq(4, (j) => sum(V0.map((v, i) => v * WT[4 * i + j]))), V2 = seq(4, (j) => sum(V1.map((v, i) => v * WT[16 + 4 * i + j]))), nums = NN.units.map((a, l) => a.map((_, i) => mid(NN.at2[l][i][0], NN.at2[l][i][1] + 17, "", "bare", A)));
+const N = 100, D = 10, B = add("g", {}), inn = clip(B, [95, 75, 930, 900]), xs = [seq(N, (i) => nrm(i, 1))]; for (let l = 1; l <= D; l++) { const p = xs[l - 1]; let q = seq(N, (j) => { let s = 0; for (let i = 0; i < N; i++) s += p[i] * nrm(i * N + j, 50 + l); return s / 10; }); xs.push(q); }
+add("line", { x1: 95, x2: 1025, y1: 520, y2: 520, stroke: RULE, "stroke-width": 5 }, inn); const pd = xs.map((v, l) => v.map((_, i) => dot(inn, 140 + l * 84 + 26 * (uni(i, 90 + l) - 0.5), 520, 9, l ? RED : BLUE, { "fill-opacity": 0.55 }))); mid(560, 1020, "layer by layer, left to right", "q", B);
+const C = add("g", {}), n = 8, W = seq(n, (i) => { const y = 170 + i * 92; dot(C, 160, y, 26, BLUE); return add("line", { x1: 188, y1: y, x2: 430, y2: 492, stroke: RED, "stroke-width": 3 + 5 * uni(i, 4) }, C); }); dot(C, 460, 492, 50, INK); mid(160, 940, "n inputs", "q", C); const st = seq(n, () => box(C, 800, 0, 150, 10, TR, 4, { stroke: RED, "stroke-width": 3 })), inb = box(C, 600, 580, 150, 220, TB, 4, { stroke: BLUE, "stroke-width": 3 }); mid(675, 870, "in", "blue", C); mid(875, 870, "out", "red", C); add("line", { x1: 570, x2: 980, y1: 802, y2: 802, stroke: INK, "stroke-width": 5 }, C);
+const E = add("g", {}), F = net(E, [7, 3], [260, 170, 600, 660], 34); mid(260, 930, "n in", "blue", E); mid(860, 930, "n out", "blue", E); const fa = add("path", { fill: RED }, E), fb = add("path", { fill: GOLD }, E);
+const H = add("g", {}), P = plane({ x: [-3.5, 3.5], y: [-0.12, 1.25], step: [1, 0.5], parent: H }), hl = add("path", { d: area(P, (x) => bell(x), -3.5, 0), fill: BLUE, "fill-opacity": 0.5 }, H), hr = add("path", { fill: RED, "fill-opacity": 0.55 }, H), hz = box(H, P.X(0) - 9, 0, 18, 10, BLUE, 3);
+const Z = add("g", {}); seq(200, (i) => dot(Z, 130 + (i % 20) * 45, 270 + Math.floor(i / 20) * 50, 14, BLUE));
+lesson((t) => {
+  set(A, { o: show(0.1, "rand:big-0.3") }); const rn = t > at("rand"), zz = t > at("zero"); NN.lines.flat(2).forEach((e, i) => { const w = rn ? WT[i] / 0.6 : 0; set(e, { stroke: rn ? (w > 0 ? RED : BLUE) : GREY, "stroke-width": rn ? 3 + 5 * Math.abs(w) : 3, o: rn || zz ? 0.9 : 0.35 }); }); NN.units.forEach((a, l) => a.forEach((e, i) => { const v = l === 0 ? V0[i] : rn ? [V1, V2][l - 1][i] : 0; set(e, { fill: l === 0 ? TB : rn ? TR : SAND }); set(nums[l][i], { text: l === 0 || zz ? fix(v, l === 0 || rn ? 1 : 0) : "?" }); }));
+  set(B, { o: show("rand:big-0.2", "unit-0.3") }); const s = track(1, ["small", 1.2, 0.6], ["large", 1.4, 1.45], ["right", 1.4, 1]), on = 11 * go("rand:watch", 2.6); pd.forEach((a, l) => { const k = s ** l * 105; a.forEach((e, i) => set(e, { cy: (520 - xs[l][i] * k).toFixed(1), o: clamp(on - l) })); });
+  set(C, { o: show("unit-0.2", "xavier-0.3") }); const v = 220 * track(0.3, ["solve:same-0.3", 1.4, 1 / n]), g2 = n * go("add", 2.2); st.forEach((e, i) => set(e, { y: 800 - (i + 1) * v, height: v - 1, o: clamp(g2 - i) })); W.forEach((e, i) => set(e, { o: 1, stroke: RED })); set(inb, { o: go("add:input-0.6") });
+  set(E, { o: show("xavier-0.2", "relu-0.3") }); const a = go("xavier", 1.2), c = go("xavier:back-0.3", 1); set(fa, { d: a > 0.03 ? arrow(330, 90, 330 + 460 * a, 90, 13) : "" }); set(fb, { d: c > 0.03 ? arrow(790, 975, 790 - 460 * c, 975, 13) : "" });
+  set(H, { o: show("relu-0.2", "quiz-0.4") }); const z = go("relu:zero-0.3", 1), w2 = 1 + 0.414 * go("relu:double", 1); set(hl, { o: 1 - z, transform: `translate(${P.X(0) * z} 0) scale(${1 - z} 1)` }); set(hz, { y: P.Y(z), height: P.Y(0) - P.Y(z) }); set(hr, { d: area(P, (x) => bell(x, 0, w2) / w2, 0, 3.5) });
+  set(Z, { o: go("quiz", 0.4) });
+});
+</script>
+</body>
+</html>

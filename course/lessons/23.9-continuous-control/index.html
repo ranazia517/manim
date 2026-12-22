@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>23.9 Continuous control</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="87.02" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="lqr-0.3">23.9</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="lqr-0.3">Continuous control</div>
+    <div class="say" style="top: 330px;" data-in="lqr:costs" data-out="k-0.3">cost = distance² + push²</div>
+    <div class="eq" style="top: 330px;" data-in="k:push" data-out="model-0.3">push = −k × x</div>
+    <div class="say" style="top: 480px;" data-in="bowl:bowl" data-out="model-0.3">value: a <span class='blue'>bowl</span></div>
+    <div class="say" style="top: 600px;" data-in="bowl:line" data-out="model-0.3">controller: a <span class='red'>line</span></div>
+    <div class="say" style="top: 330px;" data-in="model:model" data-out="sac-0.3">learn a model, plan inside it</div>
+    <div class="say" style="top: 520px;" data-in="drift:errors" data-out="sac-0.3">small errors add up:<br>plan short, then again</div>
+    <div class="say" style="top: 330px;" data-in="sac:bonus" data-out="quiz-0.4">reward + a bonus for <span class='red'>randomness</span></div>
+    <div class="say" style="top: 520px;" data-in="why:open" data-out="quiz-0.4">keeps every good way open</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">push = −2x, and x = 3.<br>What do you do?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">−2 × 3 = <span class='red'>−6</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Far off, push hard. Close, push softly</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 23.10 Offline RL and imitation</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="85.52" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const star = (x, y, r0, p, fill = GOLD) => add("path", { d: "M" + Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? r0 * 0.45 : r0; return `${(x + q * Math.cos(a)).toFixed(1)} ${(y + q * Math.sin(a)).toFixed(1)}`; }).join("L") + "Z", fill, stroke: INK, "stroke-width": 5, "stroke-linejoin": "round" }, p);
+const robot = (p, s = 1) => { const e = grp(p), g = grp(e); ln("M0 -52V-78", INK, 8, g); add("circle", { cx: 0, cy: -84, r: 10, fill: RED }, g); box(-52, -52, 104, 96, RED, g, { rx: 22 }); for (const x of [-20, 20]) add("circle", { cx: x, cy: -10, r: 12, fill: "#f4efe4" }, g); g.setAttribute("transform", `scale(${s})`); return (x, y, o = 1) => set(e, { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, o }); };
+const world = (cols, rows, s, x0, y0, p, walls = []) => { const X = (i) => x0 + s * (i + 0.5), Y = (j) => y0 + s * (j + 0.5), cell = []; for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) cell.push(box(x0 + i * s, y0 + j * s, s, s, walls.some(([a, c]) => a === i && c === j) ? INK : "#fffdf7", p, { stroke: "#bdb5a2", "stroke-width": 4 })); return { X, Y, cell, at: (i, j) => cell[j * cols + i] }; };
+const ray = (x, y, d, L, w, p, fill = INK) => { const [a, c] = [[0, -1], [1, 0], [0, 1], [-1, 0]][d]; return add("path", { d: arrow(x, y, x + a * L, y + c * L, w), fill }, p); };
+
+const A = grp(); box(180, 850, 240, 90, INK, A, { rx: 14 }); const lk = [ln("", BLUE, 60, A), ln("", GOLD, 48, A)], jt = [0, 1, 2].map((i) => add("circle", { r: [44, 36, 28][i], fill: i === 2 ? RED : INK }, A)), arc = ln("", RED, 8, A, { "stroke-dasharray": "4 18" });
+const cart = (p) => { const e = grp(p); box(-95, -120, 190, 80, BLUE, e, { rx: 16 }); for (const x of [-52, 52]) add("circle", { cx: x, cy: -26, r: 26, fill: INK }, e); return e; };
+const L1 = grp(), XX = (v) => 560 + 110 * v; ln("M90 700H1030", INK, 7, L1); ln("M560 440V700", GOLD, 9, L1, { "stroke-dasharray": "4 20" }); T(560, 410, "0", "lg shade", L1); const c1 = cart(L1), dst = ln("", INK, 8, L1), dt = T(0, 860, "x", "lg", L1), pu = add("path", { fill: RED }, L1);
+const B = grp(), P = plane({ x: [-3, 3], y: [-7, 9], step: [1, 2], box: [130, 110, 860, 800], parent: B }); ln(`M130 ${P.Y(0)}H990M${P.X(0)} 110V910`, INK, 5, B); const bw = ln("", BLUE, 13, B), cl = ln("", RED, 13, B), bd = add("circle", { r: 25, fill: BLUE }, B), cd = add("circle", { r: 25, fill: RED }, B); T(990, 980, "x", "q", B, "end");
+const M = grp(), Q = plane({ x: [0, 10], y: [0, 10], step: [2, 2], box: [120, 120, 880, 800], parent: M }), tru = (x) => 5 + 2.6 * Math.sin(0.62 * x), dream = (x, s, k) => tru(x) + 0.055 * k * (x - s) ** 2, tl = ln("", INK, 12, M), dr = [1, -0.8, 0.6].map(() => ln("", RED, 8, M, { "stroke-dasharray": "4 18" })), sh = [0, 1, 2, 3, 4].map(() => ln("", RED, 9, M, { "stroke-dasharray": "4 18" })), md = add("circle", { r: 26, fill: BLUE }, M); T(150, 800, "what really happens", "", M, "start"); const dw = T(150, 870, "what the model dreams", "red", M, "start");
+const S = grp(), U = plane({ x: [0, 10], y: [0, 10], step: [2, 2], box: [120, 120, 880, 760], parent: S }), qv = (x) => 6.6 * Math.exp(-0.5 * ((x - 2.6) / 0.95) ** 2) + 6 * Math.exp(-0.5 * ((x - 7.3) / 1) ** 2) + 0.4, pf = (x, k) => mix(8.4 * Math.exp(-0.5 * ((x - 2.6) / 0.22) ** 2), 0.75 * qv(x), k), pa = add("path", { fill: RED, "fill-opacity": 0.35, stroke: RED, "stroke-width": 8 }, S), ql = ln("", BLUE, 12, S), wall = box(U.X(1.6), 130, U.X(3.6) - U.X(1.6), 740, INK, S, { "fill-opacity": 0.82, rx: 12 }); T(560, 960, "push", "q", S); T(140, 90, "how good", "blue", S, "start"); T(990, 90, "how often", "red", S, "end");
+const H = grp(); ln("M90 700H1030", INK, 7, H); for (let i = -4; i <= 4; i++) { ln(`M${XX(i)} 700v24`, INK, 6, H); T(XX(i), 780, i < 0 ? "−" + -i : i, "", H); } const c2 = cart(H), ha = add("path", { fill: RED }, H), hn = T(560, 330, "−6", "lg red", H); 
+lesson((t) => {
+  set(A, { o: show(0.1, "lqr-0.3") }); const s1 = -1.5 + 0.35 * Math.sin(0.8 * t), s2 = s1 + 1.0 + 0.5 * Math.sin(0.53 * t + 1), p0 = [300, 830], p1 = [300 + 330 * Math.cos(s1), 830 + 330 * Math.sin(s1)], p2 = [p1[0] + 400 * Math.cos(s2), p1[1] + 400 * Math.sin(s2)], m = (a, c) => `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${c[0].toFixed(1)} ${c[1].toFixed(1)}`; set(lk[0], { d: m(p0, p1) }); set(lk[1], { d: m(p1, p2) }); [p0, p1, p2].forEach((p, i) => set(jt[i], { cx: p[0], cy: p[1] })); let q = ""; for (let k = 0; k <= 60; k++) { const u = t - 3 + k / 20, a1 = -1.5 + 0.35 * Math.sin(0.8 * u), a2 = a1 + 1.0 + 0.5 * Math.sin(0.53 * u + 1); q += `${k ? "L" : "M"}${(300 + 330 * Math.cos(a1) + 400 * Math.cos(a2)).toFixed(1)} ${(830 + 330 * Math.sin(a1) + 400 * Math.sin(a2)).toFixed(1)}`; } set(arc, { d: q, o: 0.6 });
+  const kk = t > at("k-0.2"), base0 = kk ? 3.4 : track(0, ["lqr:further", 1.2, 3.4]), rel = Math.max(0, t - at("k:push")), x = kk ? 3.4 * Math.exp(-0.75 * rel) : base0; set(L1, { o: show("lqr", "bowl-0.3") }); set(c1, { transform: `translate(${XX(x).toFixed(1)} 700)` }); set(dst, { d: x > 0.15 ? `M560 770H${XX(x).toFixed(1)}M560 750V790M${XX(x).toFixed(1)} 750V790` : "", o: go("lqr:further") }); set(dt, { x: (560 + XX(x)) / 2, o: go("lqr:further") * clamp(x * 2) }); const pl = kk ? 300 * (x / 3.4) : 200 * show("lqr:pushing", "k-0.3"); set(pu, { d: pl > 34 ? arrow(XX(x) - 105, 620, XX(x) - 105 - pl, 620, 20) : "", o: kk ? go("k:push", 0.3) : 1 });
+  set(B, { o: show("bowl", "model-0.3") }); const bx = 2.7 * Math.exp(-0.45 * Math.max(0, t - at("bowl:line"))); set(bw, { d: P.path((v) => 0.9 * v * v, -3 * go("bowl", 0.9), 3 * go("bowl", 0.9)) }); set(cl, { d: P.path((v) => -2 * v, -3, 3), o: go("bowl:controller") }); set(bd, { cx: P.X(bx), cy: P.Y(0.9 * bx * bx) }); set(cd, { cx: P.X(bx), cy: P.Y(-2 * bx), o: go("bowl:controller") });
+  set(M, { o: show("model", "sac-0.3") }); const re = t > at("drift:plan"), stp = track(0, ["drift:plan", 0.9, 1.8], ["drift:take", 0.9, 3.6], ["drift:again", 0.9, 5.4]); set(tl, { d: Q.path(tru, 0, 10 * go("model:watch", 1.8)) }); [1, -0.8, 0.6].forEach((k, i) => set(dr[i], { d: Q.path((v) => dream(v, 0, k), 0, mix(3, 9.2, go("drift:errors", 1.6))), o: go("model:head") * (1 - go("drift:plan-0.2")) })); set(dw, { o: go("model:head") }); set(md, { cx: Q.X(stp), cy: Q.Y(tru(stp)), o: go("model:watch") }); sh.forEach((e, i) => set(e, { d: re && i < 2 ? Q.path((v) => dream(v, stp, [1, -0.8][i] * 1.3), stp, stp + 2.4) : "" }));
+  set(S, { o: show("sac", "quiz-0.4") }); set(ql, { d: U.path(qv, 0, 10) }); const kb = go("sac:bonus", 1.2); set(pa, { d: U.path((v) => pf(v, kb), 0, 10) + `L${U.X(10)} ${U.Y(0)}L${U.X(0)} ${U.Y(0)}Z`, o: go("sac:critic") }); set(wall, { o: go("why:break") });
+  set(H, { o: go("quiz", 0.4) }); set(c2, { transform: `translate(${XX(3)} 700)` }); const g1 = go("answer", 0.8); set(ha, { d: g1 > 0.1 ? arrow(XX(3) - 105, 620, XX(3) - 105 - 600 * g1, 620, 20) : "" }); set(hn, { y: 580, o: g1 });
+});
+</script>
+</body>
+</html>

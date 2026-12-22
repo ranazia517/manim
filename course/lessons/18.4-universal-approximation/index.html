@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.4 Universal approximation and why depth helps</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="83.96" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="ramp-0.3">18.4</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="ramp-0.3">Universal approximation and why depth helps</div>
+    <div class="say" style="top: 330px;" data-in="ramp:bump" data-out="sum-0.3">three ramps make one bump</div>
+    <div class="say" style="top: 330px;" data-in="sum:follow" data-out="thm-0.3">many bumps follow the curve</div>
+    <div class="say" style="top: 590px;" data-in="better:more" data-out="thm-0.3"><span id='np'>6</span> pieces</div>
+    <div class="say" style="top: 330px;" data-in="thm:one" data-out="fold-0.3">one hidden layer is enough</div>
+    <div class="say" style="top: 540px;" data-in="limits:exist" data-out="fold-0.3"><span class='shade'>good weights exist</span></div>
+    <div class="say" style="top: 660px;" data-in="limits:training" data-out="fold-0.3">finding them: no promise</div>
+    <div class="say" style="top: 330px;" data-in="fold:fold" data-out="wide-0.3">fold after fold</div>
+    <div class="big" style="top: 450px;" data-in="fold:tooth" data-out="wide-0.3"><span id='tt'>1</span></div>
+    <div class="say" style="top: 640px;" data-in="fold:tooth" data-out="wide-0.3"><span id='tw'>tooth</span></div>
+    <div class="say" style="top: 330px;" data-in="wide" data-out="quiz-0.4">8 teeth:</div>
+    <div class="say" style="top: 450px;" data-in="wide:reuses" data-out="quiz-0.4">one layer: <span class='red'>16 neurons</span><br>four layers: <span class='blue'>8 neurons</span></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">1, 2, 4, 8, …<br>After ten layers?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">2<sup>9</sup> = <span class='red'>512</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Wide can do anything. Deep can do it cheaply</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 18.5 Backpropagation by hand</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="82.46" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const net = (sizes, xs, p, r0 = 44, gap = 190, cy = 540) => { const pos = sizes.map((n, k) => Array.from({ length: n }, (_, i) => [xs[k], cy + (i - (n - 1) / 2) * gap])), wires = pos.slice(1).map((q, k) => q.map((b) => pos[k].map((a) => ln(`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`, "#8b887f", 5, p)))), dots = pos.map((q, k) => q.map(([x, y]) => add("circle", { cx: x, cy: y, r: r0, fill: k ? (k === sizes.length - 1 ? RED : GOLD) : BLUE }, p))); return { pos, wires, dots }; };
+
+const A = grp(), P = plane({ x: [0, 10], y: [0, 6], step: [1, 1], parent: A }), f = (x) => 3 + 1.5 * Math.sin(0.95 * x) + 0.9 * Math.sin(2.1 * x + 1), tar = ln("", "#8b887f", 11, A), hats = Array.from({ length: 7 }, () => ln("", GOLD, 6, A)), app = ln("", RED, 12, A), rp = (x) => Math.max(0, x);
+const B = grp(), Q = plane({ x: [0, 1], y: [0, 1], step: [0.125, 0.25], box: [95, 200, 930, 640], parent: B }), saw = ln("", RED, 12, B), tent = (x) => 1 - Math.abs(1 - 2 * x), ap = (x, n) => { for (let i = 0; i < n; i++) x = tent(x); return x; };
+const W = grp(), w1 = grp(W), w2 = grp(W), one = net([1, 16, 1], [130, 260, 390], w1, 17, 54), four = net([1, 2, 2, 2, 2, 1], [590, 675, 760, 845, 930, 1015], w2, 24, 180); T(260, 1040, "wide", "", W); T(800, 1040, "deep", "", W);
+const H = grp(), tb = [["1", "1"], ["2", "2"], ["3", "4"], ["4", "8"], ["…", "…"], ["10", "?"]].map(([a, c], i) => { const x = 270 + i * 142, e = grp(H); T(x, 420, a, "q", e); return [e, T(x, 600, c, i === 5 ? "lg red" : "lg", e)]; }); T(110, 330, "layers", "q", H, "start"); T(110, 510, "teeth", "", H, "start"); ln("M110 450H1010", INK, 5, H);
+lesson((t) => {
+  set(A, { o: show(0.1, "fold-0.3") }); set(tar, { d: P.path(f, 0, 10 * go("curve", 1.6), 240), o: 1 - 0.65 * show("ramp", "sum") }); const s1 = go("ramp:ramp", 0.9), s2 = go("ramp:down-0.3", 0.9), s3 = go("ramp:third", 0.9), early = t < at("sum") + 0.1, n = t > at("better:shorter") ? 24 : t > at("better:more") ? 12 : 6, pk = [2, 5, 8];
+  const hat = (x, c, h) => Math.max(0, 1 - Math.abs(x - c) / h), h = 10 / 6; hats.forEach((e, i) => { const c = i * h, k = go(`sum:bumps+${(i * 0.15).toFixed(2)}`, 0.6); set(e, { d: k ? P.path((x) => k * f(c) * hat(x, c, h), Math.max(0, c - h), Math.min(10, c + h)) : "", o: 1 - go("better") }); });
+  const pw = (x) => { let s = 0; for (let i = Math.floor((x * n) / 10); i <= Math.ceil((x * n) / 10); i++) s += f((i * 10) / n) * hat(x, (i * 10) / n, 10 / n); return Number.isInteger((x * n) / 10) ? f(x) : s; }; set(app, { d: early ? (s1 ? P.path((x) => Math.min(6, 1.3 * (rp(x - 2) * s1 - 2 * rp(x - 5) * s2 + rp(x - 8) * s3)), 0, 10, 300) : "") : P.path(pw, 0, 10, 480), o: early ? 1 - go("sum-0.3", 0.3) : go("sum:follow") }); $("np").textContent = n;
+  set(B, { o: show("fold", "wide-0.3") }); const lv = t > at("again:eight-0.3") ? 4 : t > at("again:four-0.3") ? 3 : t > at("fold:two-0.3") ? 2 : 1, start = ["fold:tooth-0.6", "fold:two-0.3", "again:four-0.3", "again:eight-0.3"][lv - 1], k = go(start, 0.9); set(saw, { d: Q.path((x) => mix(lv > 1 ? ap(x, lv - 1) : x, ap(x, lv), k), 0, 1, 512), o: go("fold:fold") }); $("tt").textContent = 2 ** (lv - 1); $("tw").textContent = lv > 1 ? "teeth" : "tooth";
+  set(W, { o: show("wide", "quiz-0.4") }); set(w1, { o: go("wide:single-0.2") }); set(w2, { o: go("wide:deep-0.2") }); set(H, { o: go("quiz", 0.4) }); tb.forEach(([e, v], i) => { set(e, { o: go(`quiz:layer+${(i * 0.4).toFixed(1)}`) }); if (i === 5) set(v, { text: t > at("answer") ? "512" : "?" }); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>17.8 Hamiltonian and Langevin sampling</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="100.56" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="flip:minus-0.3">17.8</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="flip:minus-0.3">Hamiltonian and Langevin sampling</div>
+    <div class="eq" style="top: 330px;" data-in="flip:minus" data-out="puck-0.3">−log <i>p</i></div>
+    <div class="say" style="top: 480px;" data-in="flip:likely" data-out="puck-0.3">likely places are <span class='red'>low</span></div>
+    <div class="say" style="top: 330px;" data-in="puck:random" data-out="energy-0.3">a random flick</div>
+    <div class="say" style="top: 480px;" data-in="puck:stop" data-out="energy-0.3">slide, stop: the next sample</div>
+    <div class="say" style="top: 330px;" data-in="energy" data-out="steps-0.3"><span class='blue'>height</span> + <span class='red'>speed</span></div>
+    <div class="say" style="top: 430px;" data-in="energy:sum" data-out="steps-0.3">stays the same</div>
+    <div class="say" style="top: 330px;" data-in="steps" data-out="hmc-0.3">small steps, small error</div>
+    <div class="say" style="top: 560px;" data-in="steps:check" data-out="hmc-0.3">one check at the end</div>
+    <div class="say" style="top: 330px;" data-in="hmc:thirty" data-out="lang-0.3">30 steps each</div>
+    <div class="say" style="top: 330px;" data-in="lang:uphill" data-out="noise-0.3">one step uphill: the <span class='red'>slope</span></div>
+    <div class="say" style="top: 560px;" data-in="lang:noise" data-out="noise-0.3">plus <span class='shade'>noise</span></div>
+    <div class="eq" style="top: 680px; font-size:66px" data-in="lang:langevin" data-out="noise-0.3"><i>x</i> + ε∇log <i>p</i> + √<span style='border-top:5px solid'>2ε</span> <i>z</i></div>
+    <div class="say" style="top: 330px;" data-in="noise" data-out="ml-0.3">the <span class='red'>slope</span> pulls in</div>
+    <div class="say" style="top: 430px;" data-in="noise:pushes" data-out="ml-0.3">the <span class='shade'>noise</span> pushes out</div>
+    <div class="mid q" style="top: 600px;" data-in="noise" data-out="ml-0.3"><span id='ln'>0</span> steps</div>
+    <div class="say" style="top: 330px;" data-in="ml:draw" data-out="quiz-0.4">from noise to a picture</div>
+    <div class="say" style="top: 560px;" data-in="ml:network" data-out="quiz-0.4">a network learns the slope</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">Langevin, no noise</div>
+    <div class="say" style="top: 490px;" data-in="quiz+1.5" data-out="end-0.4">what is left?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="say" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='red'>gradient ascent</span></div>
+    <div class="mid q" style="top: 740px;" data-in="answer:stays" data-out="end-0.4">it climbs to a peak and stays</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Follow the slope, and keep some noise</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 17.9 Variational inference</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="99.06" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const INK = "#22252b", RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", RULE = "#d9d1c0", PAPER = "#f4efe4", BOX = [130, 75, 880, 860];
+const pen = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, p);
+const dash = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-dasharray": "4 16", "stroke-linecap": "round" }, p);
+const fill = (c, o, p = "art") => add("path", { fill: c, "fill-opacity": o }, p);
+const dot = (c, p = "art", r = 19) => add("circle", { r, fill: c }, p);
+const rect = (x, y, w, h, c, p = "art", o = 1, rx = 0) => add("rect", { x, y, width: Math.max(0, w), height: Math.max(0, h), fill: c, "fill-opacity": o, rx }, p);
+const txt = (x, y, s, cls = "", p = "art", a = "middle") => { const e = add("text", { x, y, "text-anchor": a, class: cls }, p); e.innerHTML = s; return e; };
+const poly = (a) => "M" + a.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L");
+const span = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+const under = (P, f, a, b, n = 120) => (b - a < 1e-6 ? "" : poly([[P.X(a), P.Y(0)], ...span(n + 1, (i) => { const x = a + ((b - a) * i) / n; return [P.X(x), P.Y(f(x))]; }), [P.X(b), P.Y(0)]]) + "Z");
+const ticks = (P, xs, ys, y0 = 0, x0 = 0, f = (v) => String(v).replace("-", "−")) => { for (const v of xs) txt(P.X(v), P.Y(y0) + 58, f(v), "sm q", P.g); for (const v of ys) txt(P.X(x0) - 18, P.Y(v) + 15, f(v), "sm q", P.g, "end"); };
+const sum = (a) => a.reduce((x, y) => x + y, 0), mean = (a) => sum(a) / a.length, median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+// Random numbers that are the same every time, uniform and bell shaped.
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let x = Math.imul(s ^ (s >>> 15), 1 | s); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+const bellof = (r) => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r());
+const normal = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const lgam = (z) => { if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgam(1 - z); z -= 1; let x = 0.99999999999980993; [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7].forEach((c, i) => { x += c / (z + i + 1); }); const t = z + 7.5; return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x); };
+const beta = (a, b) => (p) => (p <= 0 || p >= 1 ? 0 : Math.exp(lgam(a + b) - lgam(a) - lgam(b) + (a - 1) * Math.log(p) + (b - 1) * Math.log(1 - p)));
+const binom = (n, p, k) => Math.exp(lgam(n + 1) - lgam(k + 1) - lgam(n - k + 1) + k * Math.log(p) + (n - k) * Math.log(1 - p));
+// Least squares with n knobs, and a price lam on every knob but the first.
+const solve = (A, b) => { const n = b.length, M = A.map((r, i) => [...r, b[i]]); for (let i = 0; i < n; i++) { let p = i; for (let j = i; j < n; j++) if (Math.abs(M[j][i]) > Math.abs(M[p][i])) p = j; [M[i], M[p]] = [M[p], M[i]]; for (let j = i + 1; j < n; j++) { const f = M[j][i] / M[i][i]; for (let k = i; k <= n; k++) M[j][k] -= f * M[i][k]; } } const x = Array(n).fill(0); for (let i = n - 1; i >= 0; i--) x[i] = (M[i][n] - M[i].slice(i + 1, n).reduce((s, v, k) => s + v * x[i + 1 + k], 0)) / M[i][i]; return x; };
+const leg = (x, n) => { const p = [1, x]; for (let k = 1; k < n; k++) p.push(((2 * k + 1) * x * p[k] - k * p[k - 1]) / (k + 1)); return p.slice(0, n); };
+const pow = (x, n) => Array.from({ length: n }, (_, k) => x ** k);
+const fit = (xs, ys, n, lam = 0, base = leg) => { const B = xs.map((x) => base(x, n)), A = Array.from({length:n}, (_, i) => Array.from({length:n}, (_, j) => B.reduce((s, r) => s + r[i] * r[j], 0) + (i === j && i ? lam : 0))), w = solve(A, Array.from({length:n}, (_, i) => B.reduce((s, r, k) => s + r[i] * ys[k], 0))); const f = (x) => base(x, n).reduce((s, v, i) => s + v * w[i], 0); f.w = w; return f; };
+const cdf = (z) => { const u = 1 / (1 + 0.2316419 * Math.abs(z)), q = normal(z) * u * (0.31938153 + u * (-0.356563782 + u * (1.781477937 + u * (-1.821255978 + u * 1.330274429)))); return z > 0 ? 1 - q : q; };
+const seg = (x1, y1, x2, y2) => `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`;
+const mix = (a, b, u) => a + (b - a) * u;
+// A coin that shows H or T.
+const coin = (x, y, h, p = "art", r = 38) => { const g = add("g", {}, p); add("circle", { cx: x, cy: y, r, fill: h ? RED : BLUE }, g); const e = txt(x, y + r * 0.38, h ? "H" : "T", "on", g); e.style.fontSize = r * 1.15 + "px"; return g; };
+// A circle with a word in it, and an arrow or a line between two circles.
+const node = (x, y, s, c = INK, p = "art", r = 88, size = 46) => { const g = add("g", {}, p), e = set(add("circle", { cx: x, cy: y, r, fill: PAPER }, g), { stroke: c, "stroke-width": 8 }), t = txt(x, y + size * 0.3, s, "bare", g); t.style.fontSize = size + "px"; return { g, e, t, x, y, r, c, lit(o) { set(e, { fill: c, "fill-opacity": 0.02 + 0.98 * o }); t.style.fill = o > 0.5 ? PAPER : ""; } }; };
+const link = (a, b, p = "art", c = INK, w = 11) => { const L = Math.hypot(b.x - a.x, b.y - a.y), u = (b.x - a.x) / L, v = (b.y - a.y) / L; return add("path", { d: arrow(a.x + u * (a.r + 10), a.y + v * (a.r + 10), b.x - u * (b.r + 12), b.y - v * (b.r + 12), w), fill: c }, p); };
+const tie = (a, b, p = "art", c = INK, w = 8) => { const L = Math.hypot(b.x - a.x, b.y - a.y), u = (b.x - a.x) / L, v = (b.y - a.y) / L; return set(pen(c, w, p), { d: seg(a.x + u * (a.r + 4), a.y + v * (a.r + 4), b.x - u * (b.r + 4), b.y - v * (b.r + 4)) }); };
+const base = (y, p, a = 105, b = 1015) => set(pen(INK, 5, p), { d: `M${a} ${y}H${b}` });
+const bell = (P, m, s, h, a, b) => poly(span(161, (i) => { const x = a + ((b - a) * i) / 160; return [P.X(x), P.Y(h * Math.exp(-0.5 * ((x - m) / s) ** 2))]; }));
+
+// A tilted bell in two dimensions, wide along one diagonal and narrow along the other.
+const SU = 1.5, SV = 0.42, uv = (u, v) => [(u - v) / Math.SQRT2, (u + v) / Math.SQRT2], lp = (u, v) => -(u * u) / (2 * SU * SU) - (v * v) / (2 * SV * SV), hill = (p, cx, cy, s) => { [2.4, 1.6, 0.85].forEach((k) => { const e = poly(span(121, (j) => { const a = (j / 120) * 2 * Math.PI, [x, y] = uv(k * SU * Math.cos(a), k * SV * Math.sin(a)); return [cx + s * x, cy - s * y]; })) + "Z"; add("path", { d: e, fill: BLUE, "fill-opacity": 0.12 }, p); set(pen(BLUE, 4, p), { d: e }); }); return (u, v) => { const [x, y] = uv(u, v); return [cx + s * x, cy - s * y]; }; };
+const walkby = (s, step, n, u0, v0) => { const q = rng(s), a = [[u0, v0]], pr = []; for (let i = 0; i < n; i++) { const [u, v] = a[i], y = [u + step * bellof(q), v + step * bellof(q)], ok = Math.log(q()) < lp(...y) - lp(u, v); pr.push([y, ok]); a.push(ok ? y : a[i]); } return [a, pr]; };
+const W = add("g", {}), wp = hill(W, 560, 520, 150), [w1] = walkby(9, 0.13, 60, -2.6, 0.2), [w2, w2p] = walkby(31, 1.5, 9, 0.5, 0.1), wa = pen(RED, 8, W), wd = dot(RED, W, 22), wb = add("g", {}, W), wx = w2p.map(([y, ok], i) => { const a = wp(...w2[i]), b = wp(...y), g = add("g", {}, wb); set(pen(ok ? RED : "#8b8678", 6, g), { d: seg(...a, ...b), ...(ok ? {} : { "stroke-dasharray": "10 14" }) }); set(dot(ok ? RED : "#8b8678", g, 15), { cx: b[0], cy: b[1] }); return g; });
+const V = add("g", {}), P = plane({ x: [-3, 3], y: [0, 4.6], step: [0, 0], box: [130, 150, 860, 700], parent: V }), hgt = (x) => (x * x) / 2, vc = pen(BLUE, 11, V), vf = fill(BLUE, 0.13, V); base(870, V, 130, 990); const vl = txt(560, 790, "likely", "red", V), vu = txt(P.X(-2.3), 130, "unlikely", "q", V, "start"), pk = dot(RED, V, 32), va = add("path", { fill: GOLD }, V), vs = txt(560, 960, "position", "sm q", V), EB = add("g", {}, V), e1 = rect(600, 0, 110, 0, BLUE, EB), e2 = rect(600, 0, 110, 0, RED, EB); set(rect(600, 220, 110, 330, "none", EB), { stroke: INK, "stroke-width": 6 }); const el1 = txt(580, 0, "height", "sm blue", EB, "end"), el2 = txt(580, 0, "speed", "sm red", EB, "end");
+const LF = add("g", {}, V), lfd = [], lE = []; { let x = -2.1, v = 1.4; const h = 0.45; for (let i = 0; i < 12; i++) { lfd.push(x); lE.push(x * x / 2 + v * v / 2); v -= (h / 2) * x; x += h * v; v -= (h / 2) * x; } } const lfs = lfd.map((x) => set(dot("#805600", LF, 17), { cx: P.X(x), cy: P.Y(hgt(x)) - 24 }));
+const D = add("g", {}), da = add("g", {}, D), db = add("g", {}, D), pa = hill(da, 560, 270, 88), pb = hill(db, 560, 760, 88), [h1] = walkby(12, 0.28, 30, -2.4, 0.1), la = pen(RED, 7, da), sa = pen(INK, 20, da), lb = pen(RED, 4, db), sb = pen(INK, 20, db), hm = [], hs = [[-2.4, 0.1]]; { const q = rng(6); for (let i = 0; i < 30; i++) { const [u, v] = hs[i], T = 1.4 + 1.6 * q(), pu = bellof(q), pv = bellof(q), seg2 = span(41, (k) => { const s = (T * k) / 40; return [u * Math.cos(s / SU) + SU * pu * Math.sin(s / SU), v * Math.cos(s / SV) + SV * pv * Math.sin(s / SV)]; }); hm.push(seg2); hs.push(seg2[40]); } } txt(110, 130, "random walk", "", da, "start"); txt(110, 620, "puck", "", db, "start");
+const N = add("g", {}), np = hill(N, 560, 520, 150), eps = 0.035, lv = [[-2.2, 0.75]], ld = [], lz = []; { const q = rng(19); for (let i = 0; i < 3000; i++) { const [u, v] = lv[i], g = [-u / (SU * SU) * eps, -v / (SV * SV) * eps], z = [Math.sqrt(2 * eps) * bellof(q), Math.sqrt(2 * eps) * bellof(q)]; ld.push(g); lz.push(z); lv.push([u + g[0] + z[0], v + g[1] + z[1]]); } } const nc = pen(RED, 10, N), nl = pen(INK, 5, N), nr = add("path", { fill: RED }, N), ng = add("path", { fill: GOLD }, N), nd = dot(INK, N, 20), nt = [txt(0, 0, "slope", "sm red", N, "start"), txt(0, 0, "noise", "sm shade", N, "start")];
+const I = add("g", {}), n = 18, heart = (i, j) => { const x = (j - 8.5) / 6.6, y = (8 - i) / 6.6; return (x * x + y * y - 1) ** 3 - x * x * y ** 3 < 0 ? 1 : 0; }, iq = rng(4), nz = span(n * n, () => iq()), ip = nz.map((_, k) => rect(110 + (k % n) * 50, 85 + Math.floor(k / n) * 50, 50.5, 50.5, RED, I));
+const Z = add("g", {}), Pz = plane({ x: [-4, 4], y: [0, 1.2], step: [0, 0], box: [105, 200, 910, 600], parent: Z }), zf = (x) => Math.exp(-x * x / 4); base(800, Z); set(fill(BLUE, 0.13, Z), { d: under(Pz, zf, -4, 4) }); set(pen(BLUE, 11, Z), { d: Pz.path(zf, -4, 4, 200) }); const zd = dot(RED, Z, 30), zq = rng(3), zn = span(400, () => bellof(zq));
+lesson((t) => {
+  set(W, { o: show(0.1, "flip-0.3") }); const wk = Math.floor(60 * line("walk:small", at("walk:big") - at("walk:small") - 0.2)), big = go("walk:big", 0.3), cur = w1.slice(0, wk + 1).map((p) => wp(...p)); set(wa, { d: poly(cur) + "l.01 0", o: 1 - big }); const bk = Math.min(9, Math.floor(9 * line("walk:big", 2.8))), now2 = big > 0.5 ? wp(...w2[bk]) : cur[wk]; set(wd, { cx: now2[0], cy: now2[1] }); set(wb, { o: big }); wx.forEach((g, i) => set(g, { o: i < bk ? 1 : 0 }));
+  set(V, { o: show("flip", "hmc-0.3") }); const u = go("flip:turns-0.3", 1.4), vy = (x) => mix(4.4 * Math.exp(-x * x / 2), hgt(x), u); set(vc, { d: P.path(vy, -3, 3, 200) }); set(vf, { d: under(P, vy, -3, 3) }); set(vl, { o: show("flip:low", "puck-0.3") }); set(vu, { o: show("flip:unlikely", "puck-0.3") });
+  const Tm = Math.max(0, t - at("puck:slides")) * 1.5, amp = Math.hypot(2.1, 1.4), ph = Math.atan2(1.4, 2.1), fl = go("puck:slides", 0.1), stopT = 1.5 * (at("puck:stop") + 0.4 - at("puck:slides")), T2 = t > at("energy") ? (t - at("energy")) * 1.5 + stopT : Math.min(Tm, stopT), px = -amp * Math.cos(T2 + ph) , sp = amp * Math.sin(T2 + ph), x = fl > 0.5 ? px : -2.1; const st = go("steps"); set(pk, { cx: P.X(x), cy: P.Y(hgt(x)) - 32, o: go("puck") * (1 - st) }); set(va, { d: arrow(P.X(-2.1) + 30, P.Y(hgt(2.1)) - 32, P.X(-2.1) + 30 + 200 * go("puck:flick", 0.4), P.Y(hgt(2.1)) - 32, 14), o: show("puck:flick", "puck:slides") });
+  set(EB, { o: show("energy", "steps-0.3") }); const E = amp * amp / 2, hh = (330 * hgt(x)) / E, sh = 330 - hh; set(e1, { y: 550 - hh, height: hh }); set(e2, { y: 220, height: sh }); set(el1, { y: 550 - hh / 2 + 14, o: hh > 60 ? 1 : 0 }); set(el2, { y: 220 + sh / 2 + 14, o: sh > 60 ? 1 : 0 });
+  set(LF, { o: st }); const lk = 12 * line("steps", 3.4); lfs.forEach((e, i) => set(e, { o: lk > i ? 1 : 0, r: lk > i && lk < i + 1.2 ? 27 : 17 }));
+  set(D, { o: show("hmc", "lang-0.3") }); const hk = 30 * line("hmc:thirty", at("hmc.end") - at("hmc:thirty") - 0.5), hi = Math.min(29, Math.floor(hk)), dots = (a, p) => a.map((q) => { const [x2, y2] = p(...q); return `M${x2.toFixed(1)} ${y2.toFixed(1)}h.01`; }).join(""); const full = hk >= 30 ? 31 : hi + 1; set(la, { d: poly(h1.slice(0, full).map((q) => pa(...q))) + "l.01 0" }); set(sa, { d: dots(h1.slice(0, full), pa) }); set(lb, { d: poly([...hm.slice(0, hk >= 30 ? 30 : hi).flat(), ...(hk < 30 ? hm[hi].slice(0, 1 + Math.floor(40 * (hk - hi))) : [])].map((q) => pb(...q))), o: 0.55 }); set(sb, { d: dots(hs.slice(0, full), pb) });
+  set(N, { o: show("lang", "ml-0.3") }); const L0 = at("lang:uphill"), many = t > at("lang:repeat"), k = many ? Math.min(2999, 1 + Math.floor((Math.max(0, t - at("lang:repeat")) * 5) + (t > at("noise") ? ((t - at("noise")) / (at("noise.end") - at("noise"))) ** 2 * 2950 : 0))) : 0, a = np(...lv[0]), sl = [lv[0][0] + ld[0][0] * 5, lv[0][1] + ld[0][1] * 5], b = np(...sl), c = [b[0] - 60, b[1] - 170], o1 = many ? 0 : 1; const s1 = go(L0, 0.7), s2 = go("lang:noise", 0.7); set(nr, { d: arrow(...a, mix(a[0], b[0], s1), mix(a[1], b[1], s1), 14), o: o1 * (s1 > 0.05 ? 1 : 0) }); set(ng, { d: arrow(...b, mix(b[0], c[0], s2), mix(b[1], c[1], s2), 14), o: o1 * (s2 > 0.05 ? 1 : 0) }); set(nt[0], { x: (a[0] + b[0]) / 2 + 10, y: (a[1] + b[1]) / 2 - 24, o: o1 * s1 }); set(nt[1], { x: c[0] - 150, y: (b[1] + c[1]) / 2, o: o1 * s2 }); const cu = many ? np(...lv[k]) : a; set(nd, { cx: cu[0], cy: cu[1] }); set(nl, { d: poly(lv.slice(Math.max(0, k - 12), k + 1).map((q) => np(...q))) + "l.01 0", o: many ? 1 : 0 }); set(nc, { d: many ? dots(lv.slice(0, k + 1), np) : "M0 0", o: 0.55 }); $("ln").textContent = k.toLocaleString("en-US");
+  set(I, { o: show("ml", "quiz-0.4") }); const den = go("ml:draw", 3); ip.forEach((e, i) => set(e, { "fill-opacity": mix(nz[i], heart(Math.floor(i / n), i % n) ? 1 : 0.08, den) }));
+  set(Z, { o: go("quiz") }); const zi = Math.max(0, t - at("quiz")) * 6, zk = Math.floor(zi), off = 1 - go("quiz:switch", 0.6); let zx = -2.6; const wob = mix(zn[zk], zn[zk + 1], zi - zk) * 0.5 * off; zx = -2.6 * (1 - go("answer", 2)); set(zd, { cx: Pz.X(zx + wob), cy: Pz.Y(zf(zx + wob)) - 30 });
+});
+</script>
+</body>
+</html>

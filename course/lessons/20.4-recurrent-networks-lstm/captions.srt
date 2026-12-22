@@ -1,0 +1,51 @@
+1
+00:00:00,800 --> 00:00:06,005
+A sentence comes in one word at a time. The network needs a memory of what it has read.
+
+2
+00:00:06,605 --> 00:00:12,728
+So it has a loop. The new memory is made from the old memory and the new word, always with the same weights.
+
+3
+00:00:13,828 --> 00:00:17,903
+Unroll the loop, and you get a long chain, one copy for each word.
+
+4
+00:00:19,103 --> 00:00:24,436
+To train it, send the gradient back along the chain. This is backpropagation through time.
+
+5
+00:00:25,836 --> 00:00:34,711
+At every step, the gradient is multiplied by some factor. Say it is nought point nine. After fifty steps, half of one percent is left.
+
+6
+00:00:35,911 --> 00:00:41,607
+Say it is one point one. After fifty steps, the gradient is over a hundred times larger.
+
+7
+00:00:42,707 --> 00:00:51,837
+Too large is easy to fix: cut the gradient down to a fixed length. Too small is the hard case. The network forgets how to learn from far back.
+
+8
+00:00:52,737 --> 00:01:00,268
+The LSTM adds a second memory, a straight lane through time. Along it, the memory is only scaled and added to.
+
+9
+00:01:01,368 --> 00:01:08,984
+Three gates, numbers between zero and one, guard it. One decides what to forget, one what to write, and one what to show.
+
+10
+00:01:10,384 --> 00:01:17,573
+With the forget gate at one and the write gate at zero, the memory passes through unchanged, and so does the gradient.
+
+11
+00:01:18,673 --> 00:01:23,815
+Your turn. The gradient is halved at every step. How much is left after ten steps?
+
+12
+00:01:28,315 --> 00:01:31,621
+One over two to the ten. That is about one thousandth.
+
+13
+00:01:32,621 --> 00:01:36,013
+Long chains multiply. Gates let the memory pass.

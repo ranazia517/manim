@@ -1,0 +1,107 @@
+{
+ "title": "21.11 Mixture of experts",
+ "voice": "af_heart",
+ "speed": 0.95,
+ "lead_in": 0.8,
+ "tail": 1.5,
+ "youtube": {
+  "title": "Mixture of Experts: Big Model, Small Bill | ML Math 21.11",
+  "about": "What if a model could hold eight times the knowledge, but use only a quarter of it for each word? That is a mixture of experts. This lesson follows words through a router, counts the bill, and shows why the router needs watching.",
+  "learn": [
+   "How a router picks experts for each token",
+   "Why total size and active size differ",
+   "How the outputs are combined",
+   "Why the load must be balanced"
+  ],
+  "references": [
+   "Shazeer et al., Outrageously Large Neural Networks: https://arxiv.org/abs/1701.06538",
+   "Fedus, Zoph and Shazeer, Switch Transformers: https://arxiv.org/abs/2101.03961",
+   "Jiang et al., Mixtral of Experts: https://arxiv.org/abs/2401.04088"
+  ],
+  "tags": [
+   "mixture of experts",
+   "moe",
+   "router",
+   "sparse models"
+  ],
+  "next": "21.12 Fine-tuning with LoRA"
+ },
+ "lines": [
+  {
+   "id": "ask",
+   "text": "A bigger model knows more. But every word has to pass through all of it, and you pay for every number. Can we have the size, without the bill?",
+   "pause": 1,
+   "chapter": "Size without the bill"
+  },
+  {
+   "id": "experts",
+   "text": "Take the feed forward part of a block, and make eight copies. Each one learns different things. Call them experts.",
+   "pause": 1,
+   "chapter": "Eight experts"
+  },
+  {
+   "id": "router",
+   "text": "In front sits a router. It is one small matrix. It gives every expert a score for this word.",
+   "pause": 1,
+   "chapter": "The router"
+  },
+  {
+   "id": "pick",
+   "text": "Keep the best two. The other six do nothing at all.",
+   "pause": 1
+  },
+  {
+   "id": "mix",
+   "text": "The two answers are added, by their share. Here, seventy percent, and thirty percent.",
+   "pause": 1.1
+  },
+  {
+   "id": "next",
+   "text": "The next word goes somewhere else.",
+   "pause": 1.4
+  },
+  {
+   "id": "count",
+   "text": "So the model holds eight experts, but each word pays for two. Mixtral has forty seven billion parameters, and uses thirteen billion for each word.",
+   "pause": 1.1,
+   "chapter": "The bill"
+  },
+  {
+   "id": "names",
+   "text": "Do not think of an expert for history, and one for maths. What they learn is often much stranger. Like one for commas.",
+   "pause": 1.1
+  },
+  {
+   "id": "load",
+   "text": "There is a danger. A few experts get all the words, and learn even more. The others stay empty.",
+   "pause": 1.1,
+   "chapter": "Keeping the balance"
+  },
+  {
+   "id": "bal",
+   "text": "So training adds a small penalty when the load is not even.",
+   "pause": 1.1
+  },
+  {
+   "id": "mem",
+   "text": "And one price stays. All experts must sit in memory, even the ones that sleep.",
+   "pause": 1
+  },
+  {
+   "id": "quiz",
+   "text": "Your turn. A layer has sixteen experts, and each word uses two. What share of the experts works on a word?",
+   "pause": 4,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "answer",
+   "text": "One eighth. Two out of sixteen.",
+   "pause": 0.8
+  },
+  {
+   "id": "end",
+   "text": "Store a lot, and use only what this word needs.",
+   "pause": 1
+  }
+ ]
+}

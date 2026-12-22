@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>10.8 Newton and friends</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="92.28" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="fit-0.3">10.8</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="fit-0.3">Newton and friends</div>
+    <div class="say" style="top: 330px;" data-in="fit:parabola" data-out="rep-0.3"><span class='blue'>a parabola with the same slope and bend</span></div>
+    <div class="say" style="top: 660px;" data-in="jump:one" data-out="rep:zero-0.3">0 → <span class='red'>1</span></div>
+    <div class="say" style="top: 330px;" data-in="rep" data-out="rule-0.3">again, and again</div>
+    <div class="say" style="top: 660px;" data-in="rep:zero" data-out="rule-0.3">0 → 1 → <span class='red'>0.736</span></div>
+    <div class="say" style="top: 760px;" data-in="rep:zero#2" data-out="rule-0.3">→ <span class='red'>0.694</span></div>
+    <div class="eq" style="top: 330px; font-size:80px" data-in="rule:slope" data-out="cost-0.3">step = <span class='op'><span style='border-bottom:5px solid;padding:0 14px'>slope</span><span>curvature</span></span></div>
+    <div class="eq" style="top: 540px;" data-in="rule:inverse" data-out="cost-0.3"><i>H</i><sup>−1</sup>∇<i>f</i></div>
+    <div class="mid" style="top: 700px;" data-in="valley:gradient" data-out="cost-0.3"><span class='blue'>plain descent</span></div>
+    <div class="mid" style="top: 780px;" data-in="valley:newton" data-out="cost-0.3"><span class='red'>Newton: one step</span></div>
+    <div class="say" style="top: 330px;" data-in="cost:million" data-out="gn-0.3">1,000,000 weights</div>
+    <div class="say" style="top: 440px;" data-in="cost:entries-0.8" data-out="gn-0.3"><span class='red'>1,000,000,000,000 numbers in <i>H</i></span></div>
+    <div class="say" style="top: 330px;" data-in="gn:gauss-newton" data-out="bfgs-0.3">Gauss-Newton</div>
+    <div class="eq" style="top: 460px;" data-in="gn:builds" data-out="bfgs-0.3"><i>H</i> ≈ <i>J</i><sup>T</sup><i>J</i></div>
+    <div class="say" style="top: 330px;" data-in="bfgs" data-out="cg-0.3">BFGS</div>
+    <div class="mid" style="top: 460px;" data-in="bfgs:gradient" data-out="cg-0.3">curvature ≈ change of slope ÷ change of <i>x</i></div>
+    <div class="say" style="top: 330px;" data-in="cg" data-out="quiz-0.4">conjugate gradient</div>
+    <div class="say" style="top: 560px;" data-in="cg:two" data-out="quiz-0.4">2 knobs, 2 steps</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="mid" style="top: 380px;" data-in="quiz+0.3" data-out="end-0.4">at <i>x</i> = 5</div>
+    <div class="mid" style="top: 460px;" data-in="quiz+1.5" data-out="end-0.4">slope 8, curvature 4</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 630px;" data-in="answer" data-out="end-0.4">5 − <span class='op'><span style='border-bottom:5px solid;padding:0 14px'>8</span><span>4</span></span> = 3</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">The slope gives the direction, the curvature the distance</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 10.9 Constraints and Lagrange multipliers</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="90.78" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", SOFT = "#d9d1c0";
+const blend = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const surface = ({ f, r: [x0, x1, y0, y1], z: [lo, hi], n = 30, k = 1, cx = 560, cy = 560, parent = "art", sea = null, low = [246, 236, 212], high = [226, 164, 19] }) => {
+  const g = add("g", {}, parent), S = { g, f, a: -35, p: 35, s: 150 }, xm = (x0 + x1) / 2, ym = (y0 + y1) / 2, zm = (lo + hi) / 2, quads = [];
+  const px = (i) => x0 + ((x1 - x0) * i) / n, py = (j) => y0 + ((y1 - y0) * j) / n;
+  for (let j = n - 1; j >= 0; j--) for (let i = 0; i < n; i++) quads.push([i, j, add("path", { stroke: INK, "stroke-opacity": 0.16, "stroke-width": 1.5, "stroke-linejoin": "round" }, g)]);
+  const paint = () => quads.forEach(([i, j, e]) => {
+    const h = [S.f(px(i), py(j)), S.f(px(i + 1), py(j)), S.f(px(i + 1), py(j + 1)), S.f(px(i), py(j + 1))], z = (h[0] + h[1] + h[2] + h[3]) / 4;
+    const dx = ((h[1] + h[2] - h[0] - h[3]) / 2 / (px(1) - px(0))) * k, dy = ((h[2] + h[3] - h[0] - h[1]) / 2 / (py(1) - py(0))) * k, lit = (0.55 * dx - 0.35 * dy + 0.76) / Math.hypot(dx, dy, 1);
+    const c = blend(sea === null ? low : [203, 217, 226], blend(low, high, clamp((z - lo) / (hi - lo))), sea === null ? 1 : clamp((z - sea) / 0.09 + 0.5));
+    e.setAttribute("fill", `rgb(${c.map((v) => Math.round(v * clamp(0.84 + 0.2 * lit))).join()})`);
+  });
+  S.pt = (x, y, z = S.f(x, y)) => {
+    const c = Math.cos(S.a * R), s = Math.sin(S.a * R), X = (x - xm) * c - (y - ym) * s, Y = (x - xm) * s + (y - ym) * c;
+    return [cx + S.s * X, cy - S.s * (Y * Math.sin(S.p * R) + (z - zm) * k * Math.cos(S.p * R))];
+  };
+  // Can this point be seen, or does the surface stand in front of it?
+  S.seen = (x, y, z = S.f(x, y)) => {
+    const c = Math.cos(S.p * R), dx = -c * Math.sin(S.a * R), dy = -c * Math.cos(S.a * R), dz = Math.sin(S.p * R) / k, e = (hi - lo) * 0.012;
+    for (let t = 0.04; t < 9; t += 0.06) {
+      const X = x + t * dx, Y = y + t * dy, Z = z + t * dz;
+      if (Z > hi || X < x0 || X > x1 || Y < y0 || Y > y1) return true;
+      if (S.f(X, Y) > Z + e) return false;
+    }
+    return true;
+  };
+  const xy = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  S.path = (pts, all) => { let d = "", pen = false; for (const p of pts) { if (!all && !S.seen(...p)) { pen = false; continue; } d += (pen ? "L" : "M") + xy(S.pt(...p)); pen = true; } return d; };
+  S.curve = (fn, a, b, m = 80, all) => S.path(Array.from({ length: m + 1 }, (_, i) => fn(a + ((b - a) * i) / m)), all);
+  S.level = (v, m = 60) => contour(S.f, [x0, x1, y0, y1], v, m).filter(([p]) => S.seen(p[0], p[1], v)).map(([p, q]) => "M" + xy(S.pt(p[0], p[1], v)) + "L" + xy(S.pt(q[0], q[1], v))).join("");
+  let last = "", painted = null;
+  S.view = (o, view = {}, version = 0) => {
+    Object.assign(S, view); g.style.opacity = o;
+    if (o === 0) return;
+    if (painted !== version) { painted = version; paint(); }
+    const key = [S.a, S.p, S.s, version].join();
+    if (key === last) return; last = key;
+    const grid = Array.from({ length: n + 1 }, (_, j) => Array.from({ length: n + 1 }, (_, i) => xy(S.pt(px(i), py(j)))));
+    quads.forEach(([i, j, e]) => e.setAttribute("d", `M${grid[j][i]}L${grid[j][i + 1]}L${grid[j + 1][i + 1]}L${grid[j + 1][i]}Z`));
+  };
+  // Arrows and names for the two inputs, along the front edges.
+  S.axes = (nx, ny, base = lo) => {
+    const G = add("g", {}, parent), m = (x1 - x0) * 0.07, it = nx.length === 1 ? { "font-style": "italic" } : {}, e = [0, 1].map(() => add("path", { fill: INK }, G)), t = [nx, ny].map((s) => add("text", { "text-anchor": "middle", class: "q", text: s, ...it }, G));
+    return (o) => {
+      G.style.opacity = o; if (!o) return;
+      const at3 = (x, y) => S.pt(x, y, base), A = at3(x0, y0 - m), B = at3(x1, y0 - m), C = at3(x1 + m, y0), D = at3(x1 + m, y1);
+      set(e[0], { d: arrow(...A, ...B, 5) }); set(e[1], { d: arrow(...C, ...D, 5) });
+      set(t[0], { x: (A[0] + B[0]) / 2 - (nx.length > 1 ? 70 : 40), y: (A[1] + B[1]) / 2 + 62 }); set(t[1], { x: (C[0] + D[0]) / 2 + (ny.length > 1 ? 96 : 62), y: (C[1] + D[1]) / 2 + 46 });
+    };
+  };
+  return S;
+};
+// Short pieces of the line where f equals v.
+const contour = (f, [x0, x1, y0, y1], v, n = 60) => {
+  const out = [], hx = (x1 - x0) / n, hy = (y1 - y0) / n, F = Array.from({ length: n + 1 }, (_, j) => Array.from({ length: n + 1 }, (_, i) => f(x0 + i * hx, y0 + j * hy) - v || 1e-9));
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], hit = [];
+    for (let q = 0; q < 4; q++) { const [a, b] = c[q], [d, e] = c[(q + 1) % 4], u = F[b][a], w = F[e][d]; if (u > 0 !== w > 0) { const t = u / (u - w); hit.push([x0 + (a + (d - a) * t) * hx, y0 + (b + (e - b) * t) * hy]); } }
+    for (let q = 0; q + 1 < hit.length; q += 2) out.push([hit[q], hit[q + 1]]);
+  }
+  return out;
+};
+const lines = (P, segs) => segs.map(([p, q]) => `M${P.X(p[0]).toFixed(1)} ${P.Y(p[1]).toFixed(1)}L${P.X(q[0]).toFixed(1)} ${P.Y(q[1]).toFixed(1)}`).join("");
+const pen = (col, w, parent = "art", more = {}) => add("path", { fill: "none", stroke: col, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, parent);
+const shape = (col, parent = "art") => add("path", { fill: col }, parent);
+const word = (x, y, text, cls = "", parent = "art", anchor = "middle") => add("text", { x, y, "text-anchor": anchor, class: cls, text }, parent);
+
+// The first k steps of a walk through pts, k need not be whole. Returns the path and its head, in pixels.
+const trace = (P, pts, k) => {
+  k = Math.max(0, Math.min(pts.length - 1, k)); const n = Math.floor(k), q = pts.slice(0, n + 1).map(([x, y]) => [P.X(x), P.Y(y)]);
+  if (k > n) { const [a, b] = q[n], c = P.X(pts[n + 1][0]), e = P.Y(pts[n + 1][1]); q.push([a + (c - a) * (k - n), b + (e - b) * (k - n)]); }
+  return { d: "M" + q.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L"), head: q.at(-1) };
+};
+// A dot swells and settles at each moment, so that a still picture follows the voice.
+const pulse = (e, ...ms) => { const r = +(e.dataset.r ??= e.getAttribute("r")), k = ms.reduce((s, m) => s + Math.sin(Math.PI * go(m, 0.9)), 0); e.setAttribute("r", (r * (1 + Math.min(0.5, 14 / r) * k)).toFixed(2)); };
+const run = (next, p, n) => { const out = [p]; for (let i = 0; i < n; i++) out.push(next(out.at(-1), i)); return out; };
+const rings = (P, n, kap, parent = "art") => { const g = add("g", {}, parent), e = Array.from({ length: n }, () => add("ellipse", { cx: P.X(0), cy: P.Y(0), fill: "none", stroke: "#a89f8b", "stroke-width": 4 }, g)); const fit = (k) => e.forEach((c, i) => { const r = (P.X(10) - P.X(0)) * ((i + 1) / n); set(c, { rx: r, ry: r / Math.sqrt(k) }); }); fit(kap); return { g, fit }; };
+const disc = (col, r = 18, parent = "art") => add("circle", { r, fill: col }, parent);
+const put = (e, [x, y], o = 1) => set(e, { cx: x, cy: y, o });
+// Repeatable noise.
+const dice = (seed) => { let s = seed; const u = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; return { u, n: () => Math.sqrt(-2 * Math.log(u())) * Math.cos(6.28318 * u()) }; };
+const plain = (o) => plane({ step: [0, 0], ...o });
+
+const f = (x) => Math.exp(x) - 2 * x, d1 = (x) => Math.exp(x) - 2, A = add("g", {}), P = plain({ x: [-0.65, 1.75], y: [0.25, 1.95], parent: A }); add("line", { x1: 95, x2: 1025, y1: 1005, y2: 1005, stroke: INK, "stroke-width": 4 }, A); word(P.X(0), 1062, "0", "sm q", A); word(P.X(1), 1062, "1", "sm q", A);
+const curve = pen(INK, 9, A), par = pen(BLUE, 7, A), drop = pen(GOLD, 6, A, { "stroke-dasharray": "3 14" }), low = disc(BLUE, 15, A), ball = disc(RED, 23, A), sl = shape(GOLD, A); curve.setAttribute("d", P.path(f, -0.65, 1.68)); const N = run((x) => x - d1(x) / Math.exp(x), 0, 3);
+const B = add("g", {}), Z = plain({ x: [-10, 10], y: [-10, 10], parent: B }), E = rings(Z, 5, 10, B), pg = pen(BLUE, 7, B), nw = shape(RED, B), s0 = disc(INK, 20, B), hb = disc(BLUE, 16, B), zg = run(([x, y]) => [x * (1 - 2 / 11), y * (1 - 20 / 11)], [-9, 2.6], 40); put(s0, [Z.X(-9), Z.Y(2.6)]);
+// Conjugate gradient on the same kind of valley, less narrow.
+const K = 5, st = [-8.5, 3], cg = (() => { let x = st, r = [-x[0], -K * x[1]], p = r, out = [x]; for (let i = 0; i < 2; i++) { const Ap = [p[0], K * p[1]], rr = r[0] ** 2 + r[1] ** 2, a = rr / (p[0] * Ap[0] + p[1] * Ap[1]); x = [x[0] + a * p[0], x[1] + a * p[1]]; const q = [r[0] - a * Ap[0], r[1] - a * Ap[1]], b = (q[0] ** 2 + q[1] ** 2) / rr; p = [q[0] + b * p[0], q[1] + b * p[1]]; r = q; out.push(x); } return out; })(), cp = pen(RED, 10, B), cd = cg.map(() => disc(RED, 17, B));
+const H = add("g", {}), cells = []; for (let j = 0; j < 24; j++) for (let i = 0; i < 24; i++) cells.push([Math.max(i, j), add("rect", { x: 120 + i * 36.5, y: 100 + j * 36.5, width: 31, height: 31, rx: 4, fill: i === j ? RED : INK }, H)]);
+const J = add("g", {}), tile = (x, y, r, c, col, s = 62) => { for (let j = 0; j < r; j++) for (let i = 0; i < c; i++) add("rect", { x: x + i * s, y: y + j * s, width: s - 7, height: s - 7, rx: 7, fill: col }, J); }; tile(110, 440, 3, 7, BLUE); tile(580, 320, 7, 3, BLUE); tile(830, 440, 3, 3, RED); word(324, 400, "Jᵀ", "q", J); word(670, 285, "J", "q", J).setAttribute("font-style", "italic"); word(918, 400, "≈ H", "q", J); word(795, 550, "=", "", J);
+const G = add("g", {}), Y = plain({ x: [-0.65, 1.75], y: [0.25, 1.95], parent: G }), gc = pen(INK, 9, G), gt = [pen(GOLD, 10, G), pen(GOLD, 10, G)], gd = [disc(RED, 20, G), disc(RED, 20, G)]; gc.setAttribute("d", Y.path(f, -0.65, 1.68));
+const Q = add("g", {}), V = plane({ x: [0, 6], y: [0, 18], step: [1, 0], parent: Q }), qc = pen(INK, 9, Q), qp = pen(GOLD, 9, Q), qb = disc(RED, 23, Q); qc.setAttribute("d", V.path((x) => 2 * (x - 3) ** 2, 0, 6)); [1, 2, 3, 4, 5].forEach((v) => word(V.X(v), 1058, v, "sm q", Q));
+lesson((t) => {
+  set(A, { o: 1 - go("rule-0.3", 0.3) }); const i = t > at("rep:again#2-0.1") ? 2 : t > at("rep-0.1") ? 1 : 0, x0 = N[i], k = go(["jump:jump", "rep:zero-0.3", "rep:zero#2-0.3"][i], 0.8), q = (x) => f(x0) + d1(x0) * (x - x0) + (Math.exp(x0) * (x - x0) ** 2) / 2, pk = go(["fit:fit", "rep-0.1", "rep:again#2-0.1"][i], 0.6), x = x0 + (N[i + 1] - x0) * k, m = q(N[i + 1]);
+  par.setAttribute("d", P.path(q, x0 - 1.6 * pk, x0 + 1.6 * pk + 1e-3)); set(par, { o: pk > 0 ? 1 : 0 }); put(low, [P.X(N[i + 1]), P.Y(m)], k > 0 || pk >= 1 ? 1 : 0); set(drop, { d: `M${P.X(N[i + 1])} ${P.Y(m)}V${P.Y(f(N[i + 1]))}`, o: k }); put(ball, [P.X(x), P.Y(f(x))]); set(sl, { d: arrow(P.X(0), P.Y(1) , P.X(0) + 190, P.Y(1) + (190 * 930 / 1.7) / (930 / 2.4), 13), o: show("curve:slope", "fit:fit") });
+  const vo = show("rule-0.1", "cost-0.3") + show("cg-0.1", "quiz-0.4"), c = t > at("cg-0.2"); set(B, { o: vo }); E.fit(c ? K : 10); const zk = 40 * line("valley:zigzags-0.6", 9), tr = trace(Z, zg, zk); set(pg, { d: tr.d, o: c ? 0 : go("valley:gradient", 0.2) }); put(hb, tr.head, c ? 0 : go("valley:gradient", 0.2));
+  const n = go("valley:straight", 0.7); set(nw, { d: arrow(Z.X(-9), Z.Y(2.6), Z.X(-9 + 9 * n), Z.Y(2.6 - 2.6 * n), 18), o: c || !n ? 0 : 1 }); put(s0, c ? [Z.X(st[0]), Z.Y(st[1])] : [Z.X(-9), Z.Y(2.6)]);
+  const ck = go("cg:directions", 0.9) + go("cg:quadratic", 0.9), ct = trace(Z, cg, ck); set(cp, { d: ct.d, o: c && ck ? 1 : 0 }); cd.forEach((e, j) => put(e, [Z.X(cg[j][0]), Z.Y(cg[j][1])], c && ck >= j - 0.01 ? 1 : 0));
+  const ho = show("cost-0.1", "gn-0.3"); set(H, { o: ho }); if (ho) { const r = 3 + 21 * go("cost:hessian-0.8", 2.4); cells.forEach(([a, e]) => set(e, { o: a < r ? 1 : 0 })); }
+  set(J, { o: show("gn-0.1", "bfgs-0.3") });
+  set(G, { o: show("bfgs-0.1", "cg-0.3") }); [-0.25, 1.25].forEach((a, j) => { const s = j ? go("bfgs:step#2-0.3", 0.5) : go("bfgs:gradient", 0.5), w = 0.32 * s; set(gt[j], { d: `M${Y.X(a - w)} ${Y.Y(f(a) - d1(a) * w)}L${Y.X(a + w)} ${Y.Y(f(a) + d1(a) * w)}`, o: s > 0 ? 1 : 0 }); put(gd[j], [Y.X(a), Y.Y(f(a))], s); });
+  set(Q, { o: go("quiz", 0.4) }); const qk = go("answer:five", 0.9), qx = 5 - 2 * qk; put(qb, [V.X(qx), V.Y(2 * (qx - 3) ** 2)]); set(qp, { d: `M${V.X(4.6)} ${V.Y(4.8)}L${V.X(5.4)} ${V.Y(11.2)}`, o: 1 - go("answer:five", 0.3) });
+});
+</script>
+</body>
+</html>

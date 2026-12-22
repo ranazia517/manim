@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>8.11 Robust statistics and missing data</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="99.17" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="drag-0.3">8.11</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="drag-0.3">Robust statistics and missing data</div>
+    <div class="say" style="top: 330px;" data-in="drag" data-out="loss-0.3"><span class='red'>mean</span></div>
+    <div class="big" style="top: 415px;" data-in="drag" data-out="loss-0.3"><span class='red' id='mn'>4</span></div>
+    <div class="say" style="top: 640px;" data-in="drag:median" data-out="loss-0.3"><span class='blue'>median</span></div>
+    <div class="big" style="top: 725px;" data-in="drag:median" data-out="loss-0.3"><span class='blue' id='md'>4</span></div>
+    <div class="say" style="top: 330px;" data-in="loss:squared" data-out="line-0.3"><span class='red'>squared</span>: a big miss costs enormously</div>
+    <div class="say" style="top: 530px;" data-in="loss:absolute" data-out="huber-0.3"><span class='blue'>absolute</span>: calm, but a sharp corner</div>
+    <div class="say" style="top: 530px;" data-in="huber:bowl" data-out="line-0.3"><span class='shade'>Huber</span>: a bowl, then straight lines</div>
+    <div class="say" style="top: 330px;" data-in="line:squared" data-out="miss-0.3"><span class='red'>squared error</span></div>
+    <div class="mid q" style="top: 430px;" data-in="line:drags" data-out="miss-0.3">slope <span id='s1'>0</span></div>
+    <div class="say" style="top: 560px;" data-in="line:huber" data-out="miss-0.3"><span class='shade'>Huber</span></div>
+    <div class="mid q" style="top: 660px;" data-in="line:barely" data-out="miss-0.3">slope <span id='s2'>0</span></div>
+    <div class="say" style="top: 330px;" data-in="miss:many" data-out="why-0.3">not how many</div>
+    <div class="say" style="top: 430px;" data-in="miss:why" data-out="why-0.3">but <span class='red'>why</span></div>
+    <div class="say" style="top: 330px;" data-in="why" data-out="worst-0.3">why is it missing?</div>
+    <div class="mid" style="top: 170px; left: -1020px; width:900px" data-in="why:pure" data-out="worst-0.3"><b>by pure chance</b><br><span class='q'>a spilled coffee</span></div>
+    <div class="mid" style="top: 450px; left: -1020px; width:900px" data-in="why:see" data-out="worst-0.3"><b>for a reason you can see</b><br><span class='q'>older people skip the web form</span></div>
+    <div class="mid" style="top: 730px; left: -1020px; width:900px" data-in="why:hidden" data-out="worst-0.3"><b><span class='red'>because of the value itself</span></b><br><span class='q'>high earners skip the income question</span></div>
+    <div class="say" style="top: 330px;" data-in="worst" data-out="fill-0.3">average income</div>
+    <div class="say" style="top: 430px;" data-in="worst" data-out="fill-0.3">true: <span class='shade' id='tm'>0</span></div>
+    <div class="say" style="top: 520px;" data-in="worst:quietly" data-out="fill-0.3">in your data: <span class='red' id='om'>0</span></div>
+    <div class="say" style="top: 330px;" data-in="fill:mean" data-out="multi-0.3">fill with the mean</div>
+    <div class="say" style="top: 480px;" data-in="fill:spread" data-out="multi-0.3">spread before <span id='sb'>0</span></div>
+    <div class="say" style="top: 570px;" data-in="fill:shrinks" data-out="multi-0.3">spread after <span class='red' id='sa'>0</span></div>
+    <div class="say" style="top: 330px;" data-in="multi:several" data-out="quiz-0.4">several plausible guesses</div>
+    <div class="say" style="top: 530px;" data-in="multi:doubt" data-out="quiz-0.4"><span class='shade'>the doubt stays visible</span></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">2, 3, 3, 4, 90</div>
+    <div class="say" style="top: 490px;" data-in="quiz+1.5" data-out="end-0.4">one number to report?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="say" style="top: 630px;" data-in="answer" data-out="end-0.4">median <span class='blue'>3</span></div>
+    <div class="say" style="top: 730px;" data-in="answer:mean" data-out="end-0.4">mean <span class='red'>20.4</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Expect bad values, and ask why data is missing</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 8.12 Experiment design and A/B tests</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="97.67" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const INK = "#22252b", RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", RULE = "#d9d1c0", PAPER = "#f4efe4", BOX = [130, 75, 880, 860];
+const pen = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, p);
+const dash = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-dasharray": "4 16", "stroke-linecap": "round" }, p);
+const fill = (c, o, p = "art") => add("path", { fill: c, "fill-opacity": o }, p);
+const dot = (c, p = "art", r = 19) => add("circle", { r, fill: c }, p);
+const rect = (x, y, w, h, c, p = "art", o = 1, rx = 0) => add("rect", { x, y, width: Math.max(0, w), height: Math.max(0, h), fill: c, "fill-opacity": o, rx }, p);
+const txt = (x, y, s, cls = "", p = "art", a = "middle") => { const e = add("text", { x, y, "text-anchor": a, class: cls }, p); e.innerHTML = s; return e; };
+const poly = (a) => "M" + a.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L");
+const span = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+const under = (P, f, a, b, n = 120) => (b - a < 1e-6 ? "" : poly([[P.X(a), P.Y(0)], ...span(n + 1, (i) => { const x = a + ((b - a) * i) / n; return [P.X(x), P.Y(f(x))]; }), [P.X(b), P.Y(0)]]) + "Z");
+const ticks = (P, xs, ys, y0 = 0, x0 = 0, f = (v) => String(v).replace("-", "−")) => { for (const v of xs) txt(P.X(v), P.Y(y0) + 58, f(v), "sm q", P.g); for (const v of ys) txt(P.X(x0) - 18, P.Y(v) + 15, f(v), "sm q", P.g, "end"); };
+const sum = (a) => a.reduce((x, y) => x + y, 0), mean = (a) => sum(a) / a.length, median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+// Random numbers that are the same every time, uniform and bell shaped.
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let x = Math.imul(s ^ (s >>> 15), 1 | s); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+const bellof = (r) => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r());
+const normal = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const lgam = (z) => { if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgam(1 - z); z -= 1; let x = 0.99999999999980993; [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7].forEach((c, i) => { x += c / (z + i + 1); }); const t = z + 7.5; return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x); };
+const beta = (a, b) => (p) => (p <= 0 || p >= 1 ? 0 : Math.exp(lgam(a + b) - lgam(a) - lgam(b) + (a - 1) * Math.log(p) + (b - 1) * Math.log(1 - p)));
+const binom = (n, p, k) => Math.exp(lgam(n + 1) - lgam(k + 1) - lgam(n - k + 1) + k * Math.log(p) + (n - k) * Math.log(1 - p));
+// A coin that shows H or T.
+const coin = (x, y, h, p = "art", r = 38) => { const g = add("g", {}, p); add("circle", { cx: x, cy: y, r, fill: h ? RED : BLUE }, g); const e = txt(x, y + r * 0.38, h ? "H" : "T", "on", g); e.style.fontSize = r * 1.15 + "px"; return g; };
+
+const G = add("g", {}), Y0 = 600; add("line", { x1: 105, x2: 1015, y1: Y0, y2: Y0, stroke: INK, "stroke-width": 5 }, G); const D = [3.8, 3.9, 4, 4.1, 4.2], tk = [0, 2, 4, 6, 100, 200, 300, 400].map((v) => txt(0, Y0 + 66, v, "sm q", G)), ds = D.map(() => dot(INK, G, 20)), am = add("path", { fill: RED }, G), ad = add("path", { fill: BLUE }, G), key = add("g", {}, G); [["4", 0], ["0", 1], ["0", 2]].forEach(([c, i]) => { rect(440 + i * 90, 780, 76, 76, "none", key, 1, 12).setAttribute("stroke", INK); key.lastChild.setAttribute("stroke-width", 5); const e = txt(478 + i * 90, 836, c, "mono", key); if (i) e.setAttribute("fill", RED); });
+const B = add("g", {}), base = [2.6, 3, 3.3, 3.6, 4, 4.3, 4.7, 5, 5.4], bx = (v) => 130 + v * 43; add("line", { x1: 105, x2: 1015, y1: Y0, y2: Y0, stroke: INK, "stroke-width": 5 }, B); for (const v of [0, 4, 8, 12, 16, 20]) txt(bx(v), Y0 + 66, v, "sm q", B); const bd = base.map(() => dot(INK, B, 15)), bm = add("path", { fill: RED }, B), bk = add("path", { fill: BLUE }, B), bt = txt(560, 850, "", "", B);
+const L1 = add("g", {}), P = plane({ x: [-3, 3], y: [0, 5], step: [1, 1], box: [95, 75, 930, 800], parent: L1 }), hub = (x) => (Math.abs(x) < 1 ? x * x / 2 : Math.abs(x) - 0.5), l1 = pen(RED, 10, L1), l2 = pen(BLUE, 10, L1), l3 = pen(GOLD, 13, L1); txt(560, 960, "how far off", "sm q", L1); txt(120, 130, "cost", "sm q", L1, "start"); const bowl = rect(P.X(-1), 75, P.X(1) - P.X(-1), 800, GOLD, L1, 0.16);
+// A line through ten points, one of them wild, fitted twice.
+const F = add("g", {}), Q = plane({ x: [0, 10], y: [0, 10], step: [2, 2], parent: F }), fr = rng(31), xs = span(10, (i) => 0.7 + i), ys = xs.map((x) => 1.2 + 0.7 * x + 0.35 * bellof(fr)); const wfit = (w, yy) => { const W = sum(w), mx = sum(xs.map((x, i) => w[i] * x)) / W, my = sum(yy.map((y, i) => w[i] * y)) / W, b = sum(xs.map((x, i) => w[i] * (x - mx) * (yy[i] - my))) / sum(xs.map((x, i) => w[i] * (x - mx) ** 2)); return [my - b * mx, b]; }, ls = (yy) => wfit(xs.map(() => 1), yy), hb = (yy) => { let f = ls(yy); for (let k = 0; k < 200; k++) f = wfit(xs.map((x, i) => 0.5 / Math.max(0.5, Math.abs(yy[i] - f[0] - f[1] * x))), yy); return f; };
+const fl0 = dash(INK, 7, F), fl1 = pen(RED, 10, F), fl2 = pen(GOLD, 11, F), fd = xs.map((x, i) => set(dot(INK, F, 20), { cx: Q.X(x), cy: Q.Y(ys[i]) })), draw = (e, [a, b]) => set(e, { d: Q.path((x) => a + b * x, 0, 10) }), wild = ys.slice(); wild[9] = 1; draw(fl0, ls(ys));
+const T = add("g", {}), holes = [[1, 2], [3, 1], [4, 2], [6, 0], [7, 2]]; ["name", "age", "income"].forEach((h, j) => txt(250 + j * 300, 150, h, "q", T)); [["Ana", "34", "41k"], ["Ben", "51", ""], ["Cy", "29", "38k"], ["Dee", "", "52k"], ["Eli", "46", ""], ["Fay", "38", "45k"], ["", "62", "49k"], ["Hal", "55", ""]].forEach((row, i) => { add("line", { x1: 110, x2: 1010, y1: 182 + i * 98, y2: 182 + i * 98, stroke: RULE, "stroke-width": 4 }, T); row.forEach((c, j) => { if (c) txt(250 + j * 300, 252 + i * 98, c, "", T); else { const e = rect(170 + j * 300, 200 + i * 98, 160, 66, RED, T, 0.16, 10); e.classList.add("hole"); const q = txt(250 + j * 300, 252 + i * 98, "?", "red bare hole", T); } }); }); const hs = [...T.querySelectorAll(".hole")];
+// Incomes: two hundred people, and the higher the income the more often it is missing.
+const H = add("g", {}), hr = rng(17), inc = span(200, () => Math.exp(3.6 + 0.42 * bellof(hr))), gone = inc.map((v) => hr() < clamp((v - 38) / 45)), hx = (v) => 130 + v * 7.4, bin = (a) => { const c = Array(24).fill(0); a.forEach((v) => (c[Math.min(23, Math.floor(v / 5))] += 1)); return c; }, all = bin(inc), seen = inc.filter((_, i) => !gone[i]), left_ = bin(seen), hs1 = all.map((c, k) => rect(hx(k * 5) + 2, 800 - c * 15, 33, c * 15, INK, H)); add("line", { x1: 105, x2: 1015, y1: 802, y2: 802, stroke: INK, "stroke-width": 5 }, H); for (const v of [0, 40, 80, 120]) txt(hx(v), 866, v + "k", "sm q", H); txt(560, 960, "income of 200 people", "sm q", H); const tm = dash(GOLD, 10, H), om = pen(RED, 9, H); set(tm, { d: `M${hx(mean(inc))} 800V110` }); set(om, { d: `M${hx(mean(seen))} 800V110` }); $("tm").textContent = mean(inc).toFixed(0) + "k"; $("om").textContent = mean(seen).toFixed(0) + "k";
+// The same kind of picture for filling a hole with the mean: 200 heights, 60 of them missing by chance.
+const N = add("g", {}), nr = rng(23), hgt = span(140, () => 170 + 9 * bellof(nr)), mh = mean(hgt), sd = (a) => Math.sqrt(mean(a.map((v) => (v - mean(a)) ** 2))), nx = (v) => 560 + (v - 170) * 14.5, nc = Array(20).fill(0); hgt.forEach((v) => { const k = Math.floor((v - 140) / 3); if (k >= 0 && k < 20) nc[k]++; }); const mk = Math.floor((mh - 140) / 3); nc.forEach((c, k) => rect(nx(140 + k * 3) + 2, 820 - c * 8, 39, c * 8, INK, N)); const spike = rect(nx(140 + mk * 3) + 2, 0, 39, 0, RED, N); add("line", { x1: 105, x2: 1015, y1: 822, y2: 822, stroke: INK, "stroke-width": 5 }, N); for (const v of [150, 170, 190]) txt(nx(v), 886, v, "sm q", N); txt(560, 970, "height in cm: 140 known, 60 missing", "sm q", N); $("sb").textContent = sd(hgt).toFixed(1); $("sa").textContent = sd([...hgt, ...span(60, () => mh)]).toFixed(1);
+const M = add("g", {}), U = plane({ x: [0, 10], y: [0, 10], step: [2, 2], parent: M }), mr = rng(41), kx = span(14, (i) => 0.6 + i * 0.68), ky = kx.map((x) => 2 + 0.6 * x + 0.8 * bellof(mr)), miss = [3, 7, 10, 12], cols = [RED, BLUE, GOLD], tries = cols.map(() => ky.map((y, i) => (miss.includes(i) ? 2 + 0.6 * kx[i] + 1.3 * bellof(mr) : y))), ml = tries.map((yy, c) => { const mx = mean(kx), my = mean(yy), b = sum(kx.map((x, i) => (x - mx) * (yy[i] - my))) / sum(kx.map((x) => (x - mx) ** 2)); return set(pen(cols[c], 7, M), { d: U.path((x) => my + b * (x - mx), 0, 10) }); }); kx.forEach((x, i) => { if (!miss.includes(i)) set(dot(INK, M, 18), { cx: U.X(x), cy: U.Y(ky[i]) }); }); const mg = tries.map((yy, c) => { const g = add("g", {}, M); miss.forEach((i) => add("circle", { cx: U.X(kx[i]), cy: U.Y(yy[i]), r: 17, fill: PAPER, stroke: cols[c], "stroke-width": 7 }, g)); return g; });
+const Z = add("g", {}), zx = (v) => 130 + v * 9.2; add("line", { x1: 105, x2: 1015, y1: 540, y2: 540, stroke: INK, "stroke-width": 5 }, Z); for (const v of [0, 30, 60, 90]) txt(zx(v), 606, v, "sm q", Z); [[2, 0], [3, 0], [3, 1], [4, 0], [90, 0]].forEach(([v, k]) => set(dot(INK, Z, 8), { cx: zx(v), cy: 526 - k * 18 })); const za = add("path", { fill: BLUE, d: arrow(zx(3), 330, zx(3), 480) }, Z), zb = add("path", { fill: RED, d: arrow(zx(20.4), 330, zx(20.4), 520) }, Z), zt = txt(zx(3), 300, "3", "blue", Z), zu = txt(zx(20.4), 300, "20.4", "red", Z);
+lesson((t) => {
+  set(G, { o: show(0.1, "break-0.3") }); const z = go("typo:types", 1.8), top_ = Math.exp(Math.log(8) + (Math.log(420) - Math.log(8)) * z), X = (v) => 130 + (860 * v) / top_, last = 4 + 396 * z, vals = [3.8, 3.9, 4.1, 4.2, last]; tk.forEach((e, i) => set(e, { x: X([0, 2, 4, 6, 100, 200, 300, 400][i]), o: i === 0 ? 1 : i < 4 ? 1 - go("typo:types", 0.4) : go("typo:types+1.4") })); ds.forEach((e, i) => set(e, { cx: X(vals[i]), cy: Y0 - 24, r: 20 - 6 * z, o: go(at("typo") + i * 0.15, 0.2), fill: i === 4 && z > 0 ? RED : INK })); const m = mean(vals.map((v, i) => (i === 4 ? 4 + 396 * go("drag:flies", 1.4) : v))); set(am, { d: arrow(X(m), 330, X(m), Y0 - 60), o: go("drag") }); set(ad, { d: arrow(X(4), 190, X(4), Y0 - 60), o: go("drag:median") }); set(key, { o: go("typo:four#2") });
+  const k = t < at("break:bad") ? 0 : t < at("break:median") ? 1 : Math.min(5, 1 + Math.floor((t - at("break:median")) / 0.55)), cur = base.map((v, i) => (i >= 9 - k ? 16 + (i - 4) * 0.8 : v)), mm = mean(cur), dd = median(cur); if (t > at("break-0.2")) { $("mn").textContent = mm.toFixed(1); $("md").textContent = dd.toFixed(1); } else { $("mn").textContent = m > 82 ? "83" : m.toFixed(0); $("md").textContent = "4"; }
+  set(B, { o: show("break", "loss-0.3") }); bd.forEach((e, i) => set(e, { cx: bx(cur[i]), cy: Y0 - 20, fill: i >= 9 - k ? RED : INK })); set(bm, { d: arrow(bx(mm), 330, bx(mm), Y0 - 50) }); set(bk, { d: arrow(bx(dd), 190, bx(dd), Y0 - 50) }); set(bt, { text: `${k} of 9 spoiled` });
+  set(L1, { o: show("loss", "line-0.3") }); set(l1, { d: P.path((x) => x * x, -2.236, -2.236 + 4.472 * go("loss:squared", 1.4), 300) }); set(l2, { d: P.path(Math.abs, -3, -3 + 6 * go("loss:absolute", 1.2)), o: 1 - 0.6 * go("huber") }); set(l3, { d: P.path(hub, -3, -3 + 6 * go("huber:best", 1.6)), o: go("huber:best", 0.1) }); set(bowl, { o: go("huber:bowl") });
+  set(F, { o: show("line", "miss-0.3") }); const dr = go("line:drags", 1), dr2 = go("line:huber", 0.6); const mid = ys.map((y, i) => (i === 9 ? y + (1 - y) * dr : y)), a = ls(mid), b = hb(wild); set(fd[9], { cy: Q.Y(mid[9]), fill: dr > 0 ? RED : INK }); draw(fl1, a); set(fl1, { o: go("line:squared") }); draw(fl2, b); set(fl2, { o: dr2 }); $("s1").textContent = a[1].toFixed(2); $("s2").textContent = b[1].toFixed(2);
+  set(T, { o: show("miss", "why-0.3") }); hs.forEach((e) => set(e, { o: go("miss:missing") }));
+  set(H, { o: show("worst", "fill-0.3") }); const g = go("worst:have", 1.2); hs1.forEach((e, i) => { const c = all[i] + (left_[i] - all[i]) * g; set(e, { y: 800 - c * 15, height: c * 15 }); }); set(om, { o: go("worst:quietly") });
+  set(N, { o: show("fill", "multi-0.3") }); const sp = 60 * go("fill:piles", 1.2), y1 = 820 - nc[mk] * 8; set(spike, { y: y1 - sp * 8, height: sp * 8 });
+  set(M, { o: show("multi", "quiz-0.4") }); mg.forEach((e, i) => set(e, { o: go(at("multi:several") + i * 0.5, 0.3) })); ml.forEach((e, i) => set(e, { o: go(at("multi:analyse") + i * 0.4, 0.3) }));
+  set(Z, { o: go("quiz") }); for (const e of [za, zt]) set(e, { o: go("answer") }); for (const e of [zb, zu]) set(e, { o: go("answer:mean") });
+});
+</script>
+</body>
+</html>

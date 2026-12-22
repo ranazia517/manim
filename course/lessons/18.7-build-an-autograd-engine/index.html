@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.7 Build an autograd engine</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="91.08" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"><text class="mono " x="135" y="150" xml:space="preserve" data-in="rule-0.2" data-out="add-0.3">def mul(a, b):</text><text class="mono " x="135" y="220" xml:space="preserve" data-in="rule-0.2" data-out="add-0.3">  out = Value(a.v * b.v, [a, b])</text><text class="mono " x="135" y="290" xml:space="preserve" data-in="rule-0.2" data-out="add-0.3">  def back():</text><text class="mono " x="135" y="360" xml:space="preserve" data-in="rule:times-0.2" data-out="add-0.3">    a.grad <tspan class='red'>+=</tspan> b.v * out.grad</text><text class="mono " x="135" y="430" xml:space="preserve" data-in="rule:times-0.2" data-out="add-0.3">    b.grad <tspan class='red'>+=</tspan> a.v * out.grad</text><text class="mono " x="135" y="500" xml:space="preserve" data-in="rule-0.2" data-out="add-0.3">  out.back = back</text><text class="mono " x="135" y="570" xml:space="preserve" data-in="rule-0.2" data-out="add-0.3">  return out</text><text class="mono " x="135" y="130" xml:space="preserve" data-in="train:loop" data-out="quiz-0.4">for step in range(100):</text><text class="mono " x="135" y="200" xml:space="preserve" data-in="train:loop" data-out="quiz-0.4">  loss = error(model, data)</text><text class="mono " x="135" y="270" xml:space="preserve" data-in="train:loop" data-out="quiz-0.4">  backward(loss)</text><text class="mono " x="135" y="340" xml:space="preserve" data-in="train:loop" data-out="quiz-0.4">  for p in weights:</text><text class="mono " x="135" y="410" xml:space="preserve" data-in="train:loop" data-out="quiz-0.4">    p.v -= 0.01 * p.grad</text><text class="mono " x="135" y="480" xml:space="preserve" data-in="train:loop" data-out="quiz-0.4">    p.grad = 0</text></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="value-0.3">18.7</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="value-0.3">Build an autograd engine</div>
+    <div class="say" style="top: 330px;" data-in="value:remembers" data-out="rule-0.3">a number that remembers</div>
+    <div class="say" style="top: 590px;" data-in="make:graph" data-out="rule-0.3">its parents build a <span class='shade'>graph</span></div>
+    <div class="say" style="top: 330px;" data-in="rule:rule" data-out="add-0.3">each operation knows its rule</div>
+    <div class="say" style="top: 330px;" data-in="add:add" data-out="order-0.3">used twice:<br><span class='red'>add</span> the gradients</div>
+    <div class="say" style="top: 330px;" data-in="order:end" data-out="train-0.3">from the end to the start</div>
+    <div class="say" style="top: 560px;" data-in="run:one" data-out="train-0.3">start with <span class='red'>1</span>, then call each rule</div>
+    <div class="say" style="top: 330px;" data-in="train:compute" data-out="quiz-0.4">compute, go back, step</div>
+    <div class="say" style="top: 560px;" data-in="ml:same" data-out="quiz-0.4">PyTorch: the same idea, bigger</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">a × a + a, with a = 3.<br>Gradient of a?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">3 + 3 + 1 = <span class='red'>7</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Remember your parents, and pass the blame back</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 19.1 Vanishing and exploding gradients</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="89.58" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+
+const card = (x, y, n, v, c, p, w = 170) => { const e = grp(p); box(x - w / 2, y - 62, w, 124, "#fffdf7", e, { rx: 16, stroke: c, "stroke-width": 8 }); T(x, y + 26, v, "lg bare", e); if (n) T(x - w / 2 + 6, y - 78, n, "sm q", e, "start"); return e; };
+const V0 = grp(), big = grp(V0); box(180, 260, 760, 560, "#fffdf7", big, { rx: 30, stroke: INK, "stroke-width": 9 }); const vr = [["value", "6", ""], ["gradient", "0", "red"], ["made from", "a, b", "shade"]].map(([a, c, k], i) => { const e = grp(V0); T(230, 400 + i * 170, a, "q bare", e, "start"); T(890, 410 + i * 170, c, "lg bare " + k, e, "end"); return e; });
+// a = 2, b = 3, (a b + c) d with c = 1 and d = 2.
+const G = grp(), nd = { a: [190, 230, "a", "2", BLUE], b: [190, 560, "b", "3", BLUE], m: [480, 395, "", "6", INK], c: [480, 720, "c", "1", BLUE], s: [730, 540, "", "7", INK], d: [730, 860, "d", "2", BLUE], o: [935, 700, "", "14", INK] }, ed = [["a", "m", "×"], ["b", "m", ""], ["m", "s", "+"], ["c", "s", ""], ["s", "o", "×"], ["d", "o", ""]].map(([p, q]) => [ln(`M${nd[p][0]} ${nd[p][1]}L${nd[q][0]} ${nd[q][1]}`, "#8b887f", 8, G), p, q]), nc = Object.entries(nd).map(([k, [x, y, n, v, c]]) => [k, card(x, y, n, v, c, G, 150)]), ops = [T(480, 310, "×", "", G), T(730, 455, "+", "", G), T(935, 615, "×", "", G)];
+const ord = ["o", "s", "d", "m", "c", "a", "b"], gv = { o: "1", s: "2", d: "7", m: "2", c: "2", a: "6", b: "4" }, no = ord.map((k, i) => { const e = grp(G), [x, y] = nd[k]; add("circle", { cx: x + 74, cy: y - 62, r: 32, fill: GOLD }, e); T(x + 74, y - 46, i + 1, "sm bare", e); return e; }), ng = ord.map((k) => T(nd[k][0], nd[k][1] + 122, gv[k], "red", G));
+const twice = (x1, x2, v, l, gl) => { const e = grp(); return e; }, U = grp(); ln("M220 540C330 380 420 300 560 300M220 540C330 700 420 780 560 780M560 300L880 540M560 780L880 540", "#8b887f", 8, U); card(200, 540, "a", "3", BLUE, U); card(560, 300, "", "× 2", INK, U); card(560, 780, "", "× 4", INK, U); card(890, 540, "", "+", INK, U); const ug = [T(330, 370, "2", "lg red", U), T(330, 780, "4", "lg red", U), T(200, 860, "2 + 4 = 6", "red", U)];
+const L1 = grp(), Q = plane({ x: [0, 10], y: [0, 5], step: [2, 1], box: [130, 590, 860, 380], parent: L1 }), lc = ln("", RED, 12, L1); T(150, 570, "loss", "red", L1, "start");
+const H = grp(); ln("M200 540C300 380 380 330 480 360M200 540C300 600 380 520 480 400M480 380L830 540M200 540C340 820 600 800 830 560", "#8b887f", 8, H); card(200, 540, "a", "3", BLUE, H); card(500, 380, "", "×", INK, H); card(850, 540, "", "+", INK, H); const hg = [T(300, 330, "3", "lg red", H), T(410, 590, "3", "lg red", H), T(560, 840, "1", "lg red", H)], hq = T(200, 720, "?", "lg red", H);
+lesson((t) => {
+  set(V0, { o: show(0.1, "make-0.3") }); set(big, { o: go(0.6) }); vr.forEach((e, i) => set(e, { o: go(["value:value", "value:gradient", "value:numbers"][i]) }));
+  set(G, { o: show("make", "rule-0.3") + show("order", "train-0.3") }); const early = t < at("rule"), gm = (i) => (early ? go(i < 3 ? `make:multiply+${(i * 0.3).toFixed(1)}` : `make:graph+${((i - 3) * 0.2).toFixed(1)}`) : 1); nc.forEach(([, e], i) => set(e, { o: gm(i) })); ed.forEach(([e], i) => set(e, { o: gm(i + 1) })); ops.forEach((e, i) => set(e, { o: gm(2 * i + 2) })); no.forEach((e, i) => set(e, { o: go(`order:sort+${(i * 0.3).toFixed(1)}`) })); ng.forEach((e, i) => set(e, { o: go(i ? `run:calls+${((i - 1) * 0.45).toFixed(2)}` : "run:one") }));
+  set(U, { o: show("add", "order-0.3") }); ug.forEach((e, i) => set(e, { o: go(["add:two", "add:two+0.5", "add:add"][i]) })); set(L1, { o: show("train", "quiz-0.4") }); set(lc, { d: Q.path((x) => 0.35 + 4.2 * Math.exp(-0.55 * x) + 0.12 * Math.sin(5 * x) * Math.exp(-0.2 * x), 0, 10 * go("train:compute", 4)) });
+  set(H, { o: go("quiz", 0.4) }); hg.forEach((e, i) => set(e, { o: go(`answer+${(0.4 + i * 0.7).toFixed(1)}`) })); set(hq, { text: t > at("answer") ? "7" : "?", o: go("quiz:gradient") });
+});
+</script>
+</body>
+</html>

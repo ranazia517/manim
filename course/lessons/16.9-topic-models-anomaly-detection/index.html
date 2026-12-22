@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>16.9 Topic models and anomaly detection</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+.mx { display: inline-grid; position: relative; vertical-align: middle; gap: 0 0.42em; padding: 0 0.3em; margin: 0 0.06em; line-height: 1.08; text-align: center; }
+.mx::before, .mx::after { content: ""; position: absolute; top: 4px; bottom: -2px; width: 14px; border: 5px solid; }
+.mx::before { left: 0; border-right: 0; } .mx::after { right: 0; border-left: 0; }
+#art text.tiny { font-size: 38px; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="104.29" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="topic-0.3">16.9</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="topic-0.3"><span style='font-size:116px'>Topic models and anomaly detection</span></div>
+    <div class="say" style="top: 330px;" data-in="topic:bag" data-out="doc-0.3">a topic = a bag of words</div>
+    <div class="say" style="top: 330px;" data-in="doc" data-out="back-0.3">a story = a mix of topics</div>
+    <div class="eq" style="top: 560px;" data-in="doc:seventy" data-out="back-0.3"><span class='red'>70%</span> + <span class='blue'>30%</span></div>
+    <div class="mid" style="top: 720px;" data-in="write:pick" data-out="back-0.3">pick a bag, pull out a word</div>
+    <div class="say" style="top: 330px;" data-in="back" data-out="mat-0.3">we only see the words</div>
+    <div class="say" style="top: 560px;" data-in="back:finds" data-out="mat-0.3">find the bags and the mixes</div>
+    <div class="say" style="top: 330px;" data-in="mat" data-out="name-0.3">counts ≈ bags × mixes</div>
+    <div class="say" style="top: 330px;" data-in="name" data-out="odd-0.3">LDA</div>
+    <div class="mid q" style="top: 440px;" data-in="name" data-out="odd-0.3">latent Dirichlet allocation</div>
+    <div class="say" style="top: 600px;" data-in="name:names" data-out="odd-0.3">you name the topics</div>
+    <div class="say" style="top: 330px;" data-in="odd" data-out="server-0.3">what does not fit?</div>
+    <div class="say" style="top: 330px;" data-in="server" data-out="point-0.3">load and heat of computers</div>
+    <div class="say" style="top: 330px;" data-in="point:normal" data-out="ring-0.3">each number is normal</div>
+    <div class="say" style="top: 560px;" data-in="point:together" data-out="ring-0.3"><span class='red'>the pair is not</span></div>
+    <div class="say" style="top: 330px;" data-in="ring" data-out="ring:anomaly-0.3">rings of equal chance</div>
+    <div class="say" style="top: 330px;" data-in="ring:anomaly" data-out="quiz-0.4"><span class='red'>an anomaly</span></div>
+    <div class="say" style="top: 450px;" data-in="ring:far" data-out="quiz-0.4"><span id='md'></span> spreads away</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 380px;" data-in="quiz+0.3" data-out="end-0.4">half sport, half money</div>
+    <div class="say" style="top: 480px;" data-in="quiz+1.5" data-out="end-0.4"><span class='red'>goal</span>: 4% of sport</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="big" style="top: 660px;" data-in="answer" data-out="end-0.4">2%</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Model what is normal, then see what does not fit</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 17.1 Bayesian networks and d-separation</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="102.79" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0";
+const I2 = [[1, 0], [0, 1]], mix = (A, B, s) => A.map((r, i) => r.map((v, j) => v + (B[i][j] - v) * s));
+const mm = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const ap = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+const rot = (d) => [[Math.cos(d * R), -Math.sin(d * R)], [Math.sin(d * R), Math.cos(d * R)]], diag = (a, b) => [[a, 0], [0, b]];
+const poly = (pts, end = "") => "M" + pts.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join("L") + end;
+add("path", { d: "M95 75H1025V1005H95Z" }, add("clipPath", { id: "frame" }));
+// A plane whose drawings stay inside its frame.
+const world = (r, o = {}) => {
+  const g = add("g", {}), P = plane({ x: o.x || [-r, r], y: o.y || [-r, r], parent: g }), c = add("g", { "clip-path": "url(#frame)" }, g);
+  return { g, c, X: P.X, Y: P.Y, path: P.path, to: (v) => [P.X(v[0]), P.Y(v[1])] };
+};
+// The grid after a matrix has moved it.
+const warp = (W, col = BLUE, n = 9) => {
+  const e = add("path", { fill: "none", stroke: col, "stroke-width": 3.5, "stroke-opacity": 0.45 }, W.c);
+  return (M, o = 1) => { let d = ""; for (let i = -n; i <= n; i++) d += poly([[i, -n], [i, n]].map((v) => W.to(ap(M, v)))) + poly([[-n, i], [n, i]].map((v) => W.to(ap(M, v)))); set(e, { d, o, "stroke-width": 3.5 + 9 * Math.max(0, 1 - Math.abs(M[0][0] * M[1][1] - M[0][1] * M[1][0]) / 0.06) }); };
+};
+const vec = (W, col, w = 13) => { const e = add("path", { fill: col }, W.c); return (v, o = 1, from = [0, 0]) => set(e, { d: arrow(...W.to(from), ...W.to(v), w), o }); };
+const ray = (W, col, w = 5) => { const e = add("line", { stroke: col, "stroke-width": w, "stroke-dasharray": "4 15", "stroke-linecap": "round" }, W.c); return ([x, y], o = 1) => { const k = 20 / Math.hypot(x, y), a = W.to([-x * k, -y * k]), b = W.to([x * k, y * k]); set(e, { x1: a[0], y1: a[1], x2: b[0], y2: b[1], o }); }; };
+// A circle after a matrix has moved it.
+const loop = (W, col, w = 9, fill = "none") => { const e = add("path", { fill, "fill-opacity": 0.13, stroke: col, "stroke-width": w, "stroke-linejoin": "round" }, W.c); return (M, o = 1, r = 1) => set(e, { d: poly(Array.from({ length: 97 }, (_, i) => W.to(ap(M, [r * Math.cos(i * 3.75 * R), r * Math.sin(i * 3.75 * R)]))), "Z"), o }); };
+const word = (g, cls = "", anchor = "middle") => { const e = add("text", { class: cls, "text-anchor": anchor }, g); return (x, y, text, o = 1) => set(e, { x, y, text, o }); };
+// A matrix of numbers in brackets: x, y is its top left corner, s the size of a cell.
+const mat = (g, x, y, s, rows, cls = "lg", w = s) => {
+  const n = rows.length, m = rows[0].length, box = add("g", {}, g);
+  add("path", { d: `M${x + 22} ${y}H${x}V${y + n * s}H${x + 22}M${x + m * w - 22} ${y}H${x + m * w}V${y + n * s}H${x + m * w - 22}`, fill: "none", stroke: INK, "stroke-width": 6 }, box);
+  return { box, t: rows.map((r, i) => r.map((v, j) => add("text", { x: x + (j + 0.5) * w, y: y + (i + 0.5) * s + 27, "text-anchor": "middle", class: cls, text: v }, box))) };
+};
+// Filled tiles, with a number in each if given.
+const tiles = (g, x, y, s, rows, fill, cls = "on") => rows.map((r, i) => r.map((v, j) => {
+  const c = add("g", {}, g), e = add("rect", { x: x + j * s + 3, y: y + i * s + 3, width: s - 6, height: s - 6, rx: Math.min(8, s / 8), fill: typeof fill === "function" ? fill(v, i, j) : fill }, c);
+  return { c, e, t: add("text", { x: x + (j + 0.5) * s, y: y + (i + 0.5) * s + 18, "text-anchor": "middle", class: v === 0 ? cls.replace("on", "bare q") : cls, text: v }, c) };
+}));
+// The sign for a Kronecker product.
+const ox = (g, x, y, r = 34) => add("path", { d: `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0M${x - r / 2} ${y - r / 2}l${r} ${r}M${x + r / 2} ${y - r / 2}l${-r} ${r}`, fill: "none", stroke: INK, "stroke-width": 6 }, g);
+const block = (g, x, y, w, h, col, text = "", cls = "lg on") => { const b = add("g", {}, g); add("rect", { x, y, width: w, height: h, rx: 6, fill: col }, b); if (text) add("text", { x: x + w / 2, y: y + h / 2 + 26, "text-anchor": "middle", class: cls, "font-style": "italic", text }, b); return b; };
+// Random dots that are the same every time.
+const dice = (n, seed = 7) => { let s = seed; const u = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) u(); return Array.from({ length: n }, () => { const a = Math.sqrt(-2 * Math.log(u())), b = 2 * Math.PI * u(); return [a * Math.cos(b), a * Math.sin(b)]; }); };
+
+// A group, or a text, that shows from one moment to another.
+const grp = (i, o, g = "art") => add("g", { ...(i ? { "data-in": i } : {}), ...(o ? { "data-out": o } : {}) }, g);
+const tx = (g, x, y, text, cls = "", i, o, anchor = "middle") => add("text", { x, y, class: cls, "text-anchor": anchor, text, ...(i ? { "data-in": i } : {}), ...(o ? { "data-out": o } : {}) }, g);
+const stroke = (g, col, w = 8, more = {}) => add("path", { fill: "none", stroke: col, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, g);
+const dot = (g, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, g);
+const rnd = (seed) => { let s = seed; const u = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) u(); return u; };
+const range = (n) => Array.from({ length: n }, (_, i) => i);
+
+const cloud = (n, seed, [mx, my], sx, sy = sx, deg = 0) => dice(n, seed).map(([a, b]) => { const p = ap(rot(deg), [a * sx, b * sy]); return [mx + p[0], my + p[1]]; });
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const blend = (a, b, s) => { const p = rgb(a), q = rgb(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * clamp(s))).join(",")})`; };
+const bell = (x, m, s) => Math.exp(-((x - m) ** 2) / (2 * s * s)) / (s * Math.sqrt(2 * Math.PI));
+const oval = ([mx, my], M, r) => (v) => { const p = ap(M, [r * v[0], r * v[1]]); return [mx + p[0], my + p[1]]; };
+const ringPts = range(73).map((i) => [Math.cos(i * 5 * R), Math.sin(i * 5 * R)]);
+const d2 = (p, q) => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2;
+const avg = (ps) => ps.reduce((s, p) => [s[0] + p[0] / ps.length, s[1] + p[1] / ps.length], [0, 0]);
+// k-means: every round of labels and centres, from a start.
+const rounds = (pts, cs) => { const out = []; for (let it = 0; it < 30; it++) { const l = pts.map((p) => cs.map((c, i) => [d2(p, c), i]).sort((a, b) => a[0] - b[0])[0][1]), nx = cs.map((c, i) => { const g = pts.filter((_, j) => l[j] === i); return g.length ? avg(g) : c; }); out.push({ l, from: cs, to: nx, cost: pts.reduce((s, p, j) => s + d2(p, nx[l[j]]), 0) }); if (nx.every((c, i) => d2(c, cs[i]) < 1e-9)) break; cs = nx; } return out; };
+const star = (g, col, r = 30) => { const e = add("path", { fill: col, stroke: INK, "stroke-width": 7 }, g); return (x, y, o = 1) => set(e, { d: `M${x} ${y - r}L${x + r} ${y}L${x} ${y + r}L${x - r} ${y}Z`, o }); };
+
+// A pile of stories.
+const O = grp(0.1, "topic-0.3"); range(9).forEach((i) => { const x = 130 + (i % 3) * 300, y = 110 + Math.floor(i / 3) * 300, g = add("g", {}, O); add("rect", { x, y, width: 240, height: 260, rx: 8, fill: "#fbf8f1", stroke: INK, "stroke-width": 5 }, g); range(6).forEach((k) => add("line", { x1: x + 26, x2: x + 214 - ((i * 7 + k * 5) % 4) * 26, y1: y + 48 + k * 34, y2: y + 48 + k * 34, stroke: "#9a968c", "stroke-width": 9, "stroke-linecap": "round" }, g)); });
+// Two bags of words and one story.
+const G = grp("topic-0.1", "mat-0.3"), bag = (x, col, name, words, from) => { const g = add("g", {}, G); add("path", { d: `M${x + 90} 130h260q-30 40 0 60q90 70 90 160q0 110-110 110h-220q-110 0-110-110q0-90 90-160q30-20 0-60z`, fill: col, "fill-opacity": 0.13, stroke: col, "stroke-width": 7, "stroke-linejoin": "round" }, g); const nm = tx(g, x + 220, 105, name, col === RED ? "red" : "blue"); return { g, nm, w: words.map(([s, dx, dy, z], i) => { const e = tx(g, x + 220 + dx, dy, s, "bare", from + (i < 2 ? ":" + s : ":" + words[1][0] + "+" + (0.4 + i * 0.15).toFixed(2))); e.style.fontSize = z + "px"; e.style.fill = col; return e; }) }; };
+const bS = bag(95, RED, "sport", [["goal", -55, 280, 84], ["team", 70, 350, 74], ["match", -75, 415, 48], ["coach", 95, 425, 42]], "topic"), bM = bag(585, BLUE, "money", [["bank", -55, 280, 84], ["price", 70, 350, 74], ["loan", -80, 415, 48], ["tax", 95, 425, 42]], "topic");
+const PG = grp("doc-0.1", "mat-0.3"); add("rect", { x: 150, y: 520, width: 820, height: 480, rx: 10, fill: "#fbf8f1", stroke: INK, "stroke-width": 6 }, PG); const story = ["goal", "team", "bank", "match", "goal", "coach", "price", "team", "goal", "bank"], isS = (w) => ["goal", "team", "match", "coach"].includes(w), sw = story.map((w) => { const e = add("text", { class: "bare", "text-anchor": "middle", text: w }, PG); return e; }), slot = (i) => [150 + 820 * [0.17, 0.5, 0.83][i % 3], 660 + Math.floor(i / 3) * 95]; const mixb = [add("rect", { x: 180, y: 548, width: 532, height: 36, rx: 6, fill: RED }, PG), add("rect", { x: 712, y: 548, width: 228, height: 36, rx: 6, fill: BLUE }, PG)];
+// Counts as bags times mixes.
+const M = grp("mat-0.1", "name-0.3"), BG = [[9, 0], [7, 1], [4, 0], [1, 6], [0, 8], [0, 4]], MX = [[0.9, 0.7, 0.1, 0.5, 0], [0.1, 0.3, 0.9, 0.5, 1]], wl = ["goal", "team", "match", "price", "bank", "loan"], sz = 78, prod = BG.map((r) => MX[0].map((_, k) => r[0] * MX[0][k] + r[1] * MX[1][k])); const heat = (g, x, y, rows, col, max) => rows.forEach((r, i) => r.forEach((v, k) => add("rect", { x: x + k * sz + 3, y: y + i * sz + 3, width: sz - 6, height: sz - 6, rx: 6, fill: typeof col === "function" ? col(i, k) : col, "fill-opacity": (0.08 + (0.9 * v) / max).toFixed(2) }, g)));
+heat(M, 210, 330, prod, INK, 9); wl.forEach((w, i) => tx(M, 195, 330 + (i + 0.5) * sz + 14, w, "sm q", null, null, "end")); tx(M, 405, 305, "stories", "sm q"); const M2 = grp("mat:bags", null, M); tx(M2, 655, 585, "≈", "lg"); heat(M2, 715, 330, BG, (i, k) => (k ? BLUE : RED), 9); tx(M2, 793, 305, "bags", "sm q"); const M3 = grp("mat:mixes", null, M); M3.setAttribute("transform", "translate(0 0)"); tx(M3, 895, 585, "×", ""); { const z = 32; MX.forEach((r, i) => r.forEach((v, k) => add("rect", { x: 925 + k * z + 2, y: 535 + i * z + 2, width: z - 4, height: z - 4, rx: 4, fill: i ? BLUE : RED, "fill-opacity": (0.08 + 0.9 * v).toFixed(2) }, M3))); tx(M3, 1000, 510, "mixes", "sm q"); }
+// Two lists of words without a name.
+const LI = grp("name-0.1", "odd-0.3"); [["goal", "team", "match", "coach"], ["bank", "price", "loan", "tax"]].forEach((ws, c) => { const x = 330 + c * 460, col = c ? BLUE : RED; add("rect", { x: x - 190, y: 330, width: 380, height: 560, rx: 14, fill: col, "fill-opacity": 0.1, stroke: col, "stroke-width": 6 }, LI); tx(LI, x, 275, "topic " + (c + 1), "q", null, "name:names-0.2"); tx(LI, x, 275, c ? "money" : "sport", c ? "lg blue" : "lg red", "name:names"); ws.forEach((w, i) => tx(LI, x, 450 + i * 120, w, "bare", "name:lists")); });
+// Load and heat of many computers.
+const C = grp("odd-0.1", "quiz-0.4"), P = plane({ x: [0, 100], y: [20, 95], step: [0, 0], box: [150, 90, 875, 830], parent: C }); add("path", { d: "M150 90V920H1025", fill: "none", stroke: INK, "stroke-width": 5 }, C); tx(C, 1015, 995, "load", "q", "server:busy", null, "end"); tx(C, 170, 130, "heat", "q", "server:warm", null, "start");
+const mu = [52, 58], Lc = [[15.5, 0], [9.6, 3.6]], comp = dice(90, 26).map((z) => { const p = ap(Lc, z); return [mu[0] + p[0], mu[1] + p[1]]; }), cd = comp.map((p) => dot(C, P.X(p[0]), P.Y(p[1]), 12, BLUE, { "fill-opacity": 0.8 })), bad = [30, 71], z0 = (bad[0] - mu[0]) / Lc[0][0], z1 = (bad[1] - mu[1] - Lc[1][0] * z0) / Lc[1][1], maha = Math.hypot(z0, z1);
+const rg = [1, 2, 3].map((r) => stroke(C, GOLD, 7, { d: poly(ringPts.map((v) => { const p = ap(Lc, [r * v[0], r * v[1]]); return [P.X(mu[0] + p[0]), P.Y(mu[1] + p[1])]; }), "Z") })), bx = add("line", { x1: P.X(30), x2: P.X(30), y1: P.Y(71), y2: 920, stroke: RED, "stroke-width": 5, "stroke-dasharray": "10 10" }, C), by = add("line", { x1: 150, x2: P.X(30), y1: P.Y(71), y2: P.Y(71), stroke: RED, "stroke-width": 5, "stroke-dasharray": "10 10" }, C), sd1 = Lc[0][0], sd2 = Math.hypot(...Lc[1]), nx = add("rect", { x: P.X(mu[0] - 2 * sd1), y: 924, width: P.X(4 * sd1) - P.X(0), height: 14, fill: BLUE }, C), ny = add("rect", { x: 130, y: P.Y(mu[1] + 2 * sd2), width: 14, height: P.Y(0) - P.Y(4 * sd2), fill: BLUE }, C), bd = dot(C, P.X(30), P.Y(71), 24, RED);
+const Q = grp("quiz-0.2"); add("rect", { x: 150, y: 420, width: 410, height: 200, fill: RED, "fill-opacity": 0.85 }, Q); add("rect", { x: 560, y: 420, width: 410, height: 200, fill: BLUE, "fill-opacity": 0.85 }, Q); tx(Q, 355, 540, "sport", "lg on"); tx(Q, 765, 540, "money", "lg on"); tx(Q, 355, 720, "goal: 4%", "red"); tx(Q, 765, 720, "goal: 0%", "blue"); tx(Q, 560, 880, "½ · 4% + ½ · 0%", "lg", "answer");
+lesson((t) => {
+  bS.g.style.opacity = go("topic-0.1"); bM.g.style.opacity = go("topic:money"); const un = go("back"), fd = go("back:finds", 1);
+  [bS, bM].forEach((b, k) => { b.w.forEach((e) => { if (un > 0) e.style.opacity = 1 - un + fd; }); b.nm.style.opacity = 1 - un; }); mixb.forEach((e, k) => { e.style.opacity = go("doc:" + (k ? "thirty" : "seventy")) * (1 - un + fd); });
+  story.forEach((w, i) => { const s = i === 0 ? at("write:pull") : at("write:so") - 0.2 + (i - 1) * 0.28, a = go(s, 0.7), src = isS(w) ? [315, 300] : [805, 300], q = slot(i); set(sw[i], { x: src[0] + (q[0] - src[0]) * a, y: src[1] + (q[1] - src[1]) * a, fill: "", o: a > 0 ? 1 : 0 }); const g = un * (1 - fd); sw[i].style.fill = blend(isS(w) ? RED : BLUE, INK, g); });
+  cd.forEach((e, i) => { e.style.opacity = go(at("odd") + i * 0.025, 0.25); }); bd.style.opacity = go("point:this"); bx.style.opacity = show("point:load", "ring-0.2"); nx.style.opacity = show("point:load", "ring-0.2"); by.style.opacity = show("point:heat", "ring-0.2"); ny.style.opacity = show("point:heat", "ring-0.2"); rg.forEach((e, i) => { e.style.opacity = go(at("ring:rings") + i * 0.35, 0.4); }); $("md").textContent = fix(maha, 1);
+});
+</script>
+</body>
+</html>

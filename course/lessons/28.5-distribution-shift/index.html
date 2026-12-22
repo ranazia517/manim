@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>28.5 Distribution shift and domain adaptation</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="96.7" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="why-0.3">28.5</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="why-0.3">Distribution shift and domain adaptation</div>
+    <div class="say" style="top: 330px;" data-in="why:green" data-out="cov-0.3">it learned: <span style='color:#4c7a2c'>green</span> = cow</div>
+    <div class="say" style="top: 330px;" data-in="cov:inputs" data-out="weight-0.3">1. the inputs move</div>
+    <div class="say" style="top: 450px;" data-in="lab:mix" data-out="weight-0.3">2. the mix moves</div>
+    <div class="say" style="top: 570px;" data-in="con:rule" data-out="weight-0.3">3. the <span class='red'>rule</span> itself changes</div>
+    <div class="eq" style="top: 330px;" data-in="weight:weight" data-out="align-0.3">weight = <span class='op'><span style='border-bottom:5px solid;padding:0 14px'>new</span><span>old</span></span></div>
+    <div class="say" style="top: 330px;" data-in="align:same" data-out="watch-0.3">make both worlds look the same inside</div>
+    <div class="say" style="top: 330px;" data-in="watch:compare" data-out="quiz-0.4">keep comparing new with old</div>
+    <div class="say" style="top: 500px;" data-in="ml:never" data-out="quiz-0.4">never seen: get new data</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">10% then, 30% now.<br>What weight?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">30 / 10 = <span class='red'>3</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">A model is only as good as the world it was trained in</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 28.6 Adversarial examples</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="95.20" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const node = (x, y, s, c, p, w = 240) => { const e = grp(p); box(x - w / 2, y - 56, w, 112, c, e, { rx: 56 }); const q = T(x, y + 16, s, c === GOLD ? "" : "on", e); if (c === GOLD) q.style.stroke = "none"; return e; };
+const link = (x1, y1, x2, y2, p, c = INK, w = 14) => add("path", { d: arrow(x1, y1, x2, y2, w), fill: c }, p);
+const cut = (x, y, p, s = 44) => ln(`M${x - s} ${y - s}L${x + s} ${y + s}M${x + s} ${y - s}L${x - s} ${y + s}`, RED, 17, p);
+const man = (x, y, c, p, s = 1) => { const e = grp(p), f = [add("circle", { cx: 0, cy: -46, r: 25, fill: c }, e), add("path", { d: "M-40 52V22A40 40 0 0 1 40 22V52Z", fill: c }, e)]; e.setAttribute("transform", `translate(${x} ${y}) scale(${s})`); return { e, put: (u, v, o = 1) => set(e, { transform: `translate(${u.toFixed(1)} ${v.toFixed(1)}) scale(${s})`, o }), paint: (k) => f.forEach((q) => set(q, { fill: k })) }; };
+
+const A = grp(), sky = box(100, 170, 920, 700, "#cfe0f0", A, { rx: 26 }), gr = box(100, 560, 920, 310, "#6f9a4e", A, { rx: 26 }), sea = box(100, 480, 920, 110, "#4d86bf", A), snd = box(100, 570, 920, 300, "#ead7a4", A, { rx: 26 }), cow = grp(A); for (const x of [-150, -100, 70, 120]) box(x, 40, 34, 130, "#f4efe4", cow, { stroke: INK, "stroke-width": 7 }); box(-180, -110, 350, 190, "#f4efe4", cow, { rx: 60, stroke: INK, "stroke-width": 8 }); add("ellipse", { cx: -70, cy: -40, rx: 62, ry: 44, fill: INK }, cow); add("ellipse", { cx: 80, cy: 20, rx: 48, ry: 36, fill: INK }, cow); box(140, -190, 130, 130, "#f4efe4", cow, { rx: 40, stroke: INK, "stroke-width": 8 }); box(170, -100, 112, 62, "#e6b3a5", cow, { rx: 28, stroke: INK, "stroke-width": 7 }); add("circle", { cx: 196, cy: -146, r: 10, fill: INK }, cow); ln("M150 -188L128 -224M250 -188L274 -224", INK, 12, cow); ln("M-180 -60C-230 -40 -220 40 -210 70", INK, 10, cow); cow.setAttribute("transform", "translate(520 640) scale(1.05)"); const says = T(560, 970, "", "xl", A);
+const B = grp(), P = plane({ x: [0, 10], y: [0, 5], step: [2, 1], box: [120, 160, 880, 660], parent: B }), hb = (m, s, c) => { const e = add("path", { fill: c, "fill-opacity": 0.35, stroke: c, "stroke-width": 9 }, B); return (u, k = 1, v = s) => set(e, { d: P.path((x) => 4.1 * k * Math.exp(-0.5 * ((x - u) / v) ** 2), 0, 10) + `L${P.X(10)} ${P.Y(0)}L${P.X(0)} ${P.Y(0)}Z` }); }, o1 = hb(3, 1.1, BLUE), o2 = hb(3, 1.1, RED); T(560, 890, "age", "q", B); const bt = [T(P.X(2.9), 130, "training", "blue", B), T(P.X(7), 130, "now", "red", B)];
+const D = grp(), lb = [0, 1].map((k) => [box(200 + k * 420, 0, 250, 0, "#b9cbe0", D), box(200 + k * 420, 0, 250, 0, RED, D)]); base(110, 1010, 850, D); T(325, 930, "summer", "", D); T(745, 930, "winter", "", D); const lt = [T(325, 180, "5% flu", "red", D), T(745, 180, "30% flu", "red", D)];
+const E = grp(), Q = plane({ x: [0, 10], y: [0, 10], step: [2, 2], box: [130, 110, 860, 800], parent: E }), rr = rng(33), ep = Array.from({ length: 46 }, () => [0.5 + 9 * rr(), 0.5 + 9 * rr()]), ed = ep.map(([x, y]) => add("circle", { cx: Q.X(x), cy: Q.Y(y), r: 18 }, E)), el = ln("", INK, 12, E), ey = T(560, 80, "", "lg", E);
+const W = grp(), ow = [40, 30, 20, 10], nw = [10, 20, 30, 40], wx = (i) => 150 + i * 225, w1 = ow.map((v, i) => box(wx(i), 820 - 13 * v, 80, 13 * v, BLUE, W)), w2 = nw.map((v, i) => box(wx(i) + 86, 820 - 13 * v, 80, 13 * v, RED, W)), wt = ow.map((v, i) => T(wx(i) + 83, 230, "× " + ["¼", "⅔", "1.5", "4"][i], i > 2 ? "lg red" : "lg", W)); base(110, 1020, 820, W); ["young", "", "", "old"].forEach((s, i) => T(wx(i) + 83, 895, s, "q", W)); T(120, 120, "old data", "blue", W, "start"); T(420, 120, "new data", "red", W, "start");
+const L1 = grp(), un = gauss(rng(12)), cl = Array.from({ length: 60 }, (_, i) => { const n = i % 2; return [add("circle", { r: 17, fill: n ? RED : BLUE, "fill-opacity": 0.7 }, L1), n, 95 * Math.max(-2, Math.min(2, un())), 95 * Math.max(-2, Math.min(2, un()))]; }), sep = ln("M560 170V880", INK, 11, L1, { "stroke-dasharray": "4 22" }); T(140, 120, "photos on grass", "blue", L1, "start"); T(980, 120, "photos on a beach", "red", L1, "end"); const lq = T(560, 960, "", "", L1);
+const H = grp(); base(110, 1010, 850, H); box(230, 650, 220, 200, BLUE, H); const h2 = box(670, 250, 220, 600, RED, H), h3 = T(780, 215, "30%", "lg", H); T(340, 615, "10%", "lg", H); T(340, 930, "training", "", H); T(780, 930, "now", "", H); const hx = [1, 2].map((i) => ln(`M670 ${850 - 200 * i}H890`, "#f4efe4", 11, H));
+lesson((t) => {
+  set(A, { o: show(0.1, "cov-0.3") }); const be = go("cow:beach", 0.8); set(gr, { o: 1 - be }); set(sea, { o: be }); set(snd, { o: be }); const c2 = t > at("cow:sees"); set(says, { text: c2 ? "no cow" : "cow", fill: c2 ? RED : BLUE, o: c2 ? 1 : show("cow:grass", "cow:beach-0.3") }); set(cow, { o: 1 - 0.8 * show("why:green", "why:worked") });
+  set(B, { o: show("cov", "lab-0.3") + show("watch", "quiz-0.4") }); const w = t > at("watch-0.3"), m = w ? 3 + 2.3 * go("watch:compare", 2) : track(3, ["cov:older", 1.3, 7]); o1(3); o2(m, 1); set(bt[1], { x: P.X(Math.max(5.4, m)), o: w ? 1 : go("cov:older") });
+  set(D, { o: show("lab", "con-0.3") }); lb.forEach(([e, f], k) => { const v = k ? 0.3 : 0.05, g0 = k ? go("lab:winter") : 1; set(e, { y: 250, height: 600 * (1 - v), o: g0 }); set(f, { y: 250 + 600 * (1 - v), height: 600 * v, o: g0 }); }); set(lt[1], { o: go("lab:winter") });
+  set(E, { o: show("con", "weight-0.3") }); const a = mix(-0.75, 0.78, go("con:year", 1.4)), li = (x) => 5 + Math.tan(a) * (x - 5); ep.forEach(([x, y], i) => set(ed[i], { fill: y > li(x) ? RED : BLUE })); set(el, { d: Q.path((x) => Math.max(0, Math.min(10, li(x))), 0, 10) }); set(ey, { text: t > at("con:today-0.2") ? "today" : "last year" });
+  set(W, { o: show("weight", "align-0.3") }); w2.forEach((e, i) => set(e, { o: go(at("weight:now") + i * 0.12) })); wt.forEach((e, i) => set(e, { o: go(at("weight:divided") + i * 0.15) }));
+  set(L1, { o: show("align", "watch-0.3") }); const mr = Math.max(0.0, 0.25 * go("align:same", 1) + 0.75 * go("align:fool", 1.6)); cl.forEach(([e, n, x, y]) => set(e, { cx: 560 + (n ? 240 : -240) * (1 - mr) + x, cy: 530 + (n ? 90 : -90) * (1 - mr) + y * 1.4 })); set(sep, { o: go("align:second") * (1 - 0.7 * go("align:fool", 1.6)) }); set(lq, { text: t > at("align:fool+1") ? "which is which?" : "easy to tell apart", o: go("align:second") });
+  set(H, { o: go("quiz", 0.4) }); set(h2, { o: go("quiz:thirty") }); set(h3, { o: go("quiz:thirty") }); hx.forEach((e) => set(e, { o: go("answer") }));
+});
+</script>
+</body>
+</html>

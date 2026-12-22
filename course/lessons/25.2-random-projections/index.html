@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>25.2 Random projections</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="94.5" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="rand-0.3">25.2</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="rand-0.3">Random projections</div>
+    <div class="say" style="top: 330px;" data-in="rand:random" data-out="ten-0.3">multiply by random numbers</div>
+    <div class="say" style="top: 330px;" data-in="ten:ratio" data-out="why-0.3">ratio = after ÷ before</div>
+    <div class="say" style="top: 500px;" data-in="ten:ten" data-out="why-0.3"><span id='kk'>10</span> directions</div>
+    <div class="say" style="top: 620px;" data-in="ten:rough" data-out="why-0.3"><span class='red'>within 10%: <span id='ww'>32</span>%</span></div>
+    <div class="say" style="top: 330px;" data-in="why:random" data-out="pairs-0.3">one direction, one noisy measurement</div>
+    <div class="say" style="top: 530px;" data-in="avg:average" data-out="pairs-0.3"><span class='red'>the average is steady</span></div>
+    <div class="say" style="top: 330px;" data-in="pairs" data-out="jl-0.3">60 points, 1770 pairs</div>
+    <div class="mid q" style="top: 450px;" data-in="pairs:well" data-out="jl-0.3">all close at the same time</div>
+    <div class="eq" style="top: 330px;" data-in="jl:number" data-out="quiz-0.4"><i>k</i> ≈ <span class='op'><span style='border-bottom:5px solid;padding:0 14px'><span style="display:inline-block;padding-bottom:16px">C log n</span></span><span>ε<sup>2</sup></span></span></div>
+    <div class="mid" style="top: 560px;" data-in="jl:grows" data-out="quiz-0.4"><i>n</i>: points, ε: error</div>
+    <div class="mid" style="top: 640px;" data-in="free:features" data-out="quiz-0.4"><span class='red'>features: not in it</span></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">ε becomes ε ÷ 2</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">2<sup>2</sup> = 4</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">A few random directions keep all the distances</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 25.3 Matrix concentration</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="93.00" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", SOFT = "#d9d1c0";
+const blend = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const surface = ({ f, r: [x0, x1, y0, y1], z: [lo, hi], n = 30, k = 1, cx = 560, cy = 560, parent = "art", sea = null, low = [246, 236, 212], high = [226, 164, 19] }) => {
+  const g = add("g", {}, parent), S = { g, f, a: -35, p: 35, s: 150 }, xm = (x0 + x1) / 2, ym = (y0 + y1) / 2, zm = (lo + hi) / 2, quads = [];
+  const px = (i) => x0 + ((x1 - x0) * i) / n, py = (j) => y0 + ((y1 - y0) * j) / n;
+  for (let j = n - 1; j >= 0; j--) for (let i = 0; i < n; i++) quads.push([i, j, add("path", { stroke: INK, "stroke-opacity": 0.16, "stroke-width": 1.5, "stroke-linejoin": "round" }, g)]);
+  const paint = () => quads.forEach(([i, j, e]) => {
+    const h = [S.f(px(i), py(j)), S.f(px(i + 1), py(j)), S.f(px(i + 1), py(j + 1)), S.f(px(i), py(j + 1))], z = (h[0] + h[1] + h[2] + h[3]) / 4;
+    const dx = ((h[1] + h[2] - h[0] - h[3]) / 2 / (px(1) - px(0))) * k, dy = ((h[2] + h[3] - h[0] - h[1]) / 2 / (py(1) - py(0))) * k, lit = (0.55 * dx - 0.35 * dy + 0.76) / Math.hypot(dx, dy, 1);
+    const c = blend(sea === null ? low : [203, 217, 226], blend(low, high, clamp((z - lo) / (hi - lo))), sea === null ? 1 : clamp((z - sea) / 0.09 + 0.5));
+    e.setAttribute("fill", `rgb(${c.map((v) => Math.round(v * clamp(0.84 + 0.2 * lit))).join()})`);
+  });
+  S.pt = (x, y, z = S.f(x, y)) => {
+    const c = Math.cos(S.a * R), s = Math.sin(S.a * R), X = (x - xm) * c - (y - ym) * s, Y = (x - xm) * s + (y - ym) * c;
+    return [cx + S.s * X, cy - S.s * (Y * Math.sin(S.p * R) + (z - zm) * k * Math.cos(S.p * R))];
+  };
+  // Can this point be seen, or does the surface stand in front of it?
+  S.seen = (x, y, z = S.f(x, y)) => {
+    const c = Math.cos(S.p * R), dx = -c * Math.sin(S.a * R), dy = -c * Math.cos(S.a * R), dz = Math.sin(S.p * R) / k, e = (hi - lo) * 0.012;
+    for (let t = 0.04; t < 9; t += 0.06) {
+      const X = x + t * dx, Y = y + t * dy, Z = z + t * dz;
+      if (Z > hi || X < x0 || X > x1 || Y < y0 || Y > y1) return true;
+      if (S.f(X, Y) > Z + e) return false;
+    }
+    return true;
+  };
+  const xy = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  S.path = (pts, all) => { let d = "", pen = false; for (const p of pts) { if (!all && !S.seen(...p)) { pen = false; continue; } d += (pen ? "L" : "M") + xy(S.pt(...p)); pen = true; } return d; };
+  S.curve = (fn, a, b, m = 80, all) => S.path(Array.from({ length: m + 1 }, (_, i) => fn(a + ((b - a) * i) / m)), all);
+  S.level = (v, m = 60) => contour(S.f, [x0, x1, y0, y1], v, m).filter(([p]) => S.seen(p[0], p[1], v)).map(([p, q]) => "M" + xy(S.pt(p[0], p[1], v)) + "L" + xy(S.pt(q[0], q[1], v))).join("");
+  let last = "", painted = null;
+  S.view = (o, view = {}, version = 0) => {
+    Object.assign(S, view); g.style.opacity = o;
+    if (o === 0) return;
+    if (painted !== version) { painted = version; paint(); }
+    const key = [S.a, S.p, S.s, version].join();
+    if (key === last) return; last = key;
+    const grid = Array.from({ length: n + 1 }, (_, j) => Array.from({ length: n + 1 }, (_, i) => xy(S.pt(px(i), py(j)))));
+    quads.forEach(([i, j, e]) => e.setAttribute("d", `M${grid[j][i]}L${grid[j][i + 1]}L${grid[j + 1][i + 1]}L${grid[j + 1][i]}Z`));
+  };
+  // Arrows and names for the two inputs, along the front edges.
+  S.axes = (nx, ny, base = lo) => {
+    const G = add("g", {}, parent), m = (x1 - x0) * 0.07, it = nx.length === 1 ? { "font-style": "italic" } : {}, e = [0, 1].map(() => add("path", { fill: INK }, G)), t = [nx, ny].map((s) => add("text", { "text-anchor": "middle", class: "q", text: s, ...it }, G));
+    return (o) => {
+      G.style.opacity = o; if (!o) return;
+      const at3 = (x, y) => S.pt(x, y, base), A = at3(x0, y0 - m), B = at3(x1, y0 - m), C = at3(x1 + m, y0), D = at3(x1 + m, y1);
+      set(e[0], { d: arrow(...A, ...B, 5) }); set(e[1], { d: arrow(...C, ...D, 5) });
+      set(t[0], { x: (A[0] + B[0]) / 2 - (nx.length > 1 ? 70 : 40), y: (A[1] + B[1]) / 2 + 62 }); set(t[1], { x: (C[0] + D[0]) / 2 + (ny.length > 1 ? 96 : 62), y: (C[1] + D[1]) / 2 + 46 });
+    };
+  };
+  return S;
+};
+// Short pieces of the line where f equals v.
+const contour = (f, [x0, x1, y0, y1], v, n = 60) => {
+  const out = [], hx = (x1 - x0) / n, hy = (y1 - y0) / n, F = Array.from({ length: n + 1 }, (_, j) => Array.from({ length: n + 1 }, (_, i) => f(x0 + i * hx, y0 + j * hy) - v || 1e-9));
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], hit = [];
+    for (let q = 0; q < 4; q++) { const [a, b] = c[q], [d, e] = c[(q + 1) % 4], u = F[b][a], w = F[e][d]; if (u > 0 !== w > 0) { const t = u / (u - w); hit.push([x0 + (a + (d - a) * t) * hx, y0 + (b + (e - b) * t) * hy]); } }
+    for (let q = 0; q + 1 < hit.length; q += 2) out.push([hit[q], hit[q + 1]]);
+  }
+  return out;
+};
+const lines = (P, segs) => segs.map(([p, q]) => `M${P.X(p[0]).toFixed(1)} ${P.Y(p[1]).toFixed(1)}L${P.X(q[0]).toFixed(1)} ${P.Y(q[1]).toFixed(1)}`).join("");
+const pen = (col, w, parent = "art", more = {}) => add("path", { fill: "none", stroke: col, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, parent);
+const shape = (col, parent = "art") => add("path", { fill: col }, parent);
+const word = (x, y, text, cls = "", parent = "art", anchor = "middle") => add("text", { x, y, "text-anchor": anchor, class: cls, text }, parent);
+
+// The first k steps of a walk through pts, k need not be whole. Returns the path and its head, in pixels.
+const trace = (P, pts, k) => {
+  k = Math.max(0, Math.min(pts.length - 1, k)); const n = Math.floor(k), q = pts.slice(0, n + 1).map(([x, y]) => [P.X(x), P.Y(y)]);
+  if (k > n) { const [a, b] = q[n], c = P.X(pts[n + 1][0]), e = P.Y(pts[n + 1][1]); q.push([a + (c - a) * (k - n), b + (e - b) * (k - n)]); }
+  return { d: "M" + q.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L"), head: q.at(-1) };
+};
+// A dot swells and settles at each moment, so that a still picture follows the voice.
+const pulse = (e, ...ms) => { const r = +(e.dataset.r ??= e.getAttribute("r")), k = ms.reduce((s, m) => s + Math.sin(Math.PI * go(m, 0.9)), 0); e.setAttribute("r", (r * (1 + Math.min(0.5, 14 / r) * k)).toFixed(2)); };
+const run = (next, p, n) => { const out = [p]; for (let i = 0; i < n; i++) out.push(next(out.at(-1), i)); return out; };
+const rings = (P, n, kap, parent = "art") => { const g = add("g", {}, parent), e = Array.from({ length: n }, () => add("ellipse", { cx: P.X(0), cy: P.Y(0), fill: "none", stroke: "#a89f8b", "stroke-width": 4 }, g)); const fit = (k) => e.forEach((c, i) => { const r = (P.X(10) - P.X(0)) * ((i + 1) / n); set(c, { rx: r, ry: r / Math.sqrt(k) }); }); fit(kap); return { g, fit }; };
+const disc = (col, r = 18, parent = "art") => add("circle", { r, fill: col }, parent);
+const put = (e, [x, y], o = 1) => set(e, { cx: x, cy: y, o });
+// Repeatable noise.
+const dice = (seed) => { let s = seed; const u = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; return { u, n: () => Math.sqrt(-2 * Math.log(u())) * Math.cos(6.28318 * u()) }; };
+const plain = (o) => plane({ step: [0, 0], ...o });
+
+const segm = (x1, y1, x2, y2, k = 1) => `M${x1} ${y1}L${x1 + (x2 - x1) * k} ${y1 + (y2 - y1) * k}`, PALE = "#e9e1d0";
+const mix = (a, b, t) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); return `rgb(${blend(h(a), h(b), clamp(t)).map(Math.round).join()})`; }, hue = (v) => (v > 0 ? mix(PALE, RED, v) : mix(PALE, BLUE, -v));
+// A block of random numbers, as coloured cells.
+const speckle = (x, y, nx, ny, s, D, parent, sym) => { const g = add("g", {}, parent), v = []; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const c = sym && i < j ? v[i * nx + j] : D.n() / 2; v.push(c); add("rect", { x: x + i * s + 1, y: y + j * s + 1, width: s - 2, height: s - 2, fill: hue(c) }, g); } return g; };
+// The chance that a Gaussian is further than t from zero.
+const erfc = (z) => { if (z < 2) { let s = z, a = z; for (let k = 1; k < 60; k++) { a *= (-z * z) / k; s += a / (2 * k + 1); } return 1 - (2 / Math.sqrt(Math.PI)) * s; } let f = 0; for (let k = 60; k > 0; k--) f = k / 2 / (z + f); return Math.exp(-z * z) / Math.sqrt(Math.PI) / (z + f); };
+const share = [[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0006,0.0,0.0023,0.0028,0.0045,0.0102,0.0141,0.0203,0.0277,0.0424,0.0373,0.0508,0.0638,0.087,0.0723,0.0774,0.0729,0.0712,0.0599,0.0621,0.0435,0.0429,0.0356,0.0232,0.0203,0.0198,0.0136,0.0062,0.0062,0.0028,0.0023,0.0023,0.0,0.0006,0.0006,0.0006,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0011,0.0023,0.0158,0.0475,0.1209,0.1977,0.2424,0.1729,0.1271,0.0497,0.0175,0.004,0.0011,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0192,0.1452,0.4011,0.3401,0.0853,0.009,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]], within = [33, 85, 99], off = [0.05,0.02,0.04,0.04,0.0,0.03,0.05,0.02,0.06,0.01,0.04,0.09,0.06,-0.03,0.04,-0.02,-0.06,0.01,0.02,0.04,0.04,0.03,-0.02,0.06,0.02,0.02,-0.0,0.06,0.03,0.03,-0.0,-0.01,0.01,0.02,0.01,0.02,-0.01,0.05,0.08,0.02,-0.03,0.02,-0.02,0.04,0.04,-0.02,0.01,0.03,0.01,-0.04,0.05,-0.0,0.02,0.03,0.05,0.09,0.03,0.04,0.03,-0.01,0.02,-0.03,0.03,0.02,0.04,0.02,0.01,-0.0,-0.04,0.09,0.01,-0.02,0.02,-0.03,-0.03,0.02,0.01,0.03,0.04,0.0,0.03,-0.01,0.03,-0.02,0.01,0.0,0.02,0.05,0.02,-0.01,-0.0,0.02,0.04,-0.02,0.06,0.11,0.03,-0.0,0.07,0.02,0.0,-0.02,0.05,0.02,-0.03,0.04,-0.01,-0.02,0.03,-0.03,-0.01,-0.01,0.04,-0.05,0.05,0.09,0.04,-0.07,-0.02,-0.12,-0.04,0.01,-0.04,-0.05,-0.03,-0.01,-0.03,-0.02,-0.01,-0.0,-0.09,-0.08,-0.08,-0.02,-0.06,-0.04,0.01,-0.01,-0.07,0.02,-0.02,-0.09,-0.03,-0.05,0.01,-0.05,-0.02,-0.03,-0.03,-0.03,-0.04,-0.02,-0.01,-0.05,-0.04,0.02,-0.06,-0.06,-0.06,-0.04,-0.03,-0.08,0.02,-0.04,-0.07,0.0,-0.04,-0.05,-0.02,-0.02,-0.06,0.0,0.02,-0.02,0.0,-0.08,-0.01,0.0,0.02,-0.01,0.02,0.01,0.04,0.01,-0.01,0.0,-0.03,-0.04,-0.01,0.01,0.05,0.08,0.01,0.03,0.02,-0.01,-0.05,0.0,-0.06,0.04,0.03,0.02,0.0,-0.08,0.0,0.04,-0.01,0.04,0.06,-0.02,-0.01,0.02,-0.01,-0.03,-0.05,0.01,0.03,-0.02,-0.01,0.01,-0.08,0.0,-0.05,-0.06,0.01,-0.02,0.04,0.01,0.05,0.04,-0.05,0.01,-0.03,0.02,0.0,-0.0,0.02,0.05,0.02,-0.01,0.02,-0.04,-0.06,-0.02,0.02,0.0,-0.01,-0.01,0.03,0.03,0.03,-0.01,-0.01,-0.03,-0.02,0.04,-0.0,-0.01,-0.01,-0.01,0.02,-0.04,0.01,0.02,0.01,-0.03,-0.0,-0.0,-0.02,-0.03,-0.01,-0.04,-0.08,0.01,-0.01,-0.01,-0.0,-0.05,0.0,0.01,-0.05,-0.05,0.05,0.01,-0.0,-0.03,-0.01,-0.03,-0.04,-0.03,-0.03,-0.03,0.04,-0.06,-0.06,-0.06,-0.11,-0.08,-0.06,-0.04,-0.0,-0.04,-0.04,-0.07,0.02,-0.04,-0.02,-0.07,-0.03,-0.04,-0.06,-0.03,-0.07,-0.08,-0.05,-0.08,-0.03,-0.02,-0.07,-0.05,-0.03,-0.05,-0.06,-0.12,-0.04,-0.1,-0.09,-0.02,-0.07,-0.11,-0.02,-0.05,-0.06,-0.03,-0.06,-0.07,-0.03,-0.04,-0.05,-0.01,-0.0,-0.01,0.04,0.01,0.05,-0.01,0.01,-0.0,-0.02,-0.04,-0.05,0.02,0.03,0.08,0.06,0.03,0.01,0.01,-0.01,-0.01,-0.0,0.0,0.04,0.02,0.03,-0.04,0.01,0.07,-0.0,0.01,0.02,0.04,-0.04,0.03,-0.0,-0.03,-0.04,0.01,-0.0,-0.01,0.0,0.0,-0.0,0.01,-0.01,-0.01,0.03,0.01,0.0,0.04,0.03,0.01,-0.0,-0.01,-0.02,0.01,0.09,-0.05,-0.03,-0.05,-0.0,-0.07,-0.05,-0.04,0.01,0.02,0.0,0.02,-0.0,0.02,0.02,-0.01,-0.06,-0.06,-0.0,0.05,-0.03,-0.01,-0.03,0.07,-0.02,-0.03,0.05,0.02,0.02,0.01,0.0,-0.02,0.0,-0.0,0.01,-0.03,0.01,-0.04,0.02,0.02,-0.02,0.0,-0.01,-0.03,0.01,0.0,0.03,-0.01,0.01,-0.01,0.02,0.07,-0.04,0.01,-0.02,-0.01,-0.05,-0.02,-0.04,0.01,0.04,0.02,0.05,0.02,0.05,-0.03,-0.04,0.02,0.01,-0.01,0.02,-0.02,-0.02,-0.02,0.0,-0.0,-0.01,0.01,0.05,0.0,-0.03,0.01,-0.02,-0.03,0.03,-0.01,-0.06,0.0,-0.01,0.01,0.02,-0.03,0.01,-0.06,-0.05,0.01,0.01,0.04,0.01,-0.0,0.0,-0.04,-0.03,-0.04,-0.01,-0.04,-0.09,-0.05,0.01,0.01,-0.01,0.02,-0.01,-0.02,0.02,-0.06,-0.06,-0.05,-0.05,-0.02,0.01,-0.01,-0.06,0.02,0.01,0.01,-0.03,0.05,0.01,-0.06,-0.02,-0.02,-0.01,-0.09,-0.02,0.03,0.02,0.0,-0.02,-0.08,0.03,-0.04,-0.02,-0.03,-0.04,-0.02,0.03,0.03,0.02,-0.04,0.07,-0.03,-0.04,0.0,-0.05,-0.02,-0.04,-0.02,0.04,0.03,-0.12,-0.04,0.02,0.02,-0.0,-0.01,-0.01,0.03,-0.01,0.04,0.03,-0.01,-0.02,-0.03,-0.08,-0.02,0.01,0.02,-0.1,-0.01,0.0,-0.04,-0.03,-0.04,0.01,-0.02,0.02,-0.01,0.0,-0.01,-0.02,0.04,-0.01,0.02,-0.0,-0.01,-0.01,-0.04,0.07,0.01,-0.02,-0.02,-0.01,-0.03,-0.03,-0.03,0.04,0.01,0.05,0.03,0.05,0.08,0.0,0.0,0.04,-0.04,0.07,0.04,0.01,-0.03,-0.06,-0.02,-0.06,-0.0,0.02,0.01,-0.01,0.04,-0.01,0.01,-0.02,0.04,0.02,-0.04,0.05,-0.04,-0.02,0.0,-0.01,0.01,0.02,0.02,0.01,0.02,0.06,0.04,0.04,-0.0,0.08,0.05,0.04,-0.01,0.03,0.05,0.07,0.06,0.04,0.08,0.08,0.0,0.04,0.01,0.06,0.03,0.08,0.05,0.0,0.06,0.07,0.0,0.08,0.06,0.06,-0.0,0.06,0.03,0.07,-0.01,0.04,0.03,0.05,0.09,0.04,0.02,0.02,0.04,0.01,0.04,0.01,-0.01,0.09,0.11,0.06,-0.04,0.04,-0.09,-0.07,-0.02,0.01,0.03,-0.03,-0.0,0.03,0.0,0.04,0.02,0.03,0.03,-0.01,0.0,0.03,-0.0,0.02,-0.06,0.03,-0.05,0.02,0.06,0.0,-0.04,-0.03,-0.03,0.0,-0.01,0.01,0.02,-0.04,-0.01,-0.03,-0.01,0.05,-0.06,-0.03,0.0,-0.03,-0.01,0.02,0.01,0.01,0.02,-0.08,-0.02,0.01,-0.08,0.02,0.01,-0.01,-0.02,0.0,-0.03,-0.06,-0.04,-0.04,-0.04,0.01,-0.03,-0.01,-0.04,-0.04,-0.05,-0.08,-0.0,0.03,-0.01,-0.02,-0.02,-0.04,-0.01,-0.05,-0.04,-0.0,-0.04,0.03,-0.01,-0.02,-0.01,-0.0,0.0,-0.02,-0.04,-0.01,-0.03,0.03,0.02,-0.03,-0.05,-0.06,-0.01,0.05,0.01,0.02,0.01,-0.02,0.02,-0.03,0.02,-0.05,0.02,-0.0,0.04,-0.0,-0.03,-0.03,0.05,-0.04,-0.02,0.03,-0.03,-0.04,0.01,-0.04,-0.02,-0.04,0.02,-0.0,-0.05,0.02,-0.05,-0.02,-0.04,-0.06,-0.02,0.01,-0.02,0.01,-0.02,0.07,0.03,-0.11,-0.05,-0.07,-0.0,-0.03,-0.03,-0.01,-0.01,-0.01,-0.04,-0.01,-0.08,-0.04,-0.02,0.01,-0.02,-0.01,-0.04,0.03,-0.03,-0.02,0.0,-0.03,-0.07,-0.02,-0.06,-0.04,-0.01,-0.02,-0.01,-0.07,0.01,-0.03,-0.03,0.02,-0.07,-0.03,-0.05,-0.03,-0.04,0.03,-0.03,-0.02,-0.1,-0.03,-0.03,-0.04,-0.05,-0.04,-0.07,0.0,-0.05,-0.05,-0.06,-0.11,-0.03,-0.06,-0.05,-0.07,-0.1,-0.06,-0.04,-0.08,0.0,-0.02,-0.07,-0.05,-0.05,-0.05,-0.06,-0.07,-0.04,-0.03,-0.07,-0.08,-0.07,-0.02,-0.09,-0.03,-0.06,-0.08,-0.1,0.01,0.01,-0.04,-0.01,-0.01,-0.05,-0.07,-0.02,0.0,-0.0,-0.04,-0.02,-0.02,-0.03,-0.01,0.04,-0.0,-0.04,-0.01,-0.02,-0.04,0.02,-0.0,-0.0,-0.05,0.03,0.02,-0.05,-0.04,-0.02,-0.05,-0.03,-0.04,-0.08,-0.05,-0.02,-0.04,-0.07,-0.0,-0.06,-0.06,0.02,0.04,-0.03,0.04,0.03,0.02,0.03,0.0,0.03,-0.0,-0.01,0.01,-0.02,0.02,0.02,-0.01,-0.01,-0.03,-0.0,-0.04,-0.01,-0.02,-0.01,-0.01,-0.01,-0.02,-0.02,-0.01,0.09,0.01,-0.02,0.05,-0.0,-0.02,0.04,-0.02,0.02,-0.02,-0.03,-0.01,-0.01,0.04,-0.03,0.03,0.04,0.04,0.03,0.04,0.01,-0.01,0.04,-0.02,-0.01,0.02,0.01,0.02,0.03,-0.0,-0.0,0.03,0.02,0.06,0.04,0.02,0.03,-0.01,-0.04,0.05,0.04,0.01,0.05,-0.01,-0.04,0.01,-0.01,-0.05,-0.01,0.01,-0.0,0.04,0.0,-0.0,0.03,0.01,0.0,0.06,-0.01,-0.02,0.02,0.02,0.01,0.02,0.05,-0.0,-0.0,-0.03,-0.0,0.01,0.0,0.06,0.03,-0.01,0.01,0.01,-0.02,0.01,0.04,0.01,0.02,0.01,0.04,0.05,-0.0,0.01,0.02,-0.05,-0.02,0.01,0.05,-0.0,-0.06,0.05,0.02,-0.03,0.01,-0.04,0.02,0.01,0.02,0.01,-0.01,-0.01,0.0,-0.04,0.02,0.06,-0.0,-0.08,-0.02,-0.02,-0.01,-0.01,-0.01,0.02,-0.0,0.05,-0.03,-0.06,-0.02,-0.05,-0.01,-0.03,-0.03,-0.02,-0.06,0.01,0.01,0.02,0.01,-0.01,0.01,0.0,-0.01,-0.03,0.02,0.03,0.01,-0.0,-0.01,-0.05,-0.01,0.0,0.0,-0.02,0.0,-0.01,-0.04,-0.0,0.02,-0.01,0.02,0.08,0.01,-0.06,0.05,-0.01,-0.02,-0.0,0.02,-0.03,-0.01,0.04,-0.01,0.01,0.01,-0.0,-0.04,0.02,-0.01,0.04,-0.0,-0.0,-0.01,0.02,0.03,0.01,0.04,0.03,-0.02,0.03,-0.05,0.0,0.01,0.0,0.03,0.02,0.06,0.01,-0.01,0.04,-0.03,-0.02,-0.04,-0.01,0.0,0.04,0.04,-0.03,-0.01,-0.02,0.02,0.02,0.03,0.04,-0.02,-0.01,0.01,0.07,-0.0,-0.01,0.01,0.05,-0.02,0.08,0.02,0.01,0.03,0.02,0.01,0.03,0.04,-0.04,-0.05,0.04,0.02,0.01,0.03,0.01,0.01,0.01,0.03,0.07,-0.02,-0.04,-0.01,0.05,0.01,-0.08,-0.06,-0.06,0.01,-0.01,0.0,0.02,0.02,-0.07,0.01,0.0,0.01,-0.09,-0.0,-0.01,-0.06,0.02,-0.01,-0.04,0.0,-0.06,-0.03,0.01,-0.03,-0.02,-0.0,0.02,-0.0,-0.03,-0.09,-0.02,-0.03,0.0,-0.06,-0.03,-0.01,-0.02,-0.04,-0.04,0.02,-0.04,-0.0,0.01,-0.01,-0.03,0.01,-0.03,0.0,0.04,-0.02,-0.09,-0.02,-0.05,-0.06,-0.03,0.0,-0.06,-0.01,0.04,-0.01,-0.06,-0.02,0.06,-0.04,-0.04,-0.02,0.01,-0.05,-0.02,-0.0,0.0,-0.06,0.0,-0.04,-0.0,-0.06,0.01,0.01,-0.04,0.05,-0.01,-0.05,-0.03,-0.1,-0.02,-0.02,-0.08,0.0,0.01,0.01,0.01,-0.02,-0.0,-0.02,-0.0,0.02,-0.04,-0.02,0.0,-0.01,0.05,0.0,-0.02,-0.04,-0.04,-0.05,-0.03,-0.06,-0.03,-0.02,-0.01,-0.03,0.02,-0.03,-0.04,0.01,-0.04,-0.03,0.0,0.06,-0.04,-0.02,0.03,0.04,0.01,0.03,-0.02,0.02,0.03,0.04,-0.01,-0.05,0.01,0.01,0.02,-0.03,-0.03,-0.03,0.04,0.03,-0.01,0.0,-0.02,-0.0,-0.01,0.03,0.03,-0.0,-0.02,-0.01,-0.02,-0.0,0.01,0.02,0.01,0.04,0.01,0.09,-0.0,-0.06,0.09,-0.04,-0.03,-0.01,-0.01,0.03,-0.02,-0.02,-0.03,0.06,0.0,0.02,0.03,0.02,-0.03,0.02,0.04,0.02,-0.02,-0.03,0.03,0.01,-0.06,-0.0,0.04,-0.04,0.0,0.01,-0.04,-0.03,0.03,0.03,-0.03,0.05,0.01,-0.04,0.0,-0.02,0.01,0.02,-0.0,-0.02,-0.01,0.05,0.05,-0.04,0.0,-0.03,-0.01,-0.04,-0.0,-0.06,0.0,0.02,-0.01,-0.05,0.02,-0.03,0.0,-0.01,-0.05,-0.01,-0.03,-0.06,-0.05,-0.01,-0.05,-0.05,0.01,0.0,0.05,-0.01,-0.06,-0.03,0.01,-0.02,0.0,-0.02,-0.03,-0.03,-0.04,-0.02,-0.03,-0.04,-0.01,-0.03,-0.05,-0.0,-0.06,-0.02,0.02,-0.05,-0.05,-0.04,0.04,-0.0,-0.01,0.02,0.05,0.03,-0.0,0.0,-0.01,-0.01,-0.05,-0.0,0.02,-0.01,0.05,-0.02,-0.01,0.03,-0.02,0.04,-0.01,0.02,0.02,0.02,0.07,-0.0,-0.01,0.0,-0.01,-0.04,-0.01,-0.04,-0.03,-0.05,-0.02,-0.02,-0.07,-0.0,-0.05,-0.04,-0.03,-0.08,0.0,-0.02,-0.06,0.01,-0.01,0.03,0.01,-0.0,0.04,0.02,0.0,0.0,-0.0,-0.02,0.05,-0.02,-0.03,0.07,0.03,-0.06,0.08,-0.03,-0.01,-0.01,-0.01,-0.01,0.03,0.02,0.01,0.03,-0.0,0.06,0.04,0.03,0.03,0.05,0.01,0.05,0.04,0.01,-0.01,0.05,0.05,0.07,0.01,0.05,-0.02,0.03,0.04,0.08,-0.01,0.0,0.01,0.0,-0.01,0.03,-0.01,-0.01,0.04,0.01,0.0,0.01,-0.07,0.01,-0.02,-0.02,-0.02,0.01,0.09,0.04,-0.0,-0.03,-0.01,-0.05,-0.05,-0.0,-0.02,-0.0,-0.05,-0.03,-0.04,-0.05,0.03,-0.03,-0.07,-0.01,-0.03,0.02,-0.01,-0.01,-0.02,-0.06,0.01,0.01,-0.02,-0.04,-0.01,-0.05,0.02,-0.08,-0.01,-0.01,-0.03,0.03,-0.04,0.05,-0.01,-0.03,-0.01,0.02,0.01,0.01,0.0,0.01,-0.02,0.01,-0.03,-0.06,0.01,-0.0,-0.01,0.0,0.04,-0.01,-0.02,-0.03,-0.04,-0.02,-0.02,-0.02,-0.1,0.02,-0.04,-0.03,-0.03,-0.03,-0.07,0.0,0.0,-0.01,-0.05,-0.0,-0.06,-0.04,-0.01,-0.04,-0.01,-0.01,-0.03,-0.02,-0.06,-0.06,-0.01,0.05,-0.03,-0.02,0.01,0.06,-0.02,-0.02,-0.02,-0.03,0.02,-0.01,0.01,-0.02,0.01,0.06,-0.05,-0.04,-0.02,-0.04,-0.02,0.0,-0.02,0.03,-0.03,-0.0,-0.01,0.0,0.01,-0.01,-0.02,-0.02,0.02,0.01,-0.03,-0.03,-0.05,-0.11,-0.0,0.0,-0.01,-0.02,-0.01,0.03,0.07,-0.05,0.02,0.01,0.0,0.02,0.01,0.07,0.03,-0.04,-0.04,-0.02,-0.02,0.03,-0.05,-0.04,-0.01,0.02,-0.01,-0.01,-0.05,-0.01,-0.01,-0.05,-0.05,-0.01,0.01,-0.06,0.01,-0.01,0.05,-0.03,-0.01,0.05,0.04,0.04,-0.03,-0.04,-0.06,-0.04,-0.03,-0.01,-0.03,0.03,-0.03,-0.04,0.0,-0.02,0.04,-0.03,-0.05,0.05,0.01,0.01,-0.03,0.0,0.0,0.01,0.03,0.04,0.01,0.05,0.04,0.05];
+const R0 = dice(7), A = add("g", {}), dx = speckle(95, 90, 30, 18, 15.5, R0, A), mg = speckle(610, 90, 5, 30, 15.5, R0, A), res = speckle(790, 90, 5, 18, 15.5, R0, A), lab = [word(328, 420, "60 points", "sm q", A), word(328, 475, "1000 features", "sm q", A), word(649, 610, "random", "sm q", A), word(870, 420, "few numbers", "sm q", A), word(588, 245, "×", "", A), word(738, 245, "=", "", A)];
+const pts = Array.from({ length: 9 }, () => [100 + 380 * R0.u(), 640 + 340 * R0.u()]), dd = pts.map((p) => put(disc(INK, 15, A), p)), dl = pen(GOLD, 8, A, { d: segm(...pts[0], ...pts[4]) });
+const B = add("g", {}), X = (r) => 110 + r * 450, bars = share[0].map((_, i) => add("rect", { x: X(i * 0.04) + 1, width: 16, fill: Math.abs(i - 24.5) < 2.6 ? RED : BLUE }, B)); add("rect", { x: X(0.9), y: 120, width: 90, height: 760, fill: GOLD, "fill-opacity": 0.2 }, B); add("line", { x1: 95, x2: 1025, y1: 880, y2: 880, stroke: INK, "stroke-width": 5 }, B); [0, 0.5, 1, 1.5, 2].forEach((v) => word(X(v), 945, v, "sm q", B)); word(560, 1020, "distance after ÷ distance before", "sm q", B); word(X(1), 95, "within 10%", "sm q", B);
+const C = add("g", {}), v0 = [330, -170], o0 = [230, 420]; const dv = shape(RED, C), dr = pen(GOLD, 6, C), sh = pen(BLUE, 16, C), M = 60, rn = dice(21), sam = Array.from({ length: M }, () => rn.n() ** 2), run1 = sam.map((_, i) => sam.slice(0, i + 1).reduce((a, b) => a + b, 0) / (i + 1)), mx = (i) => 130 + i * 14.8, my = (v) => 990 - Math.min(5, v) * 65, sd = sam.map((v, i) => put(disc("#a89f8b", 9, C), [mx(i), my(v)])), av = pen(RED, 11, C), tr = pen(INK, 5, C, { "stroke-dasharray": "4 14", d: `M120 ${my(1)}H1015` }), tl = word(1015, 625, "squared length, one dot per direction", "sm q", C, "end"); add("line", { x1: 110, x2: 1020, y1: 995, y2: 995, stroke: INK, "stroke-width": 4 }, C);
+const D = add("g", {}), cells = []; { let k = 0; for (let i = 0; i < 60; i++) for (let j = i + 1; j < 60; j++) cells.push([i + j, add("rect", { x: 110 + j * 15, y: 90 + i * 15, width: 13, height: 13, fill: hue(off[k++] / 0.4) }, D)]); } word(110, 800, "each cell: one pair", "sm q", D, "start"); word(110, 855, "red: too long, blue: too short", "sm q", D, "start");
+const E = add("g", {}), Z = plain({ x: [0, 1000], y: [0, 8], box: [170, 110, 830, 780], parent: E }), lc = pen(RED, 11, E), ld = disc(RED, 24, E), ln = pen(INK, 6, E, { "stroke-dasharray": "4 14" }); add("path", { d: "M170 100V890H1010", fill: "none", stroke: INK, "stroke-width": 5 }, E); word(1000, 955, "number of points", "sm q", E, "end"); word(195, 95, "directions needed", "sm q", E, "start"); const nx = word(560, 1030, "", "sm", E);
+const F = add("g", {}), eb = [1, 2, 4].map((q, i) => { const x = 260 + i * 290; word(x, 960, ["error 40%", "20%", "10%"][i], "sm q", F); return [add("rect", { x: x - 80, width: 160, rx: 8, fill: [BLUE, BLUE, RED][i] }, F), q * q]; }), ew = [260, 550, 840].map((x, i) => word(x, 0, ["1", "4", "16"][i], "", F)); add("line", { x1: 120, x2: 1000, y1: 890, y2: 890, stroke: INK, "stroke-width": 5 }, F);
+lesson((t) => {
+  set(A, { o: 1 - go("ten-0.3", 0.3) }); set(dx, { o: go("many:thousand", 0.6) }); [0, 1].forEach((i) => set(lab[i], { o: go("many:thousand", 0.6) })); set(mg, { o: go("rand:matrix") }); set(lab[2], { o: go("rand:matrix") }); set(lab[4], { o: go("rand:matrix") }); [res, lab[3], lab[5]].forEach((e) => set(e, { o: go("rand:multiply") })); dd.forEach((e, i) => { set(e, { o: go(0.1 + 0.08 * i, 0.3) }); }); pulse(dd[0], "many:distances", "rand:data"); pulse(dd[4], "many:distances", "rand:data"); set(dl, { o: go("many:distances-0.3") });
+  set(B, { o: show("ten-0.1", "why-0.3") }); const a = go("ten:ten-0.2", 0.9), b = go("more:hundred#1", 1), c = go("more:hundred#2", 1); bars.forEach((e, i) => { const v = ((share[0][i] * a) * (1 - b) + share[1][i] * b) * (1 - c) + share[2][i] * c, H = Math.max(0, v * 1330); set(e, { y: 878 - H, height: H }); }); const ph = t > at("more:hundred#2") ? 2 : t > at("more:hundred#1") ? 1 : 0; $("kk").textContent = [10, 100, 400][ph]; $("ww").textContent = within[ph];
+  set(C, { o: show("why-0.1", "pairs-0.3") }); const L0 = Math.hypot(...v0); set(dv, { d: arrow(...o0, o0[0] + v0[0], o0[1] + v0[1], 15) }); const m = Math.min(M, M * line("why:direction-0.4", at("avg:truth") - at("why:direction") + 0.4)), k = Math.min(M - 1, Math.floor(m)), g = Math.sign(k % 2 || -1) * Math.sqrt(Math.min(1, sam[k] / 6)), th = Math.atan2(-v0[1], v0[0]) + Math.acos(g) * (k % 3 ? 1 : -1), dot = v0[0] * Math.cos(th) - v0[1] * Math.sin(th), on = go("why:random", 0.3); set(dr, { d: `M${o0[0] - 250 * Math.cos(th)} ${o0[1] + 250 * Math.sin(th)}L${o0[0] + 250 * Math.cos(th)} ${o0[1] - 250 * Math.sin(th)}`, o: on }); set(sh, { d: segm(...o0, o0[0] + dot * Math.cos(th), o0[1] - dot * Math.sin(th)), o: on }); sd.forEach((e, i) => set(e, { o: i < m ? 1 : 0 })); av.setAttribute("d", "M" + run1.slice(0, Math.max(1, Math.floor(m))).map((v, i) => `${mx(i)} ${my(v).toFixed(1)}`).join("L")); set(av, { o: go("avg", 0.4) }); set(tr, { o: go("avg:truth") }); set(tl, { o: on });
+  set(D, { o: show("pairs-0.1", "jl-0.3") }); cells.forEach(([s, e]) => set(e, { o: go(at("pairs") + s * 0.016, 0.3) }));
+  set(E, { o: show("jl-0.1", "eps-0.3") }); const lgn = (x) => Math.log(Math.max(1, x)), u = 1000 * line("jl:grows-0.4", 2.4); lc.setAttribute("d", Z.path(lgn, 1, Math.max(1.01, u), 300)); put(ld, [Z.X(Math.max(1, u)), Z.Y(lgn(u))], u > 1 ? 1 : 0); pulse(ld, "free:same"); const fe = t < at("free:thousand") ? 3 : t < at("free:billion") ? 3 : 9; set(nx, { text: "features: " + (10 ** fe).toLocaleString("en-US") + ", directions: the same", o: go("free:features-0.3") }); set(ln, { d: `M170 ${Z.Y(lgn(1000))}H1000`, o: go("free:same") });
+  const qz = t > at("quiz-0.2"); set(F, { o: go("eps-0.1", 0.4) }); eb.forEach(([e, v], i) => { const k = qz ? (i === 0 ? go("quiz", 0.3) : i === 1 ? go("answer", 0.7) : 0) : go(["eps", "eps:squared", "eps:precision"][i], 0.6), H = 46 * v * (qz ? 2.4 : 1) * k; set(e, { y: 888 - H, height: H }); set(ew[i], { y: 865 - H, o: k }); });
+});
+</script>
+</body>
+</html>

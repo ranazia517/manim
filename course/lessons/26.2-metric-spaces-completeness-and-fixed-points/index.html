@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>26.2 Metric spaces and fixed points</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+.mx { display: inline-grid; position: relative; vertical-align: middle; gap: 0 0.42em; padding: 0 0.3em; margin: 0 0.06em; line-height: 1.08; text-align: center; }
+.mx::before, .mx::after { content: ""; position: absolute; top: 4px; bottom: -2px; width: 14px; border: 5px solid; }
+.mx::before { left: 0; border-right: 0; } .mx::after { right: 0; border-left: 0; }
+#art text.tiny { font-size: 38px; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="111.82" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="ask:exactly-0.3">26.2</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="ask:exactly-0.3"><span style='font-size:118px'>Metric spaces and fixed points</span></div>
+    <div class="say" style="top: 330px;" data-in="ask:exactly" data-out="metric-0.3">one point lies above itself</div>
+    <div class="say" style="top: 330px;" data-in="metric" data-out="metric:zero-0.6">what is a distance?</div>
+    <div class="say" style="top: 330px;" data-in="metric:zero" data-out="kinds-0.3">0 only to itself</div>
+    <div class="say" style="top: 450px;" data-in="metric:same" data-out="kinds-0.3">the same both ways</div>
+    <div class="say" style="top: 660px;" data-in="metric:detour" data-out="kinds-0.3"><span class='red'>a detour is never shorter</span></div>
+    <div class="say" style="top: 330px;" data-in="kinds" data-out="steps-0.3">straight: 5</div>
+    <div class="say" style="top: 450px;" data-in="kinds:taxi" data-out="steps-0.3"><span class='red'>taxi: 7</span></div>
+    <div class="say" style="top: 330px;" data-in="steps" data-out="hole-0.3">do they arrive?</div>
+    <div class="say" style="top: 330px;" data-in="hole" data-out="complete-0.3">only fractions</div>
+    <div class="say" style="top: 450px;" data-in="hole:square" data-out="complete-0.3"><span class='red'>√2 is missing</span></div>
+    <div class="say" style="top: 330px;" data-in="complete" data-out="shrink-0.3">complete: no holes</div>
+    <div class="say" style="top: 330px;" data-in="shrink" data-out="banach-0.3">a contraction</div>
+    <div class="say" style="top: 450px;" data-in="shrink:half" data-out="banach-0.3"><span class='red'>half as far</span></div>
+    <div class="say" style="top: 570px;" data-in="again" data-out="banach-0.3">a map on the map</div>
+    <div class="say" style="top: 330px;" data-in="banach" data-out="num-0.3">Banach’s theorem</div>
+    <div class="say" style="top: 450px;" data-in="banach:exactly" data-out="num-0.3">one fixed point</div>
+    <div class="say" style="top: 570px;" data-in="banach:repeat" data-out="num-0.3"><span class='red'>from anywhere you get there</span></div>
+    <div class="eq" style="top: 330px;" data-in="num+0.1" data-out="ml-0.3"><i>x</i> → ½<i>x</i> + 1</div>
+    <div class="say" style="top: 480px;" data-in="num:heading" data-out="ml-0.3"><span class='red'>fixed point: 2</span></div>
+    <div class="say" style="top: 330px;" data-in="ml" data-out="quiz-0.4">values in reinforcement learning</div>
+    <div class="say" style="top: 620px;" data-in="ml:shrinks" data-out="quiz-0.4"><span class='red'>error × 0.9 each time</span></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 380px;" data-in="quiz+0.3" data-out="end-0.4">error 8, halved each step</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="big" style="top: 660px;" data-in="answer" data-out="end-0.4">3</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Shrink every distance, and only one point can stay</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 26.3 Functional analysis</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="110.32" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0";
+const I2 = [[1, 0], [0, 1]], mix = (A, B, s) => A.map((r, i) => r.map((v, j) => v + (B[i][j] - v) * s));
+const mm = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const ap = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+const rot = (d) => [[Math.cos(d * R), -Math.sin(d * R)], [Math.sin(d * R), Math.cos(d * R)]], diag = (a, b) => [[a, 0], [0, b]];
+const poly = (pts, end = "") => "M" + pts.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join("L") + end;
+add("path", { d: "M95 75H1025V1005H95Z" }, add("clipPath", { id: "frame" }));
+// A plane whose drawings stay inside its frame.
+const world = (r, o = {}) => {
+  const g = add("g", {}), P = plane({ x: o.x || [-r, r], y: o.y || [-r, r], parent: g }), c = add("g", { "clip-path": "url(#frame)" }, g);
+  return { g, c, X: P.X, Y: P.Y, path: P.path, to: (v) => [P.X(v[0]), P.Y(v[1])] };
+};
+// The grid after a matrix has moved it.
+const warp = (W, col = BLUE, n = 9) => {
+  const e = add("path", { fill: "none", stroke: col, "stroke-width": 3.5, "stroke-opacity": 0.45 }, W.c);
+  return (M, o = 1) => { let d = ""; for (let i = -n; i <= n; i++) d += poly([[i, -n], [i, n]].map((v) => W.to(ap(M, v)))) + poly([[-n, i], [n, i]].map((v) => W.to(ap(M, v)))); set(e, { d, o, "stroke-width": 3.5 + 9 * Math.max(0, 1 - Math.abs(M[0][0] * M[1][1] - M[0][1] * M[1][0]) / 0.06) }); };
+};
+const vec = (W, col, w = 13) => { const e = add("path", { fill: col }, W.c); return (v, o = 1, from = [0, 0]) => set(e, { d: arrow(...W.to(from), ...W.to(v), w), o }); };
+const ray = (W, col, w = 5) => { const e = add("line", { stroke: col, "stroke-width": w, "stroke-dasharray": "4 15", "stroke-linecap": "round" }, W.c); return ([x, y], o = 1) => { const k = 20 / Math.hypot(x, y), a = W.to([-x * k, -y * k]), b = W.to([x * k, y * k]); set(e, { x1: a[0], y1: a[1], x2: b[0], y2: b[1], o }); }; };
+// A circle after a matrix has moved it.
+const loop = (W, col, w = 9, fill = "none") => { const e = add("path", { fill, "fill-opacity": 0.13, stroke: col, "stroke-width": w, "stroke-linejoin": "round" }, W.c); return (M, o = 1, r = 1) => set(e, { d: poly(Array.from({ length: 97 }, (_, i) => W.to(ap(M, [r * Math.cos(i * 3.75 * R), r * Math.sin(i * 3.75 * R)]))), "Z"), o }); };
+const word = (g, cls = "", anchor = "middle") => { const e = add("text", { class: cls, "text-anchor": anchor }, g); return (x, y, text, o = 1) => set(e, { x, y, text, o }); };
+// A matrix of numbers in brackets: x, y is its top left corner, s the size of a cell.
+const mat = (g, x, y, s, rows, cls = "lg", w = s) => {
+  const n = rows.length, m = rows[0].length, box = add("g", {}, g);
+  add("path", { d: `M${x + 22} ${y}H${x}V${y + n * s}H${x + 22}M${x + m * w - 22} ${y}H${x + m * w}V${y + n * s}H${x + m * w - 22}`, fill: "none", stroke: INK, "stroke-width": 6 }, box);
+  return { box, t: rows.map((r, i) => r.map((v, j) => add("text", { x: x + (j + 0.5) * w, y: y + (i + 0.5) * s + 27, "text-anchor": "middle", class: cls, text: v }, box))) };
+};
+// Filled tiles, with a number in each if given.
+const tiles = (g, x, y, s, rows, fill, cls = "on") => rows.map((r, i) => r.map((v, j) => {
+  const c = add("g", {}, g), e = add("rect", { x: x + j * s + 3, y: y + i * s + 3, width: s - 6, height: s - 6, rx: Math.min(8, s / 8), fill: typeof fill === "function" ? fill(v, i, j) : fill }, c);
+  return { c, e, t: add("text", { x: x + (j + 0.5) * s, y: y + (i + 0.5) * s + 18, "text-anchor": "middle", class: v === 0 ? cls.replace("on", "bare q") : cls, text: v }, c) };
+}));
+// The sign for a Kronecker product.
+const ox = (g, x, y, r = 34) => add("path", { d: `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0M${x - r / 2} ${y - r / 2}l${r} ${r}M${x + r / 2} ${y - r / 2}l${-r} ${r}`, fill: "none", stroke: INK, "stroke-width": 6 }, g);
+const block = (g, x, y, w, h, col, text = "", cls = "lg on") => { const b = add("g", {}, g); add("rect", { x, y, width: w, height: h, rx: 6, fill: col }, b); if (text) add("text", { x: x + w / 2, y: y + h / 2 + 26, "text-anchor": "middle", class: cls, "font-style": "italic", text }, b); return b; };
+// Random dots that are the same every time.
+const dice = (n, seed = 7) => { let s = seed; const u = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) u(); return Array.from({ length: n }, () => { const a = Math.sqrt(-2 * Math.log(u())), b = 2 * Math.PI * u(); return [a * Math.cos(b), a * Math.sin(b)]; }); };
+
+// A group, or a text, that shows from one moment to another.
+const grp = (i, o, g = "art") => add("g", { ...(i ? { "data-in": i } : {}), ...(o ? { "data-out": o } : {}) }, g);
+const tx = (g, x, y, text, cls = "", i, o, anchor = "middle") => add("text", { x, y, class: cls, "text-anchor": anchor, text, ...(i ? { "data-in": i } : {}), ...(o ? { "data-out": o } : {}) }, g);
+const stroke = (g, col, w = 8, more = {}) => add("path", { fill: "none", stroke: col, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, g);
+const dot = (g, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, g);
+const rnd = (seed) => { let s = seed; const u = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) u(); return u; };
+const range = (n) => Array.from({ length: n }, (_, i) => i);
+
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const blend = (a, b, s) => { const p = rgb(a), q = rgb(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * clamp(s))).join(",")})`; };
+const lerp = (a, b, s) => a + (b - a) * s, soft = (s) => { const m = Math.max(...s), e = s.map((v) => Math.exp(v - m)), t = e.reduce((a, b) => a + b, 0); return e.map((v) => v / t); };
+// A word in a box; move it with set(chip.g, { transform }).
+const chip = (g, x, y, w, text, o = {}) => { const c = add("g", { ...(o.i ? { "data-in": o.i } : {}), ...(o.o ? { "data-out": o.o } : {}) }, g), r = add("rect", { x: x - w / 2, y: y - 42, width: w, height: 84, rx: 12, fill: o.fill || "#fbf8f1", stroke: o.stroke || INK, "stroke-width": 5 }, c), t = tx(c, x, y + 17, text, o.cls || "bare"); return { g: c, r, t, x, y, w }; };
+// An arc from one box to another, over the words.
+const arc = (g, x1, x2, y, h, col, w = 9) => add("path", { d: `M${x1} ${y}C${x1} ${y - h} ${x2} ${y - h} ${x2} ${y}`, fill: "none", stroke: col, "stroke-width": w, "stroke-linecap": "round" }, g);
+const cells = (g, x, y, s, n, m, more = () => ({})) => range(n).map((i) => range(m).map((j) => add("rect", { x: x + j * s + 2, y: y + i * s + 2, width: s - 4, height: s - 4, rx: Math.min(8, s / 7), fill: BLUE, ...more(i, j) }, g)));
+// Bars side by side on the line y = base.
+const barrow = (g, xs, w, base, cols) => { const b = xs.map((x, i) => add("rect", { x: x - w / 2, width: w, rx: 5, fill: Array.isArray(cols) ? cols[i] : cols }, g)); return (hs, o = 1) => b.forEach((e, i) => set(e, { y: base - Math.max(0, hs[i]), height: Math.max(0, hs[i]), o })); };
+const ease3 = (x) => { x = clamp(x); return x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2; };
+const ital = (e) => { e.setAttribute("font-style", "italic"); return e; };
+
+// A town in its own coordinates, 0 to 930.
+const town = (g, plain) => { add("rect", { x: 0, y: 0, width: 930, height: 930, fill: "#ece4d2", stroke: INK, "stroke-width": plain ? 14 : 6 }, g); add("path", { d: "M0 690C250 610 330 800 560 740S830 560 930 600V760C800 720 700 880 540 890S200 780 0 850Z", fill: BLUE, "fill-opacity": 0.55 }, g); add("rect", { x: 560, y: 90, width: 270, height: 220, rx: 30, fill: "#8fae6b" }, g); [[0, 380, 930, 440], [330, 0, 250, 930], [0, 150, 520, 420], [520, 420, 930, 60]].forEach(([a, b, c, e]) => add("line", { x1: a, y1: b, x2: c, y2: e, stroke: "#fffaf0", "stroke-width": 34 }, g)); [[80, 60, 90, 80], [190, 60, 80, 80], [80, 460, 110, 90], [390, 60, 110, 90], [390, 470, 90, 100], [510, 480, 120, 90], [660, 480, 90, 80], [390, 260, 70, 80], [90, 270, 120, 70], [790, 830, 100, 70]].forEach(([x, y, w, h]) => add("rect", { x, y, width: w, height: h, rx: 6, fill: RED, "fill-opacity": 0.8 }, g)); };
+// The map: half the size, turned, and laid down inside the town.
+const MR = -20, MC = Math.cos(MR * R) / 2, MS = Math.sin(MR * R) / 2, O = [95, 75], mapF = ([x, y]) => [MC * x - MS * y + 250, MS * x + MC * y + 370], FPt = (() => { let p = [0, 0]; for (let i = 0; i < 60; i++) p = mapF(p); return p; })(), scr = ([x, y]) => [x + O[0], y + O[1]], matStr = (n) => { let a = 1, b = 0, c = 0, e = 1, tx0 = 0, ty0 = 0; for (let i = 0; i < n; i++) { const na = MC * a - MS * b, nb = MS * a + MC * b, nc = MC * c - MS * e, ne = MS * c + MC * e, nx = MC * tx0 - MS * ty0 + 250, ny = MS * tx0 + MC * ty0 + 370; a = na; b = nb; c = nc; e = ne; tx0 = nx; ty0 = ny; } return `translate(${O[0]} ${O[1]}) matrix(${a} ${b} ${c} ${e} ${tx0} ${ty0})`; };
+const G = add("g", {}), lay = range(7).map((n) => { const g = add("g", { transform: matStr(n) }, G); town(g, n); return g; }), fpd = dot(G, ...scr(FPt), 20, GOLD, { stroke: INK, "stroke-width": 6 });
+const two = [[60, 860], [870, 860]], ln = [0, 1].map((k) => add("line", { stroke: k ? RED : INK, "stroke-width": 11 }, G)), pt = [0, 1].map(() => two.map(() => dot(G, 0, 0, 22, GOLD, { stroke: INK, "stroke-width": 6 })));
+// Orbits from many places.
+const OR = grp("banach-0.1", "num-0.3"); range(5).forEach((n) => add("rect", { x: 0, y: 0, width: 930, height: 930, fill: BLUE, "fill-opacity": 0.07, stroke: BLUE, "stroke-width": 5 * 2 ** n, transform: matStr(n) }, OR)); const orb = [[60, 80, RED], [870, 120, INK], [830, 860, GOLD], [120, 840, BLUE]].map(([x, y, c]) => { const p = [[x, y]]; range(9).forEach(() => p.push(mapF(p[p.length - 1]))); return { p: p.map(scr), e: stroke(OR, c, 8), d: p.map(() => dot(OR, 0, 0, 14, c)) }; }); const ofp = dot(OR, ...scr(FPt), 24, GOLD, { stroke: INK, "stroke-width": 6, "data-in": "banach:one" });
+// Distance and detour.
+const T = grp("metric-0.1", "kinds-0.3"), TA = [200, 720], TB = [920, 720], TC = [610, 300], tl = add("line", { x1: 200, y1: 720, x2: 920, y2: 720, stroke: BLUE, "stroke-width": 11 }, T), td = stroke(T, RED, 11, { d: `M200 720L610 300L920 720`, "data-in": "metric:detour" }); [[TA, "A", 0, 85], [TB, "B", 0, 85]].forEach(([p, s, a, b]) => { dot(T, ...p, 20, INK); tx(T, p[0] + a, p[1] + b, s, "lg"); }); const tc = grp("metric:detour", null, T); dot(tc, ...TC, 20, INK); tx(tc, 610, 255, "C", "lg"); const mv = [0, 1].map(() => dot(T, 0, 0, 24, GOLD, { stroke: INK, "stroke-width": 5 }));
+// A city of blocks.
+const K = grp("kinds-0.1", "steps-0.3"); range(5).forEach((i) => range(5).forEach((j) => add("rect", { x: 115 + i * 184, y: 95 + j * 184, width: 144, height: 144, rx: 10, fill: "#ddd3bd" }, K))); const kx = (i) => 279 + i * 184 - 184 + 0, ky = (j) => 995 - 20 - j * 184 - 164 + 0, KA = [kx(0), ky(0)], KB = [kx(4), ky(3)]; const ks = add("line", { stroke: BLUE, "stroke-width": 11, "stroke-dasharray": "20 14" }, K), kt = stroke(K, RED, 14); [KA, KB].forEach((p) => dot(K, ...p, 24, INK));
+// Steps that crowd together.
+const S = grp("steps-0.1", "hole-0.3"), sp = range(26).map((n) => { const r = 440 * 0.84 ** n, a = 205 + n * 47; return [570 + r * Math.cos(a * R), 540 + r * Math.sin(a * R)]; }), se = stroke(S, "#9a968c", 5), sd = sp.map((p, n) => dot(S, ...p, Math.max(5, 17 - n * 0.5), RED)); tx(S, 570, 575, "?", "lg", "steps:arrive");
+// A closer and closer look at the square root of two.
+const Z = grp("hole-0.1", "shrink-0.3"), zl = add("line", { x1: 95, x2: 1025, y1: 560, y2: 560, stroke: INK, "stroke-width": 8 }, Z), zt = range(17).map(() => add("line", { y1: 535, y2: 585, stroke: INK, "stroke-width": 5 }, Z)), zs = [["1.4", 1.4], ["1.41", 1.41], ["1.414", 1.414]].map(([s, v], i) => { const g = grp(["hole:four", "hole:one#3", "hole:one#5"][i], null, Z); return { v, g, o: dot(g, 0, 560, 20, RED), t: tx(g, 0, 0, s, "red"), l: add("line", { stroke: RED, "stroke-width": 4 }, g) }; }), zh = dot(Z, 560, 560, 24, PAPER, { stroke: INK, "stroke-width": 8 }), zz = tx(Z, 560, 700, "√2", "lg", "hole:square");
+const N = grp("num-0.1", "ml-0.3"), nX = numline({ x0: 0, x1: 10, y: 700, l: 140, w: 840, step: 2, parent: N }), ns = [10, 6, 4, 3, 2.5, 2.25, 2.125], nh = range(6).map((i) => stroke(N, BLUE, 7)), nd = ns.map((v, i) => dot(N, nX(v), 700, 17, i ? BLUE : INK)), nf = dot(N, nX(2), 700, 24, GOLD, { stroke: INK, "stroke-width": 6, "data-in": "num:heading" }); [[10, "ten"], [6, "six"], [4, "four"], [3, "three"]].forEach(([v, s]) => tx(N, nX(v), 645, v, "", "num:" + s));
+// Values that spread from the goal.
+const V = grp("ml-0.1", "quiz-0.4"), gx = 4, gy = 1, val = range(10).map((k) => range(5).map((j) => range(5).map((i) => { const e = Math.abs(i - gx) + Math.abs(j - gy); return e <= k ? 0.9 ** e : 0; }))), vc = range(5).map((j) => range(5).map((i) => { const r = add("rect", { x: 100 + i * 184, y: 80 + j * 184, width: 176, height: 176, rx: 10, fill: BLUE }, V), tt = tx(V, 188 + i * 184, 185 + j * 184, "", "bare"); return { r, tt }; }));
+const Q = grp("quiz-0.2"), qb = barrow(Q, [220, 450, 680, 910], 150, 850, [BLUE, BLUE, BLUE, RED]); add("line", { x1: 110, x2: 1020, y1: 850, y2: 850, stroke: INK, "stroke-width": 6 }, Q); ["8", "4", "2", "1"].forEach((s, i) => tx(Q, 220 + i * 230, 830 - 80 * +s, s, "lg", i ? "answer:" + ["", "four", "two", "one"][i] : null)); tx(Q, 220, 935, "start", "q");
+const mid = (p, q, s) => [lerp(p[0], q[0], s), lerp(p[1], q[1], s)];
+lesson((t) => {
+  const vis = t < at("metric") ? show(0.1, "metric-0.3") : show("shrink-0.1", "banach-0.3"); G.style.opacity = vis; lay.forEach((g, n) => { g.style.opacity = n === 0 ? 1 : n === 1 ? (t < at("metric") ? go(0.7, 0.9) : 1) : go(at("again:map") + 0.2 + (n - 2) * 0.75, 0.4) * (t > at("again") ? 1 : 0); }); lay[1].setAttribute("transform", matStr(1).replace("translate(95 75)", `translate(95 ${75 - (t < 3 ? 260 * (1 - go(0.7, 0.9)) : 0)})`)); fpd.style.opacity = t < at("metric") ? go("ask:exactly") : go("again:squeezes");
+  const so = go("shrink:any") * (1 - go("again")); [0, 1].forEach((k) => { const o = so * (k ? go("shrink:end") : 1), p = two.map((q) => scr(k ? mapF(q) : q)); set(ln[k], { x1: p[0][0], y1: p[0][1], x2: p[1][0], y2: p[1][1], o }); p.forEach((q, i) => set(pt[k][i], { cx: q[0], cy: q[1], o })); });
+  const a = go("metric+0.3", 1.6), b = go("metric:detour+0.3", 2.0); set(mv[0], { cx: lerp(200, 920, a), cy: 720 }); const q = b < 0.53 ? mid(TA, TC, b / 0.53) : mid(TC, TB, (b - 0.53) / 0.47); set(mv[1], { cx: q[0], cy: q[1], o: go("metric:detour") });
+  const k1 = go("kinds+0.2", 1.0), k2 = go("kinds:taxi", 2.0) * 7; set(ks, { x1: KA[0], y1: KA[1], x2: lerp(KA[0], KB[0], k1), y2: lerp(KA[1], KB[1], k1) }); let p = `M${KA[0]} ${KA[1]}`, cur = [...KA]; [[1, 0], [0, 1], [1, 0], [1, 0], [0, 1], [0, 1], [1, 0]].forEach(([i, j], n) => { const s = clamp(k2 - n); cur = [cur[0] + 184 * i * s, cur[1] - 184 * j * s]; p += `L${cur[0]} ${cur[1]}`; }); set(kt, { d: k2 > 0.01 ? p : "" });
+  const sk = 1 + 25 * line("steps", at("steps:arrive") - at("steps")); sd.forEach((e, n) => { e.style.opacity = n < sk ? 1 : 0; }); set(se, { d: poly(sp.slice(0, Math.ceil(sk))) });
+  const lw = track(0, ["hole:four+0.5", 1.4, 1.55], ["hole:one#3+0.4", 1.4, 2.6], ["hole:one#5+0.3", 1.4, 3.4]), wd = 1.1 * 10 ** -lw, zx = (v) => 560 + (v - Math.SQRT2) / wd * 465; const st = 10 ** Math.floor(Math.log10(wd) + 0.35), z0 = Math.ceil((Math.SQRT2 - wd) / st); zt.forEach((e, i) => { const x = zx((z0 + i) * st); set(e, { x1: x, x2: x, o: x <= 1025 ? 1 : 0 }); }); zs.forEach((z, i) => { const x = zx(z.v), vis = x > 100 ? 1 : 0, y = [430, 330, 430][i]; set(z.o, { cx: x, o: vis }); set(z.t, { x, y: y - 20, o: vis }); set(z.l, { x1: x, x2: x, y1: y, y2: 540, o: vis }); }); zh.setAttribute("fill", blend(PAPER, GOLD, go("complete:complete#2")));
+  const ob = line("banach:repeat", 3.4) * 8; orb.forEach((o) => { const n = Math.floor(ob), s = ease3(ob - n), c = o.p.slice(0, n + 1); if (n < 8) c.push(mid(o.p[n], o.p[n + 1], s)); set(o.e, { d: poly(c) }); o.d.forEach((e, i) => { const q = c[i]; if (q) set(e, { cx: q[0], cy: q[1], r: Math.max(6, 16 - i * 2), o: 1 }); else e.style.opacity = 0; }); });
+  const nt = [at("num:ten"), at("num:six"), at("num:four"), at("num:three"), at("num:two"), at("num:heading"), at("num:heading") + 0.4]; nd.forEach((e, i) => { e.style.opacity = go(nt[i], 0.2); }); nh.forEach((e, i) => { const s = clamp((t - nt[i + 1] + 0.45) / 0.45), x0 = nX(ns[i]), w = nX(ns[i + 1]) - x0; e.setAttribute("d", s > 0.02 ? poly(range(31).map((j) => { const v = j / 30 * s; return [x0 + w * v, 700 + 1.15 * w * 2 * v * (1 - v) * 1.1 - 0]; })) : ""); });
+  const vk = clamp((t - at("ml") - 0.3) / (at("ml.end") - at("ml") - 0.6)) * 8, v0 = Math.floor(vk), vs = ease3(vk - v0); vc.forEach((r, j) => r.forEach((c, i) => { const v = lerp(val[v0][j][i], val[Math.min(9, v0 + 1)][j][i], vs); set(c.r, { "fill-opacity": i === gx && j === gy ? 0.95 : 0.08 + 0.55 * v ** 2.2, fill: i === gx && j === gy ? RED : BLUE }); set(c.tt, { text: v > 0.05 ? fix(v, 2) : "0", class: i === gx && j === gy ? "on" : "bare" }); }));
+  qb([8, 4, 2, 1].map((v, i) => 80 * v * (i ? go("answer:" + ["", "four", "two", "one"][i] + "-0.3") : 1)));
+});
+</script>
+</body>
+</html>

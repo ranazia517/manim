@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>24.10 Limits ofcomputation</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="106.47" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="brute-0.3">24.10</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="brute-0.3">Limits of<br>computation</div>
+    <div class="say" style="top: 330px;" data-in="brute" data-out="hard-0.3">try every rule?</div>
+    <div class="eq" style="top: 460px;" data-in="brute:two" data-out="hard-0.3"><span class='red'>2<sup>100</sup></span> rules</div>
+    <div class="say" style="top: 330px;" data-in="hard" data-out="par-0.3">find the line with the fewest mistakes</div>
+    <div class="eq" style="top: 540px;" data-in="hard:line-0.3" data-out="par-0.3"><span class='red'><span id='ms'></span></span> mistakes</div>
+    <div class="mid q" style="top: 690px;" data-in="hard:hard-0.4" data-out="par-0.3">NP-hard in general</div>
+    <div class="say" style="top: 330px;" data-in="par" data-out="noise-0.3">label: is the sum of the <span class='shade'>secret bits</span> odd?</div>
+    <div class="mid" style="top: 600px;" data-in="par:clean-0.3" data-out="noise-0.3"><span class='blue'>clean labels: easy</span></div>
+    <div class="say" style="top: 330px;" data-in="noise" data-out="slope-0.3">1 label in 10 is flipped</div>
+    <div class="say" style="top: 540px;" data-in="noise:almost-0.3" data-out="slope-0.3"><span class='red'>very, very slow</span></div>
+    <div class="say" style="top: 330px;" data-in="slope" data-out="zone-0.3">almost right looks<br>like all wrong</div>
+    <div class="say" style="top: 330px;" data-in="zone:little" data-out="ml-0.3"><span class='red'>impossible</span></div>
+    <div class="say" style="top: 430px;" data-in="zone:easy-0.3" data-out="ml-0.3"><span class='blue'>easy</span></div>
+    <div class="say" style="top: 530px;" data-in="zone:between-0.3" data-out="ml-0.3"><span class='shade'>possible, but as far as we know, too slow</span></div>
+    <div class="say" style="top: 330px;" data-in="ml" data-out="quiz-0.4">real data are not the worst case</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">20 bits, in or out</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">2<sup>20</sup> ≈ <span class='blue'>1 million</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">To have the answer is not to find it</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 25.1 Sub-Gaussian variables</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="104.97" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595", GREY = "#8b8a86", WHITE = "#fffdf7", SAND = "#e9e2d2";
+const mid = (x, y, text, cls = "", parent = "art") => add("text", { x, y, text, class: cls, "text-anchor": "middle" }, parent), sum = (a) => a.reduce((s, v) => s + v, 0), seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+// Random numbers that are the same every time.
+const uni = (i, s = 0) => { let h = (i * 374761393 + s * 668265263 + 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 15), 2246822519); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const nrm = (i, s = 0) => Math.sqrt(-2 * Math.log(uni(i, s) + 1e-12)) * Math.cos(6.283185307 * uni(i, s + 7919)), bell = (x, m = 0, s = 1) => Math.exp(-((x - m) ** 2) / 2 / s / s);
+const area = (P, f, a, b, n = 160) => { let d = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(b)} ${P.Y(0)}Z`; };
+const col = (a, b, s) => { const h = (c, i) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16); return `rgb(${[0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * clamp(s))).join(",")})`; };
+let count = 0;
+const clip = (parent, [x, y, w, h]) => { const id = "clip" + count++; add("rect", { x, y, width: w, height: h }, add("clipPath", { id }, parent)); return add("g", { "clip-path": `url(#${id})` }, parent); };
+const curve = (parent, stroke, w = 12, more = {}) => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, parent), dash = { "stroke-dasharray": "16 13" };
+const dot = (parent, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, parent), box = (parent, x, y, w, h, fill, rx = 10, more = {}) => add("rect", { x, y, width: w, height: h, fill, rx, ...more }, parent);
+const pathOf = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+// Bars for a signal that starts at 1 on the right and is multiplied by f at every layer on its way to the left.
+const chain = (parent, n, fill = RED, base = 930, top = 780) => { const w = 930 / n, bs = seq(n, (i) => { box(parent, 95 + i * w + 4, base, w - 8, 34, SAND, 6); return box(parent, 95 + i * w + 4, base, w - 8, 0, fill, 4); }); return (f, upto = n) => { const mx = Math.max(1.6, f ** n); bs.forEach((e, i) => { const k = n - i, h = Math.max(2, (top * f ** k) / mx); set(e, { y: base - 8 - h, height: h, o: clamp(upto - k + 1) }); }); }; };
+// Layers of units with lines between them.
+const net = (parent, sizes, [x, y, w, h], rad = 30, fill = BLUE) => { const at2 = sizes.map((n, l) => seq(n, (i) => [x + (w * l) / (sizes.length - 1), y + (h * (i + 0.5)) / n])), lines = sizes.slice(1).map((n, l) => seq(sizes[l], (i) => seq(n, (j) => add("line", { x1: at2[l][i][0], y1: at2[l][i][1], x2: at2[l + 1][j][0], y2: at2[l + 1][j][1], stroke: GREY, "stroke-width": 4 }, parent)))), units = at2.map((a) => a.map(([p, q]) => dot(parent, p, q, rad, fill))); return { at2, lines, units }; };
+
+const A = add("g", {}), nd = seq(600, (i) => dot(A, 118 + (i % 30) * 30.5, 90 + Math.floor(i / 30) * 47, 9, GREY)), HID = 437, sc = add("rect", { width: 46, height: 60, rx: 10, fill: "none", stroke: GOLD, "stroke-width": 9 }, A);
+const B = add("g", {}), rows = [[10, "1024 rules", "no time at all"], [30, "1 billion", "1 second"], [60, "10¹⁸", "37 years"], [100, "10³⁰", "3000 × the age of the universe"]].map(([k, a, s], i) => { const o = add("g", {}, B), y = 130 + i * 240; add("text", { x: 95, y, text: `${k} choices: ${a}` }, o); box(o, 95, y + 30, 9.3 * k, 50, i === 3 ? RED : BLUE, 8); add("text", { x: 95, y: y + 138, class: "sm " + (i === 3 ? "red" : "q"), text: s }, o); return o; });
+const C = add("g", {}), cc = clip(C, [95, 75, 930, 930]), pts = seq(44, (i) => { const k = i % 2 ? 1 : -1; return [560 + k * 120 + 175 * nrm(i, 111), 540 - k * 100 + 175 * nrm(i, 112), k]; }).map(([x, y, k]) => [Math.max(120, Math.min(1000, x)), Math.max(100, Math.min(980, y)), k]), cr = pts.map(([x, y]) => dot(C, x, y, 32, GOLD)), cl = curve(cc, INK, 13); pts.forEach(([x, y, k]) => dot(C, x, y, 19, k > 0 ? RED : BLUE)); mid(560, 1055, "gold: a mistake", "sm shade", C); add("rect", { x: 95, y: 75, width: 930, height: 930, fill: "none", stroke: RULE, "stroke-width": 5 }, C);
+const D = add("g", {}), SEC = [1, 4, 6], NB = 8, RW = 7, data = seq(RW, (r) => { const v = seq(NB, (j) => (uni(r * NB + j, 121) < 0.5 ? 1 : 0)); return { v, y: sum(SEC.map((j) => v[j])) % 2 }; }), rw = data.map(({ v, y }, r) => { const o = add("g", {}, D), cy = 130 + r * 122; v.forEach((b2, j) => { box(o, 100 + j * 88, cy, 78, 92, b2 ? TB : SAND, 8); mid(139 + j * 88, cy + 64, b2, "bare", o); }); return { o, l: mid(925, cy + 64, y ? "odd" : "even", y ? "red" : "blue", o), y }; }), rg = SEC.map((j) => box(D, 94 + j * 88, 118, 90, 860, "none", 14, { stroke: GOLD, "stroke-width": 11 })); mid(925, 90, "label", "q", D); const xm = box(D, 815, 130 + 3 * 122 - 4, 220, 100, "none", 14, { stroke: RED, "stroke-width": 9 });
+const E = add("g", {}), P = plane({ x: [0, 100], y: [0, 100], step: [25, 25], parent: E }), e1 = curve(E, BLUE, 14), e2 = curve(E, RED, 14), t1 = mid(790, P.Y(15), "clean labels", "blue", E), t2 = mid(430, P.Y(72), "noisy labels", "red", E); add("text", { x: 120, y: 60, class: "q", text: "time to solve (sketch)" }, E); mid(560, 1055, "number of bits", "sm q", E);
+const F = add("g", {}), G = plane({ x: [0, 10], y: [0, 1], step: [2, 0.25], parent: F }), land = (x) => 0.5 * (1 - Math.exp(-(((x - 7.3) / 0.07) ** 2))); curve(F, BLUE, 14, { d: G.path(land, 0, 10, 2000) }); const wd = dot(F, 0, 0, 30, RED), wl = seq(2, () => add("path", { fill: GREY }, F)); add("text", { x: 120, y: 60, class: "q", text: "error" }, F); mid(400, G.Y(0.65), "every wrong guess: 50%", "", F); const sl = mid(G.X(7.3), G.Y(0) + 50, "the secret", "red", F);
+const H = add("g", {}), zo = [[95, 260, TR, "red", "impossible"], [355, 370, TG, "shade", "too slow?"], [725, 300, TB, "blue", "easy"]].map(([x, w, c, k, s]) => { const o = add("g", {}, H); box(o, x, 300, w, 400, c, 0); mid(x + w / 2, 515, s, k, o); return o; }), ha = add("path", { d: arrow(95, 790, 1025, 790, 12), fill: INK }, H); mid(560, 880, "more data", "q", H); const hp = dot(H, 875, 640, 30, INK), hl = mid(875, 250, "real data?", "", H);
+const Z = add("g", {}), zb = seq(20, (i) => box(Z, 140 + (i % 5) * 170, 200 + Math.floor(i / 5) * 175, 150, 150, SAND, 14));
+lesson((t) => {
+  set(A, { o: show(0.1, "brute-0.3") }); const k = Math.min(HID, Math.floor(HID * 1.0 * line(0.8, at("brute") - 1.6))); set(sc, { x: 95 + (k % 30) * 30.5, y: 60 + Math.floor(k / 30) * 47 }); nd.forEach((e, i) => set(e, { fill: i === HID ? (t > at("two:answer") ? RED : GREY) : i < k ? RULE : GREY, r: i === HID && t > at("two:answer") ? 14 : 9 }));
+  set(B, { o: show("brute-0.2", "hard-0.3") }); rows.forEach((o, i) => set(o, { o: go(["brute", "brute:hundred-0.8", "brute:two", "brute:takes-0.4"][i]) }));
+  set(C, { o: show("hard-0.2", "par-0.3") }); const T = Math.max(0, t - at("hard")), a = 0.7 + 1.3 * Math.sin(T * 0.45 + 2.6), off = 150 * Math.sin(T * 0.83), nx = Math.cos(a), ny = -Math.sin(a), cx = 560 + off * nx, cy = 540 + off * ny; set(cl, { d: `M${cx - 1500 * ny} ${cy + 1500 * nx}L${cx + 1500 * ny} ${cy - 1500 * nx}` }); const wr = pts.map(([x, y, s]) => ((x - cx) * nx + (y - cy) * ny > 0 ? 1 : -1) !== s), nwr = wr.filter(Boolean).length, fl = nwr > pts.length / 2; cr.forEach((e, i) => set(e, { o: wr[i] !== fl ? 1 : 0 })); $("ms").textContent = Math.min(nwr, pts.length - nwr);
+  set(D, { o: show("par-0.2", "noise:known-0.5") }); rw.forEach(({ o, l, y }, i) => { set(o, { o: go(`par+${(i * 0.25).toFixed(2)}`) }); if (i === 3) { const f = t > at("noise:flip") ? 1 - y : y; set(l, { text: f ? "odd" : "even", class: f ? "red" : "blue" }); } }); rg.forEach((e) => set(e, { o: go("par:secret-0.3") })); set(xm, { o: go("noise:flip") });
+  set(E, { o: show("noise:known-0.3", "slope-0.3") }); set(e1, { d: P.path((x) => 14 * (x / 100) ** 3 + 1, 0, 100 * go("noise:known", 1.4)) }); set(e2, { d: P.path((x) => 2 ** (x / 9) - 1, 0, 60 * go("noise:almost-0.5", 1.6)) }); set(t1, { o: go("noise:known+0.6") }); set(t2, { o: go("noise:almost") });
+  set(F, { o: show("slope-0.2", "zone-0.3") }); const x = 3.4 + 1.5 * Math.sin(Math.max(0, t - at("slope")) * 0.8); set(wd, { cx: G.X(x), cy: G.Y(0.5) - 36 }); wl.forEach((e, i) => { const s = i ? 1 : -1; set(e, { d: arrow(G.X(x) + s * 45, G.Y(0.5) - 36, G.X(x) + s * 125, G.Y(0.5) - 36, 9) }); }); set(sl, { o: go("slope:slope-0.4") });
+  set(H, { o: show("zone-0.2", "quiz-0.4") }); set(zo[0], { o: go("zone:little-0.4") }); set(zo[2], { o: go("zone:lot-0.4") }); set(zo[1], { o: go("zone:between-0.4") }); set(hp, { o: go("ml:real-0.3") }); set(hl, { o: go("ml:real-0.3") });
+  set(Z, { o: go("quiz", 0.4) }); zb.forEach((e, i) => set(e, { fill: uni(i, 131 + Math.floor(Math.max(0, t - at("quiz")) * 2.5)) < 0.5 ? BLUE : SAND }));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>23.12 Multi-agent learning and game theory</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="90.26" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="cycle-0.3">23.12</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="cycle-0.3">Multi-agent learning and game theory</div>
+    <div class="say" style="top: 330px;" data-in="cycle:circles" data-out="mix-0.3">always one move: you lose in circles</div>
+    <div class="say" style="top: 330px;" data-in="mix:third" data-out="pris-0.3"><span class='shade'>mix</span>: one third each</div>
+    <div class="say" style="top: 450px;" data-in="nash:nash" data-out="pris-0.3"><span class='blue'>Nash equilibrium</span>: nobody gains by changing alone</div>
+    <div class="say" style="top: 330px;" data-in="pris:pays" data-out="tree-0.3">selfish always pays one more</div>
+    <div class="say" style="top: 530px;" data-in="trap:stable" data-out="tree-0.3">stable, and still bad</div>
+    <div class="say" style="top: 330px;" data-in="tree:best" data-out="mcts-0.3">you: <span class='shade'>max</span>, they: <span class='red'>min</span></div>
+    <div class="say" style="top: 330px;" data-in="mcts:promising" data-out="self-0.3">only the promising branches, a network guesses the rest</div>
+    <div class="say" style="top: 330px;" data-in="self:copy" data-out="quiz-0.4">self-play: always an equal</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">left: 3 or 8.<br>Right: 5 or 6. Where?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="say" style="top: 640px;" data-in="answer" data-out="end-0.4">left gives 3, <span class='red'>right gives 5</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Your best move depends on theirs</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 24.1 Concentration inequalities</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="88.76" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const star = (x, y, r0, p, fill = GOLD) => add("path", { d: "M" + Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? r0 * 0.45 : r0; return `${(x + q * Math.cos(a)).toFixed(1)} ${(y + q * Math.sin(a)).toFixed(1)}`; }).join("L") + "Z", fill, stroke: INK, "stroke-width": 5, "stroke-linejoin": "round" }, p);
+const robot = (p, s = 1) => { const e = grp(p), g = grp(e); ln("M0 -52V-78", INK, 8, g); add("circle", { cx: 0, cy: -84, r: 10, fill: RED }, g); box(-52, -52, 104, 96, RED, g, { rx: 22 }); for (const x of [-20, 20]) add("circle", { cx: x, cy: -10, r: 12, fill: "#f4efe4" }, g); g.setAttribute("transform", `scale(${s})`); return (x, y, o = 1) => set(e, { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, o }); };
+const world = (cols, rows, s, x0, y0, p, walls = []) => { const X = (i) => x0 + s * (i + 0.5), Y = (j) => y0 + s * (j + 0.5), cell = []; for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) cell.push(box(x0 + i * s, y0 + j * s, s, s, walls.some(([a, c]) => a === i && c === j) ? INK : "#fffdf7", p, { stroke: "#bdb5a2", "stroke-width": 4 })); return { X, Y, cell, at: (i, j) => cell[j * cols + i] }; };
+const ray = (x, y, d, L, w, p, fill = INK) => { const [a, c] = [[0, -1], [1, 0], [0, 1], [-1, 0]][d]; return add("path", { d: arrow(x, y, x + a * L, y + c * L, w), fill }, p); };
+
+const A = grp(), C3 = [[560, 260], [860, 760], [260, 760]], nm = ["rock", "paper", "scissors"]; C3.forEach(([x, y], i) => add("circle", { cx: x, cy: y, r: 128, fill: "#fffdf7", stroke: [INK, BLUE, RED][i], "stroke-width": 10 }, A)); add("path", { d: "M500 290L486 240L520 200L590 196L632 236L626 294L570 316Z", fill: "#8b887f", stroke: INK, "stroke-width": 7, "stroke-linejoin": "round" }, A); box(812, 696, 96, 124, "#fffdf7", A, { stroke: INK, "stroke-width": 7 }); for (let i = 0; i < 4; i++) ln(`M830 ${722 + i * 24}h60`, "#b9cbe0", 6, A); ln("M218 690L300 800M302 690L220 800", INK, 11, A); for (const x of [212, 308]) add("circle", { cx: x, cy: 816, r: 20, fill: "none", stroke: RED, "stroke-width": 10 }, A); C3.forEach(([x, y], i) => T(x + (i ? 0 : 150), y + (i ? 208 : 14), nm[i], "", A, i ? "middle" : "start"));
+const beats = [[1, 0], [2, 1], [0, 2]].map(([a, c]) => { const [x, y] = C3[a], [u, v] = C3[c], d0 = Math.hypot(u - x, v - y), p = (k) => [x + ((u - x) * k) / d0, y + ((v - y) * k) / d0], [m, n] = p(150), [o, q] = p(d0 - 150); return add("path", { d: arrow(m, n, o, q, 14), fill: INK }, A); }), hal = add("circle", { r: 152, fill: "none", stroke: GOLD, "stroke-width": 16 }, A), bt = T(560, 610, "beats", "q", A);
+const M = grp(), mb = [INK, BLUE, RED].map((c, i) => [box(170 + i * 290, 0, 200, 0, c, M), T(270 + i * 290, 0, "", "lg", M), T(270 + i * 290, 880, nm[i], "", M)]); base(110, 1010, 810, M); const third = ln("M110 543H1010", GOLD, 9, M, { "stroke-dasharray": "4 18" });
+const G = grp(), gx = [420, 750], gy = [330, 640], pay = [["3, 3", "0, 4"], ["4, 0", "1, 1"]], cel = gy.map((y, j) => gx.map((x, i) => { const e = box(x - 155, y - 145, 310, 290, "#fffdf7", G, { stroke: INK, "stroke-width": 6 }), a = T(x - 62, y + 28, pay[j][i][0], "xl red", G), c = T(x + 62, y + 28, pay[j][i][3], "xl blue", G); return [e, a, c]; })); ["kind", "selfish"].forEach((w, i) => { T(gx[i], 160, w, "blue", G); T(245, gy[i] + 14, w, "red", G, "end"); }); T(585, 90, "the other one", "sm blue", G); T(110, 180, "you", "sm red", G, "start"); const ring = box(0, 0, 330, 310, "none", G, { rx: 18, stroke: GOLD, "stroke-width": 15 }), par = [0, 1].map((i) => add("path", { d: arrow(gx[i] - 62, 395, gx[i] - 62, 575, 12), fill: RED }, G));
+const tree = (lv, mids, tp, w) => { const e = grp(), R0 = [560, 220], N1 = [[320, 510], [800, 510]], L2 = [[200, 800], [440, 800], [680, 800], [920, 800]], ed = [], add1 = (a, c, id) => { ed[id] = ln(`M${a}L${c}`, "#8b887f", 8, e); }; N1.forEach((c, i) => add1(R0, c, i)); L2.forEach((c, i) => add1(N1[i >> 1], c, 2 + i)); const mk = (p, c, r0, s) => { add("circle", { cx: p[0], cy: p[1], r: r0, fill: c, stroke: INK, "stroke-width": 7 }, e); return T(p[0], p[1] + 24, s, c === "#fffdf7" || c === GOLD ? "lg bare" : "lg on", e); }; const rt = mk(R0, GOLD, 74, ""), n1 = N1.map((p) => mk(p, RED, 70, "")), l2 = L2.map((p, i) => mk(p, "#fffdf7", 64, lv[i])); if (w) { T(660, 234, "you", "shade", e, "start"); T(910, 480, "they", "red", e, "start"); } return { e, ed, rt, n1, l2 }; }, Tr = tree([7, 2, 4, 9], 0, 0, 1), Hq = tree([3, 8, 5, 6], 0, 0, 1);
+const B = grp(), big = []; { const lv = [[560, 150]], lay = [lv]; let k = 0; const rr = rng(8); for (let q = 1; q < 5; q++) { const n = 3 ** q, o = []; for (let i = 0; i < n; i++) { const c = [90 + (940 * (i + 0.5)) / n, 150 + q * 180], p = lay[q - 1][Math.floor(i / 3)]; o.push(c); big.push([ln(`M${p}L${c}`, "#8b887f", q > 2 ? 4 : 6, B), q, i]); } lay.push(o); } lay.forEach((o, q) => o.forEach((c) => add("circle", { cx: c[0], cy: c[1], r: [30, 22, 15, 9, 5][q], fill: q ? "#8b887f" : GOLD }, B))); } const hot = [[1, 1], [2, 4], [3, 13], [4, 40], [2, 5], [3, 15], [4, 46], [3, 12], [4, 37], [4, 39]], hl = hot.map(([q, i]) => { const e = big.find((z) => z[1] === q && z[2] === i)[0]; return ln(e.getAttribute("d"), RED, 14 - 2 * q, B); });
+const Sf = grp(), b1 = robot(Sf, 2.3), b2 = robot(Sf, 2.3), sw = [add("path", { d: arrow(440, 480, 680, 480, 15), fill: INK }, Sf), add("path", { d: arrow(680, 580, 440, 580, 15), fill: INK }, Sf)], ls = T(560, 850, "", "lg", Sf);
+lesson((t) => {
+  set(A, { o: show(0.1, "mix-0.3") }); const cy = t < at("cycle") ? -1 : t < at("cycle:paper") ? 0 : t < at("cycle:scissors") ? 1 : t < at("cycle:circles") ? 2 : (Math.floor((t - at("cycle:circles")) / 0.8) + 0) % 3; set(hal, { cx: C3[Math.max(0, cy)][0], cy: C3[Math.max(0, cy)][1], o: cy < 0 ? 0 : 1 }); beats.forEach((e, i) => set(e, { o: go(at("rps:depends") + i * 0.25) })); set(bt, { o: go("rps:depends") });
+  set(M, { o: show("mix", "pris-0.3") }); const m = go("mix:third", 1), w = [mix(0.8, 1 / 3, m), mix(0.12, 1 / 3, m), mix(0.08, 1 / 3, m)]; mb.forEach(([e, x], i) => { set(e, { y: 810 - 800 * w[i] * 1, height: 800 * w[i] }); set(x, { y: 810 - 800 * w[i] - 26, text: m > 0.98 ? "⅓" : Math.round(100 * w[i]) + "%" }); }); set(third, { o: go("mix:nothing") });
+  set(G, { o: show("pris", "tree-0.3") }); cel.forEach((q, j) => q.forEach(([e, a, c], i) => { for (const z of [a, c]) set(z, { o: go(at("pris:selfish") + 0.2 * (2 * j + i)) }); })); par.forEach((e, i) => set(e, { o: go(at("pris:pays") + i * 0.3) })); const kd = t > at("trap:kind") && t < at("trap:stable") ? 0 : 1; set(ring, { x: gx[kd] - 165, y: gy[kd] - 155, o: go("trap:selfish") });
+  set(Tr.e, { o: show("tree", "mcts-0.3") }); const c1 = go("tree:worst"), c2 = go("tree:minimax"); Tr.n1.forEach((e, i) => set(e, { text: [2, 4][i], o: c1 })); set(Tr.rt, { text: 4, o: c2 }); [3, 4].forEach((i) => set(Tr.ed[i], { stroke: c1 > 0.5 ? RED : "#8b887f", "stroke-width": 8 + 8 * c1 })); set(Tr.ed[1], { stroke: c2 > 0.5 ? GOLD : "#8b887f", "stroke-width": 8 + 8 * c2 });
+  set(B, { o: show("mcts", "self-0.3") }); big.forEach(([e]) => set(e, { o: 1 - 0.7 * go("mcts:only") })); hl.forEach((e, i) => set(e, { o: go(at("mcts:only") + 0.12 * i) }));
+  set(Sf, { o: show("self", "quiz-0.4") }); const cp = go("self:copy", 0.9); b1(300, 540); b2(mix(300, 820, cp), 540, cp); sw.forEach((e) => set(e, { o: go("self:copy+0.8") })); const lvn = Math.max(1, Math.floor((t - at("self:always")) / 0.5) + 1); set(ls, { text: "level " + lvn + " against level " + lvn, o: go("self:always") });
+  set(Hq.e, { o: go("quiz", 0.4) }); const a1 = go("answer:three"), a2 = go("answer:five"); Hq.l2.forEach((e, i) => set(e, { o: go(["quiz:three", "quiz:eight", "quiz:five", "quiz:six"][i]) })); set(Hq.n1[0], { text: 3, o: a1 }); set(Hq.n1[1], { text: 5, o: a2 }); set(Hq.rt, { text: 5, o: a2 }); set(Hq.ed[2], { stroke: a1 > 0.5 ? RED : "#8b887f" }); set(Hq.ed[4], { stroke: a2 > 0.5 ? RED : "#8b887f" }); set(Hq.ed[1], { stroke: a2 > 0.5 ? GOLD : "#8b887f", "stroke-width": 8 + 8 * a2 });
+});
+</script>
+</body>
+</html>

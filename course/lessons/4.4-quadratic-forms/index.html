@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>4.4 Quadratic forms and positive definite matrices</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+.mx { display: inline-grid; position: relative; vertical-align: middle; gap: 0 0.42em; padding: 0 0.3em; margin: 0 0.06em; line-height: 1.08; text-align: center; }
+.mx::before, .mx::after { content: ""; position: absolute; top: 4px; bottom: -2px; width: 14px; border: 5px solid; }
+.mx::before { left: 0; border-right: 0; } .mx::after { right: 0; border-left: 0; }
+#art text.tiny { font-size: 38px; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="91.81" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="num:symmetric">4.4</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="num:symmetric"><span style='font-size:104px;display:block'>Quadratic forms and positive definite matrices</span></div>
+    <div class="eq" style="top: 300px;" data-in="num:symmetric" data-out="land-0.3"><i>S</i> = <span class='mx' style='grid-template-columns:repeat(2,auto);'><span>2</span><span>1</span><span>1</span><span>2</span></span></div>
+    <div class="mid" style="top: 540px;" data-in="num:symmetric" data-out="land-0.3"><span class='red'><i>x</i> = (2, −1)</span></div>
+    <div class="mid" style="top: 620px;" data-in="num:result" data-out="land-0.3"><span class='blue'><i>Sx</i> = (3, 0)</span></div>
+    <div class="eq" style="top: 730px;" data-in="num:six" data-out="land-0.3"><span class='red'><i>x</i></span> · <span class='blue'><i>Sx</i></span> = 6</div>
+    <div class="eq" style="top: 330px;" data-in="land:height" data-out="saddle-0.3">height = <i>x</i><sup>T</sup><i>Sx</i></div>
+    <div class="say" style="top: 480px;" data-in="cut:three" data-out="saddle-0.3"><span class='red'>eigenvalue 3: steep</span></div>
+    <div class="say" style="top: 570px;" data-in="cut:one" data-out="saddle-0.3"><span class='blue'>eigenvalue 1: gentle</span></div>
+    <div class="say" style="top: 720px;" data-in="pd:definite" data-out="saddle-0.3">positive definite</div>
+    <div class="title" style="top: 330px;" data-in="saddle:saddle" data-out="valley-0.3">saddle</div>
+    <div class="say" style="top: 500px;" data-in="saddle:negative" data-out="valley-0.3"><span class='red'>one +</span>, <span class='blue'>one −</span></div>
+    <div class="title" style="top: 330px;" data-in="valley:valley" data-out="ridge-0.3">valley</div>
+    <div class="say" style="top: 500px;" data-in="valley:flat" data-out="ridge-0.3"><span class='red'>one +</span>, one 0</div>
+    <div class="say" style="top: 620px;" data-in="valley:semidefinite" data-out="ridge-0.3">positive semidefinite</div>
+    <div class="title" style="top: 330px;" data-in="ridge:ridge" data-out="gram-0.3">ridge</div>
+    <div class="say" style="top: 500px;" data-in="ridge:ridge" data-out="gram-0.3"><span class='blue'>one −</span>, one 0</div>
+    <div class="eq" style="top: 330px;" data-in="gram:transpose" data-out="train-0.3"><i>x</i><sup>T</sup>(<i>A</i><sup>T</sup><i>A</i>)<i>x</i></div>
+    <div class="eq" style="top: 450px;" data-in="gram:squared" data-out="train-0.3">= |<i>Ax</i>|<sup>2</sup> ≥ 0</div>
+    <div class="say" style="top: 400px;" data-in="train" data-out="train:bowl-0.3">a flat point in training</div>
+    <div class="say" style="top: 400px;" data-in="train:bowl" data-out="train:saddle-0.3">bowl: arrived</div>
+    <div class="say" style="top: 400px;" data-in="train:saddle" data-out="quiz-0.4">saddle: keep rolling</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 380px;" data-in="quiz+0.3" data-out="end-0.4">eigenvalues</div>
+    <div class="eq" style="top: 480px;" data-in="quiz+1.5" data-out="end-0.4"><span class='red'>4</span> and <span class='blue'>−1</span></div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="title" style="top: 660px;" data-in="answer:saddle" data-out="end-0.4">saddle</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">The signs of the eigenvalues are the shape</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 4.5 LU, Cholesky and QR</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="90.31" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0";
+const I2 = [[1, 0], [0, 1]], mix = (A, B, s) => A.map((r, i) => r.map((v, j) => v + (B[i][j] - v) * s));
+const mm = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const ap = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+const rot = (d) => [[Math.cos(d * R), -Math.sin(d * R)], [Math.sin(d * R), Math.cos(d * R)]], diag = (a, b) => [[a, 0], [0, b]];
+const poly = (pts, end = "") => "M" + pts.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join("L") + end;
+add("path", { d: "M95 75H1025V1005H95Z" }, add("clipPath", { id: "frame" }));
+// A plane whose drawings stay inside its frame.
+const world = (r, o = {}) => {
+  const g = add("g", {}), P = plane({ x: o.x || [-r, r], y: o.y || [-r, r], parent: g }), c = add("g", { "clip-path": "url(#frame)" }, g);
+  return { g, c, X: P.X, Y: P.Y, path: P.path, to: (v) => [P.X(v[0]), P.Y(v[1])] };
+};
+// The grid after a matrix has moved it.
+const warp = (W, col = BLUE, n = 9) => {
+  const e = add("path", { fill: "none", stroke: col, "stroke-width": 3.5, "stroke-opacity": 0.45 }, W.c);
+  return (M, o = 1) => { let d = ""; for (let i = -n; i <= n; i++) d += poly([[i, -n], [i, n]].map((v) => W.to(ap(M, v)))) + poly([[-n, i], [n, i]].map((v) => W.to(ap(M, v)))); set(e, { d, o, "stroke-width": 3.5 + 9 * Math.max(0, 1 - Math.abs(M[0][0] * M[1][1] - M[0][1] * M[1][0]) / 0.06) }); };
+};
+const vec = (W, col, w = 13) => { const e = add("path", { fill: col }, W.c); return (v, o = 1, from = [0, 0]) => set(e, { d: arrow(...W.to(from), ...W.to(v), w), o }); };
+const ray = (W, col, w = 5) => { const e = add("line", { stroke: col, "stroke-width": w, "stroke-dasharray": "4 15", "stroke-linecap": "round" }, W.c); return ([x, y], o = 1) => { const k = 20 / Math.hypot(x, y), a = W.to([-x * k, -y * k]), b = W.to([x * k, y * k]); set(e, { x1: a[0], y1: a[1], x2: b[0], y2: b[1], o }); }; };
+// A circle after a matrix has moved it.
+const loop = (W, col, w = 9, fill = "none") => { const e = add("path", { fill, "fill-opacity": 0.13, stroke: col, "stroke-width": w, "stroke-linejoin": "round" }, W.c); return (M, o = 1, r = 1) => set(e, { d: poly(Array.from({ length: 97 }, (_, i) => W.to(ap(M, [r * Math.cos(i * 3.75 * R), r * Math.sin(i * 3.75 * R)]))), "Z"), o }); };
+const word = (g, cls = "", anchor = "middle") => { const e = add("text", { class: cls, "text-anchor": anchor }, g); return (x, y, text, o = 1) => set(e, { x, y, text, o }); };
+// A matrix of numbers in brackets: x, y is its top left corner, s the size of a cell.
+const mat = (g, x, y, s, rows, cls = "lg", w = s) => {
+  const n = rows.length, m = rows[0].length, box = add("g", {}, g);
+  add("path", { d: `M${x + 22} ${y}H${x}V${y + n * s}H${x + 22}M${x + m * w - 22} ${y}H${x + m * w}V${y + n * s}H${x + m * w - 22}`, fill: "none", stroke: INK, "stroke-width": 6 }, box);
+  return { box, t: rows.map((r, i) => r.map((v, j) => add("text", { x: x + (j + 0.5) * w, y: y + (i + 0.5) * s + 27, "text-anchor": "middle", class: cls, text: v }, box))) };
+};
+// Filled tiles, with a number in each if given.
+const tiles = (g, x, y, s, rows, fill, cls = "on") => rows.map((r, i) => r.map((v, j) => {
+  const c = add("g", {}, g), e = add("rect", { x: x + j * s + 3, y: y + i * s + 3, width: s - 6, height: s - 6, rx: Math.min(8, s / 8), fill: typeof fill === "function" ? fill(v, i, j) : fill }, c);
+  return { c, e, t: add("text", { x: x + (j + 0.5) * s, y: y + (i + 0.5) * s + 18, "text-anchor": "middle", class: v === 0 ? cls.replace("on", "bare q") : cls, text: v }, c) };
+}));
+// The sign for a Kronecker product.
+const ox = (g, x, y, r = 34) => add("path", { d: `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0M${x - r / 2} ${y - r / 2}l${r} ${r}M${x + r / 2} ${y - r / 2}l${-r} ${r}`, fill: "none", stroke: INK, "stroke-width": 6 }, g);
+const block = (g, x, y, w, h, col, text = "", cls = "lg on") => { const b = add("g", {}, g); add("rect", { x, y, width: w, height: h, rx: 6, fill: col }, b); if (text) add("text", { x: x + w / 2, y: y + h / 2 + 26, "text-anchor": "middle", class: cls, "font-style": "italic", text }, b); return b; };
+// Random dots that are the same every time.
+const dice = (n, seed = 7) => { let s = seed; const u = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) u(); return Array.from({ length: n }, () => { const a = Math.sqrt(-2 * Math.log(u())), b = 2 * Math.PI * u(); return [a * Math.cos(b), a * Math.sin(b)]; }); };
+
+const W = world(4), x = vec(W, RED, 15), sx = vec(W, BLUE, 15), nx = word(W.g, "red"), ns = word(W.g, "blue");
+// A landscape over a disc: height l1 p² + l2 q² along the two eigenvectors.
+const G = add("g", {}), RN = 9, AN = 40, quads = Array.from({ length: RN * AN }, () => add("polygon", { "stroke-width": 2, "stroke-linejoin": "round" }, G));
+const s1 = add("path", { fill: "none", stroke: RED, "stroke-width": 12, "stroke-linecap": "round" }, G), s2 = add("path", { fill: "none", stroke: BLUE, "stroke-width": 12, "stroke-linecap": "round" }, G), ball = add("circle", { r: 26, fill: INK }, G);
+const shade = (h) => { const c = h >= 0 ? [200, 56, 26] : [31, 95, 168], a = 0.16 + 0.62 * Math.min(1, Math.abs(h) / 1.05), p = [244, 239, 228]; return `rgb(${c.map((v, i) => Math.round(p[i] + (v - p[i]) * a)).join()})`; };
+const flat = add("path", { fill: "none", stroke: INK, "stroke-width": 5, "stroke-dasharray": "4 16", "stroke-linecap": "round" }, G); G.insertBefore(flat, G.firstChild);
+lesson((t) => {
+  set(W.g, { o: show(0.2, "land-0.2") });
+  const a = go("num:push", 1.2); x([2, -1], go(0.6)); sx([2 + a, -1 + a], go("num:push", 0.3)); nx(W.X(1.7), W.Y(-1.35), "x", go(0.8)); ns(W.X(3.3), W.Y(0.35), "Sx", go("num:push+1"));
+  set(G, { o: go("land-0.1", 0.5) });
+  const q = t > at("quiz-0.5");
+  const l1 = q ? track(0, ["answer", 1.4, 4]) : track(0, ["land:height", 1.8, 3], ["ridge", 1.5, -3], ["gram", 1.3, 3]);
+  const l2 = q ? track(0, ["answer", 1.4, -1]) : track(0, ["land:height", 1.8, 1], ["saddle:negative", 1.4, -1.6], ["valley:zero", 1.3, 0], ["gram", 1.3, 1], ["train:saddle-0.3", 1, -1.6]);
+  // Look from above at first, then from the side.
+  const az = (-37 + 9 * (t - at("land")) * 0.55) * R, el = track(62, ["land:height", 1.8, 24]) * R, K = 400, bow = q ? 0 : track(0, ["land:height", 1.8, 1], ["saddle:negative", 1.4, 0], ["gram", 1.3, 1], ["train:saddle-0.3", 1, 0]), Z = (q ? 0.27 : 0.36) + 0.36 * bow, sp = 1 - 0.4 * bow, sq = 1 + 0.04 * bow, base = 560 + (l1 > 0 ? 150 : -110) * Math.min(1, Math.abs(l1) / 3) * (l2 < -0.2 ? 0.35 : 1);
+  const put = (p0, r0) => { const p = p0 * sp, r = r0 * sq, h = (l1 * p * p + l2 * r * r) * Z, X = p * Math.cos(az) - r * Math.sin(az), Y = p * Math.sin(az) + r * Math.cos(az); return [560 + K * X, base + K * (Y * Math.sin(el) - h * Math.cos(el)), Y * Math.cos(el) + h * Math.sin(el), h]; };
+  const N = []; for (let i = 0; i <= RN; i++) for (let j = 0; j < AN; j++) { const r = i / RN, b = (j / AN) * 2 * Math.PI; N.push(put(r * Math.cos(b), r * Math.sin(b))); }
+  const list = []; for (let i = 0; i < RN; i++) for (let j = 0; j < AN; j++) { const c = [N[i * AN + j], N[i * AN + ((j + 1) % AN)], N[(i + 1) * AN + ((j + 1) % AN)], N[(i + 1) * AN + j]]; list.push([c.reduce((s, v) => s + v[2], 0) / 4, c]); }
+  if (t > at("land-0.2")) list.sort((m, n) => m[0] - n[0]).forEach(([, c], i) => { const h = c.reduce((s, v) => s + v[3], 0) / 4, f = shade(h); set(quads[i], { points: c.map((v) => `${v[0].toFixed(1)},${v[1].toFixed(1)}`).join(" "), fill: f, stroke: "#f4efe4" }); });
+  { const n = 72, f = Array.from({ length: n }, (_, i) => { const p = sp * Math.cos(i * 5 * R), r = sq * Math.sin(i * 5 * R); return [560 + K * (p * Math.cos(az) - r * Math.sin(az)), base + K * (p * Math.sin(az) + r * Math.cos(az)) * Math.sin(el)]; }); set(flat, { d: poly(f, "Z"), o: 0.5 }); }
+  const cut = (f, m, w, e) => { const n = 40, k = go(m, 1.2); set(e, { d: k > 0.01 ? poly(Array.from({ length: n + 1 }, (_, i) => f((2 * i / n - 1) * k)).map((v) => [v[0], v[1]])) : "", o: w }); };
+  const os = q ? go("answer") : show("cut:slice", "gram-0.3") ; cut((v) => put(v, 0), q ? "answer" : "cut:slice", os, s1); cut((v) => put(0, v), q ? "answer" : "cut:eigenvectors", os, s2);
+  // The rolling ball.
+  const inBowl = t < at("train:saddle-0.4"), tb = t - at("train:bowl-0.4"), bp = inBowl ? 0 : 0, br = inBowl ? 0.85 * Math.exp(-Math.max(0, tb) * 1.5) * Math.cos(Math.max(0, tb) * 3.2) : 0.97 * go("train:nudge", 2.2), c = put(bp, br);
+  set(ball, { cx: c[0], cy: c[1] - 24, o: show("train:flat", "quiz-0.5") });
+});
+</script>
+</body>
+</html>

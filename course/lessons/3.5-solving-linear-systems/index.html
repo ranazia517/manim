@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>3.5 Solving linear systems</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>.mat { display: inline-grid; gap: 0 0.42em; padding: 0.04em 0.24em; border: solid; border-width: 0 5px; border-radius: 16px; vertical-align: middle; text-align: center; line-height: 1.12; }
+.on2 { color: var(--gold-ink); }</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="99.1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="lines-0.3">3.5</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="lines-0.3">Solving linear systems</div>
+    <div class="eq" style="top: 320px;" data-in="lines:line" data-out="matrix-0.3"><span class='red'><i>x</i> + <i>y</i> = 5</span></div>
+    <div class="eq" style="top: 430px;" data-in="lines:line+0.4" data-out="matrix-0.3"><span class='blue'>3<i>x</i> + <i>y</i> = 9</span></div>
+    <div class="mid q" style="top: 590px;" data-in="lines:pair" data-out="matrix-0.3"><i>x</i>: price of a coffee</div>
+    <div class="mid q" style="top: 665px;" data-in="lines:pair" data-out="matrix-0.3"><i>y</i>: price of a cake</div>
+    <div class="eq" style="top: 300px; font-size:110px" data-in="matrix:numbers" data-out="stairs-0.3"><span class='mat' style='grid-template-columns: repeat(3, auto)'><span id=c00>1</span><span id=c01>1</span><span id=c02 style="border-left:3px solid var(--quiet);padding-left:0.36em">5</span><span id=c10>3</span><span id=c11>1</span><span id=c12 style="border-left:3px solid var(--quiet);padding-left:0.36em">9</span></span></div>
+    <div class="mid" style="top: 600px;" data-in="trick:subtract" data-out="back-0.2">row 2 − <span id='k'>0</span> × row 1</div>
+    <div class="eq" style="top: 700px;" data-in="elim:cake" data-out="stairs-0.3"><span class='blue'>cake = 3</span></div>
+    <div class="eq" style="top: 810px;" data-in="back:coffee" data-out="stairs-0.3"><span class='red'>coffee = 2</span></div>
+    <div class="mid q" style="top: 330px;" data-in="stairs" data-out="ech-0.3"><i>x</i> + <i>y</i> + <i>z</i> = 6</div>
+    <div class="mid q" style="top: 405px;" data-in="stairs" data-out="ech-0.3"><i>x</i> + 2<i>y</i> + 3<i>z</i> = 14</div>
+    <div class="mid q" style="top: 480px;" data-in="stairs" data-out="ech-0.3">2<i>x</i> + 3<i>y</i> + <i>z</i> = 11</div>
+    <div class="say" style="top: 300px;" data-in="ech:row" data-out="none-0.3">row echelon form</div>
+    <div class="eq" style="top: 430px;" data-in="ech:three" data-out="none-0.3"><i>z</i> = 3</div>
+    <div class="eq" style="top: 540px;" data-in="ech:two" data-out="none-0.3"><i>y</i> = 2</div>
+    <div class="eq" style="top: 650px;" data-in="ech:one" data-out="none-0.3"><i>x</i> = 1</div>
+    <div class="eq" style="top: 330px;" data-in="none:parallel" data-out="three-0.3"><span class='red'><i>x</i> + <i>y</i> = 5</span></div>
+    <div class="eq" style="top: 440px;" data-in="none:parallel" data-out="many-0.3"><span class='blue'><i>x</i> + <i>y</i> = 3</span></div>
+    <div class="say" style="top: 600px;" data-in="none:no" data-out="many-0.3">no answer</div>
+    <div class="eq" style="top: 440px;" data-in="many" data-out="three-0.3"><span class='blue'>2<i>x</i> + 2<i>y</i> = 10</span></div>
+    <div class="say" style="top: 600px;" data-in="many:every" data-out="three-0.3">every point works</div>
+    <div class="say" style="top: 340px;" data-in="three:no" data-out="quiz-0.4">no answer</div>
+    <div class="say" style="top: 450px;" data-in="three:one" data-out="quiz-0.4">one answer</div>
+    <div class="say" style="top: 560px;" data-in="three:infinitely" data-out="quiz-0.4">infinitely many</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 378px;" data-in="quiz+0.3" data-out="end-0.4"><span class='red' style='font-size:84px'><i>x</i> + <i>y</i> = 4</span></div>
+    <div class="eq" style="top: 470px;" data-in="quiz+1.5" data-out="end-0.4"><span class='blue' style='font-size:84px'><i>x</i> − <i>y</i> = 2</span></div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 630px;" data-in="answer:x" data-out="end-0.4"><i>x</i> = 3, <i>y</i> = 1</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Elimination turns the lines, never the answer</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 3.6 Determinant</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="97.60" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595";
+const I2 = [[1, 0], [0, 1]], rot = (a) => [[Math.cos(a * R), -Math.sin(a * R)], [Math.sin(a * R), Math.cos(a * R)]];
+const mul = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const ap = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+const mix = (A, B, s) => A.map((r, i) => r.map((v, j) => v + (B[i][j] - v) * s));
+// A matrix that goes from one keyframe to the next: [moment, seconds, matrix or function of 0..1].
+const seq = (first, ...keys) => keys.reduce((M, [ref, d, to]) => { const s = go(ref, d); return s <= 0 ? M : typeof to === "function" ? to(s) : mix(M, to, s); }, first);
+let count = 0;
+// A plane with a second grid on top that can be moved.
+const space = (parent = "art", x = [-5, 5], y = [-5, 5], box = [95, 75, 930, 930]) => {
+  const g = add("g", {}, parent), P = plane({ x, y, box, parent: g }), id = "clip" + count++, K = 14;
+  add("rect", { x: box[0], y: box[1], width: box[2], height: box[3] }, add("clipPath", { id }, g));
+  const inside = add("g", { "clip-path": `url(#${id})` }, g), grid = add("path", { fill: "none", stroke: "#7f97b5", "stroke-width": 3 }, inside);
+  const pt = ([a, b]) => `${P.X(a).toFixed(1)} ${P.Y(b).toFixed(1)}`;
+  return {
+    g, P, inside, pt,
+    grid: (M, o = 1) => { let d = ""; for (let k = -K; k <= K; k++) d += `M${pt(ap(M, [k, -K]))}L${pt(ap(M, [k, K]))}M${pt(ap(M, [-K, k]))}L${pt(ap(M, [K, k]))}`; set(grid, { d, o }); },
+    warp: (f, o = 1) => { let d = ""; for (let k = -8; k <= 8; k++) for (const flip of [0, 1]) for (let s = -8; s <= 8; s += 0.25) d += (s === -8 ? "M" : "L") + pt(flip ? f(s, k) : f(k, s)); set(grid, { d, o }); },
+    vec: (fill, w = 14) => { const e = add("path", { fill }, g); return ([a, b], [c, e2] = [0, 0], o = 1) => set(e, { d: arrow(P.X(c), P.Y(e2), P.X(a), P.Y(b), w), o }); },
+    dot: (fill, r = 17) => { const e = add("circle", { fill, r }, g); return ([a, b], o = 1) => set(e, { cx: P.X(a), cy: P.Y(b), o }); },
+    poly: (fill, op = 0.45, stroke = "none") => { const e = add("path", { fill, "fill-opacity": op, stroke, "stroke-width": 5, "stroke-linejoin": "round" }, inside); return (pts, o = 1) => set(e, { d: "M" + pts.map(pt).join("L") + "Z", o }); },
+    seg: (stroke, w = 8, dash) => { const e = add("line", { stroke, "stroke-width": w, "stroke-linecap": "round", ...(dash ? { "stroke-dasharray": dash } : {}) }, inside); return ([a, b], [c, d], o = 1) => set(e, { x1: P.X(a), y1: P.Y(b), x2: P.X(c), y2: P.Y(d), o }); },
+    label: (text, cls = "", anchor = "middle") => { const e = add("text", { text, class: cls, "text-anchor": anchor }, g); return ([a, b], dx = 0, dy = 0, o = 1) => set(e, { x: P.X(a) + dx, y: P.Y(b) + dy, o }); },
+  };
+};
+// A table of square cells.
+const tab = (parent, x, y, w, vals, cls = "lg") => {
+  const g = add("g", {}, parent), s = w + 8;
+  const cells = vals.map((r, i) => r.map((v, j) => ({ v, r: add("rect", { x: x + j * s, y: y + i * s, width: w, height: w, rx: 8, fill: PAPER, stroke: RULE, "stroke-width": 4 }, g), t: add("text", { x: x + j * s + w / 2, y: y + i * s + w / 2 + (cls === "lg" ? 27 : 16), "text-anchor": "middle", class: cls + " bare", text: typeof v === "number" ? fix(v) : v }, g) })));
+  return { g, cells, tint: (f) => cells.forEach((r, i) => r.forEach((c, j) => c.r.setAttribute("fill", f(i, j) || PAPER))), show: (f) => cells.forEach((r, i) => r.forEach((c, j) => set(c.t, { o: f(i, j) }))) };
+};
+const F = [[0.4, 0.3], [0.8, 0.3], [0.8, 1], [1.3, 1], [1.3, 1.35], [0.8, 1.35], [0.8, 1.75], [1.5, 1.75], [1.5, 2.1], [0.4, 2.1]], UNIT = [[0, 0], [1, 0], [1, 1], [0, 1]];
+
+const S = space("art", [-1, 6], [-1, 6]), P = S.P; S.grid(I2, 0);
+for (const v of [1, 2, 3, 4, 5]) { add("text", { x: P.X(v), y: P.Y(0) + 56, "text-anchor": "middle", class: "sm q", text: v }, S.g); add("text", { x: P.X(0) - 22, y: P.Y(v) + 15, "text-anchor": "end", class: "sm q", text: v }, S.g); }
+const nm = [add("text", { x: 1010, y: P.Y(0) - 22, "text-anchor": "end", class: "q", text: "coffee" }, S.g), add("text", { x: P.X(0) + 20, y: 122, class: "q", text: "cake" }, S.g)];
+const e2 = S.seg(BLUE, 11), e1 = S.seg(RED, 11), dot = S.dot(GOLD, 23);
+// The line a x + b y = c, drawn from one side of the box to the other.
+const draw = (e, a, b, c, o) => { const n = a * a + b * b, x = (a * c) / n, y = (b * c) / n, k = 12 / Math.sqrt(n); e([x - b * k, y + a * k], [x + b * k, y - a * k], o); };
+const T = tab("art", 145, 250, 190, [[1, 1, 1, 6], [1, 2, 3, 14], [2, 3, 1, 11]]), states = [[[1, 1, 1, 6], [1, 2, 3, 14], [2, 3, 1, 11]], [[1, 1, 1, 6], [0, 1, 2, 8], [0, 1, -1, -1]], [[1, 1, 1, 6], [0, 1, 2, 8], [0, 0, -3, -9]]];
+["x", "y", "z", "total"].forEach((n, j) => add("text", { x: 240 + j * 198, y: 215, "text-anchor": "middle", class: "q", "font-style": j < 3 ? "italic" : "normal", text: n }, T.g));
+const stair = add("path", { d: "M141 445H339V643H537V841H735", fill: "none", stroke: GOLD, "stroke-width": 12, "stroke-linejoin": "round", "stroke-linecap": "round" }, T.g);
+const coins = add("g", {}), pic = (y, cups, cakes, total, m) => { const g = add("g", { "data-in": m }, coins); let x = 150; for (let i = 0; i < cups; i++, x += 150) { add("path", { d: `M${x} ${y}h84v60a30 30 0 0 1 -30 30h-24a30 30 0 0 1 -30 -30z`, fill: RED }, g); add("path", { d: `M${x + 84} ${y + 14}a22 22 0 0 1 0 44`, fill: "none", stroke: RED, "stroke-width": 11 }, g); } for (let i = 0; i < cakes; i++, x += 150) { add("path", { d: `M${x} ${y + 90}V${y + 40}L${x + 100} ${y}V${y + 90}Z`, fill: BLUE }, g); add("path", { d: `M${x} ${y + 62}H${x + 100}`, stroke: PAPER, "stroke-width": 9 }, g); } add("text", { x: 1000, y: y + 76, "text-anchor": "end", class: "lg", text: total }, g); };
+pic(350, 1, 1, "= $5", "menu"); pic(610, 3, 1, "= $9", "menu:three");
+lesson((t) => {
+  set(coins, { o: 1 - go("lines-0.4", 0.4) });
+  const tb = show("stairs", "none-0.4"); set(S.g, { o: go("lines-0.2", 0.4) * (1 - tb) }); set(T.g, { o: tb }); nm.forEach((e) => set(e, { o: 1 - go("quiz-0.4") }));
+  // Row 2 minus k times row 1.
+  const k = track(0, ["trick:subtract", 1, 1], ["trick:again", 1, 2], ["trick:turns", 1.4, 0.4], ["trick:crossing", 1.6, 2.6], ["trick.end+0.2", 0.7, 0], ["elim:three", 1.8, 3]), b = go("back:row", 1.4), late = t > at("none-0.4");
+  if (!late) { draw(e1, 1, 1 - b, 5 - 3 * b, go("lines:line")); draw(e2, 3 - k, 1 - k, 9 - 5 * k, go("lines:line+0.4")); dot([2, 3], go("cross:cross")); }
+  else if (t < at("quiz-0.4")) {
+    const s = track(3, ["many", 1.2, 5], ["three", 0.8, 3], ["three:infinitely-0.1", 0.8, 5]), m = show("three:one-0.2", "three:infinitely-0.2", 0.8);
+    draw(e1, 1, 1, 5, 1); draw(e2, 1 + 2 * m, 1, s + (9 - s) * m, 1); dot([2, 3], m);
+  } else { const q = go("quiz-0.4", 0.4); draw(e1, 1, 1, 4, q); draw(e2, 1, -1, 2, q); dot([3, 1], go("answer:x")); }
+  const n = t >= at("elim:three") ? Math.round(k) : t >= at("trick:again") && t < at("trick:turns") ? Math.min(2, Math.round(k)) : null, shown = n === null ? (t < at("trick:again") ? Math.round(k) : k) : n;
+  const bb = t >= at("back:row") + 0.7, num = (v) => (Math.abs(v - Math.round(v)) < 0.02 ? fix(Math.round(v)) : fix(v, 1).replace(".0", ""));
+  [3 - shown, 1 - shown, 9 - 5 * shown].forEach((v, j) => { $("c1" + j).textContent = bb ? [0, 1, 3][j] : num(v); }); [1, bb ? 0 : 1, bb ? 2 : 5].forEach((v, j) => { $("c0" + j).textContent = v; }); $("k").textContent = num(shown);
+  const st = t >= at("stairs:next") + 0.5 ? 2 : t >= at("stairs:first") + 0.3 ? 1 : 0, ec = t >= at("ech:zeros"), wk = t >= at("stairs:clear") && !ec ? (t >= at("stairs:then") ? 1 : 0) : -1;
+  T.cells.forEach((r, i) => r.forEach((c, j) => { c.t.textContent = fix(states[st][i][j]); })); T.tint((i, j) => (ec ? (i > j ? TG : 0) : wk === j && i === j ? TR : wk === j && i > j ? TB : 0)); set(stair, { o: go("ech:staircase") });
+});
+</script>
+</body>
+</html>

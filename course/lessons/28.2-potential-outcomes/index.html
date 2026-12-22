@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>28.2 Potential outcomes and estimating effects</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="90.38" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="miss-0.3">28.2</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="miss-0.3"><span style='font-size:112px'>Potential outcomes and estimating effects</span></div>
+    <div class="say" style="top: 330px;" data-in="miss:two" data-out="ate-0.3">two outcomes, only one is ever seen</div>
+    <div class="eq" style="top: 330px; font-size: 70px" data-in="ate:average" data-out="bias-0.3">average of Y(1) − Y(0)</div>
+    <div class="say" style="top: 330px;" data-in="bias:sick" data-out="coin-0.3">who took it is not by chance</div>
+    <div class="say" style="top: 330px;" data-in="coin:chance" data-out="prop-0.3">chance makes both groups alike</div>
+    <div class="say" style="top: 330px;" data-in="prop:likely" data-out="hidden-0.3">propensity: how likely to take it</div>
+    <div class="eq" style="top: 520px;" data-in="weight:chance" data-out="hidden-0.3">weight = 1 / p</div>
+    <div class="eq" style="top: 640px;" data-in="weight:four" data-out="hidden-0.3">1 / ¼ = <span class='red'>4</span></div>
+    <div class="say" style="top: 330px;" data-in="hidden:measured" data-out="quiz-0.4">measure everything that matters</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">by coin: 6 days with,<br>10 days without. Effect?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">6 − 10 = <span class='red'>−4 days</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">You see one world. The math estimates the other</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 28.3 Instruments and causal discovery</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="88.88" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const node = (x, y, s, c, p, w = 240) => { const e = grp(p); box(x - w / 2, y - 56, w, 112, c, e, { rx: 56 }); const q = T(x, y + 16, s, c === GOLD ? "" : "on", e); if (c === GOLD) q.style.stroke = "none"; return e; };
+const link = (x1, y1, x2, y2, p, c = INK, w = 14) => add("path", { d: arrow(x1, y1, x2, y2, w), fill: c }, p);
+const cut = (x, y, p, s = 44) => ln(`M${x - s} ${y - s}L${x + s} ${y + s}M${x + s} ${y - s}L${x - s} ${y + s}`, RED, 17, p);
+const man = (x, y, c, p, s = 1) => { const e = grp(p), f = [add("circle", { cx: 0, cy: -46, r: 25, fill: c }, e), add("path", { d: "M-40 52V22A40 40 0 0 1 40 22V52Z", fill: c }, e)]; e.setAttribute("transform", `translate(${x} ${y}) scale(${s})`); return { e, put: (u, v, o = 1) => set(e, { transform: `translate(${u.toFixed(1)} ${v.toFixed(1)}) scale(${s})`, o }), paint: (k) => f.forEach((q) => set(q, { fill: k })) }; };
+
+const A = grp(); const w1 = grp(A), w2 = grp(A); ln("M210 540C350 540 380 300 520 300", RED, 13, w1); ln("M210 540C350 540 380 780 520 780", BLUE, 13, w2, { "stroke-dasharray": "4 24" }); man(150, 540, INK, A, 1.5); const cap = (x, y, p, no) => { box(x - 62, y - 28, 124, 56, "#fffdf7", p, { rx: 28, stroke: INK, "stroke-width": 7 }); add("path", { d: `M${x} ${y - 28}H${x - 34}A28 28 0 0 0 ${x - 34} ${y + 28}H${x}Z`, fill: RED }, p); if (no) ln(`M${x - 60} ${y + 48}L${x + 60} ${y - 48}`, INK, 12, p); }; cap(600, 300, w1); cap(600, 780, w2, 1); link(690, 300, 790, 300, w1); link(690, 780, 790, 780, w2); man(870, 300, RED, w1, 1.5); T(870, 440, "well", "red", w1); const w2m = man(870, 780, BLUE, w2, 1.5); T(985, 810, "?", "xl", w2); T(870, 920, "we never see it", "q", w2);
+const B = grp(), Y1 = [4, 6, 3, 8, 5, 4], Y0 = [7, 8, 6, 11, 9, 7], sees = [1, 0, 1, 1, 0, 0], rows = Y1.map((v, i) => { const y = 250 + i * 104, m = man(180, y, sees[i] ? RED : BLUE, B, 0.72); ln(`M110 ${y + 54}H1000`, "#d9d1c0", 5, B); return [T(480, y + 18, v, sees[i] ? "lg" : "lg q", B), T(810, y + 18, Y0[i], sees[i] ? "lg q" : "lg", B), T(480, y + 18, "?", "lg q", B), T(810, y + 18, "?", "lg q", B)]; }); T(480, 140, "with", "red", B); T(810, 140, "without", "blue", B); const av = [T(180, 910, "average", "", B), T(480, 916, "5", "xl red", B), T(810, 916, "8", "xl blue", B)];
+const D = grp(), rr = rng(3), ppl = Array.from({ length: 20 }, (_, i) => { const sick = i < 10; return [man(0, 0, sick ? RED : "#7fa3cc", D, 0.72), sick]; }), hb = [box(100, 200, 440, 640, "none", D, { rx: 24, stroke: INK, "stroke-width": 7 }), box(580, 200, 440, 640, "none", D, { rx: 24, stroke: INK, "stroke-width": 7 })]; T(320, 160, "pill", "lg", D); T(800, 160, "no pill", "lg", D); const sk = [T(320, 910, "mostly sick", "red", D), T(800, 910, "mostly fine", "blue", D)]; const spot = (k) => (n) => [160 + (k ? 480 : 0) + (n % 4) * 107, 285 + Math.floor(n / 4) * 170], bad = [], good = []; { let a = 0, c = 0; ppl.forEach(([, s], i) => bad.push((s ? i < 8 : i >= 18) ? spot(0)(a++) : spot(1)(c++))); a = c = 0; ppl.forEach((q, i) => good.push(i % 2 ? spot(0)(a++) : spot(1)(c++))); }
+const E = grp(), pr = [0.25, 0.8, 0.5, 0.25, 0.65].map((v, i) => { const y = 200 + i * 165; const m = man(170, y, i ? "#7fa3cc" : RED, E, 0.95); box(270, y - 34, 520, 68, "#e4ddcc", E, { rx: 12 }); const e = box(270, y - 34, 0, 68, i ? BLUE : RED, E, { rx: 12 }), n = T(820, y + 18, ["¼", "0.8", "½", "¼", "0.65"][i], "lg", E, "start"); return [e, n, v]; });
+const W = grp(), big = man(250, 540, RED, W, 1.7), sm = [0, 1, 2, 3].map((i) => man(700 + (i % 2) * 190, 420 + (i >> 1) * 240, i ? "#e39a87" : RED, W, 1.25)), wl = link(390, 540, 560, 540, W); T(250, 740, "p = ¼", "lg", W); const wt = T(795, 830, "counts as 4", "lg red", W);
+const F = grp(); node(270, 760, "pill", RED, F); node(850, 760, "health", BLUE, F); node(560, 280, "?", "#8b887f", F); link(400, 760, 720, 760, F); link(500, 350, 330, 690, F, "#8b887f"); link(620, 350, 790, 690, F, "#8b887f");
+const H = grp(); base(110, 1010, 850, H); const q1 = box(240, 850 - 360, 210, 360, RED, H), q2 = box(660, 850 - 600, 210, 600, BLUE, H), qt = [T(345, 455, "6", "lg", H), T(765, 215, "10", "lg", H)]; T(345, 930, "with", "", H); T(765, 930, "without", "", H); const qa = grp(H); ln("M240 250H640", INK, 6, qa, { "stroke-dasharray": "4 18" }); link(560, 262, 560, 480, qa, RED, 20); T(530, 380, "−4", "lg red", qa, "end");
+lesson((t) => {
+  set(A, { o: show(0.1, "miss-0.3") }); set(w1, { o: go("two:took") }); set(w2, { o: go("two:other") });
+  set(B, { o: show("miss", "bias-0.3") }); const rv = go("ate:average", 0.8); rows.forEach(([a, c, x, y], i) => { const s = go(at("miss:every") + i * 0.12), m = go("miss:missing") * (1 - rv) + (t < at("miss:missing") ? 0 : 0); set(a, { o: s * (sees[i] ? 1 : 1 - go("miss:only")) }); set(c, { o: s * (sees[i] ? 1 - go("miss:only") : 1) }); set(x, { o: sees[i] ? 0 : go("miss:only") }); set(y, { o: sees[i] ? go("miss:only") : 0 }); }); av.forEach((e, i) => set(e, { o: go(["ate:average", "ate:with", "ate:without"][i]) }));
+  set(D, { o: show("bias", "prop-0.3") }); const mvx = go("coin:coin", 1.4); sk.forEach((e) => set(e, { o: 1 - mvx })); ppl.forEach(([m], i) => { const [x, y] = [mix(bad[i][0], good[i][0], mvx), mix(bad[i][1], good[i][1], mvx)]; m.put(x, y); });
+  set(E, { o: show("prop", "weight-0.3") }); pr.forEach(([e, n, v], i) => { const k = go(at("prop:likely") + i * 0.12, 0.7); set(e, { width: 520 * v * k }); set(n, { o: k }); }); set(W, { o: show("weight", "hidden-0.3") }); sm.forEach((m, i) => m.put(700 + (i % 2) * 190, 420 + (i >> 1) * 240, go(at("weight:stands") + i * 0.25))); set(wl, { o: go("weight:stands") }); set(wt, { o: go("weight:count") });
+  set(F, { o: show("hidden", "quiz-0.4") }); set(H, { o: go("quiz", 0.4) }); set(q1, { o: go("quiz:six") }); set(qt[0], { o: go("quiz:six") }); set(q2, { o: go("quiz:ten") }); set(qt[1], { o: go("quiz:ten") }); set(qa, { o: go("answer") });
+});
+</script>
+</body>
+</html>

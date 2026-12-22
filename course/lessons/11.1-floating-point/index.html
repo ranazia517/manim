@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>11.1 Floating point</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+.mx { display: inline-grid; position: relative; vertical-align: middle; gap: 0 0.42em; padding: 0 0.3em; margin: 0 0.06em; line-height: 1.08; text-align: center; }
+.mx::before, .mx::after { content: ""; position: absolute; top: 4px; bottom: -2px; width: 14px; border: 5px solid; }
+.mx::before { left: 0; border-right: 0; } .mx::after { right: 0; border-left: 0; }
+#art text.tiny { font-size: 38px; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="106.34" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="why-0.3">11.1</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="why-0.3">Floating point</div>
+    <div class="say" style="top: 330px;" data-in="why" data-out="dots-0.3">0.1 never ends in binary</div>
+    <div class="mid q" style="top: 530px;" data-in="why:rounds" data-out="dots-0.3">the bits run out, so the computer rounds</div>
+    <div class="say" style="top: 330px;" data-in="dots" data-out="gaps-0.3">all the numbers a tiny computer knows</div>
+    <div class="say" style="top: 330px;" data-in="gaps:double" data-out="round-0.3">the gap doubles</div>
+    <div class="mid q" style="top: 440px;" data-in="gaps:double" data-out="round-0.3">at 2, at 4, at 8</div>
+    <div class="eq" style="top: 330px;" data-in="round:nearest" data-out="lost-0.3">9.3 → <span class='red'>9</span></div>
+    <div class="say" style="top: 470px;" data-in="round:rounding" data-out="lost-0.3">rounding</div>
+    <div class="eq" style="top: 330px;" data-in="lost:nothing" data-out="over-0.3">8 + 0.3 = <span class='red'>8</span></div>
+    <div class="say" style="top: 330px;" data-in="over:infinity" data-out="soft-0.3">overflow</div>
+    <div class="mid q" style="top: 440px;" data-in="over:infinity" data-out="soft-0.3">past the last number</div>
+    <div class="say" style="top: 330px;" data-in="soft:softmax" data-out="lse-0.3">softmax</div>
+    <div class="eq" style="top: 450px; font-size:64px" data-in="soft:power" data-out="lse-0.3"><span class='op'><span style='border-bottom:5px solid;padding:0 14px'><i>e</i><sup>score</sup></span><span>sum of all <i>e</i><sup>score</sup></span></span></div>
+    <div class="eq" style="top: 700px;" data-in="boom:over" data-out="trick-0.3"><span class='op'><span style='border-bottom:5px solid;padding:0 14px'>∞</span><span>∞</span></span> = NaN</div>
+    <div class="say" style="top: 700px;" data-in="trick:subtract" data-out="lse-0.3"><span class='red'>subtract the biggest score</span></div>
+    <div class="say" style="top: 330px;" data-in="lse" data-out="quiz-0.4">log-sum-exp</div>
+    <div class="mid" style="top: 460px;" data-in="lse" data-out="quiz-0.4">log(<i>e</i><sup>a</sup> + <i>e</i><sup>b</sup>)</div>
+    <div class="mid" style="top: 560px;" data-in="lse:log#2" data-out="quiz-0.4">= <span class='shade'><i>m</i></span> + log(<i>e</i><sup>a−<span class='shade'>m</span></sup> + <i>e</i><sup>b−<span class='shade'>m</span></sup>)</div>
+    <div class="mid shade" style="top: 660px;" data-in="lse:log#2" data-out="quiz-0.4">m = the biggest</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 380px;" data-in="quiz+0.3" data-out="end-0.4">500,000</div>
+    <div class="eq" style="top: 480px;" data-in="quiz+1.5" data-out="end-0.4">500,000</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="big" style="top: 660px;" data-in="answer" data-out="end-0.4">½, ½</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Keep your numbers where the dots are</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 11.2 Conditioning and stability</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="104.84" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0";
+const I2 = [[1, 0], [0, 1]], mix = (A, B, s) => A.map((r, i) => r.map((v, j) => v + (B[i][j] - v) * s));
+const mm = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const ap = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+const rot = (d) => [[Math.cos(d * R), -Math.sin(d * R)], [Math.sin(d * R), Math.cos(d * R)]], diag = (a, b) => [[a, 0], [0, b]];
+const poly = (pts, end = "") => "M" + pts.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join("L") + end;
+add("path", { d: "M95 75H1025V1005H95Z" }, add("clipPath", { id: "frame" }));
+// A plane whose drawings stay inside its frame.
+const world = (r, o = {}) => {
+  const g = add("g", {}), P = plane({ x: o.x || [-r, r], y: o.y || [-r, r], parent: g }), c = add("g", { "clip-path": "url(#frame)" }, g);
+  return { g, c, X: P.X, Y: P.Y, path: P.path, to: (v) => [P.X(v[0]), P.Y(v[1])] };
+};
+// The grid after a matrix has moved it.
+const warp = (W, col = BLUE, n = 9) => {
+  const e = add("path", { fill: "none", stroke: col, "stroke-width": 3.5, "stroke-opacity": 0.45 }, W.c);
+  return (M, o = 1) => { let d = ""; for (let i = -n; i <= n; i++) d += poly([[i, -n], [i, n]].map((v) => W.to(ap(M, v)))) + poly([[-n, i], [n, i]].map((v) => W.to(ap(M, v)))); set(e, { d, o, "stroke-width": 3.5 + 9 * Math.max(0, 1 - Math.abs(M[0][0] * M[1][1] - M[0][1] * M[1][0]) / 0.06) }); };
+};
+const vec = (W, col, w = 13) => { const e = add("path", { fill: col }, W.c); return (v, o = 1, from = [0, 0]) => set(e, { d: arrow(...W.to(from), ...W.to(v), w), o }); };
+const ray = (W, col, w = 5) => { const e = add("line", { stroke: col, "stroke-width": w, "stroke-dasharray": "4 15", "stroke-linecap": "round" }, W.c); return ([x, y], o = 1) => { const k = 20 / Math.hypot(x, y), a = W.to([-x * k, -y * k]), b = W.to([x * k, y * k]); set(e, { x1: a[0], y1: a[1], x2: b[0], y2: b[1], o }); }; };
+// A circle after a matrix has moved it.
+const loop = (W, col, w = 9, fill = "none") => { const e = add("path", { fill, "fill-opacity": 0.13, stroke: col, "stroke-width": w, "stroke-linejoin": "round" }, W.c); return (M, o = 1, r = 1) => set(e, { d: poly(Array.from({ length: 97 }, (_, i) => W.to(ap(M, [r * Math.cos(i * 3.75 * R), r * Math.sin(i * 3.75 * R)]))), "Z"), o }); };
+const word = (g, cls = "", anchor = "middle") => { const e = add("text", { class: cls, "text-anchor": anchor }, g); return (x, y, text, o = 1) => set(e, { x, y, text, o }); };
+// A matrix of numbers in brackets: x, y is its top left corner, s the size of a cell.
+const mat = (g, x, y, s, rows, cls = "lg", w = s) => {
+  const n = rows.length, m = rows[0].length, box = add("g", {}, g);
+  add("path", { d: `M${x + 22} ${y}H${x}V${y + n * s}H${x + 22}M${x + m * w - 22} ${y}H${x + m * w}V${y + n * s}H${x + m * w - 22}`, fill: "none", stroke: INK, "stroke-width": 6 }, box);
+  return { box, t: rows.map((r, i) => r.map((v, j) => add("text", { x: x + (j + 0.5) * w, y: y + (i + 0.5) * s + 27, "text-anchor": "middle", class: cls, text: v }, box))) };
+};
+// Filled tiles, with a number in each if given.
+const tiles = (g, x, y, s, rows, fill, cls = "on") => rows.map((r, i) => r.map((v, j) => {
+  const c = add("g", {}, g), e = add("rect", { x: x + j * s + 3, y: y + i * s + 3, width: s - 6, height: s - 6, rx: Math.min(8, s / 8), fill: typeof fill === "function" ? fill(v, i, j) : fill }, c);
+  return { c, e, t: add("text", { x: x + (j + 0.5) * s, y: y + (i + 0.5) * s + 18, "text-anchor": "middle", class: v === 0 ? cls.replace("on", "bare q") : cls, text: v }, c) };
+}));
+// The sign for a Kronecker product.
+const ox = (g, x, y, r = 34) => add("path", { d: `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0M${x - r / 2} ${y - r / 2}l${r} ${r}M${x + r / 2} ${y - r / 2}l${-r} ${r}`, fill: "none", stroke: INK, "stroke-width": 6 }, g);
+const block = (g, x, y, w, h, col, text = "", cls = "lg on") => { const b = add("g", {}, g); add("rect", { x, y, width: w, height: h, rx: 6, fill: col }, b); if (text) add("text", { x: x + w / 2, y: y + h / 2 + 26, "text-anchor": "middle", class: cls, "font-style": "italic", text }, b); return b; };
+// Random dots that are the same every time.
+const dice = (n, seed = 7) => { let s = seed; const u = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) u(); return Array.from({ length: n }, () => { const a = Math.sqrt(-2 * Math.log(u())), b = 2 * Math.PI * u(); return [a * Math.cos(b), a * Math.sin(b)]; }); };
+
+// A group, or a text, that shows from one moment to another.
+const grp = (i, o, g = "art") => add("g", { ...(i ? { "data-in": i } : {}), ...(o ? { "data-out": o } : {}) }, g);
+const tx = (g, x, y, text, cls = "", i, o, anchor = "middle") => add("text", { x, y, class: cls, "text-anchor": anchor, text, ...(i ? { "data-in": i } : {}), ...(o ? { "data-out": o } : {}) }, g);
+const stroke = (g, col, w = 8, more = {}) => add("path", { fill: "none", stroke: col, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, g);
+const dot = (g, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, g);
+const rnd = (seed) => { let s = seed; const u = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) u(); return u; };
+const range = (n) => Array.from({ length: n }, (_, i) => i);
+
+// The sum in a terminal.
+const T0 = grp(0.3, "why-0.3");
+add("rect", { x: 95, y: 330, width: 930, height: 330, rx: 18, fill: INK }, T0);
+const c1 = add("text", { class: "mono", x: 145, y: 450, text: ">>> 0.1 + 0.2", style: "font-size: 60px; fill: #f4efe4" }, T0), c2 = add("text", { class: "mono", x: 145, y: 570, text: "0.30000000000000004", style: "font-size: 60px; fill: #f0b429" }, T0);
+// 0.1 in binary.
+const B = grp("why-0.1", "dots-0.3"), bits = "000110011001100110011001".split("");
+tx(B, 95, 330, "0.1 in binary:", "", null, null, "start"); tx(B, 118, 505, "0.", "lg");
+const bt = bits.map((b, i) => { const r = i < 12 ? 0 : 1, g = add("g", {}, B), x = 165 + (i % 12) * 71; add("rect", { x, y: 440 + r * 130, width: 63, height: 90, rx: 6, fill: r ? RULE : b === "1" ? RED : "#9a968c" }, g); tx(g, x + 31, 502 + r * 130, b, r ? "bare q" : "on"); return g; });
+tx(B, 1025, 760, "… and so on, for ever", "q", "why:rest", null, "end");
+// The numbers with three bits after the leading one.
+const F = add("g", {}), nums = []; for (let e = 0; e < 4; e++) for (let k = 0; k < 8; k++) nums.push([2 ** e * (1 + k / 8), e]);
+const axis = add("line", { y1: 540, y2: 540, x1: 95, x2: 1025, stroke: INK, "stroke-width": 4 }, F);
+const ticks = nums.map(([v, e], i) => [v, e, add("line", { stroke: e % 2 ? BLUE : RED, "stroke-width": 5, "stroke-linecap": "round" }, F)]);
+const labs = [1, 2, 4, 8, 9, 10, 15].map((v) => [v, tx(F, 0, 660, v, v === 9 || v === 10 ? "sm q" : "")]);
+const spans = [[1, 2, "⅛"], [2, 4, "¼"], [4, 8, "½"], [8, 15, "1"]].map(([a, b, s], i) => [a, b, stroke(F, i % 2 ? BLUE : RED, 5), tx(F, 0, 370, s, "lg " + (i % 2 ? "blue" : "red")), i]);
+const ball = dot(F, 0, 540, 17, INK), tag = tx(F, 0, 430, ""), hop = add("path", { fill: INK }, F), inf = tx(F, 960, 420, "∞", "xl red", "over:infinity", "soft-0.3");
+// Two scores and what softmax makes of them.
+const S = grp("soft", "lse-0.3"), S2 = grp("quiz-0.2"), cols = [330, 790];
+const bars = (g, i) => ({ r: add("rect", { x: cols[i] - 110, width: 220, rx: 6, fill: i ? RED : BLUE }, g), t: tx(g, cols[i], 0, "", "lg") });
+const sc = cols.map((x, i) => tx(S, x, 190, "", "lg " + (i ? "red" : "blue"))), pw = cols.map((x) => tx(S, x, 350, "", "lg")), bs = cols.map((_, i) => bars(S, i));
+tx(S, 560, 190, "scores", "sm q"); tx(S, 560, 350, "powers", "sm q", "soft:power");
+cols.forEach((x) => tx(S2, x, 190, "500,000", "lg", "quiz+0.3")); const b2 = cols.map((_, i) => bars(S2, i));
+// The curve of e to the x, for the last formula.
+const E = grp("lse", "quiz-0.4"), EW = plane({ x: [-4, 2], y: [0, 6], parent: E }); stroke(E, INK, 8, { d: EW.path(Math.exp, -4, 1.79) });
+const e1 = [stroke(E, BLUE, 12), stroke(E, RED, 12)], safeT = tx(E, EW.X(-2.4), EW.Y(4.6), "no overflow here", "shade", "lse:machine");
+const put = (b, h, label, o) => { set(b.r, { y: 1005 - h, height: Math.max(0, h), o }); set(b.t, { y: 975 - h, text: label, o }); };
+lesson((t) => {
+  set(c2, { o: go("ask:does", 0.1) });
+  bt.forEach((g, i) => { g.style.opacity = go(at("why") + 0.1 + i * 0.13, 0.25) * (i > 11 ? 1 - 0.55 * go("why:rounds") : 1); });
+  const lo = track(0, ["round", 1.2, 7.4], ["over", 1.2, 0]), hi = track(16, ["round", 1.2, 11], ["over", 1.2, 19]), X = (v) => 95 + ((v - lo) / (hi - lo)) * 930, inn = (x) => (x > 90 && x < 1030 ? 1 : 0);
+  F.style.opacity = show("dots-0.1", "soft-0.3");
+  ticks.forEach(([v, e, l], i) => { const x = X(v), big = (hi - lo) < 10 ? 60 : 46; set(l, { x1: x, x2: x, y1: 540 - big, y2: 540 + big, o: inn(x) * go(at("dots") + 0.2 + i * 0.05, 0.3) }); });
+  labs.forEach(([v, l]) => set(l, { x: X(v), o: inn(X(v)) * (v === 9 || v === 10 ? show("round+0.8", "over") : go("dots:all")) }));
+  spans.forEach(([a, b, p, l, i]) => { const o = show(at("gaps") + 0.3 + i * 0.55, "round-0.3"); set(p, { d: `M${X(a) + 4} 440V415H${X(b) - 4}V440`, o }); set(l, { x: X((a + b) / 2), o }); });
+  const inR = t < at("lost-0.2"), inL = t < at("over"), v = inR ? 9.3 - 0.3 * go("round:lands", 0.7) : inL ? 8 : 8 + 14 * go("over:past", 1.3);
+  const bo = inR ? show("round:nine", "lost-0.3") : show("lost:eight", "over:infinity");
+  set(ball, { cx: X(v), o: bo }); set(tag, { x: X(v), text: inR ? (t < at("round:lands+0.4") ? "9.3" : "9") : inL ? "8" : "", o: bo });
+  const j = track(0, ["lost:add", 0.8, 0.3], ["lost:nothing", 0.6, 0]); set(hop, { d: j > 0.02 ? arrow(X(8), 760, X(8 + j), 760, 12) : "", o: inL ? 1 : 0 });
+  // softmax
+  const sub = t > at("trick:subtract"), fixd = t > at("trick:minus"), A = ["1000", "1001"], D = ["−1", "0"], hot = t > at("boom:infinity");
+  sc.forEach((e, i) => set(e, { text: fixd ? D[i] : sub ? A[i] + " − 1001" : A[i], class: (sub && !fixd ? "" : "lg ") + (i ? "red" : "blue"), o: fixd ? go("trick:minus", 0.3) : sub ? go("trick:subtract", 0.3) : show("soft", "trick:subtract-0.2", 0.2) }));
+  pw.forEach((e, i) => set(e, { text: fixd ? ["0.37", "1"][i] : hot ? "∞" : `exp(${A[i]})`, class: hot ? "lg" : "", o: fixd ? go(at("trick:zero") + 0.2) : hot ? show("boom:infinity", "trick:subtract", 0.3) : show("soft:power", "boom:infinity-0.3", 0.3) }));
+  const h = go("safe:twenty", 0.9), p = [0.269, 0.731]; bs.forEach((b, i) => put(b, h * p[i] * 700, ["27%", "73%"][i], go(i ? "safe:seventy" : "safe:twenty")));
+  const k = go("answer", 0.9); b2.forEach((b) => put(b, k * 350, "50%", k));
+  const y = track(1.7, ["lse:trick", 1.6, 0]); e1.forEach((e, i) => { const q = y - 1 + i, yy = Math.min(6, Math.exp(q)); set(e, { d: `M${EW.X(q)} ${EW.Y(0)}V${EW.Y(yy)}` }); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>1.8 Sets, logic and proof</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="97.1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="and-0.3">1.8</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="and-0.3">Sets, logic and proof</div>
+    <div class="eq" style="top: 330px;" data-in="and" data-out="ifthen-0.3"><i>S</i> ∩ <i>L</i></div>
+    <div class="mid q" style="top: 440px;" data-in="and" data-out="ifthen-0.3">in both</div>
+    <div class="eq" style="top: 540px;" data-in="or" data-out="ifthen-0.3"><i>S</i> ∪ <i>L</i></div>
+    <div class="mid q" style="top: 650px;" data-in="or" data-out="ifthen-0.3">in at least one</div>
+    <div class="eq" style="top: 750px;" data-in="not:complement" data-out="ifthen-0.3">not <i>S</i></div>
+    <div class="say" style="top: 330px;" data-in="ifthen:if" data-out="claim-0.3">if <span class='red'>square</span>, then <span class='blue'>rectangle</span></div>
+    <div class="eq" style="top: 480px;" data-in="ifthen:inside" data-out="claim-0.3"><span class='red'>P</span> ⇒ <span class='blue'>Q</span></div>
+    <div class="say" style="top: 620px;" data-in="conv" data-out="iff-0.3">not backwards</div>
+    <div class="eq" style="top: 620px;" data-in="iff:if" data-out="claim-0.3"><span class='red'>P</span> ⇔ <span class='blue'>Q</span></div>
+    <div class="mid q" style="top: 740px;" data-in="iff:if" data-out="claim-0.3">if and only if</div>
+    <div class="say" style="top: 330px;" data-in="claim:always" data-out="contra-0.3">always true?</div>
+    <div class="say" style="top: 450px;" data-in="claim:one" data-out="contra-0.3">one bad example is enough to say no</div>
+    <div class="say" style="top: 330px;" data-in="contra:assume" data-out="ind-0.3">assume the opposite</div>
+    <div class="say" style="top: 440px;" data-in="contra:break" data-out="ind-0.3">watch it break</div>
+    <div class="eq" style="top: 600px;" data-in="contra:add" data-out="ind-0.3"><i>N</i> + 1 &gt; <i>N</i></div>
+    <div class="say" style="top: 330px;" data-in="ind:first" data-out="odd-0.3">the first one falls</div>
+    <div class="say" style="top: 440px;" data-in="ind:each" data-out="odd-0.3">each knocks over the next</div>
+    <div class="say" style="top: 620px;" data-in="ind:they" data-out="odd-0.3">so they all fall</div>
+    <div class="eq" style="top: 330px;" data-in="odd:one" data-out="quiz-0.4">1 = 1<sup>2</sup></div>
+    <div class="eq" style="top: 440px;" data-in="odd:three" data-out="quiz-0.4">1 + 3 = 2<sup>2</sup></div>
+    <div class="eq" style="top: 550px;" data-in="odd:five" data-out="quiz-0.4">1 + 3 + 5 = 3<sup>2</sup></div>
+    <div class="eq" style="top: 660px;" data-in="odd:each" data-out="quiz-0.4">… = <i>n</i><sup>2</sup></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 380px;" data-in="quiz+0.3" data-out="end-0.4">rain ⇒ wet street</div>
+    <div class="say" style="top: 470px;" data-in="quiz+1.5" data-out="end-0.4">Wet street. Rain?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="say" style="top: 630px;" data-in="answer" data-out="end-0.4">not necessarily</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">One counterexample kills a claim. Proof makes it certain</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 1.9 Counting</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="95.60" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b";
+const defs = add("defs", {}); add("circle", { cx: 440, cy: 540, r: 280 }, add("clipPath", { id: "inS" }, defs));
+const V = add("g", {}), out = add("path", { d: "M110 170H1010V910H110ZM440 260a280 280 0 1 0 0.1 0Z", "fill-rule": "evenodd", fill: GOLD, "fill-opacity": 0.55 }, V);
+const uS = add("circle", { cx: 440, cy: 540, r: 280, fill: "#efd08c" }, V), uL = add("circle", { cx: 690, cy: 540, r: 280, fill: "#efd08c" }, V), both = add("circle", { cx: 690, cy: 540, r: 280, fill: "#efd08c", "clip-path": "url(#inS)" }, V);
+add("rect", { x: 110, y: 170, width: 900, height: 740, rx: 14, fill: "none", stroke: INK, "stroke-width": 5 }, V);
+const mails = []; for (let r = 0; r < 8; r++) for (let c = 0; c < 10; c++) { const x = 158 + c * 86 + (r % 2) * 30, y = 225 + r * 90; if (x < 985) mails.push(add("path", { d: `M${x - 20} ${y - 13}h40v26h-40zl20 15l20 -15`, fill: "none", stroke: "#5c5a55", "stroke-width": 3.5 }, V)); }
+const S = add("circle", { cx: 440, cy: 540, fill: "none", stroke: RED, "stroke-width": 9 }, V), Lk = add("circle", { cx: 690, cy: 540, fill: "none", stroke: BLUE, "stroke-width": 9 }, V);
+const lS = add("text", { x: 330, y: 138, class: "red", "text-anchor": "middle", text: "S: spam" }, V), lL = add("text", { x: 780, y: 138, class: "blue", "text-anchor": "middle", text: "L: has a link" }, V);
+const N = add("g", {}), big = add("circle", { cx: 560, cy: 540, fill: "none", stroke: BLUE, "stroke-width": 9 }, N), small = add("circle", { fill: "none", stroke: RED, "stroke-width": 9 }, N);
+const shapes = add("g", {}, N); for (const [x, y, w, h, q] of [[440, 560, 80, 80, 1], [560, 640, 60, 60, 1], [400, 680, 70, 70, 1], [500, 440, 50, 50, 1], [700, 300, 150, 70], [800, 480, 60, 150], [800, 720, 170, 60], [430, 225, 180, 60], [640, 830, 140, 60]]) add("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, fill: q ? RED : BLUE }, shapes);
+const bl = add("text", { x: 560, y: 80, "text-anchor": "middle", class: "blue", text: "rectangles" }, N), sl = add("text", { x: 470, y: 326, "text-anchor": "middle", class: "red", text: "squares" }, N);
+const Tr = add("g", {}), tries = Array.from({ length: 48 }, (_, i) => add("circle", { cx: 175 + (i % 8) * 110, cy: 265 + Math.floor(i / 8) * 110, r: 30, fill: INK }, Tr));
+const O = add("g", {}), odds = [3, 5, 7, 9].map((v, i) => { const x = 215 + i * 230, g = add("g", {}, O); const c = add("circle", { cx: x, cy: 420, r: 88, fill: INK }, g); add("text", { x, y: 448, "text-anchor": "middle", class: "lg on", text: v }, g); return { c, g, k: add("text", { x, y: 610, "text-anchor": "middle", class: v === 9 ? "red" : "blue", text: v === 9 ? "3 × 3" : "prime" }, g) }; });
+const B = add("g", {}); add("line", { x1: 110, x2: 1010, y1: 600, y2: 600, stroke: INK, "stroke-width": 5 }, B); add("path", { d: "M985 575L1015 600L985 625", fill: "none", stroke: INK, "stroke-width": 5 }, B);
+const pN = add("g", { transform: "translate(560 600)" }, B); add("circle", { r: 26, fill: RED }, pN); add("text", { y: 100, "text-anchor": "middle", class: "lg red", "font-style": "italic", text: "N" }, pN); const crown = add("text", { x: 560, y: 400, "text-anchor": "middle", text: "the biggest?" }, B), strike = add("line", { y1: 385, y2: 385, x1: 420, stroke: RED, "stroke-width": 8 }, B);
+const pM = add("g", { transform: "translate(760 600)" }, B); add("circle", { r: 26, fill: BLUE }, pM); add("text", { y: 100, "text-anchor": "middle", class: "lg blue", text: "N + 1" }, pM); const hop = add("path", { fill: "none", stroke: BLUE, "stroke-width": 9, "stroke-linecap": "round" }, B);
+const D = add("g", {}); add("line", { x1: 100, x2: 1030, y1: 754, y2: 754, stroke: INK, "stroke-width": 8 }, D); const doms = Array.from({ length: 9 }, (_, i) => add("rect", { x: 0, y: -250, width: 32, height: 250, rx: 5, fill: i ? INK : RED }, D));
+const K = add("g", {}), tiles = []; for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) tiles.push({ k: Math.max(i, j), n: i >= j ? j : 2 * j - i, e: add("rect", { x: 130 + i * 142, y: 850 - j * 142, width: 134, height: 134, rx: 6, fill: Math.max(i, j) % 2 ? BLUE : RED }, K) });
+const Z = add("g", {}); add("circle", { cx: 560, cy: 540, r: 400, fill: "none", stroke: BLUE, "stroke-width": 9 }, Z); add("circle", { cx: 470, cy: 600, r: 210, fill: "none", stroke: RED, "stroke-width": 9 }, Z); add("text", { x: 470, y: 616, "text-anchor": "middle", class: "red", text: "it rained" }, Z); add("text", { x: 560, y: 250, "text-anchor": "middle", class: "blue", text: "street is wet" }, Z);
+const car = add("g", {}, Z); add("circle", { cx: 790, cy: 480, r: 24, fill: GOLD }, car); add("text", { x: 790, y: 560, "text-anchor": "middle", class: "shade", text: "car wash" }, car);
+lesson((t) => {
+  set(V, { o: show(0.2, "ifthen-0.3") });
+  mails.forEach((e, i) => set(e, { o: go(0.4 + i * 0.012, 0.3) }));
+  const a = go("inbox:spam", 0.8), b = go("link", 0.8); set(S, { r: 280 * a, o: a > 0 ? 1 : 0 }); set(Lk, { r: 280 * b, o: b > 0 ? 1 : 0 }); set(lS, { o: a }); set(lL, { o: b });
+  set(both, { o: show("and", "or-0.2") }); const u = show("or", "not-0.2"); set(uS, { o: u }); set(uL, { o: u }); set(out, { o: go("not") });
+  set(N, { o: show("ifthen", "claim-0.3") }); const same = go("iff:same-0.6", 1.2), k1 = go("ifthen:rectangle", 0.8), k2 = go("ifthen:square", 0.8);
+  set(big, { r: 420 * k1, o: k1 > 0 ? 1 : 0 }); set(small, { cx: 480 + 80 * same, cy: 580 - 40 * same, r: (230 + 178 * same) * k2, o: k2 > 0 ? 1 : 0 }); set(shapes, { o: go("ifthen", 0.6) * (1 - go("iff-0.2")) }); set(bl, { o: k1 * (1 - go("iff-0.2")) }); set(sl, { o: k2 * (1 - go("iff-0.2")) });
+  set(Tr, { o: show("claim", "prime-0.2") }); tries.forEach((e, i) => { set(e, { o: go(`claim:trying+${(i * 0.03).toFixed(2)}`, 0.2) }); e.setAttribute("fill", i === 29 && t > at("claim:bad") ? RED : INK); });
+  set(O, { o: show("prime", "contra-0.3") }); odds.forEach((o, i) => { const w = ["prime:three", "prime:five", "prime:seven", "prime:nine"][i]; set(o.g, { o: go(w) }); set(o.k, { o: go(w + "+0.3") }); if (i === 3) o.c.setAttribute("fill", t > at("prime:dead") ? RED : INK); });
+  set(B, { o: show("contra:suppose-0.3", "ind-0.3") }); set(pN, { o: go("contra:biggest") }); set(crown, { o: go("contra:biggest") }); const h = go("contra:add", 0.9); set(hop, { d: `M560 560Q${560 + 100 * h} ${560 - 170 * h} ${560 + 200 * h} 560`, o: h > 0 ? 1 : 0 }); set(pM, { o: go("contra:add+0.7") }); const s = go("contra:not", 0.5); set(strike, { x2: 420 + 280 * s, o: s > 0 ? 1 : 0 });
+  set(D, { o: show("ind", "odd-0.3") });
+  doms.forEach((e, i) => { const early = i < 1 ? go("ind:falls", 0.7) : 0, f = i < 1 ? early : go(`ind:each+${((i - 1) * 0.2).toFixed(1)}`, 0.9), rest = i === 8 ? 88 : 66; set(e, { transform: `translate(${135 + i * 80} 750) rotate(${(t < at("ind:each") && i < 1 ? 12 * early : rest * (i < 1 ? Math.max(12 / 66, go("ind:each", 0.9)) : f))} 32 0)` }); });
+  set(K, { o: show("odd", "quiz-0.4") }); const ref = ["odd:one", "odd:three", "odd:five", "odd:each", "odd:each+0.9", "odd:each+1.8"]; tiles.forEach(({ k, n, e }) => set(e, { o: go(`${ref[k]}${ref[k].includes("+") ? "" : "+" + (n * 0.06).toFixed(2)}`, 0.3) }));
+  set(Z, { o: go("quiz", 0.4) }); set(car, { o: go("answer:someone") });
+});
+</script>
+</body>
+</html>

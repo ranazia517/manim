@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>3.2 Matrix multiplication</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>.mat { display: inline-grid; gap: 0 0.42em; padding: 0.04em 0.24em; border: solid; border-width: 0 5px; border-radius: 16px; vertical-align: middle; text-align: center; line-height: 1.12; }
+.on2 { color: var(--gold-ink); }</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="92.95" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="red-0.3">3.2</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="red-0.3">Matrix multiplication</div>
+    <div class="eq" style="top: 310px; font-size:84px" data-in="red:zero" data-out="prod-0.3"><span class='red'>red</span> → (0, 1)</div>
+    <div class="eq" style="top: 410px; font-size:84px" data-in="red:one" data-out="prod-0.3">&nbsp; → (1, 1)</div>
+    <div class="eq" style="top: 560px; font-size:84px" data-in="blue:minus" data-out="prod-0.3"><span class='blue'>blue</span> → (−1, 0)</div>
+    <div class="eq" style="top: 660px; font-size:84px" data-in="blue:leaves" data-out="prod-0.3">&nbsp; → (−1, 0)</div>
+    <div class="eq" style="top: 330px; font-size:76px" data-in="prod" data-out="swap-0.3"><span class='mat' style='grid-template-columns: repeat(2, auto)'><span class=''>1</span><span class=''>1</span><span class=''>0</span><span class=''>1</span></span> <span class='mat' style='grid-template-columns: repeat(2, auto)'><span class=''>0</span><span class=''>−1</span><span class=''>1</span><span class=''>0</span></span> = <span class='mat' style='grid-template-columns: repeat(2, auto)'><span class='red'>1</span><span class='blue'>−1</span><span class='red'>1</span><span class='blue'>0</span></span></div>
+    <div class="mid q" style="top: 520px;" data-in="prod" data-out="swap-0.3"><span style='position:absolute;left:18px'>shear</span><span style='position:absolute;left:215px'>turn</span></div>
+    <div class="mid shade" style="top: 610px;" data-in="order:right#2" data-out="swap-0.3"><span style='position:absolute;left:215px'>first</span></div>
+    <div class="mid shade" style="top: 610px;" data-in="order:first" data-out="swap-0.3"><span style='position:absolute;left:10px'>second</span></div>
+    <div class="eq" style="top: 330px; font-size:76px" data-in="swap:turn" data-out="nums-0.3"><span class='mat' style='grid-template-columns: repeat(2, auto)'><span class=''>0</span><span class=''>−1</span><span class=''>1</span><span class=''>0</span></span> <span class='mat' style='grid-template-columns: repeat(2, auto)'><span class=''>1</span><span class=''>1</span><span class=''>0</span><span class=''>1</span></span> = <span class='mat' style='grid-template-columns: repeat(2, auto)'><span class='red'>0</span><span class='blue'>−1</span><span class='red'>1</span><span class='blue'>1</span></span></div>
+    <div class="mid q" style="top: 520px;" data-in="swap:turn" data-out="nums-0.3"><span style='position:absolute;left:28px'>turn</span><span style='position:absolute;left:215px'>shear</span></div>
+    <div class="say" style="top: 660px;" data-in="swap:somewhere" data-out="nums-0.3">a different move</div>
+    <div class="say" style="top: 330px;" data-in="nums:four" data-out="entry-0.3">four ways, one answer</div>
+    <div class="say" style="top: 300px;" data-in="entry" data-out="cols-0.3">1. entry by entry</div>
+    <div class="say" style="top: 300px;" data-in="cols" data-out="rows-0.3">2. column by column</div>
+    <div class="say" style="top: 300px;" data-in="rows" data-out="outer-0.3">3. row by row</div>
+    <div class="say" style="top: 300px;" data-in="outer" data-out="size-0.3">4. table by table</div>
+    <div class="eq" style="top: 440px; font-size:84px" data-in="entry:one#2" data-out="cols-0.3">1 × 2 + 2 × 1 = 4</div>
+    <div class="eq" style="top: 440px; font-size:76px" data-in="cols:moves" data-out="rows-0.3">2 <span class='mat' style='grid-template-columns: repeat(1, auto)'><span class=''>1</span><span class=''>3</span></span> + 1 <span class='mat' style='grid-template-columns: repeat(1, auto)'><span class=''>2</span><span class=''>1</span></span> = <span class='mat' style='grid-template-columns: repeat(1, auto)'><span class='shade'>4</span><span class='shade'>7</span></span></div>
+    <div class="eq" style="top: 440px; font-size:84px" data-in="rows:one" data-out="outer-0.3">1 <span class='mat' style='grid-template-columns: repeat(2, auto)'><span class=''>2</span><span class=''>0</span></span> + 2 <span class='mat' style='grid-template-columns: repeat(2, auto)'><span class=''>1</span><span class=''>3</span></span></div>
+    <div class="eq" style="top: 560px; font-size:84px" data-in="rows:four" data-out="outer-0.3">= <span class='mat' style='grid-template-columns: repeat(2, auto)'><span class='shade'>4</span><span class='shade'>6</span></span></div>
+    <div class="eq" style="top: 440px; font-size:84px" data-in="outer:fills" data-out="size-0.3"><span class='mat' style='grid-template-columns: repeat(2, auto)'><span class='red'>2</span><span class='red'>0</span><span class='red'>6</span><span class='red'>0</span></span> + </div>
+    <div class="eq" style="top: 440px; font-size:84px; left:300px" data-in="outer:each" data-out="size-0.3"><span class='mat' style='grid-template-columns: repeat(2, auto)'><span class='blue'>2</span><span class='blue'>6</span><span class='blue'>1</span><span class='blue'>3</span></span></div>
+    <div class="eq" style="top: 670px; font-size:84px" data-in="outer:add" data-out="size-0.3">= <span class='mat' style='grid-template-columns: repeat(2, auto)'><span class=''>4</span><span class=''>6</span><span class=''>7</span><span class=''>3</span></span></div>
+    <div class="eq" style="top: 400px;" data-in="size:two" data-out="quiz-0.4">(2 × <span class='shade'>3</span>)(<span class='shade'>3</span> × 4)</div>
+    <div class="eq" style="top: 530px;" data-in="size:two#2" data-out="quiz-0.4">→ 2 × 4</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">(5 × 2)(2 × 7) = ?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="big" style="top: 620px;" data-in="answer:five" data-out="end-0.4">5 × 7</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">A matrix product is one move, then another</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 3.3 Special matrices</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="91.45" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595";
+const I2 = [[1, 0], [0, 1]], rot = (a) => [[Math.cos(a * R), -Math.sin(a * R)], [Math.sin(a * R), Math.cos(a * R)]];
+const mul = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const ap = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+const mix = (A, B, s) => A.map((r, i) => r.map((v, j) => v + (B[i][j] - v) * s));
+// A matrix that goes from one keyframe to the next: [moment, seconds, matrix or function of 0..1].
+const seq = (first, ...keys) => keys.reduce((M, [ref, d, to]) => { const s = go(ref, d); return s <= 0 ? M : typeof to === "function" ? to(s) : mix(M, to, s); }, first);
+let count = 0;
+// A plane with a second grid on top that can be moved.
+const space = (parent = "art", x = [-5, 5], y = [-5, 5], box = [95, 75, 930, 930]) => {
+  const g = add("g", {}, parent), P = plane({ x, y, box, parent: g }), id = "clip" + count++, K = 14;
+  add("rect", { x: box[0], y: box[1], width: box[2], height: box[3] }, add("clipPath", { id }, g));
+  const inside = add("g", { "clip-path": `url(#${id})` }, g), grid = add("path", { fill: "none", stroke: "#7f97b5", "stroke-width": 3 }, inside);
+  const pt = ([a, b]) => `${P.X(a).toFixed(1)} ${P.Y(b).toFixed(1)}`;
+  return {
+    g, P, inside, pt,
+    grid: (M, o = 1) => { let d = ""; for (let k = -K; k <= K; k++) d += `M${pt(ap(M, [k, -K]))}L${pt(ap(M, [k, K]))}M${pt(ap(M, [-K, k]))}L${pt(ap(M, [K, k]))}`; set(grid, { d, o }); },
+    warp: (f, o = 1) => { let d = ""; for (let k = -8; k <= 8; k++) for (const flip of [0, 1]) for (let s = -8; s <= 8; s += 0.25) d += (s === -8 ? "M" : "L") + pt(flip ? f(s, k) : f(k, s)); set(grid, { d, o }); },
+    vec: (fill, w = 14) => { const e = add("path", { fill }, g); return ([a, b], [c, e2] = [0, 0], o = 1) => set(e, { d: arrow(P.X(c), P.Y(e2), P.X(a), P.Y(b), w), o }); },
+    dot: (fill, r = 17) => { const e = add("circle", { fill, r }, g); return ([a, b], o = 1) => set(e, { cx: P.X(a), cy: P.Y(b), o }); },
+    poly: (fill, op = 0.45, stroke = "none") => { const e = add("path", { fill, "fill-opacity": op, stroke, "stroke-width": 5, "stroke-linejoin": "round" }, inside); return (pts, o = 1) => set(e, { d: "M" + pts.map(pt).join("L") + "Z", o }); },
+    seg: (stroke, w = 8, dash) => { const e = add("line", { stroke, "stroke-width": w, "stroke-linecap": "round", ...(dash ? { "stroke-dasharray": dash } : {}) }, inside); return ([a, b], [c, d], o = 1) => set(e, { x1: P.X(a), y1: P.Y(b), x2: P.X(c), y2: P.Y(d), o }); },
+    label: (text, cls = "", anchor = "middle") => { const e = add("text", { text, class: cls, "text-anchor": anchor }, g); return ([a, b], dx = 0, dy = 0, o = 1) => set(e, { x: P.X(a) + dx, y: P.Y(b) + dy, o }); },
+  };
+};
+// A table of square cells.
+const tab = (parent, x, y, w, vals, cls = "lg") => {
+  const g = add("g", {}, parent), s = w + 8;
+  const cells = vals.map((r, i) => r.map((v, j) => ({ v, r: add("rect", { x: x + j * s, y: y + i * s, width: w, height: w, rx: 8, fill: PAPER, stroke: RULE, "stroke-width": 4 }, g), t: add("text", { x: x + j * s + w / 2, y: y + i * s + w / 2 + (cls === "lg" ? 27 : 16), "text-anchor": "middle", class: cls + " bare", text: typeof v === "number" ? fix(v) : v }, g) })));
+  return { g, cells, tint: (f) => cells.forEach((r, i) => r.forEach((c, j) => c.r.setAttribute("fill", f(i, j) || PAPER))), show: (f) => cells.forEach((r, i) => r.forEach((c, j) => set(c.t, { o: f(i, j) }))) };
+};
+const F = [[0.4, 0.3], [0.8, 0.3], [0.8, 1], [1.3, 1], [1.3, 1.35], [0.8, 1.35], [0.8, 1.75], [1.5, 1.75], [1.5, 2.1], [0.4, 2.1]], UNIT = [[0, 0], [1, 0], [1, 1], [0, 1]];
+
+const S = space(), H = [[1, 1], [0, 1]], T90 = rot(90), lean = (s) => [[1, s], [0, 1]], face = S.poly(GOLD, 0.45), red = S.vec(RED), blue = S.vec(BLUE);
+const W = add("g", {}), A = tab(W, 130, 570, 180, [[1, 2], [3, 1]]), B = tab(W, 590, 150, 180, [[2, 0], [1, 3]]), C = tab(W, 590, 570, 180, [[4, 6], [7, 3]]);
+const Z = add("g", {}), sizes = (g, w, x, y, r, c, f) => { for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) add("rect", { x: x + j * w, y: y + i * w, width: w - 6, height: w - 6, rx: 6, fill: f }, g); };
+const z1 = add("g", {}, Z), z2 = add("g", {}, Z), z3 = add("g", {}, Z);
+sizes(z1, 100, 130, 250, 2, 3, RED); sizes(z2, 100, 560, 200, 3, 4, BLUE); sizes(z3, 100, 360, 680, 2, 4, INK);
+const lab = (g, x, y, s, c) => add("text", { x, y, "text-anchor": "middle", class: c, text: s }, g);
+lab(z1, 280, 190, "2 × 3", "red"); lab(z2, 757, 150, "3 × 4", "blue"); lab(z3, 557, 630, "2 × 4", "");
+const Y = add("g", {}), y1 = add("g", {}, Y), y3 = add("g", {}, Y); sizes(y1, 70, 200, 170, 5, 2, RED); sizes(y1, 70, 420, 275, 2, 7, BLUE); sizes(y3, 70, 310, 630, 5, 7, INK);
+lab(y1, 267, 130, "5 × 2", "red"); lab(y1, 662, 235, "2 × 7", "blue"); 
+lesson((t) => {
+  const SR = mul(H, T90), RS = mul(T90, H);
+  const M = seq(I2, ["turn:turn", 1.2, (s) => rot(90 * s)], ["turn:lean", 1.2, (s) => mul(lean(s), T90)], ["red-0.4", 0.6, I2], ["red:turn", 1.1, (s) => rot(90 * s)], ["red:shear", 1.2, (s) => mul(lean(s), T90)],
+    ["blue-0.4", 0.6, I2], ["blue:turn", 1.1, (s) => rot(90 * s)], ["blue:shear", 1.2, (s) => mul(lean(s), T90)], ["swap-0.3", 0.6, I2], ["swap:lean", 0.9, lean], ["swap:turn", 1.1, (s) => mul(rot(90 * s), H)]);
+  set(S.g, { o: 1 - go("nums-0.4", 0.4) }); S.grid(M); face(F.map((p) => ap(M, p)), 1);
+  const onR = t > at("blue-0.2") && t < at("prod") ? 0.25 : 1, onB = t > at("red-0.2") && t < at("blue-0.2") ? 0.25 : 1;
+  red(ap(M, [1, 0]), [0, 0], onR); blue(ap(M, [0, 1]), [0, 0], onB);
+  set(W, { o: show("nums", "size-0.4") });
+  // Which cells are in play.
+  const e = t >= at("entry") && t < at("cols-0.2"), k = t < at("entry.end") ? 0 : Math.min(3, 1 + Math.floor((t - at("entry.end")) / 0.32)), c = t >= at("cols") && t < at("rows-0.2") ? (t < at("cols.end-1") ? 0 : 1) : -1;
+  const r = t >= at("rows") && t < at("outer-0.2") ? (t < at("rows.end+0.15") ? 0 : 1) : -1, u = t >= at("outer") ? (t < at("outer:each-0.1") ? 0 : t < at("outer:add") ? 1 : 2) : -1;
+  const ei = k >> 1, ej = k & 1;
+  A.tint((i, j) => (e && i === ei) ? TR : c >= 0 ? (j ? TB : TR) : r === i ? TR : u === j ? (u ? TB : TR) : 0);
+  B.tint((i, j) => (e && j === ej) ? TB : c === j ? TG : r >= 0 ? (i ? TB : TR) : u === i ? (u ? TB : TR) : 0);
+  C.tint((i, j) => (e && i === ei && j === ej && t > at("entry:four")) || c === j || r === i || u === 2 ? TG : u === 0 ? TR : u === 1 ? TB : 0);
+  C.show((i, j) => { const n = i * 2 + j; return n === 0 ? go("entry:four", 0.3) : go(`entry.end+${((n - 1) * 0.32).toFixed(2)}`, 0.2); });
+  const layer = u === 0 ? [[2, 0], [6, 0]] : u === 1 ? [[2, 6], [1, 3]] : [[4, 6], [7, 3]];
+  C.cells.forEach((q, i) => q.forEach((x, j) => { x.t.textContent = layer[i][j]; }));
+  set(Z, { o: show("size", "quiz-0.4") }); set(z1, { o: go("size:two") }); set(z2, { o: go("size:three#2") }); set(z3, { o: go("size:two#2") });
+  set(Y, { o: go("quiz", 0.4) }); set(y3, { o: go("answer:five") });
+});
+</script>
+</body>
+</html>

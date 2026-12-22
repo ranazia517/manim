@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>3.8 Rank and the four subspaces</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>.mat { display: inline-grid; gap: 0 0.42em; padding: 0.04em 0.24em; border: solid; border-width: 0 5px; border-radius: 16px; vertical-align: middle; text-align: center; line-height: 1.12; }
+.on2 { color: var(--gold-ink); }</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="93.92" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="flat:squashes-0.3">3.8</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="flat:squashes-0.3">Rank and the four subspaces</div>
+    <div class="eq" style="top: 330px; font-size:104px" data-in="flat:squashes" data-out="count-0.3"><span class='mat' style='grid-template-columns: repeat(2, auto)'><span class='red'>1</span><span class='blue'>1</span><span class='red'>½</span><span class='blue'>½</span></span></div>
+    <div class="eq" style="top: 610px;" data-in="rank:rank" data-out="col-0.3">rank = 1</div>
+    <div class="say" style="top: 610px;" data-in="col" data-out="null-0.3"><span class='red'>column space</span></div>
+    <div class="mid q" style="top: 710px;" data-in="col:holds" data-out="null-0.3">all possible outputs</div>
+    <div class="say" style="top: 610px;" data-in="null" data-out="row-0.3"><span class='blue'>null space</span></div>
+    <div class="mid q" style="top: 710px;" data-in="null:zero" data-out="slide-0.3">everything sent to zero</div>
+    <div class="mid q" style="top: 710px;" data-in="slide:output" data-out="row-0.3">the input moves, the output stays</div>
+    <div class="say" style="top: 610px;" data-in="row" data-out="left-0.3"><span class='red'>row space</span></div>
+    <div class="mid q" style="top: 710px;" data-in="row:only" data-out="left-0.3">the direction it listens to</div>
+    <div class="say" style="top: 610px;" data-in="left:left" data-out="count-0.3"><span class='blue'>left null space</span></div>
+    <div class="mid q" style="top: 710px;" data-in="left:never" data-out="count-0.3">where it never reaches</div>
+    <div class="say" style="top: 320px;" data-in="count:rank" data-out="films-0.3"><span class='red'>rank</span> + <span class='blue'>null space</span></div>
+    <div class="mid" style="top: 415px;" data-in="count:columns" data-out="films-0.3"><span class='red'>1</span> + <span class='blue'>1</span> = 2 columns</div>
+    <div class="say" style="top: 570px; font-size:66px;white-space:nowrap" data-in="count:rank#2" data-out="films-0.3"><span class='red'>rank</span> + <span class='blue'>left null space</span></div>
+    <div class="mid" style="top: 665px;" data-in="count:rows" data-out="films-0.3"><span class='red'>1</span> + <span class='blue'>1</span> = 2 rows</div>
+    <div class="eq" style="top: 330px;" data-in="films:rank" data-out="quiz-0.4">rank ≤ 10</div>
+    <div class="mid" style="top: 480px;" data-in="thin:half" data-out="quiz-0.4">1000 × 500 = 500,000</div>
+    <div class="mid" style="top: 570px;" data-in="thin:thin" data-out="quiz-0.4">1000 × 10 + 10 × 500</div>
+    <div class="mid" style="top: 640px;" data-in="thin:fifteen" data-out="quiz-0.4">= <span class='shade'>15,000</span></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 388px;" data-in="quiz+0.3" data-out="end-0.4"><span class='mat' style='grid-template-columns: repeat(2, auto); font-size: 82px'><span class=''>1</span><span class=''>2</span><span class=''>3</span><span class=''>6</span></span></div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 620px;" data-in="answer:one" data-out="end-0.4">rank = 1</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Rank counts what survives a matrix</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 3.9 Change of basis</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="92.42" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595";
+const I2 = [[1, 0], [0, 1]], rot = (a) => [[Math.cos(a * R), -Math.sin(a * R)], [Math.sin(a * R), Math.cos(a * R)]];
+const mul = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const ap = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+const mix = (A, B, s) => A.map((r, i) => r.map((v, j) => v + (B[i][j] - v) * s));
+// A matrix that goes from one keyframe to the next: [moment, seconds, matrix or function of 0..1].
+const seq = (first, ...keys) => keys.reduce((M, [ref, d, to]) => { const s = go(ref, d); return s <= 0 ? M : typeof to === "function" ? to(s) : mix(M, to, s); }, first);
+let count = 0;
+// A plane with a second grid on top that can be moved.
+const space = (parent = "art", x = [-5, 5], y = [-5, 5], box = [95, 75, 930, 930]) => {
+  const g = add("g", {}, parent), P = plane({ x, y, box, parent: g }), id = "clip" + count++, K = 14;
+  add("rect", { x: box[0], y: box[1], width: box[2], height: box[3] }, add("clipPath", { id }, g));
+  const inside = add("g", { "clip-path": `url(#${id})` }, g), grid = add("path", { fill: "none", stroke: "#7f97b5", "stroke-width": 3 }, inside);
+  const pt = ([a, b]) => `${P.X(a).toFixed(1)} ${P.Y(b).toFixed(1)}`;
+  return {
+    g, P, inside, pt,
+    grid: (M, o = 1) => { let d = ""; for (let k = -K; k <= K; k++) d += `M${pt(ap(M, [k, -K]))}L${pt(ap(M, [k, K]))}M${pt(ap(M, [-K, k]))}L${pt(ap(M, [K, k]))}`; set(grid, { d, o }); },
+    warp: (f, o = 1) => { let d = ""; for (let k = -8; k <= 8; k++) for (const flip of [0, 1]) for (let s = -8; s <= 8; s += 0.25) d += (s === -8 ? "M" : "L") + pt(flip ? f(s, k) : f(k, s)); set(grid, { d, o }); },
+    vec: (fill, w = 14) => { const e = add("path", { fill }, g); return ([a, b], [c, e2] = [0, 0], o = 1) => set(e, { d: arrow(P.X(c), P.Y(e2), P.X(a), P.Y(b), w), o }); },
+    dot: (fill, r = 17) => { const e = add("circle", { fill, r }, g); return ([a, b], o = 1) => set(e, { cx: P.X(a), cy: P.Y(b), o }); },
+    poly: (fill, op = 0.45, stroke = "none") => { const e = add("path", { fill, "fill-opacity": op, stroke, "stroke-width": 5, "stroke-linejoin": "round" }, inside); return (pts, o = 1) => set(e, { d: "M" + pts.map(pt).join("L") + "Z", o }); },
+    seg: (stroke, w = 8, dash) => { const e = add("line", { stroke, "stroke-width": w, "stroke-linecap": "round", ...(dash ? { "stroke-dasharray": dash } : {}) }, inside); return ([a, b], [c, d], o = 1) => set(e, { x1: P.X(a), y1: P.Y(b), x2: P.X(c), y2: P.Y(d), o }); },
+    label: (text, cls = "", anchor = "middle") => { const e = add("text", { text, class: cls, "text-anchor": anchor }, g); return ([a, b], dx = 0, dy = 0, o = 1) => set(e, { x: P.X(a) + dx, y: P.Y(b) + dy, o }); },
+  };
+};
+// A table of square cells.
+const tab = (parent, x, y, w, vals, cls = "lg") => {
+  const g = add("g", {}, parent), s = w + 8;
+  const cells = vals.map((r, i) => r.map((v, j) => ({ v, r: add("rect", { x: x + j * s, y: y + i * s, width: w, height: w, rx: 8, fill: PAPER, stroke: RULE, "stroke-width": 4 }, g), t: add("text", { x: x + j * s + w / 2, y: y + i * s + w / 2 + (cls === "lg" ? 27 : 16), "text-anchor": "middle", class: cls + " bare", text: typeof v === "number" ? fix(v) : v }, g) })));
+  return { g, cells, tint: (f) => cells.forEach((r, i) => r.forEach((c, j) => c.r.setAttribute("fill", f(i, j) || PAPER))), show: (f) => cells.forEach((r, i) => r.forEach((c, j) => set(c.t, { o: f(i, j) }))) };
+};
+const F = [[0.4, 0.3], [0.8, 0.3], [0.8, 1], [1.3, 1], [1.3, 1.35], [0.8, 1.35], [0.8, 1.75], [1.5, 1.75], [1.5, 2.1], [0.4, 2.1]], UNIT = [[0, 0], [1, 0], [1, 1], [0, 1]];
+
+const A = [[1, 1], [0.5, 0.5]], W = add("g", {}), S = space(W, [-4, 4], [-4, 4], [85, 310, 450, 450]), T = space(W, [-4, 4], [-4, 4], [595, 310, 450, 450]);
+add("text", { x: 310, y: 270, "text-anchor": "middle", text: "what goes in" }, W); add("text", { x: 820, y: 270, "text-anchor": "middle", text: "what comes out" }, W); S.grid(I2);
+const nul = S.seg(BLUE, 12), rw = S.seg(RED, 12), cl = T.seg(RED, 12), lf = T.seg(BLUE, 12), pts = []; for (let x = -2; x <= 2; x++) for (let y = -2; y <= 2; y++) pts.push([[x, y], S.dot(INK, 7), T.dot(INK, 7)]);
+const p1 = S.dot(GOLD, 17), p2 = T.dot(GOLD, 17), zero = T.dot(BLUE, 17);
+const Lr = add("g", {}), H = 560, y0 = 260, bl = (x, y, w, h, f) => add("rect", { x, y, width: w, height: h, fill: f }, Lr), big = bl(120, y0, 280, H, INK); const tag = (x, y, s, a = "middle") => add("text", { x, y, "text-anchor": a, text: s, class: "sm" }, Lr);
+tag(260, 230, "500 films"); const side = tag(0, 0, "1000 people"); side.setAttribute("transform", `translate(88 ${y0 + H / 2}) rotate(-90)`);
+const eq = [add("text", { x: 470, y: 560, "text-anchor": "middle", class: "lg", text: "=" }, Lr), bl(560, y0, 20, H, RED), bl(650, y0, 280, 20, BLUE), tag(570, 230, "1000 × 10"), tag(790, 230, "10 × 500")];
+lesson((t) => {
+  const q = t > at("quiz-0.5"), M = q ? seq(I2, ["answer:one", 1.4, [[1, 2], [3, 6]]]) : seq(I2, ["flat:squashes-0.2", 2, A]);
+  set(W, { o: 1 - show("films-0.4", "quiz-0.4") }); T.grid(M); pts.forEach(([p, a, b]) => { const f = t > at("null-0.2") && !q ? 0.25 : 1; a(p, f); const r = ap(M, p); b(r, Math.max(...r.map(Math.abs)) > 4 ? 0 : f); });
+  const all = q ? 1 - go("quiz-0.5", 0.1) : 1; cl([-6, -3], [6, 3], go("col:line", 0.6) * all); if (q) cl([-3, -9], [3, 9], go("answer:one+1"));
+  nul([-6, 6], [6, -6], go("null:line", 0.6) * all); rw([-6, -6], [6, 6], go("row:row", 0.6) * all); lf([-3, 6], [3, -6], go("left:left", 0.6) * all); zero([0, 0], show("null:zero", "slide-0.2"));
+  let p = [1.5, 0.5], o = 0;
+  if (t > at("slide-0.1") && t < at("row-0.2")) { const s = track(-1.5, ["slide:move", 1.6, 2], ["slide:output", 1.8, -1.8]); p = [1 + s, 1 - s]; o = show("slide", "row-0.4"); }
+  else if (t > at("row:only-0.2") && t < at("left-0.1")) { const s = track(-1.5, ["row:only", 1.4, 1.6], ["row:only+1.4", 1.2, 0.6]); p = [s, s]; o = show("row:only-0.1", "left-0.4", 0.3); }
+  p1(p, o); p2(ap(A, p), o);
+  set(Lr, { o: show("films", "quiz-0.4") }); eq.forEach((e) => set(e, { o: go("films:ten") }));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>9.2 Coding and compression</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="95.82" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="plain-0.2">9.2</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="plain-0.2">Coding and compression</div>
+    <div class="say" style="top: 330px;" data-in="plain:two" data-out="short-0.3">2 bits a day</div>
+    <div class="mid q" style="top: 440px;" data-in="plain:do" data-out="short-0.3">8 days: 16 bits</div>
+    <div class="eq" style="top: 330px;" data-in="short:zero" data-out="tree-0.3"><span class='q' style='display:inline-block;width:270px'>sun</span><span class='red'>0</span></div>
+    <div class="eq" style="top: 430px;" data-in="short:cloud" data-out="tree-0.3"><span class='q' style='display:inline-block;width:270px'>cloud</span><span class='red'>10</span></div>
+    <div class="eq" style="top: 530px;" data-in="short:rain" data-out="tree-0.3"><span class='q' style='display:inline-block;width:270px'>rain</span><span class='red'>110</span></div>
+    <div class="eq" style="top: 630px;" data-in="short:snow" data-out="tree-0.3"><span class='q' style='display:inline-block;width:270px'>snow</span><span class='red'>111</span></div>
+    <div class="say" style="top: 330px;" data-in="tree:path" data-out="read-0.3">every path ends at one kind of weather</div>
+    <div class="mid q" style="top: 330px;" data-in="read" data-out="mean-0.3">the message</div>
+    <div class="big" style="top: 410px;" data-in="read" data-out="mean-0.3"><span class='red' id='m0'>0</span><span class='shade' id='m1'>110</span><span class='blue' id='m2'>10</span></div>
+    <div class="say" style="top: 640px; color:var(--red)" data-in="read:sun" data-out="mean-0.3">sun</div>
+    <div class="say" style="top: 640px; left:170px;color:var(--gold-ink)" data-in="read:rain" data-out="mean-0.3">rain</div>
+    <div class="say" style="top: 640px; left:350px;color:var(--blue)" data-in="read:cloud" data-out="mean-0.3">cloud</div>
+    <div class="mid q" style="top: 330px;" data-in="mean:average-0.3" data-out="budget-0.3">14 bits for 8 days</div>
+    <div class="eq" style="top: 410px;" data-in="mean:one" data-out="budget-0.3"><span class='red'>1.75 bits</span></div>
+    <div class="say" style="top: 530px;" data-in="mean:exactly" data-out="budget-0.3">exactly the entropy</div>
+    <div class="say" style="top: 330px;" data-in="budget" data-out="budget:strip-1">even shorter?</div>
+    <div class="say" style="top: 330px;" data-in="budget:strip-0.6" data-out="take-0.3">all codes, as one strip</div>
+    <div class="say" style="top: 330px;" data-in="take" data-out="full-0.3"><span class='red'>0</span> takes a half</div>
+    <div class="say" style="top: 430px;" data-in="take:one-0.2" data-out="full-0.3"><span class='red'>10</span> takes a quarter</div>
+    <div class="say" style="top: 530px;" data-in="take:last-0.2" data-out="full-0.3">110 and 111:<br>an eighth each</div>
+    <div class="say" style="top: 330px;" data-in="full" data-out="limit-0.3">The strip is full.</div>
+    <div class="say" style="top: 330px;" data-in="limit:share" data-out="ml-0.3">share of the strip<br>= chance</div>
+    <div class="eq" style="top: 560px;" data-in="limit:beat" data-out="ml-0.3"><span class='red'>entropy</span> = limit</div>
+    <div class="say" style="top: 330px;" data-in="ml-0.1" data-out="quiz-0.4">likely word:<br>short code</div>
+    <div class="say" style="top: 560px;" data-in="ml:compresses" data-out="quiz-0.4">unlikely word:<br>long code</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="big" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">111010</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="say" style="top: 640px;" data-in="answer:snow" data-out="end-0.4">snow, sun, cloud</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Entropy: the shortest average message</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 9.3 Cross-entropy</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="94.32" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595", GREY = "#8b8a86";
+const lg2 = (x) => Math.log(x) / Math.LN2, P1 = [0.5, 0.25, 0.125, 0.125], Q1 = [0.125, 0.125, 0.25, 0.5], sum = (a) => a.reduce((s, v) => s + v, 0);
+const mid = (x, y, text, cls = "", parent = "art") => add("text", { x, y, text, class: cls, "text-anchor": "middle" }, parent);
+// Weather drawings, about 100 px wide, centred on 0, 0. Place them with put().
+const icon = (k, parent = "art") => {
+  const g = add("g", {}, parent);
+  const cloud = (y, s) => add("path", { d: "M-40 24a23 23 0 0 1 3-46a31 31 0 0 1 58-7a27 27 0 0 1 20 53Z", fill: k === "cloud" ? GREY : "#c4c0b6", transform: `translate(0 ${y}) scale(${s})` }, g);
+  if (k === "sun") { for (let i = 0; i < 8; i++) add("line", { x1: 38, x2: 50, y1: 0, y2: 0, stroke: GOLD, "stroke-width": 9, "stroke-linecap": "round", transform: `rotate(${i * 45})` }, g); add("circle", { r: 28, fill: GOLD }, g); }
+  if (k === "cloud") cloud(4, 1);
+  if (k === "rain") { cloud(-14, 0.95); [-22, 2, 26].forEach((x) => add("line", { x1: x, y1: 22, x2: x - 9, y2: 46, stroke: BLUE, "stroke-width": 8, "stroke-linecap": "round" }, g)); }
+  if (k === "snow") for (let i = 0; i < 3; i++) add("path", { d: "M-44 0H44M-30 -12L-18 0L-30 12M30 -12L18 0L30 12", fill: "none", stroke: BLUE, "stroke-width": 7, "stroke-linecap": "round", transform: `rotate(${i * 60 + 90})` }, g);
+  return g;
+};
+const put = (e, x, y, s = 1, o = 1) => set(e, { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(3)})`, o });
+const KIND = ["sun", "cloud", "rain", "snow"];
+// Boxes whose width is a chance and whose height is a number of bits.
+const boxes = (parent, { x = 190, y = 850, w = 800, h = 215, fill = [RED, RED, RED, RED], axis = 3 } = {}) => {
+  const g = add("g", {}, parent);
+  for (let k = 0; k <= axis; k++) { add("line", { x1: x - 14, x2: x + w, y1: y - k * h, y2: y - k * h, stroke: k ? RULE : INK, "stroke-width": 4 }, g); add("text", { x: x - 28, y: y - k * h + 16, "text-anchor": "end", class: "sm q", text: k }, g); }
+  add("text", { x: x - 70, y: y - axis * h - 40, class: "sm q", text: "bits" }, g);
+  const rs = KIND.map((_, i) => add("rect", { fill: fill[i], stroke: PAPER, "stroke-width": 6 }, g)), ic = KIND.map((k) => icon(k, g));
+  return { g, rs, draw: (ws, hs, o = [1, 1, 1, 1]) => { let a = x; ws.forEach((p, i) => { set(rs[i], { x: a, y: y - hs[i] * h, width: p * w, height: Math.max(0, hs[i] * h), o: hs[i] > 0.001 ? o[i] : 0 }); put(ic[i], a + (p * w) / 2, y + 64, Math.min(1, (p * w) / 118), o[i]); a += p * w; }); } };
+};
+const mixA = (a, b, s) => a.map((v, i) => v + (b[i] - v) * s);
+const bump = (m, s) => (x) => Math.exp(-((x - m) ** 2) / 2 / s / s) / s / Math.sqrt(2 * Math.PI);
+const area = (P, f, a, b, n = 160) => { let d = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(b)} ${P.Y(0)}Z`; };
+// The code tree: 0 is sun, 10 cloud, 110 rain, 111 snow.
+const tree = (parent) => {
+  const g = add("g", {}, parent), N = { "": [430, 130], 0: [220, 370], 1: [600, 370], 10: [430, 610], 11: [760, 610], 110: [600, 850], 111: [920, 850] }, es = {};
+  for (const k of ["0", "1", "10", "11", "110", "111"]) { const [a, c] = N[k.slice(0, -1)], [x, y] = N[k]; es[k] = add("line", { x1: a, y1: c, x2: x, y2: y, "stroke-linecap": "round" }, g); }
+  for (const k of ["0", "1", "10", "11", "110", "111"]) { const [a, c] = N[k.slice(0, -1)], [x, y] = N[k]; mid((a + x) / 2 + (x > a ? 46 : -46), (c + y) / 2 + 8, k.slice(-1), "", g); }
+  ["", "1", "11"].forEach((k) => add("circle", { cx: N[k][0], cy: N[k][1], r: 15, fill: INK }, g));
+  const ends = ["0", "10", "110", "111"], ic = ends.map((k, i) => { add("circle", { cx: N[k][0], cy: N[k][1] + 38, r: 76, fill: PAPER }, g); const e = icon(KIND[i], g); return [e, N[k][0], N[k][1] + 40]; });
+  // lit: how strongly each of the four paths is drawn, 0 to 1.
+  return { g, draw: (lit) => { for (const k in es) { const on = Math.max(...ends.map((c, i) => (c.startsWith(k) ? lit[i] : 0))); set(es[k], { stroke: on > 0.5 ? RED : INK, "stroke-width": 6 + 12 * on }); } ic.forEach(([e, x, y], i) => put(e, x, y, 1.1 + 0.3 * lit[i])); } };
+};
+
+const days = [0, 1, 0, 2, 0, 0, 1, 3], CODE = ["0", "10", "110", "111"], A = add("g", {}), tile = (parent, s) => ({ r: add("rect", { width: 88, height: 88, rx: 10 }, parent), t: add("text", { "text-anchor": "middle", class: "on", text: s }, parent) });
+const cols = days.map((k, i) => ({ k, ic: icon(KIND[k], A), a: ["00", "01", "10", "11"][k].split("").map((s) => tile(A, s)), b: CODE[k].split("").map((s) => tile(A, s)) })), place = (q, x, y, c, o) => { set(q.r, { x: x - 44, y, fill: c, o }); set(q.t, { x, y: y + 62, o }); };
+const T = tree("art"), B = add("g", {}), cells = [1, 2, 3].map((n) => Array.from({ length: 2 ** n }, (_, i) => { const w = 880 / 2 ** n, x = 120 + i * w, y = 110 + (n - 1) * 175, s = i.toString(2).padStart(n, "0"); return { s, r: add("rect", { x, y, width: w, height: 160, stroke: PAPER, "stroke-width": 8 }, B), t: add("text", { x: x + w / 2, y: y + 98, "text-anchor": "middle", class: "bare", text: s }, B) }; })).flat();
+const own = CODE.map((c, i) => { const n = c.length, w = 880 / 2 ** n, x = 120 + parseInt(c, 2) * w; return { r: add("rect", { x, y: 690, width: w, height: 110, fill: [GOLD, GREY, BLUE, RED][i], stroke: PAPER, "stroke-width": 8 }, B), t: add("text", { x: x + w / 2, y: 765, "text-anchor": "middle", class: i ? "on" : "bare", text: ["1/2", "1/4", "1/8", "1/8"][i] }, B), ic: icon(KIND[i], B), x: x + w / 2 }; });
+const M = add("g", {}); add("text", { x: 120, y: 200, class: "lg", text: "the cat sat on the …" }, M);
+const ws = [["mat", 1, 330], ["mud", 3, 540], ["moon", 6, 750]].map(([w, n, y], i) => { const g = add("g", {}, M); add("text", { x: 330, y: y + 76, "text-anchor": "end", class: "lg", text: w }, g); return { g, ts: Array.from({ length: n }, (_, j) => { const q = tile(g, "010110"[(i * 2 + j) % 6]); place(q, 420 + j * 98, y, i ? (i > 1 ? INK : BLUE) : RED, 1); return q; }) }; });
+lesson((t) => {
+  set(A, { o: show(0.1, "tree-0.3") + show("mean-0.2", "budget:strip-1") }); const sh = go("short:short", 0.9), wst = show("waste:sunny", "short:short");
+  cols.forEach(({ k, ic, a, b }, i) => { const x = 160 + i * 114, on = go(0.4 + i * 0.35); put(ic, x, 250, 0.84, on); a.forEach((q, j) => place(q, x, 350 + j * 98, wst > 0.5 && k === 0 && j ? GOLD : INK, go(`plain:two+${(i * 0.08).toFixed(2)}`) * (1 - sh))); b.forEach((q, j) => place(q, x, 350 + j * 98, RED, go(`short:${["zero", "cloud", "rain", "snow"][k]}`) * go("short:short+0.4"))); });
+  set(T.g, { o: show("tree-0.2", "mean-0.3") + go("quiz", 0.4) }); const z = t > at("quiz-0.4");
+  T.draw(z ? [show("answer:sun", "answer:cloud", 0.3), go("answer:cloud", 0.3), 0, show("answer:snow", "answer:sun", 0.3)] : [show("read:zero", "read:one", 0.3), go("read:one#3", 0.3), show("read:one", "read:one#3", 0.3), 0]);
+  [["m0", "read:zero"], ["m1", "read:one"], ["m2", "read:one#3"]].forEach(([e, m]) => ($(e).style.opacity = 0.25 + 0.75 * go(m)));
+  set(B, { o: show("budget:strip-0.6", "ml-0.3") }); const got = ["take:zero", "take:one", "take:last", "take:last+0.3"].map((m) => go(m)), sq = go("limit:deal", 0.6);
+  cells.forEach(({ s, r, t: x }) => { const i = CODE.findIndex((c) => s.startsWith(c)), on = i >= 0 && got[i] > 0.5, me = CODE.includes(s); set(r, { fill: on ? (me ? [GOLD, GREY, BLUE, RED][i] : [TG, "#d6d3cb", TB, TR][i]) : RULE }); set(x, { fill: on && me ? PAPER : INK, o: on && !me ? 0.25 : 1 }); x.style.fill = on && me && i ? PAPER : INK; });
+  own.forEach(({ r, t: x, ic, x: c }, i) => { const v = 110 * show("full:make", "limit-0.3", 0.9); if (i < 2) set(r, { x: i ? 560 - v : 120, width: i ? 220 + v : 440 - v }); c -= i > 1 ? 0 : v / 2; set(r, { o: got[i] }); set(x, { o: sq }); put(ic, c, 880, i > 1 ? 0.9 : 1.1, got[i]); });
+  set(M, { o: show("ml-0.2", "quiz-0.4") }); ws.forEach(({ g }, i) => set(g, { o: go(["ml-0.1", "ml:better#2", "ml:compresses"][i]) }));
+});
+</script>
+</body>
+</html>

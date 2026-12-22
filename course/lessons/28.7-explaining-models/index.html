@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>28.7 Explaining models</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="100.17" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="team-0.3">28.7</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="team-0.3">Explaining models</div>
+    <div class="say" style="top: 330px;" data-in="team:ten" data-out="order-0.3">together 10:<br>who earned what?</div>
+    <div class="say" style="top: 330px;" data-in="order:first" data-out="mean-0.3">what you add depends on who came first</div>
+    <div class="say" style="top: 330px;" data-in="mean:six" data-out="path-0.3"><span class='blue'>Anna</span>: (4 + 8) / 2 = 6</div>
+    <div class="say" style="top: 450px;" data-in="mean:four" data-out="path-0.3"><span class='red'>Ben</span>: (6 + 2) / 2 = 4</div>
+    <div class="say" style="top: 590px;" data-in="mean:shapley" data-out="path-0.3"><span class='shade'>Shapley values</span></div>
+    <div class="say" style="top: 330px;" data-in="path:black" data-out="ml-0.3">fade in from black, add up the slopes</div>
+    <div class="say" style="top: 520px;" data-in="full:exactly" data-out="ml-0.3">parts add up to the whole change</div>
+    <div class="say" style="top: 330px;" data-in="ml:explains" data-out="quiz-0.4">it explains the model, not the world</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">Anna 10, Ben 0,<br>both 20. Anna’s share?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span style='font-size:82px'>(10 + 20) / 2 = <span class='red'>15</span></span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Try every order, and take the average</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 28.8 Fairness</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="98.67" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const node = (x, y, s, c, p, w = 240) => { const e = grp(p); box(x - w / 2, y - 56, w, 112, c, e, { rx: 56 }); const q = T(x, y + 16, s, c === GOLD ? "" : "on", e); if (c === GOLD) q.style.stroke = "none"; return e; };
+const link = (x1, y1, x2, y2, p, c = INK, w = 14) => add("path", { d: arrow(x1, y1, x2, y2, w), fill: c }, p);
+const cut = (x, y, p, s = 44) => ln(`M${x - s} ${y - s}L${x + s} ${y + s}M${x + s} ${y - s}L${x - s} ${y + s}`, RED, 17, p);
+const man = (x, y, c, p, s = 1) => { const e = grp(p), f = [add("circle", { cx: 0, cy: -46, r: 25, fill: c }, e), add("path", { d: "M-40 52V22A40 40 0 0 1 40 22V52Z", fill: c }, e)]; e.setAttribute("transform", `translate(${x} ${y}) scale(${s})`); return { e, put: (u, v, o = 1) => set(e, { transform: `translate(${u.toFixed(1)} ${v.toFixed(1)}) scale(${s})`, o }), paint: (k) => f.forEach((q) => set(q, { fill: k })) }; };
+const panda = (x, y, s, p) => { const e = grp(p); box(-135, -135, 270, 270, "#cfe0c2", e, { rx: 16, stroke: INK, "stroke-width": 8 }); for (const k of [-1, 1]) add("circle", { cx: k * 74, cy: -72, r: 34, fill: INK }, e); add("ellipse", { cx: 0, cy: 8, rx: 98, ry: 90, fill: "#fffdf7", stroke: INK, "stroke-width": 6 }, e); for (const k of [-1, 1]) { add("ellipse", { cx: k * 40, cy: -8, rx: 25, ry: 31, fill: INK, transform: `rotate(${k * 24} ${k * 40} -8)` }, e); add("circle", { cx: k * 37, cy: -10, r: 9, fill: "#fffdf7" }, e); } add("ellipse", { cx: 0, cy: 36, rx: 17, ry: 12, fill: INK }, e); ln("M-20 60Q0 76 20 60", INK, 7, e); e.setAttribute("transform", `translate(${x} ${y}) scale(${s})`); return e; };
+
+const A = grp(); man(200, 540, INK, A, 1.7); link(330, 540, 430, 540, A); box(450, 400, 260, 280, INK, A, { rx: 22 }); for (const x of [530, 630]) add("circle", { cx: x, cy: 500, r: 22, fill: GOLD }, A); ln("M520 600H640", "#f4efe4", 13, A); const no = grp(A); link(730, 540, 810, 540, no); box(830, 460, 190, 160, "#fffdf7", no, { rx: 14, stroke: RED, "stroke-width": 11 }); T(925, 570, "NO", "lg red", no); const wq = T(200, 320, "why?", "xl", A);
+const B = grp(); ln("M560 180V840", INK, 7, B); const wf = [["income", 230, 260, BLUE, "+3"], ["debts", 450, -370, RED, "−5"], ["age", 670, -110, RED, "−1"]].map(([w, y, v, c, s]) => { const e = box(v > 0 ? 560 : 560 + v, y, Math.abs(v), 130, c, B, { rx: 8 }), a = T(v > 0 ? 540 : 580, y + 80, w, "", B, v > 0 ? "end" : "start"), n = T(v > 0 ? 560 + v + 24 : 560 + v - 24, y + 84, s, "lg", B, v > 0 ? "start" : "end"); return [e, a, n, v]; }); const wsum = T(560, 930, "sum: −3, so the answer is no", "", B);
+const D = grp(), Yy = (v) => 780 - 56 * v; base(100, 1020, 780, D); const m1 = man(210, 870, BLUE, D, 0.85), m2 = man(520, 870, RED, D, 0.85); T(300, 890, "Anna", "blue", D, "start"); T(610, 890, "Ben", "red", D, "start"); man(850, 870, BLUE, D, 0.85); man(930, 870, RED, D, 0.85); const tb = [[190, 4, BLUE], [500, 2, RED], [800, 10, GOLD]].map(([x, v, c]) => [box(x, Yy(v), 180, 56 * v, c, D), T(x + 90, Yy(v) - 28, v, "lg", D)]);
+const stacks = (a1, b1, a2, b2, m, u) => { const e = grp(), Y = (v) => 800 - u * v; base(100, 1020, 800, e); const mk = (x, v0, v, c, s) => { const g1 = grp(e); box(x, Y(v0 + v), 230, Math.max(0, u * v - 6), c, g1); if (v) T(x + 115, Y(v0 + v / 2) + 26, s ?? v, "lg on", g1); return g1; }; const q = [mk(140, 0, a1, BLUE), mk(140, a1, b1, RED), mk(445, 0, b2, RED), mk(445, b2, a2, BLUE), mk(750, 0, m, BLUE), mk(750, m, a1 + b1 - m, RED)]; T(255, 870, "Anna first", "q", e); T(560, 870, "Ben first", "q", e); const avl = T(865, 870, "average", "shade", e); return { e, q, avl }; }, S = stacks(4, 6, 8, 2, 6, 60), Hs = stacks(10, 10, 20, 0, 15, 30);
+const N = grp(), rr = rng(9), perms = Array.from({ length: 24 }, () => { const l = [0, 1, 2, 3, 4, 5]; for (let i = 5; i; i--) { const j = Math.floor(rr() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; }), cols = [BLUE, RED, GOLD, INK, "#7fa3cc", "#8b887f"], tok = perms.slice(0, 6).map((l, r1) => l.map((k, i) => box(140 + i * 145, 150 + r1 * 118, 128, 96, cols[k], N, { rx: 14 }))); T(560, 930, "30 inputs: far too many orders", "", N);
+const I = grp(), pic = panda(560, 280, 1.35, I), dark = box(378, 98, 364, 364, INK, I, { rx: 20 }), U = plane({ x: [0, 1], y: [0, 5], step: [0.25, 1], box: [170, 560, 780, 300], parent: I }), sf = (x) => 0.3 + 3.8 * Math.exp(-0.5 * ((x - 0.36) / 0.17) ** 2), ar = add("path", { fill: RED, "fill-opacity": 0.4 }, I), sl = ln(U.path(sf, 0, 1), RED, 10, I), sd = add("circle", { r: 22, fill: RED }, I); T(170, 535, "slope", "q", I, "start"); T(170, 925, "black", "q", I, "start"); T(950, 925, "picture", "q", I, "end");
+const F = grp(), fv = [3.2, 2.4, 1.6, 0.8], fb = fv.map((v, i) => box(200, 0, 260, 0, [BLUE, GOLD, RED, "#7fa3cc"][i], F)), ft = box(660, 800 - 70 * 8, 260, 70 * 8, INK, F); base(110, 1010, 800, F); T(330, 880, "all the parts", "", F); T(790, 880, "change of score", "", F); const fe = ln("M200 240H920", RED, 8, F, { "stroke-dasharray": "4 18" });
+lesson((t) => {
+  set(A, { o: show(0.1, "share-0.3") }); set(no, { o: go("why:no") }); set(wq, { o: go("why:why") }); set(B, { o: show("share", "team-0.3") }); set(wsum, { o: go("share:age+0.4") }); wf.forEach((q, i) => q.slice(0, 3).forEach((e) => set(e, { o: go(["share:income", "share:debts", "share:age"][i]) })));
+  set(D, { o: show("team", "order-0.3") }); tb.forEach((q, i) => q.forEach((e) => set(e, { o: go(["team:four", "team:two#2", "team:ten"][i]) })));
+  set(S.e, { o: show("order", "many-0.3") }); ["order:four", "order:six", "order:two", "order:eight", "mean:six", "mean:four"].forEach((m, i) => set(S.q[i], { o: go(m) })); set(S.avl, { o: go("mean:average") });
+  set(N, { o: show("many", "path-0.3") }); const sh = Math.max(0, Math.floor((t - at("many:sample")) / 0.55)); tok.forEach((q, r1) => q.forEach((e, i) => set(e, { fill: cols[perms[(r1 + sh * 6) % 24][i]], o: go(at("many") + r1 * 0.12) })));
+  set(I, { o: show("path", "full-0.3") + show("ml", "quiz-0.4") }); const x = t > at("ml-0.3") ? 1 : go("path:slowly", 4.2); set(dark, { o: 1 - x }); set(ar, { d: x > 0.005 ? U.path(sf, 0, x) + `L${U.X(x)} ${U.Y(0)}L${U.X(0)} ${U.Y(0)}Z` : "" }); set(sd, { cx: U.X(x), cy: U.Y(sf(x)) });
+  set(F, { o: show("full", "ml-0.3") }); let y = 800; fb.forEach((e, i) => { const h = 70 * fv[i] * go(at("full:parts") + i * 0.25); y -= h; set(e, { y, height: h }); }); set(fe, { o: go("full:exactly") });
+  set(Hs.e, { o: go("quiz", 0.4) }); Hs.q.forEach((e, i) => set(e, { o: i > 3 ? go("answer") : go("answer-0.2") })); set(Hs.avl, { o: go("answer:fifteen") });
+});
+</script>
+</body>
+</html>

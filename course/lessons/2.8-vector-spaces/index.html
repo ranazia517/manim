@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>2.8 Vector spaces and subspaces</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="91.3" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="wave-0.3">2.8</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="wave-0.3">Vector spaces and subspaces</div>
+    <div class="say" style="top: 330px;" data-in="wave:add" data-out="sub-0.3"><span class='red'>wave</span> + <span class='blue'>wave</span> = wave</div>
+    <div class="say" style="top: 440px;" data-in="wave:halve" data-out="sub-0.3">½ × wave = wave</div>
+    <div class="say" style="top: 600px;" data-in="space:collection" data-out="sub-0.3"><span class='shade'>vector space</span>: add, scale, never leave</div>
+    <div class="say" style="top: 330px;" data-in="sub:subspace" data-out="inner-0.3"><span class='shade'>subspace</span>: a smaller space inside</div>
+    <div class="say" style="top: 600px;" data-in="shift:zero" data-out="inner-0.3">no zero, no subspace</div>
+    <div class="say" style="top: 330px;" data-in="inner:multiply" data-out="cs-0.3"><span class='red'>wave</span> × <span class='blue'>wave</span></div>
+    <div class="say" style="top: 440px;" data-in="inner:add" data-out="cs-0.3">add up the area</div>
+    <div class="eq" style="top: 600px;" data-in="orth:zero" data-out="cs-0.3">total = 0</div>
+    <div class="say" style="top: 710px;" data-in="orth:right" data-out="cs-0.3">a right angle</div>
+    <div class="eq" style="top: 300px;" data-in="cs:never" data-out="tri-0.3">|<b>u</b> · <b>v</b>| ≤ 3 × 2</div>
+    <div class="mid q" style="top: 410px;" data-in="cs:cauchy" data-out="tri-0.3">Cauchy-Schwarz</div>
+    <div class="mid q" style="top: 540px;" data-in="cs:inner" data-out="tri-0.3"><b>u</b> · <b>v</b> now</div>
+    <div class="big" style="top: 610px;" data-in="cs:inner" data-out="tri-0.3"><span id='ip'>0</span></div>
+    <div class="say" style="top: 330px;" data-in="tri:detour" data-out="ml-0.3">detour <span class='blue'><span id='de'>0</span></span></div>
+    <div class="say" style="top: 440px;" data-in="tri:straight" data-out="ml-0.3">straight <span class='red'><span id='st'>0</span></span></div>
+    <div class="say" style="top: 600px;" data-in="tri:triangle" data-out="ml-0.3">the triangle inequality</div>
+    <div class="say" style="top: 400px;" data-in="ml:compare" data-out="quiz-0.4">one geometry for texts, pictures and sounds</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">Lengths 2 and 3: can the dot product be 7?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 660px;" data-in="answer" data-out="end-0.4">no: at most 6</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Can you add it and scale it? It is a vector</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 2.9 Life in many dimensions</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="89.80" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+
+const A = add("g", {}), P = plane({ x: [-1, 6], y: [-1, 6], parent: A }), s1 = add("path", { fill: INK }, A), a1 = add("path", { fill: RED }, A), a2 = add("path", { fill: BLUE }, A);
+const wav = (f, y0, h, n = 240) => "M" + Array.from({ length: n + 1 }, (_, i) => `${(110 + (900 * i) / n).toFixed(1)} ${(y0 - h * f((i / n) * 2 * Math.PI)).toFixed(1)}`).join("L");
+const W = add("g", {}), f1 = Math.sin, f2 = (x) => 0.6 * Math.sin(5 * x), w1 = add("path", { d: wav(f1, 220, 105), fill: "none", stroke: RED, "stroke-width": 10 }, W), w2 = add("path", { d: wav(f2, 500, 105), fill: "none", stroke: BLUE, "stroke-width": 10 }, W), w3 = add("path", { fill: "none", stroke: INK, "stroke-width": 10 }, W);
+const S = add("g", {}), Q = plane({ x: [-4, 4], y: [-4, 4], parent: S }), ln = add("path", { stroke: GOLD, "stroke-width": 16 }, S), v1 = add("path", { fill: RED }, S), v2 = add("path", { fill: BLUE }, S), zero = add("circle", { cx: Q.X(0), cy: Q.Y(0), r: 18, fill: INK }, S), zt = add("text", { x: Q.X(0) + 30, y: Q.Y(0) + 66, text: "zero" }, S);
+const I = add("g", {}), g1 = Math.sin, g2 = (x) => Math.sin(2 * x); add("path", { d: "M110 300H1010M110 760H1010", stroke: INK, "stroke-width": 4 }, I); const i1 = add("path", { d: wav(g1, 300, 170), fill: "none", stroke: RED, "stroke-width": 10 }, I), i2 = add("path", { d: wav(g2, 300, 170), fill: "none", stroke: BLUE, "stroke-width": 10 }, I);
+const area = (sg) => { let d = `M110 760`; for (let i = 0; i <= 480; i++) { const x = (i / 480) * 2 * Math.PI, y = g1(x) * g2(x); d += `L${(110 + (900 * i) / 480).toFixed(1)} ${(760 - 200 * (y * sg > 0 ? y : 0)).toFixed(1)}`; } return d + "L1010 760Z"; };
+const up = add("path", { d: area(1), fill: GOLD }, I), dn = add("path", { d: area(-1), fill: INK, "fill-opacity": 0.55 }, I), prod = add("path", { d: wav((x) => g1(x) * g2(x), 760, 200), fill: "none", stroke: INK, "stroke-width": 8, pathLength: 1 }, I);
+const plus = [0, 1].map((i) => add("text", { x: 110 + 900 * (i ? 0.848 : 0.152), y: 700, "text-anchor": "middle", class: "lg bare", text: "+" }, I)), minus = [0, 1].map((i) => add("text", { x: 110 + 900 * (i ? 0.652 : 0.348), y: 870, "text-anchor": "middle", class: "lg on", text: "−" }, I));
+const K = add("g", {}), base = add("circle", { cx: 300, cy: 540, r: 12, fill: INK }, K), sh = add("path", { stroke: GOLD, "stroke-width": 24 }, K), ku = add("path", { fill: RED, d: arrow(300, 540, 960, 540, 20) }, K), kv = add("path", { fill: BLUE }, K); add("text", { x: 850, y: 625, "text-anchor": "middle", class: "red", text: "u, length 3" }, K); const kt = add("text", { "text-anchor": "middle", class: "blue", text: "v, length 2" }, K);
+const T = add("g", {}), t1 = add("path", { stroke: RED, "stroke-width": 12, d: "M160 780H960" }, T), t2 = add("path", { fill: "none", stroke: BLUE, "stroke-width": 12, "stroke-linejoin": "round" }, T), tb = add("circle", { r: 22, fill: BLUE }, T); for (const x of [160, 960]) add("circle", { cx: x, cy: 780, r: 22, fill: INK }, T);
+const M = add("g", {}), three = [[260, 760, "text", "ml:texts"], [560, 250, "picture", "ml:pictures"], [880, 640, "sound", "ml:sounds"]], tl = add("path", { d: "M260 760L560 250L880 640Z", fill: "none", stroke: GOLD, "stroke-width": 9, "stroke-dasharray": "4 18", "stroke-linecap": "round" }, M); for (const [x, y, s, w] of three) { const e = add("g", { "data-in": w }, M); add("circle", { cx: x, cy: y, r: 30, fill: INK }, e); add("text", { x, y: y + (y < 400 ? -56 : 100), "text-anchor": "middle", class: "lg", text: s }, e); }
+lesson((t) => {
+  set(A, { o: show(0.1, "wave-0.3") }); const p = go("what:arrow", 0.8), q = go("what:add", 0.8), sl = go("what:add+0.8", 0.8), h = track(1, ["what:scale", 0.9, 0.5]), m = go("what:two+0.6", 0.8);
+  set(a1, { d: P.vec(0, 0, 3 * p, p, 18), o: 1 - go("what:scale", 0.4) }); set(a2, { d: P.vec(3 * sl, sl, 3 * sl + q, sl + 3 * q, 18), o: 1 - go("what:scale", 0.4) }); set(s1, { d: P.vec(0, 0, 4 * m * h, 4 * m * h, 18) });
+  set(W, { o: show("wave", "sub-0.3") }); const z = go("wave:get", 1.2), amp = track(1, ["wave:halve", 1, 0.5]); set(w3, { d: wav((x) => (f1(x) + f2(x)) * amp, 820, 105), "stroke-dasharray": "", o: z }); set(w1, { o: go("wave:sounds") }); set(w2, { o: go("wave:add") });
+  set(S, { o: show("sub", "inner-0.3") }); const off = 2 * go("shift:slide", 1), ll = go("sub:line", 1); set(ln, { d: `M${Q.X(-4 * ll)} ${Q.Y(-2 * ll + off)}L${Q.X(4 * ll)} ${Q.Y(2 * ll + off)}` });
+  const c = track(0, ["sub:line+0.6", 0.8, 1], ["sub:add", 0.7, 1.7], ["sub:scale", 0.8, -1.5], ["sub:leave", 0.8, 1]), dead = track(1, ["shift:shrink", 1.8, 0]); set(v1, off > 0.01 ? { d: Q.vec(0, 0, 2 * dead, 3 * dead, 18), o: go("shift:fails") } : { d: Q.vec(0, 0, 2 * c, c, 18), o: 1 }); set(v2, { o: 0 }); set(zt, { o: go("shift:zero") }); set(zero, { r: 18 + 10 * go("shift:zero"), fill: t > at("shift:zero") ? RED : INK });
+  set(I, { o: show("inner", "cs-0.3") }); set(i1, { o: go("inner:waves") }); set(i2, { o: go("inner:waves+0.3") }); set(prod, { "stroke-dasharray": `${go("inner:multiply", 1.6)} 1`, o: go("inner:multiply", 0.1) }); const ar = go("inner:area", 0.7); set(up, { o: ar }); set(dn, { o: ar }); [...plus, ...minus].forEach((e) => set(e, { o: go("orth:areas") }));
+  const quiz = t > at("quiz-0.5"); set(K, { o: show("cs", "tri-0.3") + go("quiz", 0.4) }); const w = quiz ? track(1.1, ["answer:two", 1.4, 0]) : track(1.35, ["cs:never", 1.4, 0.5], ["cs:bigger", 1.2, 0], ["cs:multiplied", 1.4, 1]), kx = 300 + 440 * Math.cos(w), ky = 540 - 440 * Math.sin(w);
+  set(kv, { d: arrow(300, 540, kx, ky, 20) }); set(kt, { x: kx, y: ky - 42 }); set(sh, { d: `M300 540H${kx}` }); $("ip").textContent = fix(6 * Math.cos(w), 1);
+  set(T, { o: show("tri", "ml-0.3") }); const bx = 460 + 160 * go("tri:straight", 1.6), by = track(300, ["tri:going", 1.6, 700], ["tri:that", 1.4, 420]), r = go("tri:detour", 1); set(t2, { d: `M160 780L${bx} ${by}L960 780`, o: r }); set(tb, { cx: bx, cy: by, o: r }); $("de").textContent = ((Math.hypot(bx - 160, by - 780) + Math.hypot(960 - bx, by - 780)) / 100).toFixed(1); $("st").textContent = "8.0";
+  set(M, { o: show("ml", "quiz-0.4") }); set(tl, { o: go("ml:geometry") });
+});
+</script>
+</body>
+</html>

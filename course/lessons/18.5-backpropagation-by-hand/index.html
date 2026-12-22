@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.5 Backpropagation by hand</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="88.38" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="fwd-0.3">18.5</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="fwd-0.3"><span style='font-size:100px'>Backpropagation</span> by hand</div>
+    <div class="eq" style="top: 330px;" data-in="fwd:two#2" data-out="back-0.3">2 × 3 − 1 = 5</div>
+    <div class="eq" style="top: 470px;" data-in="loss:squared" data-out="back-0.3">(5 − 3)² = <span class='red'>4</span></div>
+    <div class="say" style="top: 330px;" data-in="back:fast" data-out="check-0.3">how fast does the loss grow?</div>
+    <div class="say" style="top: 560px;" data-in="square:twice" data-out="minus-0.2">square: twice the number</div>
+    <div class="say" style="top: 560px;" data-in="minus:passes" data-out="plus-0.2">minus: passes through</div>
+    <div class="say" style="top: 560px;" data-in="plus:same" data-out="times-0.2">plus: the same for both</div>
+    <div class="say" style="top: 560px;" data-in="times:other" data-out="check-0.3">times: the other side</div>
+    <div class="say" style="top: 330px;" data-in="check:smaller" data-out="cheap-0.3">weight 3 → 2.99</div>
+    <div class="say" style="top: 450px;" data-in="check:drops" data-out="cheap-0.3">loss 4 → 3.92</div>
+    <div class="eq" style="top: 620px;" data-in="check:eight" data-out="cheap-0.3"><span class='red'>8</span> × 0.01 = 0.08</div>
+    <div class="say" style="top: 330px;" data-in="cheap:share" data-out="quiz-0.4">one pass back, and every weight knows its share</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">gradient 5 arrives,<br>the other side is 3</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">5 × 3 = <span class='red'>15</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Forward for the answer, backward for the blame</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 18.6 Backpropagation in matrix form</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="86.88" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const net = (sizes, xs, p, r0 = 44, gap = 190, cy = 540) => { const pos = sizes.map((n, k) => Array.from({ length: n }, (_, i) => [xs[k], cy + (i - (n - 1) / 2) * gap])), wires = pos.slice(1).map((q, k) => q.map((b) => pos[k].map((a) => ln(`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`, "#8b887f", 5, p)))), dots = pos.map((q, k) => q.map(([x, y]) => add("circle", { cx: x, cy: y, r: r0, fill: k ? (k === sizes.length - 1 ? RED : GOLD) : BLUE }, p))); return { pos, wires, dots }; };
+
+const G = grp(), op = (x, y, s, p = G) => { add("circle", { cx: x, cy: y, r: 58, fill: "#fffdf7", stroke: INK, "stroke-width": 8 }, p); T(x, y + 27, s, "lg bare", p); }, wire = (q, p = G) => ln(q, "#8b887f", 8, p), src = (x, y, s, v, c) => { add("circle", { cx: x, cy: y, r: 62, fill: c }, G); const e = T(x, y + 24, v, "on lg", G); return [T(x, y + (y > 500 ? 128 : -86), s, "", G), e]; };
+wire("M160 290L270 480M160 750L270 560M330 520H1010M480 760V580M690 760V580"); const ix = src(140, 250, "input", "2", BLUE), iw = src(140, 790, "weight", "3", RED), ib = src(480, 800, "bias", "−1", RED), it = src(690, 800, "target", "3", INK); op(290, 520, "×"); op(480, 520, "+"); op(690, 520, "−"); op(890, 520, "x²");
+const val = [[385, "6"], [585, "5"], [790, "2"], [990, "4"]].map(([x, s]) => T(x, 480, s, "lg", G)), gr = [[790, 620, "4"], [585, 620, "4"], [385, 620, "4"], [560, 700, "4"], [250, 690, "8"]].map(([x, y, s]) => T(x, y, s, "lg red", G)), who = T(990, 620, "loss", "q", G), spot = add("circle", { r: 78, fill: "none", stroke: RED, "stroke-width": 9 }, G), l1 = T(560, 130, "back: gradients", "red", G);
+const D = grp(), M = net([4, 5, 5, 2], [170, 430, 690, 950], D, 40, 165);
+const H = grp(); wire("M230 330L520 500M230 750L520 580M580 540H1000", H); add("circle", { cx: 200, cy: 310, r: 80, fill: BLUE }, H); T(200, 338, "3", "on lg", H); add("circle", { cx: 200, cy: 770, r: 80, fill: RED }, H); T(200, 790, "weight", "on sm", H); op(550, 540, "×", H); const h5 = grp(H); T(850, 480, "5", "lg red", h5); add("path", { d: arrow(960, 610, 740, 610, 16), fill: RED }, h5); const hq = T(420, 800, "?", "lg red", H);
+lesson((t) => {
+  set(G, { o: show(0.1, "cheap-0.3") }); const small = go("check:smaller", 0.5) > 0.5; val.forEach((e, i) => set(e, { text: small ? ["5.98", "4.98", "1.98", "3.92"][i] : ["6", "5", "2", "4"][i], o: go(["fwd:six", "fwd:five", "loss:two", "loss:four"][i]) })); set(iw[1], { text: small ? "2.99" : "3", class: small ? "on" : "on lg" }); for (const e of val) e.style.fontSize = small ? "58px" : "";
+  gr.forEach((e, i) => set(e, { o: go(["square:four", "minus:unchanged", "plus:same", "plus:four", "times:eight"][i]) * (1 - go("check", 0.4)) })); set(l1, { o: show("back:backward", "check") }); set(who, { o: go("loss:loss") }); const xs = [[890, 520], [690, 520], [480, 520], [290, 520]], j = t > at("times") ? 3 : t > at("plus") ? 2 : t > at("minus") ? 1 : 0, u = go(["square", "minus", "plus", "times"][j], 0.5), a = xs[Math.max(0, j - 1)], c = xs[j]; set(spot, { cx: mix(a[0], c[0], u), cy: 520, o: show("square", "check") });
+  set(D, { o: show("cheap", "quiz-0.4") }); const w = track(4, ["cheap", 2.2, -0.6]); M.wires.forEach((q, k) => q.forEach((v) => v.forEach((e) => set(e, { stroke: k >= w ? RED : "#8b887f", "stroke-width": k >= w ? 7 : 5 }))));
+  set(H, { o: go("quiz", 0.4) }); set(h5, { o: go("quiz:five") }); set(hq, { text: t > at("answer") ? "15" : "?", o: go("quiz:weight") });
+});
+</script>
+</body>
+</html>

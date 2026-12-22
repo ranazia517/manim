@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>1.5 Exponentials and logarithms</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="94.17" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="count-0.3">1.5</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="count-0.3">Exponentials and logarithms</div>
+    <div class="mid q" style="top: 330px;" data-in="count" data-out="ask-0.3"> after <span id='hr'>0</span> hours</div>
+    <div class="big" style="top: 410px;" data-in="count" data-out="ask-0.3"><span id='ppl'>1</span></div>
+    <div class="say" style="top: 620px;" data-in="curve:two" data-out="ask-0.3">people = 2<sup><i>x</i></sup></div>
+    <div class="say" style="top: 330px;" data-in="ask:how" data-out="magic-0.3">2 to what power is 8?</div>
+    <div class="eq" style="top: 530px;" data-in="log:log" data-out="magic-0.3">log<sub>2</sub> 8 = <span class='shade'>3</span></div>
+    <div class="mid" style="top: 700px;" data-in="mirror" data-out="magic-0.3"><span class='red'>2<sup><i>x</i></sup></span> and <span class='blue'>log<sub>2</sub> <i>x</i></span> are mirror images</div>
+    <div class="eq" style="top: 330px;" data-in="magic:four" data-out="e-0.3"><span class='red'>4</span> × <span class='blue'>8</span> = 32</div>
+    <div class="eq" style="top: 440px;" data-in="magic:two#2" data-out="e-0.3"><span class='red'>2</span> + <span class='blue'>3</span> = 5</div>
+    <div class="mid" style="top: 620px;" data-in="rule" data-out="e-0.3">log(<i>a</i> × <i>b</i>) = log <i>a</i> + log <i>b</i></div>
+    <div class="eq" style="top: 330px;" data-in="e:two" data-out="prob-0.3"><i>e</i> ≈ 2.718</div>
+    <div class="say" style="top: 490px;" data-in="e:slope-0.4" data-out="prob-0.3">height <span id='ht' class='blue'>1</span></div>
+    <div class="say" style="top: 590px;" data-in="e:slope" data-out="prob-0.3">slope <span id='sp' class='red'>1</span></div>
+    <div class="say" style="top: 330px;" data-in="prob" data-out="prob:multiplies-0.4">why does ML love logs?</div>
+    <div class="say" style="top: 330px;" data-in="prob:multiplies" data-out="quiz-0.4">small numbers multiplied vanish</div>
+    <div class="say" style="top: 560px;" data-in="save" data-out="quiz-0.4">their logs just add up</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">log<sub>2</sub> 16 = ?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="big" style="top: 600px;" data-in="answer" data-out="end-0.4">4</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Exponentials multiply. Logs count the steps</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 1.6 Sine, cosine and angles</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="92.67" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+// People as dots, filled so that every doubling makes a neat block.
+const cells = Array.from({ length: 1024 }, (_, k) => { let x = 0, y = 0; for (let b = 0; b < 5; b++) { x |= ((k >> (2 * b)) & 1) << b; y |= ((k >> (2 * b + 1)) & 1) << b; } return [x, y]; });
+const crowd = add("path", { stroke: "#1f5fa8", "stroke-linecap": "round", fill: "none" });
+const G = add("g", {}), P = plane({ x: [0, 5], y: [0, 32], step: [1, 4], parent: G });
+for (const v of [1, 2, 3, 4]) add("text", { x: P.X(v), y: 992, "text-anchor": "middle", class: "sm q", text: v }, G);
+for (const v of [8, 16, 24]) add("text", { x: 108, y: P.Y(v) - 10, class: "sm q", text: v }, G);
+const boom = add("path", { fill: "none", stroke: "#c8381a", "stroke-width": 10, "stroke-linecap": "round" }, G);
+const find = add("path", { fill: "none", stroke: "#e2a413", "stroke-width": 9 }, G), spot = add("circle", { cx: P.X(3), cy: P.Y(8), r: 19, fill: "#e2a413" }, G);
+const H = add("g", {}), Q = plane({ x: [-2, 8], y: [-2, 8], parent: H });
+const diag = add("line", { x1: Q.X(-2), y1: Q.Y(-2), x2: Q.X(8), y2: Q.Y(8), stroke: "#e2a413", "stroke-width": 6, "stroke-dasharray": "4 16", "stroke-linecap": "round" }, H);
+const up = add("path", { d: Q.path((x) => 2 ** x, -2, 3), fill: "none", stroke: "#c8381a", "stroke-width": 10 }, H), flip = add("path", { fill: "none", stroke: "#1f5fa8", "stroke-width": 10 }, H);
+// A slide rule: distance along it is the logarithm.
+const W = add("g", {}), S = (v) => 130 + v * 170;
+add("line", { x1: 105, x2: 1005, y1: 600, y2: 600, stroke: "#22252b", "stroke-width": 5 }, W);
+for (let v = 0; v <= 5; v++) { add("line", { x1: S(v), x2: S(v), y1: 585, y2: 615, stroke: "#22252b", "stroke-width": 5 }, W); add("text", { x: S(v), y: 675, "text-anchor": "middle", text: 2 ** v }, W); add("text", { x: S(v), y: 745, "text-anchor": "middle", class: "sm q", text: v }, W); }
+add("text", { x: 105, y: 820, class: "sm q", text: "top row: the number. bottom row: its log" }, W);
+const b1 = add("rect", { x: S(0), y: 470, height: 90, fill: "#c8381a" }, W), b2 = add("rect", { x: S(2), y: 470, height: 90, fill: "#1f5fa8" }, W);
+const t1 = add("text", { x: S(1), y: 440, "text-anchor": "middle", class: "red", text: "log 4 = 2" }, W), t2 = add("text", { x: S(3.5), y: 440, "text-anchor": "middle", class: "blue", text: "log 8 = 3" }, W);
+const hops = [0, 1, 2, 3].map(() => add("path", { fill: "none", stroke: "#e2a413", "stroke-width": 10, "stroke-linecap": "round" }, W));
+const E = add("g", {}), T = plane({ x: [-2.5, 2.5], y: [0, 8], parent: E });
+add("path", { d: T.path(Math.exp, -2.5, Math.log(8)), fill: "none", stroke: "#22252b", "stroke-width": 9 }, E);
+const tall = add("line", { stroke: "#1f5fa8", "stroke-width": 12 }, E), tan = add("line", { stroke: "#c8381a", "stroke-width": 9, "stroke-linecap": "round" }, E), dot = add("circle", { r: 19, fill: "#22252b" }, E);
+const V = add("g", {}), v1 = add("text", { x: 130, y: 300, class: "lg", text: "0.1 × 0.1 × 0.1 …" }, V), v2 = add("text", { x: 130, y: 400, class: "q" }, V), v3 = add("text", { x: 130, y: 500, class: "lg red" }, V);
+const v4 = add("text", { x: 130, y: 680, class: "lg", text: "−1 − 1 − 1 …" }, V), v5 = add("text", { x: 130, y: 860, class: "xl blue" }, V), v6 = add("text", { x: 130, y: 750, class: "q", text: "adding the logs (base ten)" }, V);
+let last = -1;
+lesson((t) => {
+  const words = ["one", "two", "four", "eight", "sixteen"]; let h = 0;
+  words.forEach((w, i) => { if (t >= at(`count:${w}`)) h = i; });
+  if (t > at("ten")) h = Math.min(10, 4 + Math.floor(line("ten", at("ten:thousand") - at("ten")) * 6.001));
+  const n = 2 ** h, fast = t > at("ten:twenty") ? 20 : h;
+  $("ppl").textContent = (2 ** fast).toLocaleString("en-US"); $("hr").textContent = fast; $("ppl").parentNode.style.fontSize = fast > 15 ? "130px" : "";
+  const z = 32 / track(4, ["ten", 1.6, 32]), key = n + z;
+  if (key !== last) { last = key; crowd.setAttribute("d", cells.slice(0, n).map(([x, y]) => `M${(95 + (x + 0.5) * 29 * z).toFixed(1)} ${(75 + (y + 0.5) * 29 * z).toFixed(1)}h0.01`).join("")); crowd.setAttribute("stroke-width", 21 * z); }
+  set(crowd, { o: 1 - go("curve-0.2", 0.4) });
+  set(G, { o: show("curve", "mirror-0.2") }); set(boom, { d: P.path((x) => 2 ** x, 0, 5 * go("curve", 2.4)) });
+  const a = go("ask:eight", 1), b = go("ask:how", 1); set(find, { d: `M${P.X(0)} ${P.Y(8)}H${P.X(3 * a)}V${P.Y(8 - 8 * b)}`, o: a > 0 ? 1 : 0 }); set(spot, { o: a === 1 ? 1 : 0 });
+  set(H, { o: show("mirror", "magic-0.3") });
+  const m = go("mirror:flips", 1.6); set(diag, { o: go("mirror:graph") });
+  // Reflect by sliding every point of 2^x across the diagonal.
+  set(flip, { d: "M" + Array.from({ length: 101 }, (_, i) => { const x = -2 + i * 0.05, y = 2 ** x; return `${Q.X(x + (y - x) * m).toFixed(1)} ${Q.Y(y + (x - y) * m).toFixed(1)}`; }).join("L"), o: m > 0 ? 1 : 0 });
+  const quiz = t > at("quiz-0.4");
+  set(W, { o: show("magic", "e-0.3") + go("quiz", 0.4) });
+  set(b1, { width: quiz ? 0 : 340 * go("magic:two#2-0.3", 0.8) }); set(b2, { width: quiz ? 0 : 510 * go("magic:three", 0.8) });
+  set(t1, { o: quiz ? 0 : go("magic:two#2") }); set(t2, { o: quiz ? 0 : go("magic:three") });
+  hops.forEach((e, i) => { const k = go(`answer+${i * 0.5}`, 0.45); set(e, { d: `M${S(i)} 570Q${S(i + 0.5 * k)} ${570 - 180 * k} ${S(i + k)} 570`, o: k > 0 ? 1 : 0 }); });
+  set(E, { o: show("e", "prob-0.3") });
+  const x = track(-1.6, ["e:curve", 1, 0], ["e:slope", at("e.end") - at("e:slope"), 1.6]), y = Math.exp(x), dx = Math.min(1.1, 1.6 / y), over = Math.min(dx, (8 - y) / y);
+  set(tall, { x1: T.X(x), x2: T.X(x), y1: T.Y(0), y2: T.Y(y) }); set(dot, { cx: T.X(x), cy: T.Y(y) }); set(tan, { x1: T.X(x - Math.min(dx, 1)), y1: T.Y(y - y * Math.min(dx, 1)), x2: T.X(x + over), y2: T.Y(y + y * over), o: go("e:slope-0.3") });
+  $("ht").textContent = $("sp").textContent = fix(y, 2);
+  set(V, { o: show("prob:one", "quiz-0.5") });
+  const c = Math.max(1, Math.round(100 * line("prob:hundred", 3))); v2.textContent = `${c} time${c > 1 ? "s" : ""}`; v3.textContent = c > 45 ? "stored as 0" : `10 to the power −${c}`;
+  const s = go("save", 0.4); set(v4, { o: s }); set(v6, { o: s }); set(v5, { o: s, text: `−${Math.max(1, Math.round(100 * line("save:get-0.6", 1.6)))}` });
+});
+</script>
+</body>
+</html>

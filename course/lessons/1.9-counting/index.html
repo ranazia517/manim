@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>1.9 Counting</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="90.63" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="tree-0.3">1.9</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="tree-0.3">Counting</div>
+    <div class="eq" style="top: 400px;" data-in="tree:three" data-out="books-0.3"><span class='red'>3</span> × <span class='blue'>2</span> = 6</div>
+    <div class="mid q" style="top: 520px;" data-in="tree:multiply" data-out="books-0.3">choices in a row: multiply</div>
+    <div class="eq" style="top: 330px;" data-in="slots:three" data-out="team-0.3">3 × 2 × 1 = 6</div>
+    <div class="eq" style="top: 480px;" data-in="fact" data-out="team-0.3">3! = 6</div>
+    <div class="eq" style="top: 620px;" data-in="fact:ten" data-out="team-0.3">10! = 3,628,800</div>
+    <div class="eq" style="top: 330px;" data-in="ordered" data-out="pascal-0.3">4 × 3 = 12</div>
+    <div class="mid q" style="top: 440px;" data-in="twice:every" data-out="pascal-0.3">but each team twice</div>
+    <div class="eq" style="top: 530px;" data-in="twice:six" data-out="pascal-0.3">12 ÷ 2 = 6</div>
+    <div class="mid" style="top: 690px;" data-in="choose:called" data-out="pascal-0.3">“4 choose 2” = <span class='op'><span style='border-bottom:4px solid;padding:0 12px'>4!</span><span>2! 2!</span></span></div>
+    <div class="say" style="top: 400px;" data-in="pascal:sum" data-out="square-0.3">each number is the sum of the two above</div>
+    <div class="eq" style="top: 330px;" data-in="square:multiply" data-out="coins-0.3">(<i>a</i> + <i>b</i>)<sup>2</sup> =</div>
+    <div class="eq" style="top: 450px;" data-in="square:one" data-out="coins-0.3"><span class='red'>1</span><i>a</i><sup>2</sup> + <span class='red'>2</span><i>ab</i> + <span class='red'>1</span><i>b</i><sup>2</sup></div>
+    <div class="eq" style="top: 330px; font-size:84px" data-in="coins:sixteen" data-out="quiz-0.4">2 × 2 × 2 × 2 = 16</div>
+    <div class="say" style="top: 460px;" data-in="coins:six" data-out="quiz-0.4"><span class='red'>6</span> have two heads</div>
+    <div class="eq" style="top: 620px;" data-in="prob:six" data-out="quiz-0.4"><span class='red'>6</span> ÷ 16 = 0.375</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">“5 choose 2” = ?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="big" style="top: 620px;" data-in="answer:ten" data-out="end-0.4">10</div>
+    <div class="mid q" style="top: 810px;" data-in="answer" data-out="end-0.4">5 × 4 ÷ 2</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Multiply the choices. Divide out the order</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 1.10 Python and NumPy for math</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="89.13" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", hue = [RED, BLUE, GOLD, INK];
+const shirt = (g, x, y, s, f) => add("path", { transform: `translate(${x} ${y}) scale(${s})`, d: "M-50 -45L-20 -58Q0 -40 20 -58L50 -45L72 -8L46 8L40 -4V58H-40V-4L-46 8L-72 -8Z", fill: f }, g);
+const legs = (g, x, y, s, f) => add("path", { transform: `translate(${x} ${y}) scale(${s})`, d: "M-34 -55H34L42 60H10L0 -15L-10 60H-42Z", fill: f }, g);
+const A = add("g", {}), sh = [], tr = [], ln = [];
+[0, 1, 2].forEach((i) => { const y = 230 + i * 310; [0, 1].forEach((j) => { const y2 = y + (j ? 75 : -75), o = `tree+${(0.3 + (i * 2 + j) * 0.3).toFixed(1)}`; ln.push([o, add("path", { d: `M270 ${y}L560 ${y2}`, stroke: INK, "stroke-width": 6 }, A)]); const g = add("g", {}, A); shirt(g, 760, y2 - 2, 0.85, hue[i]); legs(g, 890, y2, 0.85, j ? "#8d8674" : INK); tr.push([o, g]); legs(g, 620, y2, 0.7, j ? "#8d8674" : INK); }); sh.push(shirt(A, 180, y, 1.3, hue[i])); });
+const pants = [0, 1].map((j) => legs(A, 700 + j * 170, 540, 1.6, j ? "#8d8674" : INK));
+const Bk = add("g", {}), perms = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]], book = (g, x, y, w, h, c) => add("rect", { x, y: y - h, width: w, height: h, rx: 5, fill: hue[c] }, g), H = [1, 0.84, 0.92];
+const first = [0, 1, 2].map((c) => book(Bk, 0, 0, 90, 300 * H[c], c)); const shelf0 = add("line", { x1: 290, x2: 830, y1: 640, y2: 640, stroke: INK, "stroke-width": 10 }, Bk);
+const all = perms.map((p, k) => { const g = add("g", {}, Bk), x = 190 + (k % 2) * 440, y = 330 + Math.floor(k / 2) * 300; p.forEach((c, i) => book(g, x + 30 + i * 80, y, 70, 210 * H[c], c)); add("line", { x1: x, x2: x + 290, y1: y + 5, y2: y + 5, stroke: INK, "stroke-width": 8 }, g); return g; });
+const who = ["Ann", "Ben", "Cam", "Dee"], T = add("g", {}), person = (g, x, y, s, i) => { add("circle", { cx: x, cy: y - 34 * s, r: 22 * s, fill: hue[i] }, g); add("path", { d: `M${x - 40 * s} ${y + 44 * s}Q${x - 40 * s} ${y - 8 * s} ${x} ${y - 8 * s}T${x + 40 * s} ${y + 44 * s}Z`, fill: hue[i] }, g); };
+const crew = who.map((n, i) => { const g = add("g", {}, T); person(g, 215 + i * 230, 520, 1.9, i); add("text", { x: 215 + i * 230, y: 680, "text-anchor": "middle", text: n }, g); return g; });
+const pairs = []; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if (i !== j) { const g = add("g", {}, T); add("rect", { x: -120, y: -75, width: 240, height: 150, rx: 12, fill: "none", stroke: "#d9d1c0", "stroke-width": 5 }, g); person(g, -52, 6, 1.1, i); person(g, 52, 6, 1.1, j); pairs.push({ i, j, g }); }
+const teams = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]];
+const Pc = add("g", {}), tri = [], C = (n, k) => { let r = 1; for (let q = 0; q < k; q++) r = (r * (n - q)) / (q + 1); return Math.round(r); };
+for (let n = 0; n <= 5; n++) for (let k = 0; k <= n; k++) { const x = 560 + (k - n / 2) * 160, y = 160 + n * 155; if (n) { if (k < n) add("line", { x1: x, y1: y, x2: x + 80, y2: y - 155, stroke: "#d9d1c0", "stroke-width": 5 }, Pc); if (k > 0) add("line", { x1: x, y1: y, x2: x - 80, y2: y - 155, stroke: "#d9d1c0", "stroke-width": 5 }, Pc); } }
+for (let n = 0; n <= 5; n++) for (let k = 0; k <= n; k++) { const x = 560 + (k - n / 2) * 160, y = 160 + n * 155, g = add("g", {}, Pc), c = add("circle", { cx: x, cy: y, r: 56, stroke: INK, "stroke-width": 5 }, g), t = add("text", { x, y: y + 18, "text-anchor": "middle", class: "bare", text: C(n, k) }, g); tri.push({ n, k, g, c, t }); }
+const Sq = add("g", {}), part = (x, y, w, h, f, s, at) => { const g = add("g", { "data-in": at }, Sq); add("rect", { x, y, width: w, height: h, fill: f, stroke: "#f4efe4", "stroke-width": 8 }, g); const e = add("text", { x: x + w / 2, y: y + h / 2 + 28, "text-anchor": "middle", class: "lg on", "font-style": "italic" }, g); e.innerHTML = s; };
+const sup = '<tspan dy="-26" font-size="50" font-style="normal">2</tspan>';
+part(230, 230, 420, 420, RED, "a" + sup, "square:one"); part(650, 230, 230, 420, BLUE, "ab", "square:two"); part(230, 650, 420, 230, BLUE, "ab", "square:two"); part(650, 650, 230, 230, "#805600", "b" + sup, "square:one#2");
+for (const [x, y, s] of [[440, 200, "a"], [765, 200, "b"], [195, 455, "a"], [195, 780, "b"]]) add("text", { x, y, "text-anchor": "middle", class: "lg", "font-style": "italic", text: s }, Sq);
+const Cn = add("g", {}), flips = Array.from({ length: 16 }, (_, m) => { const g = add("g", {}, Cn), x = 105 + (m % 2) * 480, y = 120 + Math.floor(m / 2) * 118, bits = [8, 4, 2, 1].map((b) => (m & b ? 1 : 0)), heads = bits.reduce((a, b) => a + b, 0); const f = add("rect", { x: x - 6, y: y - 50, width: 445, height: 104, rx: 12, fill: "#efd08c" }, g); bits.forEach((b, i) => { add("circle", { cx: x + 55 + i * 108, cy: y + 2, r: 43, fill: b ? RED : "#f4efe4", stroke: b ? RED : INK, "stroke-width": 4 }, g); add("text", { x: x + 55 + i * 108, y: y + 17, "text-anchor": "middle", class: b ? "sm on" : "sm bare", text: b ? "H" : "T" }, g); }); return { g, f, heads }; });
+lesson((t) => {
+  set(A, { o: show(0.2, "books-0.3") }); const early = 1 - go("tree", 0.4); pants.forEach((e) => set(e, { o: early * go("shirts:two") })); sh.forEach((e, i) => set(e, { o: go(0.3 + i * 0.25) })); [...ln, ...tr].forEach(([w, e]) => set(e, { o: go(w, 0.35) }));
+  set(Bk, { o: show("books", "team-0.3") }); const lay = 1 - go("slots:six-0.5", 0.5), slot = ["slots:three", "slots:two", "slots:one"];
+  first.forEach((e, c) => { const k = go(slot[c], 0.7), x = 170 + c * 330, x2 = 375 + c * 140; set(e, { x: x + (x2 - x) * k, y: 960 - 300 * H[c] + (635 - 960) * k - 90 * Math.sin(Math.PI * k), o: lay }); }); set(shelf0, { o: lay }); all.forEach((g, i) => set(g, { o: go(`slots:six+${(i * 0.13).toFixed(2)}`, 0.3) }));
+  set(T, { o: show("team", "pascal-0.3") }); crew.forEach((g, i) => set(g, { o: (1 - go("ordered-0.2", 0.4)) * go(`team+${0.2 + i * 0.12}`) }));
+  const mg = go("twice:every", 1.3); let c = 0;
+  pairs.forEach((p, q) => { const lo = Math.min(p.i, p.j), hi = Math.max(p.i, p.j), h = teams.findIndex(([a, b]) => a === lo && b === hi), x0 = 170 + (q % 3) * 0 + (q % 4) * 262, y0 = 260 + Math.floor(q / 4) * 230, x1 = 260 + (h % 3) * 300, y1 = 420 + Math.floor(h / 3) * 240, swap = p.i > p.j; set(p.g, { transform: `translate(${x0 + (x1 - x0) * mg} ${y0 + (y1 - y0) * mg})`, o: go(`ordered+${(0.2 + q * 0.12).toFixed(2)}`, 0.3) * (swap ? 1 - go("twice:every+0.9", 0.4) : 1) });
+    const ab = p.i + p.j === 1; p.g.firstChild.setAttribute("stroke", ab && t > at("twice:ann") && t < at("pascal") && mg < 0.99 ? RED : "#d9d1c0"); });
+  const quiz = t > at("quiz-0.5"); set(Pc, { o: show("pascal", "square:two-0.3") + go("quiz", 0.4) });
+  tri.forEach(({ n, k, g, c, t: tx }, i) => { const sumOn = !quiz && n === 4 && k === 2 && t > at("pascal:sum"), par = !quiz && n === 3 && (k === 1 || k === 2) && t > at("pascal:sum"), ans = quiz && n === 5 && k === 2 && t > at("answer:ten"), row = !quiz && n === 2 && t > at("square"); set(g, { o: quiz ? (n === 5 && t < at("answer:ten") ? 0.25 : 1) : go(`pascal+${(n * 0.32).toFixed(2)}`, 0.4) }); if (quiz) tx.textContent = n === 5 && t < at("answer:ten") ? "?" : C(n, k); else tx.textContent = C(n, k); c.setAttribute("fill", sumOn || ans ? GOLD : par || row ? "#efd08c" : "#f4efe4"); });
+  set(Sq, { o: show("square:one-0.3", "coins-0.3") }); set(Cn, { o: show("coins", "quiz-0.4") });
+  flips.forEach(({ g, f, heads }, m) => { const w = go("coins:six", 0.5); set(g, { o: go(m ? `coins:sixteen+${(m * 0.06).toFixed(2)}` : "coins+0.2", 0.3) * (heads === 2 ? 1 : 1 - 0.7 * w) }); set(f, { o: heads === 2 ? w : 0 }); });
+});
+</script>
+</body>
+</html>
