@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.3 How layers fold space</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="mat-0.3">18.3</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="mat-0.3">How layers fold space</div>
+    <div class="say" style="top: 330px;" data-in="mat:turns" data-out="fold-0.3">matrix: turn and stretch</div>
+    <div class="say" style="top: 480px;" data-in="press:relu" data-out="fold-0.3">ReLU: press flat</div>
+    <div class="say" style="top: 340px;" data-in="fold:two" data-out="sheet-0.3">ReLU(<i>x</i>) + ReLU(−<i>x</i>)</div>
+    <div class="say" style="top: 470px;" data-in="fold:folded" data-out="sheet-0.3">folds the line at zero</div>
+    <div class="say" style="top: 330px;" data-in="cut:cut" data-out="deep-0.3">one cut in the folded sheet</div>
+    <div class="say" style="top: 590px;" data-in="cut:two" data-out="deep-0.3"><span class='red'>two cuts</span> in the open one</div>
+    <div class="say" style="top: 330px;" data-in="deep:cut" data-out="ring-0.3">two folds, one cut: a closed shape</div>
+    <div class="say" style="top: 330px;" data-in="ring:separate" data-out="quiz-0.4">no line separates these</div>
+    <div class="say" style="top: 480px;" data-in="ring:lift" data-out="quiz-0.4">lift the ring, then cut</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">3 folds, 1 hole.<br>Holes when open?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">2 × 2 × 2 = <span class='red'>8</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Turn, stretch, fold, then one simple cut</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 18.4 Universal approximation</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="1" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+
+const A = grp(), P = plane({ x: [-3, 3], y: [-3, 3], parent: A }), gls = []; for (let i = -4; i <= 4; i++) for (const v of [0, 1]) gls.push([ln("", v ? BLUE : GOLD, 6, A, { "stroke-opacity": 0.75 }), i / 2, v]); const n = gauss(rng(9)), pp = Array.from({ length: 40 }, (_, i) => { const p = [n() * 0.85, n() * 0.85].map((v) => Math.max(-1.95, Math.min(1.95, v))); return [add("circle", { r: 14, fill: RED, stroke: "#f4efe4", "stroke-width": 3 }, A), p]; });
+const F = grp(), lx = (v) => 560 + 105 * v; ln(`M95 700H1025`, PALE, 4, F); const lf = ln("", INK, 14, F), rt = ln(`M560 700H1000`, INK, 14, F), nums = [-4, -3, -2, -1, 0, 1, 2, 3, 4].map((v) => [add("circle", { r: 24, fill: v < 0 ? BLUE : v ? RED : INK }, F), T(0, 0, fix(v), "sm", F), v]);
+// The sheet: its left half swings over the right one, then the lower half over the upper one.
+const S = grp(), U = 440, sx = (u) => 560 + U * u, sy = (v) => 540 - U * v, pal = (a, c) => `M${a.map(([u, v]) => `${sx(u).toFixed(1)} ${sy(v).toFixed(1)}`).join("L")}Z`, back = add("path", { fill: "#fffdf7", stroke: INK, "stroke-width": 6 }, S), cuts = [ln("", RED, 13, S), ln("", RED, 13, S), ln("", RED, 13, S), ln("", RED, 13, S)], flap = add("path", { fill: "#dce6f1", "fill-opacity": 0.92, stroke: INK, "stroke-width": 6 }, S), top_ = ln("", RED, 13, S), inside = add("path", { fill: RED, "fill-opacity": 0.2 }, S), mark = [[-0.55, 0.45], [0.55, 0.45]].map(() => add("circle", { r: 24, fill: BLUE }, S));
+const Rg = grp(), u2 = rng(3), rp = [...Array.from({ length: 34 }, (_, i) => [2.1 + 0.25 * u2(), (i / 34) * 2 * Math.PI, RED]), ...Array.from({ length: 18 }, () => [0.85 * Math.sqrt(u2()), 2 * Math.PI * u2(), BLUE])].map(([a, w, c]) => [a, w, c]).sort((p, q) => Math.sin(q[1]) * q[0] - Math.sin(p[1]) * p[0]), low = grp(Rg), slab = add("path", { fill: GOLD, "fill-opacity": 0.45, stroke: GOLD, "stroke-width": 5 }, Rg), high = grp(Rg), rd = rp.map(([a, w, c]) => [add("circle", { r: 18, fill: c, stroke: "#f4efe4", "stroke-width": 4 }, c === RED ? high : low), a, w]);
+const H = grp(), stp = Array.from({ length: 8 }, (_, i) => { const e = grp(H); box(0, 0, 112, 230, i % 2 ? "#dce6f1" : "#fffdf7", e, { stroke: INK, "stroke-width": 5 }); add("circle", { cx: 56, cy: 115, r: 24, fill: RED }, e); return e; });
+lesson((t) => {
+  set(A, { o: show(0.1, "fold-0.3") }); const k = go("mat:turns-0.2", 1.6), z = go("press:zero#2-0.5", 1.6), mp = ([x, y]) => { const a = mix(x, 0.95 * x - 0.65 * y, k), c = mix(y, 0.6 * x + 0.9 * y, k); return [mix(a, Math.max(0, a), z), mix(c, Math.max(0, c), z)]; }; gls.forEach(([e, c, v]) => { let q = ""; for (let i = 0; i <= 40; i++) { const s = -2 + i / 10, [x, y] = mp(v ? [c, s] : [s, c]); q += `${i ? "L" : "M"}${P.X(x).toFixed(1)} ${P.Y(y).toFixed(1)}`; } set(e, { d: q, o: go(0.3 + Math.abs(c) * 0.3) }); }); pp.forEach(([e, p], i) => { const [x, y] = mp(p); set(e, { cx: P.X(x), cy: P.Y(y), o: go(`plane:point+${(i * 0.02).toFixed(2)}`) }); });
+  set(F, { o: show("fold", "sheet-0.3") }); const th = Math.PI * go("fold:folded-0.9", 1.5), at2 = (v) => (v < 0 ? [560 + 105 * v * Math.cos(th), 700 - 105 * Math.abs(v) * Math.sin(th) - (28 * th) / Math.PI * (v < 0 ? 1.9 : 0)] : [lx(v), 700]); { const [x, y] = at2(-4.2); set(lf, { d: `M560 ${700 - (53 * th) / Math.PI}L${x} ${y}` }); } nums.forEach(([e, tx, v]) => { const [x, y] = at2(v); set(e, { cx: x, cy: y }); set(tx, { x, y: v < 0 ? y - 44 : y + 72 }); });
+  set(S, { o: show("sheet", "ring-0.3") }); const deep = t > at("deep-0.1"), f1 = deep ? go("deep:folded-0.5", 1) * (1 - go("deep:folds", 1)) : go("sheet:fold-0.2", 1.4) * (1 - go("cut:open", 1.3)), cs = Math.cos(Math.PI * f1), made = go("cut:cut", 0.7), open = go("cut:open", 1.3), dz = deep ? go("deep:cut", 0.7) : 0;
+  if (!deep) { set(back, { d: pal([[-1 * (f1 < 0.001 ? 1 : 0), -1], [1, -1], [1, 1], [-1 * (f1 < 0.001 ? 1 : 0), 1]]) }); set(flap, { d: f1 > 0.001 ? pal([[0, -1], [-cs, -1 - 0.12 * Math.sin(Math.PI * f1)], [-cs, 1 - 0.12 * Math.sin(Math.PI * f1)], [0, 1]]) : "" }); const cut = (s) => `M${sx(s * 0.2)} ${sy(-1)}L${sx(s * mix(0.2, 0.75, made))} ${sy(mix(-1, 1, made))}`; set(cuts[0], { d: made ? cut(1) : "" }); set(cuts[1], { d: "" }); set(cuts[2], { d: "" }); set(cuts[3], { d: "" }); set(top_, { d: made ? cut(f1 > 0.001 ? -cs : -1) : "" }); set(inside, { d: "" }); mark.forEach((e, i) => { const x = i ? 0.55 : -0.55 * cs; set(e, { cx: sx(x) + (i ? 0 : 0), cy: sy(0.55), r: i ? 24 : 32, fill: i ? BLUE : "none", stroke: i ? "none" : RED, "stroke-width": 9, o: show("sheet:points", "cut-0.2") }); }); }
+  else { const o = go("deep:folds", 1), q = [[1, 1], [-1, 1], [-1, -1], [1, -1]]; set(back, { d: pal([[-1 + go("deep:folded-0.5", 0.9) * (1 - o), -1 + go("deep:folded+0.4", 0.9) * (1 - o)], [1, -1 + go("deep:folded+0.4", 0.9) * (1 - o)], [1, 1], [-1 + go("deep:folded-0.5", 0.9) * (1 - o), 1]]) }); set(flap, { d: "" }); set(top_, { d: "" }); q.forEach(([a, c], i) => { const x = mix(1, a, o), y = mix(1, c, o); set(cuts[i], { d: dz ? `M${sx(0.75 * x)} ${sy(0)}L${sx(0.75 * x * (1 - dz))} ${sy(0.75 * y * dz)}` : "" }); }); set(inside, { d: pal([[0.75, 0], [0, 0.75], [-0.75, 0], [0, -0.75]]), o: go("deep:once") }); mark.forEach((e) => set(e, { o: 0 })); }
+  set(Rg, { o: show("ring", "quiz-0.4") }); const l = go("ring:lift", 1.6), ti = mix(1, 0.36, l), pj = (x, y, h) => [560 + 175 * x, mix(540, 640, l) - 175 * y * ti - 85 * h * l]; rd.forEach(([e, a, w], i) => { const [x, y] = pj(a * Math.cos(w), a * Math.sin(w), a * a); set(e, { cx: x, cy: y, o: go(at("ring") + i * 0.02, 0.4) }); }); set(slab, { d: "M" + [[-2.5, -1.5], [2.5, -1.5], [2.5, 1.5], [-2.5, 1.5]].map(([x, y]) => pj(x, y, 2.5).map((v) => v.toFixed(1)).join(" ")).join("L") + "Z", o: go("ring:flat") });
+  set(H, { o: go("quiz", 0.4) }); const oq = go("answer", 1.8) * 3, pos = (i) => { let x = i; for (let s = 0; s < 3; s++) { const w = 2 ** (3 - s - 1), kf = clamp(oq - (2 - (2 - s)) * 0 - s); if (x >= w) { x = mix(2 * w - 1 - x, x, 0) ; } } return x; }; const width = 2 ** oq; stp.forEach((e, i) => { const vis = clamp(width - i); const total = Math.max(1, width), x0 = 560 - (112 * total) / 2; set(e, { transform: `translate(${(x0 + 112 * i).toFixed(1)} 420)`, o: i ? vis : 1 }); });
+});
+</script>
+</body>
+</html>
