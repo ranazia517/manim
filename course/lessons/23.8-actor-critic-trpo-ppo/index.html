@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>23.8 Actor-critic, TRPO and PPO</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="adv-0.3">23.8</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="adv-0.3">Actor-critic, TRPO and PPO</div>
+    <div class="say" style="top: 330px;" data-in="adv:two" data-out="step-0.3"><span class='shade'>advantage</span> = got − expected</div>
+    <div class="eq" style="top: 480px;" data-in="adv:two" data-out="step-0.3">9 − 7 = 2</div>
+    <div class="say" style="top: 330px;" data-in="step:slope" data-out="trpo-0.3">the slope is only right close by</div>
+    <div class="say" style="top: 520px;" data-in="fall:bad" data-out="trpo-0.3">bad policy, bad data</div>
+    <div class="say" style="top: 330px;" data-in="trpo:circle" data-out="ratio-0.3">TRPO: stay inside the circle</div>
+    <div class="eq" style="top: 330px;" data-in="ratio:ratio" data-out="clip-0.3">ratio = <span class='op'><span style='border-bottom:5px solid;padding:0 14px'>p new</span><span>p old</span></span></div>
+    <div class="say" style="top: 330px;" data-in="clip:one" data-out="ml-0.3">good: flat above 1.2</div>
+    <div class="say" style="top: 480px;" data-in="bad:zero" data-out="ml-0.3">bad: flat below 0.8</div>
+    <div class="say" style="top: 330px;" data-in="ml:simple" data-out="quiz-0.4">PPO: simple and stable</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">old 0.5, new 0.7.<br>Ratio? Cut where?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span style='font-size:76px'>0.7 / 0.5 = 1.4 → <span class='red'>1.2</span></span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Small steps, judged by a critic</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 23.9 Continuous control</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="1" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const star = (x, y, r0, p, fill = GOLD) => add("path", { d: "M" + Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? r0 * 0.45 : r0; return `${(x + q * Math.cos(a)).toFixed(1)} ${(y + q * Math.sin(a)).toFixed(1)}`; }).join("L") + "Z", fill, stroke: INK, "stroke-width": 5, "stroke-linejoin": "round" }, p);
+const robot = (p, s = 1) => { const e = grp(p), g = grp(e); ln("M0 -52V-78", INK, 8, g); add("circle", { cx: 0, cy: -84, r: 10, fill: RED }, g); box(-52, -52, 104, 96, RED, g, { rx: 22 }); for (const x of [-20, 20]) add("circle", { cx: x, cy: -10, r: 12, fill: "#f4efe4" }, g); g.setAttribute("transform", `scale(${s})`); return (x, y, o = 1) => set(e, { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, o }); };
+const world = (cols, rows, s, x0, y0, p, walls = []) => { const X = (i) => x0 + s * (i + 0.5), Y = (j) => y0 + s * (j + 0.5), cell = []; for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) cell.push(box(x0 + i * s, y0 + j * s, s, s, walls.some(([a, c]) => a === i && c === j) ? INK : "#fffdf7", p, { stroke: "#bdb5a2", "stroke-width": 4 })); return { X, Y, cell, at: (i, j) => cell[j * cols + i] }; };
+const ray = (x, y, d, L, w, p, fill = INK) => { const [a, c] = [[0, -1], [1, 0], [0, 1], [-1, 0]][d]; return add("path", { d: arrow(x, y, x + a * L, y + c * L, w), fill }, p); };
+
+const A = grp(), st = grp(A); add("circle", { cx: 200, cy: 540, r: 84, fill: "#fffdf7", stroke: INK, "stroke-width": 9 }, st); T(200, 556, "state", "bare", st); const two = [[330, RED, "actor", "what to do"], [750, BLUE, "critic", "how good is it?"]].map(([y, c, s, w]) => { const e = grp(A); add("path", { d: arrow(285, 540 + (y - 540) * 0.2, 470, y, 14), fill: INK }, e); box(490, y - 110, 480, 220, c, e, { rx: 24 }); T(730, y + 4, s, "lg on", e); T(730, y + 68, w, "on", e); return e; });
+const B = grp(); base(130, 1000, 850, B); const b1 = box(230, 850 - 490, 220, 490, BLUE, B), b2 = box(640, 850 - 630, 220, 630, RED, B); T(340, 930, "expected", "", B); T(750, 930, "got", "", B); const v1 = T(340, 330, "7", "lg", B), v2 = T(750, 190, "9", "lg", B), gp = [ln("M450 360H930", INK, 6, B, { "stroke-dasharray": "4 16" }), add("path", { d: arrow(910, 360, 910, 224, 14), fill: GOLD }, B), T(975, 316, "+2", "lg shade", B)];
+const D = grp(), P = plane({ x: [0, 10], y: [0, 10], step: [2, 2], box: [130, 130, 860, 780], parent: D }), f = (x) => (x < 5.5 ? 2 + 0.95 * x : 7.225 - 6.2 * (1 - Math.exp(-0.9 * (x - 5.5) ** 2)) + 0.3 * Math.sin(3 * (x - 5.5)) * Math.exp(-(x - 5.5))), land = add("path", { fill: "#dfd5bf" }, D), rl = ln("", INK, 10, D), me = add("circle", { r: 26, fill: RED }, D), slope = ln("", BLUE, 8, D, { "stroke-dasharray": "4 18" }); set(land, { d: P.path(f, 0, 10) + `L${P.X(10)} ${P.Y(0)}L${P.X(0)} ${P.Y(0)}Z` }); set(rl, { d: P.path(f, 0, 10) }); T(150, 100, "reward", "q", D, "start"); T(990, 980, "policy", "q", D, "end");
+const C1 = grp(); [430, 330, 230, 130, 50].forEach((q) => add("ellipse", { cx: 660, cy: 400, rx: q * 0.86, ry: q * 0.7, fill: GOLD, "fill-opacity": 0.13, stroke: GOLD, "stroke-width": 5, transform: "rotate(-24 660 400)" }, C1)); const tr = add("circle", { r: 150, fill: "#1f5fa8", "fill-opacity": 0.12, stroke: BLUE, "stroke-width": 9 }, C1), dt = add("circle", { r: 24, fill: RED }, C1), sta = add("path", { fill: RED }, C1), tail = ln("", RED, 7, C1, { "stroke-dasharray": "4 16" });
+const F = grp(); base(130, 1000, 850, F); const f1 = box(230, 850 - 500, 220, 500, "#b9cbe0", F), f2 = box(640, 0, 220, 0, RED, F); T(340, 930, "old", "", F); T(750, 930, "new", "", F); T(340, 320, "0.5", "lg", F); const f3 = T(750, 0, "", "lg", F);
+const K = grp(), Q = plane({ x: [0, 2], y: [-2, 2], step: [0.4, 1], box: [150, 130, 840, 780], parent: K }); ln(`M${Q.X(0)} ${Q.Y(0)}H${Q.X(2)}`, INK, 5, K); for (const v of [0.8, 1.2]) { ln(`M${Q.X(v)} 130V910`, "#8b887f", 5, K, { "stroke-dasharray": "4 16" }); T(Q.X(v), 965, v, "", K); } T(990, 1025, "ratio", "q", K, "end"); T(170, 100, "gain", "q", K, "start"); const g1 = ln("", RED, 13, K), g1d = ln("", RED, 7, K, { "stroke-dasharray": "4 18" }), g2 = ln("", BLUE, 13, K), t1 = T(Q.X(0.06), Q.Y(1.35), "good action", "red", K, "start"), t2 = T(Q.X(0.12), Q.Y(-1.2), "bad action", "blue", K, "start");
+lesson((t) => {
+  set(A, { o: show(0.1, "adv-0.3") }); two.forEach((e, i) => set(e, { o: go(i ? "two:critic" : "two:actor") })); set(B, { o: show("adv", "step-0.3") }); set(b1, { o: go("adv:seven") }); set(v1, { o: go("adv:seven") }); set(b2, { o: go("adv:nine") }); set(v2, { o: go("adv:nine") }); gp.forEach((e) => set(e, { o: go("adv:two") }));
+  set(D, { o: show("step", "trpo-0.3") }); const w = track(1, ["step:walking", 2.2, 4.4]), j = go("fall:big", 0.8), x0 = 4.4, fl = go("fall:fall", 0.7), mx = mix(w, 8.4, j), my = j > 0 ? mix(f(x0) + 0.95 * (mx - x0), f(8.4), fl) : f(w); set(me, { cx: P.X(mx), cy: P.Y(my) - 26 }); set(slope, { d: `M${P.X(x0)} ${P.Y(f(x0)) - 26}L${P.X(8.4)} ${P.Y(f(x0) + 0.95 * 4) - 26}`, o: go("step:slope") });
+  set(C1, { o: show("trpo", "ratio-0.3") }); const pts = [[190, 880], [305, 784], [420, 687], [535, 591], [640, 470]], k = track(0, ["trpo:inside", 1, 1], ["trpo:inside+1.4", 1, 2], ["trpo:inside+2.8", 1, 3]), n = Math.min(3, Math.floor(k)), px = mix(pts[n][0], pts[n + 1][0], k - n), py = mix(pts[n][1], pts[n + 1][1], k - n), a = Math.atan2(pts[n + 1][1] - pts[n][1], pts[n + 1][0] - pts[n][0]); set(dt, { cx: px, cy: py }); set(tr, { cx: px, cy: py, o: go("trpo:circle") }); set(sta, { d: arrow(px, py, px + 146 * Math.cos(a), py + 146 * Math.sin(a), 13), o: go("trpo:far") }); set(tail, { d: `M190 880L${px.toFixed(1)} ${py.toFixed(1)}` });
+  const qz = go("quiz", 0.4), fo = Math.max(show("ratio", "clip-0.3"), qz); set(F, { o: fo }); const nv = t > at("quiz-0.4") ? 0.7 : track(0.5, ["ratio:new", 1, 0.6]); set(f2, { y: 850 - 1000 * nv, height: 1000 * nv, o: t > at("quiz-0.4") ? go("quiz:zero") : 1 }); set(f3, { y: 820 - 1000 * nv, text: fix(nv, 1), o: t > at("quiz-0.4") ? go("quiz:zero") : 1 });
+  set(K, { o: show("clip", "quiz-0.4") }); const u = 1.2 * go("clip:grows", 1) + 0.8 * go("clip:cut", 0.8); set(g1, { d: Q.path((x) => Math.min(x, 1.2), 0, Math.max(0.01, u)), o: go("clip:good") }); set(g1d, { d: Q.path((x) => x, 1.2, 1.95), o: go("clip:reason") }); set(g2, { d: Q.path((x) => -Math.max(x, 0.8), 0, 2 * go("bad", 1.4)), o: go("bad", 0.2) }); set(t1, { o: go("clip:good") }); set(t2, { o: go("bad") });
+});
+</script>
+</body>
+</html>
