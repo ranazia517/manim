@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>13.4 Logistic regression and the sigmoid</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="80.97" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="line-0.3">13.4</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="line-0.3">Logistic regression and the sigmoid</div>
+    <div class="say" style="top: 330px;" data-in="line:above" data-out="sig-0.3">a line leaves the range of a chance</div>
+    <div class="eq" style="top: 330px;" data-in="sig:score" data-out="odds-0.3">score <i>z</i></div>
+    <div class="eq" style="top: 450px;" data-in="sig:sigmoid" data-out="odds-0.3"><span class='op'><span style='border-bottom:5px solid;padding:0 14px'>1</span><span>1 + e<sup>−z</sup></span></span></div>
+    <div class="eq" style="top: 660px;" data-in="read:eighty" data-out="odds-0.3">6 hours: <span class='red'>88%</span></div>
+    <div class="say" style="top: 330px;" data-in="odds:odds" data-out="loss-0.3"><span class='shade'>odds</span>: each hour multiplies them by e</div>
+    <div class="eq" style="top: 330px;" data-in="loss:minus" data-out="two-0.3">loss = −log <i>p</i></div>
+    <div class="eq" style="top: 460px;" data-in="loss:right-0.2" data-out="two-0.3"><span id='ls'>0.05</span></div>
+    <div class="say" style="top: 620px;" data-in="wrong:bowl" data-out="two-0.3">one bowl, one bottom</div>
+    <div class="say" style="top: 400px;" data-in="two:half" data-out="quiz-0.4">chance ½: a straight line</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">odds of 3 to 1.<br>What probability?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='op'><span style='border-bottom:5px solid;padding:0 14px'>3</span><span>3 + 1</span></span> = <span class='red'>75%</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">A straight score, squeezed into a chance</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 13.5 Softmax</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="79.47" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+
+const A = grp(), P = plane({ x: [0, 8], y: [-0.35, 1.35], step: [1, 1], box: [150, 90, 850, 800], parent: A }), over = [box(150, P.Y(1.35), 850, P.Y(1) - P.Y(1.35), RED, A, { "fill-opacity": 0.13 }), box(150, P.Y(0), 850, P.Y(-0.35) - P.Y(0), RED, A, { "fill-opacity": 0.13 })]; T(125, P.Y(1) + 16, "1", "", A, "end"); T(125, P.Y(0) + 16, "0", "", A, "end"); for (const v of [2, 4, 6, 8]) T(P.X(v), 950, v, "sm q", A); T(575, 1025, "hours of study", "q", A);
+const no = [0.6, 1.3, 2.1, 2.8, 3.4, 4.6], yes = [3.7, 4.9, 5.3, 6, 6.7, 7.4], cu = ln("", INK, 12, A), pn = [...no.map((x) => [x, 0]), ...yes.map((x) => [x, 1])].map(([x, y]) => add("circle", { cx: P.X(x), cy: P.Y(y), fill: y ? RED : BLUE }, A)), guide = ln("", GOLD, 7, A, { "stroke-dasharray": "4 16" }), rd = add("circle", { r: 24, fill: GOLD, stroke: INK, "stroke-width": 6 }, A), rt = T(0, 0, "", "lg", A, "start"), sg = (z) => 1 / (1 + Math.exp(-z));
+const O = grp(), row = [["4 hours", "1 to 1", 1], ["5 hours", "2.7 to 1", 2.718], ["6 hours", "7.4 to 1", 7.389]].map(([a, c, v], i) => { const e = grp(O), y = 250 + i * 240; T(130, y, a, "", e, "start"); T(1000, y, c, "red", e, "end"); return [e, box(130, y + 40, 0, 74, RED, e, { rx: 6 }), v]; });
+const E = grp(), Q = plane({ x: [0, 1], y: [0, 5], step: [0.25, 1], box: [170, 100, 830, 760], parent: E }), lc = ln(Q.path((p) => -Math.log(p), 0.0068, 1, 400), INK, 11, E), ld = add("circle", { r: 28, fill: RED }, E); T(585, 1010, "the chance it gave to what happened", "q", E); [0, 0.5, 1].forEach((v) => T(Q.X(v), 925, v, "sm q", E)); T(190, 80, "loss", "q", E, "start");
+const F = grp(), sc = (x, y) => 1.1 * (x - 5) + 0.8 * (y - 5); for (let i = 0; i < 24; i++) for (let j = 0; j < 24; j++) { const p = sg(sc((i + 0.5) / 2.4, (j + 0.5) / 2.4)), a = [185, 203, 224], c = [233, 185, 170]; box(95 + i * 38.75, 75 + (23 - j) * 38.75, 39.5, 39.5, `rgb(${a.map((v, k) => Math.round(p < 0.5 ? mix(v, 244, p * 2) : mix(244, c[k], p * 2 - 1))).join()})`, F); } const V = plane({ x: [0, 10], y: [0, 10], step: [0, 0], parent: F }), hb = ln(`M${V.X(10 / 11 * 0 + 1.364)} ${V.Y(10)}L${V.X(8.636)} ${V.Y(0)}`, INK, 11, F), un = rng(5); Array.from({ length: 34 }, () => { const x = 0.5 + 9 * un(), y = 0.5 + 9 * un(), z = sc(x, y); add("circle", { cx: V.X(x), cy: V.Y(y), r: 15, fill: sg(z * 1.3) > un() ? RED : BLUE, stroke: "#f4efe4", "stroke-width": 4 }, F); }); T(1010, 1056, "hours of study", "q", F, "end"); T(110, 60, "hours of sleep", "q", F, "start");
+const H = grp(), sq = [0, 1, 2, 3].map((i) => box(130 + i * 220, 400, 200, 200, i < 3 ? RED : BLUE, H, { rx: 18 })); T(450, 690, "pass: 3", "red", H); T(890, 690, "fail: 1", "blue", H);
+lesson((t) => {
+  set(A, { o: show(0.1, "odds-0.3") }); pn.forEach((e, i) => set(e, { r: 20 * go(`${i < 6 ? "exam" : "exam:ones"}+${0.3 + (i % 6) * 0.12}`, 0.3) })); const k = go("sig:squeeze", 1.2), L1 = go("line", 0.9), f = (x) => mix(0.5 + 0.21 * (x - 4), sg(x - 4), k); set(cu, { d: P.path(f, 0, 8 * L1) }); over.forEach((e, i) => set(e, { o: show(i ? "line:below" : "line:above", "sig:squeeze") }));
+  const x = track(4, ["read:six-0.3", 1, 6]), y = sg(x - 4), o = go("read:zero"); set(guide, { d: `M${P.X(x)} ${P.Y(-0.35)}V${P.Y(y)}H150`, o }); set(rd, { cx: P.X(x), cy: P.Y(y), o }); set(rt, { x: P.X(x) + 34, y: P.Y(y) + 74, text: Math.round(100 * y) + "%", o });
+  set(O, { o: show("odds", "loss-0.3") }); row.forEach(([e, br, v], i) => { const u = go(["odds+0.1", "odds:hour", "odds:two"][i], 0.9); set(e, { o: u }); set(br, { width: 116 * v * u }); });
+  set(E, { o: show("loss", "two-0.3") }); set(lc, { o: go("loss:look") }); const p = track(0.5, ["loss:right", 1, 0.95], ["wrong", 1.4, 0.05]); set(ld, { cx: Q.X(p), cy: Q.Y(-Math.log(p)), o: go("loss:chance") }); $("ls").textContent = fix(-Math.log(p), 2);
+  set(F, { o: show("two", "quiz-0.4") }); set(hb, { o: go("two:place") }); set(H, { o: go("quiz", 0.4) }); sq.forEach((e, i) => set(e, { o: go(i < 3 ? `quiz:turn+${i * 0.15}` : "quiz:turn+0.6") }));
+});
+</script>
+</body>
+</html>

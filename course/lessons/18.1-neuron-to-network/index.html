@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.1 From one neuron to a network</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="sum-0.3">18.1</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="sum-0.3">From one neuron to a network</div>
+    <div class="eq" style="top: 330px;" data-in="sum:two" data-out="border-0.3"><span class='red'>2</span> × 3 <span class='red'>− 1</span> × 2 = 4</div>
+    <div class="eq" style="top: 460px;" data-in="sum:bias" data-out="border-0.3">4 <span class='shade'>− 1</span> = 3</div>
+    <div class="say" style="top: 660px;" data-in="bend:relu" data-out="border-0.3">ReLU: below zero, zero</div>
+    <div class="say" style="top: 330px;" data-in="border:one#2" data-out="two-0.3">one neuron,<br>one border</div>
+    <div class="say" style="top: 590px;" data-in="xor:single" data-out="two-0.3">no single line works here</div>
+    <div class="say" style="top: 330px;" data-in="two:third" data-out="layer-0.3">two borders, and a third neuron that combines them</div>
+    <div class="eq" style="top: 330px;" data-in="layer:matrix" data-out="collapse-0.3">ReLU(W<i>x</i> + <i>b</i>)</div>
+    <div class="say" style="top: 480px;" data-in="layer:matrix" data-out="deep:next-0.2">one layer</div>
+    <div class="say" style="top: 480px;" data-in="deep:next+0.2" data-out="collapse-0.3">one layer after another</div>
+    <div class="eq" style="top: 330px;" data-in="collapse:two" data-out="quiz-0.4">W₂ (W₁ <i>x</i>) = W <i>x</i></div>
+    <div class="say" style="top: 480px;" data-in="collapse:hundred" data-out="quiz-0.4">no bend: one matrix is enough</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">inputs 3, 2.<br>Weights 2, −4. ReLU?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">6 − 8 = −2 → <span class='red'>0</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Add up, bend, repeat</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 18.2 Activation functions</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="1" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const net = (sizes, xs, p, r0 = 44, gap = 190, cy = 540) => { const pos = sizes.map((n, k) => Array.from({ length: n }, (_, i) => [xs[k], cy + (i - (n - 1) / 2) * gap])), wires = pos.slice(1).map((q, k) => q.map((b) => pos[k].map((a) => ln(`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`, "#8b887f", 5, p)))), dots = pos.map((q, k) => q.map(([x, y]) => add("circle", { cx: x, cy: y, r: r0, fill: k ? (k === sizes.length - 1 ? RED : GOLD) : BLUE }, p))); return { pos, wires, dots }; };
+
+const neuron = (ins, ws, sumv, outv) => { const e = grp(), y = [320, 760]; const w = y.map((v) => ln(`M200 ${v}L560 540`, "#8b887f", 9, e)); y.forEach((v, i) => { add("circle", { cx: 190, cy: v, r: 74, fill: BLUE }, e); T(190, v + 26, ins[i], "lg on", e); }); const wt = y.map((v, i) => T(400, i ? 745 : 395, "× " + ws[i], "red", e)); ln("M560 540H1010", "#8b887f", 9, e); add("circle", { cx: 540, cy: 540, r: 92, fill: "#fffdf7", stroke: INK, "stroke-width": 8 }, e); const s = T(540, 568, "+", "lg bare", e), bx = grp(e); box(720, 460, 160, 160, "#fffdf7", bx, { rx: 18, stroke: GOLD, "stroke-width": 9 }); ln("M740 590H800L860 495", INK, 11, bx); const o = T(970, 505, outv, "lg red", e); return { e, w, wt, s, bx, o, bias: T(540, 700, "− 1", "shade", e) }; };
+const N1 = neuron(["3", "2"], ["2", "−1"], "4", "3"), N2 = neuron(["3", "2"], ["2", "−4"], "−2", "?"); N2.bias.remove();
+const B = grp(), P = plane({ x: [-2, 2], y: [-2, 2], parent: B }), V = (x, y) => `${P.X(x).toFixed(1)} ${P.Y(y).toFixed(1)}`, half = add("path", { d: `M${V(-2, 1)}L${V(1, -2)}L${V(2, -2)}L${V(2, 2)}L${V(-2, 2)}Z`, fill: GOLD, "fill-opacity": 0.28 }, B), band = add("path", { d: `M${V(-2, 1)}L${V(1, -2)}L${V(2, -2)}L${V(2, -1)}L${V(-1, 2)}L${V(-2, 2)}Z`, fill: RED, "fill-opacity": 0.22 }, B), l1 = ln(`M${V(-2, 1)}L${V(1, -2)}`, INK, 11, B), l2 = ln(`M${V(-1, 2)}L${V(2, -1)}`, INK, 11, B), spin = ln("", INK, 11, B), un = gauss(rng(4)), pts = [[-1, 1, RED], [1, -1, RED], [1, 1, BLUE], [-1, -1, BLUE]].flatMap(([x, y, c]) => Array.from({ length: 7 }, () => add("circle", { cx: P.X(x + 0.17 * un()), cy: P.Y(y + 0.17 * un()), fill: c, stroke: "#f4efe4", "stroke-width": 4 }, B))), says = [T(P.X(-1.2), P.Y(-1.62), "silent", "", B), T(P.X(1.1), P.Y(1.6), "awake", "shade", B)];
+const D = grp(), M = net([3, 4, 4, 4, 2], [150, 355, 560, 765, 970], D);
+const K = grp(), cells = (x, y, n, m, s, f, p) => { const e = grp(p); for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) box(x + j * s, y + i * s, s - 8, s - 8, f, e, { rx: 8, "fill-opacity": 0.35 + 0.6 * Math.abs(Math.sin(3.1 * i + 5.3 * j + x)) }); return e; }, m2 = cells(130, 380, 4, 4, 90, RED, K), m1 = cells(620, 380, 4, 4, 90, BLUE, K), m0 = cells(380, 380, 4, 4, 90, GOLD, K), mt = [T(305, 830, "W₂", "lg red", K), T(795, 830, "W₁", "lg blue", K), T(555, 830, "W", "lg shade", K)];
+lesson((t) => {
+  set(N1.e, { o: show("neuron", "border-0.3") }); N1.wt.forEach((e) => set(e, { o: go("neuron:weight") })); set(N1.s, { text: t > at("sum:three#2") ? "3" : t > at("sum:four") ? "4" : "+" }); set(N1.bias, { o: go("sum:bias") }); set(N1.bx, { o: go("bend:bends") }); set(N1.o, { o: go("bend:above") });
+  set(B, { o: show("border", "layer-0.3") }); set(half, { o: show("border:awake", "xor-0.2") }); says.forEach((e, i) => set(e, { o: show(i ? "border:awake" : "border:silent", "xor-0.2") })); set(l1, { o: Math.max(show("border:line", "xor-0.2"), show("two:own", "layer")) }); set(l2, { o: go("two:own+0.6") }); set(band, { o: go("two:red") }); pts.forEach((e, i) => set(e, { r: 19 * go(at("xor") + i * 0.02, 0.4) })); const th = 0.9 * t, cc = Math.cos(th), ss = Math.sin(th), rr = 2 / Math.max(Math.abs(cc), Math.abs(ss)); set(spin, { d: `M${V(-rr * cc, -rr * ss)}L${V(rr * cc, rr * ss)}`, o: show("xor:single", "two:two") });
+  set(D, { o: show("layer", "collapse-0.3") }); M.dots.forEach((q, k) => q.forEach((e, i) => { const m = k < 2 ? at("layer") + 0.2 * i : at("deep:next") + 0.4 * (k - 2); set(e, { o: go(m, 0.5) }); if (k) M.wires[k - 1][i].forEach((w, j) => { const pulse = clamp(1 - Math.abs((t * 1.3) % 5.5 - k)); set(w, { o: go(m, 0.5), stroke: t > at("deep:network") && pulse > 0.4 ? RED : "#8b887f" }); }); }));
+  set(K, { o: show("collapse", "quiz-0.4") }); const u = go("collapse:just", 1); set(m2, { transform: `translate(${250 * u} 0)`, o: 1 - u }); set(m1, { transform: `translate(${-240 * u} 0)`, o: 1 - u }); set(mt[0], { o: 1 - u }); set(mt[1], { o: 1 - u }); set(m0, { o: u }); set(mt[2], { o: u });
+  set(N2.e, { o: go("quiz", 0.4) }); N2.wt.forEach((e) => set(e, { o: go("quiz:weights") })); set(N2.s, { text: t > at("answer") ? "−2" : "+" }); set(N2.o, { text: t > at("answer") ? "0" : "?", o: go("quiz:relu") });
+});
+</script>
+</body>
+</html>

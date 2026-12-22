@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.2 Activation functions</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="sig-0.3">18.2</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="sig-0.3">Activation functions</div>
+    <div class="eq" style="top: 330px;" data-in="sig:sigmoid" data-out="relu-0.3">sigmoid</div>
+    <div class="say" style="top: 480px;" data-in="slope:quarter" data-out="relu-0.3">best slope: <span class='red'>¼</span></div>
+    <div class="say" style="top: 640px;" data-in="fade:millionth" data-out="relu-0.3">ten layers: (¼)<sup>10</sup> ≈ <span class='red'>0.000001</span></div>
+    <div class="eq" style="top: 330px;" data-in="relu" data-out="gelu-0.3">ReLU</div>
+    <div class="say" style="top: 480px;" data-in="relu:one" data-out="gelu-0.3">slope <span class='red'>1</span> when awake</div>
+    <div class="say" style="top: 600px;" data-in="dead:zero#2" data-out="gelu-0.3">slope 0 below: it can die</div>
+    <div class="eq" style="top: 330px;" data-in="gelu:gelu" data-out="ml-0.3">GELU</div>
+    <div class="say" style="top: 480px;" data-in="gelu:smoothed" data-out="ml-0.3">a ReLU with a soft corner</div>
+    <div class="say" style="top: 690px;" data-in="why:slope" data-out="ml-0.3">some slope left below zero</div>
+    <div class="say" style="top: 330px;" data-in="ml:language" data-out="quiz-0.4">language models: often GELU<br>simple networks: start with ReLU</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">three ReLUs, all awake. What is left?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">1 × 1 × 1 = <span class='red'>1</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Do not look at the bend. Look at its slope</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 18.3 How layers fold space</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="1" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+
+const erf = (x) => { const s = Math.sign(x), z = Math.abs(x), k = 1 / (1 + 0.3275911 * z); return s * (1 - ((((1.061405429 * k - 1.453152027) * k + 1.421413741) * k - 0.284496736) * k + 0.254829592) * k * Math.exp(-z * z)); }, sg = (x) => 1 / (1 + Math.exp(-x)), F = { sig: [sg, (x) => sg(x) * (1 - sg(x))], relu: [(x) => Math.max(0, x), (x) => (x > 0 ? 1 : 0)], gelu: [(x) => (x * (1 + erf(x / Math.SQRT2))) / 2, (x) => (1 + erf(x / Math.SQRT2)) / 2 + x * bell(x)] };
+const I = grp(), small = [["sigmoid", F.sig[0], 0, 1, BLUE], ["tanh", Math.tanh, -1, 1, GOLD], ["ReLU", F.relu[0], 0, 3, RED], ["GELU", F.gelu[0], -0.2, 3, INK]].map(([s, f, lo, hi, c], i) => { const e = grp(I), l = 110 + (i % 2) * 480, q = 90 + (i >> 1) * 480, X = (x) => l + 210 + 65 * x, Y = (y) => q + 300 - (250 * (y - lo)) / (hi - lo); ln(`M${l} ${Y(0)}H${l + 420}M${l + 210} ${q + 20}V${q + 320}`, PALE, 5, e); let w = ""; for (let k = 0; k <= 60; k++) { const x = -3 + k / 10; w += `${k ? "L" : "M"}${X(x).toFixed(1)} ${Y(f(x)).toFixed(1)}`; } ln(w, c, 11, e); T(l + 210, q + 395, s, "", e); return e; });
+const chart = (k, x, y, st) => { const e = grp(), P = plane({ x: [-x, x], y, step: st, box: [95, 110, 930, 400], parent: e }), Q = plane({ x: [-x, x], y: [-0.15, 1.15], step: [1, 0.25], box: [95, 610, 930, 380], parent: e }); T(110, 85, "output", "q", e, "start"); T(110, 588, "slope", "q", e, "start"); T(1012, Q.Y(1) + 52, "1", "sm q", e, "end"); return { e, P, Q, c: ln("", INK, 12, e), s: ln("", RED, 12, e), a: add("circle", { r: 22, fill: INK }, e), b: add("circle", { r: 22, fill: RED }, e) }; }, S = chart("sig", 6, [-0.15, 1.15], [1, 0.25]), U = chart("relu", 3, [-0.7, 3], [1, 1]), qt = T(S.Q.X(0), S.Q.Y(0.25) - 40, "¼", "lg red", S.e), old = ln(U.P.path(F.relu[0], -3, 3), PALE, 10, U.e);
+const H = grp(), hb = Array.from({ length: 11 }, (_, i) => box(945 - i * 85, 0, 62, 0, i ? RED : INK, H)); base(80, 1025, 800, H); T(976, 875, "end", "q", H); T(126, 875, "start", "q", H); T(560, 960, "the signal goes back, layer by layer", "q", H); const hn = T(560, 160, "", "lg", H);
+const Z = grp(), zs = [250, 560, 870].map((x) => { const e = grp(Z); add("circle", { cx: x, cy: 480, r: 100, fill: "#fffdf7", stroke: GOLD, "stroke-width": 10 }, e); ln(`M${x - 60} 520H${x}L${x + 55} 430`, INK, 11, e); T(x, 660, "× 1", "red", e); return e; }), za = [[1040, 980], [760, 670], [450, 360], [140, 60]].map(([a, c]) => add("path", { d: arrow(a, 480, c, 480, 16), fill: RED }, Z)), zq = T(130, 420, "?", "lg red", Z);
+lesson((t) => {
+  set(I, { o: show(0.1, "sig-0.3") }); small.forEach((e, i) => set(e, { o: go(0.3 + 0.35 * i) }));
+  const dr = (c, f, s, hi, x) => { const k = go(f, 1), m = go(s, 1.1); return [k, m, x]; }; set(S.e, { o: show("sig", "fade-0.3") }); { const k = go("sig+0.2", 1.4), m = go("slope:slope-0.3", 1.2), x = track(-5, ["slope:best-0.4", 1.2, 0], ["slope:far", 1.2, 5]); set(S.c, { d: S.P.path(F.sig[0], -6, -6 + 12 * k) }); set(S.s, { d: S.Q.path(F.sig[1], -6, -6 + 12 * m) }); set(S.a, { cx: S.P.X(x), cy: S.P.Y(F.sig[0](x)), o: go("slope:look") }); set(S.b, { cx: S.Q.X(x), cy: S.Q.Y(F.sig[1](x)), o: m }); set(qt, { o: show("slope:quarter", "slope:far") }); }
+  set(H, { o: show("fade", "relu-0.3") }); const n = clamp((t - at("fade:multiply")) / 3.2) * 10; hb.forEach((e, i) => { const v = 520 * 0.25 ** i * clamp(n - i + 1) * (i ? 1 : 1); set(e, { y: 800 - Math.max(v, n > i - 0.5 ? 4 : 0), height: Math.max(v, n > i - 0.5 ? 4 : 0) }); }); set(hn, { text: n < 1 ? "" : (0.25 ** Math.floor(n)).toFixed(Math.min(7, 2 * Math.floor(n))) });
+  set(U.e, { o: show("relu", "quiz-0.4") }); const g1 = t > at("gelu-0.2"), k = go("gelu:smoothed-0.2", 1.2), x = track(-2.4, ["relu:above-0.2", 1, 2], ["dead-0.1", 1, -1.6], ["why", 1, -0.4], ["ml", 1, 1.6]); const f = (v) => mix(F.relu[0](v), F.gelu[0](v), k), s = (v) => mix(F.relu[1](v), F.gelu[1](v), k), a = go("relu+0.3", 1.4), m = go("relu:slope-0.3", 1); set(U.c, { d: U.P.path(f, -3, -3 + 6 * a, 300) }); set(U.s, { d: k > 0.01 ? U.Q.path(s, -3, 3, 300) : m ? `M${U.Q.X(-3)} ${U.Q.Y(0)}H${U.Q.X(Math.min(0, -3 + 6 * m))}` + (m > 0.5 ? `M${U.Q.X(0)} ${U.Q.Y(1)}H${U.Q.X(-3 + 6 * m)}` : "") : "" }); set(old, { o: k }); set(U.a, { cx: U.P.X(x), cy: U.P.Y(f(x)), o: go("relu:itself") }); set(U.b, { cx: U.Q.X(x), cy: U.Q.Y(s(x)), o: m });
+  set(Z, { o: go("quiz", 0.4) }); za.forEach((e, i) => set(e, { o: go(`quiz:signal+${(i * 0.5).toFixed(1)}`) })); set(zq, { text: t > at("answer") ? "1" : "?", o: go("quiz:left") });
+});
+</script>
+</body>
+</html>

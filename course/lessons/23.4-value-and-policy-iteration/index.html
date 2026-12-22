@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>23.4 Value and policy iteration</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="zero-0.3">23.4</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="zero-0.3">Value and policy iteration</div>
+    <div class="say" style="top: 330px;" data-in="zero:zero" data-out="pol-0.3"><span class='shade'>value iteration</span></div>
+    <div class="say" style="top: 450px;" data-in="zero:zero" data-out="read-0.3">round <span id='rn'>0</span></div>
+    <div class="say" style="top: 450px;" data-in="read:plan" data-out="pol-0.3">then read the plan</div>
+    <div class="say" style="top: 330px;" data-in="pol:second" data-out="quiz-0.4"><span class='red'>policy iteration</span></div>
+    <div class="say" style="top: 450px;" data-in="pol:good" data-out="ml-0.3"><span id='ph'>judge the plan</span></div>
+    <div class="say" style="top: 600px;" data-in="stop:must" data-out="ml-0.3">never worse, so it must stop</div>
+    <div class="say" style="top: 480px;" data-in="ml:rules" data-out="quiz-0.4">needs the rules,<br>visits every square</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">left: 0, then worth 6.<br>Right: 3, then worth 4.</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">3 + 4 = <span class='red'>7</span> &gt; 6</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Judge, improve, and repeat</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 23.5 Monte Carlo and TD learning</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="1" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const star = (x, y, r0, p, fill = GOLD) => add("path", { d: "M" + Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? r0 * 0.45 : r0; return `${(x + q * Math.cos(a)).toFixed(1)} ${(y + q * Math.sin(a)).toFixed(1)}`; }).join("L") + "Z", fill, stroke: INK, "stroke-width": 5, "stroke-linejoin": "round" }, p);
+const robot = (p, s = 1) => { const e = grp(p), g = grp(e); ln("M0 -52V-78", INK, 8, g); add("circle", { cx: 0, cy: -84, r: 10, fill: RED }, g); box(-52, -52, 104, 96, RED, g, { rx: 22 }); for (const x of [-20, 20]) add("circle", { cx: x, cy: -10, r: 12, fill: "#f4efe4" }, g); g.setAttribute("transform", `scale(${s})`); return (x, y, o = 1) => set(e, { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, o }); };
+const world = (cols, rows, s, x0, y0, p, walls = []) => { const X = (i) => x0 + s * (i + 0.5), Y = (j) => y0 + s * (j + 0.5), cell = []; for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) cell.push(box(x0 + i * s, y0 + j * s, s, s, walls.some(([a, c]) => a === i && c === j) ? INK : "#fffdf7", p, { stroke: "#bdb5a2", "stroke-width": 4 })); return { X, Y, cell, at: (i, j) => cell[j * cols + i] }; };
+const ray = (x, y, d, L, w, p, fill = INK) => { const [a, c] = [[0, -1], [1, 0], [0, 1], [-1, 0]][d]; return add("path", { d: arrow(x, y, x + a * L, y + c * L, w), fill }, p); };
+
+const A = grp(), NX = 6, NY = 5, walls = [[3, 0], [3, 1], [3, 2]], G = world(NX, NY, 152, 104, 160, A, walls), isW = (i, j) => i < 0 || j < 0 || i >= NX || j >= NY || walls.some(([a, c]) => a === i && c === j), goal = (i, j) => i === 5 && j === 0, id = (i, j) => j * NX + i, dv = [[0, -1], [1, 0], [0, 1], [-1, 0]], go1 = (i, j, d) => (isW(i + dv[d][0], j + dv[d][1]) ? [i, j] : [i + dv[d][0], j + dv[d][1]]), all = []; for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) if (!isW(i, j)) all.push([i, j]);
+const zero = () => { const V = Array(NX * NY).fill(0); V[id(5, 0)] = 10; return V; }, sweep = (V) => { const o = [...V]; for (const [i, j] of all) if (!goal(i, j)) o[id(i, j)] = 0.9 * Math.max(...[0, 1, 2, 3].map((d) => V[id(...go1(i, j, d))])); return o; }, VI = [zero()]; for (let k = 0; k < 14; k++) VI.push(sweep(VI.at(-1)));
+const greedy = (V, old) => { const p = {}; for (const [i, j] of all) { const q = [0, 1, 2, 3].map((d) => V[id(...go1(i, j, d))]), m = Math.max(...q); p[id(i, j)] = old && q[old[id(i, j)]] > m - 1e-9 ? old[id(i, j)] : q.indexOf(m); } return p; }, judge = (p) => { let V = zero(); for (let k = 0; k < 60; k++) { const o = [...V]; for (const [i, j] of all) if (!goal(i, j)) o[id(i, j)] = 0.9 * V[id(...go1(i, j, p[id(i, j)]))]; V = o; } return V; };
+const P0 = {}; for (const [i, j] of all) P0[id(i, j)] = i === 5 ? 0 : 1; const PI = [[P0, judge(P0)]]; for (let k = 0; k < 6; k++) { const p = greedy(PI.at(-1)[1], PI.at(-1)[0]); PI.push([p, judge(p)]); } const best = greedy(VI.at(-1));
+const heat = all.map(([i, j]) => box(104 + i * 152 + 4, 160 + j * 152 + 4, 144, 144, GOLD, A)), num = all.map(([i, j]) => T(G.X(i), G.Y(j) + 18, "", "bare", A)), arrows = all.map(([i, j]) => [0, 1, 2, 3].map((d) => ray(G.X(i) - dv[d][0] * 44, G.Y(j) - dv[d][1] * 44, d, 88, 14, A, INK))); star(G.X(5), G.Y(0), 56, A, RED);
+const H = grp(); [[210, "6", BLUE], [910, "4", BLUE]].forEach(([x, v, c]) => { box(x - 100, 440, 200, 200, "#fffdf7", H, { rx: 18, stroke: c, "stroke-width": 9 }); T(x, 570, v, "xl bare", H); }); const hr = robot(H, 1.2), ha = [add("path", { d: arrow(470, 540, 335, 540, 18), fill: INK }, H), add("path", { d: arrow(650, 540, 785, 540, 18), fill: INK }, H)], ht = [T(400, 490, "+0", "", H), T(720, 490, "+3", "red", H)];
+lesson((t) => {
+  set(A, { o: show(0.1, "quiz-0.4") }); const second = t > at("pol-0.1"), k = Math.min(14, t < at("spread") ? (t > at("zero:take") ? 0 : 0) : 1 + 0 * t + Math.max(0, (t - at("spread:then")) / 0.55) + 0), n = t < at("spread:first") ? 0 : Math.floor(k), m1 = [at("imp:change"), at("stop"), at("stop") + 1.6, at("stop") + 3.2].filter((q) => t > q).length, V = second ? PI[m1][1] : VI[n], pl = second ? PI[m1][0] : best, shown = second ? go("pol:plan") : go("read:walk"), judged = second ? go("pol:good") : 1; $("rn").textContent = n; $("ph").textContent = t > at("imp:improve") ? "improve, judge, improve" : "judge the plan";
+  heat.forEach((e, i) => { const v = V[id(...all[i])]; set(e, { "fill-opacity": goal(...all[i]) ? 0.5 : (0.75 * judged * v * v) / 100 }); set(num[i], { text: goal(...all[i]) ? "" : fix(v, 1), o: goal(...all[i]) || second ? 0 : (1 - shown) * go("zero:zero") }); arrows[i].forEach((a, d) => set(a, { o: goal(...all[i]) || pl[id(...all[i])] !== d ? 0 : shown })); });
+  set(H, { o: go("quiz", 0.4) }); hr(560, 560); set(ha[0], { o: go("quiz:left") }); set(ht[0], { o: go("quiz:nothing") }); set(ha[1], { o: go("quiz:right"), fill: t > at("answer") ? RED : INK }); set(ht[1], { o: go("quiz:three") });
+});
+</script>
+</body>
+</html>

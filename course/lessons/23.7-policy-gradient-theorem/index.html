@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>23.7 The policy gradient theorem</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="wall-0.3">23.7</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="wall-0.3">The policy gradient theorem</div>
+    <div class="say" style="top: 330px;" data-in="wall:derivative" data-out="sum-0.3">no derivative through the world</div>
+    <div class="eq" style="top: 330px;" data-in="sum:reward" data-out="push-0.3">J = Σ p · R</div>
+    <div class="say" style="top: 480px;" data-in="sum:depend" data-out="log-0.3">only p depends on the knobs</div>
+    <div class="eq" style="top: 480px;" data-in="log:slope" data-out="push-0.3">∇p = p · ∇log p</div>
+    <div class="say" style="top: 640px;" data-in="log:average" data-out="push-0.3">still an average, so just act and see</div>
+    <div class="say" style="top: 330px;" data-in="push:well" data-out="base-0.3"><span class='shade'>went well</span>: more likely</div>
+    <div class="say" style="top: 450px;" data-in="push:badly" data-out="base-0.3"><span class='red'>went badly</span>: less likely</div>
+    <div class="say" style="top: 330px;" data-in="base:everything" data-out="base:subtract-0.2">all positive: all go up</div>
+    <div class="eq" style="top: 330px; font-size: 84px" data-in="base:subtract" data-out="same-0.3">(R − b) · ∇log p</div>
+    <div class="say" style="top: 480px;" data-in="base:average" data-out="same-0.3">b = 12, the average</div>
+    <div class="say" style="top: 330px;" data-in="same:noise" data-out="quiz-0.4">same direction, less noise</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">average 12, this one 10.<br>More or less likely?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="say" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='red'>less likely</span>: 10 − 12 = −2</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Do more of what worked better than expected</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 23.8 Actor-critic, TRPO and PPO</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="1" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const star = (x, y, r0, p, fill = GOLD) => add("path", { d: "M" + Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? r0 * 0.45 : r0; return `${(x + q * Math.cos(a)).toFixed(1)} ${(y + q * Math.sin(a)).toFixed(1)}`; }).join("L") + "Z", fill, stroke: INK, "stroke-width": 5, "stroke-linejoin": "round" }, p);
+const robot = (p, s = 1) => { const e = grp(p), g = grp(e); ln("M0 -52V-78", INK, 8, g); add("circle", { cx: 0, cy: -84, r: 10, fill: RED }, g); box(-52, -52, 104, 96, RED, g, { rx: 22 }); for (const x of [-20, 20]) add("circle", { cx: x, cy: -10, r: 12, fill: "#f4efe4" }, g); g.setAttribute("transform", `scale(${s})`); return (x, y, o = 1) => set(e, { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, o }); };
+const world = (cols, rows, s, x0, y0, p, walls = []) => { const X = (i) => x0 + s * (i + 0.5), Y = (j) => y0 + s * (j + 0.5), cell = []; for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) cell.push(box(x0 + i * s, y0 + j * s, s, s, walls.some(([a, c]) => a === i && c === j) ? INK : "#fffdf7", p, { stroke: "#bdb5a2", "stroke-width": 4 })); return { X, Y, cell, at: (i, j) => cell[j * cols + i] }; };
+const ray = (x, y, d, L, w, p, fill = INK) => { const [a, c] = [[0, -1], [1, 0], [0, 1], [-1, 0]][d]; return add("path", { d: arrow(x, y, x + a * L, y + c * L, w), fill }, p); };
+
+const soft = (l) => { const e = l.map(Math.exp), s = e[0] + e[1] + e[2]; return e.map((v) => v / s); }, nm = ["left", "stay", "right"], col = [BLUE, GOLD, RED];
+const A = grp(), ab = col.map((c, i) => [box(110 + i * 140, 0, 110, 0, c, A), T(165 + i * 140, 700, nm[i], "q", A)]), kn = col.map((c, i) => { add("circle", { cx: 165 + i * 140, cy: 830, r: 52, fill: "#fffdf7", stroke: INK, "stroke-width": 8 }, A); return ln("", c, 11, A); }); base(95, 535, 640, A); T(305, 945, "knobs", "q", A); const wd = grp(A); box(650, 380, 220, 260, INK, wd, { rx: 18 }); T(760, 700, "the world", "q", wd); T(760, 540, "?", "xl on", wd); add("path", { d: arrow(550, 510, 635, 510, 14), fill: INK }, wd); const rwd = grp(A); add("path", { d: arrow(885, 510, 950, 510, 14), fill: INK }, rwd); star(990, 510, 46, rwd); const cross = ln("M600 760H920M600 760l34 -26M600 760l34 26", RED, 9, A), cx1 = ln("M725 725l70 70M795 725l-70 70", RED, 14, A);
+const B = grp(), Yb = 760, bb = col.map((c, i) => [box(150 + i * 300, 0, 200, 0, c, B), T(250 + i * 300, 0, "", "lg", B), T(250 + i * 300, 830, nm[i], "", B), T(250 + i * 300, 930, "R = " + [2, 4, 9][i], "lg", B)]); base(110, 1010, Yb, B); T(560, 100, "chance of each action", "q", B); const pick = box(0, 170, 250, 800, "none", B, { rx: 20, stroke: INK, "stroke-width": 8, "stroke-dasharray": "4 18" }), tri = gauss(rng(5)), r1 = rng(9), seq = Array.from({ length: 30 }, () => { const u = r1(); return u < 0.3 ? 0 : u < 0.65 ? 1 : 2; });
+const E = grp(), R0 = [10, 12, 14], ey = (v) => 850 - 42 * v; base(110, 1010, 850, E); R0.forEach((v, i) => { box(170 + i * 300, ey(v), 160, 42 * v, col[i], E); T(250 + i * 300, 930, v, "lg", E); }); const ea = R0.map(() => add("path", { fill: INK }, E)), bl = ln(`M110 ${ey(12)}H1010`, INK, 8, E, { "stroke-dasharray": "4 18" }), blt = T(1010, ey(12) - 24, "b", "lg", E, "end");
+const N = grp(), un = gauss(rng(23)), rows = [[360, 190, INK, "without a baseline"], [760, 55, RED, "with a baseline"]].map(([y, s, c, w]) => { T(110, y - 130, w, c === RED ? "red" : "", N, "start"); ln(`M100 ${y + 60}H1020`, "#bdb5a2", 5, N); return Array.from({ length: 24 }, () => add("circle", { cx: 560 + s * Math.max(-2.2, Math.min(2.2, un())), cy: y + 22 * un(), r: 17, fill: c, "fill-opacity": 0.65 }, N)); }); ln("M560 260V860", INK, 7, N, { "stroke-dasharray": "4 18" });
+const H = grp(); base(110, 1010, 850, H); box(300, ey(12), 200, 42 * 12, "#b9cbe0", H); box(620, ey(10), 200, 420, RED, H); T(400, 930, "average", "", H); T(720, 930, "this one", "", H); T(400, ey(12) - 24, "12", "lg", H); T(720, ey(10) - 24, "10", "lg", H); const hd = add("path", { d: arrow(920, ey(12), 920, ey(10) + 60, 20), fill: RED }, H);
+lesson((t) => {
+  set(A, { o: show(0.1, "sum-0.3") }); const w = go("pol:knobs", 1.6), lo = [0.2 - 0.9 * w, 0.1 + 0.3 * w, -0.1 + 1 * w], pa = soft(lo); ab.forEach(([e], i) => set(e, { y: 640 - 620 * pa[i] * go("pol:chance"), height: 620 * pa[i] * go("pol:chance") })); kn.forEach((e, i) => { const a = lo[i] * 1.5 - 1.57; set(e, { d: `M${165 + i * 140} 830L${(165 + i * 140 + 38 * Math.cos(a)).toFixed(1)} ${(830 + 38 * Math.sin(a)).toFixed(1)}` }); }); set(wd, { o: go("wall:world") }); set(rwd, { o: go("pol:reward") }); for (const e of [cross, cx1]) set(e, { o: go("wall:derivative") });
+  set(B, { o: show("sum", "base-0.3") }); const up = go("push:well", 1.2), dn = go("push:badly", 1.2), pb = soft([0.05 - 1.1 * dn, 0.2, 0.25 + 1.0 * up]); bb.forEach(([e, x, , rr], i) => { const v = 560 * pb[i]; set(e, { y: Yb - v, height: v }); set(x, { y: Yb - v - 26, text: Math.round(100 * pb[i]) + "%" }); set(rr, { o: go("sum:reward+0.2") }); }); const k = Math.max(0, Math.floor((t - at("samp:act")) / 0.6)), j = t > at("push:badly") ? 0 : t > at("push-0.2") ? 2 : seq[k % 30]; set(pick, { x: 125 + 300 * j, o: go("samp:act") });
+  set(E, { o: show("base", "same-0.3") }); const c1 = go("base:subtract", 0.9); ea.forEach((e, i) => { const v = mix(R0[i], (R0[i] - 12) * 3.2, c1), y0 = 160 + 60 + (c1 > 0.5 ? 0 : 0); set(e, { d: Math.abs(v) < 1.2 ? "" : arrow(250 + 300 * i, v > 0 ? ey(R0[i]) - 16 : ey(R0[i]) + 30, 250 + 300 * i, v > 0 ? ey(R0[i]) - 16 - 9 * v - 20 : ey(R0[i]) + 30 - 14 * v, 16), fill: v < 0 ? "#fffdf7" : INK, o: go("base:everything") }); }); set(bl, { o: go("base:average") }); set(blt, { o: go("base:average") });
+  set(N, { o: show("same", "quiz-0.4") }); rows.forEach((q, j) => q.forEach((e, i) => set(e, { o: go(at(j ? "same:noise" : "same") + i * 0.04, 0.3) }))); set(H, { o: go("quiz", 0.4) }); set(hd, { o: go("answer") });
+});
+</script>
+</body>
+</html>
