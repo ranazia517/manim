@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>7.15 Magnets: two ends</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 7;</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="117.32" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="115.92" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const A = P.stage({ noor: [170, 1050, 1.45], sami: [1750, 1050, 1.45] }, { panel: [330, 60, 1260, 860] }), m1 = P.bar(A, 400, 120), m2 = P.bar(A, 400, 120), ar = [shape("", C.red, A), shape("", C.red, A)], wA = P.word(A, 960, 200, 120, C.red), wn = [P.word(A, 760, 700, 90, C.red), P.word(A, 1160, 700, 90, C.blue)];
+const B = P.stage({ sami: [300, 1040, 1.7] }, { panel: null, wall: "#dbe8ef", rug: "#e98a72" }), tb = G(B); box(460, 760, 1380, 34, C.wood, tb, 8); for (const x of [560, 1740]) box(x, 790, 40, 290, C.dark, tb, 6); const car = P.car(B, C.gold), cm = P.bar(B, 200, 56), hm = P.bar(B, 200, 56), stg = G(B); box(1395, 300, 30, 460, "#c9b48d", stg, 12); box(1250, 730, 320, 34, C.dark, stg, 8); const rings = [C.blue, C.red].map((c) => { const g = G(stg); oval(0, 0, 130, 34, c, g); oval(0, -14, 130, 34, c, g, { opacity: 0.75 }); oval(0, -14, 44, 12, "#f6efe0", g); return g; }), fl = P.word(B, 1410, 200, 100, C.red);
+const D = P.stage({ noor: [170, 1050, 1.45], sami: [1750, 1050, 1.45], pip: [1540, 1055, 1.5] }, { panel: [330, 60, 1260, 860] }), bm = P.bar(D, 620, 130), cl = Array.from({ length: 26 }, () => P.clip(D)), fil = G(D), wD = P.word(D, 960, 170, 100, C.red); // field lines of two poles
+const PX = 250, field = (x, y) => { let bx = 0, by = 0; for (const [px, q] of [[PX, 1], [-PX, -1]]) { const dx = x - px, dy = y, d = Math.hypot(dx, dy) ** 3; bx += q * dx / d; by += q * dy / d; } const n = Math.hypot(bx, by) || 1; return [bx / n, by / n]; };
+for (const a of [-2.5, -2, -1.5, -1, -0.5, 0.5, 1, 1.5, 2, 2.5]) { let x = PX + 14 * Math.cos(a), y = 14 * Math.sin(a), d = `M${x.toFixed(1)} ${y.toFixed(1)}`; for (let i = 0; i < 420; i++) { const [u, v] = field(x, y); x += u * 5; y += v * 5; if (Math.hypot(x + PX, y) < 14 || Math.abs(x) > 600 || Math.abs(y) > 330) break; if (i % 3 === 0) d += `L${x.toFixed(1)} ${y.toFixed(1)}`; } for (const q of [1, -1]) ln(d, "#4b545e", 7, put(G(fil), 0, 0, q, 0, 1), { "stroke-dasharray": "13 11" }); }
+const hl = [0, 1].map((i) => { const g = G(D); box(i ? 0 : -310, -65, 310, 130, i ? C.red : C.blue, g, 8); say(i ? 210 : -210, 32, i ? "N" : "S", 92, C.white, g); g.n = say(i ? 60 : -60, 32, i ? "S" : "N", 92, C.white, g); g.c = box(i ? 0 : -155, -65, 155, 130, i ? C.blue : C.red, g, 8); g.appendChild(g.n); return g; });
+const F = P.stage({ noor: [560, 1040, 1.7], sami: [1560, 1040, 1.6] }, { panel: null }), fg = put(G(F), 1060, 960); box(-190, -760, 380, 760, "#eef3f6", fg, 30, { stroke: C.grey, "stroke-width": 9 }); ln("M-190 -480H190", C.grey, 9, fg); box(140, -640, 20, 110, C.grey, fg, 8); box(140, -420, 20, 170, C.grey, fg, 8); for (const [x, y, c] of [[-90, -640, C.red], [0, -590, C.blue], [-60, -330, C.gold]]) box(x - 30, y - 22, 60, 44, c, fg, 10); const st = stars(16);
+film("Magnets: two ends", (t) => {
+  const s = scenes([[A], [B, "car-0.2"], [D, "str-0.2"], [G(A), "q-0.2"], [F, "you-0.2"]]); if (s === 3) op(A, 1);
+  const pair = (y, flip, gap, k2 = 1) => { put(m1, 960 - 200 - gap / 2, y, 1, 0); put(m2, 960 + 200 + gap / 2, y, 1, flip); op(m2, k2); m2.s.setAttribute("transform", `rotate(${-flip} -128 0)`); m2.n.setAttribute("transform", `rotate(${-flip} 128 0)`); };
+  const ars = (y, gap, inw, k) => { const o = 230 + gap / 2; [-1, 1].forEach((q, i) => { set(ar[i], { d: inw ? arrow(960 + q * (o + 60), y, 960 + q * (o - 90), y, 22) : arrow(960 + q * (o - 90), y, 960 + q * (o + 80), y, 22) }); op(ar[i], k); }); };
+  if (s === 0 || s === 3) { const wb = (g) => g + 5 * Math.sin(t * 22);
+    if (s === 3) { const f = go("q:turns", 0.8), c = clamp((t - at("a:click")) / 0.2) ** 2; pair(450, 180 - 180 * f, (t < at("q:turns") ? wb(210) : 210) * (1 - c)); ars(620, 210 * (1 - c), t > at("a"), t < at("q:turns") ? 1 : t > at("a") ? 1 : 0); wA.show(t < at("a") ? "turn one round ..." : "click!", t < at("a") ? pop("q:turns") : pop("a:click"), t < at("a") ? C.ink : C.leaf); wn.forEach((w) => w.show("", 0)); }
+    else { const z = t < at("nn") - 0.1 ? 0 : t < at("ss") - 0.1 ? 1 : t < at("rule") - 0.1 ? 2 : 3; if (z === 0) { const one = t < at("near") - 0.1; if (one) { put(m1, 960, 450, 1.5); op(m2, 0); op(ar[0], 0); op(ar[1], 0); } else { const a = go("near", 0.6), c = clamp((t - at("pull:click")) / 0.2) ** 2; pair(450, 0, (700 - 440 * a) * (1 - c)); ars(620, 260 * (1 - c), true, show("near:meets", "pull:click", 0.2)); } wA.show(one ? "" : "click!", one ? 0 : pop("pull:click"), C.leaf); wn[0].show("south", one ? pop("two:south") : 0, C.blue, 700, 640); wn[1].show("north", one ? pop("two:north") : 0, C.red, 1220, 640); }
+      else if (z === 1) { const pu = go("push:push", 0.3); pair(450, 180, wb(420 - 300 * go("nn:meets", 0.9) + 200 * pu)); ars(620, 320, false, go("push:push", 0.3)); wA.show("push!", pop("push:push"), C.red); wn.forEach((w) => w.show("", 0)); }
+      else if (z === 2) { put(m1, 0, 0); const pu = go("ss:push", 0.3), g = wb(160 + 160 * pu); put(m1, 960 - 200 - g / 2, 450, 1, 180); m1.s.setAttribute("transform", "rotate(-180 -128 0)"); m1.n.setAttribute("transform", "rotate(-180 128 0)"); put(m2, 960 + 200 + g / 2, 450, 1, 0); m2.s.setAttribute("transform", ""); m2.n.setAttribute("transform", ""); op(m2, 1); ars(620, 320, false, pu); wA.show("push!", pop("ss:push"), C.red); }
+      else { pair(330, 0, 0); op(m1, go("rule:different", 0.3)); op(m2, go("rule:different", 0.3)); op(ar[0], 0); op(ar[1], 0); wA.show("", 0); wn[0].show("different ends pull", pop("rule:different"), C.leaf, 960, 520); wn[1].show("equal ends push", pop("rule:equal"), C.red, 960, 720); } if (z !== 2) { m1.s.setAttribute("transform", ""); m1.n.setAttribute("transform", ""); } if (z < 3) op(m1, 1); }
+    A.go({ sami: { mood: during("push") || during("pull") ? "oh" : "smile" }, noor: { mood: during("nn") || during("q") ? "hmm" : "smile" } }); }
+  if (s === 1) { const f = t > at("float") - 0.1, k = clamp((t - at("car:push")) / 3), x = 820 + 560 * k; [tb, car, cm, hm].forEach((e) => op(e, f ? 0 : 1)); op(stg, f ? 1 : 0); put(car, x, 760, 1); car.go(x - 820); put(cm, x, 590, 1, 180); cm.s.setAttribute("transform", "rotate(-180 -64 0)"); cm.n.setAttribute("transform", "rotate(-180 64 0)"); const hx = x - 300; put(hm, hx + 0, 590); rings[0] && put(rings[0], 1410, 712); put(rings[1], 1410, 520 + 10 * Math.sin(t * 3) - 260 * (1 - go("float:ring", 0.7))); fl.show("it floats!", f ? pop("float:float") : 0); B.go({ sami: { x: f ? 760 : 200 + 560 * k + 80, y: 1050, rh: f ? undefined : [130, -250], look: [0.8, -0.2], mood: f ? "open" : "smile" } }); if (!f) B.appendChild(B.crew.sami); }
+  if (s === 2) { const cu = t > at("pip") - 0.1, fi = t > at("fil") - 0.1 && !cu, dip = go("str:dip", 0.7), up = go("ends", 0.7); op(bm, cu ? 0 : 1); put(bm, 960, fi ? 500 : 380 + 230 * dip - 230 * up); cl.forEach((e, i) => { op(e, fi || cu ? 0 : 1); const end = i < 22, side = i % 2 ? 1 : -1, j = Math.floor(i / 2), x0 = 960 + (((i * 197) % 700) - 350), y0 = 790 + ((i * 53) % 70), x1 = end ? 960 + side * (300 - (j % 4) * 34 + ((j * 7) % 12)) : 960 + [-60, 40, -10, 90][i - 22], y1 = end ? 470 + Math.floor(j / 4) * 40 + (j % 3) * 14 : i === 22 || i === 23 ? 470 : y0; const k = i > 23 ? 0 : up; put(e, x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, 0.7, i * 47 * (1 - k) + (end ? 90 : 20) * k + side * j * 3 * k); }); op(fil, fi ? go("fil:powder", 0.8) : 0); put(fil, 960, 500); wD.show(fi ? "" : "strong ends", fi || cu ? 0 : pop("ends:ends")); const br = go("cut:try", 0.4), nw = go("both:two", 0.4); hl.forEach((g, i) => { op(g, cu ? 1 : 0); put(g, 960 + (i ? 1 : -1) * 90 * br, 480, 1); op(g.n, nw); op(g.c, nw); }); if (cu) wD.show("two whole magnets!", pop("both:magnets"), C.leaf); D.go({ pip: { hide: !cu, up: hop("pip:cut", 60) }, sami: { mood: during("both") || during("ends") ? "open" : "smile" }, noor: { mood: during("cut") ? "hmm" : "smile" } }); }
+  if (s === 4) F.go({ noor: { rh: t > at("yes") && t < at("yes:cupboard") ? [100, -200] : undefined }, sami: {} });
+  st.burst(s === 0 ? (t < at("nn") ? "pull:click" : "rule:pull") : s === 1 ? "float:float" : s === 2 ? "both:magnets" : s === 3 ? "a:click" : "yes", s === 1 ? 1410 : 960, 330, 480);
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>7.1 Hundreds, tens and ones</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 7;</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="119.1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="117.70" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const Z = 32, FY = 850;
+const A = P.stage({ noor: [150, 1040, 1.4], sami: [1770, 1040, 1.4] }, { panel: [290, 60, 1340, 870] }), un = P.unit(A, C.gold, Z), rd = P.rod(A, C.blue, Z), rs = Array.from({ length: 10 }, () => P.rod(A, C.leaf, Z)), fl = P.flat(A, C.leaf, Z), th = P.thousand(A, C.red, Z), NX = [390, 520, 780, 1210], num = NX.map((x, i) => P.word(A, x, [760, 460, 460, 300][i], [80, 90, 100, 120][i], ["#b07a10", C.blue, C.leaf, C.red][i])), tm = [0, 1, 2].map((i) => P.word(A, [455, 650, 990][i], 900, 46, C.red));
+const B = P.stage({ noor: [140, 1040, 1.35], sami: [1780, 1040, 1.35], pip: [1650, 1050, 1.3] }, { panel: [290, 50, 1300, 880], wall: "#dbe8ef", rug: "#e98a72" }), HX = [600, 1030, 1390], hd = ["hundreds", "tens", "ones"].map((w, i) => { const c = [C.leaf, C.blue, "#c98d17"][i]; box(HX[i] - [215, 160, 130][i], 90, [430, 320, 260][i], 250, C.white, B, 24, { stroke: c, "stroke-width": 9 }); say(HX[i], 142, w, 50, c, B); return P.word(B, HX[i], 240, 180, c); }), worth = P.word(B, 940, 410, 84, C.red), Fs = Array.from({ length: 6 }, () => P.flat(B, C.leaf, 26)), Rs = Array.from({ length: 6 }, () => P.rod(B, C.blue, 26)), Us = Array.from({ length: 6 }, () => P.unit(B, C.gold, 26)), pw = P.card(B, 330, 170, 130, C.red);
+const D = P.stage({ noor: [210, 1040, 1.5], sami: [1710, 1040, 1.5] }), big = P.word(D, 960, 280, 250), sub = P.word(D, 960, 520, 90, C.red), cs = [2, 7, 5].map((n, i) => P.card(D, 250, 300, 230, [C.blue, C.red, C.leaf][i])), st = stars(20);
+film("Hundreds, tens and ones", (t) => {
+  const s = scenes([[A], [B, "num-0.2"], [D, "nine-0.2"]]);
+  if (s === 0) { A.go({ sami: { mood: during("tho2") || during("hun2") ? "open" : "smile" }, noor: { mood: during("tho") ? "oh" : "smile" } }); const z = 1 - go("ten", 0.6); put(un, NX[0] + 570 * z, FY - 170 * z, Math.max(0.001, pop("one:cube") * (1 + 7 * z)));
+    put(rd, NX[1], FY + hop("ten:rod", 30), 1); rd.u.forEach((e, i) => put(e, 0, -i * Z, Math.max(0.001, pop(at("ten:ten") + i * 0.09, 0.25)))); op(rd, t > at("ten") ? 1 : 0);
+    const f = t > at("hun:flat") - 0.05; rs.forEach((e, i) => { const k = go(at("hun:ten") + i * 0.1, 0.4); put(e, NX[2] - 4.5 * Z + i * Z, FY - 200 * (1 - k)); op(e, f ? 0 : k); }); put(fl, NX[2], FY + hop("hun:flat", 24)); op(fl, f ? 1 : 0); put(th, NX[3] - 20, FY); th.go(10 * line("tho:ten", at("tho:block") - at("tho:ten"))); op(th, t > at("tho") ? 1 : 0);
+    ["1", "10", "100", "1000"].forEach((w, i) => num[i].show(w, pop(["one:one#2", "ten:ten#2", "hun2", "tho2"][i]) * (i || t > at("ten") ? 1 : 1), undefined, i === 0 ? NX[0] + 570 * z + 180 * z : i === 3 ? 1235 : NX[i], i === 0 ? 760 - 250 * z : i === 3 ? 300 : 460)); tm.forEach((e, i) => e.show("× 10", pop("tho2:ten") * 1)); }
+  if (s === 1) { const p1 = t < at("zero") - 0.2, k5 = go("more:one", 0.5), nf = p1 ? 3 * line("num:three", 0.5) : 4 * line("zero:four", 0.6) + k5, nr = p1 ? 5 * line("num:five", 0.6) : 0, nu = p1 ? 2 * line("num:two", 0.4) : 6 * line("zero:six", 0.6), gr = (n, i) => { const f = clamp(n - i); return f <= 0 ? 0.001 : 1 + 2.7 * (f - 1) ** 3 + 1.7 * (f - 1) ** 2; };
+    Fs.forEach((e, i) => put(e, 470 + i * 72, 890 - i * 34 + (p1 ? hop("w3", 20) : 0), gr(nf, i))); Rs.forEach((e, i) => put(e, 930 + i * 50, 890 + (p1 ? hop("w5", 20) : 0), gr(nr, i))); Us.forEach((e, i) => put(e, 1340 + (i % 3) * 50, 890 - Math.floor(i / 3) * 50 + (p1 ? hop("w2", 20) : 0), gr(nu, i))); [Fs, Rs, Us].forEach((l, j) => l.forEach((e, i) => op(e, i < [nf, nr, nu][j] ? 1 : 0)));
+    const d = p1 ? ["3", "5", "2"] : [t < at("more:one") ? "4" : "5", "0", "6"], k = p1 ? [pop("ans:three"), pop("ans:fifty"), pop("ans:two")] : [t < at("m1") ? pop("four:four") : 1 + 0.2 * show("m1", "nine"), pop("no:zero"), pop("four:six")], up = (r) => 1 + 0.2 * (t > at(r) && t < at(r + ".end") ? 1 : 0); hd.forEach((e, i) => e.show(t > at("more:one") && i === 0 && t < at("m1") ? "?" : d[i], k[i] * (p1 ? up(["w3", "w5", "w2"][i]) : 1)));
+    p1 ? worth.show(t < at("w5") ? "= 300" : t < at("w2") ? "= 50" : "= 2", t < at("w3") ? 0 : pop(t < at("w5") ? "w3:three#2" : t < at("w2") ? "w5:fifty" : "w2:two#2"), C.red, t < at("w5") ? HX[0] : t < at("w2") ? HX[1] : HX[2], 400) : worth.show(t < at("m1") ? "406" : "506", t < at("m1") ? pop("four:hundred") * (1 - go("more", 0.3)) : pop("m1:five"), C.red, 1110, 700); pw.show(1390, 470, "46?", pop("pip:forty") * (1 - go("no:tens", 0.4)), C.red);
+    B.go({ pip: { hide: p1, up: hop("pip:forty", 60) }, sami: { x: 1790, mood: during("no") ? "hmm" : during("m1") ? "open" : "smile" }, noor: { mood: during("ans") || during("four") ? "open" : "smile" } }); }
+  if (s === 2) { const q = t < at("you") - 0.2; big.show(q ? (t < at("n1") ? "999" : "1000") : t < at("yes") ? "" : "752", q ? (t < at("n1") ? pop("nine:nine") : pop("n1:one")) : 0, t < at("n1") ? C.ink : C.red); sub.show(t < at("n1") ? "+ 1 = ?" : "ten hundreds", q ? (t < at("n1") ? pop("nine.end") : pop("n1:fill")) : 0); const to = [2, 0, 1]; cs.forEach((c, i) => { const k = go("yes", 0.7), x = 640 + 320 * (i + (to[i] - i) * k); c.show(x, 470 - 120 * Math.sin(Math.PI * k) * (i ? 1 : -1), [2, 7, 5][i], q ? 0 : pop(["you:two", "you:seven", "you:five"][i])); }); D.go({ sami: { mood: during("n1") ? "open" : during("nine") ? "hmm" : "smile" } }); }
+  st.burst(s === 0 ? (t < at("tho") ? "hun2" : "tho2") : s === 1 ? (t < at("zero") ? "ans:three" : t < at("more") ? "four:four" : "m1:five") : t < at("you") ? "n1:one" : "yes", s === 0 ? (t < at("tho") ? 780 : 1235) : 960, s === 2 ? 380 : 260, 480);
+});
+}
+</script>
+</body>
+</html>

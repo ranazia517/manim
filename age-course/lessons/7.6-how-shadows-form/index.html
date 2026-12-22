@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>7.6 How shadows form</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 7;</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="121.91" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="120.51" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+// Seen from the side: a lamp, a hand or a sheet, and a wall that we look at from an angle.
+const hand = (p, c) => { const g = G(p); const o = { stroke: c, "stroke-width": 6 }; for (const [x, a, h] of [[-46, -8, 120], [-16, -2, 142], [15, 3, 136], [44, 10, 108]]) { const f = put(G(g), x, -10, 1, a); box(-13, -h, 26, h + 20, c, f, 13); } put(shape("M-14 0Q-10 -74 6 -78Q20 -74 14 0Z", c, g, o), -58, 38, 1, -52); shape("M-60 -20Q-66 60 -30 90H30Q64 60 58 -20Z", c, g, o); box(-30, 84, 60, 130, c, g, 6); return g; };
+const LX = 270, LY = 470, WX = 1500;
+const A = P.stage({ sami: [900, 1070, 1.5], noor: [1810, 1060, 1.25], pip: [600, 1050, 1.7] }, { panel: null, wall: "#5b6b86", rug: "#46566f" }), wl = shape(`M${WX - 150} 40L${WX + 150} 110V850L${WX - 150} 950Z`, "#fff3cf", A, { stroke: "#c9b98a", "stroke-width": 8 }), beam = shape("", "#ffe89a", A, { opacity: 0.5 }), edge = [P.ray(A), P.ray(A)], mid = Array.from({ length: 5 }, () => P.ray(A, "#ffc12e", 7)), cpW = add("clipPath", { id: "wallclip" }, A), cpS = add("path", { d: `M${WX - 150} 40L${WX + 150} 110V850L${WX - 150} 950Z` }, cpW), shW = G(A), sh = G(shW), shH = hand(sh, "#3a3f57"), shR = box(-60, -110, 120, 220, "#3a3f57", sh, 4), gr = P.lamp(A), hh = hand(A, "#b97f55"), pn = { gl: box(-20, -150, 40, 300, "#bfe6f5", A, 6, { stroke: "#6fb7dd", "stroke-width": 7, opacity: 0.6 }), pa: box(-20, -150, 40, 300, "#fffdf4", A, 6, { stroke: "#cdbb92", "stroke-width": 7 }), wo: box(-20, -150, 40, 300, C.wood, A, 6, { stroke: C.dark, "stroke-width": 7 }) }, wd = P.word(A, 850, 130, 110, C.white), w2 = P.word(A, 850, 240, 60, "#ffe89a"), mon = G(A);
+for (const e of ["sami", "noor", "pip"]) A.appendChild(A.crew[e]);
+shW.setAttribute("clip-path", "url(#wallclip)"); const pbW = G(A); pbW.setAttribute("clip-path", "url(#wallclip)"); const pb = G(pbW); // Pip's shadow, a giant bird
+{ oval(0, -62, 54, 52, "#3a3f57", pb); oval(8, -95, 40, 36, "#3a3f57", pb); shape("M44 -104L74 -96L44 -84Z", "#3a3f57", pb); ln("M-4 -126Q-16 -148 -26 -144M0 -127Q0 -152 8 -154", "#3a3f57", 8, pb); ln("M-14 -16V4M16 -16V4", "#3a3f57", 9, pb); shape("M-40 -70L-120 -130L-84 -30ZM44 -70L112 -140L88 -30Z", "#3a3f57", pb); }
+const B = P.stage({ noor: [230, 1040, 1.5], sami: [1690, 1040, 1.5] }, { wall: "#dbe8ef", rug: "#e98a72" }), th = [G(B), G(B), G(B)]; P.plate(th[0], 230); oval(0, 0, 112, 112, C.white, th[0], { stroke: C.blue, "stroke-width": 9 }); oval(0, 0, 72, 72, "none", th[0], { stroke: C.blue, "stroke-width": 5 }); box(-100, -110, 200, 220, "#bfe6f5", th[1], 8, { stroke: C.wood, "stroke-width": 16, "fill-opacity": 0.5 }); ln("M0 -110V110M-100 0H100", C.wood, 10, th[1]); put(P.open(th[2]), 0, 70, 0.85); const tsh = [0, 1, 2].map((i) => oval([620, 960, 1300][i], 560, 120, 30, "#3a3f57", B, { opacity: 0.6 })), tl = P.word(B, 960, 740, 90, C.leaf), two = G(B), sk = [-1, 1].map((i) => { const g = put(G(two), 960 + i * 62, 470); dot(0, -70 - (i > 0 ? 50 : 0), 78, "#3a3f57", g); return g; }); box(840, 440, 240, 330, "#3a3f57", two, 70); const st = stars(16);
+film("How shadows form", (t) => {
+  const s = scenes([[A], [B, "q-0.2"]]);
+  if (s === 0) { gr.go(1); put(gr, LX - 158, LY + 318, 1); const T3 = t > at("three") - 0.2 && t < at("big") - 0.2, P3 = t > at("pip") - 0.2 && t < at("day") - 0.2; const mat = !T3 ? "" : t < at("gl") - 0.1 ? "all" : t < at("pa") - 0.1 ? "gl" : t < at("wo") - 0.1 ? "pa" : "wo";
+    const D = track(930, ["big:move", 1.6, 700], ["b2:move", 1.6, 1230], ["day", 0.6, 930]), present = T3 || P3 ? 0 : t < at("hand:puts") ? 0 : 1, H = T3 ? 150 : 150, f = (WX - LX) / (D - LX), half = H * f, HS = H / 150;
+    op(hh, present); put(hh, D, LY + 10, HS); const y1 = LY - half, y2 = LY + half, on = present || (T3 && mat !== "all" && mat !== "gl"); const dim = mat === "gl" ? 0.12 : mat === "pa" ? 0.4 : mat === "wo" ? 1 : present;
+    set(beam, { d: `M${LX} ${LY}L${WX - 150} 40V950Z` }); op(beam, 0.28 * go("lamp:shines", 0.5)); const tx = T3 ? 840 : D, ff = (WX - LX) / (tx - LX), hw = Math.min(395, H * ff); edge.forEach((r, i) => r.go([[LX, LY], [WX, LY + (i ? 1 : -1) * hw]], P3 ? 0 : (T3 ? (mat === "all" ? 0 : 1) : go("sh", 0.8)), true)); mid.forEach((r, i) => { const a = (i - 2) / 2.6, y = LY + a * hw, blocked = (T3 && (mat === "wo" || (mat === "pa" && i % 2))) || present, end = blocked ? tx - 24 : WX; r.go([[LX, LY], [end, LY + ((end - LX) / (WX - LX)) * (y - LY)]], P3 || mat === "all" ? 0 : go("lamp:light", 0.8)); });
+    const shk = P3 ? 0 : T3 ? (mat === "all" ? 0 : dim) : present * go("sh:shadow", 0.5) * (t < at("sh:shadow") ? 0 : 1); op(sh, shk * 0.85); op(shH, T3 ? 0 : 1); op(shR, T3 ? 1 : 0); sh.setAttribute("transform", `translate(${WX} ${LY + 8}) skewY(14) scale(${0.75 * Math.min(2.6, ff)} ${Math.min(2.62, ff)})`); if (T3) sh.setAttribute("transform", `translate(${WX} ${LY}) skewY(14) scale(1 ${(H * ff) / 110})`);
+    ["gl", "pa", "wo"].forEach((k, i) => { const all = mat === "all", x = all ? 700 + i * 170 : 840; put(pn[k], x, LY, all ? Math.max(0.001, pop(["three:glass", "three:paper", "three:board"][i])) : 1); op(pn[k], all ? 1 : mat === k ? 1 : 0); });
+    const W = mat === "gl" ? ["transparent", "gl:transparent"] : mat === "pa" ? ["translucent", "pa:translucent"] : mat === "wo" ? ["opaque", "wo:opaque"] : null; W ? wd.show(W[0], pop(W[1])) : wd.show(during("day", 0, 2) ? "a place without light" : "", pop("day:place") * 0.8); w2.show(mat === "gl" ? "lets nearly all light through" : mat === "pa" ? "lets some light through" : "stops all the light", W ? go(W[1], 0.4) : 0);
+    pb.setAttribute("transform", `translate(${WX} 850) skewY(4) scale(1.15 4.6)`); op(pb, P3 ? 0.85 * go("pip", 0.3) : 0); A.go({ sami: { x: T3 || P3 ? 1000 : D + 20, hide: T3 || P3, y: 1085, s: 1.45, rh: [-8, -250], look: [0.6, -0.3], mood: during("b1") ? "open" : "smile" }, noor: { look: [-0.7, -0.4], mood: during("pip") ? "oh" : during("me") ? "open" : "smile" }, pip: { hide: !P3, x: 520, y: 1000, s: 1.7, mood: "smile", look: [0.9, -0.2], up: hop("pip:help", 60), flap: during("pip") ? 1 : 0 } }); }
+  if (s === 1) { const y = t > at("you") - 0.2; th.forEach((e, i) => { put(e, 620 + i * 340, 390 + (i === 1 ? hop("a", 50) : 0), Math.max(0.001, pop(["q:plate", "q:window", "q:book"][i]) * 1.1)); op(e, y ? 0 : 1); }); tsh.forEach((e, i) => op(e, y ? 0 : go("a", 0.4) * (i === 1 ? 0.1 : 0.6))); tl.show(y ? "two heads?" : "transparent", y ? pop("you:shadow") * (1 - go("yes:friend", 0.4)) : pop("a:transparent"), C.leaf, 960, y ? 400 : 740); op(two, y ? go("yes:friend", 0.5) : 0); B.go({ sami: { mood: during("yes") ? "open" : "smile" } }); }
+  st.burst(s === 0 ? (t < at("three") ? "sh:shadow" : t < at("pip") ? "b1:grows" : "me") : t < at("you") ? "a" : "yes", s === 0 ? 1450 : 960, 400, 420);
+});
+}
+</script>
+</body>
+</html>
