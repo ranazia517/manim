@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>4.1 Eigenvectors and eigenvalues</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+.mx { display: inline-grid; position: relative; vertical-align: middle; gap: 0 0.42em; padding: 0 0.3em; margin: 0 0.06em; line-height: 1.08; text-align: center; }
+.mx::before, .mx::after { content: ""; position: absolute; top: 4px; bottom: -2px; width: 14px; border: 5px solid; }
+.mx::before { left: 0; border-right: 0; } .mx::after { right: 0; border-left: 0; }
+#art text.tiny { font-size: 38px; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="96.16" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="turn-0.2">4.1</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="turn-0.2">Eigenvectors and eigenvalues</div>
+    <div class="eq" style="top: 330px;" data-in="turn" data-out="eq-0.3"><i>A</i> = <span class='mx' style='grid-template-columns:repeat(2,auto);'><span>1.5</span><span>1</span><span>0.5</span><span>1</span></span></div>
+    <div class="say" style="top: 590px;" data-in="turn:one" data-out="stay-0.3">off its line</div>
+    <div class="say" style="top: 590px; white-space:nowrap" data-in="stay:only" data-out="name-0.3"><span class='red'>same line, 2× as long</span></div>
+    <div class="say" style="top: 590px;" data-in="name:eigenvector" data-out="eq-0.3"><span class='red'>eigenvector</span></div>
+    <div class="say" style="top: 680px;" data-in="name:eigenvalue" data-out="eq-0.3"><span class='red'>eigenvalue 2</span></div>
+    <div class="say" style="top: 800px;" data-in="other:shrinks" data-out="eq-0.3"><span class='blue'>eigenvalue ½</span></div>
+    <div class="big" style="top: 330px;" data-in="eq:a" data-out="find-0.3"><i>A</i><span class='red'><i>v</i></span> = <i>λ</i><span class='red'><i>v</i></span></div>
+    <div class="say" style="top: 560px;" data-in="eq:whole" data-out="find-0.3">on this line, the matrix is one number</div>
+    <div class="eq" style="top: 300px;" data-in="find:move" data-out="none-0.3">(<i>A</i> − <i>λI</i> )<i>v</i> = 0</div>
+    <div class="eq" style="top: 420px;" data-in="det:determinant" data-out="none-0.3">det(<i>A</i> − <i>λI</i> ) = 0</div>
+    <div class="mid" style="top: 540px;" data-in="poly:lambda" data-out="none-0.3"><i>λ</i><sup>2</sup> − 2.5<i>λ</i> + 1 = 0</div>
+    <div class="eq" style="top: 680px;" data-in="find:minus" data-out="none-0.3"><i>λ</i> = <span class='shade' id='lam'></span></div>
+    <div class="mid q" style="top: 800px;" data-in="det:determinant" data-out="none-0.3">det = <span id='dt'></span></div>
+    <div class="eq" style="top: 330px;" data-in="none" data-out="rank-0.3"><span class='mx' style='grid-template-columns:repeat(2,auto);'><span>0</span><span>−1</span><span>1</span><span>0</span></span></div>
+    <div class="say" style="top: 590px;" data-in="none:knocks" data-out="rank-0.3">every arrow turns: no real eigenvectors</div>
+    <div class="say" style="top: 330px;" data-in="rank" data-out="quiz-0.4">PageRank</div>
+    <div class="mid" style="top: 440px;" data-in="rank:links" data-out="quiz-0.4">links = the matrix</div>
+    <div class="mid" style="top: 520px;" data-in="rank:settles" data-out="quiz-0.4"><span class='red'>the settled crowd = an eigenvector</span></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 380px;" data-in="quiz+0.3" data-out="end-0.4"><span class='mx' style='grid-template-columns:repeat(2,auto);'><span>2</span><span>0</span><span>0</span><span>3</span></span></div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="big" style="top: 660px;" data-in="answer" data-out="end-0.4">3</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">An eigenvector stays on its line. Its eigenvalue is the stretch</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 4.2 Diagonalisation and matrix powers</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="94.66" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0";
+const I2 = [[1, 0], [0, 1]], mix = (A, B, s) => A.map((r, i) => r.map((v, j) => v + (B[i][j] - v) * s));
+const mm = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const ap = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+const rot = (d) => [[Math.cos(d * R), -Math.sin(d * R)], [Math.sin(d * R), Math.cos(d * R)]], diag = (a, b) => [[a, 0], [0, b]];
+const poly = (pts, end = "") => "M" + pts.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join("L") + end;
+add("path", { d: "M95 75H1025V1005H95Z" }, add("clipPath", { id: "frame" }));
+// A plane whose drawings stay inside its frame.
+const world = (r, o = {}) => {
+  const g = add("g", {}), P = plane({ x: o.x || [-r, r], y: o.y || [-r, r], parent: g }), c = add("g", { "clip-path": "url(#frame)" }, g);
+  return { g, c, X: P.X, Y: P.Y, path: P.path, to: (v) => [P.X(v[0]), P.Y(v[1])] };
+};
+// The grid after a matrix has moved it.
+const warp = (W, col = BLUE, n = 9) => {
+  const e = add("path", { fill: "none", stroke: col, "stroke-width": 3.5, "stroke-opacity": 0.45 }, W.c);
+  return (M, o = 1) => { let d = ""; for (let i = -n; i <= n; i++) d += poly([[i, -n], [i, n]].map((v) => W.to(ap(M, v)))) + poly([[-n, i], [n, i]].map((v) => W.to(ap(M, v)))); set(e, { d, o, "stroke-width": 3.5 + 9 * Math.max(0, 1 - Math.abs(M[0][0] * M[1][1] - M[0][1] * M[1][0]) / 0.06) }); };
+};
+const vec = (W, col, w = 13) => { const e = add("path", { fill: col }, W.c); return (v, o = 1, from = [0, 0]) => set(e, { d: arrow(...W.to(from), ...W.to(v), w), o }); };
+const ray = (W, col, w = 5) => { const e = add("line", { stroke: col, "stroke-width": w, "stroke-dasharray": "4 15", "stroke-linecap": "round" }, W.c); return ([x, y], o = 1) => { const k = 20 / Math.hypot(x, y), a = W.to([-x * k, -y * k]), b = W.to([x * k, y * k]); set(e, { x1: a[0], y1: a[1], x2: b[0], y2: b[1], o }); }; };
+// A circle after a matrix has moved it.
+const loop = (W, col, w = 9, fill = "none") => { const e = add("path", { fill, "fill-opacity": 0.13, stroke: col, "stroke-width": w, "stroke-linejoin": "round" }, W.c); return (M, o = 1, r = 1) => set(e, { d: poly(Array.from({ length: 97 }, (_, i) => W.to(ap(M, [r * Math.cos(i * 3.75 * R), r * Math.sin(i * 3.75 * R)]))), "Z"), o }); };
+const word = (g, cls = "", anchor = "middle") => { const e = add("text", { class: cls, "text-anchor": anchor }, g); return (x, y, text, o = 1) => set(e, { x, y, text, o }); };
+// A matrix of numbers in brackets: x, y is its top left corner, s the size of a cell.
+const mat = (g, x, y, s, rows, cls = "lg", w = s) => {
+  const n = rows.length, m = rows[0].length, box = add("g", {}, g);
+  add("path", { d: `M${x + 22} ${y}H${x}V${y + n * s}H${x + 22}M${x + m * w - 22} ${y}H${x + m * w}V${y + n * s}H${x + m * w - 22}`, fill: "none", stroke: INK, "stroke-width": 6 }, box);
+  return { box, t: rows.map((r, i) => r.map((v, j) => add("text", { x: x + (j + 0.5) * w, y: y + (i + 0.5) * s + 27, "text-anchor": "middle", class: cls, text: v }, box))) };
+};
+// Filled tiles, with a number in each if given.
+const tiles = (g, x, y, s, rows, fill, cls = "on") => rows.map((r, i) => r.map((v, j) => {
+  const c = add("g", {}, g), e = add("rect", { x: x + j * s + 3, y: y + i * s + 3, width: s - 6, height: s - 6, rx: Math.min(8, s / 8), fill: typeof fill === "function" ? fill(v, i, j) : fill }, c);
+  return { c, e, t: add("text", { x: x + (j + 0.5) * s, y: y + (i + 0.5) * s + 18, "text-anchor": "middle", class: v === 0 ? cls.replace("on", "bare q") : cls, text: v }, c) };
+}));
+// The sign for a Kronecker product.
+const ox = (g, x, y, r = 34) => add("path", { d: `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0M${x - r / 2} ${y - r / 2}l${r} ${r}M${x + r / 2} ${y - r / 2}l${-r} ${r}`, fill: "none", stroke: INK, "stroke-width": 6 }, g);
+const block = (g, x, y, w, h, col, text = "", cls = "lg on") => { const b = add("g", {}, g); add("rect", { x, y, width: w, height: h, rx: 6, fill: col }, b); if (text) add("text", { x: x + w / 2, y: y + h / 2 + 26, "text-anchor": "middle", class: cls, "font-style": "italic", text }, b); return b; };
+// Random dots that are the same every time.
+const dice = (n, seed = 7) => { let s = seed; const u = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) u(); return Array.from({ length: n }, () => { const a = Math.sqrt(-2 * Math.log(u())), b = 2 * Math.PI * u(); return [a * Math.cos(b), a * Math.sin(b)]; }); };
+
+const A = [[1.5, 1], [0.5, 1]], W = world(5), grid = warp(W);
+const r1 = ray(W, RED), r2 = ray(W, BLUE), r0 = ray(W, INK);
+const a0 = vec(W, INK), a1 = vec(W, RED), a2 = vec(W, BLUE);
+const lost = vec(W, "#9a968c", 9), n1 = word(W.g, "red"), n2 = word(W.g, "blue");
+// Four web pages and their links.
+const N = add("g", {}), at4 = [[250, 300], [820, 250], [560, 600], [240, 860]], links = [[0, 1], [0, 2], [1, 2], [2, 0], [3, 2]], out = [2, 1, 1, 1];
+const steps = [[0.25, 0.25, 0.25, 0.25]];
+for (let k = 0; k < 30; k++) { const p = steps[k], q = [0.0375, 0.0375, 0.0375, 0.0375]; links.forEach(([a, b]) => (q[b] += (0.85 * p[a]) / out[a])); steps.push(q); }
+const wires = links.map(() => add("path", { fill: "#9a968c" }, N)), walkers = links.flatMap((l, i) => [0, 1, 2].map((k) => [l, k / 3 + i * 0.13, add("circle", { r: 11, fill: GOLD }, N)]));
+const hubs = at4.map(([x, y]) => add("circle", { cx: x, cy: y, fill: RED }, N)), share = at4.map(([x, y]) => add("text", { x, y: y + 17, "text-anchor": "middle", class: "on" }, N));
+lesson((t) => {
+  const q = t > at("quiz-0.4"), B = q ? diag(2, 3) : A;
+  const s = track(0, ["push:moves", 1.8, 1], ["turn-0.4", 0.5, 0], ["turn:this", 1.3, 1], ["stay-0.5", 0.5, 0], ["stay:only", 1.5, 1], ["other-0.5", 0.5, 0], ["other:shrinks", 1.3, 1], ["eq-0.4", 0.5, 0], ["eq:whole", 1.6, 1], ["quiz-0.6", 0.1, 0], ["answer", 1.5, 1]);
+  const lam = track(0, ["det:squashes", 1.6, 0.5], ["poly:minus#1", 3.4, 2]), hunt = show("find", "none-0.7", 0.5);
+  const spin = 90 * track(0, ["none:quarter", 1.6, 1]), noneO = show("none", "rank-0.3");
+  let M = mix(I2, B, s);
+  if (t > at("find") && t < at("none-0.2")) M = [[1.5 - lam, 1], [0.5, 1 - lam]];
+  if (t > at("none-0.2") && !q) M = rot(spin);
+  grid(M);
+  set(W.g, { o: 1 - show("rank-0.3", "quiz-0.6") });
+  // The arrow that turns, the two that do not.
+  const o0 = show("turn", "stay-0.4"); r0([0, 1], o0); a0(ap(M, [0, 2]), Math.max(o0, noneO)); lost([0, 2], Math.max(o0, noneO) * 0.6);
+  const o1 = show("stay", "find-0.3") + hunt, o2 = show("other", "eq-0.4") + hunt;
+  r1(q ? [0, 1] : noneO ? [2, 1] : [2, 1], o1 + go("quiz:arrow", 0.4)); r2([1, -1], o2);
+  a1(ap(M, q ? [0, 1] : noneO ? [2, 0] : [2, 1]), o1 + noneO + go("quiz:arrow", 0.4)); a2(ap(M, noneO ? [-1.5, -1.5] : [2, -2]), o2 + noneO);
+  n1(W.X(3.4), W.Y(2.35), "×2", show("name:stretch", "eq-0.3")); n2(W.X(2.3), W.Y(-1.4), "×½", show("other:shrinks+0.8", "eq-0.3"));
+  $("lam").textContent = fix(lam, 2); $("dt").textContent = fix(lam * lam - 2.5 * lam + 1, 2);
+  set(N, { o: show("rank", "quiz-0.5") });
+  const k = clamp(line("rank:follow", at("rank:busiest") - at("rank:follow"))) * 12, f = Math.floor(k), p = steps[f].map((v, i) => v + (steps[f + 1][i] - v) * (k - f)), rad = p.map((v) => 175 * Math.sqrt(v));
+  hubs.forEach((e, i) => { set(e, { r: rad[i] }); set(share[i], { text: `${Math.round(p[i] * 100)}%`, o: rad[i] > 60 ? 1 : 0 }); });
+  links.forEach(([a, b], i) => { const [x1, y1] = at4[a], [x2, y2] = at4[b], L = Math.hypot(x2 - x1, y2 - y1), c = (x2 - x1) / L, d = (y2 - y1) / L, sh = a + b === 2 && !(a * b) ? 26 : 0; wires[i].setAttribute("d", arrow(x1 + c * (rad[a] + 14) - d * sh, y1 + d * (rad[a] + 14) + c * sh, x2 - c * (rad[b] + 14) - d * sh, y2 - d * (rad[b] + 14) + c * sh, 7)); });
+  walkers.forEach(([[a, b], ph, e]) => { const [x1, y1] = at4[a], [x2, y2] = at4[b], L = Math.hypot(x2 - x1, y2 - y1), u = (((t * 0.35 + ph) % 1) + 1) % 1, z = (rad[a] + (L - rad[a] - rad[b]) * u) / L, sh = a + b === 2 && !(a * b) ? 26 : 0; set(e, { cx: x1 + (x2 - x1) * z - ((y2 - y1) / L) * sh, cy: y1 + (y2 - y1) * z + ((x2 - x1) / L) * sh, o: show("rank:surfers", "quiz-0.5") }); });
+});
+</script>
+</body>
+</html>
