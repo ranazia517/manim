@@ -88,7 +88,7 @@ def youtube(script, cues, total):
         "References and further reading:\n" + "\n".join(f"• {x}" for x in info["references"]),
         f"Next lesson: {info['next']}",
         COURSE["about"],
-        "Animated with HyperFrames. The narration is a computer-generated voice.",
+        COURSE.get("made", "Animated with HyperFrames. The narration is a computer-generated voice."),
         COURSE["hashtags"],
     ]
     description = "\n\n".join(parts)
@@ -111,10 +111,13 @@ def main(lesson):
     for line in script["lines"]:
         audio, rate = kokoro.create(
             line.get("say", line["text"]),
-            voice=script.get("voice", "af_heart"),
-            speed=script.get("speed", 1.0),
+            voice=line.get("voice", script.get("voice", "af_heart")),
+            speed=line.get("speed", script.get("speed", 1.0)),
             lang="en-us",
         )
+        if "pitch" in line:  # a cartoon voice: 1.25 is a quarter higher and faster
+            old = np.arange(len(audio)) / line["pitch"]
+            audio = np.interp(np.arange(int(old[-1])), old, audio).astype(np.float32)
         start, t = t, t + len(audio) / rate
         words = word_times(line.get("say", line["text"]), audio, rate)
         cues[line["id"]] = [round(start, 3), round(t, 3), [[w, round(start + s, 2)] for w, s in words]]

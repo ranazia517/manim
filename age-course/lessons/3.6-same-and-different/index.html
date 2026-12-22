@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>3.6 Same and different</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="74.54" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="73.14" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, film } = K;
+{ // the lesson
+const R = room(); op(R.window, 0); const A = G(), basket = put(G(A), 470, 985), noor = kid("noor"), BK = G(A);
+const socks = [[C.red, ""], [C.blue, "dots"], [C.green, "stripes"], [C.gold, "star", C.red], [C.red, ""], [C.blue, "dots"]].map(([c, m, i]) => P.sock(BK, c, m, i)); const front = put(G(A), 470, 985);
+shape("M-110 -150H110L90 0H-90Z", "#a9743c", basket); shape("M-118 -120H118L95 0H-95Z", "#d9a55c", front, { stroke: C.dark, "stroke-width": 7 }); for (const y of [-85, -50]) ln(`M${-112 - y * 0.02} ${y}H${112}`, C.dark, 5, front);
+const B = G(), pp = pip(B), s1 = P.sock(B, C.green, "stripes"), s2 = P.sock(B, C.gold, "star", C.red), D = G(), four = [C.red, C.red, C.blue, C.red].map((c) => P.sock(D, c)), rg = ring(), F = G(), feet = [-190, 190].map((x) => { const f = G(F); box(x - 46, -400, 92, 880, "#c98f63", f, 40); return put(P.sock(F, C.blue, "dots"), x + 12, 560, 1.7); }), st = stars();
+film("Same and different", (t) => {
+  R.go(); const a = t < at("pip") - 0.4, b = !a && t < at("odd") - 0.4, d = !a && !b && t < at("you") - 0.4; op(A, a ? 1 : 0); op(B, b ? 1 : 0); op(D, d ? 1 : 0);
+  const e = t >= at("you") - 0.4; op(F, e ? 1 : 0); if (e) put(F, 1050, -600 * (1 - go("you-0.4", 0.6)));
+  noor.pose({ x: b ? 330 : 250, y: 1000, s: 1.6, look: [0.8, b ? 0 : -0.4], rh: t > at("bye") ? wave(1) : during("red:find", 0, 2) || during("dots:where", 0, 2) || during("odd") ? [104, -180] : undefined, mood: during("found") || during("found2") || during("odd2") || t > at("bye") ? "open" : during("red") || during("dots") || during("odd") ? "hmm" : "smile", up: hop("found", 40) + hop("found2", 40) + hop("odd2", 50) });
+  // Each sock lies on the rug, comes up when it is its turn, and goes into the basket.
+  if (a) socks.forEach((s, i) => {
+    const up = ["red-0.2", "dots-0.2", "two:one-0.2", "two:one#2-0.2", "found-0.1", "found2-0.1"][i], right = i > 2, down = ["dots-0.6", "two-0.6", null, null, "dots-0.6", "two-0.6"][i];
+    const k = go(up, 0.6), q = down ? go(down, 0.7) : 0, p = pop("bask+" + 0.1 * i, 0.5), x0 = 700 + 205 * i, y0 = 885 + (i % 2) * 40; let x = x0 + ((right ? 1230 : 880) - x0) * k, y = y0 + (390 - y0) * k, z = 1 + 0.9 * k;
+    x += (470 - x) * q; y += (880 - y) * q - 500 * q * (1 - q); z += (0.7 - z) * q; const no = i === 2 || i === 3 ? shake("diff:not", 24, 1, 4) : 0, yes = (i === 0 || i === 4 ? hop("found+0.6", 40) + hop("found:same", 40) : 0) + (i === 1 || i === 5 ? hop("found2+0.6", 40) + hop("found2:same", 40) : 0);
+    put(s, x + no, y + yes * (1 - q), z * p + 0.001, (1 - k) * [-14, 10, -6, 12, -10, 8][i]); op(s, q > 0.97 ? 0 : 1); });
+  st.burst("found+0.5", 1060, 390, 420); if (t > at("found2")) st.burst("found2+0.5", 1060, 390, 420);
+  if (b) { const j = hop("pip", 80) + hop("like", 80), h = t > at("pip:socks") - 0.2 ? 0 : 0; pp.pose({ x: 1060, y: 800 + j, s: 4.6, talk: during("pip") || during("like"), look: [during("pipd") || during("no") ? 0 : 0.2, during("pipd") || during("no") ? 0.9 : 0], flap: during("like", 0, 0.4) }); const w = during("no:green", 0, 0) ? 0 : 0; put(s1, 1060 - 56, 876 + j, 1.2 + 0.15 * show("no:green", "no:yellow", 0.2)); put(s2, 1060 + 100, 876 + j, 1.2 + 0.15 * show("no:yellow", "no:they", 0.2)); }
+  if (d) { four.forEach((s, i) => put(s, 640 + 300 * i, 480 + (i === 2 ? hop("odd2", 90) + hop("odd2+0.6", 60) : 0), 1.8 * pop("odd-0.3", 0.4) + 0.001)); rg.show(1240, 495, 165, 235, go("odd2", 0.6)); if (t > at("odd2")) st.burst("odd2", 1240, 480, 420); } else rg.show(0, 0, 0, 0, 0);
+});
+}
+</script>
+</body>
+</html>

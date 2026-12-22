@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>3.5 Fast and slow</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="79.63" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="78.23" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, film } = K;
+{ // the lesson
+const M = meadow(); shape("M0 750Q900 690 1920 750V985Q900 925 0 985Z", "#e8cf9a"); const goal = P.carrot(), rab = P.rabbit(), sn = P.snail(), puff = [0, 1, 2, 3].map(() => dot(0, 0, 16, C.white));
+const H = G(), veil = box(0, 0, 1920, 1080, "#ffe3a8", H, 0), noor = kid("noor", H), sami = kid("sami", H), bang = Array.from({ length: 6 }, (_, i) => ln(`M${70 * Math.cos(i * 1.047)} ${70 * Math.sin(i * 1.047)}L${110 * Math.cos(i * 1.047)} ${110 * Math.sin(i * 1.047)}`, C.red, 12, G(H)));
+const Q = G(), M2 = meadow(Q); shape("M0 800H1920V980H0Z", "#cfd3d8", Q); const pp = pip(Q), car = P.car(Q), tur = P.turtle(Q), n3 = kid("noor", Q), st = stars();
+film("Fast and slow", (t) => {
+  const g = at("go:go"), rx = 230 + 1290 * clamp((t - g) / 1.6), t2 = at("there:comes") + 0.6, sx = 230 + 1290 * clamp((t - g) / (t2 - g)), run = t > g && t < g + 1.6;
+  for (const f of M2.flowers) op(f, 0); const race = t < at("clap") - 0.4, claps = !race && t < at("pip") - 0.4; op(H, claps ? 1 : 0); op(Q, t >= at("pip") - 0.4 ? 1 : 0);
+  if (race) { M.go(); put(goal, 1700, 870, 1.8, 5 * Math.sin(t * 2)); put(rab, rx + 40 * go("rab-0.2", 0.5) - 40 - 300 * (1 - go("rab-0.4", 0.6)), 805 + (during("fast", 0, 1.4) ? hops(["fast", "fast+0.6", "fast+1.2"], 60) : 0), 1.35); rab.go(run ? (t - g) * 3.4 : 0); put(sn, sx - 300 * (1 - go("snail-0.4", 0.6)), 950 + hop("there:done", 20), 1.25); sn.go(t > g ? sx : 0);
+    puff.forEach((e, i) => { const q = (((t - g) * 2.5 + i / 4) % 1); set(e, { cx: rx - 110 - 120 * q, cy: 815 - 20 * q, r: 8 + 18 * q }); op(e, run ? 0.9 - q * 0.9 : 0); }); st.burst("there:done", 1520, 620, 340); }
+  if (claps) { const f0 = at("clap.end") + 0.15, s0 = at("clap2.end") + 0.3, F = Array.from({ length: 7 }, (_, i) => f0 + 0.22 * i), S = [0, 1, 2].map((i) => s0 + i), all = [...F, ...S], slow = t > at("clap2") - 0.1, w = slow ? 0.42 : 0.1, near = Math.min(...all.map((c) => (t < c ? (c - t) / w : (t - c) / (slow ? 0.5 : 0.11)))), open = clamp(near), hit = all.some((c) => t >= c && t < c + 0.16);
+    set(veil, { fill: slow ? "#cfe3c0" : "#ffd9a8" }); const h = (s) => [[-8 - 62 * open, -150 - 12 * open], [8 + 62 * open, -150 - 12 * open]]; const [lh, rh] = h(); noor.pose({ x: 660, y: 960, s: 2, lh, rh, mood: "open", tilt: slow ? 5 * Math.sin(t * 1.5) : 0, up: slow ? 0 : hit ? -12 : 0 }); sami.pose({ x: 1260, y: 960, s: 2, lh, rh, mood: "open", up: slow ? 0 : hit ? -12 : 0 });
+    bang.forEach((b, i) => { op(b.parentNode, hit ? 1 : 0); put(b.parentNode, i < 3 ? 660 : 1260, 640, 1); }); bang.forEach((b, i) => put(b.parentNode, i % 2 ? 660 : 1260, 650, 1.1, i * 7)); }
+  if (t >= at("pip") - 0.4) { M2.go(); const f = go("fly", 1.3), z = go("quiz-0.3", 0.5), wk = clamp((t - at("walk")) / 3.4), back = t > at("walk") - 0.15;
+    pp.pose({ x: back ? 520 + 330 * wk : 520 + 1700 * f, y: 960, s: 1.9, look: [0.6, 0], talk: during("pip"), flap: t > at("fly") - 0.2 && f < 1, up: back ? 0 : -330 * Math.sin(f * 2.6), tilt: f > 0 && f < 1 ? -14 : 0, walk: back ? wk * 7 : 0 }); op(pp, z ? 1 - z : 1);
+    const c = clamp((t - at("car")) / 1.4), d = clamp((t - at("car")) / 9); op(car, z); op(tur, z); put(car, 460 + 1800 * c * c, 860, 1.7); car.go((1800 * c * c) / 1.7); put(tur, 460 + 330 * d, 968, 1.15);
+    // Noor walks like a snail, then runs like a rabbit.
+    const w = t > at("you") - 0.2, sl = Math.max(0, Math.min(t, at("you:then")) - at("you")), ru = Math.max(0, t - at("you:then")), nx = Math.min(1250, 300 + 90 * sl + 620 * ru), run = ru > 0 && nx < 1250; op(n3, w ? 1 : 0); op(tur, z * (w ? 0 : 1)); op(car, z * (w ? 0 : 1));
+    if (w) n3.pose({ x: nx, y: 975, s: 1.9, look: [0.8, 0], walk: nx >= 1250 ? 0 : sl * 0.9 + ru * 4.5, lean: run ? 9 : 0, up: run ? -14 * Math.abs(Math.sin(ru * 14)) : 0, rh: t > at("bye") ? wave(1) : undefined, mood: run || t > at("bye") ? "open" : "smile" }); st.burst("you", 960, 420, 420); }
+});
+}
+</script>
+</body>
+</html>

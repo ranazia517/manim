@@ -1,0 +1,12 @@
+#!/bin/sh
+# Tools of the age course; run from anywhere.
+#   ./t voice <lesson>...   narrate and add the sounds     ./t sounds <lesson>...  sounds only
+#   ./t shots <lesson> out.jpg [moments]   contact sheet   ./t render <lesson>...  1080p video
+export COURSE="$(cd "$(dirname "$0")" && pwd)"
+tools=$COURSE/../course; what=$1; shift
+case $what in
+  voice) for l in "$@"; do rm -f "$COURSE/lessons/$l/assets/speech.wav"; python3 "$tools/build_voice.py" "$COURSE/lessons/$l" && python3 "$COURSE/sounds.py" "$COURSE/lessons/$l" && echo "$l"; done ;;
+  sounds) for l in "$@"; do python3 "$COURSE/sounds.py" "$COURSE/lessons/$l"; done ;;
+  shots) node "$tools/shots.mjs" "$@" ;;
+  render) node "$tools/render.mjs" "$@" ;;
+esac

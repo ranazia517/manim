@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>3.10 Splash: float or sink?</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="75.92" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="74.52" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, film } = K;
+{ // the lesson
+const M = meadow(), A = G(); box(420, 930, 1080, 36, C.wood, A, 10); box(480, 960, 40, 120, C.dark, A, 0); box(1400, 960, 40, 120, C.dark, A, 0);
+const top = 520, L0 = 600, R0 = 1320, bot = 915; shape(`M${L0} ${top}H${R0}V${bot}H${L0}Z`, "#8fcbe6", A); const things = [P.leaf(A), P.stone(A), P.spoon(A), P.apple(A)], water = shape("", "#6db6da", A, { opacity: 0.38 }); ln(`M${L0} ${top - 90}V${bot - 20}Q${L0} ${bot} ${L0 + 20} ${bot}H${R0 - 20}Q${R0} ${bot} ${R0} ${bot - 20}V${top - 90}`, C.white, 16, A); ln(`M${L0 + 34} ${top + 40}V${bot - 90}`, C.white, 9, A, { opacity: 0.6 });
+const drops = Array.from({ length: 12 }, () => dot(0, 0, 11, "#8fcbe6", A)), bub = Array.from({ length: 6 }, () => dot(0, 0, 10, "none", A, { stroke: C.white, "stroke-width": 4 })), rg = ring(A), noor = kid("noor", A), pp = pip(A);
+const B = G(), wl = ln("", C.blue, 14, B, { opacity: 0.5 }), n2 = kid("noor", B), s2 = kid("sami", B), D = G(), mum = kid("mum", D), n3 = kid("sami", D), tb = G(D); box(-300, 0, 600, 30, C.wood, tb, 8); box(-260, 30, 34, 300, C.dark, tb, 0); box(226, 30, 34, 300, C.dark, tb, 0); shape("M-150 -110H150L110 0H-110Z", C.blue, tb); oval(0, -110, 150, 26, "#8fcbe6", tb); const lf = P.leaf(tb), st = stars();
+film("Splash: float or sink?", (t) => {
+  M.go(); const b = t > at("hands") - 0.4 && t < at("apple") - 0.4, d = t > at("you") - 0.4; op(A, b || d ? 0 : 1); op(B, b ? 1 : 0); op(D, d ? 1 : 0); let hit = -9, hx = 0, sinkAt = -9;
+  // [comes in, let go, how low it ends, seconds to get there]
+  const Q = [["leaf:leaf-0.2", "fl-0.45", 0, 740, 1.5], ["stone:stone-0.2", "sk-0.45", 1, 820, 1.6], ["spoon:spoon-0.2", "sk2-0.45", 1, 1060, 1.5], ["apple:apple-0.2", "sur-0.45", 0, 1210, 1.7]];
+  things.forEach((e, i) => { const [a, g, sink, x1, z] = Q[i], k = pop(a, 0.4), go1 = at(g), q = t - go1, S = [top - 6, bot - 52, bot - 44, top + 26][i]; op(e, k > 0 ? 1 : 0); let x = 960 + (x1 - 960) * clamp(q / 0.3), y = 270, r = 0; const f = q / 0.45;
+    if (f >= 1) { const u = q - 0.45; if (sink) { const s = clamp(u / 1.5); y = top + (S - top) * s; x = x1 + 24 * Math.sin(u * 4) * (1 - s); r = i === 2 ? -36 * (1 - s) * Math.cos(u * 3) : 20 * (1 - s) * Math.sin(u * 4); if (u < 1.5) { sinkAt = u; hx = x1; } } else { y = S + 95 * Math.exp(-2.2 * u) * Math.sin(u * 7) + 5 * Math.sin(t * 2.2 + i); r = 5 * Math.sin(t * 1.7 + i); } if (u < 0.9) { hit = u; hx = x1; } } else if (f > 0) y = 270 + (top - 270) * f * f;
+    put(e, x, y, Math.max(0.001, k) * (1.9 - (1.9 - z * 0.85) * clamp(f)), r); });
+  const wv = hit >= 0 ? 16 * (1 - hit / 0.9) : 0, pts = Array.from({ length: 25 }, (_, i) => { const x = L0 + (i * (R0 - L0)) / 24; return `${x} ${(top + (3 + wv) * Math.sin(i * 0.9 - t * (wv ? 12 : 2))).toFixed(1)}`; }); set(water, { d: `M${pts.join("L")}L${R0} ${bot}H${L0}Z` });
+  drops.forEach((e, i) => { const q = hit / 0.8, s = (i - 5.5) / 5.5; op(e, q >= 0 && q < 1 ? 1 : 0); if (q >= 0) set(e, { cx: hx + s * 210 * q, cy: top - (260 + 160 * (1 - Math.abs(s))) * 4 * q * (1 - q) * 0.45 }); }); bub.forEach((e, i) => { const q = (sinkAt * 0.9 + i / 6) % 1; op(e, sinkAt >= 0.15 ? 1 - q : 0); if (sinkAt > 0) set(e, { cx: hx + 30 * Math.sin(i * 2 + q * 6), cy: bot - 80 - (bot - top - 90) * q, r: 5 + 7 * q }); });
+  rg.show(1210, top + 26, 105, 100, go("big", 0.6) * (d ? 0 : 1)); const ask = during("leaf", 0, 1.2) || during("stone", 0, 1.2) || during("spoon", 0, 1.8);
+  noor.pose({ x: 330, y: 1000, s: 1.65, look: [0.9, ask ? -0.5 : 0.2], rh: ask ? [104, -200] : undefined, mood: ask ? "hmm" : during("fl") || during("sk") || during("sk2") || during("sur") ? "open" : "smile", up: hop("sur:floats", 50) }); pp.pose({ x: 1640, y: 1000, s: 1.8, look: [-0.9, during("apple") || during("pip") ? -0.6 : 0], talk: during("pip") || during("pip2"), up: hop("pip", 50) + hop("pip2", 90), flap: during("pip2", 0, 0.3) });
+  if (b) { const dn = go("hands2:down-0.1", 2.2), y = 430; set(wl, { d: "M0 660" + Array.from({ length: 20 }, (_, i) => `Q${i * 100 + 25} ${640 + 6 * Math.sin(t * 3)} ${i * 100 + 50} 660T${i * 100 + 100} 660`).join("") }); for (const [k, x] of [[n2, 660], [s2, 1260]]) k.pose({ x, y: 1000, s: 2.2, rh: [84, -172 + 6 * Math.sin(t * 3) * (1 - dn) + 130 * dn], lh: undefined, look: [0.7, -0.2 + dn], mood: during("hands") || during("hands2") ? "open" : "smile" }); }
+  if (d) { put(tb, 1000, 760); put(lf, 0, -112 + 4 * Math.sin(t * 2), 0.8); mum.pose({ x: 560, y: 1010, s: 2.5, look: [0.9, 0.4], rh: t > at("bye") ? wave(1) : [80, -120], mood: "smile" }); n3.pose({ x: 1400, y: 1010, s: 1.6, look: [-0.9, 0], lh: t > at("bye") ? wave(-1) : [-86, -175], mood: "open" }); }
+  st.burst("sur:floats", 1210, 480, 420);
+});
+}
+</script>
+</body>
+</html>

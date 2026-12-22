@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>3.9 Up, down, in, under</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="67.15" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="65.75" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, film } = K;
+{ // the lesson
+const R = room(), A = G(), back = G(A), cat = P.kitten(A), tail = ln("", "#e8913a", 26, A), bx = G(A), lid = G(A), sami = kid("sami", A);
+shape("M-196 -190H196L180 -130H-180Z", "#8f5f2c", back); shape("M-210 -200H210V0H-210Z", "#d9a55c", bx, { stroke: "#a9743c", "stroke-width": 8 }); box(-34, -200, 68, 200, "#e9c48a", bx, 0); box(-232, -26, 464, 30, "#c98f45", lid, 6);
+const B = G(), noor2 = kid("noor", B), sami2 = kid("sami", B);
+const D = G(); box(330, 560, 26, 380, C.dark, D, 6); shape("M270 560L300 420H386L416 560Z", C.gold, D); const pp = pip(D); box(760, 560, 620, 34, C.wood, D, 10); box(790, 594, 34, 380, C.dark, D, 6); box(1316, 594, 34, 380, C.dark, D, 6); const cup = put(P.cup(D, C.red), 900, 560, 1.1), bk = G(D); box(1060, 516, 190, 44, C.blue, bk, 6); box(1090, 476, 150, 40, C.green, bk, 6); const ball = put(P.ball(D, C.red, 54), 560, 930); const rg = ring(D);
+const E = G(), chair = G(E), ted = P.teddy(E), seat = G(E); box(770, 250, 34, 660, C.dark, chair, 10); box(1130, 250, 34, 660, C.dark, chair, 10); box(770, 270, 394, 60, C.wood, chair, 14); box(770, 380, 394, 60, C.wood, chair, 14); box(740, 620, 454, 44, C.wood, seat, 14); const noor = kid("noor", E), st = stars();
+film("Up, down, in, under", (t) => {
+  R.go(); const b = t > at("arms") - 0.4 && t < at("where") - 0.4, d = t >= at("pip") - 0.4 && t < at("you") - 0.4, e = t >= at("you") - 0.4, a = !b && !d && !e; op(A, a ? 1 : 0); op(B, b ? 1 : 0); op(D, d ? 1 : 0); op(E, e ? 1 : 0); op(R.window, d ? 0 : 1);
+  if (a) { const S = 1.45, FX = 1040, FY = 960, u = go("up:jumps", 0.6), dn = go("down:jumps", 0.6), inn = go("in", 0.6), un = go("under-0.3", 0.7), w = t > at("where") - 0.4, tl = go("tail:in-0.1", 0.35), open = go("down.end", 0.5);
+    const arc = (k, h) => -4 * h * k * (1 - k); let x = 640, y = FY, z = S; x += (FX - x) * u; y += (FY - 218 - y) * u + arc(u, 130); x += (1430 - x) * dn; y += (FY - y) * dn + arc(dn, 90); x += (FX - x) * inn; y += (FY - 80 - y) * inn + arc(inn, 330); x += (FX + 30 - x) * un; y += (FY - y) * un; if (w) { x = FX; y = FY + 110 - 190 * tl; z = S; }
+    const behind = w || (inn > 0.55 && un < 0.4); A.insertBefore(cat, behind ? bx : sami); put(cat, x, y, z); op(cat, w && tl <= 0 ? 0 : 1); cat.go(during("where") ? 0 : 0.3 * Math.sin(t)); put(back, FX, FY); op(back, open > 0 && (un < 0.5 || w) ? 1 : 0);
+    // For "under" Sami holds one side of the box up, turned over.
+    if (un > 0 && !w) { const q = 42 * un; const r = (q * Math.PI) / 180; put(bx, FX + 210 - 210 * Math.cos(r) + 0, FY - 210 * Math.sin(r), 1, q); } else put(bx, FX, FY);
+    put(lid, FX + 330 * open, FY - 196 + 190 * open - 300 * open * (1 - open), 1, 0); op(lid, 1 - open);
+    op(tail, w && t < at("tail:in") ? 1 : 0); const s = 26 * Math.sin(t * 5); set(tail, { d: `M${FX - 40} ${FY - 180}Q${FX - 70} ${FY - 270} ${FX - 30 + s} ${FY - 330}` });
+    const lift = un > 0 && !w; sami.pose({ x: 340 + 420 * (lift ? un : 0), y: 985, s: 1.65, look: [0.9, 0], rh: lift && un > 0.6 ? [104, -226] : during("where") ? [66, -250] : undefined, mood: during("where") ? "hmm" : during("tail") || during("up") || during("in") ? "open" : "smile" }); }
+  if (b) { const up = go("arms:up-0.1", 0.4) * (1 - go("arms2-0.1", 0.6)), lo = go("arms2-0.1", 0.7), f = 14 * Math.sin(t * 8) * up, H = (s) => [s * (70 - 4 * up), -84 - 180 * up + 40 * lo + s * f * 0.4]; for (const [k, x] of [[noor2, 660], [sami2, 1260]]) k.pose({ x, y: 1000 - 40 * up * Math.abs(Math.sin(t * 4)), s: 2.1 - 0.3 * lo, lh: H(-1), rh: H(1), mood: up > 0.3 ? "open" : "smile", look: [0, up ? -0.8 : 0.8 * lo] }); }
+  if (d) { const talk = during("pip") || during("pip2"), hid = go("pip.end", 0.6), out = go("pip2", 0.5); pp.pose({ x: 640 + 480 * hid, y: 1010 - 50 * hid - 260 * hid * (1 - hid), s: 1.8 - 0.2 * hid, talk, flap: (hid > 0 && hid < 1) || during("pip2", 0, 0.4), look: [0.2, 0], up: hop("pip", 60) + hop("pip2", 50) }); rg.show(1120, 890, 175, 165, go("found", 0.6)); }
+  if (e) { const c = go("you:chair-0.2", 0.6), un = go("you:under-0.2", 0.8), x = 1500 - 533 * c, y = 960 - 340 * c - 260 * c * (1 - c); ted.go({ up: during("you", 0, 1) ? 0.4 : 0 }); put(ted, x + 520 * un * (1 - un) * 2, y + 330 * un, 0.98); noor.pose({ x: 420, y: 985, s: 1.8, look: [0.8, 0], rh: t > at("bye") ? wave(1) : undefined, mood: "open" }); }
+  st.burst("tail:in", 1040, 620, 420); if (t > at("found")) st.burst("found", 1120, 800, 420);
+});
+}
+</script>
+</body>
+</html>
