@@ -286,27 +286,6 @@ script("10.16-minimax-and-bilevel", title="Minimax and bilevel problems", yt="Mi
  ("answer","At zero, zero. Red wants x at zero, and blue wants y at zero.",.9),
  ("end","With two goals, look for balance, and look ahead.",1)])
 
-# Paths of a search, drawn step by step, and round or narrow valleys seen from above.
-OPT = SURF + r'''
-// The first k steps of a walk through pts, k need not be whole. Returns the path and its head, in pixels.
-const trace = (P, pts, k) => {
-  k = Math.max(0, Math.min(pts.length - 1, k)); const n = Math.floor(k), q = pts.slice(0, n + 1).map(([x, y]) => [P.X(x), P.Y(y)]);
-  if (k > n) { const [a, b] = q[n], c = P.X(pts[n + 1][0]), e = P.Y(pts[n + 1][1]); q.push([a + (c - a) * (k - n), b + (e - b) * (k - n)]); }
-  return { d: "M" + q.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L"), head: q.at(-1) };
-};
-// A dot swells and settles at each moment, so that a still picture follows the voice.
-const pulse = (e, ...ms) => { const r = +(e.dataset.r ??= e.getAttribute("r")), k = ms.reduce((s, m) => s + Math.sin(Math.PI * go(m, 0.9)), 0); e.setAttribute("r", (r * (1 + 0.5 * k)).toFixed(2)); };
-const run = (next, p, n) => { const out = [p]; for (let i = 0; i < n; i++) out.push(next(out.at(-1), i)); return out; };
-const rings = (P, n, kap, parent = "art") => { const g = add("g", {}, parent), e = Array.from({ length: n }, () => add("ellipse", { cx: P.X(0), cy: P.Y(0), fill: "none", stroke: "#a89f8b", "stroke-width": 4 }, g)); const fit = (k) => e.forEach((c, i) => { const r = (P.X(10) - P.X(0)) * ((i + 1) / n); set(c, { rx: r, ry: r / Math.sqrt(k) }); }); fit(kap); return { g, fit }; };
-const disc = (col, r = 18, parent = "art") => add("circle", { r, fill: col }, parent);
-const put = (e, [x, y], o = 1) => set(e, { cx: x, cy: y, o });
-// Repeatable noise.
-const dice = (seed) => { let s = seed; const u = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; return { u, n: () => Math.sqrt(-2 * Math.log(u())) * Math.cos(6.28318 * u()) }; };
-const plain = (o) => plane({ step: [0, 0], ...o });
-'''
-sq = "<sup>2</sup>"
-X, Y = "<i>x</i>", "<i>y</i>"
-
 # ---------------------------------------------------------------- 10.1
 page("10.1-what-it-means-to-optimise", "What it means to optimise", "goal-0.3",
  d(330,"say","make one number as small as possible","goal","ball-0.3") + d(560,"mid q","that number is the objective","goal:called","ball-0.3")
@@ -315,7 +294,7 @@ page("10.1-what-it-means-to-optimise", "What it means to optimise", "goal-0.3",
  + d(330,"say","a saddle","two:flat","ml-0.3") + d(450,"mid",red("one way: a valley"),"two:valley","ml-0.3") + d(530,"mid",blue("the other: a hilltop"),"two:hilltop","ml-0.3")
  + d(330,"say","a true minimum needs every direction to curve up","ml:true","quiz-0.4") + d(640,"mid",blue("some curve down: a saddle"),"ml:often","quiz-0.4"),
  [(400,"eq",f"{X}{sq} − 4{X} + 7")], [(600,"eq",f"2{X} − 4 = 0","answer"), (720,"eq",f"{X} = 2, value 3","answer:two#2")],
- "Know the lowest point, and know where you can get stuck", "10.2 Convex sets and convex functions", OPT + r'''
+ "Know the lowest point, and know where you can get stuck", "10.2 Convex sets and convex functions", KIT + r'''
 const f = (x) => x ** 4 / 4 - x ** 3 / 3 - x * x, df = (x) => x ** 3 - x * x - 2 * x, A = add("g", {}), P = plain({ x: [-1.95, 2.95], y: [-3.5, 2.2], parent: A });
 add("line", { x1: 95, x2: 1025, y1: 1005, y2: 1005, stroke: INK, "stroke-width": 4 }, A); word(560, 1062, "the knob", "sm q", A); const wrong = word(130, 60, "how wrong", "sm q", A, "start");
 const post = pen(GOLD, 9, A), curve = pen(INK, 9, A), low = pen(GOLD, 5, A, { "stroke-dasharray": "3 14" }), flats = [-1, 2, 0].map(() => pen(GOLD, 12, A)), knob = disc(RED, 20, A), b1 = disc(INK, 24, A), b2 = disc(RED, 24, A), wig = [shape(BLUE, A), shape(BLUE, A)];
@@ -344,7 +323,7 @@ page("10.2-convex-sets-and-functions", "Convex sets and convex functions", "bent
  + d(330,"say","every local minimum is global","so:every","ml-0.3")
  + d(250,"say","linear regression, logistic regression","ml","quiz-0.4") + d(730,"say","neural networks","ml:neural","quiz-0.4"),
  [(400,"say","2 at <i>x</i> = 0, 6 at <i>x</i> = 10<br>at most what at <i>x</i> = 5?")], [(640,"big","≤ 4","answer:four")],
- "If the line never dips under the curve, there are no traps", "10.3 Gradient descent and the learning rate", OPT + r'''
+ "If the line never dips under the curve, there are no traps", "10.3 Gradient descent and the learning rate", KIT + r'''
 const A = add("g", {}), B = add("g", {}), egg = add("ellipse", { cx: 560, cy: 540, rx: 430, ry: 300, transform: "rotate(-18 560 540)", fill: GOLD, "fill-opacity": 0.35, stroke: INK, "stroke-width": 7 }, A);
 // A bent shape: a wide smile between two arcs around (560, 230).
 const C = [560, 250], arcP = (r, a) => [C[0] + r * Math.cos(a * R), C[1] + r * Math.sin(a * R)], xy = (p) => p.map((v) => v.toFixed(1)).join(" ");
@@ -387,7 +366,7 @@ page("10.3-gradient-descent", "Gradient descent", "slope-0.3",
  + d(480,"say",f"rate {shade('0.01')}: it crawls","small","bounce-0.3") + d(600,"mid q","90 steps so far","small:crawls","bounce-0.3") + d(480,"say",f"rate {shade('1')}: it bounces","bounce","blow-0.3") + d(480,"say",f"rate {shade('1.1')}: it blows up","blow","many-0.3")
  + d(330,"say","many knobs: the slope becomes the gradient","many:gradient","quiz-0.4") + d(650,"mid q","same rule","many:same","quiz-0.4"),
  [(400,"mid",f"error = {X}{sq}, at {X} = 3"), (490,"mid","learning rate ½")], [(640,"eq","3 − ½ × 6 = 0","answer:half")],
- "Too small crawls, too large blows up", "10.4 Convergence rates", OPT + r'''
+ "Too small crawls, too large blows up", "10.4 Convergence rates", KIT + r'''
 const f = (x) => x * x, A = add("g", {}), P = plane({ x: [-4.65, 4.65], y: [-1.6, 21.6], step: [1, 0], parent: A }); [-4, -2, 2, 4].forEach((v) => word(P.X(v), P.Y(0) + 56, fix(v), "sm q", A));
 const curve = pen(INK, 8, A), tan = pen(GOLD, 9, A), path = pen(RED, 7, A), marks = Array.from({ length: 9 }, () => disc(RED, 13, A)), ball = disc(RED, 23, A), hop = shape(RED, A), left = shape(BLUE, A); curve.setAttribute("d", P.path(f, -4.647, 4.647));
 add("line", { x1: 95, x2: 1025, y1: P.Y(0), y2: P.Y(0), stroke: INK, "stroke-width": 4 }, A);
@@ -416,7 +395,7 @@ page("10.4-convergence-rates", "Convergence rates", "narrow-0.3",
  + d(330,"say","distance left, on a log scale","log:log","ml-0.3") + d(560,"say",f"{KAP} = 10: {blue('35 steps')}","count:thirty","ml-0.3") + d(660,"say",f"{KAP} = 100: {red('346 steps')}","count:hundred#2","ml-0.3") + d(770,"mid q","to get 1000 times closer","count:thousand","ml-0.3")
  + d(330,"say","scale your inputs","ml:scale","quiz-0.4") + d(450,"mid q","it makes the valley rounder","ml:scale+0.8","quiz-0.4"),
  [(400,"say","curvatures from 2 to 50")], [(630,"eq",f"{KAP} = 25","answer:twenty")],
- "Round is fast, narrow is slow", "10.5 Stochastic gradient descent", OPT + r'''
+ "Round is fast, narrow is slow", "10.5 Stochastic gradient descent", KIT + r'''
 const A = add("g", {}), P = plain({ x: [-10, 10], y: [-10, 10], parent: A }), E = rings(P, 5, 1, A), path = pen(RED, 8, A), pts = Array.from({ length: 14 }, () => disc(RED, 11, A)), ball = disc(RED, 20, A), goal = disc(INK, 12, A), up = shape(BLUE, A), flat = shape(RED, A), Lt = word(0, 0, "L", "blue", A), Mt = word(0, 0, "μ", "red", A); [Lt, Mt].forEach((e) => e.setAttribute("font-style", "italic")); put(goal, [P.X(0), P.Y(0)]);
 const gd = (k, p, n) => run(([x, y]) => [x * (1 - 2 / (1 + k)), y * (1 - (2 * k) / (1 + k))], p, n), one = [[-8, 5], [0, 0]], zig = gd(10, [-9, 2.6], 40);
 const G = add("g", {}), g0 = add("g", {}, G), mk = (y, s) => { add("line", { x1: 190, x2: 1010, y1: y, y2: y, stroke: SOFT, "stroke-width": 3 }, g0); word(172, y + 15, s, "sm q", g0, "end"); }; ["1", "0.1", "0.01", "0.001"].forEach((s, i) => mk(150 + i * 250, s)); add("line", { x1: 190, x2: 190, y1: 110, y2: 940, stroke: INK, "stroke-width": 4 }, g0); const sl = word(600, 1035, "steps", "sm q", G);
@@ -442,7 +421,7 @@ page("10.5-stochastic-gradient-descent", "Stochastic gradient descent", "mean-0.
  + d(330,"say","fixed rate: it keeps wandering","jitter:fixed","epoch-0.3") + d(560,"say","lower the rate: it settles","decay","epoch-0.3")
  + d(330,"say","one epoch","epoch:epoch","quiz-0.4") + d(450,"mid","1000 examples ÷ 50 = 20 steps","epoch:thousand","quiz-0.4"),
  [(400,"say","a batch 100 times larger")], [(620,"eq","1 ÷ √100 = "+frac("1","10"),"answer")],
- "Many rough steps beat one perfect step", "10.6 Momentum and Nesterov acceleration", OPT + r'''
+ "Many rough steps beat one perfect step", "10.6 Momentum and Nesterov acceleration", KIT + r'''
 const D = dice(11), O = [330, 790], A = add("g", {}), data = Array.from({ length: 28 }, (_, i) => { const x = 330 + 330 + 125 * D.n(), y = 790 - 330 + 125 * D.n(); return [Math.min(1000, x), Math.max(80, y)]; });
 const mean = (s) => [0, 1].map((j) => s.reduce((a, i) => a + data[i][j], 0) / s.length), all = data.map((_, i) => i), mu = mean(all), rays = data.map(() => add("path", { fill: "#a9bcd3" }, A)), dt = data.map((p) => put(disc(BLUE, 15, A), p)), sel = data.map((p) => put(add("circle", { r: 25, fill: "none", stroke: GOLD, "stroke-width": 8 }, A), p)), big = shape(RED, A), few = shape(GOLD, A), old = [0, 1, 2, 3, 4].map(() => add("path", { fill: GOLD, "fill-opacity": 0.35 }, A)); put(disc(INK, 20, A), O);
 const pick = () => { const s = new Set(); while (s.size < 4) s.add(Math.floor(D.u() * 28)); return [...s]; }, batches = Array.from({ length: 6 }, pick);
@@ -471,7 +450,7 @@ page("10.6-momentum-and-nesterov", "Momentum and Nesterov", "ball-0.3",
  + d(330,"say","look ahead first","nest:look","fast-0.3") + d(450,"mid q","move with the velocity","nest:move","fast-0.3") + d(540,"mid",shade("then correct with the slope there"),"nest:measure","fast-0.3")
  + d(300,"mid","condition number 100","fast:condition","quiz-0.4") + d(410,"say",f"{blue('plain')}: 346 steps","fast:three","quiz-0.4") + d(510,"say",f"{red('momentum')}: 35","fast:shrinks","quiz-0.4") + d(660,"eq","√100 = 10","root","quiz-0.4"),
  [(400,"say","keep 0.99 of the velocity")], [(620,"eq",f"{frac('1','0.01')} = 100","answer")],
- "Zigzags cancel, and progress adds up", "10.7 Adaptive methods", OPT + r'''
+ "Zigzags cancel, and progress adds up", "10.7 Adaptive methods", KIT + r'''
 const A = add("g", {}), P = plain({ x: [-10, 10], y: [-10, 10], parent: A }), E = rings(P, 5, 16, A), pg = pen(BLUE, 6, A), pm = pen(RED, 8, A), hb = disc(BLUE, 17, A), hr = disc(RED, 25, A); put(disc(INK, 11, A), [P.X(0), P.Y(0)]);
 const gd = run(([x, y]) => [x * (1 - 0.115), y * (1 - 0.115 * 16)], [-9, 2.2], 40).map(([x, y]) => [x, y]), mo = (() => { const out = [[-9, 2.2]]; let v = [0, 0]; for (let i = 0; i < 70; i++) { const [x, y] = out.at(-1); v = [0.86 * v[0] - 0.02 * x, 0.86 * v[1] - 0.02 * 16 * y]; out.push([x + v[0], y + v[1]]); } return out; })();
 // One update, large: old velocity, push, new velocity.
@@ -502,7 +481,7 @@ page("10.7-adaptive-methods", "Adaptive methods", "prob-0.3",
  + d(330,"say","early averages are too small","fix:early","w-0.3") + d(560,"say",red("corrected"),"fix:corrects","w-0.3")
  + d(330,"say","AdamW","w","quiz-0.4") + d(440,"mid","also shrink every weight a little","w:shrinks","quiz-0.4"),
  [(380,"mid","Adam, first step"), (460,"mid","gradient 500, rate 0.001")], [(620,"say","0.001 × "+frac("500","500")+" = 0.001","answer:five")],
- "Give each weight a step of its own size", "10.8 Newton, Gauss-Newton, BFGS and conjugate gradient", OPT + r'''
+ "Give each weight a step of its own size", "10.8 Newton, Gauss-Newton, BFGS and conjugate gradient", KIT + r'''
 const A = add("g", {}), ys = [330, 760], goalX = 940, tr = ys.map((y, i) => { add("line", { x1: 110, x2: 1015, y1: y, y2: y, stroke: INK, "stroke-width": 5, "stroke-linecap": "round" }, A); add("path", { d: `M${goalX} ${y + 34}V${y - 60}l58 24l-58 24`, fill: GOLD, stroke: INK, "stroke-width": 4 }, A); word(110, y - 125, i ? "weight 2, gradient ≈ 0.1" : "weight 1, gradient ≈ 10", "sm q", A, "start"); return [shape(i ? BLUE : RED, A), disc(i ? BLUE : RED, 26, A)]; });
 const B = add("g", {}), Z = plain({ x: [0, 60], y: [0, 1.15], box: [150, 110, 860, 800], parent: B }); add("path", { d: "M150 110V910H1010", fill: "none", stroke: INK, "stroke-width": 4 }, B); word(580, 990, "steps taken", "sm q", B); word(180, 88, "step size", "sm q", B, "start"); const ca = pen(BLUE, 9, B), cr = pen(RED, 9, B), la = word(720, 640, "AdaGrad", "blue", B), lr = word(720, 250, "RMSProp", "red", B);
 const rnd = dice(21), gs = Array.from({ length: 90 }, () => 1 + 0.9 * rnd.n()), ada = [], rms = []; let sA = 0, sR = 1.8; gs.forEach((g) => { sA += g * g; sR = 0.95 * sR + 0.05 * g * g; ada.push(1 / Math.sqrt(sA)); rms.push(1 / Math.sqrt(sR)); });
@@ -528,7 +507,7 @@ page("10.8-newton-and-friends", "Newton and friends", "fit-0.3",
  + d(330,"say","1,000,000 weights","cost:million","gn-0.3") + d(440,"say",red("1,000,000,000,000 numbers in <i>H</i>"),"cost:entries-0.8","gn-0.3")
  + d(330,"say","Gauss-Newton","gn:gauss-newton","bfgs-0.3") + d(460,"eq","<i>H</i> ≈ <i>J</i><sup>T</sup><i>J</i>","gn:builds","bfgs-0.3") + d(330,"say","BFGS","bfgs","cg-0.3") + d(460,"mid","curvature ≈ change of slope ÷ change of <i>x</i>","bfgs:gradient","cg-0.3") + d(330,"say","conjugate gradient","cg","quiz-0.4") + d(560,"say","2 knobs, 2 steps","cg:two","quiz-0.4"),
  [(380,"mid",f"at {X} = 5"), (460,"mid","slope 8, curvature 4")], [(630,"eq",f"5 − {frac('8','4')} = 3","answer")],
- "The slope gives the direction, the curvature the distance", "10.9 Constraints and Lagrange multipliers", OPT + r'''
+ "The slope gives the direction, the curvature the distance", "10.9 Constraints and Lagrange multipliers", KIT + r'''
 const f = (x) => Math.exp(x) - 2 * x, d1 = (x) => Math.exp(x) - 2, A = add("g", {}), P = plain({ x: [-0.65, 1.75], y: [0.25, 1.95], parent: A }); add("line", { x1: 95, x2: 1025, y1: 1005, y2: 1005, stroke: INK, "stroke-width": 4 }, A); word(P.X(0), 1062, "0", "sm q", A); word(P.X(1), 1062, "1", "sm q", A);
 const curve = pen(INK, 9, A), par = pen(BLUE, 7, A), drop = pen(GOLD, 6, A, { "stroke-dasharray": "3 14" }), low = disc(BLUE, 15, A), ball = disc(RED, 23, A), sl = shape(GOLD, A); curve.setAttribute("d", P.path(f, -0.65, 1.68)); const N = run((x) => x - d1(x) / Math.exp(x), 0, 3);
 const B = add("g", {}), Z = plain({ x: [-10, 10], y: [-10, 10], parent: B }), E = rings(Z, 5, 10, B), pg = pen(BLUE, 7, B), nw = shape(RED, B), s0 = disc(INK, 20, B), hb = disc(BLUE, 16, B), zg = run(([x, y]) => [x * (1 - 2 / 11), y * (1 - 20 / 11)], [-9, 2.6], 40); put(s0, [Z.X(-9), Z.Y(2.6)]);
@@ -558,7 +537,7 @@ page("10.9-lagrange-multipliers", "Lagrange multipliers", "line-0.3",
  + d(330,"say",f"{LAM} = 5 is a price","price","quiz-0.4") + d(450,"mid","budget 10: area 25","price:better","quiz-0.4") + d(530,"mid","budget 11: area 30.25","price:extra","quiz-0.4")
  + d(680,"mid q","used for probabilities, and for weights kept small","ml:probabilities","quiz-0.4"),
  [(400,"eq",f"{X} + {Y} = 4")], [(620,"eq","(2, 2)","answer")],
- "At the best point, the two gradients line up", "10.10 Duality and the KKT conditions", OPT + r'''
+ "At the best point, the two gradients line up", "10.10 Duality and the KKT conditions", KIT + r'''
 const A = add("g", {}), P = plane({ x: [0, 11], y: [0, 11], parent: A }), F = add("g", {}, A), con = pen(BLUE, 10, A), warm = pen(GOLD, 9, A), dot = disc(RED, 23, A), ga = shape(GOLD, A), gc = shape(BLUE, A), more = shape("#805600", A); [5, 10].forEach((v) => { word(P.X(v), 1058, v, "sm q", A); word(66, P.Y(v) + 14, v, "sm q", A); });
 const hyp = (c) => P.path((x) => c / x, 0.05, 11), lev = [4, 9, 16, 36, 49, 64].map((c) => set(pen("#a99877", 4, F), { d: hyp(c) }));
 const fr = add("rect", { fill: GOLD, "fill-opacity": 0.22, stroke: "none" }, A);
@@ -579,7 +558,7 @@ page("10.10-duality-and-kkt", "Duality and the KKT conditions", "best-0.3",
  + d(280,"mid","inside the rules","kkt:inside","ml-0.3") + d(370,"mid",f"{LAM} ≥ 0","kkt:price","ml-0.3") + d(460,"mid","slope = push of the wall","kkt:slope","ml-0.3") + d(550,"mid",f"wall not touched: {LAM} = 0","slack:zero","ml-0.3") + d(700,"mid q","the KKT conditions","slack:push","ml-0.3")
  + d(330,"say","support vectors: the points with a price","ml:touch","quiz-0.4"),
  [(385,"say",f"smallest {X}{sq}"), (480,"say",f"with {X} ≥ −1")], [(660,"eq",f"{LAM} = 0","answer")],
- "The right price gives the same answer as the wall", "10.11 Subgradients, proximal methods and the lasso", OPT + r'''
+ "The right price gives the same answer as the wall", "10.11 Subgradients, proximal methods and the lasso", KIT + r'''
 const A = add("g", {}), P = plain({ x: [-1.6, 2.6], y: [-1.2, 5.2], box: [95, 60, 930, 900], parent: A }), wall = add("rect", { y: 60, height: 900, fill: INK, "fill-opacity": 0.13 }, A), edge = pen(INK, 9, A), ax = pen(INK, 4, A), curve = pen(INK, 9, A), til = pen(GOLD, 9, A), ball = disc(RED, 24, A), low = disc(BLUE, 19, A), dash = pen(BLUE, 5, A, { "stroke-dasharray": "3 14" }), f1 = shape(GOLD, A), f2 = shape(INK, A); ax.setAttribute("d", `M95 ${P.Y(0)}H1025`); curve.setAttribute("d", P.path((x) => x * x, -1.6, 2.28)); const n0 = word(P.X(0), P.Y(0) + 62, "0", "sm q", A), n1 = word(0, P.Y(0) + 62, "1", "sm q", A);
 const D = add("g", {}), Z = plain({ x: [0, 4.2], y: [0, 1.25], box: [165, 690, 840, 290], parent: D }), dx = pen(INK, 4, D), dc = pen(BLUE, 9, D), dd = disc(BLUE, 18, D), dt = pen(INK, 5, D, { "stroke-dasharray": "3 13" }); dx.setAttribute("d", "M165 670V980H1010"); dt.setAttribute("d", `M165 ${Z.Y(1)}H1010`); word(1005, 1052, "price", "sm q", D, "end"); word(185, 660, "bound", "sm blue", D, "start"); word(1005, Z.Y(1) - 22, "true answer: 1", "sm q", D, "end"); word(Z.X(2), 1052, "2", "sm q", D);
 const M = add("g", {}), U = dice(9), cl = []; for (let s of [1, -1]) for (let i = 0; i < 11; i++) { const u = -330 + 66 * i, w = s * (175 + 40 + 190 * U.u()); cl.push([u, w, s]); } const sv = [[-190, 120, 1], [150, 120, 1], [-20, -120, -1]], rot = (u, w) => [560 + u * 0.82 + w * 0.57, 540 - u * 0.57 * -1 - w * 0.82], pl = (w) => `M${rot(-520, w)}L${rot(520, w)}`; const ln = [set(pen(INK, 10, M), { d: pl(0) }), set(pen(INK, 4, M, { "stroke-dasharray": "3 14" }), { d: pl(120) }), set(pen(INK, 4, M, { "stroke-dasharray": "3 14" }), { d: pl(-120) })]; const pts = cl.map(([u, w, s]) => put(disc(s > 0 ? RED : BLUE, 20, M), rot(u, w))), svs = sv.map(([u, w, s]) => { put(disc(s > 0 ? RED : BLUE, 20, M), rot(u, w)); return put(add("circle", { r: 36, fill: "none", stroke: GOLD, "stroke-width": 9 }, M), rot(u, w)); });
@@ -601,7 +580,7 @@ page("10.11-subgradients-proximal-lasso", "Subgradients and the lasso", "sub-0.3
  + d(330,"say","the soft threshold","soft:move","prox-0.3") + d(450,"mid q","one unit towards zero, and stop there","soft:one","prox-0.3")
  + d(330,"say",blue("1. a gradient step"),"prox:gradient","ml-0.3") + d(440,"say",red("2. shrink"),"prox:shrink","ml-0.3") + d(330,"say","zero weights are switched off","ml:switched","quiz-0.4"),
  [(400,"mid","penalty 1"), (480,"mid","the data wants −2.5")], [(630,"eq","−1.5","answer:minus")],
- "A corner at zero makes exact zeros", "10.12 Linear, quadratic and semidefinite programs", OPT + r'''
+ "A corner at zero makes exact zeros", "10.12 Linear, quadratic and semidefinite programs", KIT + r'''
 const A = add("g", {}), P = plain({ x: [-2.4, 2.4], y: [-1.7, 2.7], parent: A }), axs = pen(INK, 4, A), v = pen(INK, 10, A), fan = Array.from({ length: 13 }, () => pen(GOLD, 5, A)), sub = pen(GOLD, 9, A), cd = disc(RED, 23, A); axs.setAttribute("d", `M95 ${P.Y(0)}H1025M${P.X(0)} 75V1005`); 
 const oneR = word(P.X(1.62), P.Y(0.62), "slope 1", "shade", A), oneL = word(P.X(-1.62), P.Y(0.62), "slope −1", "shade", A);
 const B = add("g", {}), Z = plain({ x: [-1.6, 4.6], y: [-0.4, 7.6], parent: B }), bx = pen(INK, 4, B), fit = pen(BLUE, 6, B), pen1 = pen(GOLD, 6, B), sum = pen(RED, 10, B), want = pen(BLUE, 5, B, { "stroke-dasharray": "3 13" }), md = disc(RED, 23, B); bx.setAttribute("d", `M95 ${Z.Y(0)}H1025`); [0, 1, 2, 3, 4].forEach((k) => word(Z.X(k), Z.Y(0) + 54, k, "sm q", B));
@@ -624,7 +603,7 @@ page("10.12-linear-quadratic-semidefinite", "Linear to semidefinite programs", "
  + d(330,"say","semidefinite program","sdp","nest-0.3") + d(470,"eq",mat(["1 + <i>x</i>","<i>y</i>"],["<i>y</i>","1 − <i>x</i>"]),"sdp:matrix","nest-0.3","font-size:80px") + d(690,"mid","eigenvalues ≥ 0","sdp:eigenvalues","nest-0.3") + d(780,"mid",f"means {X}{sq} + {Y}{sq} ≤ 1","round:means","nest-0.3")
  + d(330,"say","all of them are convex","nest:all","quiz-0.4"),
  [(400,"eq",f"profit 2{red(X)} + 3{blue(Y)}")], [(620,"say","1 red, 4 blue: 14","answer")],
- "Straight walls, straight goal: look at the corners", "10.13 Splitting methods", OPT + r'''
+ "Straight walls, straight goal: look at the corners", "10.13 Splitting methods", KIT + r'''
 const A = add("g", {}), P = plane({ x: [-0.4, 6], y: [-0.4, 6], parent: A }), pol = [[0, 0], [4, 0], [4, 1], [1, 4], [0, 4]], reg = add("path", { d: "M" + pol.map(([x, y]) => `${P.X(x)} ${P.Y(y)}`).join("L") + "Z", fill: GOLD, "fill-opacity": 0.35, stroke: INK, "stroke-width": 7, "stroke-linejoin": "round" }, A); [1, 2, 3, 4, 5].forEach((v) => { word(P.X(v), P.Y(0) + 52, v, "sm q", A); word(P.X(0) - 32, P.Y(v) + 15, v, "sm q", A); }); word(P.X(5.62), P.Y(0) + 52, "red", "sm red", A); word(P.X(0) + 16, P.Y(5.62), "blue", "sm blue", A, "start");
 const plans = []; for (let i = 0; i <= 4; i++) for (let j = 0; j <= 4; j++) if (i + j <= 5) plans.push(put(disc(INK, 11, A), [P.X(i), P.Y(j)])); const wl = ["M4 -0.4L4 6", "M-0.4 4L6 4", "M-0.4 5.4L5.4 -0.4"].map((s) => { const [a, b, c, d] = s.match(/-?[\d.]+/g).map(Number); return [a, b, c, d, pen(INK, 5, A)]; }), pro = [pen(RED, 10, A), pen(RED, 4, A), pen(RED, 4, A)], win = disc(RED, 24, A), tgt = disc(BLUE, 20, A), ring = [0, 1, 2].map(() => add("circle", { fill: "none", stroke: BLUE, "stroke-width": 6 }, A)), walk = disc(BLUE, 20, A);
 const B = add("g", {}), Z = plane({ x: [-1.5, 1.5], y: [-1.5, 1.5], step: [0.5, 0.5], parent: B }), rd = add("circle", { cx: Z.X(0), cy: Z.Y(0), r: 310, fill: GOLD, "fill-opacity": 0.35, stroke: INK, "stroke-width": 8, pathLength: 1, "stroke-dasharray": "1 1" }, B), sm = Array.from({ length: 169 }, (_, i) => [((i % 13) - 6) * 0.22, (Math.floor(i / 13) - 6) * 0.22, add("circle", { r: 11 }, B)]); sm.forEach(([x, y, e]) => set(put(e, [Z.X(x), Z.Y(y)]), { fill: Math.hypot(x, y) <= 1 ? BLUE : "#d8a79a" })); const lg = [word(560, 1058, "blue: both eigenvalues ≥ 0", "sm blue", B)];
@@ -647,7 +626,7 @@ page("10.13-splitting-methods", "Splitting methods", "coord-0.3",
  + d(300,"mid q","3. mirror descent","mirror:three","frank-0.3") + d(380,"say","stay in the probabilities","mirror:probabilities","frank-0.3") + d(620,"say","multiply, then rescale","mult:multiply","frank-0.3")
  + d(300,"mid q","4. Frank-Wolfe","frank:four","quiz-0.4") + d(380,"say","ask for the best corner","frank:corner","quiz-0.4") + d(560,"say","walk part of the way","frank:walk","quiz-0.4"),
  [(390,"eq",f"{X}{sq} − {X}{Y} + {Y}{sq}"), (500,"mid",f"{Y} = 6")], [(620,"eq",f"{X} = 3","answer:three")],
- "Find a split whose pieces are easy", "10.14 Optimising without gradients", OPT + r'''
+ "Find a split whose pieces are easy", "10.14 Optimising without gradients", KIT + r'''
 const f = (x, y) => x * x - x * y + y * y, tile = [[0, 0, GOLD], [1, 0, BLUE], [0, 1, RED], [1, 1, INK]].map(([i, j, c]) => [i, j, add("rect", { width: 330, height: 330, rx: 18, fill: c })]);
 const A = add("g", {}), P = plane({ x: [-3, 7.5], y: [-3, 7.5], parent: A }), lv = pen("#a89f8b", 4, A), sx = pen(RED, 10, A), sy = pen(BLUE, 10, A), ln = pen(GOLD, 6, A, { "stroke-dasharray": "3 14" }), b = disc(INK, 21, A); lv.setAttribute("d", [1.2, 5, 12, 22, 36].map((v) => lines(P, contour(f, [-3, 7.5, -3, 7.5], v, 70))).join("")); word(P.X(6), P.Y(0) + 54, "6", "sm q", A); word(P.X(0) - 34, P.Y(6) + 15, "6", "sm q", A); word(P.X(3), P.Y(0) + 54, "3", "sm q", A);
 const st = [[-1, 6], [3, 6], [3, 1.5], [0.75, 1.5], [0.75, 0.375], [0.1875, 0.375], [0.1875, 0.094]];
@@ -670,7 +649,7 @@ page("10.14-optimising-without-gradients", "Optimising without gradients", "grid
  + d(330,"say","evolution strategy","cloud","dear-0.3") + d(450,"mid","1. throw a cloud of tries","cloud:throw","dear-0.3") + d(530,"mid",red("2. keep the best few"),"cloud:keep","dear-0.3") + d(610,"mid","3. move the cloud there","move","dear-0.3") + d(690,"mid q","repeat","gen","dear-0.3")
  + d(330,"say","Bayesian optimisation","dear","quiz-0.4") + d(530,"mid",blue("a guess, with a band of doubt"),"model:guess","quiz-0.4") + d(690,"mid",red("try where the band is lowest"),"next","quiz-0.4"),
  [(395,"mid","1 ms a try,<br>1000 processors")], [(640,"say","evolution strategy","answer")],
- "Spend your tries wisely", "10.15 Discrete optimisation", OPT + r'''
+ "Spend your tries wisely", "10.15 Discrete optimisation", KIT + r'''
 const X0 = add("g", {}); add("rect", { x: 370, y: 350, width: 380, height: 380, rx: 26, fill: INK }, X0); word(560, 580, "?", "xl on", X0); const ai = shape(BLUE, X0), ao = shape(RED, X0), ti = word(205, 460, "0.3", "blue", X0), to = word(915, 460, "7.2", "red", X0); word(205, 670, "setting", "sm q", X0); word(915, 670, "score", "sm q", X0);
 const G = add("g", {}), gd = []; for (let j = 0; j < 10; j++) for (let i = 0; i < 10; i++) gd.push(put(disc(INK, 13, G), [150 + i * 91, 130 + j * 91]));
 // The cloud: a bumpy valley with its lowest point at (2.4, -1.6).
@@ -699,7 +678,7 @@ page("10.15-discrete-optimisation", "Discrete optimisation", "greedy-0.3",
  + d(330,"say","solve the smaller amounts first","table:smaller","cover-0.3") + d(560,"mid",f"last coin 1: 1 + {shade('2')} = 3","six:last","cover-0.3") + d(640,"mid",f"last coin 3: 1 + {shade('1')} = {red('2')}","six:last+0.7","cover-0.3") + d(720,"mid",f"last coin 4: 1 + {shade('2')} = 3","six:last+1.4","cover-0.3")
  + d(330,"say","each new sensor adds less","dim:adds","quiz-0.4") + d(520,"mid q","submodular","dim:submodular","quiz-0.4") + d(640,"say","greedy reaches at least 63% of the best","bound:sixty","quiz-0.4"),
  [(400,"say","coins 1, 3, 4: make ten")], [(620,"eq","4 + 3 + 3","answer:four"), (740,"mid","3 coins","answer:four+0.6")],
- "Greedy is quick, dynamic programming is sure", "10.16 Minimax and bilevel problems", OPT + r'''
+ "Greedy is quick, dynamic programming is sure", "10.16 Minimax and bilevel problems", KIT + r'''
 const coin = (v, r = 88, parent = "art") => { const g = add("g", {}, parent); add("circle", { r, fill: { 1: "#d8d0bf", 3: BLUE, 4: RED }[v], stroke: INK, "stroke-width": 5 }, g); word(0, r * 0.32, String(v), v === 1 ? "bare" : "on", g).style.fontSize = r + "px"; return g; }, move = (g, x, y, o = 1) => { g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); g.style.opacity = o; };
 const A = add("g", {}), peak = [1, 3, 4].map((v, i) => { const c = coin(v, 88, A); move(c, 330 + i * 230, 200); return c; }), gr = [4, 1, 1].map((v) => coin(v, 80, A)), be = [3, 3].map((v) => coin(v, 80, A)), lab = [word(105, 455, "greedy", "red", A, "start"), word(105, 745, "best", "blue", A, "start"), word(560, 65, "pay 6 with", "q", A)], tot = [word(1000, 595, "= 6", "", A, "end"), word(1000, 885, "= 6", "", A, "end")];
 const need = [0, 1, 2, 1, 1, 2, 2], B = add("g", {}), cell = need.map((v, i) => { const x = 105 + i * 132; const b = add("rect", { x, y: 470, width: 116, height: 140, rx: 14, fill: "#fffaf0", stroke: INK, "stroke-width": 5 }, B); word(x + 58, 440, i, "q", B); return [x + 58, b, word(x + 58, 562, v, "lg bare", B)]; }); word(105, 360, "amount to pay", "sm q", B, "start"); word(105, 690, "fewest", "sm q", B, "start"); word(105, 738, "coins", "sm q", B, "start"); const arcs = [1, 3, 4].map((v) => [v, pen({ 1: "#8d8470", 3: BLUE, 4: RED }[v], 7, B), coin(v, 36, B)]);
@@ -721,7 +700,7 @@ page("10.16-minimax-and-bilevel", "Minimax and bilevel problems", "bal-0.3",
  + d(330,"say",red("one makes fakes"),"gan:makes","nest-0.3") + d(440,"say",blue("one catches them"),"gan:catch","nest-0.3")
  + d(300,"mid",f"{shade('outside: choose a setting')}","nest:outside","quiz-0.4") + d(380,"mid","inside: train a model with it","nest:inside#2","quiz-0.4") + d(520,"say","a bilevel problem","outer:bilevel","quiz-0.4"),
  [(400,"eq",f"<i>f</i> = {red(X+sq)} − {blue(Y+sq)}")], [(620,"eq","(0, 0)","answer")],
- "With two goals, look for balance", "11.1 Floating point", OPT + r'''
+ "With two goals, look for balance", "11.1 Floating point", KIT + r'''
 const S = surface({ f: (x, y) => x * x - y * y, r: [-1.4, 1.4, -1.4, 1.4], z: [-1.96, 1.96], n: 34, k: 0.5, cy: 540 }), ax = S.axes("x", "y"), cx = pen(RED, 11), cy = pen(BLUE, 11), sb = disc(INK, 23);
 const A = add("g", {}), P = plane({ x: [-5, 5], y: [-5, 5], parent: A }), p1 = pen(INK, 7, A), p2 = pen(INK, 9, A), tr = shape(GOLD, A), re = shape(INK, A), ar = shape(RED, A), ab = shape(BLUE, A), hd = disc(INK, 22, A), ce = disc(GOLD, 15, A), dots = Array.from({ length: 30 }, () => disc(INK, 9, A)); put(ce, [P.X(0), P.Y(0)]); word(P.X(4.75), P.Y(0) - 26, "x", "red", A).setAttribute("font-style", "italic"); word(P.X(0) + 36, P.Y(4.6), "y", "blue", A).setAttribute("font-style", "italic");
 const h = 0.3, out = run(([x, y]) => [x - h * y, y + h * x], [1.4, 0.4], 27), hh = 0.45, inn = run(([x, y]) => { const a = x - hh * y, b = y + hh * x; return [x - hh * b, y + hh * a]; }, [4, 1.2], 34);
