@@ -133,7 +133,7 @@
   // Ages 9 and up: cream squared paper, and a title page in book type. Noor and Sami only open and close the lesson.
   const squares = (g, step = 120) => { let d = ""; for (let x = step / 2; x < 1920; x += step) d += `M${x} 0V1080`; for (let y = step / 2; y < 1080; y += step) d += `M0 ${y}H1920`; return ln(d, "#e6dfcf", 3, g); };
   const paperFilm = (name, draw) => {
-    const card = G(); box(0, 0, 1920, 1080, "#f4efe4", card, 0); squares(card); const w = name.length, z = w > 28 ? 80 : w > 23 ? 92 : w > 19 ? 112 : w > 15 ? 128 : w > 11 ? 150 : 190;
+    const card = G(); box(0, 0, 1920, 1080, "#f4efe4", card, 0); squares(card); const w = name.length, z = w > 34 ? 66 : w > 26 ? 80 : w > 23 ? 92 : w > 19 ? 112 : w > 15 ? 128 : w > 11 ? 150 : 190;
     const t0 = say(150, 330, `Age ${AGE}  ·  ${window.SUBJECT || "Math"}`, 62, "#6b6860", card, { "text-anchor": "start" }), t1 = say(146, 500, name, z, C.ink, card, { "text-anchor": "start" }), rule = ln("M150 580H1050", C.red, 9, card, { pathLength: 1, "stroke-dasharray": 1 }), a = kid("noor", card), b = kid("sami", card); ln("M0 1010H1920", "#d9d1c0", 6, card);
     window.L.lesson((t) => { T = t; bursts.forEach((g) => op(g, 0)); draw(t); const out = go(2.0, 0.55); op(card, out < 1 ? 1 : 0); put(card, 0, -1130 * out);
       if (out < 1) { set(rule, { "stroke-dashoffset": 1 - go(0.4, 0.9) }); a.pose({ x: 1400, y: 960, s: 1.45, lh: wave(-1), mood: "open" }); b.pose({ x: 1700, y: 960, s: 1.45, rh: wave(1), mood: "open" }); } });
