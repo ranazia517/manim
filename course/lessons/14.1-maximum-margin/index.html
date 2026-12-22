@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>14.1 The maximum margin</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="94.83" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="fresh-0.3">14.1</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="fresh-0.3">The maximum margin</div>
+    <div class="say" style="top: 330px;" data-in="fresh:arrives-0.3" data-out="road-0.3">A new point, and this line gets it wrong.</div>
+    <div class="say" style="top: 330px;" data-in="road" data-out="best-0.3">build a road, as wide as you can</div>
+    <div class="say" style="top: 330px;" data-in="best" data-out="touch-0.3">the widest road</div>
+    <div class="say" style="top: 330px;" data-in="touch:support-0.3" data-out="score-0.3">support vectors</div>
+    <div class="mid q" style="top: 430px;" data-in="touch:support" data-out="score-0.3">the points at the edge</div>
+    <div class="say" style="top: 590px;" data-in="others:road" data-out="score-0.3">the rest do not matter</div>
+    <div class="eq" style="top: 330px;" data-in="score" data-out="ml-0.3"><i>w</i> · <i>x</i> + <i>b</i></div>
+    <div class="mid q" style="top: 530px;" data-in="width" data-out="ml-0.3">width of the road</div>
+    <div class="eq" style="top: 600px;" data-in="width:two" data-out="ml-0.3">2 / ‖<i>w</i>‖</div>
+    <div class="eq" style="top: 740px;" data-in="num:two" data-out="ml-0.3">2 / 0.71 = <span class='shade'>2.8</span></div>
+    <div class="say" style="top: 330px;" data-in="ml" data-out="quiz-0.4">room for error</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">‖<i>w</i>‖ = ½</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer:four" data-out="end-0.4">2 / ½ = <span class='shade'>4</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Do not just separate: leave the widest road</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 14.2 The support vector machine</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="93.33" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595", GREY = "#8b8a86", WHITE = "#fffdf7";
+const mid = (x, y, text, cls = "", parent = "art") => add("text", { x, y, text, class: cls, "text-anchor": "middle" }, parent), sum = (a) => a.reduce((s, v) => s + v, 0);
+const k0 = (a, b, s = 1) => Math.exp(-((a - b) ** 2) / 2 / s / s);
+// Solves A x = b by elimination.
+const solve = (A, b) => { const n = b.length, M = A.map((r, i) => [...r, b[i]]); for (let i = 0; i < n; i++) { let p = i; for (let j = i + 1; j < n; j++) if (Math.abs(M[j][i]) > Math.abs(M[p][i])) p = j; [M[i], M[p]] = [M[p], M[i]]; for (let j = i + 1; j < n; j++) { const f = M[j][i] / M[i][i]; for (let c = i; c <= n; c++) M[j][c] -= f * M[i][c]; } } const x = Array(n).fill(0); for (let i = n - 1; i >= 0; i--) x[i] = (M[i][n] - sum(x.map((v, j) => (j > i ? v * M[i][j] : 0)))) / M[i][i]; return x; };
+// Random numbers that are the same every time.
+const uni = (i, s = 0) => { let h = (i * 374761393 + s * 668265263 + 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 15), 2246822519); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const nrm = (i, s = 0) => Math.sqrt(-2 * Math.log(uni(i, s) + 1e-12)) * Math.cos(6.283185307 * uni(i, s + 7919));
+const area = (P, f, a, b, n = 160) => { let d = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(b)} ${P.Y(0)}Z`; };
+const col = (a, b, s) => { const h = (c, i) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16); return `rgb(${[0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * clamp(s))).join(",")})`; };
+// A table drawn as shades: 0 is paper, 1 is full colour.
+const heat = (parent, x, y, w, vals, c = RED) => { const g = add("g", {}, parent), m = vals[0].length, s = w / m; const cells = vals.map((r, i) => r.map((v, j) => add("rect", { x: (x + j * s).toFixed(2), y: (y + i * s).toFixed(2), width: (s - (m > 12 ? 1 : 6)).toFixed(2), height: (s - (m > 12 ? 1 : 6)).toFixed(2), fill: col("#e9e2d2", c, v) }, g))); return { g, cells, s }; };
+let count = 0;
+const clip = (parent, [x, y, w, h]) => { const id = "clip" + count++; add("rect", { x, y, width: w, height: h }, add("clipPath", { id }, parent)); return add("g", { "clip-path": `url(#${id})` }, parent); };
+const REDS = [[4, 4], [3.2, 5.4], [5, 6], [6, 4.5], [5, 4.8], [6.2, 6.3]], BLUES = [[2, 2], [1, 2.4], [2.4, 0.8], [0.8, 1], [0.6, 2.9], [2.9, 0.5]];
+// Two groups of points and a road between them: w·x + c is 0 in the middle and ±1 at the edges.
+const field = (parent) => {
+  const g = add("g", {}, parent), P = plane({ x: [0, 8], y: [0, 8], parent: g }), U = 930 / 8, inn = clip(g, [95, 75, 930, 930]), rd = add("line", { stroke: TG, "stroke-opacity": 0.8 }, inn), e1 = add("line", { stroke: RED, "stroke-width": 5, "stroke-dasharray": "18 14" }, inn), e2 = add("line", { stroke: BLUE, "stroke-width": 5, "stroke-dasharray": "18 14" }, inn), md = add("line", { stroke: INK, "stroke-width": 9 }, inn);
+  const pts = [...REDS.map((p) => [p, RED]), ...BLUES.map((p) => [p, BLUE])].map(([[x, y], fill]) => ({ x, y, fill, e: add("circle", { cx: P.X(x), cy: P.Y(y), r: 21, fill }, g) }));
+  const ln = (e, w, c, o) => { const n = Math.hypot(...w), px = (-c * w[0]) / n / n, py = (-c * w[1]) / n / n, dx = (-w[1] / n) * 14, dy = (w[0] / n) * 14; set(e, { x1: P.X(px - dx), y1: P.Y(py - dy), x2: P.X(px + dx), y2: P.Y(py + dy), o }); };
+  return { g, P, U, inn, pts, ln, road: (w, c, o = 1, line = 1) => { ln(rd, w, c, o); set(rd, { "stroke-width": (2 / Math.hypot(...w)) * U }); ln(e1, w, c - 1, o); ln(e2, w, c + 1, o); ln(md, w, c, line); } };
+};
+
+const F = field("art"), { P, U } = F, dirs = (a) => [Math.cos(a * R), Math.sin(a * R)], proj = (n, S, f) => f(...S.map(([x, y]) => x * n[0] + y * n[1]));
+const cand = [[25, 4.03], [45, 4.24], [68, 4.95]].map(([a, c]) => { const e = add("line", { stroke: INK, "stroke-width": 9 }, F.inn); F.ln(e, dirs(a), -c, 1); return e; }), nw = add("circle", { cx: P.X(4.6), cy: P.Y(3.25), r: 25, fill: RED, stroke: INK, "stroke-width": 7 }, F.g);
+const halo = [...REDS, ...BLUES].map(([x, y]) => add("circle", { cx: P.X(x), cy: P.Y(y), r: 1.3 * U, fill: "none", stroke: GREY, "stroke-width": 4, "stroke-dasharray": "10 10" }, F.g)), ring = [[4, 4], [2, 2]].map(([x, y]) => add("circle", { cx: P.X(x), cy: P.Y(y), r: 40, fill: "none", stroke: INK, "stroke-width": 9 }, F.g));
+const lab = [["0", 5.4, 0.6, ""], ["+1", 7.2, 0.8, "red"], ["−1", 3.62, 0.38, "blue"]].map(([s, x, y, c]) => mid(P.X(x), P.Y(y) + 18, s, "lg " + c, F.g)), wide = add("path", { fill: INK }, F.g);
+const Z = add("g", {}), S = plane({ x: [0, 8], y: [0, 8], parent: Z }), zr = add("rect", { x: S.X(2), y: 75, width: 4 * U, height: 930, fill: TG, "fill-opacity": 0.8 }, Z); [[2, BLUE], [4, INK], [6, RED]].forEach(([x, c]) => add("line", { x1: S.X(x), x2: S.X(x), y1: 75, y2: 1005, stroke: c, "stroke-width": c === INK ? 9 : 5, ...(c === INK ? {} : { "stroke-dasharray": "18 14" }) }, Z)); [[2, 5.5, BLUE], [1.1, 3], [0.7, 6.6], [1.4, 1.2]].forEach(([x, y]) => add("circle", { cx: S.X(x), cy: S.Y(y), r: 21, fill: BLUE }, Z)); [[6, 2.4], [7.2, 5.5], [6.7, 1], [6.9, 6.9]].forEach(([x, y]) => add("circle", { cx: S.X(x), cy: S.Y(y), r: 21, fill: RED }, Z)); const za = add("path", { fill: INK }, Z), zn = mid(S.X(4), S.Y(4) - 50, "4", "xl shade", Z);
+lesson((t) => {
+  set(F.g, { o: show(0.1, "quiz-0.4") }); ["many:this", "many:this#2", "many:this#3"].forEach((m, i) => set(cand[i], { o: go(i === 1 ? "two:draw" : m) * (i === 2 ? 1 : 1 - 0.75 * go("fresh")) * (1 - go("road-0.1")) }));
+  set(nw, { o: show("fresh:red", "road-0.1"), r: 25 + 10 * show("fresh:wrong", "fresh:standing") });
+  const a = track(66, ["widen:turn", 1.4, 24], ["widen:wider", 1.4, 45]), n = dirs(a), hi = proj(n, REDS, Math.min), lo = proj(n, BLUES, Math.max), s = 0.12 + 0.88 * go("widen", 1.8), h = ((hi - lo) / 2) * s, c = (hi + lo) / 2, on = go("road:build"); F.road([n[0] / h, n[1] / h], -c / h, on, on);
+  ring.forEach((e) => set(e, { o: show("touch:points", "ml:room") })); const mv = show("others:move", "score-0.3", 0.8); F.pts.forEach(({ x, y, e }, i) => { const free = i !== 0 && i !== 6, j = free ? 0.28 * mv : 0, q = t * 2 + i * 1.7, sg = i < 6 ? 1 : -1, ox = j * (Math.cos(q) + sg), oy = j * (Math.sin(q) + sg), k = go("ml:wobble", 0.6) * 0.45; set(e, { cx: P.X(x + ox + k * Math.cos(q * 1.4)), cy: P.Y(y + oy + k * Math.sin(q * 1.4)) }); });
+  lab.forEach((e, i) => set(e, { o: go(["score:zero", "score:plus", "score:minus"][i]) * (1 - go("ml")) })); const wd = go("width", 0.9), m = 3, dd = 1 * wd; set(wide, { d: wd > 0.02 ? arrow(P.X(m), P.Y(m), P.X(m + dd), P.Y(m + dd), 14) + arrow(P.X(m), P.Y(m), P.X(m - dd), P.Y(m - dd), 14) : "", o: 1 - go("ml") }); halo.forEach((e) => set(e, { o: 0.8 * go("ml:room") }));
+  set(Z, { o: go("quiz", 0.4) }); const q = go("answer:four", 0.8); set(za, { d: q > 0.02 ? arrow(S.X(4), S.Y(4), S.X(4 + 2 * q), S.Y(4), 16) + arrow(S.X(4), S.Y(4), S.X(4 - 2 * q), S.Y(4), 16) : "" }); set(zn, { o: q });
+});
+</script>
+</body>
+</html>

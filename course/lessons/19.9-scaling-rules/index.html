@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>19.9 Scaling rules</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="97.25" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="noise-0.3">19.9</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="noise-0.3">Scaling rules</div>
+    <div class="say" style="top: 330px;" data-in="noise" data-out="four-0.3">the average of a batch</div>
+    <div class="eq" style="top: 330px;" data-in="four" data-out="trust-0.3"><span class='blue'>batch × 4</span></div>
+    <div class="eq" style="top: 450px;" data-in="four:halves-0.3" data-out="trust-0.3"><span class='red'>noise ÷ 2</span></div>
+    <div class="say" style="top: 330px;" data-in="trust" data-out="trust:double-0.3">less noise, so trust it more</div>
+    <div class="eq" style="top: 330px;" data-in="trust:double" data-out="limit-0.3"><span class='blue'>batch × 2</span></div>
+    <div class="eq" style="top: 450px;" data-in="trust:double#2" data-out="limit-0.3"><span class='shade'>step × 2</span></div>
+    <div class="mid q" style="top: 620px;" data-in="why:one" data-out="limit-0.3">one big step ≈ two small ones</div>
+    <div class="say" style="top: 330px;" data-in="limit" data-out="width-0.3">past here, extra examples are wasted</div>
+    <div class="say" style="top: 330px;" data-in="width" data-out="mup-0.3">wider networks need smaller steps</div>
+    <div class="eq" style="top: 330px;" data-in="mup:called-0.3" data-out="ml-0.3">μP</div>
+    <div class="say" style="top: 480px;" data-in="same" data-out="ml-0.3">one best step size for every width</div>
+    <div class="say" style="top: 330px;" data-in="ml" data-out="quiz-0.4">tune small, copy to big</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">batch 256: step 0.1<br>batch 1024: step ?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 660px;" data-in="answer:nought-0.4" data-out="end-0.4">4 × 0.1 = <span class='shade'>0.4</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Scale the step with the batch</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 20.1 Convolution</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="95.75" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595", GREY = "#8b8a86", WHITE = "#fffdf7", SAND = "#e9e2d2";
+const mid = (x, y, text, cls = "", parent = "art") => add("text", { x, y, text, class: cls, "text-anchor": "middle" }, parent), sum = (a) => a.reduce((s, v) => s + v, 0), seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+// Random numbers that are the same every time.
+const uni = (i, s = 0) => { let h = (i * 374761393 + s * 668265263 + 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 15), 2246822519); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const nrm = (i, s = 0) => Math.sqrt(-2 * Math.log(uni(i, s) + 1e-12)) * Math.cos(6.283185307 * uni(i, s + 7919)), bell = (x, m = 0, s = 1) => Math.exp(-((x - m) ** 2) / 2 / s / s);
+const area = (P, f, a, b, n = 160) => { let d = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(b)} ${P.Y(0)}Z`; };
+const col = (a, b, s) => { const h = (c, i) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16); return `rgb(${[0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * clamp(s))).join(",")})`; };
+let count = 0;
+const clip = (parent, [x, y, w, h]) => { const id = "clip" + count++; add("rect", { x, y, width: w, height: h }, add("clipPath", { id }, parent)); return add("g", { "clip-path": `url(#${id})` }, parent); };
+const curve = (parent, stroke, w = 12, more = {}) => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, parent), dash = { "stroke-dasharray": "16 13" };
+const dot = (parent, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, parent), box = (parent, x, y, w, h, fill, rx = 10, more = {}) => add("rect", { x, y, width: w, height: h, fill, rx, ...more }, parent);
+const pathOf = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+// Bars for a signal that starts at 1 on the right and is multiplied by f at every layer on its way to the left.
+const chain = (parent, n, fill = RED, base = 930, top = 780) => { const w = 930 / n, bs = seq(n, (i) => { box(parent, 95 + i * w + 4, base, w - 8, 34, SAND, 6); return box(parent, 95 + i * w + 4, base, w - 8, 0, fill, 4); }); return (f, upto = n) => { const mx = Math.max(1.6, f ** n); bs.forEach((e, i) => { const k = n - i, h = Math.max(2, (top * f ** k) / mx); set(e, { y: base - 8 - h, height: h, o: clamp(upto - k + 1) }); }); }; };
+// Layers of units with lines between them.
+const net = (parent, sizes, [x, y, w, h], rad = 30, fill = BLUE) => { const at2 = sizes.map((n, l) => seq(n, (i) => [x + (w * l) / (sizes.length - 1), y + (h * (i + 0.5)) / n])), lines = sizes.slice(1).map((n, l) => seq(sizes[l], (i) => seq(n, (j) => add("line", { x1: at2[l][i][0], y1: at2[l][i][1], x2: at2[l + 1][j][0], y2: at2[l + 1][j][1], stroke: GREY, "stroke-width": 4 }, parent)))), units = at2.map((a) => a.map(([p, q]) => dot(parent, p, q, rad, fill))); return { at2, lines, units }; };
+
+const A = add("g", {}), n1 = net(A, [2, 3, 2], [150, 330, 230, 380], 22), n2 = add("g", {}, A), nn = net(n2, [5, 9, 9, 5], [520, 110, 490, 850], 24, RED);
+const B = add("g", {}), P = plane({ x: [-1, 7], y: [-1, 7], parent: B }), T = [4.6, 3.4], ex = seq(16, (i) => [T[0] + 1.35 * nrm(i, 71), T[1] + 1.35 * nrm(i, 72)]), av = (n) => [0, 1].map((k) => sum(ex.slice(0, n).map((e) => e[k])) / n), ea = ex.map((e, i) => add("path", { d: arrow(P.X(0), P.Y(0), P.X(e[0]), P.Y(e[1]), 7), fill: TB }, B)), aa = add("path", { fill: RED }, B);
+const C = add("g", {}), cl = [[4, 300], [16, 770]].map(([n, x], c) => { const S = 215 / Math.sqrt(n) , o = add("g", {}, C); [1, 2].forEach((k) => add("circle", { cx: x, cy: 520, r: S * k, fill: "none", stroke: RULE, "stroke-width": 5 }, o)); const ds = seq(60, (i) => dot(o, x + S * nrm(i, [293, 436][c]), 520 + S * nrm(i, [226, 233][c]), 11, RED, { "fill-opacity": 0.65 })); dot(o, x, 520, 13, INK); mid(x, 900, `batch of ${n}`, "blue", o); return { o, ds }; }); mid(560, 85, "60 batches, 60 averages", "q", C);
+const D = add("g", {}), G = plane({ x: [0, 8], y: [0, 8], parent: D }), pts = [[0.8, 7], [2.7, 4.2], [5.2, 2.2]], sm = [0, 1].map((i) => add("path", { fill: BLUE }, D)), bg = add("path", { fill: GOLD }, D), ds = pts.map((p) => dot(D, G.X(p[0]), G.Y(p[1]), 20, INK)); [0.7, 1.7, 2.9, 4.3, 5.9, 7.7].forEach((q) => D.insertBefore(add("circle", { cx: G.X(7), cy: G.Y(1.1), r: q * 116, fill: "none", stroke: TB, "stroke-width": 5, "clip-path": "url(#cD)" }, D), sm[0])); add("rect", { x: 95, y: 75, width: 930, height: 930 }, add("clipPath", { id: "cD" }, D)); const be = dot(D, 0, 0, 24, GOLD, { stroke: INK, "stroke-width": 6 });
+const E = add("g", {}), LL = plane({ x: [0, 10], y: [0, 10], step: [2, 2], parent: E }), need = (x) => 1.3 + 7.6 * Math.exp(-x / 2.1), zone = box(E, LL.X(6), 75, 1025 - LL.X(6), 930, TG, 0, { "fill-opacity": 0.5 }); curve(E, RED, 14).setAttribute("d", LL.path(need, 0, 10)); const ed = dot(E, 0, 0, 26, INK); add("text", { x: 130, y: 60, class: "q", text: "steps needed (sketch)" }, E); mid(560, 1052, "batch size", "sm q", E);
+const W = add("g", {}), H = plane({ x: [0, 10], y: [0, 10], step: [2, 2], parent: W }), wi = clip(W, [95, 75, 930, 930]), ws = [[7.4, 3.4, GREY, "narrow"], [5.4, 2.4, BLUE, "wide"], [3.4, 1.4, RED, "wider"]].map(([m, b0, c, s]) => ({ m, b0, p: curve(wi, c, 13), d: dot(W, 0, 0, 24, c), l: mid(0, 0, s, c === RED ? "red" : c === BLUE ? "blue" : "", W) })); add("text", { x: 120, y: 60, class: "q", text: "error (sketch)" }, W); mid(560, 1052, "step size", "sm q", W); const vl = add("line", { x1: H.X(5.4), x2: H.X(5.4), y1: 75, y2: 1005, stroke: GOLD, "stroke-width": 9, ...dash }, W);
+const M = add("g", {}); net(M, [2, 3, 2], [150, 330, 230, 380], 22); net(M, [5, 9, 9, 5], [600, 110, 410, 850], 24, RED); const ma = add("path", { fill: GOLD }, M), mt = mid(265, 830, "tune here", "blue", M), mu = mid(800, 1035, "use here", "red", M);
+const Z = add("g", {}), zb = seq(4, (i) => box(Z, 330 + i * 175, 240, 160, 160, BLUE, 12)), z1 = box(Z, 330 + 0, 240, 160, 160, BLUE, 12), zs = seq(4, (i) => box(Z, 330 + i * 175, 640, 160, 90, GOLD, 12)); mid(200, 335, "batch", "blue", Z); mid(200, 700, "step", "shade", Z);
+lesson((t) => {
+  set(A, { o: show(0.1, "noise-0.3") }); set(n2, { o: go("grow:bigger-0.3", 0.8) });
+  set(B, { o: show("noise-0.2", "four-0.3") }); ea.forEach((e, i) => set(e, { o: go(`noise:each+${(i * 0.1).toFixed(1)}`) })); const a = av(16), s = go("noise:average-0.3", 0.9); set(aa, { d: s > 0.03 ? arrow(P.X(0), P.Y(0), P.X(a[0] * s), P.Y(a[1] * s), 18) : "" });
+  set(C, { o: show("four-0.2", "trust-0.3") }); cl.forEach(({ o, ds: q }, c) => { set(o, { o: go(c ? "four:four" : "four") }); q.forEach((e, i) => set(e, { o: go(`${c ? "four:times" : "four"}+${(i * 0.02).toFixed(2)}`) })); });
+  set(D, { o: show("trust-0.2", "limit-0.3") }); const X = (p) => [G.X(p[0]), G.Y(p[1])]; const t1 = go("trust:steadier-0.4", 0.9), t2 = go("trust:carry", 0.9), t3 = go("trust:double#2", 1.2); [t1, t2].forEach((u, i) => { const [x0, y0] = X(pts[i]), [x1, y1] = X(pts[i + 1]); set(sm[i], { d: u > 0.04 ? arrow(x0, y0, x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, 13) : "" }); set(ds[i + 1], { o: u }); }); const [gx, gy] = X(pts[0]), tip = [pts[0][0] + 2 * (pts[1][0] - pts[0][0]), pts[0][1] + 2 * (pts[1][1] - pts[0][1])], [hx, hy] = X(tip); set(bg, { d: t3 > 0.03 ? arrow(gx, gy, gx + (hx - gx) * t3, gy + (hy - gy) * t3, 22) : "" }); set(be, { cx: hx, cy: hy, o: go("trust:double#2+1") });
+  set(E, { o: show("limit-0.2", "width-0.3") }); const x = track(0.3, ["limit", 2, 4], ["limit:more-0.4", 2, 9.4]); set(ed, { cx: LL.X(x), cy: LL.Y(need(x)) }); set(zone, { o: go("limit:enough") });
+  set(W, { o: show("width-0.2", "ml-0.3") }); const al = go("same-0.2", 1.6); ws.forEach(({ m, b0, p, d, l }, i) => { const c = m + (5.4 - m) * al, on = go(["width", "width:moves-0.3", "width:wider-0.2"][i]); set(p, { d: H.path((q) => b0 + 0.55 * (q - c) ** 2 + (q > c ? 0.5 * (q - c) ** 3 : 0), 0, 10, 200), o: on }); set(d, { cx: H.X(c), cy: H.Y(b0), o: on }); set(l, { x: H.X(c) - 0, y: H.Y(b0) + 72, o: on * (1 - al) }); }); set(vl, { o: go("same:best") });
+  set(M, { o: show("ml-0.2", "quiz-0.4") }); const y = go("ml:copy", 1.1); set(ma, { d: y > 0.04 ? arrow(410, 520, 410 + 165 * y, 520, 20) : "" }); set(mt, { o: go("ml:small-0.3") }); set(mu, { o: go("ml:giant-0.4") });
+  set(Z, { o: go("quiz", 0.4) }); zb.forEach((e, i) => set(e, { o: i ? go(`quiz:thousand+${i * 0.2}`) : 1 })); zs.forEach((e, i) => set(e, { o: i ? go(`answer:step+${i * 0.2}`) : 1 }));
+});
+</script>
+</body>
+</html>

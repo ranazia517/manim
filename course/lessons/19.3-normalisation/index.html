@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>19.3 Normalisation</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="103.45" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="fix-0.3">19.3</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="fix-0.3">Normalisation</div>
+    <div class="say" style="top: 330px;" data-in="fix" data-out="four-0.3">back to a standard shape</div>
+    <div class="say" style="top: 330px;" data-in="four" data-out="grid-0.3">mean 4: subtract it</div>
+    <div class="say" style="top: 450px;" data-in="div" data-out="grid-0.3">spread 2: divide by it</div>
+    <div class="mid q" style="top: 600px;" data-in="learn" data-out="grid-0.3">then a learned stretch and shift</div>
+    <div class="say" style="top: 330px;" data-in="grid" data-out="batch-0.3">which numbers go together?</div>
+    <div class="say" style="top: 330px;" data-in="batch" data-out="layer-0.3"><span class='red'>batch</span>: down a column</div>
+    <div class="mid q" style="top: 470px;" data-in="trouble" data-out="layer-0.3">examples depend on each other</div>
+    <div class="say" style="top: 330px;" data-in="layer" data-out="rms-0.3"><span class='blue'>layer</span>: along a row</div>
+    <div class="say" style="top: 330px;" data-in="rms" data-out="ml-0.3">RMS: skip the mean, only divide</div>
+    <div class="eq" style="top: 560px;" data-in="num:mean" data-out="ml-0.3">√((1 + 49)/2)</div>
+    <div class="eq" style="top: 680px;" data-in="num:five#2-0.2" data-out="ml-0.3">= <span class='shade'>5</span></div>
+    <div class="say" style="top: 330px;" data-in="ml" data-out="quiz-0.4">language models: layer or RMS</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">1, 3</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='red'>−1, 1</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Columns for batch, rows for layer</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 19.4 Residual connections</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="101.95" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595", GREY = "#8b8a86", WHITE = "#fffdf7", SAND = "#e9e2d2";
+const mid = (x, y, text, cls = "", parent = "art") => add("text", { x, y, text, class: cls, "text-anchor": "middle" }, parent), sum = (a) => a.reduce((s, v) => s + v, 0), seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+// Random numbers that are the same every time.
+const uni = (i, s = 0) => { let h = (i * 374761393 + s * 668265263 + 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 15), 2246822519); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const nrm = (i, s = 0) => Math.sqrt(-2 * Math.log(uni(i, s) + 1e-12)) * Math.cos(6.283185307 * uni(i, s + 7919)), bell = (x, m = 0, s = 1) => Math.exp(-((x - m) ** 2) / 2 / s / s);
+const area = (P, f, a, b, n = 160) => { let d = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(b)} ${P.Y(0)}Z`; };
+const col = (a, b, s) => { const h = (c, i) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16); return `rgb(${[0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * clamp(s))).join(",")})`; };
+let count = 0;
+const clip = (parent, [x, y, w, h]) => { const id = "clip" + count++; add("rect", { x, y, width: w, height: h }, add("clipPath", { id }, parent)); return add("g", { "clip-path": `url(#${id})` }, parent); };
+const curve = (parent, stroke, w = 12, more = {}) => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, parent), dash = { "stroke-dasharray": "16 13" };
+const dot = (parent, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, parent), box = (parent, x, y, w, h, fill, rx = 10, more = {}) => add("rect", { x, y, width: w, height: h, fill, rx, ...more }, parent);
+const pathOf = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+// Bars for a signal that starts at 1 on the right and is multiplied by f at every layer on its way to the left.
+const chain = (parent, n, fill = RED, base = 930, top = 780) => { const w = 930 / n, bs = seq(n, (i) => { box(parent, 95 + i * w + 4, base, w - 8, 34, SAND, 6); return box(parent, 95 + i * w + 4, base, w - 8, 0, fill, 4); }); return (f, upto = n) => { const mx = Math.max(1.6, f ** n); bs.forEach((e, i) => { const k = n - i, h = Math.max(2, (top * f ** k) / mx); set(e, { y: base - 8 - h, height: h, o: clamp(upto - k + 1) }); }); }; };
+// Layers of units with lines between them.
+const net = (parent, sizes, [x, y, w, h], rad = 30, fill = BLUE) => { const at2 = sizes.map((n, l) => seq(n, (i) => [x + (w * l) / (sizes.length - 1), y + (h * (i + 0.5)) / n])), lines = sizes.slice(1).map((n, l) => seq(sizes[l], (i) => seq(n, (j) => add("line", { x1: at2[l][i][0], y1: at2[l][i][1], x2: at2[l + 1][j][0], y2: at2[l + 1][j][1], stroke: GREY, "stroke-width": 4 }, parent)))), units = at2.map((a) => a.map(([p, q]) => dot(parent, p, q, rad, fill))); return { at2, lines, units }; };
+
+const A = add("g", {}), P = plane({ x: [-6, 6], y: [-0.1, 1.15], step: [1, 0.5], parent: A }), g0 = curve(A, GREY, 6, dash), bl = add("path", { fill: RED, "fill-opacity": 0.4, stroke: RED, "stroke-width": 9 }, A); g0.setAttribute("d", P.path((x) => bell(x), -6, 6));
+const nline = (parent, y, a, b) => { const X = (v) => 130 + ((v - a) / (b - a)) * 860; add("line", { x1: 95, x2: 1025, y1: y, y2: y, stroke: INK, "stroke-width": 5 }, parent); for (let v = a; v <= b; v++) { add("line", { x1: X(v), x2: X(v), y1: y - 14, y2: y + 14, stroke: INK, "stroke-width": 4 }, parent); if (v % 2 === 0 || b - a < 9) mid(X(v), y + 66, v < 0 ? "−" + -v : v, "sm", parent); } return X; };
+const B = add("g", {}), X = nline(B, 560, -3, 7), vals = [2, 2, 6, 6], fd = vals.map((v) => dot(B, 0, 0, 34, RED)), mn = add("path", { fill: GOLD }, B), ml = mid(0, 0, "mean", "shade", B), sp = add("path", { fill: BLUE }, B);
+const C = add("g", {}), cells = seq(6, (i) => seq(5, (j) => box(C, 250 + j * 150, 180 + i * 130, 138, 118, col(SAND, INK, 0.05 + 0.45 * uni(i * 5 + j, 3)), 8))); mid(620, 145, "features", "q", C); const ex = add("text", { transform: "translate(200 570) rotate(-90)", "text-anchor": "middle", class: "q", text: "examples" }, C); const cr = add("rect", { fill: "none", stroke: RED, "stroke-width": 14, rx: 14, y: 168, width: 162, height: 794 }, C), rr = add("rect", { fill: "none", stroke: BLUE, "stroke-width": 14, rx: 14, x: 238, width: 762, height: 142 }, C);
+const D = add("g", {}), Y = nline(D, 560, 0, 8), rd = [1, 7].map(() => dot(D, 0, 0, 34, RED)), rn = [1, 7].map(() => mid(0, 0, "", "red", D));
+const Z = add("g", {}), Zx = nline(Z, 560, -2, 4), zd = [1, 3].map(() => dot(Z, 0, 560, 38, RED));
+lesson((t) => {
+  set(A, { o: show(0.1, "four-0.3") }); const k = go("fix:pull", 1.4), m = track(0, ["drift:drift", 1.6, 2.6], ["drift:spread", 1.4, -2]) * (1 - k), s = track(1, ["drift:spread", 1.4, 2.3]) * (1 - k) + k; set(bl, { d: area(P, (x) => bell(x, m, s) / Math.max(1, s * 0.8), -6, 6) });
+  set(B, { o: show("four-0.2", "grid-0.3") }); const c = 4 * (1 - go("four:subtract", 1)), dv = 1 / (1 + go("div:divide", 1.1)), ls = track(1, ["learn:stretch-0.2", 0.9, 1.6]), lh = track(0, ["learn:shift-0.2", 0.9, 1.8]); vals.forEach((v, i) => set(fd[i], { cx: X(((v - 4) * dv) * ls + c + lh), cy: 560 - 40 - (i % 2) * 78, o: go(["four:two", "four:two#2", "four:six", "four:six#2"][i]) })); const mo = show("four:mean", "learn-0.1"); set(mn, { d: arrow(X(c), 760, X(c), 660, 13), o: mo }); set(ml, { x: X(c), y: 820, o: mo }); const so = show("div:spread", "learn-0.1"); set(sp, { d: arrow(X(0), 350, X(2 * dv), 350, 11), o: so });
+  set(C, { o: show("grid-0.2", "rms-0.3") + show("ml-0.2", "quiz-0.4") }); const late = t > at("ml-0.25"), j = track(0, ["batch:feature-0.5", 0.9, 2]), i = late ? 2 : track(0, ["layer:example-0.5", 0.9, 2]), few = go("trouble:small-0.2") * (1 - go("layer-0.3")); set(cr, { x: 238 + j * 150, o: late ? 0 : show("batch:column-0.2", "layer-0.2"), height: 794 - 520 * few }); set(rr, { y: 168 + i * 130, o: late ? 1 : go("layer:row-0.2") }); cells.forEach((q, a) => q.forEach((e, b) => { let o = 1; if (!late && t < at("layer-0.2")) o = 1 - 0.7 * go("batch:column-0.2") * (Math.abs(b - j) > 0.5 ? 1 : 0); else o = 1 - 0.7 * (late ? 1 : go("layer:row-0.2")) * (Math.abs(a - i) > 0.5 ? 1 : 0); if (a > 1) o *= 1 - few; set(e, { o }); }));
+  set(D, { o: show("rms-0.2", "ml-0.3") }); const q = 1 + 4 * go("num:nought-0.4", 1.1); [1, 7].forEach((v, a) => { set(rd[a], { cx: Y(v / q), cy: 520 }); set(rn[a], { x: Y(v / q), y: 450, text: q > 1.02 ? fix(v / q, 1) : v }); });
+  set(Z, { o: go("quiz", 0.4) }); const a = go("answer", 1); [1, 3].forEach((v, i) => set(zd[i], { cx: Zx(v - 2 * a), cy: 516 }));
+});
+</script>
+</body>
+</html>

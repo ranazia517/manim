@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>14.3 The kernel trick</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="94.04" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="lift-0.3">14.3</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="lift-0.3">The kernel trick</div>
+    <div class="say" style="top: 330px;" data-in="lift" data-out="ring-0.3">height = <i>x</i><sup>2</sup></div>
+    <div class="say" style="top: 430px;" data-in="cut:one" data-out="ring-0.3"><span class='shade'>one straight cut</span></div>
+    <div class="say" style="top: 330px;" data-in="ring" data-out="cost-0.3">height = distance squared</div>
+    <div class="say" style="top: 330px;" data-in="cost" data-out="trick-0.3">new features from 100 inputs</div>
+    <div class="say" style="top: 330px;" data-in="trick" data-out="long-0.3">we only need<br>dot products</div>
+    <div class="mid q" style="top: 330px;" data-in="long:long" data-out="kern-0.3">the long way: lift first</div>
+    <div class="eq" style="top: 400px;" data-in="long:dot" data-out="kern-0.3">9 + 12 + 4 = <span class='shade'>25</span></div>
+    <div class="mid q" style="top: 590px;" data-in="short" data-out="kern-0.3">the short way: stay on the ground</div>
+    <div class="eq" style="top: 725px;" data-in="short:square" data-out="kern-0.3">5<sup>2</sup> = <span class='shade'>25</span></div>
+    <div class="say" style="top: 330px;" data-in="kern" data-out="bell-0.3">a kernel: how alike are two points?</div>
+    <div class="mid q" style="top: 330px;" data-in="bell" data-out="ml-0.3">distance <span id='bd'></span></div>
+    <div class="eq" style="top: 400px;" data-in="bell" data-out="ml-0.3">alike: <span id='bk' class='red'></span></div>
+    <div class="say" style="top: 570px;" data-in="bell:endless" data-out="ml-0.3">behind it: endless dimensions</div>
+    <div class="say" style="top: 330px;" data-in="ml" data-out="quiz-0.4">the border can bend</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">The dot product is 3.</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">3<sup>2</sup> = <span class='shade'>9</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">A dot product in a space you never visit</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 14.4 Mercer’s theorem</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="92.54" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595", GREY = "#8b8a86", WHITE = "#fffdf7";
+const mid = (x, y, text, cls = "", parent = "art") => add("text", { x, y, text, class: cls, "text-anchor": "middle" }, parent), sum = (a) => a.reduce((s, v) => s + v, 0);
+const k0 = (a, b, s = 1) => Math.exp(-((a - b) ** 2) / 2 / s / s);
+// Solves A x = b by elimination.
+const solve = (A, b) => { const n = b.length, M = A.map((r, i) => [...r, b[i]]); for (let i = 0; i < n; i++) { let p = i; for (let j = i + 1; j < n; j++) if (Math.abs(M[j][i]) > Math.abs(M[p][i])) p = j; [M[i], M[p]] = [M[p], M[i]]; for (let j = i + 1; j < n; j++) { const f = M[j][i] / M[i][i]; for (let c = i; c <= n; c++) M[j][c] -= f * M[i][c]; } } const x = Array(n).fill(0); for (let i = n - 1; i >= 0; i--) x[i] = (M[i][n] - sum(x.map((v, j) => (j > i ? v * M[i][j] : 0)))) / M[i][i]; return x; };
+// Random numbers that are the same every time.
+const uni = (i, s = 0) => { let h = (i * 374761393 + s * 668265263 + 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 15), 2246822519); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const nrm = (i, s = 0) => Math.sqrt(-2 * Math.log(uni(i, s) + 1e-12)) * Math.cos(6.283185307 * uni(i, s + 7919));
+const area = (P, f, a, b, n = 160) => { let d = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(b)} ${P.Y(0)}Z`; };
+const col = (a, b, s) => { const h = (c, i) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16); return `rgb(${[0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * clamp(s))).join(",")})`; };
+// A table drawn as shades: 0 is paper, 1 is full colour.
+const heat = (parent, x, y, w, vals, c = RED) => { const g = add("g", {}, parent), m = vals[0].length, s = w / m; const cells = vals.map((r, i) => r.map((v, j) => add("rect", { x: (x + j * s).toFixed(2), y: (y + i * s).toFixed(2), width: (s - (m > 12 ? 1 : 6)).toFixed(2), height: (s - (m > 12 ? 1 : 6)).toFixed(2), fill: col("#e9e2d2", c, v) }, g))); return { g, cells, s }; };
+let count = 0;
+const clip = (parent, [x, y, w, h]) => { const id = "clip" + count++; add("rect", { x, y, width: w, height: h }, add("clipPath", { id }, parent)); return add("g", { "clip-path": `url(#${id})` }, parent); };
+const REDS = [[4, 4], [3.2, 5.4], [5, 6], [6, 4.5], [5, 4.8], [6.2, 6.3]], BLUES = [[2, 2], [1, 2.4], [2.4, 0.8], [0.8, 1], [0.6, 2.9], [2.9, 0.5]];
+// Two groups of points and a road between them: w·x + c is 0 in the middle and ±1 at the edges.
+const field = (parent) => {
+  const g = add("g", {}, parent), P = plane({ x: [0, 8], y: [0, 8], parent: g }), U = 930 / 8, inn = clip(g, [95, 75, 930, 930]), rd = add("line", { stroke: TG, "stroke-opacity": 0.8 }, inn), e1 = add("line", { stroke: RED, "stroke-width": 5, "stroke-dasharray": "18 14" }, inn), e2 = add("line", { stroke: BLUE, "stroke-width": 5, "stroke-dasharray": "18 14" }, inn), md = add("line", { stroke: INK, "stroke-width": 9 }, inn);
+  const pts = [...REDS.map((p) => [p, RED]), ...BLUES.map((p) => [p, BLUE])].map(([[x, y], fill]) => ({ x, y, fill, e: add("circle", { cx: P.X(x), cy: P.Y(y), r: 21, fill }, g) }));
+  const ln = (e, w, c, o) => { const n = Math.hypot(...w), px = (-c * w[0]) / n / n, py = (-c * w[1]) / n / n, dx = (-w[1] / n) * 14, dy = (w[0] / n) * 14; set(e, { x1: P.X(px - dx), y1: P.Y(py - dy), x2: P.X(px + dx), y2: P.Y(py + dy), o }); };
+  return { g, P, U, inn, pts, ln, road: (w, c, o = 1, line = 1) => { ln(rd, w, c, o); set(rd, { "stroke-width": (2 / Math.hypot(...w)) * U }); ln(e1, w, c - 1, o); ln(e2, w, c + 1, o); ln(md, w, c, line); } };
+};
+
+const A = add("g", {}), P = plane({ x: [-3.2, 3.2], y: [-0.8, 9.6], step: [1, 0], parent: A }), xs = [-2.8, -2.4, -2.1, -1.8, -1, -0.6, -0.2, 0.3, 0.7, 1.1, 1.75, 2.2, 2.5, 2.9], par = add("path", { d: P.path((x) => x * x, -3.1, 3.1), fill: "none", stroke: RULE, "stroke-width": 9 }, A), cut = add("line", { x1: 95, y1: P.Y(2.2), y2: P.Y(2.2), stroke: GOLD, "stroke-width": 13 }, A), gc = [-1, 1].map((s) => add("path", { d: `M${P.X(s * Math.sqrt(2.2))} ${P.Y(2.2)}V${P.Y(-0.6)}`, stroke: GOLD, "stroke-width": 8, "stroke-dasharray": "16 12" }, A)), dt = xs.map((x) => ({ x, e: add("circle", { cx: P.X(x), r: 21, fill: Math.abs(x) < 1.4 ? BLUE : RED }, A) }));
+const B = add("g", {}), iso = (x, y, z) => [560 + (x - y) * 88, 800 + (x + y) * 42 - z * 150], fl = add("path", { fill: "#e9e2d2" }, B), rb = [], poly = (z, s) => "M" + [[-s, -s], [s, -s], [s, s], [-s, s]].map(([x, y]) => iso(x, y, z).map((v) => v.toFixed(1)).join(" ")).join("L") + "Z"; fl.setAttribute("d", poly(0, 2.7));
+for (let i = 0; i < 26; i++) { const q = 6.283 * uni(i, 1), r = 0.95 * Math.sqrt(uni(i, 2)); rb.push([r * Math.cos(q), r * Math.sin(q), BLUE]); } for (let i = 0; i < 40; i++) { const q = 0.157 * i, r = 1.85 + 0.4 * uni(i, 3); rb.push([r * Math.cos(q), r * Math.sin(q), RED]); } rb.sort((a, b) => a[0] + a[1] - b[0] - b[1]);
+const lowG = add("g", {}, B), sheet = add("path", { fill: GOLD, "fill-opacity": 0.45, stroke: GOLD, "stroke-width": 5 }, B), highG = add("g", {}, B), bb = rb.map(([x, y, c]) => ({ x, y, e: add("circle", { r: 15, fill: c, stroke: PAPER, "stroke-width": 3 }, c === BLUE ? lowG : highG) }));
+const C = add("g", {}), rows = [["pairs", 5050, "5,050"], ["threes", 171700, "171,700"], ["fours", 4421275, "4,421,275"]].map(([s, v, l], i) => { const y = 230 + i * 250, g = add("g", {}, C); add("text", { x: 130, y, class: "lg", text: s }, g); add("rect", { x: 130, y: y + 35, width: Math.max(4, (870 * v) / 4421275), height: 80, fill: RED }, g); add("text", { x: 1000, y, "text-anchor": "end", class: "lg red", text: l }, g); return g; });
+const D = add("g", {}); add("rect", { x: 95, y: 90, width: 930, height: 400, rx: 20, fill: "#e4ebf3" }, D); add("rect", { x: 95, y: 640, width: 930, height: 330, rx: 20, fill: "#e9e2d2" }, D); add("text", { x: 125, y: 150, class: "sm q bare", text: "the higher space" }, D); add("text", { x: 125, y: 945, class: "sm q bare", text: "the ground" }, D);
+const cell = (x, y, s, c, p) => { add("rect", { x: x - 65, y: y - 60, width: 130, height: 110, rx: 12, fill: c }, p); mid(x, y + 14, s, "on", p); }, gnd = [[["1", "2"], RED, 210], [["3", "1"], BLUE, 760]].map(([v, c, x]) => { const g = add("g", {}, D); v.forEach((s, i) => cell(x + i * 145, 755, s, c, g)); return g; }), sky = [[["1", "2.83", "4"], RED, 250], [["9", "4.24", "1"], BLUE, 400]].map(([v, c, y]) => { const g = add("g", {}, D); v.forEach((s, i) => cell(415 + i * 145, y, s, c, g)); return g; }), ups = [[282, 390], [832, 730]].map(([a, b]) => add("path", { d: arrow(a, 680, b, 505, 14), fill: GREY }, D)), dp = mid(557, 780, "·", "xl bare", D), five = mid(557, 890, "5", "xl shade bare", D);
+const E = add("g", {}), K = plane({ x: [-4, 4], y: [-0.1, 1.15], step: [1, 0.5], parent: E }); add("path", { d: K.path((x) => k0(x, 0), -4, 4), fill: "none", stroke: RED, "stroke-width": 14 }, E); const kd = add("circle", { r: 26, fill: INK }, E), kv = add("line", { stroke: GOLD, "stroke-width": 9 }, E), kc = add("circle", { cx: K.X(0), cy: K.Y(0), r: 20, fill: BLUE }, E);
+const H = add("g", {}), al = [[2, 2, 1], [4, 2.6, 1], [6.1, 3.1, 1]], pr = [], pb = []; for (let i = 0; i < 90 && pr.length < 34; i++) { const x = 0.5 + 7 * uni(i, 11), y = 0.5 + 7 * uni(i, 12), q = 4 + 1.7 * Math.sin(0.95 * x); if (Math.abs(y - q) > 0.75) (y > q ? pr : pb).push([x, y]); }
+const fx = (x, y) => sum(pr.map(([a, b]) => k0(x, a, 0.95) * k0(y, b, 0.95))) / pr.length - sum(pb.map(([a, b]) => k0(x, a, 0.95) * k0(y, b, 0.95))) / pb.length; { let da = "", dc = ""; const n = 62, s = 15; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const v = fx(((i + 0.5) / n) * 8, 8 - ((j + 0.5) / n) * 8), q = `M${95 + i * s} ${75 + j * s}h${s}v${s}h${-s}Z`; if (v > 0) da += q; else dc += q; } add("path", { d: da, fill: "#f0cabf", "shape-rendering": "crispEdges" }, H); add("path", { d: dc, fill: "#c4d3e5", "shape-rendering": "crispEdges" }, H); } const HP = [pr, pb].map((S, i) => S.map(([x, y]) => add("circle", { cx: 95 + x * 116.25, cy: 1005 - y * 116.25, r: 18, fill: i ? BLUE : RED }, H)));
+const Z = add("g", {}), z9 = Array.from({ length: 9 }, (_, i) => add("rect", { x: 260 + (i % 3) * 200, y: 240 + Math.floor(i / 3) * 200, width: 185, height: 185, rx: 14, fill: i < 3 ? RED : GOLD }, Z));
+lesson((t) => {
+  set(A, { o: show(0.1, "ring-0.3") }); const u = go("lift:height", 1.4); dt.forEach(({ x, e }) => set(e, { cy: P.Y(x * x * u) })); set(par, { o: u * 0.9 }); set(cut, { x2: 95 + 930 * go("cut:straight", 0.8), o: go("cut:straight", 0.2) }); gc.forEach((e) => set(e, { o: go("cut:two") }));
+  set(B, { o: show("ring-0.2", "cost-0.3") }); const v = go("ring:lift", 1.5); bb.forEach(({ x, y, e }) => { const [a, b] = iso(x, y, (x * x + y * y) * v * 0.75); set(e, { cx: a, cy: b }); }); const sl = go("ring:slide", 1); set(sheet, { d: poly(1.35, 2.7), o: sl, transform: `translate(${-500 * (1 - sl)} 0)` });
+  set(C, { o: show("cost-0.2", "trick-0.3") }); rows.forEach((e, i) => set(e, { o: go(["cost", "cost:inputs", "cost:millions"][i]) }));
+  set(D, { o: show("trick-0.2", "kern-0.3") }); gnd.forEach((e, i) => set(e, { o: go(["long:one", "long:three"][i]) })); ups.forEach((e) => set(e, { o: go("long:lift") })); sky.forEach((e, i) => set(e, { o: go(`long:three#2+${i * 0.2}`) * (1 - 0.6 * go("short")) })); set(dp, { o: go("short:plain") }); set(five, { o: go("short:five") });
+  set(E, { o: show("kern-0.2", "ml-0.3") }); const x = track(2.6, ["kern:alike-0.6", 1, 1.2], ["bell:close", 1, 0.25], ["bell:far", 1.2, 3.2]); set(kd, { cx: K.X(x), cy: K.Y(k0(x, 0)) }); set(kv, { x1: K.X(0), x2: K.X(x), y1: K.Y(0), y2: K.Y(0) }); $("bd").textContent = fix(x, 1); $("bk").textContent = fix(k0(x, 0), 2);
+  set(H, { o: show("ml-0.2", "quiz-0.4") });
+  set(Z, { o: go("quiz", 0.4) }); z9.forEach((e, i) => set(e, { o: i < 3 ? 1 : go(`answer+${(i * 0.05).toFixed(2)}`) }));
+});
+</script>
+</body>
+</html>

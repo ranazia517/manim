@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>19.5 Dropout, weight decay and data augmentation</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="90.24" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="three-0.3">19.5</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="three-0.3">Dropout, weight decay and data augmentation</div>
+    <div class="say" style="top: 330px;" data-in="three" data-out="drop-0.3">1. dropout</div>
+    <div class="say" style="top: 430px;" data-in="three:habits" data-out="drop-0.3">2. weight decay</div>
+    <div class="say" style="top: 530px;" data-in="three:fight" data-out="drop-0.3">3. augmentation</div>
+    <div class="say" style="top: 330px;" data-in="drop" data-out="scale-0.3">switch units off at random</div>
+    <div class="say" style="top: 330px;" data-in="scale" data-out="decay-0.3">half are off?<br>Double the rest.</div>
+    <div class="mid q" style="top: 560px;" data-in="scale:over-0.4" data-out="decay-0.3">after training: all on</div>
+    <div class="eq" style="top: 330px;" data-in="decay" data-out="aug-0.3"><span class='red'><i>w</i></span> × 0.99</div>
+    <div class="mid q" style="top: 480px;" data-in="keep" data-out="aug-0.3">after <span id='ns'></span> steps</div>
+    <div class="eq" style="top: 550px;" data-in="keep" data-out="aug-0.3"><span id='wv' class='red'></span> left</div>
+    <div class="say" style="top: 330px;" data-in="aug" data-out="care-0.3">the same cat, many ways</div>
+    <div class="say" style="top: 330px;" data-in="care" data-out="ml-0.3">keep the answer the same</div>
+    <div class="say" style="top: 330px;" data-in="ml" data-out="quiz-0.4">use all three together</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">1000 units,<br>one fifth off</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='blue'>800</span> on</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Make memorising hard</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 19.6 Learning-rate schedules</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="88.74" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595", GREY = "#8b8a86", WHITE = "#fffdf7", SAND = "#e9e2d2";
+const mid = (x, y, text, cls = "", parent = "art") => add("text", { x, y, text, class: cls, "text-anchor": "middle" }, parent), sum = (a) => a.reduce((s, v) => s + v, 0), seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+// Random numbers that are the same every time.
+const uni = (i, s = 0) => { let h = (i * 374761393 + s * 668265263 + 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 15), 2246822519); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const nrm = (i, s = 0) => Math.sqrt(-2 * Math.log(uni(i, s) + 1e-12)) * Math.cos(6.283185307 * uni(i, s + 7919)), bell = (x, m = 0, s = 1) => Math.exp(-((x - m) ** 2) / 2 / s / s);
+const area = (P, f, a, b, n = 160) => { let d = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(b)} ${P.Y(0)}Z`; };
+const col = (a, b, s) => { const h = (c, i) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16); return `rgb(${[0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * clamp(s))).join(",")})`; };
+let count = 0;
+const clip = (parent, [x, y, w, h]) => { const id = "clip" + count++; add("rect", { x, y, width: w, height: h }, add("clipPath", { id }, parent)); return add("g", { "clip-path": `url(#${id})` }, parent); };
+const curve = (parent, stroke, w = 12, more = {}) => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, parent), dash = { "stroke-dasharray": "16 13" };
+const dot = (parent, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, parent), box = (parent, x, y, w, h, fill, rx = 10, more = {}) => add("rect", { x, y, width: w, height: h, fill, rx, ...more }, parent);
+const pathOf = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+// Bars for a signal that starts at 1 on the right and is multiplied by f at every layer on its way to the left.
+const chain = (parent, n, fill = RED, base = 930, top = 780) => { const w = 930 / n, bs = seq(n, (i) => { box(parent, 95 + i * w + 4, base, w - 8, 34, SAND, 6); return box(parent, 95 + i * w + 4, base, w - 8, 0, fill, 4); }); return (f, upto = n) => { const mx = Math.max(1.6, f ** n); bs.forEach((e, i) => { const k = n - i, h = Math.max(2, (top * f ** k) / mx); set(e, { y: base - 8 - h, height: h, o: clamp(upto - k + 1) }); }); }; };
+// Layers of units with lines between them.
+const net = (parent, sizes, [x, y, w, h], rad = 30, fill = BLUE) => { const at2 = sizes.map((n, l) => seq(n, (i) => [x + (w * l) / (sizes.length - 1), y + (h * (i + 0.5)) / n])), lines = sizes.slice(1).map((n, l) => seq(sizes[l], (i) => seq(n, (j) => add("line", { x1: at2[l][i][0], y1: at2[l][i][1], x2: at2[l + 1][j][0], y2: at2[l + 1][j][1], stroke: GREY, "stroke-width": 4 }, parent)))), units = at2.map((a) => a.map(([p, q]) => dot(parent, p, q, rad, fill))); return { at2, lines, units }; };
+
+const A = add("g", {}), P = plane({ x: [0, 10], y: [0, 10], step: [2, 2], parent: A }), tr = (x) => 0.7 + 8 * Math.exp(-x / 2), te = (x, k) => 1.9 + 7 * Math.exp(-x / 1.8) + k * 0.075 * Math.max(0, x - 3.2) ** 2, c1 = curve(A, BLUE, 13), c2 = curve(A, RED, 13), l1 = mid(850, P.Y(1.35), "training data", "blue", A), l2 = mid(690, 0, "new data", "red", A); mid(560, 1052, "training steps", "sm q", A);
+const B = add("g", {}), S = [4, 7, 7, 3], NN = net(B, S, [150, 110, 820, 850], 44, BLUE), off = (l, i, k) => l > 0 && l < 3 && uni(i * 9 + l * 131, 60 + k) < 0.5;
+const C = add("g", {}), G = plane({ x: [0, 100], y: [0, 1.2], step: [20, 0.5], parent: C }), w1 = curve(C, BLUE, 13), w2 = curve(C, RED, 13), n1 = mid(560, 0, "the data keeps pushing it", "blue", C), n2 = mid(600, 0, "nothing pushes it", "red", C); mid(560, 1052, "steps", "sm q", C);
+const D = add("g", {}), cat = (x, y, more = "") => { const o = add("g", {}, D); box(o, x, y, 445, 445, WHITE, 16, { stroke: RULE, "stroke-width": 5 }); const inn = clip(o, [x + 6, y + 6, 433, 433]), m = add("g", {}, inn), c = add("g", { transform: `translate(${x + 222} ${y + 235})` }, m), k = add("g", {}, c); add("path", { d: "M-120 -40L-105 -165L-25 -110Z", fill: "#c98d4a" }, k); add("path", { d: "M120 -40L105 -165L25 -110Z", fill: "#5f4630" }, k); add("ellipse", { cx: 0, cy: 0, rx: 135, ry: 118, fill: "#c98d4a" }, k); [-52, 52].forEach((q) => { dot(k, q, -18, 22, PAPER); dot(k, q, -18, 11, INK); }); add("path", { d: "M-14 26H14L0 42Z", fill: "#7a2c1a" }, k); add("path", { d: "M0 42Q-6 68 -34 64M0 42Q6 68 34 64M-60 34L-150 20M-60 48L-148 58M60 34L150 20M60 48L148 58", fill: "none", stroke: INK, "stroke-width": 5, "stroke-linecap": "round" }, k); return { o, k }; }, cats = [cat(95, 75), cat(580, 75), cat(95, 560), cat(580, 560)];
+const E = add("g", {}), six = add("g", {}, E), s6 = mid(0, 0, "6", "xl bare", six); s6.style.fontSize = "620px"; const q6 = mid(300, 1000, "", "lg", E);
+const Z = add("g", {}), zd = seq(1000, (i) => ({ e: dot(Z, 116 + (i % 40) * 23, 230 + Math.floor(i / 40) * 25, 8.5, BLUE), u: uni(i, 21) })), cut = zd.map((o) => o.u).sort((a, b) => a - b)[200];
+lesson((t) => {
+  const again = t > at("ml-0.25"); set(A, { o: show(0.1, "drop-0.3") + show("ml-0.2", "quiz-0.4") }); const q = again ? 1 : clamp((t - 0.5) / (at("gap:climbs") + 0.6 - 0.5)), k = again ? 1 - 0.95 * go("ml:together-0.8", 1.8) : 1; set(c1, { d: P.path(tr, 0, Math.max(0.05, 10 * q)) }); set(c2, { d: P.path((x) => te(x, k), 0, Math.max(0.05, 10 * q)) }); set(l1, { o: go("gap:training") }); set(l2, { o: go("gap:new"), y: P.Y(te(6.4, k)) - 72 });
+  set(B, { o: show("drop-0.2", "decay-0.3") }); const live = t > at("drop:switch") && t < at("scale:over-0.3"), kk = live ? Math.floor((t - at("drop:switch")) / 1.6) : 0, sc = go("scale:double", 0.8) * (1 - go("scale:over-0.3")); NN.units.forEach((a, l) => a.forEach((e, i) => { const x = live && off(l, i, kk); set(e, { fill: x ? SAND : BLUE, r: 44 * (l > 0 && l < 3 && !x ? 1 + 0.25 * sc : 1) }); })); NN.lines.forEach((a, l) => a.forEach((c, i) => c.forEach((e, j) => set(e, { o: live && (off(l, i, kk) || off(l + 1, j, kk)) ? 0.08 : 0.7 }))));
+  set(C, { o: show("decay-0.2", "aug-0.3") }); const n = track(0, ["decay:step", 4, 30], ["keep:nothing-0.6", 3.4, 100]), hold = (x) => 0.86 + 0.14 * Math.exp(-x / 14) + 0.02 * clamp(x / 14) * Math.sin(x * 0.9); set(w1, { d: G.path(hold, 0, Math.max(0.5, n), 200) }); set(w2, { d: G.path((x) => 0.99 ** x, 0, Math.max(0.5, n)) }); set(n1, { y: G.Y(1.04), o: go("keep:pushing") }); set(n2, { y: G.Y(0.33), o: go("keep:nothing") }); $("ns").textContent = Math.round(n); $("wv").textContent = fix(0.99 ** n, 2);
+  set(D, { o: show("aug-0.2", "care-0.3") }); const f = go("aug:flip", 0.7), s = go("aug:shift", 0.7), z = go("aug:zoom", 0.7); cats.forEach(({ o }, i) => set(o, { o: go(["aug", "aug:flip-0.3", "aug:shift-0.3", "aug:zoom-0.3"][i]) })); set(cats[1].k, { transform: `scale(${1 - 2 * f || 0.01} 1)` }); set(cats[2].k, { transform: `translate(${90 * s} ${60 * s})` }); set(cats[3].k, { transform: `scale(${1 + 0.6 * z})` });
+  set(E, { o: show("care-0.2", "ml-0.3") }); set(six, { transform: `translate(560 540) rotate(${180 * go("care:turn", 1.3)}) translate(0 205)` });
+  set(Z, { o: go("quiz", 0.4) }); const a = go("answer", 0.8); zd.forEach(({ e, u }) => set(e, { o: u < cut ? 1 - 0.82 * a : 1, fill: u < cut && a > 0.4 ? GREY : BLUE }));
+});
+</script>
+</body>
+</html>
