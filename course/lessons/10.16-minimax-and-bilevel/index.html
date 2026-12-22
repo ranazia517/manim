@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>10.16 Minimax and bilevel problems</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="93.93" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="bal-0.3">10.16</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="bal-0.3">Minimax and bilevel problems</div>
+    <div class="mid" style="top: 330px;" data-in="bal" data-out="game-0.3"><span class='red'>red moves <i>x</i>, wants low</span></div>
+    <div class="mid" style="top: 410px;" data-in="bal" data-out="game-0.3"><span class='blue'>blue moves <i>y</i>, wants high</span></div>
+    <div class="eq" style="top: 550px;" data-in="bal:minimax" data-out="game-0.3">min<span class='red'><sub><i>x</i></sub></span> max<span class='blue'><sub><i>y</i></sub></span> <i>f</i></div>
+    <div class="eq" style="top: 300px;" data-in="game:times" data-out="gan-0.3"><i>f</i> = <span class='red'><i>x</i></span><span class='blue'><i>y</i></span></div>
+    <div class="mid" style="top: 450px;" data-in="game:red" data-out="look-0.3"><span class='red'>red steps by −<i>y</i></span></div>
+    <div class="mid" style="top: 530px;" data-in="game:blue" data-out="look-0.3"><span class='blue'>blue steps by +<i>x</i></span></div>
+    <div class="say" style="top: 660px;" data-in="spin:drift" data-out="look-0.3">it spirals away</div>
+    <div class="mid" style="top: 450px;" data-in="look:trial" data-out="gan-0.3"><span class='shade'>1. trial step</span></div>
+    <div class="mid" style="top: 530px;" data-in="look:measure" data-out="gan-0.3">2. real step, with the slopes from there</div>
+    <div class="say" style="top: 710px;" data-in="into:inwards" data-out="gan-0.3">it spirals in</div>
+    <div class="say" style="top: 330px;" data-in="gan:makes" data-out="nest-0.3"><span class='red'>one makes fakes</span></div>
+    <div class="say" style="top: 440px;" data-in="gan:catch" data-out="nest-0.3"><span class='blue'>one catches them</span></div>
+    <div class="mid" style="top: 300px;" data-in="nest:outside" data-out="quiz-0.4"><span class='shade'>outside: choose a setting</span></div>
+    <div class="mid" style="top: 380px;" data-in="nest:inside#2" data-out="quiz-0.4">inside: train a model with it</div>
+    <div class="say" style="top: 520px;" data-in="outer:bilevel" data-out="quiz-0.4">a bilevel problem</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4"><i>f</i> = <span class='red'><i>x</i><sup>2</sup></span> − <span class='blue'><i>y</i><sup>2</sup></span></div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 620px;" data-in="answer" data-out="end-0.4">(0, 0)</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">With two goals, look for balance</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 11.1 Floating point</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="92.43" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", SOFT = "#d9d1c0";
+const blend = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const surface = ({ f, r: [x0, x1, y0, y1], z: [lo, hi], n = 30, k = 1, cx = 560, cy = 560, parent = "art", sea = null, low = [246, 236, 212], high = [226, 164, 19] }) => {
+  const g = add("g", {}, parent), S = { g, f, a: -35, p: 35, s: 150 }, xm = (x0 + x1) / 2, ym = (y0 + y1) / 2, zm = (lo + hi) / 2, quads = [];
+  const px = (i) => x0 + ((x1 - x0) * i) / n, py = (j) => y0 + ((y1 - y0) * j) / n;
+  for (let j = n - 1; j >= 0; j--) for (let i = 0; i < n; i++) quads.push([i, j, add("path", { stroke: INK, "stroke-opacity": 0.16, "stroke-width": 1.5, "stroke-linejoin": "round" }, g)]);
+  const paint = () => quads.forEach(([i, j, e]) => {
+    const h = [S.f(px(i), py(j)), S.f(px(i + 1), py(j)), S.f(px(i + 1), py(j + 1)), S.f(px(i), py(j + 1))], z = (h[0] + h[1] + h[2] + h[3]) / 4;
+    const dx = ((h[1] + h[2] - h[0] - h[3]) / 2 / (px(1) - px(0))) * k, dy = ((h[2] + h[3] - h[0] - h[1]) / 2 / (py(1) - py(0))) * k, lit = (0.55 * dx - 0.35 * dy + 0.76) / Math.hypot(dx, dy, 1);
+    const c = blend(sea === null ? low : [203, 217, 226], blend(low, high, clamp((z - lo) / (hi - lo))), sea === null ? 1 : clamp((z - sea) / 0.09 + 0.5));
+    e.setAttribute("fill", `rgb(${c.map((v) => Math.round(v * clamp(0.84 + 0.2 * lit))).join()})`);
+  });
+  S.pt = (x, y, z = S.f(x, y)) => {
+    const c = Math.cos(S.a * R), s = Math.sin(S.a * R), X = (x - xm) * c - (y - ym) * s, Y = (x - xm) * s + (y - ym) * c;
+    return [cx + S.s * X, cy - S.s * (Y * Math.sin(S.p * R) + (z - zm) * k * Math.cos(S.p * R))];
+  };
+  // Can this point be seen, or does the surface stand in front of it?
+  S.seen = (x, y, z = S.f(x, y)) => {
+    const c = Math.cos(S.p * R), dx = -c * Math.sin(S.a * R), dy = -c * Math.cos(S.a * R), dz = Math.sin(S.p * R) / k, e = (hi - lo) * 0.012;
+    for (let t = 0.04; t < 9; t += 0.06) {
+      const X = x + t * dx, Y = y + t * dy, Z = z + t * dz;
+      if (Z > hi || X < x0 || X > x1 || Y < y0 || Y > y1) return true;
+      if (S.f(X, Y) > Z + e) return false;
+    }
+    return true;
+  };
+  const xy = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  S.path = (pts, all) => { let d = "", pen = false; for (const p of pts) { if (!all && !S.seen(...p)) { pen = false; continue; } d += (pen ? "L" : "M") + xy(S.pt(...p)); pen = true; } return d; };
+  S.curve = (fn, a, b, m = 80, all) => S.path(Array.from({ length: m + 1 }, (_, i) => fn(a + ((b - a) * i) / m)), all);
+  S.level = (v, m = 60) => contour(S.f, [x0, x1, y0, y1], v, m).filter(([p]) => S.seen(p[0], p[1], v)).map(([p, q]) => "M" + xy(S.pt(p[0], p[1], v)) + "L" + xy(S.pt(q[0], q[1], v))).join("");
+  let last = "", painted = null;
+  S.view = (o, view = {}, version = 0) => {
+    Object.assign(S, view); g.style.opacity = o;
+    if (o === 0) return;
+    if (painted !== version) { painted = version; paint(); }
+    const key = [S.a, S.p, S.s, version].join();
+    if (key === last) return; last = key;
+    const grid = Array.from({ length: n + 1 }, (_, j) => Array.from({ length: n + 1 }, (_, i) => xy(S.pt(px(i), py(j)))));
+    quads.forEach(([i, j, e]) => e.setAttribute("d", `M${grid[j][i]}L${grid[j][i + 1]}L${grid[j + 1][i + 1]}L${grid[j + 1][i]}Z`));
+  };
+  // Arrows and names for the two inputs, along the front edges.
+  S.axes = (nx, ny, base = lo) => {
+    const G = add("g", {}, parent), m = (x1 - x0) * 0.07, it = nx.length === 1 ? { "font-style": "italic" } : {}, e = [0, 1].map(() => add("path", { fill: INK }, G)), t = [nx, ny].map((s) => add("text", { "text-anchor": "middle", class: "q", text: s, ...it }, G));
+    return (o) => {
+      G.style.opacity = o; if (!o) return;
+      const at3 = (x, y) => S.pt(x, y, base), A = at3(x0, y0 - m), B = at3(x1, y0 - m), C = at3(x1 + m, y0), D = at3(x1 + m, y1);
+      set(e[0], { d: arrow(...A, ...B, 5) }); set(e[1], { d: arrow(...C, ...D, 5) });
+      set(t[0], { x: (A[0] + B[0]) / 2 - (nx.length > 1 ? 70 : 40), y: (A[1] + B[1]) / 2 + 62 }); set(t[1], { x: (C[0] + D[0]) / 2 + (ny.length > 1 ? 96 : 62), y: (C[1] + D[1]) / 2 + 46 });
+    };
+  };
+  return S;
+};
+// Short pieces of the line where f equals v.
+const contour = (f, [x0, x1, y0, y1], v, n = 60) => {
+  const out = [], hx = (x1 - x0) / n, hy = (y1 - y0) / n, F = Array.from({ length: n + 1 }, (_, j) => Array.from({ length: n + 1 }, (_, i) => f(x0 + i * hx, y0 + j * hy) - v || 1e-9));
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], hit = [];
+    for (let q = 0; q < 4; q++) { const [a, b] = c[q], [d, e] = c[(q + 1) % 4], u = F[b][a], w = F[e][d]; if (u > 0 !== w > 0) { const t = u / (u - w); hit.push([x0 + (a + (d - a) * t) * hx, y0 + (b + (e - b) * t) * hy]); } }
+    for (let q = 0; q + 1 < hit.length; q += 2) out.push([hit[q], hit[q + 1]]);
+  }
+  return out;
+};
+const lines = (P, segs) => segs.map(([p, q]) => `M${P.X(p[0]).toFixed(1)} ${P.Y(p[1]).toFixed(1)}L${P.X(q[0]).toFixed(1)} ${P.Y(q[1]).toFixed(1)}`).join("");
+const pen = (col, w, parent = "art", more = {}) => add("path", { fill: "none", stroke: col, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, parent);
+const shape = (col, parent = "art") => add("path", { fill: col }, parent);
+const word = (x, y, text, cls = "", parent = "art", anchor = "middle") => add("text", { x, y, "text-anchor": anchor, class: cls, text }, parent);
+
+// The first k steps of a walk through pts, k need not be whole. Returns the path and its head, in pixels.
+const trace = (P, pts, k) => {
+  k = Math.max(0, Math.min(pts.length - 1, k)); const n = Math.floor(k), q = pts.slice(0, n + 1).map(([x, y]) => [P.X(x), P.Y(y)]);
+  if (k > n) { const [a, b] = q[n], c = P.X(pts[n + 1][0]), e = P.Y(pts[n + 1][1]); q.push([a + (c - a) * (k - n), b + (e - b) * (k - n)]); }
+  return { d: "M" + q.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L"), head: q.at(-1) };
+};
+// A dot swells and settles at each moment, so that a still picture follows the voice.
+const pulse = (e, ...ms) => { const r = +(e.dataset.r ??= e.getAttribute("r")), k = ms.reduce((s, m) => s + Math.sin(Math.PI * go(m, 0.9)), 0); e.setAttribute("r", (r * (1 + 0.5 * k)).toFixed(2)); };
+const run = (next, p, n) => { const out = [p]; for (let i = 0; i < n; i++) out.push(next(out.at(-1), i)); return out; };
+const rings = (P, n, kap, parent = "art") => { const g = add("g", {}, parent), e = Array.from({ length: n }, () => add("ellipse", { cx: P.X(0), cy: P.Y(0), fill: "none", stroke: "#a89f8b", "stroke-width": 4 }, g)); const fit = (k) => e.forEach((c, i) => { const r = (P.X(10) - P.X(0)) * ((i + 1) / n); set(c, { rx: r, ry: r / Math.sqrt(k) }); }); fit(kap); return { g, fit }; };
+const disc = (col, r = 18, parent = "art") => add("circle", { r, fill: col }, parent);
+const put = (e, [x, y], o = 1) => set(e, { cx: x, cy: y, o });
+// Repeatable noise.
+const dice = (seed) => { let s = seed; const u = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; return { u, n: () => Math.sqrt(-2 * Math.log(u())) * Math.cos(6.28318 * u()) }; };
+const plain = (o) => plane({ step: [0, 0], ...o });
+
+const S = surface({ f: (x, y) => x * x - y * y, r: [-1.4, 1.4, -1.4, 1.4], z: [-1.96, 1.96], n: 34, k: 0.5, cy: 540 }), ax = S.axes("x", "y"), cx = pen(RED, 11), cy = pen(BLUE, 11), sb = disc(INK, 23);
+const A = add("g", {}), P = plane({ x: [-5, 5], y: [-5, 5], parent: A }), p1 = pen(INK, 7, A), p2 = pen(INK, 9, A), tr = shape(GOLD, A), re = shape(INK, A), ar = shape(RED, A), ab = shape(BLUE, A), hd = disc(INK, 22, A), ce = disc(GOLD, 15, A), dots = Array.from({ length: 30 }, () => disc(INK, 9, A)); put(ce, [P.X(0), P.Y(0)]); word(P.X(4.75), P.Y(0) - 26, "x", "red", A).setAttribute("font-style", "italic"); word(P.X(0) + 36, P.Y(4.6), "y", "blue", A).setAttribute("font-style", "italic");
+const h = 0.3, out = run(([x, y]) => [x - h * y, y + h * x], [1.4, 0.4], 27), hh = 0.45, inn = run(([x, y]) => { const a = x - hh * y, b = y + hh * x; return [x - hh * b, y + hh * a]; }, [4, 1.2], 34);
+const G = add("g", {}), box = (x, y, w, hgt, c, s) => { add("rect", { x, y, width: w, height: hgt, rx: 20, fill: c }, G); word(x + w / 2, y + hgt / 2 + 17, s, "on", G); }; box(110, 180, 350, 170, RED, "generator"); box(660, 180, 350, 170, BLUE, "critic"); const face = (x, y, c, k) => { const g = add("g", {}, G); add("rect", { x: x - 100, y: y - 100, width: 200, height: 200, rx: 14, fill: "#fffaf0", stroke: c, "stroke-width": 7 }, g); const p = dice(k), e = Array.from({ length: 26 }, (_, i) => { const a = i * 0.349, q = i < 18 ? [62 * Math.cos(a), 62 * Math.sin(a)] : i < 20 ? [i === 18 ? -23 : 23, -18] : [-30 + (i - 20) * 12, 24 + 9 * Math.sin(((i - 20) / 5) * Math.PI)]; return [x + q[0], y + q[1], p.n(), p.n(), disc(c, 7, g)]; }); return (noise) => e.forEach(([a, b, u, v, d]) => put(d, [Math.max(x - 90, Math.min(x + 90, a + 42 * noise * u)), Math.max(y - 90, Math.min(y + 90, b + 42 * noise * v))])); }, fake = face(285, 700, RED, 4), real = face(835, 700, BLUE, 6); word(285, 860, "fake", "red", G); word(835, 860, "real", "blue", G); [[285, 365, 285, 580, RED], [400, 640, 700, 370, INK], [835, 585, 835, 368, BLUE]].forEach(([a, b, c, d, col]) => add("path", { d: arrow(a, b, c, d, 12), fill: col }, G));
+const B = add("g", {}), Z = plain({ x: [-3, 3], y: [0, 6], box: [130, 80, 860, 460], parent: B }), O = plain({ x: [-3, 3], y: [0, 4], box: [130, 640, 860, 300], parent: B }), iv = pen(INK, 9, B), ib = disc(RED, 21, B), ov = pen(GOLD, 9, B), od = disc(GOLD, 21, B), dr = pen(GOLD, 5, B, { "stroke-dasharray": "3 13" }); word(130, 45, "inside: train", "sm q", B, "start"); word(130, 625, "outside: the score", "sm q", B, "start"); add("line", { x1: 120, x2: 1000, y1: 950, y2: 950, stroke: INK, "stroke-width": 4 }, B); word(560, 1015, "the setting", "sm q", B);
+const inner = (x, s) => 0.75 * (x - s * 0.8) ** 2 + 0.7 + 0.12 * s * s, score = (s) => 0.6 + 0.33 * (s - 0.9) ** 2 + 0.2 * Math.sin(2 * s);
+lesson((t) => {
+  const q = t > at("quiz-0.35"), so = q ? go("quiz-0.1", 0.4) : 1 - go("game-0.3", 0.3), a = -35 + 18 * Math.sin(0.3 * t); S.view(so, { a, p: 32, s: 215 }); ax(so); const r = q ? go("answer", 1) : go("play:red", 0.8), b = q ? go("answer", 1) : go("play:blue", 0.8); set(cx, { d: so ? S.curve((u) => [u, 0], -1.4 * r - 1e-3, 1.4 * r) : "", o: so * (r ? 1 : 0) }); set(cy, { d: so ? S.curve((u) => [0, u], -1.4 * b - 1e-3, 1.4 * b) : "", o: so * (b ? 1 : 0) });
+  const e = q ? go("answer", 1.6) : go("bal:come-0.3", 1.8), w = (1 - e) * 1, bx = w * (0.85 + 0.12 * Math.sin(1.3 * t)), by = -w * (0.75 + 0.12 * Math.cos(1.1 * t)); put(sb, S.pt(bx, by), so);
+  set(A, { o: show("game-0.1", "gan-0.3") }); const lk = t > at("look-0.1"), k = 1 * go("game:steps", 0.7) + 26 * line("spin", at("spin.end") + 1.4 - at("spin")), z = trace(P, out, k); set(p1, { d: z.d, o: lk ? 0 : 1 }); const m = lk ? go("look:real", 0.8) + 33 * line("into", at("into.end") + 1.3 - at("into")) : 0, y = trace(P, inn, m); set(p2, { d: y.d, o: lk ? 1 : 0 }); put(hd, lk ? y.head : z.head);
+  const pts = lk ? inn : out, n = lk ? m : k; dots.forEach((d, i) => { pts[i] && n >= i ? put(d, [P.X(pts[i][0]), P.Y(pts[i][1])], 0.8) : set(d, { o: 0 }); });
+  const g1 = lk ? 0 : show("game:red", "spin", 0.3), g2 = lk ? 0 : show("game:blue", "spin", 0.3), s0 = [P.X(1.4), P.Y(0.4)]; set(ar, { d: arrow(s0[0], s0[1], s0[0] - 120 * g1, s0[1], 14), o: g1 }); set(ab, { d: arrow(s0[0], s0[1], s0[0], s0[1] - 160 * g2, 14), o: g2 });
+  const u = go("look:trial", 0.7), v = go("look:real", 0.8), lo = lk ? 1 - go("into", 0.3) : 0, i0 = inn[0], tt = [i0[0] - hh * i0[1], i0[1] + hh * i0[0]]; set(tr, { d: P.vec(i0[0], i0[1], i0[0] + (tt[0] - i0[0]) * u, i0[1] + (tt[1] - i0[1]) * u, 15), o: u ? lo : 0 }); set(re, { d: P.vec(i0[0], i0[1], i0[0] + (inn[1][0] - i0[0]) * v, i0[1] + (inn[1][1] - i0[1]) * v, 15), o: v ? lo : 0 });
+  const go3 = show("gan-0.1", "nest-0.3"); set(G, { o: go3 }); if (go3) { fake(1 - 0.85 * line("gan:one", at("gan.end") + 0.5 - at("gan:one"))); real(0.03); }
+  set(B, { o: show("nest-0.1", "quiz-0.4") }); const tc = at("outer"), s = t < tc ? -2.2 : -2.2 + 4.8 * line("outer", at("outer.end") + 0.9 - tc), xb = s * 0.8 + (t < tc ? 1.5 * (1 - go("nest:trained", 1)) : 0); iv.setAttribute("d", Z.path((x) => inner(x, s), -3, 3)); put(ib, [Z.X(xb), Z.Y(inner(xb, s)) - 21], go("nest:inside#2")); put(od, [O.X(s), 950], go("nest:outside")); set(ov, { d: O.path(score, -2.2, s), o: t > tc ? 1 : 0 }); set(dr, { d: `M${O.X(s)} 950V${O.Y(score(s))}`, o: go("outer", 0.3) });
+});
+</script>
+</body>
+</html>
