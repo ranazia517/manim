@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>20.2 Convolution as a matrix</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="97.6" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="row-0.3">20.2</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="row-0.3">Convolution as a matrix</div>
+    <div class="say" style="top: 330px;" data-in="row" data-out="band-0.3">one output, one row</div>
+    <div class="say" style="top: 330px;" data-in="band:same" data-out="wrap-0.3">stripes: 3 weights, shared</div>
+    <div class="mid q" style="top: 530px;" data-in="band:zero" data-out="wrap-0.3">the rest is zero</div>
+    <div class="say" style="top: 330px;" data-in="wrap:circulant-0.4" data-out="wave-0.3">wrapped: a circulant matrix</div>
+    <div class="say" style="top: 330px;" data-in="wave" data-out="fast-0.3"><span class='blue'>the wave going in</span></div>
+    <div class="say" style="top: 450px;" data-in="wave:flatter" data-out="fast-0.3"><span class='red'>coming out: × 0.80</span></div>
+    <div class="say" style="top: 330px;" data-in="fast" data-out="resp-0.3"><span class='blue'>a faster wave</span></div>
+    <div class="say" style="top: 450px;" data-in="fast:flattened" data-out="resp-0.3"><span class='red'>coming out: × 0.33</span></div>
+    <div class="mid" style="top: 640px;" data-in="fast:eigenvector" data-out="resp-0.3">eigenvector: the wave<br>eigenvalue: the factor</div>
+    <div class="say" style="top: 330px;" data-in="resp" data-out="rule-0.3">factor for each wave</div>
+    <div class="eq" style="top: 450px; font-size:80px" data-in="resp:averaging" data-out="rule-0.3"><span class='op'><span style='border-bottom:5px solid;padding:0 14px'>1 + 2 cos ω</span><span>3</span></span></div>
+    <div class="say" style="top: 330px;" data-in="rule:split" data-out="fft-0.3">split, multiply, add</div>
+    <div class="say" style="top: 330px;" data-in="fft" data-out="quiz-0.4">direct: <i>n</i><sup>2</sup> steps</div>
+    <div class="say" style="top: 450px;" data-in="fft:cheap" data-out="quiz-0.4"><span class='red'>FFT: about <i>n</i> log <i>n</i></span></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">average two neighbours</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='op'><span style='border-bottom:5px solid;padding:0 14px'>1 − 1</span><span>2</span></span> = 0</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">In frequency, sliding a filter is just multiplying</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 20.3 Symmetry, groups and equivariance</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="96.10" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", SOFT = "#d9d1c0";
+const blend = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const surface = ({ f, r: [x0, x1, y0, y1], z: [lo, hi], n = 30, k = 1, cx = 560, cy = 560, parent = "art", sea = null, low = [246, 236, 212], high = [226, 164, 19] }) => {
+  const g = add("g", {}, parent), S = { g, f, a: -35, p: 35, s: 150 }, xm = (x0 + x1) / 2, ym = (y0 + y1) / 2, zm = (lo + hi) / 2, quads = [];
+  const px = (i) => x0 + ((x1 - x0) * i) / n, py = (j) => y0 + ((y1 - y0) * j) / n;
+  for (let j = n - 1; j >= 0; j--) for (let i = 0; i < n; i++) quads.push([i, j, add("path", { stroke: INK, "stroke-opacity": 0.16, "stroke-width": 1.5, "stroke-linejoin": "round" }, g)]);
+  const paint = () => quads.forEach(([i, j, e]) => {
+    const h = [S.f(px(i), py(j)), S.f(px(i + 1), py(j)), S.f(px(i + 1), py(j + 1)), S.f(px(i), py(j + 1))], z = (h[0] + h[1] + h[2] + h[3]) / 4;
+    const dx = ((h[1] + h[2] - h[0] - h[3]) / 2 / (px(1) - px(0))) * k, dy = ((h[2] + h[3] - h[0] - h[1]) / 2 / (py(1) - py(0))) * k, lit = (0.55 * dx - 0.35 * dy + 0.76) / Math.hypot(dx, dy, 1);
+    const c = blend(sea === null ? low : [203, 217, 226], blend(low, high, clamp((z - lo) / (hi - lo))), sea === null ? 1 : clamp((z - sea) / 0.09 + 0.5));
+    e.setAttribute("fill", `rgb(${c.map((v) => Math.round(v * clamp(0.84 + 0.2 * lit))).join()})`);
+  });
+  S.pt = (x, y, z = S.f(x, y)) => {
+    const c = Math.cos(S.a * R), s = Math.sin(S.a * R), X = (x - xm) * c - (y - ym) * s, Y = (x - xm) * s + (y - ym) * c;
+    return [cx + S.s * X, cy - S.s * (Y * Math.sin(S.p * R) + (z - zm) * k * Math.cos(S.p * R))];
+  };
+  // Can this point be seen, or does the surface stand in front of it?
+  S.seen = (x, y, z = S.f(x, y)) => {
+    const c = Math.cos(S.p * R), dx = -c * Math.sin(S.a * R), dy = -c * Math.cos(S.a * R), dz = Math.sin(S.p * R) / k, e = (hi - lo) * 0.012;
+    for (let t = 0.04; t < 9; t += 0.06) {
+      const X = x + t * dx, Y = y + t * dy, Z = z + t * dz;
+      if (Z > hi || X < x0 || X > x1 || Y < y0 || Y > y1) return true;
+      if (S.f(X, Y) > Z + e) return false;
+    }
+    return true;
+  };
+  const xy = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  S.path = (pts, all) => { let d = "", pen = false; for (const p of pts) { if (!all && !S.seen(...p)) { pen = false; continue; } d += (pen ? "L" : "M") + xy(S.pt(...p)); pen = true; } return d; };
+  S.curve = (fn, a, b, m = 80, all) => S.path(Array.from({ length: m + 1 }, (_, i) => fn(a + ((b - a) * i) / m)), all);
+  S.level = (v, m = 60) => contour(S.f, [x0, x1, y0, y1], v, m).filter(([p]) => S.seen(p[0], p[1], v)).map(([p, q]) => "M" + xy(S.pt(p[0], p[1], v)) + "L" + xy(S.pt(q[0], q[1], v))).join("");
+  let last = "", painted = null;
+  S.view = (o, view = {}, version = 0) => {
+    Object.assign(S, view); g.style.opacity = o;
+    if (o === 0) return;
+    if (painted !== version) { painted = version; paint(); }
+    const key = [S.a, S.p, S.s, version].join();
+    if (key === last) return; last = key;
+    const grid = Array.from({ length: n + 1 }, (_, j) => Array.from({ length: n + 1 }, (_, i) => xy(S.pt(px(i), py(j)))));
+    quads.forEach(([i, j, e]) => e.setAttribute("d", `M${grid[j][i]}L${grid[j][i + 1]}L${grid[j + 1][i + 1]}L${grid[j + 1][i]}Z`));
+  };
+  // Arrows and names for the two inputs, along the front edges.
+  S.axes = (nx, ny, base = lo) => {
+    const G = add("g", {}, parent), m = (x1 - x0) * 0.07, it = nx.length === 1 ? { "font-style": "italic" } : {}, e = [0, 1].map(() => add("path", { fill: INK }, G)), t = [nx, ny].map((s) => add("text", { "text-anchor": "middle", class: "q", text: s, ...it }, G));
+    return (o) => {
+      G.style.opacity = o; if (!o) return;
+      const at3 = (x, y) => S.pt(x, y, base), A = at3(x0, y0 - m), B = at3(x1, y0 - m), C = at3(x1 + m, y0), D = at3(x1 + m, y1);
+      set(e[0], { d: arrow(...A, ...B, 5) }); set(e[1], { d: arrow(...C, ...D, 5) });
+      set(t[0], { x: (A[0] + B[0]) / 2 - (nx.length > 1 ? 70 : 40), y: (A[1] + B[1]) / 2 + 62 }); set(t[1], { x: (C[0] + D[0]) / 2 + (ny.length > 1 ? 96 : 62), y: (C[1] + D[1]) / 2 + 46 });
+    };
+  };
+  return S;
+};
+// Short pieces of the line where f equals v.
+const contour = (f, [x0, x1, y0, y1], v, n = 60) => {
+  const out = [], hx = (x1 - x0) / n, hy = (y1 - y0) / n, F = Array.from({ length: n + 1 }, (_, j) => Array.from({ length: n + 1 }, (_, i) => f(x0 + i * hx, y0 + j * hy) - v || 1e-9));
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], hit = [];
+    for (let q = 0; q < 4; q++) { const [a, b] = c[q], [d, e] = c[(q + 1) % 4], u = F[b][a], w = F[e][d]; if (u > 0 !== w > 0) { const t = u / (u - w); hit.push([x0 + (a + (d - a) * t) * hx, y0 + (b + (e - b) * t) * hy]); } }
+    for (let q = 0; q + 1 < hit.length; q += 2) out.push([hit[q], hit[q + 1]]);
+  }
+  return out;
+};
+const lines = (P, segs) => segs.map(([p, q]) => `M${P.X(p[0]).toFixed(1)} ${P.Y(p[1]).toFixed(1)}L${P.X(q[0]).toFixed(1)} ${P.Y(q[1]).toFixed(1)}`).join("");
+const pen = (col, w, parent = "art", more = {}) => add("path", { fill: "none", stroke: col, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, parent);
+const shape = (col, parent = "art") => add("path", { fill: col }, parent);
+const word = (x, y, text, cls = "", parent = "art", anchor = "middle") => add("text", { x, y, "text-anchor": anchor, class: cls, text }, parent);
+
+// The first k steps of a walk through pts, k need not be whole. Returns the path and its head, in pixels.
+const trace = (P, pts, k) => {
+  k = Math.max(0, Math.min(pts.length - 1, k)); const n = Math.floor(k), q = pts.slice(0, n + 1).map(([x, y]) => [P.X(x), P.Y(y)]);
+  if (k > n) { const [a, b] = q[n], c = P.X(pts[n + 1][0]), e = P.Y(pts[n + 1][1]); q.push([a + (c - a) * (k - n), b + (e - b) * (k - n)]); }
+  return { d: "M" + q.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L"), head: q.at(-1) };
+};
+// A dot swells and settles at each moment, so that a still picture follows the voice.
+const pulse = (e, ...ms) => { const r = +(e.dataset.r ??= e.getAttribute("r")), k = ms.reduce((s, m) => s + Math.sin(Math.PI * go(m, 0.9)), 0); e.setAttribute("r", (r * (1 + Math.min(0.5, 14 / r) * k)).toFixed(2)); };
+const run = (next, p, n) => { const out = [p]; for (let i = 0; i < n; i++) out.push(next(out.at(-1), i)); return out; };
+const rings = (P, n, kap, parent = "art") => { const g = add("g", {}, parent), e = Array.from({ length: n }, () => add("ellipse", { cx: P.X(0), cy: P.Y(0), fill: "none", stroke: "#a89f8b", "stroke-width": 4 }, g)); const fit = (k) => e.forEach((c, i) => { const r = (P.X(10) - P.X(0)) * ((i + 1) / n); set(c, { rx: r, ry: r / Math.sqrt(k) }); }); fit(kap); return { g, fit }; };
+const disc = (col, r = 18, parent = "art") => add("circle", { r, fill: col }, parent);
+const put = (e, [x, y], o = 1) => set(e, { cx: x, cy: y, o });
+// Repeatable noise.
+const dice = (seed) => { let s = seed; const u = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; return { u, n: () => Math.sqrt(-2 * Math.log(u())) * Math.cos(6.28318 * u()) }; };
+const plain = (o) => plane({ step: [0, 0], ...o });
+
+const cell = (x, y, w, s, fill, parent, cls = "sm on", h = w) => { const g = add("g", {}, parent), r = add("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 14, fill }, g), e = word(x, y + (cls.includes("sm") ? 17 : 22), s, cls, g); if (fill === GOLD) e.style.stroke = "none"; g.box = r; g.say = e; return g; };
+const pixels = (x, y, n, s, parent, m = n) => { const g = add("g", {}, parent), e = []; for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) e.push(add("rect", { x: x + i * s + 1, y: y + j * s + 1, width: s - 2, height: s - 2, fill: SOFT }, g)); return { g, e, paint: (f) => e.forEach((c, k) => c.setAttribute("fill", f(k % n, Math.floor(k / n)))) }; };
+const mix = (a, b, t) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); return `rgb(${blend(h(a), h(b), clamp(t)).map(Math.round).join()})`; };
+const PALE = "#e9e1d0", segm = (x1, y1, x2, y2, k = 1) => `M${x1} ${y1}L${x1 + (x2 - x1) * k} ${y1 + (y2 - y1) * k}`;
+const hue = (v) => (v > 0 ? mix(PALE, RED, v) : mix(PALE, BLUE, -v));
+
+const A = add("g", {}), S = 100, names = [["a", RED], ["b", GOLD], ["c", BLUE]], bg = [], fill = [], ox = 160, oy = 130; for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const e = add("rect", { x: ox + c * S + 2, y: oy + r * S + 2, width: S - 4, height: S - 4, rx: 8, fill: "#e6ddca" }, A); bg.push([r, e]); const k = (c - r + 8) % 8; if (k < 3) { const g = cell(ox + c * S + S / 2, oy + r * S + S / 2, S - 8, names[k][0], names[k][1], A, k === 1 ? "sm" : "sm on"); g.say.setAttribute("font-style", "italic"); fill.push([r, c, k, g]); } } const mark = pen(INK, 7, A);
+const B = add("g", {}), N = 24, wx = (i) => 110 + (i * 900) / N, fac = (w) => (1 + 2 * Math.cos(w)) / 3, ci = pen(BLUE, 8, B), co = pen(RED, 9, B), di = [], dn = []; for (let i = 0; i <= N; i++) { di.push(disc(BLUE, 13, B)); dn.push(disc(RED, 13, B)); } for (const y of [320, 780]) add("line", { x1: 95, x2: 1025, y1: y, y2: y, stroke: INK, "stroke-width": 3 }, B);
+const ghost = pen(BLUE, 5, B, { "stroke-dasharray": "3 13" }), curve = (y0, amp, f, a = 0, b = N) => { let s = ""; for (let i = 0; i <= 300; i++) { const u = a + ((b - a) * i) / 300; s += (i ? "L" : "M") + wx(u).toFixed(1) + " " + (y0 - amp * f(u)).toFixed(1); } return s; };
+const C = add("g", {}), Z = plain({ x: [0, Math.PI], y: [-0.45, 1.1], box: [170, 90, 830, 830], parent: C }), rc = pen(RED, 11, C), rd = [[(2 * Math.PI * 3) / N], [(2 * Math.PI * 6) / N]].map(([w]) => [w, disc(BLUE, 22, C)]); add("path", { d: `M170 80V925M170 ${Z.Y(0)}H1010`, fill: "none", stroke: INK, "stroke-width": 4 }, C); word(150, Z.Y(1) + 15, "1", "sm q", C, "end"); word(150, Z.Y(0) + 15, "0", "sm q", C, "end"); word(195, 1010, "slow waves", "sm q", C, "start"); word(1000, 1010, "fast waves", "sm q", C, "end"); word(200, 78, "factor", "sm q", C, "start");
+const D = add("g", {}), rows = [160, 420, 610, 890], w1 = (2 * Math.PI * 2) / N, w2 = (2 * Math.PI * 6) / N, sig = pen(INK, 9, D), p1 = pen(BLUE, 8, D), p2 = pen(BLUE, 8, D), res = pen(RED, 10, D), lb = [word(110, 60, "signal", "sm q", D, "start"), word(110, 318, "slow", "sm q", D, "start"), word(110, 520, "fast", "sm q", D, "start"), word(110, 775, "sum of the two", "sm q", D, "start"), word(1015, 318, "× 0.91", "red", D, "end"), word(1015, 520, "× 0.33", "red", D, "end")];
+const G = add("g", {}), hb = [add("rect", { x: 260, width: 200, rx: 8, fill: INK }, G), add("rect", { x: 660, width: 200, rx: 8, fill: RED }, G)]; add("line", { x1: 150, x2: 970, y1: 900, y2: 900, stroke: INK, "stroke-width": 5 }, G); word(360, 965, "direct", "sm q", G); word(760, 965, "FFT", "sm q", G); const hw = [word(360, 0, "1,000,000", "", G), word(760, 0, "10,000", "red", G)]; word(560, 1040, "a filter and a signal of length 1,000", "sm q", G);
+const E = add("g", {}), ex = (i) => 150 + i * 117, es = [], eo = []; for (const y of [320, 780]) add("line", { x1: 95, x2: 1025, y1: y, y2: y, stroke: INK, "stroke-width": 3 }, E); for (let i = 0; i < 8; i++) { es.push([pen(BLUE, 8, E), put(disc(BLUE, 24, E), [ex(i), 320 - (i % 2 ? -1 : 1) * 130])]); es[i][0].setAttribute("d", segm(ex(i), 320, ex(i), 320 - (i % 2 ? -1 : 1) * 130)); if (i) eo.push([disc(RED, 24, E), pen(GOLD, 6, E)]); } word(110, 130, "in: 1, −1, 1, −1", "sm q", E, "start"); word(110, 880, "out", "sm q", E, "start");
+lesson((t) => {
+  set(A, { o: 1 - go("wave-0.3", 0.3) }); const wr = go("wrap:ring", 0.7), rw = [at("row:first"), at("row:next"), ...[0, 1, 2, 3].map((k) => at("band") - 0.2 + 0.28 * k), at("wrap:now"), at("wrap:shifted")]; bg.forEach(([r, e]) => set(e, { o: r < 6 ? go(0.1 + 0.07 * r, 0.3) : go("wrap:wrap", 0.5) })); fill.forEach(([r, c, k, g]) => { const f = go(r < 6 ? rw[r] : at(r === 6 ? "wrap:end" : "wrap:ring") + 0.1, 0.5); g.setAttribute("transform", `translate(0 ${r && r < 6 ? -26 * (1 - f) : 0})`); set(g, { o: f }); });
+  const row = t < at("row:next") ? 0 : t < at("band") ? 1 : -1, wi = t > at("wrap:every-0.1") ? Math.min(7, 7 * line("wrap:every", 2.6)) : row; set(mark, { d: `M${ox - 8} ${oy + wi * S - 4}H${ox + 808}V${oy + (wi + 1) * S + 4}H${ox - 8}Z`, o: row >= 0 ? go("row:first", 0.3) : t > at("wrap:every") ? show("wrap:every", "wrap:circulant") : 0 });
+  set(B, { o: show("wave-0.1", "resp-0.3") }); const fs = t > at("fast-0.1"), kk = fs ? 6 : 3, om = (2 * Math.PI * kk) / N, f = fac(om), g = (u) => Math.sin(om * u + 0.35), a0 = fs ? line("fast", 1) : line("wave", 1.6), a1 = fs ? line("fast:flattened-0.3", 1.2) : line("wave:averaging", 1.8); ci.setAttribute("d", curve(320, 170, g, 0, N * a0)); co.setAttribute("d", curve(780, 170 * f, g, 0, N * a1)); set(co, { o: a1 > 0 ? 1 : 0 }); ghost.setAttribute("d", curve(780, 170, g)); set(ghost, { o: a1 > 0 ? 0.6 : 0 }); di.forEach((e, i) => put(e, [wx(i), 320 - 170 * g(i)], i <= N * a0 ? 1 : 0)); dn.forEach((e, i) => put(e, [wx(i), 780 - 170 * f * g(i)], a1 > 0 && i <= N * a1 ? 1 : 0));
+  set(C, { o: show("resp-0.1", "rule-0.3") }); rc.setAttribute("d", Z.path(fac, 0, Math.PI * line("resp:factor", 2), 200)); rd.forEach(([w, e], i) => put(e, [Z.X(w), Z.Y(fac(w))], go(["resp:slow", "resp:fast"][i], 0.3)));
+  set(D, { o: show("rule-0.1", "fft-0.3") }); const h1 = (u) => Math.sin(w1 * u + 0.3), h2 = (u) => 0.6 * Math.sin(w2 * u + 0.8), m = go("rule:multiply", 0.9), F1 = 1 + (fac(w1) - 1) * m, F2 = 1 + (fac(w2) - 1) * m, sp = go("rule:split", 0.8), ad = line("rule:add", 1.2); sig.setAttribute("d", curve(rows[0] + 20, 62, (u) => h1(u) + h2(u))); p1.setAttribute("d", curve(rows[0] + 20 + (rows[1] - rows[0] - 20) * sp, 62 * F1, h1)); p2.setAttribute("d", curve(rows[0] + 20 + (rows[2] - rows[0] - 20) * sp, 62 * F2, h2)); [p1, p2].forEach((e) => set(e, { o: sp > 0 ? 1 : 0, stroke: m > 0.5 ? RED : BLUE })); res.setAttribute("d", curve(rows[3], 62, (u) => fac(w1) * h1(u) + fac(w2) * h2(u), 0, N * ad)); set(res, { o: ad ? 1 : 0 }); lb.forEach((e, i) => set(e, { o: [go("rule-0.1", 0.3), sp, sp, go("rule:add"), m, m][i] }));
+  set(G, { o: show("fft-0.1", "quiz-0.4") }); [go("fft", 1.2), go("fft:cheap", 0.8)].forEach((k, i) => { const H = [730, 8][i] * k; set(hb[i], { y: 898 - H, height: H }); set(hw[i], { y: 870 - H, o: k }); });
+  set(E, { o: go("quiz", 0.4) }); es.forEach(([a, b], i) => [a, b].forEach((e) => set(e, { o: go("quiz:signal+" + (0.15 * i).toFixed(2), 0.3) }))); eo.forEach(([e, l], i) => { const k = go("answer+" + (0.12 * i).toFixed(2), 0.4), X = (ex(i) + ex(i + 1)) / 2; put(e, [X, 780], k); set(l, { d: `M${ex(i)} 480L${X} 748L${ex(i + 1)} 480`, o: k * 0.7 }); });
+});
+</script>
+</body>
+</html>
