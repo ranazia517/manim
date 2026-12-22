@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>3.12 Tensors, broadcasting and einsum</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>.mat { display: inline-grid; gap: 0 0.42em; padding: 0.04em 0.24em; border: solid; border-width: 0 5px; border-radius: 16px; vertical-align: middle; text-align: center; line-height: 1.12; }
+.on2 { color: var(--gold-ink); }</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="93.06" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="axes-0.3">3.12</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="axes-0.3">Tensors, broadcasting and einsum</div>
+    <div class="mid q" style="top: 320px;" data-in="axes:shape" data-out="photo-0.3">shape</div>
+    <div class="say mono" style="top: 400px; font-size:64px" data-in="axes:four" data-out="photo-0.3">(<span class='shade'>4</span>, <span class='blue'>2</span>, <span class='red'>3</span>)</div>
+    <div class="mid" style="top: 520px;" data-in="axes:four" data-out="photo-0.3"><span class='shade'>4 tables</span></div>
+    <div class="mid" style="top: 600px;" data-in="axes:two" data-out="photo-0.3"><span class='blue'>2 rows</span></div>
+    <div class="mid" style="top: 680px;" data-in="axes:three" data-out="photo-0.3"><span class='red'>3 columns</span></div>
+    <div class="mid q" style="top: 320px;" data-in="photo:tensor" data-out="broad-0.3">one photo</div>
+    <div class="say mono" style="top: 400px; font-size:64px" data-in="photo:height" data-out="broad-0.3">(224, 224, 3)</div>
+    <div class="mid q" style="top: 560px;" data-in="photo:batch" data-out="broad-0.3">a batch</div>
+    <div class="say mono" style="top: 640px; font-size:56px" data-in="photo:batch" data-out="broad-0.3">(<span class='shade'>32</span>, 224, 224, 3)</div>
+    <div class="say" style="top: 330px;" data-in="broad:ten" data-out="row-0.3">table + 10</div>
+    <div class="mid q" style="top: 440px;" data-in="broad:copied" data-out="row-0.3">the 10 is copied to every cell</div>
+    <div class="say" style="top: 330px;" data-in="row" data-out="rule-0.3">table + row</div>
+    <div class="mid q" style="top: 440px;" data-in="row:copied" data-out="rule-0.3">the row is copied down</div>
+    <div class="say" style="top: 320px;" data-in="rule:line" data-out="ein-0.3">line up from the right</div>
+    <div class="mid" style="top: 500px;" data-in="rule:equal" data-out="ein-0.3">equal, or one of them is 1</div>
+    <div class="say" style="top: 620px;" data-in="bad:fit" data-out="ein-0.3"><span class='red'>3 and 2: error</span></div>
+    <div class="eq" style="top: 320px;" data-in="ein" data-out="mat-0.3">einsum</div>
+    <div class="mid q" style="top: 470px;" data-in="ein:name" data-out="mat-0.3">name every axis</div>
+    <div class="mid q" style="top: 550px;" data-in="ein:missing" data-out="mat-0.3">a missing letter is summed away</div>
+    <div class="say mono" style="top: 320px; font-size:92px" data-in="mat" data-out="more:dot-0.4">ij,jk-&gt;ik</div>
+    <div class="mid" style="top: 470px;" data-in="mat:j#3" data-out="more:dot-0.4"><span class='shade'><i>j</i></span> is summed away</div>
+    <div class="say" style="top: 560px;" data-in="mat:matrix" data-out="more:dot-0.4">matrix product</div>
+    <div class="say mono" style="top: 200px; font-size:64px" data-in="more:dot" data-out="batch-0.3">i,i-&gt;</div>
+    <div class="mid q" style="top: 282px;" data-in="more:dot" data-out="batch-0.3">dot product</div>
+    <div class="say mono" style="top: 470px; font-size:64px" data-in="more:transpose" data-out="batch-0.3">ij-&gt;ji</div>
+    <div class="mid q" style="top: 552px;" data-in="more:transpose" data-out="batch-0.3">transpose</div>
+    <div class="say mono" style="top: 740px; font-size:64px" data-in="more:trace" data-out="batch-0.3">ii-&gt;</div>
+    <div class="mid q" style="top: 822px;" data-in="more:trace" data-out="batch-0.3">trace</div>
+    <div class="say mono" style="top: 330px; font-size:80px" data-in="batch:b" data-out="quiz-0.4">bij,bjk-&gt;bik</div>
+    <div class="mid q" style="top: 470px;" data-in="batch:batch" data-out="quiz-0.4">one product for every <i>b</i></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq mono" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">ij-&gt;i</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="say" style="top: 620px;" data-in="answer:adds" data-out="end-0.4">add up every row</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Know your axes, and name the ones you keep</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 4.1 Eigenvectors and eigenvalues</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="91.56" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595";
+const I2 = [[1, 0], [0, 1]], rot = (a) => [[Math.cos(a * R), -Math.sin(a * R)], [Math.sin(a * R), Math.cos(a * R)]];
+const mul = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const ap = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+const mix = (A, B, s) => A.map((r, i) => r.map((v, j) => v + (B[i][j] - v) * s));
+// A matrix that goes from one keyframe to the next: [moment, seconds, matrix or function of 0..1].
+const seq = (first, ...keys) => keys.reduce((M, [ref, d, to]) => { const s = go(ref, d); return s <= 0 ? M : typeof to === "function" ? to(s) : mix(M, to, s); }, first);
+let count = 0;
+// A plane with a second grid on top that can be moved.
+const space = (parent = "art", x = [-5, 5], y = [-5, 5], box = [95, 75, 930, 930]) => {
+  const g = add("g", {}, parent), P = plane({ x, y, box, parent: g }), id = "clip" + count++, K = 14;
+  add("rect", { x: box[0], y: box[1], width: box[2], height: box[3] }, add("clipPath", { id }, g));
+  const inside = add("g", { "clip-path": `url(#${id})` }, g), grid = add("path", { fill: "none", stroke: "#7f97b5", "stroke-width": 3 }, inside);
+  const pt = ([a, b]) => `${P.X(a).toFixed(1)} ${P.Y(b).toFixed(1)}`;
+  return {
+    g, P, inside, pt,
+    grid: (M, o = 1) => { let d = ""; for (let k = -K; k <= K; k++) d += `M${pt(ap(M, [k, -K]))}L${pt(ap(M, [k, K]))}M${pt(ap(M, [-K, k]))}L${pt(ap(M, [K, k]))}`; set(grid, { d, o }); },
+    warp: (f, o = 1) => { let d = ""; for (let k = -8; k <= 8; k++) for (const flip of [0, 1]) for (let s = -8; s <= 8; s += 0.25) d += (s === -8 ? "M" : "L") + pt(flip ? f(s, k) : f(k, s)); set(grid, { d, o }); },
+    vec: (fill, w = 14) => { const e = add("path", { fill }, g); return ([a, b], [c, e2] = [0, 0], o = 1) => set(e, { d: arrow(P.X(c), P.Y(e2), P.X(a), P.Y(b), w), o }); },
+    dot: (fill, r = 17) => { const e = add("circle", { fill, r }, g); return ([a, b], o = 1) => set(e, { cx: P.X(a), cy: P.Y(b), o }); },
+    poly: (fill, op = 0.45, stroke = "none") => { const e = add("path", { fill, "fill-opacity": op, stroke, "stroke-width": 5, "stroke-linejoin": "round" }, inside); return (pts, o = 1) => set(e, { d: "M" + pts.map(pt).join("L") + "Z", o }); },
+    seg: (stroke, w = 8, dash) => { const e = add("line", { stroke, "stroke-width": w, "stroke-linecap": "round", ...(dash ? { "stroke-dasharray": dash } : {}) }, inside); return ([a, b], [c, d], o = 1) => set(e, { x1: P.X(a), y1: P.Y(b), x2: P.X(c), y2: P.Y(d), o }); },
+    label: (text, cls = "", anchor = "middle") => { const e = add("text", { text, class: cls, "text-anchor": anchor }, g); return ([a, b], dx = 0, dy = 0, o = 1) => set(e, { x: P.X(a) + dx, y: P.Y(b) + dy, o }); },
+  };
+};
+// A table of square cells.
+const tab = (parent, x, y, w, vals, cls = "lg") => {
+  const g = add("g", {}, parent), s = w + 8;
+  const cells = vals.map((r, i) => r.map((v, j) => ({ v, r: add("rect", { x: x + j * s, y: y + i * s, width: w, height: w, rx: 8, fill: PAPER, stroke: RULE, "stroke-width": 4 }, g), t: add("text", { x: x + j * s + w / 2, y: y + i * s + w / 2 + (cls === "lg" ? 27 : 16), "text-anchor": "middle", class: cls + " bare", text: typeof v === "number" ? fix(v) : v }, g) })));
+  return { g, cells, tint: (f) => cells.forEach((r, i) => r.forEach((c, j) => c.r.setAttribute("fill", f(i, j) || PAPER))), show: (f) => cells.forEach((r, i) => r.forEach((c, j) => set(c.t, { o: f(i, j) }))) };
+};
+const F = [[0.4, 0.3], [0.8, 0.3], [0.8, 1], [1.3, 1], [1.3, 1.35], [0.8, 1.35], [0.8, 1.75], [1.5, 1.75], [1.5, 2.1], [0.4, 2.1]], UNIT = [[0, 0], [1, 0], [1, 1], [0, 1]];
+
+const A = add("g", {}), one = add("g", {}, A), a0 = tab(one, 475, 455, 170, [[1]]), rowG = add("g", {}, A), a1 = tab(rowG, 297, 455, 170, [[1, 2, 3]]), stack = add("g", {}, A), sheets = [3, 2, 1, 0].map((k) => { const h = tab(stack, 210 + 78 * k, 500 - 95 * k, 170, [[1, 2, 3], [4, 5, 6]].map((r) => r.map((v) => (k ? "" : v)))); h.g.insertBefore(add("rect", { x: 206 + 78 * k, y: 496 - 95 * k, width: 534, height: 356, fill: PAPER }, h.g), h.g.firstChild); return [k, h]; });
+const axl = [add("text", { x: 120, y: 700, class: "lg blue", "text-anchor": "middle", text: "2" }, A), add("text", { x: 475, y: 940, class: "lg red", "text-anchor": "middle", text: "3" }, A), add("text", { x: 285, y: 330, class: "lg shade", "text-anchor": "middle", text: "4" }, A)];
+// A small picture, and the three layers it is made of.
+const B = add("g", {}), px = 12, colour = (i, j) => { const sun = (i - 3.2) ** 2 + (j - 8) ** 2 < 4.2, hill = i > 8.2 - 2.2 * Math.sin(j * 0.55); return hill ? [70, 130, 80] : sun ? [245, 200, 70] : [120 + 6 * i, 170 + 3 * i, 225]; }, photo = (x, y, w, ch, g0 = B) => { const g = add("g", {}, g0), s = w / px; add("rect", { x: x - 6, y: y - 6, width: w + 12, height: w + 12, fill: PAPER }, g); for (let i = 0; i < px; i++) for (let j = 0; j < px; j++) { const c = colour(i, j), v = ch === undefined ? c : [0, 1, 2].map((k) => (k === ch ? c[k] : 0)); add("rect", { x: x + j * s, y: y + i * s, width: s + 0.6, height: s + 0.6, fill: `rgb(${v.join(",")})` }, g); } return g; };
+const whole = photo(300, 280, 520), chans = [2, 1, 0].map((c, k) => photo(440 - 130 * k, 190 + 130 * k, 440, c)), batch = Array.from({ length: 5 }, (_, k) => photo(480 - 85 * k, 150 + 95 * k, 400));
+const K = add("g", {}), t1 = tab(K, 398, 120, 104, [[1, 2, 3], [4, 5, 6]]), t2 = tab(K, 398, 430, 104, [[10, 10, 10], [10, 10, 10]]), t3 = tab(K, 398, 740, 104, [[11, 12, 13], [14, 15, 16]]); add("text", { x: 320, y: 560, "text-anchor": "middle", class: "xl", text: "+" }, K); add("text", { x: 320, y: 870, "text-anchor": "middle", class: "xl", text: "=" }, K);
+const Rl = add("g", {}), ex = [[[2, 3], ["", 3], "fits", ""], [[2, 3], [2, 1], "fits: the 1 stretches", ""], [[2, 3], ["", 2], "error", "red"]].map(([p, q, n, c], k) => { const g = add("g", {}, Rl), h = tab(g, 150, 105 + k * 310, 112, [p, q]); h.cells[1].forEach((x, j) => { if (q[j] === "") x.r.remove(); }); add("text", { x: 440, y: 235 + k * 310, text: n, class: "lg " + c }, g); return [g, h]; });
+// Blocks with a letter on each axis.
+const blk = (g, x, y, r, c, k, f) => { for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) add("rect", { x: x + j * k, y: y + i * k, width: k - 6, height: k - 6, rx: 6, fill: typeof f === "function" ? f(i, j) : f }, g); }, let_ = (g, x, y, s, c = "") => add("text", { x, y, "text-anchor": "middle", "font-style": "italic", class: "lg " + c, text: s }, g);
+const Ei = add("g", {}), e1 = add("g", {}, Ei), e2 = add("g", {}, Ei), e3 = add("g", {}, Ei), deep = [];
+[[e1, 170, 270, 2, 3, RED], [e2, 600, 220, 3, 4, BLUE], [e3, 400, 680, 2, 4, INK]].forEach(([g, x, y, r, c, f]) => { for (const z of [2, 1]) { const h = add("g", {}, g); blk(h, x + 26 * z, y - 26 * z, r, c, 95, f === RED ? "#dc8a78" : f === BLUE ? "#86a7cd" : "#85868a"); deep.push(h); } blk(g, x, y, r, c, 95, f); });
+let_(e1, 130, 385, "i"); const j1 = let_(e1, 310, 520, "j"), j2 = let_(e2, 560, 380, "j"); let_(e2, 787, 565, "k"); let_(e3, 360, 795, "i"); let_(e3, 587, 935, "k");
+const Mo = add("g", {}), m1 = add("g", {}, Mo), m2 = add("g", {}, Mo), m3 = add("g", {}, Mo), txt = (g, x, y, s) => add("text", { x, y, "text-anchor": "middle", class: "lg", text: s }, g);
+blk(m1, 220, 215, 1, 3, 80, RED); txt(m1, 495, 275, "·"); blk(m1, 540, 215, 1, 3, 80, BLUE); txt(m1, 830, 275, "="); blk(m1, 880, 215, 1, 1, 80, GOLD); blk(m2, 220, 460, 2, 3, 80, (i) => (i ? "#dc8a78" : RED)); txt(m2, 530, 555, "→"); blk(m2, 610, 420, 3, 2, 80, (i, j) => (j ? "#dc8a78" : RED)); blk(m3, 220, 740, 3, 3, 80, (i, j) => (i === j ? GOLD : RULE)); txt(m3, 530, 875, "→"); blk(m3, 610, 820, 1, 1, 80, GOLD);
+const Z = add("g", {}), z1 = tab(Z, 200, 330, 180, [[1, 2, 3], [4, 5, 6]]), z2 = tab(Z, 830, 330, 180, [[6], [15]]);
+lesson((t) => {
+  set(A, { o: 1 - go("photo-0.4", 0.4) }); set(one, { o: show(0.2, "one:row-0.3", 0.3) }); set(rowG, { o: show("one:row-0.1", "one:table-0.3", 0.3) });
+  sheets.forEach(([k, h]) => { const on = k ? go(`one:stacking+${(k * 0.35).toFixed(2)}`, 0.5) : go("one:table-0.1", 0.3); set(h.g, { o: on, transform: `translate(${-50 * (1 - on) * (k ? 1 : 0)} ${60 * (1 - on) * (k ? 1 : 0)})` }); });
+  axl.forEach((e, i) => set(e, { o: go(["axes:two", "axes:three", "axes:four"][i]) }));
+  set(B, { o: show("photo", "broad-0.4") }); const sp = go("photo:three", 0.6), ba = go("photo:batch", 0.6); set(whole, { o: 1 - sp }); chans.forEach((g, k) => set(g, { o: sp * (1 - ba), transform: `translate(${(1 - sp) * (130 * k - 180)} ${(1 - sp) * (130 - 130 * k)})` })); batch.forEach((g, k) => set(g, { o: go(`photo:batch+${(0.2 + k * 0.18).toFixed(2)}`, 0.3) }));
+  set(K, { o: show("broad", "rule-0.4") }); const rw = t > at("row-0.15"), row = [10, 20, 30];
+  t2.cells.forEach((r, i) => r.forEach((c, j) => { const first = rw ? i === 0 : i === 0 && j === 0, on = first ? go(rw ? "row" : "broad:ten", 0.3) : rw ? go(`row:copied+${(j * 0.12).toFixed(2)}`) : go(`broad:copied+${((i * 3 + j) * 0.12).toFixed(2)}`); c.t.textContent = rw ? row[j] : 10; set(c.t, { o: on }); set(c.r, { o: on, fill: first ? TG : PAPER, "stroke-dasharray": first ? "none" : "10 8" }); }));
+  t3.cells.forEach((r, i) => r.forEach((c, j) => { const v = i * 3 + j + 1; c.t.textContent = v + (rw ? row[j] : 10); set(c.t, { o: rw ? go(`row:copied+${(0.9 + j * 0.1).toFixed(2)}`) : go(`broad:cell+${(0.3 + (i * 3 + j) * 0.1).toFixed(2)}`) }); }));
+  set(Rl, { o: show("rule", "ein-0.4") }); ex.forEach(([g, h], k) => { set(g, { o: go(["rule", "rule:one-0.2", "bad"][k]) }); const on = t > at(["rule:equal", "rule:one", "bad:three"][k]); h.tint((i, j) => (on ? (j === 1 ? (k === 2 ? TR : TG) : k === 1 ? TG : 0) : 0)); });
+  set(Ei, { o: show("ein", "more:dot-0.4") + show("batch", "quiz-0.4") }); set(e1, { o: go("ein") }); set(e2, { o: go("ein+0.3") }); set(e3, { o: go("mat:to") }); deep.forEach((g, i) => set(g, { o: go("batch:b") })); [j1, j2].forEach((e) => { e.setAttribute("class", t > at("ein:missing") && t < at("batch-0.4") ? "lg shade" : "lg"); set(e, { o: 1 - 0.6 * show("mat:gone", "batch-0.4") }); });
+  set(Mo, { o: show("more:dot-0.1", "batch-0.4") }); [[m1, "dot"], [m2, "transpose"], [m3, "trace"]].forEach(([g, w]) => set(g, { o: go("more:" + w) }));
+  set(Z, { o: go("quiz", 0.4) }); z2.cells.forEach((r, i) => { set(r[0].r, { o: go(`answer:adds+${i * 0.3}`) }); set(r[0].t, { o: go(`answer:adds+${i * 0.3}`) }); }); z1.tint((i) => (t > at("answer:adds") ? (i ? TB : TR) : 0)); z2.tint((i) => (i ? TB : TR));
+});
+</script>
+</body>
+</html>
