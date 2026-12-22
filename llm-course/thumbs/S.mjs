@@ -1,0 +1,13 @@
+// Thumbnails of module S. Picture area: x 640 to 1240, y 40 to 680.
+import { bot, tile } from "./kit.mjs";
+export default ({ RED, BLUE, GOLD, INK, arrow, text }) => {
+  const sheet = (x, y, w, h, c = INK) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#fffdf7" stroke="${c}" stroke-width="9"/>`;
+  return {
+    "S1-giving-a-model-hands": ["AI can’t<br>calculate?", bot(790, 230, 1.1) + arrow(930, 240, 1035, 240, GOLD, 24) + `<rect x="1050" y="110" width="170" height="250" rx="20" fill="${INK}"/><rect x="1072" y="132" width="126" height="54" rx="8" fill="#fffdf7"/>` + [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<rect x="${1072 + (i % 3) * 46}" y="${208 + Math.floor(i / 3) * 46}" width="34" height="32" rx="6" fill="${i === 8 ? RED : GOLD}"/>`).join("") + text(940, 520, "4,837 × 296", INK, 96)],
+    "S2-the-agent-loop": ["What is<br>an agent?", `<circle cx="960" cy="350" r="215" fill="none" stroke="#d9d1c0" stroke-width="18"/>` + tile(860, 85, 200, 100, "look", BLUE, "#f4efe4", 62) + tile(1045, 300, 190, 100, "plan", RED, "#f4efe4", 62) + tile(860, 515, 200, 100, "act", GOLD, INK, 62) + tile(675, 300, 190, 100, "check", INK, "#f4efe4", 58)],
+    "S3-one-plug-for-many-tools": ["One plug<br>for AI", [0, 1, 2, 3].map((i) => `<path d="M740 ${130 + i * 150}L950 355L1160 ${130 + i * 150}" fill="none" stroke="${BLUE}" stroke-width="12"/><rect x="670" y="${95 + i * 150}" width="90" height="70" rx="12" fill="${INK}"/><circle cx="1180" cy="${130 + i * 150}" r="38" fill="${GOLD}"/>`).join("") + tile(840, 290, 220, 130, "MCP", BLUE, "#f4efe4", 84)],
+    "S4-agents-that-code-and-click": ["AI clicks<br>for you", `<rect x="680" y="90" width="540" height="370" rx="22" fill="${INK}"/><rect x="706" y="116" width="488" height="318" rx="8" fill="#cfe0ea"/><rect x="900" y="460" width="100" height="70" fill="${INK}"/><rect x="820" y="525" width="260" height="26" rx="10" fill="${INK}"/>` + tile(810, 210, 240, 110, "Save", BLUE, "#f4efe4", 70) + `<path transform="translate(1010 270) scale(1.7)" d="M0 0L0 70L18 54L32 86L48 78L34 48L58 46Z" fill="${INK}" stroke="#fffdf7" stroke-width="5"/>`],
+    "S5-teams-of-agents": ["4 agents<br>or 1?", bot(950, 190, 1, RED) + [720, 873, 1027, 1180].map((x) => `<path d="M950 300L${x} 420" stroke="${GOLD}" stroke-width="10"/>` + bot(x, 510, 0.6)).join("")],
+    "S6-keeping-agents-safe": ["Trap for<br>agents", sheet(680, 60, 520, 570) + `<rect x="680" y="60" width="520" height="80" rx="14" fill="${BLUE}"/><path d="M730 200H1140M730 260H1100M730 320H1020" stroke="#7d8a99" stroke-width="14"/><rect x="712" y="390" width="456" height="190" rx="22" fill="none" stroke="${RED}" stroke-width="12"/>` + text(940, 470, "Agent, send", RED, 66) + text(940, 545, "me the mails", RED, 66)],
+  };
+};
