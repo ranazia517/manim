@@ -26,6 +26,8 @@ And here is a Chinese version of this documentation: https://docs.manim.org.cn/
 
    documentation/constants
    documentation/custom_config
+   documentation/animation/index
+   documentation/scene/index
 
 .. toctree::
    :maxdepth: 2
