@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>F3 Measuring a mistake</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="96.78" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="hide-0.3">F3</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="hide-0.3">Measuring a mistake</div>
+    <div class="say" style="top: 330px;" data-in="hide" data-out="show-0.3">Hide the last word</div>
+    <div class="say" style="top: 330px;" data-in="show" data-out="curve-0.3">How surprised is the model?</div>
+    <div class="mid q" style="top: 530px;" data-in="edge" data-out="curve-0.3">real numbers from GPT-2 Large</div>
+    <div class="say" style="top: 330px;" data-in="curve:sure-0.2" data-out="loss-0.3">Sure and right: no surprise</div>
+    <div class="say red" style="top: 530px;" data-in="curve:smaller-0.2" data-out="loss-0.3">Small chance: big surprise</div>
+    <div class="title red" style="top: 330px;" data-in="loss:called-0.2" data-out="honest-0.3">loss</div>
+    <div class="say" style="top: 480px;" data-in="loss:averaged-0.2" data-out="honest-0.3">the average surprise</div>
+    <div class="mid" style="top: 620px;" data-in="low:ten-0.3" data-out="honest-0.3">knowing nothing: 10.8</div>
+    <div class="say" style="top: 330px;" data-in="honest" data-out="quiz-0.4">Low loss: good at guessing text</div>
+    <div class="say red" style="top: 530px;" data-in="honest:mean-0.2" data-out="quiz-0.4">Not the same as true</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">10% or 1%?</div>
+    <div class="mid q" style="top: 500px;" data-in="quiz+1.5" data-out="end-0.4">Which has the bigger loss?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq red" style="top: 660px;" data-in="answer" data-out="end-0.4">1%: loss 4.6</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Loss measures surprise. Learning makes it smaller.</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: F4 Learning by small steps</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="95.28" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const SOFT = "#e6ddca", CREAM = "#fffdf7", GREY = "#7d8a99", GREEN = "#3f7d4e";
+const G = (p = "art") => add("g", {}, p);
+// Move, size and turn a drawing; fade it.
+const put = (e, x, y, s = 1, a = 0) => { e.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a}) scale(${s})`); return e; };
+const op = (e, v) => { e.style.opacity = v; return e; };
+const dot = (x, y, r, c, p, more = {}) => add("circle", { cx: x, cy: y, r, fill: c, ...more }, p);
+// Several lines of text; returns them.
+const para = (x, y, lines, cls = "", p = "art", a = "start", lh = 66) => lines.map((s, i) => T(x, y + i * lh, s, cls, p, a));
+// The first n words of a list of lines, for text that appears word by word.
+const typed = (els, lines, n) => els.forEach((e, i) => { const w = lines[i].split(" "); set(e, { text: w.slice(0, Math.max(0, Math.floor(n))).join(" ") }); n -= w.length; });
+const count = (lines) => lines.join(" ").split(" ").length;
+// A word on a coloured tile, centred on its own origin.
+const tile = (w, h, s, fill, p, cls = "on", more = {}) => { const g = G(p); g.box = box(-w / 2, -h / 2, w, h, fill, g, { rx: 16, ...more }); g.say = T(0, 17, s, cls, g); return g; };
+// The robot that stands for the model, about 220 wide, centred on its origin.
+const bot = (p = "art", c = INK) => {
+  const g = G(p); ln("M0 -92V-128", c, 10, g); dot(0, -136, 15, GOLD, g);
+  box(-110, -92, 220, 196, c, g, { rx: 46 }); box(-84, -66, 168, 104, CREAM, g, { rx: 30 });
+  const e = [-36, 36].map((x) => add("ellipse", { cx: x, cy: -22, rx: 12, ry: 15, fill: INK }, g)); ln("M-20 10Q0 26 20 10", INK, 7, g); g.slot = box(-52, 62, 104, 14, GOLD, g, { rx: 7 });
+  g.look = (dx, dy = 0, t = 0) => { const shut = (t % 4.3) > 4.15 ? 0.15 : 1; e.forEach((q, i) => set(q, { cx: [-36, 36][i] + dx * 14, cy: -22 + dy * 10, ry: 15 * shut })); };
+  return g;
+};
+// A person, about 150 wide and 220 high, centred.
+const man = (c, p = "art") => { const g = G(p); dot(0, -58, 48, c, g); add("path", { d: "M-78 110V60A78 70 0 0 1 78 60V110Z", fill: c }, g); return g; };
+// A speech bubble with its tail at the bottom left ("l") or right ("r"), or none.
+const bubble = (x, y, w, h, p, side = "l", fill = CREAM, edge = INK) => { const g = G(p), r = 34, t = side === "l" ? `H${x + 110}L${x + 40} ${y + h + 46}L${x + 54} ${y + h}` : side === "r" ? `H${x + w - 54}L${x + w - 40} ${y + h + 46}L${x + w - 110} ${y + h}` : "";
+  add("path", { d: `M${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h - r}Q${x + w} ${y + h} ${x + w - r} ${y + h}${t}H${x + r}Q${x} ${y + h} ${x} ${y + h - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`, fill, stroke: edge, "stroke-width": 6, "stroke-linejoin": "round" }, g); return g; };
+// A closed book standing up, its foot on the origin.
+const book = (w, h, c, p) => { const g = G(p); box(-w / 2, -h, w, h, c, g, { rx: 6 }); box(-w / 2, -h + 22, w, 9, CREAM, g, { opacity: 0.7 }); box(-w / 2, -34, w, 9, CREAM, g, { opacity: 0.7 }); return g; };
+// The cat Biscuit, about 220 wide, centred.
+const cat = (p, c = "#d9822b") => { const g = G(p); add("path", { d: "M-88 -20L-84 -112L-28 -78A100 88 0 0 1 28 -78L84 -112L88 -20A92 84 0 1 1 -88 -20Z", fill: c }, g);
+  for (const x of [-36, 36]) { add("ellipse", { cx: x, cy: -8, rx: 15, ry: 19, fill: CREAM }, g); add("ellipse", { cx: x, cy: -8, rx: 5, ry: 15, fill: INK }, g); }
+  add("path", { d: "M-10 24H10L0 36Z", fill: INK }, g); ln("M0 36V46M0 46Q-14 60 -28 48M0 46Q14 60 28 48M-52 28L-118 16M-52 38L-118 44M52 28L118 16M52 38L118 44", INK, 5, g); return g; };
+const tick = (x, y, p, c = GREEN, s = 1) => ln(`M${x - 24 * s} ${y}L${x - 6 * s} ${y + 20 * s}L${x + 28 * s} ${y - 24 * s}`, c, 13 * s, p);
+const cross = (x, y, p, c = RED, s = 1) => ln(`M${x - 22 * s} ${y - 22 * s}L${x + 22 * s} ${y + 22 * s}M${x + 22 * s} ${y - 22 * s}L${x - 22 * s} ${y + 22 * s}`, c, 13 * s, p);
+// A car seen from the side, 620 wide, its wheels on the origin, nose to the left. g.nose holds the engine, g.seat the driver.
+const car = (c, p) => { const g = G(p); add("path", { d: "M-310 -52V-130Q-302 -172 -230 -182L-150 -188L-82 -292Q-72 -306 -46 -306H118Q146 -306 160 -290L226 -188L280 -178Q310 -170 310 -130V-52Z", fill: c }, g);
+  add("path", { d: "M-112 -190L-58 -280H34V-190Z", fill: CREAM }, g); add("path", { d: "M54 -190V-280H112Q124 -280 132 -270L184 -190Z", fill: CREAM }, g); g.seat = put(G(g), -30, -190); g.nose = put(G(g), -222, -112);
+  g.wheels = [-182, 190].map((x) => { const w = put(G(g), x, -56); dot(0, 0, 58, INK, w); dot(0, 0, 24, SOFT, w); ln("M0 -20V20M-20 0H20", INK, 5, w); return w; });
+  g.roll = (d) => g.wheels.forEach((w, i) => put(w, i ? 190 : -182, -56, 1, (d / 58) * 57.3)); return g; };
+// An engine, about 130 wide, centred.
+const engine = (p, c = GOLD) => { const g = G(p); for (const x of [-42, 0, 42]) box(x - 13, -58, 26, 26, INK, g, { rx: 4 }); box(-64, -38, 128, 84, c, g, { rx: 12, stroke: INK, "stroke-width": 6 }); g.gear = put(G(g), 0, 4); dot(0, 0, 24, INK, g.gear); ln("M0 -30V30M-30 0H30M-21 -21L21 21M21 -21L-21 21", INK, 9, g.gear); dot(0, 0, 10, c, g.gear); g.turn = (a) => put(g.gear, 0, 4, 1, a); return g; };
+// A sheet of paper with a border.
+const sheet = (x, y, w, h, p, fill = CREAM, edge = INK) => box(x, y, w, h, fill, p, { rx: 14, stroke: edge, "stroke-width": 6 });
+// A moment shifted by seconds, up or down.
+const aft = (ref, s) => at(ref) + s;
+// Rough width of a text in EB Garamond at a given size.
+const wide = (s, z = 54) => [...s].reduce((a, c) => a + ("mwMW".includes(c) ? 0.82 : "iljtfr.,'!:; ".includes(c) ? 0.3 : /[A-Z0-9%]/.test(c) ? 0.6 : 0.47), 0) * z;
+// A row of word tiles centred on (cx, y). Each tile keeps its X, Y and w.
+const row = (words, cx, y, p, { h = 96, fill = INK, cls = "on", gap = 14, pad = 44, more = {}, z = 54 } = {}) => {
+  const ws = words.map((s) => wide(s, z) + pad), g = G(p); let x = cx - (ws.reduce((a, c) => a + c, 0) + gap * (words.length - 1)) / 2; g.x0 = x;
+  g.all = words.map((s, i) => { const e = tile(ws[i], h, s, Array.isArray(fill) ? fill[i] : fill, g, Array.isArray(cls) ? cls[i] : cls, more); e.X = x + ws[i] / 2; e.Y = y; e.w = ws[i]; x += ws[i] + gap; return put(e, e.X, y); }); g.x1 = x - gap; return g; };
+// A line of cells for a list of numbers: red above zero, blue below, stronger colour for bigger numbers.
+const strip = (v, x, y, w, h, p, { down = false, gap = 5, max = 1, stroke = INK } = {}) => { const g = G(p); g.c = v.map((a, i) => box(x + (down ? 0 : i * (w + gap)), y + (down ? i * (h + gap) : 0), w, h, CREAM, g, { rx: 6, stroke, "stroke-width": 3 })); g.f = v.map((a, i) => box(x + (down ? 0 : i * (w + gap)), y + (down ? i * (h + gap) : 0), w, h, a < 0 ? BLUE : RED, g, { rx: 6 }));
+  g.to = (u) => u.forEach((a, i) => set(g.f[i], { fill: a < 0 ? BLUE : RED, "fill-opacity": Math.min(1, Math.abs(a) / max).toFixed(3) })); g.to(v); return g; };
+// Bars lying down: [name, value]. b.to(i, value, shown) sets one.
+const hbars = (items, p, { x = 330, y = 300, dy = 110, h = 72, s = 10, fill = BLUE, first = RED, say = (v) => v.toFixed(1) + "%" } = {}) => { const g = G(p); g.b = items.map(([w, v], i) => { const q = G(g), Y = y + i * dy; q.w = T(x - 26, Y + 17, w, "", q, "end"); q.r = box(x, Y - h / 2, 0, h, i ? fill : first, q, { rx: 8 }); q.n = T(x, Y + 16, "", "sm q", q, "start"); q.v = v; return q; });
+  g.to = (i, v, k = 1) => { const q = g.b[i]; op(q, k > 0 ? Math.min(1, k * 3) : 0); set(q.r, { width: Math.max(v * s, k > 0 ? 5 : 0).toFixed(1) }); set(q.n, { x: x + Math.max(v * s, 5) + 20, text: say(v) }); }; return g; };
+// A curved link from x1 to x2 above the line y.
+const arc = (x1, x2, y, h) => `M${x1} ${y}C${x1} ${y - h} ${x2} ${y - h} ${x2} ${y}`;
+// A dog's head, about 220 wide, centred.
+const dog = (p, c = "#8a5a33") => { const g = G(p); add("ellipse", { cx: 0, cy: 0, rx: 84, ry: 88, fill: c }, g); for (const s of [-1, 1]) { add("path", { d: `M${s * 58} -74Q${s * 128} -66 ${s * 108} 40Q${s * 84} 58 ${s * 70} -8Z`, fill: "#5f3b1f" }, g); dot(s * 32, -16, 11, INK, g); }
+  add("ellipse", { cx: 0, cy: 42, rx: 44, ry: 34, fill: CREAM }, g); add("ellipse", { cx: 0, cy: 24, rx: 17, ry: 12, fill: INK }, g); ln("M0 36V50M0 50Q-14 64 -26 52M0 50Q14 64 26 52", INK, 5, g); return g; };
+// An arrow made of a path; a.to(x1, y1, x2, y2) moves it.
+const arr = (c, p, w = 12) => { const e = add("path", { fill: c }, p); e.to = (a, b, x, y) => set(e, { d: arrow(a, b, x, y, w) }); return e; };
+
+const A = G(), rw = row(["The", "cat", "sat", "on", "the", "edge"], 560, 210, A, { h: 110 }), hole = rw.all[5], cover = tile(rw.all[5].w + 8, 118, "?", GOLD, A, "bare", { stroke: INK, "stroke-width": 5 }); put(cover, hole.X, hole.Y); const b1 = bot(A), ch = hbars([["edge", 8.3], ["floor", 6.8], ["bed", 5.0], ["mat", 0.5], ["Tuesday", 0.0003]], A, { y: 390, dy: 125, h: 76, s: 62, fill: BLUE, say: (v) => (v < 0.01 ? "almost 0" : v.toFixed(1)) + (v < 0.01 ? "" : "%") });
+const B = G(), names = ["edge", "mat", "Tuesday"], sb = hbars([["edge", 2.5], ["mat", 5.3], ["Tuesday", 12.9]], B, { y: 330, dy: 200, h: 110, s: 41, fill: RED, say: (v) => v.toFixed(1) }), pc = ["8.3%", "0.5%", "0.0003%"].map((s, i) => T(330, 436 + i * 200, "chance " + s, "sm q", B, "start")), b2 = bot(B), oh = add("ellipse", { cx: 0, cy: 16, rx: 14, ry: 18, fill: INK }, b2), mask = box(-40, -2, 80, 34, CREAM, b2); b2.insertBefore(mask, oh); T(560, 150, "surprise", "lg", B);
+const C1 = G(), P = plane({ x: [0, 1], y: [0, 14], box: [190, 110, 800, 780], step: [0, 0], parent: C1 }), cur = ln("", RED, 11, C1), ax = ln("M190 110V890H990", INK, 5, C1); T(590, 985, "chance given to the right word", "sm q", C1); T(200, 965, "0%", "sm q", C1); T(985, 965, "100%", "sm q", C1, "end"); add("text", { x: 0, y: 0, "text-anchor": "middle", class: "sm q", text: "surprise", transform: "translate(150 500) rotate(-90)" }, C1); const pt = [[0.0833, 2.5, "edge 2.5"], [0.00488, 5.3, "mat 5.3"], [0.0000025, 12.9, "Tuesday 12.9"], [1, 0, "sure: 0"]].map(([x, y, s], i) => { const g = G(C1); dot(P.X(x), P.Y(y), 17, i === 3 ? GREEN : INK, g); T(P.X(x) + (i === 3 ? -30 : 34), P.Y(y) + (i === 3 ? -40 : 0), s, "sm", g, i === 3 ? "end" : "start"); return g; });
+const D = G(), top0 = 170, bot0 = 930; ln(`M560 ${top0}V${bot0}`, INK, 6, D); const Yl = (v) => bot0 - (v / 12) * (bot0 - top0); [0, 2, 4, 6, 8, 10, 12].forEach((v) => { ln(`M540 ${Yl(v)}H580`, INK, 5, D); T(520, Yl(v) + 16, String(v), "sm q", D, "end"); }); const nk = G(D); T(610, Yl(10.8) + 16, "knows nothing: 10.8", "red sm", nk, "start"); dot(560, Yl(10.8), 20, RED, nk); const dn = arr(GOLD, D, 26), dl = T(730, 700, "learning", "shade", D, "start"), lt = T(300, 560, "loss", "lg", D, "end");
+const H = G(), hb = bubble(150, 230, 820, 220, H, "l"); para(560, 330, ["The Moon is made", "of green cheese."], "bare", H, "middle", 76); const hr = put(bot(H), 230, 660, 1.1), lk = T(700, 640, "a well-known phrase: easy to guess", "sm", H), nt = T(690, 740, "but not true", "red lg", H);
+const Q = G(), qb = hbars([["10%", 2.3], ["1%", 4.6]], Q, { y: 380, dy: 260, h: 130, s: 125, first: BLUE, fill: RED, say: (v) => v.toFixed(1) }); T(300, 200, "chance given to the right word", "sm q", Q, "start"); qb.b.forEach((q) => op(q, 1));
+lesson((t) => {
+  op(A, show(0.1, "edge-0.3")); b1.setAttribute("opacity", 0); rw.all.forEach((e, i) => op(e, go(1 + i * 0.25, 0.3))); const f = go("show:show-0.1", 0.5); put(cover, hole.X, hole.Y - 130 * f, 1, 8 * f); op(cover, go("hide:hide-0.1", 0.3)); op(hole.say, 1 - show("hide:hide-0.1", "show:show-0.1", 0.3)); op(cover.say, 1 - 0.0 * f); ch.b.forEach((q, i) => { const k = go(aft("hide:gives", i * 0.15), 0.6); ch.to(i, q.v * k, k); });
+  op(B, show("edge-0.1", "curve-0.3")); let boo = 0; sb.b.forEach((q, i) => { const k = go(["edge:small-0.2", "mat:bigger-0.2", "tue:huge-0.2"][i], 0.8); sb.to(i, q.v * k, k); op(pc[i], go(names[i] === "edge" ? "edge" : i === 1 ? "mat" : "tue:tuesday-0.2")); boo = Math.max(boo, k * [0.2, 0.45, 1][i]); }); put(b2, 900, 250, 0.9 + 0.2 * boo * (1 + 0.1 * Math.sin(t * 20) * boo)); op(oh, boo); op(mask, Math.min(1, boo * 8)); set(oh, { ry: 4 + 16 * boo }); b2.look(-0.6, 0.6, t);
+  op(C1, show("curve-0.1", "loss-0.3")); const u = line("curve", 4), xs = []; for (let i = 0; i <= 160; i++) { const y = (13.4 * i) / 160 * u; xs.push(`${P.X(Math.exp(-y)).toFixed(1)} ${P.Y(y).toFixed(1)}`); } set(cur, { d: "M" + xs.join("L") }); pt.forEach((g, i) => op(g, i === 3 ? go("curve:sure-0.2") : go(aft("curve:smaller", i * 0.4))));
+  const last = t > at("end-0.3"); op(D, last ? go("end-0.2") : show("loss-0.1", "honest-0.3")); op(nk, last ? 1 : go("low:ten-0.3")); const g1 = last ? 1 : go("low:pushing-0.6", 1.4); dn.to(560 + 90, Yl(10.2), 650, mix(Yl(10.1), Yl(3), g1)); op(dn, g1); op(dl, g1);
+  op(H, show("honest-0.1", "quiz-0.4")); hr.look && hr.look(0.6, -0.8, t); op(lk, go("honest:guessing-0.2")); op(nt, go("honest:true-0.4"));
+  op(Q, show("quiz-0.1", "end-0.4")); qb.b.forEach((q, i) => { const k = go("answer", 0.8); set(q.r, { width: 125 * q.v * k }); set(q.n, { x: 350 + 125 * q.v * k, text: q.v.toFixed(1), o: k }); });
+});
+</script>
+</body>
+</html>

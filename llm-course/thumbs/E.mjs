@@ -1,0 +1,10 @@
+// Thumbnails of module E. Picture area: x 640 to 1240, y 40 to 680.
+import { bot, tile } from "./kit.mjs";
+const C = "#f4efe4";
+export default ({ RED, BLUE, GOLD, INK, arrow, text, cat, man }) => ({
+  "E1-tokens": ["How many<br>R’s?", tile(700, 90, 130, 150, "st", RED, C, 90) + tile(835, 90, 170, 150, "raw", BLUE, C, 90) + tile(1020, 90, 210, 150, "berry", INK, C, 84) + text(765, 320, "302", RED, 64) + text(920, 320, "1618", BLUE, 64) + text(1125, 320, "19772", INK, 64) + bot(950, 540, 1.1)],
+  "E2-how-the-pieces-are-chosen": ["Who cuts<br>the words?", [["r", 700], ["a", 830], ["i", 960], ["n", 1090]].map(([c, x], i) => tile(x, 110, 118, 150, c, i > 1 ? RED : INK, C, 100)).join("") + `<rect x="948" y="98" width="272" height="174" rx="26" fill="none" stroke="${GOLD}" stroke-width="14"/>` + text(955, 380, "16 times", RED, 80) + tile(720, 450, 470, 160, "rain", RED, C, 120)],
+  "E3-why-urdu-can-cost-more": ["Why does<br>Urdu cost<br>more?", text(790, 90, "English", BLUE, 60) + text(1080, 90, "Urdu", RED, 60) + Array.from({ length: 4 }, (_, i) => `<rect x="${705 + (i % 2) * 90}" y="${130 + Math.floor(i / 2) * 90}" width="78" height="78" rx="12" fill="${BLUE}"/>`).join("") + Array.from({ length: 22 }, (_, i) => `<rect x="${945 + (i % 3) * 90}" y="${130 + Math.floor(i / 3) * 68}" width="78" height="58" rx="12" fill="${RED}"/>`).join("")],
+  "E4-embeddings": ["Where does<br>“cat” live?", `<g stroke="#d9d1c0" stroke-width="16"><path d="M660 200H1240M660 380H1240M660 560H1240M760 50V680M950 50V680M1140 50V680"/></g>` + cat(850, 290, 1.1, "#d9822b") + tile(980, 230, 150, 80, "dog", RED) + tile(960, 330, 200, 80, "rabbit", RED) + tile(700, 480, 130, 80, "tea", BLUE) + tile(700, 580, 190, 80, "coffee", BLUE) + tile(985, 500, 240, 80, "Monday", "#3f7d4e") + tile(1010, 80, 150, 80, "king", INK)],
+  "E5-word-order": ["Who bit<br>whom?", tile(680, 100, 170, 110, "dog", RED, C, 76) + tile(865, 100, 150, 110, "bit", INK, C, 76) + tile(1030, 100, 190, 110, "man", BLUE, C, 76) + tile(680, 270, 190, 110, "man", BLUE, C, 76) + tile(885, 270, 150, 110, "bit", INK, C, 76) + tile(1050, 270, 170, 110, "dog", RED, C, 76) + bot(950, 550, 1)],
+});
