@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>24.5 Covering numbers and margin bounds</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="89.24" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="cover-0.3">24.5</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="cover-0.3">Covering numbers and margin bounds</div>
+    <div class="say" style="top: 330px;" data-in="cover" data-out="count-0.3">cover them all with balls of radius <span class='shade'>ε</span></div>
+    <div class="mid q" style="top: 330px;" data-in="count" data-out="marg-0.3">covering number, at most</div>
+    <div class="eq" style="top: 400px;" data-in="count" data-out="logs-0.3"><span class='red'><span id='cn'></span></span> balls</div>
+    <div class="mid" style="top: 540px;" data-in="half:four-0.4" data-out="logs-0.3">half the radius,<br>4 times the balls</div>
+    <div class="mid q" style="top: 700px;" data-in="half:dimensions#2-0.4" data-out="logs-0.3">in <i>d</i> dimensions: 2<sup><i>d</i></sup> times</div>
+    <div class="say" style="top: 400px;" data-in="logs" data-out="marg-0.3">only its log matters</div>
+    <div class="say" style="top: 330px;" data-in="marg" data-out="nudge-0.3">the margin: room around the line</div>
+    <div class="say" style="top: 330px;" data-in="nudge" data-out="bound-0.3">nudge the line,<br>no label changes</div>
+    <div class="say" style="top: 540px;" data-in="nudge:coarse-0.4" data-out="bound-0.3"><span class='shade'>a coarse cover will do</span></div>
+    <div class="mid q" style="top: 330px;" data-in="bound" data-out="ml-0.3">the gap is about</div>
+    <div class="eq" style="top: 410px;" data-in="bound:radius-0.3" data-out="ml-0.3"><span class='op'><span style='border-bottom:5px solid;padding:0 14px'><span class='blue'>R</span></span><span><span class='shade'>γ</span> √<i>n</i></span></span></div>
+    <div class="mid" style="top: 690px;" data-in="bound:margin" data-out="ml-0.3"><span class='blue'>R</span>: size of the data<br><span class='shade'>γ</span>: the margin</div>
+    <div class="say" style="top: 330px;" data-in="ml" data-out="quiz-0.4">huge, but small weights:<br>still simple</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">twice the margin</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='shade'>half</span> the bound</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Leave room around the line</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 24.6 Algorithmic stability</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="87.74" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595", GREY = "#8b8a86", WHITE = "#fffdf7", SAND = "#e9e2d2";
+const mid = (x, y, text, cls = "", parent = "art") => add("text", { x, y, text, class: cls, "text-anchor": "middle" }, parent), sum = (a) => a.reduce((s, v) => s + v, 0), seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+// Random numbers that are the same every time.
+const uni = (i, s = 0) => { let h = (i * 374761393 + s * 668265263 + 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 15), 2246822519); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const nrm = (i, s = 0) => Math.sqrt(-2 * Math.log(uni(i, s) + 1e-12)) * Math.cos(6.283185307 * uni(i, s + 7919)), bell = (x, m = 0, s = 1) => Math.exp(-((x - m) ** 2) / 2 / s / s);
+const area = (P, f, a, b, n = 160) => { let d = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(b)} ${P.Y(0)}Z`; };
+const col = (a, b, s) => { const h = (c, i) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16); return `rgb(${[0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * clamp(s))).join(",")})`; };
+let count = 0;
+const clip = (parent, [x, y, w, h]) => { const id = "clip" + count++; add("rect", { x, y, width: w, height: h }, add("clipPath", { id }, parent)); return add("g", { "clip-path": `url(#${id})` }, parent); };
+const curve = (parent, stroke, w = 12, more = {}) => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, parent), dash = { "stroke-dasharray": "16 13" };
+const dot = (parent, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, parent), box = (parent, x, y, w, h, fill, rx = 10, more = {}) => add("rect", { x, y, width: w, height: h, fill, rx, ...more }, parent);
+const pathOf = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+// Bars for a signal that starts at 1 on the right and is multiplied by f at every layer on its way to the left.
+const chain = (parent, n, fill = RED, base = 930, top = 780) => { const w = 930 / n, bs = seq(n, (i) => { box(parent, 95 + i * w + 4, base, w - 8, 34, SAND, 6); return box(parent, 95 + i * w + 4, base, w - 8, 0, fill, 4); }); return (f, upto = n) => { const mx = Math.max(1.6, f ** n); bs.forEach((e, i) => { const k = n - i, h = Math.max(2, (top * f ** k) / mx); set(e, { y: base - 8 - h, height: h, o: clamp(upto - k + 1) }); }); }; };
+// Layers of units with lines between them.
+const net = (parent, sizes, [x, y, w, h], rad = 30, fill = BLUE) => { const at2 = sizes.map((n, l) => seq(n, (i) => [x + (w * l) / (sizes.length - 1), y + (h * (i + 0.5)) / n])), lines = sizes.slice(1).map((n, l) => seq(sizes[l], (i) => seq(n, (j) => add("line", { x1: at2[l][i][0], y1: at2[l][i][1], x2: at2[l + 1][j][0], y2: at2[l + 1][j][1], stroke: GREY, "stroke-width": 4 }, parent)))), units = at2.map((a) => a.map(([p, q]) => dot(parent, p, q, rad, fill))); return { at2, lines, units }; };
+
+const A = add("g", {}), P = plane({ x: [0, 10], y: [0, 10], step: [2, 2], parent: A }), ac = clip(A, [95, 75, 930, 930]), R1 = seq(9, (i) => [5.6 + 3.8 * uni(i, 21), 5.8 + 3.6 * uni(i, 22)]), B1 = seq(9, (i) => [0.6 + 3.6 * uni(i, 23), 0.6 + 3.4 * uni(i, 24)]), al = seq(30, (i) => { const q = 0.55 * nrm(i, 25), s = -1.05 + 0.28 * nrm(i, 26); return curve(ac, i ? GREY : INK, i ? 5 : 12, { d: `M${P.X(-5)} ${P.Y(5 + (q * (i ? 1 : 0)) + (i ? s : -1.05) * -10)}L${P.X(15)} ${P.Y(5 + (q * (i ? 1 : 0)) + (i ? s : -1.05) * 10)}` }); }); R1.forEach((p) => dot(A, P.X(p[0]), P.Y(p[1]), 22, RED)); B1.forEach((p) => dot(A, P.X(p[0]), P.Y(p[1]), 22, BLUE));
+const B = add("g", {}), bx = [180, 160, 760, 760]; box(B, ...bx, WHITE, 8, { stroke: INK, "stroke-width": 7 }); mid(560, 95, "every point is a model", "q", B); const mods = seq(150, (i) => dot(B, 200 + 720 * uni(i, 27), 180 + 720 * uni(i, 28), 8, INK)), disks = [4, 8].map((n) => { const o = add("g", {}, B), s = 760 / n; return { o, c: seq(n * n, (i) => add("circle", { cx: 180 + s * ((i % n) + 0.5), cy: 160 + s * (Math.floor(i / n) + 0.5), r: s * 0.7072, fill: GOLD, "fill-opacity": 0.16, stroke: GOLD, "stroke-width": n === 4 ? 6 : 4 }, o)) }; }), rl = curve(B, INK, 9), rt = mid(560, 1040, "", "shade", B);
+const C = add("g", {}), Q2 = plane({ x: [0, 20], y: [0, 60], step: [5, 15], parent: C }), c1 = curve(C, GREY, 12), c2 = curve(C, RED, 14); mid(560, 1055, "dimension d", "sm q", C); const l1 = mid(560, Q2.Y(52), "number of balls", "q", C), l2 = mid(800, Q2.Y(21), "its logarithm", "red", C);
+// Two groups with room between them, and a line that can tilt inside the room.
+const D = add("g", {}), dc = clip(D, [95, 75, 930, 930]), dp = plane({ x: [0, 10], y: [0, 10], step: [2, 2], parent: dc }), U = [Math.SQRT1_2, -Math.SQRT1_2], road = curve(dc, TG, 0, { "stroke-linecap": "butt" }), wob = curve(dc, GREY, 7), dl = curve(dc, INK, 13), grp = seq(16, (i) => { const s = i < 8 ? 1 : -1, a = (uni(i, 166) - 0.5) * 460, b2 = 26 + 215 * uni(i, 1166) ** 1.2; return { s, a, b2: i % 8 === 0 ? 0 : b2, e: dot(D, 0, 0, 22, s > 0 ? RED : BLUE) }; }), ga = add("path", { fill: INK }, D), gt = mid(0, 0, "γ", "lg shade", D), rc = add("circle", { cx: 560, cy: 540, r: 455, fill: "none", stroke: BLUE, "stroke-width": 9, ...dash }, D), ra = curve(D, BLUE, 9), rx = mid(400, 235, "R", "lg blue", D);
+const W = add("g", {}), nets = [[70, 9, RED, "large weights"], [590, 2.5, BLUE, "small weights"]].map(([y, w, c, s], k) => { const o = add("g", {}, W), n = net(o, [5, 8, 8, 5], [230, y, 660, 350], 15, c); n.lines.flat(2).forEach((e) => set(e, { "stroke-width": w * 0.75, stroke: c, "stroke-opacity": 0.6 })); mid(560, y + 420, s, k ? "blue" : "red", o); return o; });
+lesson((t) => {
+  set(A, { o: show(0.1, "cover-0.3") }); al.forEach((e, i) => set(e, { o: i ? 0.8 * go(`near+${(0.8 + i * 0.12).toFixed(2)}`) : 1 }));
+  set(B, { o: show("cover-0.2", "logs-0.3") }); const h = go("half", 1.2); disks[0].c.forEach((e, i) => set(e, { o: go(`cover:put+${(i * 0.12).toFixed(2)}`, 0.4) })); set(disks[0].o, { o: 1 - h }); disks[1].c.forEach((e, i) => set(e, { o: go(`half+${(0.3 + i * 0.025).toFixed(2)}`, 0.4) })); const big = t < at("half+0.4"); $("cn").textContent = big ? 16 : 64; const s = big ? 95 : 47.5; set(rl, { d: `M${180 + s} ${160 + s}l${s} ${-s}`, o: go("cover:radius") }); set(rt, { text: big ? "radius ε" : "radius ½ ε", o: go("cover:radius") });
+  set(C, { o: show("logs-0.2", "marg-0.3") }); set(c1, { d: Q2.path((x) => 2 ** x, 0, 6 * go("logs", 1.4)) }); set(c2, { d: Q2.path((x) => x, 0, 20 * go("logs:logarithm-0.6", 1.8)) }); set(l1, { o: go("logs+0.6") }); set(l2, { o: go("logs:logarithm") });
+  const z = t > at("quiz-0.4"); set(D, { o: show("marg-0.2", "ml-0.3") + go("quiz", 0.4) }); const g0 = z ? 75 + 75 * go("quiz:twice-0.4", 1.4) : 130, ln2 = (e, a, off = 0) => set(e, { d: `M${560 + off * 0.7071 - 900 * Math.cos(a)} ${540 - off * 0.7071 + 900 * Math.sin(a) * -1}L${560 + off * 0.7071 + 900 * Math.cos(a)} ${540 - off * 0.7071 + 900 * Math.sin(a)}` }); grp.forEach(({ s: q, a, b2, e }) => { const v = q * (g0 + b2); set(e, { cx: 560 + 0.7071 * (v + a), cy: 540 + 0.7071 * (-v + a) }); }); ln2(road, Math.PI / 4); set(road, { "stroke-width": 2 * g0, o: go("marg:margin-0.3") || (z ? 1 : 0) }); ln2(dl, Math.PI / 4); const nu = t > at("nudge") && t < at("bound") ? Math.sin((t - at("nudge")) * 2.2) : 0; ln2(wob, Math.PI / 4 + 0.13 * nu, 38 * nu); set(wob, { stroke: INK, "stroke-width": 13 }); set(dl, { o: nu ? 0.25 : 1 }); set(ga, { d: arrow(560, 540, 560 + 0.7071 * (g0 - 22), 540 - 0.7071 * (g0 - 22), 11), o: z ? 1 : go("marg:room-0.2") * (nu ? 0.3 : 1) }); set(gt, { x: 560 + 0.35 * g0 + 62, y: 540 - 0.35 * g0 + 62, o: z ? 1 : go("marg:room-0.2") * (nu ? 0.3 : 1) }); const rr = z ? 0 : go("bound:radius-0.3"); set(rc, { o: rr }); set(ra, { d: "M560 540L238 218", o: rr }); set(rx, { o: rr });
+  set(W, { o: show("ml-0.2", "quiz-0.4") }); set(nets[1], { o: go("ml:huge") });
+});
+</script>
+</body>
+</html>

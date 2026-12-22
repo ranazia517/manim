@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>3.7 Inverse and when it fails</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>.mat { display: inline-grid; gap: 0 0.42em; padding: 0.04em 0.24em; border: solid; border-width: 0 5px; border-radius: 16px; vertical-align: middle; text-align: center; line-height: 1.12; }
+.on2 { color: var(--gold-ink); }</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="85.51" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"><g data-in="code" data-out="quiz-0.4"><rect x="80" y="180" width="985" height="720" rx="18" fill="#fffdf7" stroke="#d9d1c0" stroke-width="4"/><text class="mono " x="135" y="290" xml:space="preserve" data-in="code">A = np.array([[1, 1], [1, 1.1]])</text><text class="mono " x="135" y="365" xml:space="preserve" data-in="code">b = np.array([2, 2.1])</text><text class="mono q" x="135" y="500" xml:space="preserve" data-in="code:computes">np.linalg.inv(A) @ b</text><text class="mono " x="135" y="650" xml:space="preserve" data-in="code:elimination">np.linalg.solve(A, b)</text><text class="mono shade" x="135" y="725" xml:space="preserve" data-in="code:elimination+0.6">[1. 1.]</text></g></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="ident-0.3">3.7</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="ident-0.3">Inverse and when it fails</div>
+    <div class="eq" style="top: 330px; font-size:130px" data-in="ident:undo" data-out="solve-0.3"><i>A</i><sup>−1</sup><i>A</i> = <i>I</i></div>
+    <div class="say" style="top: 520px;" data-in="ident:nothing" data-out="solve-0.3">move, undo, nothing changed</div>
+    <div class="eq" style="top: 310px; font-size:84px" data-in="solve:where" data-out="recipe-0.3"><span class='mat' style='grid-template-columns: repeat(2, auto)'><span class='red'>2</span><span class='blue'>1</span><span class='red'>1</span><span class='blue'>1</span></span> <span class='mat' style='grid-template-columns: repeat(1, auto)'><span class=''>?</span><span class=''>?</span></span> = <span class='mat' style='grid-template-columns: repeat(1, auto)'><span class='shade'>5</span><span class='shade'>3</span></span></div>
+    <div class="eq" style="top: 560px; font-size:84px" data-in="apply:run" data-out="recipe-0.3"><span class='mat' style='grid-template-columns: repeat(2, auto)'><span class='red'>1</span><span class='blue'>−1</span><span class='red'>−1</span><span class='blue'>2</span></span> <span class='mat' style='grid-template-columns: repeat(1, auto)'><span class='shade'>5</span><span class='shade'>3</span></span> = <span class='mat' style='grid-template-columns: repeat(1, auto)'><span class=''>2</span><span class=''>1</span></span></div>
+    <div class="mid q" style="top: 770px;" data-in="apply:run" data-out="recipe-0.3">the inverse</div>
+    <div class="mid" style="top: 300px;" data-in="recipe:swap" data-out="fail-0.3">swap <i>a</i> and <i>d</i></div>
+    <div class="mid" style="top: 385px;" data-in="recipe:sign" data-out="fail-0.3">change the signs of <i>b</i> and <i>c</i></div>
+    <div class="mid" style="top: 470px;" data-in="recipe:divide" data-out="fail-0.3">divide by <i>ad</i> − <i>bc</i></div>
+    <div class="eq" style="top: 610px; font-size:84px" data-in="recipe:divide" data-out="fail-0.3"><span class='op'><span style='border-bottom:5px solid;padding:0 14px'>1</span><span><i>ad</i> − <i>bc</i></span></span> <span class='mat' style='grid-template-columns: repeat(2, auto)'><span class=''><i>d</i></span><span class=''>−<i>b</i></span><span class=''>−<i>c</i></span><span class=''><i>a</i></span></span></div>
+    <div class="eq" style="top: 330px;" data-in="fail:zero" data-out="near-0.3">det = 0</div>
+    <div class="say" style="top: 480px;" data-in="pile:same" data-out="near-0.3">many points, one landing spot</div>
+    <div class="say" style="top: 700px;" data-in="pile:no" data-out="near-0.3">no inverse</div>
+    <div class="eq" style="top: 330px;" data-in="near:risky" data-out="code-0.3"><span class='red'><i>x</i> + <i>y</i> = 2</span></div>
+    <div class="eq" style="top: 440px;" data-in="near:risky" data-out="code-0.3"><span class='blue'><i>x</i> + 1.1<i>y</i> = <span id='rhs'>2.1</span></span></div>
+    <div class="eq" style="top: 620px;" data-in="near:cross" data-out="code-0.3"><span id='sol'>(1, 1)</span></div>
+    <div class="mid q" style="top: 330px;" data-in="code:inverse" data-out="quiz-0.4">inverse: more work, and usually less accurate</div>
+    <div class="say" style="top: 600px;" data-in="code:elimination" data-out="quiz-0.4">solve, don’t invert</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 388px;" data-in="quiz+0.3" data-out="end-0.4"><span class='mat' style='grid-template-columns: repeat(2, auto); font-size: 82px'><span class='red'>2</span><span class='blue'>0</span><span class='red'>0</span><span class='blue'>2</span></span><sup>−1</sup> = ?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer:halves" data-out="end-0.4"><span class='mat' style='grid-template-columns: repeat(2, auto)'><span class='red'>½</span><span class='blue'>0</span><span class='red'>0</span><span class='blue'>½</span></span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">An inverse runs the move backwards</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 3.8 Rank and the four subspaces</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="84.01" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595";
+const I2 = [[1, 0], [0, 1]], rot = (a) => [[Math.cos(a * R), -Math.sin(a * R)], [Math.sin(a * R), Math.cos(a * R)]];
+const mul = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const ap = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+const mix = (A, B, s) => A.map((r, i) => r.map((v, j) => v + (B[i][j] - v) * s));
+// A matrix that goes from one keyframe to the next: [moment, seconds, matrix or function of 0..1].
+const seq = (first, ...keys) => keys.reduce((M, [ref, d, to]) => { const s = go(ref, d); return s <= 0 ? M : typeof to === "function" ? to(s) : mix(M, to, s); }, first);
+let count = 0;
+// A plane with a second grid on top that can be moved.
+const space = (parent = "art", x = [-5, 5], y = [-5, 5], box = [95, 75, 930, 930]) => {
+  const g = add("g", {}, parent), P = plane({ x, y, box, parent: g }), id = "clip" + count++, K = 14;
+  add("rect", { x: box[0], y: box[1], width: box[2], height: box[3] }, add("clipPath", { id }, g));
+  const inside = add("g", { "clip-path": `url(#${id})` }, g), grid = add("path", { fill: "none", stroke: "#7f97b5", "stroke-width": 3 }, inside);
+  const pt = ([a, b]) => `${P.X(a).toFixed(1)} ${P.Y(b).toFixed(1)}`;
+  return {
+    g, P, inside, pt,
+    grid: (M, o = 1) => { let d = ""; for (let k = -K; k <= K; k++) d += `M${pt(ap(M, [k, -K]))}L${pt(ap(M, [k, K]))}M${pt(ap(M, [-K, k]))}L${pt(ap(M, [K, k]))}`; set(grid, { d, o }); },
+    warp: (f, o = 1) => { let d = ""; for (let k = -8; k <= 8; k++) for (const flip of [0, 1]) for (let s = -8; s <= 8; s += 0.25) d += (s === -8 ? "M" : "L") + pt(flip ? f(s, k) : f(k, s)); set(grid, { d, o }); },
+    vec: (fill, w = 14) => { const e = add("path", { fill }, g); return ([a, b], [c, e2] = [0, 0], o = 1) => set(e, { d: arrow(P.X(c), P.Y(e2), P.X(a), P.Y(b), w), o }); },
+    dot: (fill, r = 17) => { const e = add("circle", { fill, r }, g); return ([a, b], o = 1) => set(e, { cx: P.X(a), cy: P.Y(b), o }); },
+    poly: (fill, op = 0.45, stroke = "none") => { const e = add("path", { fill, "fill-opacity": op, stroke, "stroke-width": 5, "stroke-linejoin": "round" }, inside); return (pts, o = 1) => set(e, { d: "M" + pts.map(pt).join("L") + "Z", o }); },
+    seg: (stroke, w = 8, dash) => { const e = add("line", { stroke, "stroke-width": w, "stroke-linecap": "round", ...(dash ? { "stroke-dasharray": dash } : {}) }, inside); return ([a, b], [c, d], o = 1) => set(e, { x1: P.X(a), y1: P.Y(b), x2: P.X(c), y2: P.Y(d), o }); },
+    label: (text, cls = "", anchor = "middle") => { const e = add("text", { text, class: cls, "text-anchor": anchor }, g); return ([a, b], dx = 0, dy = 0, o = 1) => set(e, { x: P.X(a) + dx, y: P.Y(b) + dy, o }); },
+  };
+};
+// A table of square cells.
+const tab = (parent, x, y, w, vals, cls = "lg") => {
+  const g = add("g", {}, parent), s = w + 8;
+  const cells = vals.map((r, i) => r.map((v, j) => ({ v, r: add("rect", { x: x + j * s, y: y + i * s, width: w, height: w, rx: 8, fill: PAPER, stroke: RULE, "stroke-width": 4 }, g), t: add("text", { x: x + j * s + w / 2, y: y + i * s + w / 2 + (cls === "lg" ? 27 : 16), "text-anchor": "middle", class: cls + " bare", text: typeof v === "number" ? fix(v) : v }, g) })));
+  return { g, cells, tint: (f) => cells.forEach((r, i) => r.forEach((c, j) => c.r.setAttribute("fill", f(i, j) || PAPER))), show: (f) => cells.forEach((r, i) => r.forEach((c, j) => set(c.t, { o: f(i, j) }))) };
+};
+const F = [[0.4, 0.3], [0.8, 0.3], [0.8, 1], [1.3, 1], [1.3, 1.35], [0.8, 1.35], [0.8, 1.75], [1.5, 1.75], [1.5, 2.1], [0.4, 2.1]], UNIT = [[0, 0], [1, 0], [1, 1], [0, 1]];
+
+const A = [[2, 1], [1, 1]], S = space("art", [-6, 6], [-6, 6]), face = S.poly(GOLD, 0.55), red = S.vec(RED), blue = S.vec(BLUE), start = S.dot(INK, 12), dot = S.dot(GOLD, 22), piles = [RED, BLUE, INK].map((c) => S.dot(c, 22)), mark = S.label("?", "xl shade");
+const N = space("art", [-1, 3], [-1, 3]), l2 = N.seg(BLUE, 10), l1 = N.seg(RED, 10), ghost = N.dot("#c9c0ae", 20), hit = N.dot(GOLD, 24), gl = [N.label("(1, 1)", "", "start"), N.label("(0, 2)", "shade", "start")]; N.grid(I2, 0);
+for (const v of [1, 2]) { N.label(v, "sm q")([v, 0], 0, 56); N.label(v, "sm q", "end")([0, v], -22, 15); }
+// The recipe, on tiles that move.
+const Rg = add("g", {}), w = 230, X = [310, 554], Y = [270, 514], tile = (v, col) => { const g = add("g", {}, Rg); add("rect", { x: 0, y: 0, width: w, height: w, rx: 10, fill: col, stroke: RULE, "stroke-width": 4 }, g); return [g, add("text", { x: w / 2, y: w / 2 + 42, "text-anchor": "middle", class: "xl bare", text: v }, g)]; };
+const [b, bt] = tile("1", TB), [c, ct] = tile("1", TB), [a] = tile("2", TR), [d] = tile("1", TR), div = add("text", { x: 552, y: 850, "text-anchor": "middle", class: "lg shade", text: "÷ (2 × 1 − 1 × 1)  =  ÷ 1" }, Rg);
+const names = add("g", {}, Rg); [["a", 280, 400, "end"], ["b", 812, 400, "start"], ["c", 280, 644, "end"], ["d", 812, 644, "start"]].forEach(([n, x, y, an]) => add("text", { x, y, "text-anchor": an, "font-style": "italic", class: "q", text: n }, names));
+lesson((t) => {
+  const flat = [[2, 1], [1, 0.5]], q = t > at("quiz-0.5");
+  const M = q ? seq([[2, 0], [0, 2]], ["answer:halves", 1.5, I2]) : seq(I2, ["move:moves", 1.4, A], ["undo:undoes", 1.4, I2], ["ident:move", 1, A], ["ident:undo", 1, I2], ["solve:landed-0.4", 1.4, A], ["apply:backwards-0.3", 1.8, I2], ["fail-0.5", 0.3, I2], ["fail:squashed", 1.6, flat]);
+  set(S.g, { o: show(-2, "recipe-0.4") + show("fail-0.2", "near-0.4") + go("quiz-0.4", 0.4) }); S.grid(M);
+  const pl = show("pile-0.1", "near-0.3"); face(F.map((p) => ap(M, p)), t > at("solve-0.3") && t < at("fail-0.3") ? 1 - go("solve-0.3") : t > at("fail-0.4") && !q ? 1 - go("pile-0.3") : 1); red(ap(M, [1, 0])); blue(ap(M, [0, 1]));
+  dot(ap(t < at("apply") ? A : M, [2, 1]), show("solve:five-0.2", "recipe-0.4"));
+  // The points spread out along the line they came from, then collapse again.
+  const back = go("pile:back", 1.2), U = t > at("pile:land-0.6") ? mix(mix(I2, flat, go("pile:land-0.2", 1.2)), I2, 0) : I2;
+  [[0, 2], [1, 0], [-1, 4]].forEach((p, i) => piles[i](ap(U, p), pl * (t > at("pile:back") ? 1 - 0 * back : 1))); if (pl > 0 && t > at("pile-0.4") && t < at("pile:land-0.2")) S.grid(mix(flat, I2, go("pile-0.4", 0.5))); else if (pl > 0) S.grid(U);
+  if (pl > 0) { red(ap(U, [1, 0]), [0, 0], 0); blue(ap(U, [0, 1]), [0, 0], 0); } mark([2, 1], 20, -40, show("pile:which", "near-0.3"));
+  start([0, 0], 0);
+  set(N.g, { o: show("near", "code-0.4") }); const e = go("jump:tenth", 1.2), rhs = 2.1 + 0.1 * e, y = (rhs - 2) / 0.1, x = 2 - y;
+  l1([-4, 6], [6, -4], go("near:risky")); l2([-4, (rhs + 4) / 1.1], [6, (rhs - 6) / 1.1], go("near:risky+0.3")); ghost([1, 1], go("jump:tenth")); hit([x, y], go("near:cross")); gl[0]([1, 1], 34, -14, go("near:one")); gl[1]([0, 2], 40, -30, go("jump:zero"));
+  $("rhs").textContent = fix(rhs, 1); $("sol").textContent = e < 0.05 ? "(1, 1)" : `(${fix(x, 1).replace(".0", "")}, ${fix(y, 1).replace(".0", "")})`; $("sol").style.color = e < 0.05 ? INK : "#805600";
+  set(Rg, { o: show("recipe", "fail-0.4") }); const s = go("recipe:swap", 1.4), arc = 90 * Math.sin(Math.PI * s), mv = (g, x, y) => g.setAttribute("transform", `translate(${x} ${y})`);
+  mv(a, X[0] + 244 * s + arc, Y[0] + 244 * s - arc); mv(d, X[1] - 244 * s - arc, Y[1] - 244 * s + arc); mv(b, X[1], Y[0]); mv(c, X[0], Y[1]); set(names, { o: 1 - go("recipe:swap", 0.3) });
+  bt.textContent = ct.textContent = t > at("recipe:sign") ? "−1" : "1"; set(div, { o: go("recipe:divide") });
+});
+</script>
+</body>
+</html>

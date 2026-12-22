@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>3.11 Least squares</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>.mat { display: inline-grid; gap: 0 0.42em; padding: 0.04em 0.24em; border: solid; border-width: 0 5px; border-radius: 16px; vertical-align: middle; text-align: center; line-height: 1.12; }
+.on2 { color: var(--gold-ink); }</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="88.12" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="line:start-0.6">3.11</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="line:start-0.6">Least squares</div>
+    <div class="eq" style="top: 320px; font-size:80px" data-in="line:start" data-out="best-0.3">start = 1</div>
+    <div class="eq" style="top: 415px; font-size:80px" data-in="line:slope" data-out="best-0.3">start + slope = 1</div>
+    <div class="eq" style="top: 510px; font-size:80px" data-in="line:slope+0.6" data-out="best-0.3">start + 2 slope = 4</div>
+    <div class="say" style="top: 660px;" data-in="line:three#2" data-out="best-0.3">no exact answer</div>
+    <div class="say" style="top: 330px;" data-in="best:square" data-out="space:three-0.4">add up the squares</div>
+    <div class="big" style="top: 430px;" data-in="best:add" data-out="space:three-0.4"><span class='shade' id='sum'>0</span></div>
+    <div class="eq" style="top: 330px;" data-in="space:arrow" data-out="normal-0.3"><i>b</i> = (1, 1, 4)</div>
+    <div class="mid" style="top: 470px;" data-in="plane:line" data-out="normal-0.3">the plane: heights any straight line can give</div>
+    <div class="mid" style="top: 650px;" data-in="drop:closest" data-out="normal-0.3"><span class='shade'><i>p</i></span>: the closest one</div>
+    <div class="mid" style="top: 735px;" data-in="right:right" data-out="normal-0.3"><span class='blue'>the miss</span>: at a right angle</div>
+    <div class="mid q" style="top: 225px;" data-in="normal:normal" data-out="ml-0.3">the normal equations</div>
+    <div class="mid" style="top: 720px; white-space:nowrap;font-size:54px" data-in="normal:transpose" data-out="solve-0.3"><i>A</i> = <span class='mat' style='grid-template-columns: repeat(2, auto)'><span class=''>1</span><span class=''>0</span><span class=''>1</span><span class=''>1</span><span class=''>1</span><span class=''>2</span></span> &nbsp; <i>x</i> = (start, slope)</div>
+    <div class="eq" style="top: 300px; font-size:112px" data-in="normal:transpose" data-out="ml-0.3"><i>A</i><sup>T</sup><i>A x</i> = <i>A</i><sup>T</sup><i>b</i></div>
+    <div class="eq" style="top: 480px; font-size:84px" data-in="normal:equals" data-out="ml-0.3"><span class='mat' style='grid-template-columns: repeat(2, auto)'><span class=''>3</span><span class=''>3</span><span class=''>3</span><span class=''>5</span></span> <i>x</i> = <span class='mat' style='grid-template-columns: repeat(1, auto)'><span class=''>6</span><span class=''>9</span></span></div>
+    <div class="eq" style="top: 720px;" data-in="solve:half" data-out="ml-0.3">start = <span class='shade'>½</span></div>
+    <div class="eq" style="top: 825px;" data-in="solve:one" data-out="ml-0.3">slope = <span class='shade'>1½</span></div>
+    <div class="say" style="top: 330px;" data-in="ml:linear" data-out="quiz-0.4">linear regression</div>
+    <div class="mid q" style="top: 450px;" data-in="ml:oldest" data-out="quiz-0.4">the same idea, with as many points as you like</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">2, 3, 7 → ?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="big" style="top: 620px;" data-in="answer:four" data-out="end-0.4">4</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">When nothing fits exactly, take the closest</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 3.12 Tensors, broadcasting and einsum</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="86.62" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595";
+const I2 = [[1, 0], [0, 1]], rot = (a) => [[Math.cos(a * R), -Math.sin(a * R)], [Math.sin(a * R), Math.cos(a * R)]];
+const mul = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const ap = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+const mix = (A, B, s) => A.map((r, i) => r.map((v, j) => v + (B[i][j] - v) * s));
+// A matrix that goes from one keyframe to the next: [moment, seconds, matrix or function of 0..1].
+const seq = (first, ...keys) => keys.reduce((M, [ref, d, to]) => { const s = go(ref, d); return s <= 0 ? M : typeof to === "function" ? to(s) : mix(M, to, s); }, first);
+let count = 0;
+// A plane with a second grid on top that can be moved.
+const space = (parent = "art", x = [-5, 5], y = [-5, 5], box = [95, 75, 930, 930]) => {
+  const g = add("g", {}, parent), P = plane({ x, y, box, parent: g }), id = "clip" + count++, K = 14;
+  add("rect", { x: box[0], y: box[1], width: box[2], height: box[3] }, add("clipPath", { id }, g));
+  const inside = add("g", { "clip-path": `url(#${id})` }, g), grid = add("path", { fill: "none", stroke: "#7f97b5", "stroke-width": 3 }, inside);
+  const pt = ([a, b]) => `${P.X(a).toFixed(1)} ${P.Y(b).toFixed(1)}`;
+  return {
+    g, P, inside, pt,
+    grid: (M, o = 1) => { let d = ""; for (let k = -K; k <= K; k++) d += `M${pt(ap(M, [k, -K]))}L${pt(ap(M, [k, K]))}M${pt(ap(M, [-K, k]))}L${pt(ap(M, [K, k]))}`; set(grid, { d, o }); },
+    warp: (f, o = 1) => { let d = ""; for (let k = -8; k <= 8; k++) for (const flip of [0, 1]) for (let s = -8; s <= 8; s += 0.25) d += (s === -8 ? "M" : "L") + pt(flip ? f(s, k) : f(k, s)); set(grid, { d, o }); },
+    vec: (fill, w = 14) => { const e = add("path", { fill }, g); return ([a, b], [c, e2] = [0, 0], o = 1) => set(e, { d: arrow(P.X(c), P.Y(e2), P.X(a), P.Y(b), w), o }); },
+    dot: (fill, r = 17) => { const e = add("circle", { fill, r }, g); return ([a, b], o = 1) => set(e, { cx: P.X(a), cy: P.Y(b), o }); },
+    poly: (fill, op = 0.45, stroke = "none") => { const e = add("path", { fill, "fill-opacity": op, stroke, "stroke-width": 5, "stroke-linejoin": "round" }, inside); return (pts, o = 1) => set(e, { d: "M" + pts.map(pt).join("L") + "Z", o }); },
+    seg: (stroke, w = 8, dash) => { const e = add("line", { stroke, "stroke-width": w, "stroke-linecap": "round", ...(dash ? { "stroke-dasharray": dash } : {}) }, inside); return ([a, b], [c, d], o = 1) => set(e, { x1: P.X(a), y1: P.Y(b), x2: P.X(c), y2: P.Y(d), o }); },
+    label: (text, cls = "", anchor = "middle") => { const e = add("text", { text, class: cls, "text-anchor": anchor }, g); return ([a, b], dx = 0, dy = 0, o = 1) => set(e, { x: P.X(a) + dx, y: P.Y(b) + dy, o }); },
+  };
+};
+// A table of square cells.
+const tab = (parent, x, y, w, vals, cls = "lg") => {
+  const g = add("g", {}, parent), s = w + 8;
+  const cells = vals.map((r, i) => r.map((v, j) => ({ v, r: add("rect", { x: x + j * s, y: y + i * s, width: w, height: w, rx: 8, fill: PAPER, stroke: RULE, "stroke-width": 4 }, g), t: add("text", { x: x + j * s + w / 2, y: y + i * s + w / 2 + (cls === "lg" ? 27 : 16), "text-anchor": "middle", class: cls + " bare", text: typeof v === "number" ? fix(v) : v }, g) })));
+  return { g, cells, tint: (f) => cells.forEach((r, i) => r.forEach((c, j) => c.r.setAttribute("fill", f(i, j) || PAPER))), show: (f) => cells.forEach((r, i) => r.forEach((c, j) => set(c.t, { o: f(i, j) }))) };
+};
+const F = [[0.4, 0.3], [0.8, 0.3], [0.8, 1], [1.3, 1], [1.3, 1.35], [0.8, 1.35], [0.8, 1.75], [1.5, 1.75], [1.5, 2.1], [0.4, 2.1]], UNIT = [[0, 0], [1, 0], [1, 1], [0, 1]];
+
+const G = add("g", {}), P = plane({ x: [-0.5, 2.5], y: [-1, 5], step: [1, 1], parent: G }), U = 155, ys = [1, 1, 4]; [0, 1, 2].forEach((v) => add("text", { x: P.X(v) + (v ? 0 : -34), y: P.Y(0) + 56, "text-anchor": "middle", class: "sm q", text: v }, G)); add("text", { x: 1010, y: P.Y(0) + 115, "text-anchor": "end", class: "q", text: "weeks" }, G); add("text", { x: P.X(0) + 20, y: 122, class: "q", text: "height, cm" }, G);
+const sq = ys.map(() => add("rect", { fill: GOLD, "fill-opacity": 0.4, stroke: GOLD, "stroke-width": 4 }, G)), miss = ys.map(() => add("line", { stroke: BLUE, "stroke-width": 9 }, G)), fit = add("line", { stroke: RED, "stroke-width": 11, "clip-path": "url(#plot)" }, G), dots = ys.map((y, x) => add("circle", { cx: P.X(x), cy: P.Y(y), fill: INK }, G));
+add("rect", { x: 95, y: 75, width: 930, height: 930 }, add("clipPath", { id: "plot" }, G));
+// The three heights as one arrow. Axes: along (1,1,1), along (-1,0,1), and straight up from the plane, so lengths and right angles are true before drawing.
+const D = add("g", {}), pr = ([u, v, n]) => [165 + 145 * u + 72 * v, 800 + 14 * u - 88 * v - 195 * n], ps = (p) => pr(p).map((x) => x.toFixed(1)).join(" "), r3 = Math.sqrt(3), r2 = Math.SQRT2, r6 = Math.sqrt(6), B = [6 / r3, 3 / r2, 3 / r6], p = [6 / r3, 3 / r2, 0], O = pr([0, 0, 0]);
+const floor = add("path", { d: "M" + [[-0.2, -0.6, 0], [4.6, -0.6, 0], [4.6, 2.7, 0], [-0.2, 2.7, 0]].map(ps).join("L") + "Z", fill: "#e6dfcd", stroke: RULE, "stroke-width": 4 }, D), tries = Array.from({ length: 12 }, (_, i) => { const c0 = 0.15 + (i % 4) * 0.33, m = -0.2 + Math.floor(i / 4) * 0.8; return add("circle", { r: 11, fill: "#b9b09c", cx: pr([r3 * (c0 + m), r2 * m, 0])[0], cy: pr([r3 * (c0 + m), r2 * m, 0])[1] }, D); });
+const sha = add("path", { fill: GOLD, d: arrow(...O, ...pr(p), 15) }, D), e = add("line", { x1: pr(B)[0], y1: pr(B)[1], stroke: BLUE, "stroke-width": 11, "stroke-linecap": "round" }, D), arr = add("path", { fill: INK }, D), cor = add("path", { d: "M" + [[p[0], p[1], 0.18], [p[0] - 0.24, p[1] - 0.15, 0.18], [p[0] - 0.24, p[1] - 0.15, 0]].map(ps).join("L"), fill: "none", stroke: INK, "stroke-width": 6 }, D);
+const bl = add("text", { x: pr(B)[0] + 24, y: pr(B)[1] - 10, class: "lg", "font-style": "italic", text: "b" }, D), pl = add("text", { x: pr(p)[0] + 26, y: pr(p)[1] + 40, class: "lg shade", "font-style": "italic", text: "p" }, D);
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, H = add("g", {}), Q = plane({ x: [0, 10], y: [0, 10], step: [2, 2], parent: H }), data = Array.from({ length: 60 }, (_, i) => { const x = 0.4 + (9.2 * (i + rnd())) / 60; return [x, 1.6 + 0.62 * x + (rnd() + rnd() + rnd() - 1.5) * 2.2]; });
+const mx = data.reduce((s, d) => s + d[0], 0) / 60, my = data.reduce((s, d) => s + d[1], 0) / 60, sl = data.reduce((s, [x, y]) => s + (x - mx) * (y - my), 0) / data.reduce((s, [x]) => s + (x - mx) ** 2, 0), many = data.map(([x, y]) => add("circle", { cx: Q.X(x), cy: Q.Y(y), r: 11, fill: INK }, H)), reg = add("line", { x1: Q.X(0), y1: Q.Y(my - sl * mx), stroke: RED, "stroke-width": 11 }, H);
+const N = add("g", {}), X = numline({ x0: 0, x1: 8, parent: N }); [2, 3, 7].forEach((v) => add("circle", { cx: X(v), cy: 540, r: 24, fill: INK }, N)); const av = add("circle", { cx: X(4), cy: 540, r: 26, fill: RED }, N), links = [2, 3, 7].map((v, i) => add("path", { d: `M${X(v)} ${505}V${440 - i * 45}H${X(4)}V505`, fill: "none", stroke: GOLD, "stroke-width": 8 }, N));
+lesson((t) => {
+  set(G, { o: show(-2, "space:three-0.4") + show("solve-0.2", "ml-0.4") });
+  dots.forEach((c, i) => set(c, { r: 20 * go(["plant:one", "plant:one#2", "plant:four"][i], 0.4) }));
+  const m = track(0, ["line", 1.4, 1.5], ["line.end-2.4", 1, 3], ["best-0.4", 1.2, 0.5], ["tilt:tilt", 1.8, 2.6], ["tilt:watch+0.7", 1.8, 1.5]), c0 = t < at("best-0.4") ? 1 : 2 - m + 0, c = track(1, ["best-0.4", 1.2, 1.5], ["tilt:tilt", 1.8, -0.6], ["tilt:watch+0.7", 1.8, 0.5]), f = (x) => c + m * x, g = go("line", 0.8);
+  set(fit, { x1: P.X(-0.4), y1: P.Y(f(-0.4)), x2: P.X(-0.4 + 2.8 * g), y2: P.Y(f(-0.4 + 2.8 * g)), o: g > 0.01 ? 1 : 0 }); let s = 0;
+  const so = go("best:square"); ys.forEach((y, x) => { const r = f(x) - y, w = Math.abs(r) * U; s += r * r; set(sq[x], { x: x === 2 ? P.X(x) - w : P.X(x), y: P.Y(Math.max(y, f(x))), width: w, height: w, o: so }); set(miss[x], { x1: P.X(x), x2: P.X(x), y1: P.Y(y), y2: P.Y(f(x)), o: go("best:square-0.3") }); });
+  $("sum").textContent = fix(s, 1);
+  set(D, { o: show("space:three-0.1", "solve-0.4") }); const ga = go("space:heights", 1.2), tb = pr(B); set(arr, { d: arrow(O[0], O[1], O[0] + (tb[0] - O[0]) * ga, O[1] + (tb[1] - O[1]) * ga, 15), o: ga > 0.02 ? 1 : 0 }); set(bl, { o: go("space:heights+1") });
+  set(floor, { o: go("plane:flat") }); tries.forEach((q, i) => set(q, { o: go(`plane:line+${(i * 0.13).toFixed(2)}`, 0.3) * (1 - 0.7 * go("drop:closest")) }));
+  const dr = go("drop:straight", 1.1), q = pr([p[0], p[1], B[2] * (1 - dr)]); set(e, { x2: q[0], y2: q[1], o: go("drop:straight", 0.1) }); set(sha, { o: go("drop:shadow") }); set(pl, { o: go("drop:shadow") }); set(cor, { o: go("right:right") });
+  set(H, { o: show("ml", "quiz-0.4") }); many.forEach((q2, i) => set(q2, { o: go(`ml+${(i * 0.02).toFixed(2)}`, 0.2) })); const gr = go("ml:linear", 1.6); set(reg, { x2: Q.X(10 * gr), y2: Q.Y(my + sl * (10 * gr - mx)), o: gr > 0.01 ? 1 : 0 });
+  set(N, { o: go("quiz", 0.4) }); set(av, { o: go("answer:average") }); links.forEach((l) => set(l, { o: go("answer:average+0.3") }));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>14.7 Random features and Nyström</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="85.6" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="huge-0.3">14.7</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="huge-0.3">Random features and Nyström</div>
+    <div class="mid q" style="top: 330px;" data-in="huge:hundred" data-out="idea-0.3">100,000 points</div>
+    <div class="eq" style="top: 400px;" data-in="huge:ten" data-out="idea-0.3">10<sup>10</sup> numbers</div>
+    <div class="eq" style="top: 530px;" data-in="huge:eighty" data-out="idea-0.3"><span class='red'>80 GB</span></div>
+    <div class="say" style="top: 330px;" data-in="idea:bell" data-out="feat-0.3"><span class='red'>the bell kernel</span></div>
+    <div class="eq" style="top: 480px;" data-in="wave:wave" data-out="feat-0.3"><span id='nw' class='blue'></span></div>
+    <div class="say" style="top: 330px;" data-in="feat" data-out="fast-0.3">one number for each wave</div>
+    <div class="say" style="top: 560px;" data-in="feat:dot" data-out="fast-0.3">list · list ≈ kernel</div>
+    <div class="say" style="top: 330px;" data-in="fast:plain" data-out="err-0.3">a plain linear model, no giant table</div>
+    <div class="say" style="top: 330px;" data-in="err" data-out="nys-0.3">4 times the waves:<br>half the error</div>
+    <div class="say" style="top: 330px;" data-in="nys" data-out="quiz-0.4"><span class='red'>landmarks</span></div>
+    <div class="say" style="top: 430px;" data-in="nys:compare" data-out="thin-0.3">compare with these only</div>
+    <div class="say" style="top: 430px;" data-in="thin" data-out="thin:rebuild-0.5">one thin strip of the table</div>
+    <div class="say" style="top: 430px;" data-in="thin:rebuild-0.3" data-out="quiz-0.4">rebuild the rest from the strip</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">From 100 waves<br>to 400</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer:halves" data-out="end-0.4">error ÷ 2</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">A few waves, or a few points, will do</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 14.8 Comparing distributions</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="84.10" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595", GREY = "#8b8a86", WHITE = "#fffdf7";
+const mid = (x, y, text, cls = "", parent = "art") => add("text", { x, y, text, class: cls, "text-anchor": "middle" }, parent), sum = (a) => a.reduce((s, v) => s + v, 0);
+const k0 = (a, b, s = 1) => Math.exp(-((a - b) ** 2) / 2 / s / s);
+// Solves A x = b by elimination.
+const solve = (A, b) => { const n = b.length, M = A.map((r, i) => [...r, b[i]]); for (let i = 0; i < n; i++) { let p = i; for (let j = i + 1; j < n; j++) if (Math.abs(M[j][i]) > Math.abs(M[p][i])) p = j; [M[i], M[p]] = [M[p], M[i]]; for (let j = i + 1; j < n; j++) { const f = M[j][i] / M[i][i]; for (let c = i; c <= n; c++) M[j][c] -= f * M[i][c]; } } const x = Array(n).fill(0); for (let i = n - 1; i >= 0; i--) x[i] = (M[i][n] - sum(x.map((v, j) => (j > i ? v * M[i][j] : 0)))) / M[i][i]; return x; };
+// Random numbers that are the same every time.
+const uni = (i, s = 0) => { let h = (i * 374761393 + s * 668265263 + 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 15), 2246822519); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const nrm = (i, s = 0) => Math.sqrt(-2 * Math.log(uni(i, s) + 1e-12)) * Math.cos(6.283185307 * uni(i, s + 7919));
+const area = (P, f, a, b, n = 160) => { let d = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(b)} ${P.Y(0)}Z`; };
+const col = (a, b, s) => { const h = (c, i) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16); return `rgb(${[0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * clamp(s))).join(",")})`; };
+// A table drawn as shades: 0 is paper, 1 is full colour.
+const heat = (parent, x, y, w, vals, c = RED) => { const g = add("g", {}, parent), m = vals[0].length, s = w / m; const cells = vals.map((r, i) => r.map((v, j) => add("rect", { x: (x + j * s).toFixed(2), y: (y + i * s).toFixed(2), width: (s - (m > 12 ? 1 : 6)).toFixed(2), height: (s - (m > 12 ? 1 : 6)).toFixed(2), fill: col("#e9e2d2", c, v) }, g))); return { g, cells, s }; };
+let count = 0;
+const clip = (parent, [x, y, w, h]) => { const id = "clip" + count++; add("rect", { x, y, width: w, height: h }, add("clipPath", { id }, parent)); return add("g", { "clip-path": `url(#${id})` }, parent); };
+const REDS = [[4, 4], [3.2, 5.4], [5, 6], [6, 4.5], [5, 4.8], [6.2, 6.3]], BLUES = [[2, 2], [1, 2.4], [2.4, 0.8], [0.8, 1], [0.6, 2.9], [2.9, 0.5]];
+// Two groups of points and a road between them: w·x + c is 0 in the middle and ±1 at the edges.
+const field = (parent) => {
+  const g = add("g", {}, parent), P = plane({ x: [0, 8], y: [0, 8], parent: g }), U = 930 / 8, inn = clip(g, [95, 75, 930, 930]), rd = add("line", { stroke: TG, "stroke-opacity": 0.8 }, inn), e1 = add("line", { stroke: RED, "stroke-width": 5, "stroke-dasharray": "18 14" }, inn), e2 = add("line", { stroke: BLUE, "stroke-width": 5, "stroke-dasharray": "18 14" }, inn), md = add("line", { stroke: INK, "stroke-width": 9 }, inn);
+  const pts = [...REDS.map((p) => [p, RED]), ...BLUES.map((p) => [p, BLUE])].map(([[x, y], fill]) => ({ x, y, fill, e: add("circle", { cx: P.X(x), cy: P.Y(y), r: 21, fill }, g) }));
+  const ln = (e, w, c, o) => { const n = Math.hypot(...w), px = (-c * w[0]) / n / n, py = (-c * w[1]) / n / n, dx = (-w[1] / n) * 14, dy = (w[0] / n) * 14; set(e, { x1: P.X(px - dx), y1: P.Y(py - dy), x2: P.X(px + dx), y2: P.Y(py + dy), o }); };
+  return { g, P, U, inn, pts, ln, road: (w, c, o = 1, line = 1) => { ln(rd, w, c, o); set(rd, { "stroke-width": (2 / Math.hypot(...w)) * U }); ln(e1, w, c - 1, o); ln(e2, w, c + 1, o); ln(md, w, c, line); } };
+};
+
+const T0 = add("g", {}), bigs = [4, 8, 16, 32].map((n) => { const g = add("g", {}, T0), s = 760 / n; let a = "", b = ""; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const q = `M${(180 + j * s).toFixed(1)} ${(160 + i * s).toFixed(1)}h${(s * 0.9).toFixed(1)}v${(s * 0.9).toFixed(1)}h${(-s * 0.9).toFixed(1)}Z`; if (i === j) a += q; else b += q; } add("path", { d: b, fill: TR }, g); add("path", { d: a, fill: RED }, g); return g; });
+const A = add("g", {}), P = plane({ x: [-6, 6], y: [-1.15, 1.15], step: [1, 0.5], parent: A }), ws = Array.from({ length: 200 }, (_, i) => nrm(i, 900)), avg = (n, o = 0) => (x) => sum(ws.slice(o, o + n).map((w) => Math.cos(w * x))) / n; add("path", { d: P.path((x) => k0(x, 0), -6, 6), fill: "none", stroke: TR, "stroke-width": 22 }, A);
+const one = [0, 1, 2, 3, 4].reduce((a, i) => (Math.abs(Math.abs(ws[i]) - 1.5) < Math.abs(Math.abs(ws[a]) - 1.5) ? i : a), 0), sets = [[1, one], [5, 0], [200, 0]].map(([n, o]) => add("path", { d: P.path(avg(n, o), -6, 6, 400), fill: "none", stroke: BLUE, "stroke-width": 11 }, A)), solo = [0, 1, 2, 3, 4].map((o) => add("path", { d: P.path(avg(1, o), -6, 6, 400), fill: "none", stroke: GREY, "stroke-width": 4 }, A));
+const F = add("g", {}), lst = [["x", RED, 0.4, 300], ["z", BLUE, 1.1, 560]].map(([s, c, x, y], k) => { const g = add("g", {}, F); mid(150, y + 68, s, "lg", g).style.fontStyle = "italic"; Array.from({ length: 8 }, (_, i) => { const v = Math.cos(ws[i + 20] * x + 6.28 * uni(i, 77)); add("rect", { x: 220 + i * 98, y, width: 88, height: 100, rx: 10, fill: col(PAPER, c, 0.15 + 0.4 * (v + 1)) }, g); }); return g; }); mid(612, 780, "… one number for each wave", "q", F);
+const V = add("g", {}); const tall = [[170, 200, RED], [560, 440, GREY]]; { let a = "", b = ""; for (let i = 0; i < 28; i++) { for (let j = 0; j < 5; j++) a += `M${170 + j * 26} ${160 + i * 26}h23v23h-23Z`; for (let j = 0; j < 20; j++) b += `M${480 + j * 26} ${160 + i * 26}h23v23h-23Z`; } add("path", { d: a, fill: RED }, V); } const big = add("g", {}, V); { let b = ""; for (let i = 0; i < 20; i++) for (let j = 0; j < 20; j++) b += `M${480 + j * 26} ${264 + i * 26}h23v23h-23Z`; add("path", { d: b, fill: RULE }, big); add("path", { d: "M480 264L1000 784M1000 264L480 784", stroke: RED, "stroke-width": 18, "stroke-linecap": "round" }, big); } mid(235, 960, "short lists", "", V); mid(740, 960, "giant table", "q", big);
+const E = add("g", {}), Pe = plane({ x: [0, 500], y: [0, 1.6], step: [100, 0.5], box: [190, 90, 810, 790], parent: E }), ef = (n) => 10 / Math.sqrt(n); add("path", { d: Pe.path(ef, 40, 500), fill: "none", stroke: RED, "stroke-width": 14 }, E); [100, 200, 300, 400].forEach((v) => mid(Pe.X(v), 940, v, "sm q", E)); mid(595, 1005, "number of waves", "q", E); add("text", { x: 380, y: 130, class: "q", text: "typical error" }, E); const ed = add("circle", { r: 26, fill: INK }, E), el = add("path", { fill: "none", stroke: GOLD, "stroke-width": 9, "stroke-dasharray": "16 12" }, E), el2 = add("path", { fill: "none", stroke: GOLD, "stroke-width": 9, "stroke-dasharray": "16 12", d: `M${Pe.X(0)} ${Pe.Y(1)}H${Pe.X(100)}V${Pe.Y(0)}` }, E);
+const n = 26, S = 0.9, ps = Array.from({ length: n }, (_, i) => (i * 8) / (n - 1) + 0.12 * nrm(i, 40)).sort((a, b) => a - b), LM = [2, 7, 12, 18, 23], Km = ps.map((a) => ps.map((b) => k0(a, b, S))), Wm = LM.map((i) => LM.map((j) => Km[i][j] + (i === j ? 1e-9 : 0))), Kn = ps.map((_, i) => { const c = solve(Wm, LM.map((l) => Km[i][l])); return ps.map((_, j) => sum(c.map((v, q) => v * Km[j][LM[q]]))); });
+const Y0 = add("g", {}), NX = (x) => 150 + x * 102, npt = ps.map((x, i) => ({ x, i, y: 330 + 130 * nrm(i, 41) * 0.6, lm: LM.includes(i) })), nl = npt.map((p) => LM.map((l) => add("line", { x1: NX(p.x), y1: p.y, x2: NX(npt[l].x), y2: npt[l].y, stroke: RED, "stroke-width": 3, "stroke-opacity": Km[p.i][l] }, Y0))).flat(), nd = npt.map((p) => add("circle", { cx: NX(p.x), cy: p.y, r: 19, fill: BLUE }, Y0));
+const Y1 = add("g", {}), Hn = heat(Y1, 200, 160, 750, Kn);
+lesson((t) => {
+  set(T0, { o: show(0.1, "idea-0.3") }); const lv = ["big", "big:row", "big:every", "huge"].map((m, i) => (i ? go(m) : 1)); bigs.forEach((g, i) => set(g, { o: lv[i] * (i < 3 ? 1 - lv[i + 1] : 1) }));
+  set(A, { o: show("idea-0.2", "feat-0.3") }); const a = ["wave", "few:average", "lots:average"].map((m) => go(m)); sets.forEach((e, i) => set(e, { o: a[i] * (i < 2 ? 1 - a[i + 1] : 1) })); solo.forEach((e) => set(e, { o: 0.6 * a[1] * (1 - a[2]) })); $("nw").textContent = t < at("few:average") ? "1 wave" : t < at("lots:average") ? "5 waves" : "200 waves";
+  set(F, { o: show("feat-0.2", "fast-0.3") }); lst.forEach((g, i) => set(g, { o: go(i ? "feat:short" : "feat") })); set(V, { o: show("fast-0.2", "err-0.3") }); set(big, { o: go("fast:no") });
+  const z = t > at("quiz-0.4"); set(E, { o: show("err-0.2", "nys-0.3") + go("quiz", 0.4) }); const x = z ? track(100, ["answer", 1.2, 400]) : track(100, ["err:four", 1.4, 400]); set(ed, { cx: Pe.X(x), cy: Pe.Y(ef(x)) }); set(el, { d: `M${Pe.X(0)} ${Pe.Y(ef(x))}H${Pe.X(x)}V${Pe.Y(0)}` });
+  set(Y0, { o: show("nys-0.2", "thin-0.3") }); nd.forEach((e, i) => { const l = npt[i].lm, s = l ? go("nys:landmark") : 0; set(e, { r: 19 + 15 * s, fill: s > 0.5 ? RED : BLUE }); }); nl.forEach((e, i) => set(e, { o: go(`nys:compare+${(Math.floor(i / 5) * 0.03).toFixed(2)}`) }));
+  set(Y1, { o: show("thin-0.2", "quiz-0.4") }); const rb = go("thin:rebuild", 0.1); Hn.cells.forEach((r, i) => r.forEach((e, j) => set(e, { o: LM.includes(j) ? go("thin:strip") : 0.1 + 0.9 * go(`thin:rebuild+${(Math.min(...LM.map((l) => Math.abs(l - j))) * 0.25).toFixed(2)}`, 0.5) * (rb > 0 ? 1 : 0) })));
+});
+</script>
+</body>
+</html>

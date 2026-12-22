@@ -10,12 +10,12 @@
 <link rel="stylesheet" href="assets/lesson.css" />
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+<div id="root" data-composition-id="main" data-start="0" data-duration="102.77" data-width="1920" data-height="1080">
   <svg id="art" viewBox="0 0 1920 1080"></svg>
   <div class="side">
     <div class="mid q" style="top: 380px;" data-in="0.1" data-out="cal-0.3">28.4</div>
     <div class="title" style="top: 450px;" data-in="0.1" data-out="cal-0.3">Uncertainty</div>
-    <div class="say" style="top: 330px;" data-in="sure:nine" data-out="cal-0.3">“90% sure” = right 9 times out of 10</div>
+    <div class="say" style="top: 700px;" data-in="sure:nine" data-out="cal-0.3">“90% sure” = right 9 times out of 10</div>
     <div class="say" style="top: 330px;" data-in="cal:diagonal" data-out="over-0.3">on the diagonal: <span class='blue'>calibrated</span></div>
     <div class="say" style="top: 330px;" data-in="over:ninety" data-out="kind-0.3">says 90%, is right 70%: <span class='red'>too sure</span></div>
     <div class="say" style="top: 520px;" data-in="over:temperature" data-out="kind-0.3">divide the scores by a temperature</div>
@@ -23,16 +23,16 @@
     <div class="say" style="top: 520px;" data-in="kind:seen" data-out="ens-0.3"><span class='blue'>not seen</span>: more data helps</div>
     <div class="say" style="top: 330px;" data-in="ens:argue" data-out="conf-0.3">where they argue, be careful</div>
     <div class="say" style="top: 330px;" data-in="conf:sort" data-out="band-0.3">sort the errors, take the 9th of 10</div>
-    <div class="say" style="top: 330px;" data-in="band:inside" data-out="quiz-0.4">a band with a promise: 9 out of 10 inside</div>
+    <div class="say" style="top: 330px;" data-in="band:inside" data-out="quiz-0.4">a band with a promise:<br>9 out of 10 inside</div>
     <div class="say" style="top: 520px;" data-in="ml:bad" data-out="quiz-0.4">bad model, wide band</div>
     <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
     <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">says 80%, 50 times.<br>Is right 30 times.</div>
     <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
-    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">30 / 50 = <span class='red'>60%</span> &lt; 80%</div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span style='font-size:78px'>30 / 50 = <span class='red'>60%</span> &lt; 80%</span></div>
     <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">A good answer also says how sure it is</div>
     <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 28.5 Distribution shift</div>
   </div>
-  <audio id="voice" class="clip" data-start="0" data-duration="1" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+  <audio id="voice" class="clip" data-start="0" data-duration="101.27" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
 </div>
 <script>
 const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
@@ -49,7 +49,7 @@ const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M
 // Bars standing on y = base: x of the first, step, width.
 const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
 const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
-const node = (x, y, s, c, p, w = 240) => { const e = grp(p); box(x - w / 2, y - 56, w, 112, c, e, { rx: 56 }); T(x, y + 16, s, "on", e); return e; };
+const node = (x, y, s, c, p, w = 240) => { const e = grp(p); box(x - w / 2, y - 56, w, 112, c, e, { rx: 56 }); const q = T(x, y + 16, s, c === GOLD ? "" : "on", e); if (c === GOLD) q.style.stroke = "none"; return e; };
 const link = (x1, y1, x2, y2, p, c = INK, w = 14) => add("path", { d: arrow(x1, y1, x2, y2, w), fill: c }, p);
 const cut = (x, y, p, s = 44) => ln(`M${x - s} ${y - s}L${x + s} ${y + s}M${x + s} ${y - s}L${x - s} ${y + s}`, RED, 17, p);
 const man = (x, y, c, p, s = 1) => { const e = grp(p), f = [add("circle", { cx: 0, cy: -46, r: 25, fill: c }, e), add("path", { d: "M-40 52V22A40 40 0 0 1 40 22V52Z", fill: c }, e)]; e.setAttribute("transform", `translate(${x} ${y}) scale(${s})`); return { e, put: (u, v, o = 1) => set(e, { transform: `translate(${u.toFixed(1)} ${v.toFixed(1)}) scale(${s})`, o }), paint: (k) => f.forEach((q) => set(q, { fill: k })) }; };

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>19.6 Learning-rate schedules and warmup</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="85.13" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="big-0.3">19.6</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="big-0.3">Learning-rate schedules and warmup</div>
+    <div class="say" style="top: 330px;" data-in="big" data-out="tiny-0.3">big steps</div>
+    <div class="mid q" style="top: 430px;" data-in="big:never-0.4" data-out="tiny-0.3">fast, but never settle</div>
+    <div class="say" style="top: 330px;" data-in="tiny" data-out="both-0.3">small steps</div>
+    <div class="mid q" style="top: 430px;" data-in="tiny:still-0.4" data-out="both-0.3">calm, but far too slow</div>
+    <div class="say" style="top: 330px;" data-in="both" data-out="step-0.3">big first, then small</div>
+    <div class="mid q" style="top: 430px;" data-in="both:schedule-0.4" data-out="step-0.3">a schedule</div>
+    <div class="say" style="top: 330px;" data-in="step" data-out="cos-0.3">in stairs: ÷ 10</div>
+    <div class="say" style="top: 330px;" data-in="cos" data-out="early-0.3">half a cosine wave</div>
+    <div class="say" style="top: 330px;" data-in="early" data-out="warm-0.3">the first arrows mislead</div>
+    <div class="say" style="top: 330px;" data-in="warm" data-out="full-0.3">warmup: start tiny, then grow</div>
+    <div class="say" style="top: 330px;" data-in="full" data-out="ml-0.3">warm up, then follow the cosine</div>
+    <div class="say" style="top: 330px;" data-in="ml" data-out="quiz-0.4">if you tune one thing, tune this</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">From 0.1 down to 0</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">0.1 / 2 = <span class='shade'>0.05</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Warm up, go fast, slow down to land</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 19.7 The loss landscape</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="83.63" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595", GREY = "#8b8a86", WHITE = "#fffdf7", SAND = "#e9e2d2";
+const mid = (x, y, text, cls = "", parent = "art") => add("text", { x, y, text, class: cls, "text-anchor": "middle" }, parent), sum = (a) => a.reduce((s, v) => s + v, 0), seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+// Random numbers that are the same every time.
+const uni = (i, s = 0) => { let h = (i * 374761393 + s * 668265263 + 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 15), 2246822519); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const nrm = (i, s = 0) => Math.sqrt(-2 * Math.log(uni(i, s) + 1e-12)) * Math.cos(6.283185307 * uni(i, s + 7919)), bell = (x, m = 0, s = 1) => Math.exp(-((x - m) ** 2) / 2 / s / s);
+const area = (P, f, a, b, n = 160) => { let d = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(b)} ${P.Y(0)}Z`; };
+const col = (a, b, s) => { const h = (c, i) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16); return `rgb(${[0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * clamp(s))).join(",")})`; };
+let count = 0;
+const clip = (parent, [x, y, w, h]) => { const id = "clip" + count++; add("rect", { x, y, width: w, height: h }, add("clipPath", { id }, parent)); return add("g", { "clip-path": `url(#${id})` }, parent); };
+const curve = (parent, stroke, w = 12, more = {}) => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, parent), dash = { "stroke-dasharray": "16 13" };
+const dot = (parent, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, parent), box = (parent, x, y, w, h, fill, rx = 10, more = {}) => add("rect", { x, y, width: w, height: h, fill, rx, ...more }, parent);
+const pathOf = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+// Bars for a signal that starts at 1 on the right and is multiplied by f at every layer on its way to the left.
+const chain = (parent, n, fill = RED, base = 930, top = 780) => { const w = 930 / n, bs = seq(n, (i) => { box(parent, 95 + i * w + 4, base, w - 8, 34, SAND, 6); return box(parent, 95 + i * w + 4, base, w - 8, 0, fill, 4); }); return (f, upto = n) => { const mx = Math.max(1.6, f ** n); bs.forEach((e, i) => { const k = n - i, h = Math.max(2, (top * f ** k) / mx); set(e, { y: base - 8 - h, height: h, o: clamp(upto - k + 1) }); }); }; };
+// Layers of units with lines between them.
+const net = (parent, sizes, [x, y, w, h], rad = 30, fill = BLUE) => { const at2 = sizes.map((n, l) => seq(n, (i) => [x + (w * l) / (sizes.length - 1), y + (h * (i + 0.5)) / n])), lines = sizes.slice(1).map((n, l) => seq(sizes[l], (i) => seq(n, (j) => add("line", { x1: at2[l][i][0], y1: at2[l][i][1], x2: at2[l + 1][j][0], y2: at2[l + 1][j][1], stroke: GREY, "stroke-width": 4 }, parent)))), units = at2.map((a) => a.map(([p, q]) => dot(parent, p, q, rad, fill))); return { at2, lines, units }; };
+
+const A = add("g", {}), P = plane({ x: [-4, 4], y: [-4, 4], parent: A }), inn = clip(A, [95, 75, 930, 930]), U = 116.25; [0.6, 1.4, 2.3, 3.3, 4.4, 5.6].forEach((q) => add("ellipse", { cx: P.X(0), cy: P.Y(0), rx: q * U * 1.15, ry: q * U * 0.75, fill: "none", stroke: TB, "stroke-width": 5 }, inn)); const goal = dot(A, P.X(0), P.Y(0), 15, BLUE);
+const N = 60, walk = (lr, k = 0) => { let x = -3.3, y = 2.9; const o = [[x, y]]; for (let i = 0; i < N; i++) { const h = lr(i / (N - 1)); x -= h * (x + 1.5 * nrm(i, 31)); y -= h * (2.2 * y + 1.5 * nrm(i, 32)); o.push([x, y]); } return o; }, cosd = (u) => 0.5 * (1 + Math.cos(Math.PI * u));
+const runs = [walk(() => 0.62), walk(() => 0.012), walk((u) => 0.62 * cosd(u) ** 1.2 + 0.004)].map((w, i) => ({ w, p: curve(inn, [RED, GOLD, INK][i], 6, { "stroke-opacity": 0.8 }), e: dot(inn, 0, 0, 20, [RED, GOLD, INK][i], { stroke: PAPER, "stroke-width": 4 }) }));
+const S = add("g", {}), G = plane({ x: [0, 1], y: [0, 1.15], step: [0.25, 0.5], parent: S }), sc = curve(S, RED, 14), sd = dot(S, 0, 0, 26, INK), stair = (u) => (u < 0.34 ? 1 : u < 0.67 ? 0.1 : 0.01), wu = (u) => (u < 0.12 ? u / 0.12 : cosd((u - 0.12) / 0.88)), ramp = (u) => Math.min(1, u / 0.35); const ax = [mid(560, 1052, "training steps", "sm q", S), add("text", { x: 120, y: 60, class: "q", text: "step size" }, S)], half = add("path", { fill: "none", stroke: GOLD, "stroke-width": 8, ...dash, d: `M${G.X(0)} ${G.Y(0.5)}H${G.X(0.5)}V${G.Y(0)}` }, S), hl = [mid(G.X(0) + 70, G.Y(1) - 22, "0.1", "lg", S), mid(G.X(0) + 80, G.Y(0.5) - 22, "0.05", "lg shade", S)];
+const E = add("g", {}), ei = clip(E, [95, 75, 930, 930]); [0.6, 1.4, 2.3, 3.3, 4.4, 5.6].forEach((q) => add("ellipse", { cx: P.X(0.6), cy: P.Y(-0.4), rx: q * U * 1.15, ry: q * U * 0.75, fill: "none", stroke: TB, "stroke-width": 5 }, ei)); const bad = add("path", { fill: RED }, E), good = add("path", { fill: GREY }, E); dot(E, P.X(-1.6), P.Y(1.6), 24, INK);
+const M = add("g", {}), H = plane({ x: [0, 10], y: [0, 10], step: [2, 2], parent: M }), uf = (x) => 1.6 + 0.16 * (x - 6) ** 2 + (x > 6.4 ? 1.1 * (x - 6.4) ** 2 : 0); curve(clip(M, [95, 75, 930, 930]), RED, 14).setAttribute("d", H.path(uf, 0, 9.6)); const md = dot(M, 0, 0, 26, INK); [["too small", 1.6], ["too big", 8.9]].forEach(([s, x]) => mid(H.X(x) + (x > 5 ? -20 : 40), H.Y(0.4), s, "q", M)); add("text", { x: 120, y: 60, class: "q", text: "error after training" }, M); mid(560, 1052, "step size", "sm q", M);
+lesson((t) => {
+  set(A, { o: show(0.1, "step-0.3") }); const pr = [clamp((t - at("big")) / 5.6), clamp((t - at("tiny")) / 5.6), clamp((t - at("both")) / 4.6)], cur = [show("big-0.2", "tiny-0.3"), show("tiny-0.2", "both-0.3"), go("both-0.2")]; runs.forEach(({ w, p, e }, i) => { const q = pr[i] * N, n = Math.floor(q), a = w[n], b = w[Math.min(N, n + 1)], z = [a[0] + (b[0] - a[0]) * (q - n), a[1] + (b[1] - a[1]) * (q - n)]; set(p, { d: pathOf([...w.slice(0, n + 1), z].map(([x, y]) => [P.X(x), P.Y(y)])), o: cur[i] }); set(e, { cx: P.X(z[0]), cy: P.Y(z[1]), o: i ? cur[i] : t < at("big") ? 1 : cur[0] }); });
+  const z = t > at("quiz-0.4"), on = show("step-0.2", "early-0.3") + show("warm-0.2", "ml-0.3") + go("quiz", 0.4); set(S, { o: on }); const f = z ? cosd : t < at("cos-0.25") ? stair : t < at("early") ? cosd : t < at("full-0.25") ? ramp : wu, st = z ? "quiz" : t < at("cos-0.25") ? "step" : t < at("early") ? "cos" : t < at("full-0.25") ? "warm" : "full", q = z ? 1 : line(st, 1.2), fade = Math.min(1, ...["cos", "full"].map((m) => 1 - 0.999 * show(m + "-0.45", m + "-0.2", 0.18))); set(sc, { d: f === stair ? `M${G.X(0)} ${G.Y(1)}H${G.X(Math.min(q, 0.34))}` + (q > 0.34 ? `V${G.Y(0.1)}H${G.X(Math.min(q, 0.67))}` : "") + (q > 0.67 ? `V${G.Y(0.01)}H${G.X(q)}` : "") : G.path(f, 0, Math.max(0.005, q), 200), o: fade }); const h = z ? track(0, ["answer", 1.2, 0.5]) : q; set(sd, { cx: G.X(h), cy: G.Y(f(h)), o: fade }); set(half, { o: go("answer") }); set(hl[0], { o: z ? 1 : 0 }); set(hl[1], { o: go("answer:nought") });
+  set(E, { o: show("early-0.2", "warm-0.3") }); const a = go("early:huge-0.3", 1.1); set(good, { d: arrow(P.X(-1.6), P.Y(1.6), P.X(-0.4), P.Y(0.5), 16) }); set(bad, { d: a > 0.03 ? arrow(P.X(-1.6), P.Y(1.6), P.X(-1.6 + 4.9 * a), P.Y(1.6 + 1.9 * a), 20) : "" });
+  set(M, { o: show("ml-0.2", "quiz-0.4") }); const x = track(1, ["ml:tune", 1.6, 6], ["ml:few", 1.4, 9], ["ml:matter", 1, 6]); set(md, { cx: H.X(x), cy: H.Y(uf(x)) });
+});
+</script>
+</body>
+</html>

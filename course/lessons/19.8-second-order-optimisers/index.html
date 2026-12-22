@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>19.8 Beyond gradient descent</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="97.02" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="newton-0.3">19.8</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="newton-0.3">Beyond gradient descent</div>
+    <div class="eq" style="top: 330px;" data-in="newton" data-out="table-0.3">slope / curvature</div>
+    <div class="mid q" style="top: 480px;" data-in="newton:divide-0.4" data-out="table-0.3">in each direction</div>
+    <div class="say" style="top: 330px;" data-in="table" data-out="natural-0.3">one row and column for every weight</div>
+    <div class="eq" style="top: 560px;" data-in="million:table" data-out="natural-0.3"><span class='red'>10<sup>12</sup></span> numbers</div>
+    <div class="say" style="top: 330px;" data-in="natural" data-out="shape-0.3">same step,<br>very different change</div>
+    <div class="say" style="top: 330px;" data-in="shape" data-out="kfac-0.3">weights are a matrix</div>
+    <div class="mid q" style="top: 330px;" data-in="kfac" data-out="shampoo-0.3">K-FAC</div>
+    <div class="say" style="top: 400px;" data-in="kfac:small-0.3" data-out="shampoo-0.3">one small table<br>for each side</div>
+    <div class="eq" style="top: 640px;" data-in="kfac:two" data-out="shampoo-0.3">2 million</div>
+    <div class="mid q" style="top: 330px;" data-in="shampoo" data-out="muon-0.3">Shampoo</div>
+    <div class="say" style="top: 400px;" data-in="shampoo:adding-0.4" data-out="muon-0.3">built from past gradients</div>
+    <div class="mid q" style="top: 330px;" data-in="muon" data-out="quiz-0.4">Muon</div>
+    <div class="say" style="top: 400px;" data-in="muon:strong-0.4" data-out="equal-0.3">strengths of the directions</div>
+    <div class="say" style="top: 400px;" data-in="equal" data-out="quiz-0.4">all the same strength</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">slope 6,<br>curvature 3</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">6 / 3 = <span class='shade'>2</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Know the ground, take a better step</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 19.9 Scaling rules</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="95.52" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595", GREY = "#8b8a86", WHITE = "#fffdf7", SAND = "#e9e2d2";
+const mid = (x, y, text, cls = "", parent = "art") => add("text", { x, y, text, class: cls, "text-anchor": "middle" }, parent), sum = (a) => a.reduce((s, v) => s + v, 0), seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+// Random numbers that are the same every time.
+const uni = (i, s = 0) => { let h = (i * 374761393 + s * 668265263 + 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 15), 2246822519); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const nrm = (i, s = 0) => Math.sqrt(-2 * Math.log(uni(i, s) + 1e-12)) * Math.cos(6.283185307 * uni(i, s + 7919)), bell = (x, m = 0, s = 1) => Math.exp(-((x - m) ** 2) / 2 / s / s);
+const area = (P, f, a, b, n = 160) => { let d = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(b)} ${P.Y(0)}Z`; };
+const col = (a, b, s) => { const h = (c, i) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16); return `rgb(${[0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * clamp(s))).join(",")})`; };
+let count = 0;
+const clip = (parent, [x, y, w, h]) => { const id = "clip" + count++; add("rect", { x, y, width: w, height: h }, add("clipPath", { id }, parent)); return add("g", { "clip-path": `url(#${id})` }, parent); };
+const curve = (parent, stroke, w = 12, more = {}) => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, parent), dash = { "stroke-dasharray": "16 13" };
+const dot = (parent, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, parent), box = (parent, x, y, w, h, fill, rx = 10, more = {}) => add("rect", { x, y, width: w, height: h, fill, rx, ...more }, parent);
+const pathOf = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+// Bars for a signal that starts at 1 on the right and is multiplied by f at every layer on its way to the left.
+const chain = (parent, n, fill = RED, base = 930, top = 780) => { const w = 930 / n, bs = seq(n, (i) => { box(parent, 95 + i * w + 4, base, w - 8, 34, SAND, 6); return box(parent, 95 + i * w + 4, base, w - 8, 0, fill, 4); }); return (f, upto = n) => { const mx = Math.max(1.6, f ** n); bs.forEach((e, i) => { const k = n - i, h = Math.max(2, (top * f ** k) / mx); set(e, { y: base - 8 - h, height: h, o: clamp(upto - k + 1) }); }); }; };
+// Layers of units with lines between them.
+const net = (parent, sizes, [x, y, w, h], rad = 30, fill = BLUE) => { const at2 = sizes.map((n, l) => seq(n, (i) => [x + (w * l) / (sizes.length - 1), y + (h * (i + 0.5)) / n])), lines = sizes.slice(1).map((n, l) => seq(sizes[l], (i) => seq(n, (j) => add("line", { x1: at2[l][i][0], y1: at2[l][i][1], x2: at2[l + 1][j][0], y2: at2[l + 1][j][1], stroke: GREY, "stroke-width": 4 }, parent)))), units = at2.map((a) => a.map(([p, q]) => dot(parent, p, q, rad, fill))); return { at2, lines, units }; };
+
+const A = add("g", {}), P = plane({ x: [-4, 4], y: [-4, 4], parent: A }), inn = clip(A, [95, 75, 930, 930]), U = 116.25, ca = Math.cos(0.5), sa = Math.sin(0.5), rot = (u, v) => [u * ca - v * sa, u * sa + v * ca]; [0.5, 1.2, 2, 2.9, 3.9, 5, 6.2].forEach((q) => add("ellipse", { cx: P.X(0), cy: P.Y(0), rx: q * U * 1.5, ry: (q * U * 1.5) / 3.6, fill: "none", stroke: TB, "stroke-width": 5, transform: `rotate(${(-0.5 * 180) / Math.PI} ${P.X(0)} ${P.Y(0)})` }, inn)); dot(A, P.X(0), P.Y(0), 15, BLUE); const zz = [[-3.7, 0.95]]; for (let i = 0; i < 40; i++) { const [u, v] = zz[i]; zz.push([u - 0.142 * u, v - 0.142 * 12.96 * v]); } const zp = zz.map(([u, v]) => rot(u, v)).map(([x, y]) => [P.X(x), P.Y(y)]), zc = curve(inn, RED, 8), zd = dot(inn, 0, 0, 24, RED, { stroke: PAPER, "stroke-width": 4 }), nw = add("path", { fill: GOLD }, inn), nd = dot(inn, zp[0][0], zp[0][1], 24, INK);
+const B = add("g", {}), tabs = [6, 15, 46].map((n) => { const o = add("g", {}, B), s = 840 / n; let d = ""; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) d += `M${(140 + j * s).toFixed(1)} ${(120 + i * s).toFixed(1)}h${(s * 0.88).toFixed(1)}v${(s * 0.88).toFixed(1)}h${(-s * 0.88).toFixed(1)}Z`; add("path", { d, fill: TR }, o); return o; }), bt = [mid(560, 85, "every weight", "q", B), add("text", { transform: "translate(100 540) rotate(-90)", "text-anchor": "middle", class: "q", text: "every weight" }, B)];
+const N = add("g", {}), Na = plane({ x: [-4, 6], y: [0, 1.25], step: [2, 1], box: [95, 100, 930, 360], parent: N }), Nb = plane({ x: [-4, 6], y: [0, 1.25], step: [2, 1], box: [95, 590, 930, 360], parent: N }), nb = [[Na, 0.35], [Nb, 2.2]].map(([Q2, s]) => { add("path", { d: area(Q2, (x) => bell(x, 0, s), -4, 6, 300), fill: BLUE, "fill-opacity": 0.4 }, N); return { Q2, s, e: add("path", { fill: RED, "fill-opacity": 0.45 }, N) }; }); mid(850, 160, "a big change", "", N); mid(850, 660, "hardly any", "", N);
+const M = add("g", {}), W = box(M, 320, 330, 520, 420, TB, 14, { stroke: BLUE, "stroke-width": 6 }), grid = seq(7, (i) => add("line", { x1: 320 + (i + 1) * 65, x2: 320 + (i + 1) * 65, y1: 330, y2: 750, stroke: PAPER, "stroke-width": 5 }, M)).concat(seq(5, (i) => add("line", { x1: 320, x2: 840, y1: 330 + (i + 1) * 70, y2: 330 + (i + 1) * 70, stroke: PAPER, "stroke-width": 5 }, M))), wl = mid(580, 570, "weights", "lg", M), sl = [mid(580, 300, "input side", "red", M), add("text", { transform: "translate(290 540) rotate(-90)", "text-anchor": "middle", class: "shade", text: "output side" }, M)];
+const kt = [[580, 165, TR, RED], [185, 540, TG, GOLD]].map(([x, y, c, s]) => { const o = add("g", {}, M); seq(16, (i) => box(o, x - 88 + (i % 4) * 44, y - 88 + Math.floor(i / 4) * 44, 40, 40, i % 5 === 0 ? s : c, 4)); return o; }), pg = seq(4, (i) => box(M, 0, 0, 520, 420, "none", 14, { stroke: GREY, "stroke-width": 5 })), pt = mid(580, 960, "past gradients", "q", M);
+const H = add("g", {}), sv = [1, 0.62, 0.3, 0.16, 0.1, 0.07, 0.05, 0.03], hb = sv.map((v, i) => box(H, 115 + i * 114, 0, 92, 0, RED, 6)); add("line", { x1: 95, x2: 1025, y1: 900, y2: 900, stroke: INK, "stroke-width": 6 }, H); mid(560, 975, "directions in the gradient", "q", H);
+const Z = add("g", {}), K = plane({ x: [-1, 4], y: [-1, 8], parent: Z }); curve(clip(Z, [95, 75, 930, 930]), BLUE, 14).setAttribute("d", K.path((x) => 1.5 * (x - 0.5) ** 2, -1, 4)); const kt2 = curve(Z, RED, 9); kt2.setAttribute("d", `M${K.X(1.75)} ${K.Y(1.5)}L${K.X(3.1)} ${K.Y(9.6 - 0)}`); const kd = dot(Z, 0, 0, 27, INK), ks = add("path", { fill: GOLD }, Z), kn = mid(K.X(1.5), K.Y(-0.75), "2", "xl shade", Z);
+kt2.setAttribute("d", `M${K.X(1.55)} ${K.Y(0.3)}L${K.X(2.8)} ${K.Y(7.8)}`);
+lesson((t) => {
+  set(A, { o: show(0.1, "table-0.3") }); const q = 22 * clamp((t - 1) / 6.5), n = Math.floor(q), a = zp[n], c = zp[n + 1], p = [a[0] + (c[0] - a[0]) * (q - n), a[1] + (c[1] - a[1]) * (q - n)], dim = 1 - 0.7 * go("newton"); set(zc, { d: pathOf([...zp.slice(0, n + 1), p]), o: dim }); set(zd, { cx: p[0], cy: p[1], o: dim }); const s = go("newton:step", 1.1); set(nw, { d: s > 0.02 ? arrow(zp[0][0], zp[0][1], zp[0][0] + (P.X(0) - zp[0][0]) * s, zp[0][1] + (P.Y(0) - zp[0][1]) * s, 20) : "" }); set(nd, { o: go("newton") });
+  set(B, { o: show("table-0.2", "natural-0.3") }); const l1 = go("table:every", 0.6), l2 = go("million:million", 0.6); set(tabs[0], { o: 1 - l1 }); set(tabs[1], { o: l1 * (1 - l2) }); set(tabs[2], { o: l2 });
+  set(N, { o: show("natural-0.2", "shape-0.3") }); const mv = 1.3 * go("natural:step", 1.4); nb.forEach(({ Q2, s: w, e }) => set(e, { d: area(Q2, (x) => bell(x, mv, w), -4, 6, 300) }));
+  set(M, { o: show("shape-0.2", "muon-0.3") }); const kf = go("kfac"), sh = go("shampoo"); set(sl[0], { o: go("shape:input") * (1 - kf) }); set(sl[1], { o: go("shape:output") * (1 - kf) }); kt.forEach((o, i) => set(o, { o: go(i ? "kfac:side" : "kfac:small") })); pg.forEach((e, i) => { const u = go(`shampoo:adding+${(i * 0.45).toFixed(2)}`, 1.1); set(e, { x: 320 + 40 * (1 - u) * (i + 1), y: 330 + 45 * (1 - u) * (i + 1), o: sh * (1 - u) }); }); set(pt, { o: sh });
+  set(H, { o: show("muon-0.2", "quiz-0.4") }); const eq = go("equal:same-0.3", 1.3), gr = go("muon:strong-0.4", 1); hb.forEach((e, i) => { const h = 700 * (sv[i] + (0.8 - sv[i]) * eq) * gr; set(e, { y: 897 - h, height: h, fill: i > 2 ? (eq > 0.5 ? BLUE : TB) : RED }); });
+  set(Z, { o: go("quiz", 0.4) }); const j = go("answer", 1), x = 2.5 - 2 * j; set(kd, { cx: K.X(x), cy: K.Y(1.5 * (x - 0.5) ** 2) }); set(ks, { d: j > 0.03 ? arrow(K.X(2.5), K.Y(-0.25), K.X(2.5 - 2 * j), K.Y(-0.25), 15) : "" }); set(kn, { o: j, y: K.Y(-0.25) + 82 }); kn.style.fontSize = "90px"; set(kt2, { o: 1 - j });
+});
+</script>
+</body>
+</html>

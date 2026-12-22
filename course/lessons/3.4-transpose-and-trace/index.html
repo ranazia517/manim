@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>3.4 Transpose and trace</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>.mat { display: inline-grid; gap: 0 0.42em; padding: 0.04em 0.24em; border: solid; border-width: 0 5px; border-radius: 16px; vertical-align: middle; text-align: center; line-height: 1.12; }
+.on2 { color: var(--gold-ink); }</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="98.21" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="flip:films-0.3">3.4</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="flip:films-0.3">Transpose and trace</div>
+    <div class="eq" style="top: 330px; font-size:130px" data-in="flip:films" data-out="dot-0.3"><i>A</i> → <i>A</i><sup>T</sup></div>
+    <div class="mid" style="top: 520px;" data-in="same:row" data-out="dot-0.3">row 3, column 1</div>
+    <div class="mid" style="top: 600px;" data-in="same:now" data-out="dot-0.3">→ row 1, column 3</div>
+    <div class="eq" style="top: 330px; font-size:120px" data-in="dot:neat" data-out="gram-0.3"><i>a</i><sup>T</sup><i>b</i> = <i>a</i> · <i>b</i></div>
+    <div class="eq" style="top: 520px; font-size:84px" data-in="dot:multiply" data-out="gram-0.3">3 × 2 + 1 × 2 = 8</div>
+    <div class="eq" style="top: 330px; font-size:130px" data-in="gram:transpose" data-out="rule-0.3"><i>A</i><sup>T</sup><i>A</i></div>
+    <div class="mid" style="top: 520px;" data-in="gram:every" data-out="rule-0.3">every film with every film</div>
+    <div class="mid" style="top: 620px;" data-in="symm:symmetric" data-out="rule-0.3"><span class='shade'>18 = 18</span>: symmetric</div>
+    <div class="eq" style="top: 330px; font-size:104px" data-in="rule:transpose" data-out="trace-0.3">(<i>AB</i>)<sup>T</sup> = <i>B</i><sup>T</sup><i>A</i><sup>T</sup></div>
+    <div class="mid" style="top: 520px;" data-in="rule:sizes" data-out="trace-0.3">(4 × <span class='shade'>3</span>)(<span class='shade'>3</span> × 2) fits</div>
+    <div class="say" style="top: 300px;" data-in="trace:trace" data-out="ml-0.3">trace</div>
+    <div class="eq" style="top: 410px;" data-in="trace:forty" data-out="cyc-0.3">42 + 30 = <span class='shade'>72</span></div>
+    <div class="mid" style="top: 560px;" data-in="mean:every" data-out="cyc-0.3">25 + 1 + 16 + 4 + 1 + 25</div>
+    <div class="mid" style="top: 640px;" data-in="mean:added" data-out="cyc-0.3">= <span class='shade'>72</span></div>
+    <div class="mid" style="top: 410px;" data-in="cyc:people" data-out="cyc:trace-0.3">every person with every person</div>
+    <div class="eq" style="top: 410px; font-size:80px" data-in="cyc:trace" data-out="ml-0.3">26 + 20 + 26 = <span class='shade'>72</span></div>
+    <div class="eq" style="top: 560px; font-size:80px" data-in="cyc:still" data-out="ml-0.3">tr(<i>AB</i>) = tr(<i>BA</i>)</div>
+    <div class="say" style="top: 330px;" data-in="ml" data-out="quiz-0.4"><span class='red'><i>W</i></span> carries signals forward</div>
+    <div class="say" style="top: 540px;" data-in="ml:carries" data-out="quiz-0.4"><span class='blue'><i>W</i><sup>T</sup></span> carries errors back</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">What is the trace?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 620px;" data-in="answer:two" data-out="end-0.4">2 + 3 = 5</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Transpose flips the table, trace adds the diagonal</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 3.5 Solving linear systems</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="96.71" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595";
+const I2 = [[1, 0], [0, 1]], rot = (a) => [[Math.cos(a * R), -Math.sin(a * R)], [Math.sin(a * R), Math.cos(a * R)]];
+const mul = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const ap = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+const mix = (A, B, s) => A.map((r, i) => r.map((v, j) => v + (B[i][j] - v) * s));
+// A matrix that goes from one keyframe to the next: [moment, seconds, matrix or function of 0..1].
+const seq = (first, ...keys) => keys.reduce((M, [ref, d, to]) => { const s = go(ref, d); return s <= 0 ? M : typeof to === "function" ? to(s) : mix(M, to, s); }, first);
+let count = 0;
+// A plane with a second grid on top that can be moved.
+const space = (parent = "art", x = [-5, 5], y = [-5, 5], box = [95, 75, 930, 930]) => {
+  const g = add("g", {}, parent), P = plane({ x, y, box, parent: g }), id = "clip" + count++, K = 14;
+  add("rect", { x: box[0], y: box[1], width: box[2], height: box[3] }, add("clipPath", { id }, g));
+  const inside = add("g", { "clip-path": `url(#${id})` }, g), grid = add("path", { fill: "none", stroke: "#7f97b5", "stroke-width": 3 }, inside);
+  const pt = ([a, b]) => `${P.X(a).toFixed(1)} ${P.Y(b).toFixed(1)}`;
+  return {
+    g, P, inside, pt,
+    grid: (M, o = 1) => { let d = ""; for (let k = -K; k <= K; k++) d += `M${pt(ap(M, [k, -K]))}L${pt(ap(M, [k, K]))}M${pt(ap(M, [-K, k]))}L${pt(ap(M, [K, k]))}`; set(grid, { d, o }); },
+    warp: (f, o = 1) => { let d = ""; for (let k = -8; k <= 8; k++) for (const flip of [0, 1]) for (let s = -8; s <= 8; s += 0.25) d += (s === -8 ? "M" : "L") + pt(flip ? f(s, k) : f(k, s)); set(grid, { d, o }); },
+    vec: (fill, w = 14) => { const e = add("path", { fill }, g); return ([a, b], [c, e2] = [0, 0], o = 1) => set(e, { d: arrow(P.X(c), P.Y(e2), P.X(a), P.Y(b), w), o }); },
+    dot: (fill, r = 17) => { const e = add("circle", { fill, r }, g); return ([a, b], o = 1) => set(e, { cx: P.X(a), cy: P.Y(b), o }); },
+    poly: (fill, op = 0.45, stroke = "none") => { const e = add("path", { fill, "fill-opacity": op, stroke, "stroke-width": 5, "stroke-linejoin": "round" }, inside); return (pts, o = 1) => set(e, { d: "M" + pts.map(pt).join("L") + "Z", o }); },
+    seg: (stroke, w = 8, dash) => { const e = add("line", { stroke, "stroke-width": w, "stroke-linecap": "round", ...(dash ? { "stroke-dasharray": dash } : {}) }, inside); return ([a, b], [c, d], o = 1) => set(e, { x1: P.X(a), y1: P.Y(b), x2: P.X(c), y2: P.Y(d), o }); },
+    label: (text, cls = "", anchor = "middle") => { const e = add("text", { text, class: cls, "text-anchor": anchor }, g); return ([a, b], dx = 0, dy = 0, o = 1) => set(e, { x: P.X(a) + dx, y: P.Y(b) + dy, o }); },
+  };
+};
+// A table of square cells.
+const tab = (parent, x, y, w, vals, cls = "lg") => {
+  const g = add("g", {}, parent), s = w + 8;
+  const cells = vals.map((r, i) => r.map((v, j) => ({ v, r: add("rect", { x: x + j * s, y: y + i * s, width: w, height: w, rx: 8, fill: PAPER, stroke: RULE, "stroke-width": 4 }, g), t: add("text", { x: x + j * s + w / 2, y: y + i * s + w / 2 + (cls === "lg" ? 27 : 16), "text-anchor": "middle", class: cls + " bare", text: typeof v === "number" ? fix(v) : v }, g) })));
+  return { g, cells, tint: (f) => cells.forEach((r, i) => r.forEach((c, j) => c.r.setAttribute("fill", f(i, j) || PAPER))), show: (f) => cells.forEach((r, i) => r.forEach((c, j) => set(c.t, { o: f(i, j) }))) };
+};
+const F = [[0.4, 0.3], [0.8, 0.3], [0.8, 1], [1.3, 1], [1.3, 1.35], [0.8, 1.35], [0.8, 1.75], [1.5, 1.75], [1.5, 2.1], [0.4, 2.1]], UNIT = [[0, 0], [1, 0], [1, 1], [0, 1]];
+
+const V = [[5, 1], [4, 2], [1, 5]], people = ["Ann", "Ben", "Cy"], films = ["film 1", "film 2"];
+const one = add("g", {}), w = 170, s = w + 8, X0 = 350, Y0 = 300, A = tab(one, X0, Y0, w, V);
+const pn = people.map((n) => add("text", { text: n, class: "red" }, one)), fn = films.map((n) => add("text", { text: n, class: "blue" }, one));
+const two = add("g", {}), va = tab(two, 0, 0, 160, [[3], [1]]), vb = tab(two, 560, 350, 160, [[2], [2]]), eqs = add("text", { x: 770, y: 545, class: "lg", text: "=" }, two), eight = add("text", { x: 850, y: 560, class: "xl shade", text: "8" }, two);
+// Two products, laid out so that every number sits where its row and column cross.
+const T2 = V[0].map((_, j) => V.map((r) => r[j])), c1 = 128;
+const three = add("g", {}), L1 = tab(three, 130, 580, c1, T2), U1 = tab(three, 575, 135, c1, V), G1 = tab(three, 575, 580, c1, [[42, 18], [18, 30]]);
+const four = add("g", {}), L2 = tab(four, 130, 460, c1, V), U2 = tab(four, 440, 150, c1, T2), G2 = tab(four, 440, 460, c1, [[26, 22, 10], [22, 20, 14], [10, 14, 26]]);
+[[three, 325, 545, "Aᵀ"], [three, 710, 110, "A"], [four, 262, 425, "A"], [four, 640, 125, "Aᵀ"]].forEach(([g, x, y, n]) => { add("text", { x, y, "text-anchor": "middle", "font-style": "italic", class: "q" }, g).innerHTML = n === "A" ? "A" : 'A<tspan dy="-18" font-size="34" font-style="normal">T</tspan>'; });
+const five = add("g", {}), block = (g, x, y, r, c, f, n) => { const h = add("g", {}, g), k = 78; for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) add("rect", { x: x + j * k, y: y + i * k, width: k - 6, height: k - 6, rx: 6, fill: f }, h); add("text", { x: x + (c * k) / 2 - 3, y: y - 28, "text-anchor": "middle", text: n }, h); return h; };
+const b1 = add("g", {}, five), b2 = add("g", {}, five);
+block(b1, 240, 230, 2, 3, RED, "2 × 3"); block(b1, 560, 190, 3, 4, BLUE, "3 × 4"); block(b2, 300, 600, 4, 3, BLUE, "4 × 3"); block(b2, 620, 640, 3, 2, RED, "3 × 2");
+const net = add("g", {}), na = [260, 540, 820].map((y) => [300, y]), nb = [400, 680].map((y) => [820, y]), wires = na.flatMap((p) => nb.map((q) => [p, q]));
+wires.forEach(([p, q]) => add("line", { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: RULE, "stroke-width": 7 }, net));
+const pf = wires.map(() => add("circle", { r: 17, fill: RED }, net)), pb = wires.map(() => add("circle", { r: 17, fill: BLUE }, net)); [...na, ...nb].forEach(([cx, cy]) => add("circle", { cx, cy, r: 50, fill: INK }, net));
+const last = add("g", {}), Z = tab(last, 330, 310, 230, [[2, 9], [7, 3]]);
+lesson((t) => {
+  set(one, { o: 1 - go("dot-0.4", 0.4) }); const f = go("flip:flip", 1.8), yy = Y0 + 60 * f, xx = X0 - 60 * f, hop = (i, j) => (i === j ? 0 : 1);
+  A.cells.forEach((r, i) => r.forEach((c, j) => { const x = xx + (j + (i - j) * f) * s, y = yy + (i + (j - i) * f) * s; set(c.r, { x, y }); set(c.t, { x: x + w / 2, y: y + w / 2 + 27 }); }));
+  A.tint((i, j) => (i === 2 && j === 0 && t > at("same:row") ? TG : 0)); A.show((i, j) => go(`table+${0.2 + (i * 2 + j) * 0.12}`, 0.3));
+  pn.forEach((e, i) => set(e, { x: xx - 30 + (i * s + w / 2 + 30) * f, y: yy + (i * s + w / 2 + 18) * (1 - f) - 35 * f, "text-anchor": f > 0.5 ? "middle" : "end", o: go("table:person", 0.3) * Math.abs(1 - 2 * f) }));
+  fn.forEach((e, j) => set(e, { x: xx + (j * s + w / 2) * (1 - f) - 30 * f, y: yy - 35 * (1 - f) + (j * s + w / 2 + 18) * f, "text-anchor": f > 0.5 ? "end" : "middle", o: go("table:film", 0.3) * Math.abs(1 - 2 * f) }));
+  set(two, { o: show("dot", "gram-0.4") }); const l = go("dot:lay", 1.2);
+  va.cells.forEach(([c], i) => { const x = 170 + 90 * (1 - l) + i * 168 * l, y = 350 + 84 * l + i * 168 * (1 - l); set(c.r, { x, y }); set(c.t, { x: x + 80, y: y + 107 }); }); va.tint(() => TR); vb.tint(() => TB);
+  set(eqs, { o: go("dot:multiply") }); set(eight, { o: go("dot:eight") });
+  set(three, { o: show("gram", "rule-0.4") + show("trace", "cyc-0.4") });
+  const k = Math.floor(clamp((t - at("gram:dots")) / 2.2) * 3.99), sweeping = t > at("gram:dots") && t < at("symm"), gi = k >> 1, gj = k & 1, tr = t > at("trace:diagonal"), sq = t > at("mean:every");
+  L1.tint((i) => (sweeping && i === gi ? TR : 0)); U1.tint((i, j) => (sweeping && j === gj ? TB : sq ? TG : 0));
+  G1.tint((i, j) => (sweeping ? (i === gi && j === gj ? TG : 0) : tr ? (i === j ? TG : 0) : t > at("symm") && i !== j ? TG : 0)); G1.show((i, j) => (t < at("gram:dots") ? 0 : i * 2 + j <= k ? 1 : 0));
+  set(five, { o: show("rule", "trace-0.4") }); set(b1, { o: go("rule") }); set(b2, { o: go("rule:swaps") });
+  set(four, { o: show("cyc", "ml-0.4") }); G2.show((i, j) => go(`cyc:people+${(i + j) * 0.12}`, 0.3)); G2.tint((i, j) => (i === j && t > at("cyc:trace") ? TG : 0));
+  set(net, { o: show("ml", "quiz-0.4") }); const back = t > at("ml:carries-0.2"), ph = back ? ((t - at("ml:carries-0.2")) / 1.5) % 1 : clamp((t - at("ml+0.2")) / 1.3);
+  wires.forEach(([p, q], i) => { const u = back ? 1 - ph : ph; for (const [e, on] of [[pf[i], !back], [pb[i], back]]) set(e, { cx: p[0] + (q[0] - p[0]) * u, cy: p[1] + (q[1] - p[1]) * u, o: on ? 1 : 0 }); });
+  set(last, { o: go("quiz", 0.4) }); Z.tint((i, j) => (i === j && t > at("answer:two") ? TG : 0)); Z.cells[0][1].t.style.opacity = Z.cells[1][0].t.style.opacity = 1 - 0.65 * go("answer:nine");
+});
+</script>
+</body>
+</html>

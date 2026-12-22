@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>19.7 The loss landscape</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="89.56" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="trap-0.3">19.7</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="trap-0.3">The loss landscape</div>
+    <div class="say" style="top: 330px;" data-in="trap:every-0.4" data-out="saddle-0.3">a trap rises in every direction</div>
+    <div class="say" style="top: 330px;" data-in="saddle" data-out="escape-0.3">a saddle: up one way,<br>down another</div>
+    <div class="say" style="top: 330px;" data-in="escape" data-out="flat-0.3">slow, but not stuck</div>
+    <div class="say" style="top: 330px;" data-in="flat" data-out="shift-0.3">sharp or flat?</div>
+    <div class="say" style="top: 330px;" data-in="shift" data-out="care-0.3">new data moves the land</div>
+    <div class="say" style="top: 330px;" data-in="care" data-out="bounce-0.3">a picture,<br>not a law</div>
+    <div class="say" style="top: 330px;" data-in="bounce" data-out="edge-0.3">too sharp: you bounce</div>
+    <div class="mid q" style="top: 480px;" data-in="limit" data-out="edge-0.3">the most it can curve</div>
+    <div class="eq" style="top: 550px;" data-in="limit:two" data-out="edge-0.3">2 / step size</div>
+    <div class="say" style="top: 330px;" data-in="edge:gets" data-out="quiz-0.4">it climbs to the limit, and stays</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">Step size 0.1</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">2 / 0.1 = <span class='red'>20</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Step size sets how sharp you can go</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 19.8 Second-order optimisers</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="88.06" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595", GREY = "#8b8a86", WHITE = "#fffdf7", SAND = "#e9e2d2";
+const mid = (x, y, text, cls = "", parent = "art") => add("text", { x, y, text, class: cls, "text-anchor": "middle" }, parent), sum = (a) => a.reduce((s, v) => s + v, 0), seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+// Random numbers that are the same every time.
+const uni = (i, s = 0) => { let h = (i * 374761393 + s * 668265263 + 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 15), 2246822519); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const nrm = (i, s = 0) => Math.sqrt(-2 * Math.log(uni(i, s) + 1e-12)) * Math.cos(6.283185307 * uni(i, s + 7919)), bell = (x, m = 0, s = 1) => Math.exp(-((x - m) ** 2) / 2 / s / s);
+const area = (P, f, a, b, n = 160) => { let d = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(b)} ${P.Y(0)}Z`; };
+const col = (a, b, s) => { const h = (c, i) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16); return `rgb(${[0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * clamp(s))).join(",")})`; };
+let count = 0;
+const clip = (parent, [x, y, w, h]) => { const id = "clip" + count++; add("rect", { x, y, width: w, height: h }, add("clipPath", { id }, parent)); return add("g", { "clip-path": `url(#${id})` }, parent); };
+const curve = (parent, stroke, w = 12, more = {}) => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, parent), dash = { "stroke-dasharray": "16 13" };
+const dot = (parent, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, parent), box = (parent, x, y, w, h, fill, rx = 10, more = {}) => add("rect", { x, y, width: w, height: h, fill, rx, ...more }, parent);
+const pathOf = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+// Bars for a signal that starts at 1 on the right and is multiplied by f at every layer on its way to the left.
+const chain = (parent, n, fill = RED, base = 930, top = 780) => { const w = 930 / n, bs = seq(n, (i) => { box(parent, 95 + i * w + 4, base, w - 8, 34, SAND, 6); return box(parent, 95 + i * w + 4, base, w - 8, 0, fill, 4); }); return (f, upto = n) => { const mx = Math.max(1.6, f ** n); bs.forEach((e, i) => { const k = n - i, h = Math.max(2, (top * f ** k) / mx); set(e, { y: base - 8 - h, height: h, o: clamp(upto - k + 1) }); }); }; };
+// Layers of units with lines between them.
+const net = (parent, sizes, [x, y, w, h], rad = 30, fill = BLUE) => { const at2 = sizes.map((n, l) => seq(n, (i) => [x + (w * l) / (sizes.length - 1), y + (h * (i + 0.5)) / n])), lines = sizes.slice(1).map((n, l) => seq(sizes[l], (i) => seq(n, (j) => add("line", { x1: at2[l][i][0], y1: at2[l][i][1], x2: at2[l + 1][j][0], y2: at2[l + 1][j][1], stroke: GREY, "stroke-width": 4 }, parent)))), units = at2.map((a) => a.map(([p, q]) => dot(parent, p, q, rad, fill))); return { at2, lines, units }; };
+
+const A = add("g", {}), P = plane({ x: [0, 10], y: [0, 10], step: [2, 2], parent: A }), hill = (x) => 5.6 - 0.42 * x + 1.5 * Math.cos(1.45 * x + 0.3) + 0.045 * (x - 5) ** 2; curve(A, BLUE, 14).setAttribute("d", P.path(hill, 0, 10)); const ball = dot(A, 0, 0, 30, RED);
+// A surface z = f(x, y) drawn as a mesh of lines.
+const iso = (x, y, z) => [560 + (x - y) * 215, 560 + (x + y) * 105 - z * 150], mesh = (parent, f, c) => { let d = ""; for (let i = 0; i <= 12; i++) { const u = -1 + i / 6; for (const w of [0, 1]) for (let j = 0; j <= 24; j++) { const v = -1 + j / 12, [a, b] = iso(w ? v : u, w ? u : v, f(w ? v : u, w ? u : v)); d += `${j ? "L" : "M"}${a.toFixed(1)} ${b.toFixed(1)}`; } } return add("path", { d, fill: "none", stroke: c, "stroke-width": 5, "stroke-linejoin": "round" }, parent); };
+const B = add("g", {}); mesh(B, (x, y) => 1.4 * (x * x + y * y) - 1, TB); const [bx, by] = iso(0, 0, -1), bb = dot(B, bx, by - 24, 28, RED), up = add("path", { fill: RED, "fill-opacity": 0.6 }, B);
+const C = add("g", {}), sad = (x, y) => 1.7 * (x * x - y * y); mesh(C, sad, TB); const line2 = (f, c) => curve(C, c, 11).setAttribute("d", pathOf(seq(41, (i) => iso(...f(-1 + i / 20))))); line2((v) => [v, 0, sad(v, 0)], RED); line2((v) => [0, v, sad(0, v)], GOLD); const sb = dot(C, 0, 0, 28, INK, { stroke: PAPER, "stroke-width": 5 });
+const D = add("g", {}), G = plane({ x: [0, 10], y: [0, 10], step: [2, 2], parent: D }), val = (x) => 8.2 - 7 * Math.exp(-(((x - 2.4) / 0.62) ** 2)) - 7 * Math.exp(-(((x - 6.8) / 2.1) ** 4)), v1 = curve(D, BLUE, 14), v2 = curve(D, RED, 11, dash), db = [2.4, 6.8].map((x) => dot(D, G.X(x), G.Y(val(x)) - 28, 28, INK)), gp = [2.4, 6.8].map((x) => add("line", { x1: G.X(x), x2: G.X(x), y1: G.Y(val(x)), stroke: GOLD, "stroke-width": 16 }, D)), nm = [mid(G.X(2.4), G.Y(9), "sharp", "", D), mid(G.X(6.8), G.Y(9), "flat", "", D)], lg = mid(560, 1052, "blue: training data, red: new data", "sm q", D);
+const E = add("g", {}), K = plane({ x: [-4, 4], y: [0, 8], parent: E }), ki = clip(E, [95, 75, 930, 930]), kp = curve(ki, BLUE, 14), kw = curve(ki, RED, 8), kd = dot(ki, 0, 0, 26, INK);
+const F = add("g", {}), S = plane({ x: [0, 100], y: [0, 32], step: [20, 10], parent: F }), shp = (x) => (x < 45 ? 3 + 17 * (x / 45) ** 1.3 : 20 + (1.5 * Math.sin((x - 45) * 0.9) + 0.6 * Math.sin((x - 45) * 2.3)) * clamp((x - 45) / 8)), fl = add("line", { x1: 95, y1: S.Y(20), y2: S.Y(20), stroke: GOLD, "stroke-width": 11, ...dash }, F), fc = curve(F, RED, 11), fd = dot(F, 0, 0, 24, INK), ft = mid(300, S.Y(20) - 30, "2 / step size", "shade", F), fq = mid(300, S.Y(20) - 30, "?", "lg shade", F); add("text", { x: 120, y: 60, class: "q", text: "sharpness (sketch)" }, F); mid(560, 1052, "training steps", "sm q", F);
+lesson((t) => {
+  set(A, { o: show(0.1, "trap-0.3") }); let x = 0.4, v = 0; for (let s = 0; s < Math.max(0, t - 0.8); s += 0.02) { const h = (hill(x + 0.01) - hill(x - 0.01)) / 0.02; v += (-h * 5 - 1.9 * v) * 0.02; x += v * 0.02; } set(ball, { cx: P.X(x), cy: P.Y(hill(x)) - 34 });
+  set(B, { o: show("trap-0.2", "saddle-0.3") }); const u = go("trap:rise", 1.2); set(up, { d: u > 0.05 ? seq(8, (i) => { const q = (i * Math.PI) / 4, [a, b] = iso(0.75 * u * Math.cos(q), 0.75 * u * Math.sin(q), 1.4 * 0.5625 * u * u - 1); return arrow(bx, by, a, b, 6); }).join("") : "" });
+  set(C, { o: show("saddle-0.2", "flat-0.3") }); const w = -0.95 + 0.93 * go("saddle", 2.4) + 0.02, e = go("escape:slow-0.6", 3.4), yy = 0.02 + 0.93 * e ** 3, [cx, cy] = iso(t < at("escape") ? w : w, yy, sad(w, yy)); set(sb, { cx, cy: cy - 24 });
+  set(D, { o: show("flat-0.2", "bounce-0.3") }); const sh = 0.62 * go("shift:moves", 1.2), sq = 1 + (go("care:rescaling", 1.1) - 0) * 2.1, vq = (x) => 8.2 - 7 * Math.exp(-(((x - 2.4) / (0.62 * sq)) ** 2)) - 7 * Math.exp(-(((x - 6.8) / (2.1 / (1 + 0.9 * (sq - 1) / 2.1))) ** 4)), cr = go("care-0.2"); set(v1, { d: G.path(cr > 0 ? vq : val, 0, 10, 300) }); set(v2, { d: G.path((x) => val(x - sh), 0, 10, 300), o: go("shift:new") * (1 - cr) }); set(lg, { o: go("shift:new") * (1 - cr) }); gp.forEach((l, i) => { const p = [2.4, 6.8][i]; set(l, { y2: G.Y(val(p - sh)), o: go(i ? "shift:flat" : "shift:sharp") * (1 - cr) }); }); nm.forEach((l, i) => set(l, { text: sq > 2 ? ["flat?", "sharp?"][i] : ["sharp", "flat"][i], o: go(i ? "flat:flat" : "flat:sharp") }));
+  set(E, { o: show("bounce-0.2", "edge-0.3") }); const a = track(0.5, ["bounce:sharp", 1, 1.7]), eta = 1.32 / (2 * 0.5) / 1.05, q = Math.max(0, (t - at("bounce:each-0.3")) / 0.75), pts = [0.42]; for (let i = 0; i < 12; i++) pts.push(pts[i] * -1.32); const n = Math.min(11, Math.floor(q)), fr = clamp(q - n), xb = pts[n] + (pts[n + 1] - pts[n]) * fr; set(kp, { d: K.path((x) => a * x * x, -4, 4, 200) }); const loop = pts.slice(0, n + 1); set(kw, { d: pathOf([...loop, xb].map((x) => [K.X(x), K.Y(a * x * x)])) }); set(kd, { cx: K.X(Math.max(-4.4, Math.min(4.4, xb))), cy: K.Y(a * xb * xb) - 0 });
+  const z = t > at("quiz-0.4"); set(F, { o: show("edge-0.2", "quiz-0.4") + go("quiz", 0.4) }); const p = z ? 100 : 100 * clamp((t - at("edge:happens")) / (at("edge.end") - at("edge:happens") + 0.2)); set(fc, { d: S.path(shp, 0, Math.max(0.5, p), 400) }); set(fd, { cx: S.X(p), cy: S.Y(shp(p)) }); set(fl, { x2: 95 + 930 * go("edge", 1) }); set(ft, { o: z ? 0 : go("edge") }); set(fq, { o: z ? 1 : 0, text: t > at("answer:twenty-0.2") ? "20" : "?" });
+});
+</script>
+</body>
+</html>

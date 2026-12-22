@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>24.1 Concentration inequalities</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="95.69" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="flip-0.3">24.1</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="flip-0.3">Concentration inequalities</div>
+    <div class="say" style="top: 330px;" data-in="flip" data-out="pile-0.3">right or wrong,<br>like a coin flip</div>
+    <div class="eq" style="top: 560px;" data-in="flip:average-0.6" data-out="pile-0.3"><span class='blue'><span id='sc'></span>%</span> right</div>
+    <div class="say" style="top: 330px;" data-in="pile" data-out="hoeff-0.3">200 tests, 200 scores</div>
+    <div class="say q" style="top: 520px;" data-in="pile:truth" data-out="hoeff-0.3">all near the truth</div>
+    <div class="mid q" style="top: 330px;" data-in="hoeff" data-out="fast-0.3">Hoeffding: a miss of<br>ε or more has chance</div>
+    <div class="eq" style="top: 490px;" data-in="hoeff:most" data-out="fast-0.3">≤ 2 <i>e</i><sup>−2<i>n</i>ε²</sup></div>
+    <div class="mid" style="top: 640px;" data-in="num:hundred" data-out="fast-0.3"><span class='blue'>100</span> examples: 0.27</div>
+    <div class="mid" style="top: 720px;" data-in="num:thousand" data-out="fast-0.3"><span class='red'>1000</span> examples:<br>0.000000004</div>
+    <div class="say" style="top: 330px;" data-in="fast" data-out="bern-0.3">the chance falls exponentially</div>
+    <div class="mid q" style="top: 330px;" data-in="bern" data-out="mcd-0.3">Bernstein: use the spread</div>
+    <div class="mid" style="top: 430px;" data-in="bern:nearly-0.3" data-out="mcd-0.3">1000 examples, ε = 0.02,<br>99% right</div>
+    <div class="mid" style="top: 610px;" data-in="bern:hardly" data-out="mcd-0.3">Hoeffding: 0.90</div>
+    <div class="mid" style="top: 690px;" data-in="bern:far-0.3" data-out="mcd-0.3"><span class='red'>Bernstein: 0.00001</span></div>
+    <div class="mid q" style="top: 330px;" data-in="mcd" data-out="ml-0.3">McDiarmid</div>
+    <div class="say" style="top: 400px;" data-in="mcd:works-0.3" data-out="ml-0.3">any function that no one example can move much</div>
+    <div class="mid" style="top: 330px;" data-in="ml" data-out="quiz-0.4">10,000 test examples:</div>
+    <div class="eq" style="top: 420px;" data-in="ml:test-0.2" data-out="quiz-0.4"><span class='blue'>90%</span> ± 1.4</div>
+    <div class="mid q" style="top: 550px;" data-in="ml:first-0.3" data-out="quiz-0.4">with 95% certainty</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">half of ε,<br>just as sure</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='shade'>4 ×</span> the data</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">An average is hard to fool</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 24.2 PAC learning</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="94.19" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595", GREY = "#8b8a86", WHITE = "#fffdf7", SAND = "#e9e2d2";
+const mid = (x, y, text, cls = "", parent = "art") => add("text", { x, y, text, class: cls, "text-anchor": "middle" }, parent), sum = (a) => a.reduce((s, v) => s + v, 0), seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+// Random numbers that are the same every time.
+const uni = (i, s = 0) => { let h = (i * 374761393 + s * 668265263 + 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 15), 2246822519); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const nrm = (i, s = 0) => Math.sqrt(-2 * Math.log(uni(i, s) + 1e-12)) * Math.cos(6.283185307 * uni(i, s + 7919)), bell = (x, m = 0, s = 1) => Math.exp(-((x - m) ** 2) / 2 / s / s);
+const area = (P, f, a, b, n = 160) => { let d = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(b)} ${P.Y(0)}Z`; };
+const col = (a, b, s) => { const h = (c, i) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16); return `rgb(${[0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * clamp(s))).join(",")})`; };
+let count = 0;
+const clip = (parent, [x, y, w, h]) => { const id = "clip" + count++; add("rect", { x, y, width: w, height: h }, add("clipPath", { id }, parent)); return add("g", { "clip-path": `url(#${id})` }, parent); };
+const curve = (parent, stroke, w = 12, more = {}) => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, parent), dash = { "stroke-dasharray": "16 13" };
+const dot = (parent, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, parent), box = (parent, x, y, w, h, fill, rx = 10, more = {}) => add("rect", { x, y, width: w, height: h, fill, rx, ...more }, parent);
+const pathOf = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+// Bars for a signal that starts at 1 on the right and is multiplied by f at every layer on its way to the left.
+const chain = (parent, n, fill = RED, base = 930, top = 780) => { const w = 930 / n, bs = seq(n, (i) => { box(parent, 95 + i * w + 4, base, w - 8, 34, SAND, 6); return box(parent, 95 + i * w + 4, base, w - 8, 0, fill, 4); }); return (f, upto = n) => { const mx = Math.max(1.6, f ** n); bs.forEach((e, i) => { const k = n - i, h = Math.max(2, (top * f ** k) / mx); set(e, { y: base - 8 - h, height: h, o: clamp(upto - k + 1) }); }); }; };
+// Layers of units with lines between them.
+const net = (parent, sizes, [x, y, w, h], rad = 30, fill = BLUE) => { const at2 = sizes.map((n, l) => seq(n, (i) => [x + (w * l) / (sizes.length - 1), y + (h * (i + 0.5)) / n])), lines = sizes.slice(1).map((n, l) => seq(sizes[l], (i) => seq(n, (j) => add("line", { x1: at2[l][i][0], y1: at2[l][i][1], x2: at2[l + 1][j][0], y2: at2[l + 1][j][1], stroke: GREY, "stroke-width": 4 }, parent)))), units = at2.map((a) => a.map(([p, q]) => dot(parent, p, q, rad, fill))); return { at2, lines, units }; };
+
+const A = add("g", {}), sqs = seq(100, (i) => box(A, 110 + (i % 10) * 91, 90 + Math.floor(i / 10) * 91, 78, 78, SAND, 10)), wrong = new Set([7, 18, 26, 41, 45, 59, 63, 78, 84, 92]), ninety = mid(560, 570, "90%", "xl blue", A), qm = mid(560, 760, "give or take?", "lg", A);
+const B = add("g", {}), P = plane({ x: [-0.15, 0.15], y: [0, 30], step: [0.05, 0], parent: B }); add("line", { x1: 95, x2: 1025, y1: 1005, y2: 1005, stroke: INK, "stroke-width": 5 }, B); const seen = {}, balls = seq(200, (j) => { const v = Math.round(100 * (sum(seq(100, (i) => (uni(i, 900 + j) < 0.9 ? 1 : 0))) / 100 - 0.9)); seen[v] = (seen[v] || 0) + 1; return dot(B, P.X(v / 100), 989 - (seen[v] - 1) * 29, 13.5, BLUE); }); mid(560, 60, "the truth", "", B); 
+const C = add("g", {}), K = plane({ x: [-0.2, 0.2], y: [0, 27], step: [0.1, 0], parent: C }), body = add("path", { fill: TB }, C), tails = add("path", { fill: RED }, C), top2 = curve(C, BLUE, 9), eps = [-1, 1].map((s) => curve(C, GOLD, 9, { d: `M${K.X(0.1 * s)} 75V1005`, ...dash })); add("line", { x1: 95, x2: 1025, y1: 1005, y2: 1005, stroke: INK, "stroke-width": 5 }, C); mid(K.X(0.1), 60, "+ε", "shade", C); mid(K.X(-0.1), 60, "−ε", "shade", C); const cn = mid(560, 60, "", "q", C);
+const D = add("g", {}), F = plane({ x: [0, 400], y: [0, 1], step: [100, 0.25], parent: D }), f1 = curve(D, RED, 14), f2 = curve(D, GREY, 9, dash); mid(560, 1055, "examples", "sm q", D); const rn = mid(700, F.Y(0.17), "one over root n", "q", D); const fl = mid(520, F.Y(0.52), "Hoeffding’s bound", "red", D); add("text", { x: 120, y: 60, class: "q", text: "chance of a miss of 10 points" }, D);
+const E = add("g", {}), half = [0, 1].map((k) => { const o = add("g", {}, E), y = k ? 560 : 100; seq(80, (i) => box(o, 110 + (i % 20) * 45, y + 70 + Math.floor(i / 20) * 78, 36, 66, (k ? i === 47 : uni(i, 4) < 0.5) ? RED : BLUE, 6)); add("text", { x: 110, y: y + 35, text: k ? "nearly always right: calm" : "half right: wild", class: k ? "blue" : "q" }, o); return o; });
+const M = add("g", {}), ti = seq(8, (i) => box(M, 110 + i * 114, 160, 100, 100, i === 4 ? GOLD : BLUE, 12)), fb = box(M, 330, 420, 460, 170, INK, 24), ft = mid(560, 530, "any f", "lg on", M); curve(M, GREY, 12, { d: "M560 280V405M560 605V720" }); add("line", { x1: 130, x2: 990, y1: 800, y2: 800, stroke: INK, "stroke-width": 6 }, M); const md = dot(M, 560, 800, 30, RED), ml2 = mid(560, 930, "moves only a little", "red", M);
+const Z = add("g", {}), z1 = box(Z, 0, 300, 10, 240, TG, 0), z0 = curve(Z, INK, 6, { d: "M95 540H1025" }), zd = dot(Z, 560, 540, 28, INK), zt = mid(560, 640, "± ε", "lg shade", Z), zb = seq(4, (i) => box(Z, 110 + i * 230, 800, 200, 90, BLUE, 12)), zn = mid(560, 980, "examples", "blue", Z);
+lesson((t) => {
+  set(A, { o: show(0.1, "pile-0.3") }); const fr = go("flip-0.3"); set(ninety, { o: 1 - fr }); set(qm, { o: go("bet:far") * (1 - fr) }); const n = 100 * line("flip", at("flip:average") + 0.8 - at("flip")); sqs.forEach((e, i) => set(e, { fill: i < n ? (wrong.has(i) ? RED : BLUE) : SAND, o: fr })); $("sc").textContent = Math.round((100 * seq(100, (i) => i).filter((i) => i < n && !wrong.has(i)).length) / Math.max(1, Math.ceil(n))); 
+  set(B, { o: show("pile-0.2", "hoeff-0.3") }); const m = 200 * line("pile", 6.5); balls.forEach((e, i) => set(e, { o: i < m ? 1 : 0 }));
+  set(C, { o: show("hoeff-0.2", "fast-0.3") }); const nn = track(100, ["num:thousand-0.3", 1.8, 1000]), s = 0.5 / Math.sqrt(nn), f = (x) => bell(x, 0, s) / (s * 2.5066), ta = go("hoeff:miss"); set(body, { d: area(K, f, -0.2, 0.2, 240) }); set(tails, { d: area(K, f, -0.2, -0.1) + area(K, f, 0.1, 0.2), o: ta }); set(top2, { d: K.path(f, -0.2, 0.2, 240) }); set(cn, { text: `n = ${Math.round(nn)}` });
+  set(D, { o: show("fast-0.2", "bern-0.3") }); const q = go("fast", 2.5); set(f1, { d: F.path((x) => Math.min(1, 2 * Math.exp(-0.02 * x)), 0, 400 * q) }); set(f2, { d: F.path((x) => Math.min(1, 1 / Math.sqrt(x + 1e-9)), 0, 400 * go("fast:exponentially-0.6", 1)) }); set(rn, { o: go("fast:exponentially") });
+  set(E, { o: show("bern-0.2", "mcd-0.3") }); set(half[0], { o: go("bern") }); set(half[1], { o: go("bern:nearly-0.3") });
+  set(M, { o: show("mcd-0.2", "ml-0.3") }); const c = go("mcd:changing", 0.8); set(ti[4], { y: 160 - 50 * Math.sin(Math.PI * c), fill: col(BLUE, GOLD, c) }); set(md, { cx: 560 + 60 * go("mcd:move-0.6", 0.9) }); set(ml2, { o: go("mcd:move-0.4") });
+  const z = t > at("quiz-0.4"); set(Z, { o: go("ml-0.2") }); const w = z ? 280 - 140 * go("answer", 1) : 63; set(z1, { x: 560 - w, width: 2 * w, y: 420 }); set(zt, { text: z ? (t > at("answer") ? "± ½ ε" : "± ε") : "± 1.4", y: 340 }); zb.forEach((e, i) => set(e, { o: z ? (i ? go(`answer+${(0.2 * i).toFixed(1)}`) : 1) : 0 })); set(zn, { o: z ? 1 : 0 });
+});
+</script>
+</body>
+</html>

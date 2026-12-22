@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="assets/lesson.css" />
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+<div id="root" data-composition-id="main" data-start="0" data-duration="112.66" data-width="1920" data-height="1080">
   <svg id="art" viewBox="0 0 1920 1080"></svg>
   <div class="side">
     <div class="mid q" style="top: 380px;" data-in="0.1" data-out="coin-0.3">28.9</div>
@@ -23,16 +23,16 @@
     <div class="say" style="top: 520px;" data-in="eps:epsilon" data-out="sgd-0.3">small <span class='red'>ε</span>: very private</div>
     <div class="say" style="top: 330px;" data-in="sgd:cut" data-out="fed-0.3">cut to a fixed length, then add noise</div>
     <div class="say" style="top: 330px;" data-in="fed:model" data-out="ml-0.3">the model travels, the data stays</div>
-    <div class="say" style="top: 520px;" data-in="both:change" data-out="ml-0.3">add noise to the change, too</div>
+    <div class="say" style="top: 520px;" data-in="both:change" data-out="ml-0.3">noise on the change, too</div>
     <div class="say" style="top: 330px;" data-in="ml:price" data-out="quiz-0.4">more privacy needs more people</div>
     <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
     <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">40% say yes.<br>How many really?</div>
     <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
-    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">2 × (40 − 25) = <span class='red'>30%</span></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span style='font-size:80px'>2 × (40 − 25) = <span class='red'>30%</span></span></div>
     <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Learn from everyone, without knowing anyone</div>
-    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: build something of your own</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: build your own</div>
   </div>
-  <audio id="voice" class="clip" data-start="0" data-duration="1" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+  <audio id="voice" class="clip" data-start="0" data-duration="111.16" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
 </div>
 <script>
 const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
@@ -49,7 +49,7 @@ const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M
 // Bars standing on y = base: x of the first, step, width.
 const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
 const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
-const node = (x, y, s, c, p, w = 240) => { const e = grp(p); box(x - w / 2, y - 56, w, 112, c, e, { rx: 56 }); T(x, y + 16, s, "on", e); return e; };
+const node = (x, y, s, c, p, w = 240) => { const e = grp(p); box(x - w / 2, y - 56, w, 112, c, e, { rx: 56 }); const q = T(x, y + 16, s, c === GOLD ? "" : "on", e); if (c === GOLD) q.style.stroke = "none"; return e; };
 const link = (x1, y1, x2, y2, p, c = INK, w = 14) => add("path", { d: arrow(x1, y1, x2, y2, w), fill: c }, p);
 const cut = (x, y, p, s = 44) => ln(`M${x - s} ${y - s}L${x + s} ${y + s}M${x + s} ${y - s}L${x - s} ${y + s}`, RED, 17, p);
 const man = (x, y, c, p, s = 1) => { const e = grp(p), f = [add("circle", { cx: 0, cy: -46, r: 25, fill: c }, e), add("path", { d: "M-40 52V22A40 40 0 0 1 40 22V52Z", fill: c }, e)]; e.setAttribute("transform", `translate(${x} ${y}) scale(${s})`); return { e, put: (u, v, o = 1) => set(e, { transform: `translate(${u.toFixed(1)} ${v.toFixed(1)}) scale(${s})`, o }), paint: (k) => f.forEach((q) => set(q, { fill: k })) }; };

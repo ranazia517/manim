@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>9.4 KL divergence</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="93.27" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="extra-0.3">9.4</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="extra-0.3">KL divergence</div>
+    <div class="mid q" style="top: 330px;" data-in="extra" data-out="coins-0.3">extra bits, every day</div>
+    <div class="eq" style="top: 410px; font-size:80px" data-in="extra:almost" data-out="zero-0.3">2.63 − 1.75 = <span class='shade'>0.88</span></div>
+    <div class="say" style="top: 540px;" data-in="extra:k-0.3" data-out="zero-0.3">the KL divergence</div>
+    <div class="say" style="top: 410px;" data-in="zero:never" data-out="coins-0.3">never below zero</div>
+    <div class="say" style="top: 510px;" data-in="zero:zero#2" data-out="coins-0.3">zero only when<br>the odds match</div>
+    <div class="say" style="top: 330px;" data-in="coins:distance" data-out="hills-0.3">not a distance</div>
+    <div class="eq" style="top: 560px;" data-in="ab:point" data-out="hills-0.3"><span class='shade'>0.74 bits</span></div>
+    <div class="eq" style="top: 790px;" data-in="ba:point" data-out="hills-0.3"><span class='shade'>0.53 bits</span></div>
+    <div class="say" style="top: 330px;" data-in="hills:truth" data-out="fwd-0.3"><span class='blue'>the truth</span>: two hills</div>
+    <div class="say" style="top: 430px;" data-in="hills:model" data-out="fwd-0.3"><span class='red'>our model</span>: one hill</div>
+    <div class="mid q" style="top: 330px;" data-in="fwd" data-out="rev-0.3">forward</div>
+    <div class="say" style="top: 400px;" data-in="fwd" data-out="rev-0.3">KL(<span class='blue'>truth</span> ‖ <span class='red'>model</span>)</div>
+    <div class="say" style="top: 540px;" data-in="fwd:cover-0.3" data-out="rev-0.3">cover everything</div>
+    <div class="mid q" style="top: 330px;" data-in="rev" data-out="ml-0.3">reverse</div>
+    <div class="say" style="top: 400px;" data-in="rev" data-out="ml-0.3">KL(<span class='red'>model</span> ‖ <span class='blue'>truth</span>)</div>
+    <div class="say" style="top: 540px;" data-in="rev:picks" data-out="ml-0.3">pick one</div>
+    <div class="say" style="top: 210px;" data-in="ml:fitting" data-out="quiz-0.4">fitting to data</div>
+    <div class="mid q" style="top: 300px;" data-in="ml:forward" data-out="quiz-0.4">forward</div>
+    <div class="say" style="top: 690px;" data-in="ml:variational" data-out="quiz-0.4">variational inference</div>
+    <div class="mid q" style="top: 780px;" data-in="ml:reverse" data-out="quiz-0.4">reverse</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">The model says rain is impossible. It rains.</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="big" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='red'>∞</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">KL: the extra price of the wrong odds</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 9.5 Mutual information</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="91.77" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595", GREY = "#8b8a86";
+const lg2 = (x) => Math.log(x) / Math.LN2, P1 = [0.5, 0.25, 0.125, 0.125], Q1 = [0.125, 0.125, 0.25, 0.5], sum = (a) => a.reduce((s, v) => s + v, 0);
+const mid = (x, y, text, cls = "", parent = "art") => add("text", { x, y, text, class: cls, "text-anchor": "middle" }, parent);
+// Weather drawings, about 100 px wide, centred on 0, 0. Place them with put().
+const icon = (k, parent = "art") => {
+  const g = add("g", {}, parent);
+  const cloud = (y, s) => add("path", { d: "M-40 24a23 23 0 0 1 3-46a31 31 0 0 1 58-7a27 27 0 0 1 20 53Z", fill: k === "cloud" ? GREY : "#c4c0b6", transform: `translate(0 ${y}) scale(${s})` }, g);
+  if (k === "sun") { for (let i = 0; i < 8; i++) add("line", { x1: 38, x2: 50, y1: 0, y2: 0, stroke: GOLD, "stroke-width": 9, "stroke-linecap": "round", transform: `rotate(${i * 45})` }, g); add("circle", { r: 28, fill: GOLD }, g); }
+  if (k === "cloud") cloud(4, 1);
+  if (k === "rain") { cloud(-14, 0.95); [-22, 2, 26].forEach((x) => add("line", { x1: x, y1: 22, x2: x - 9, y2: 46, stroke: BLUE, "stroke-width": 8, "stroke-linecap": "round" }, g)); }
+  if (k === "snow") for (let i = 0; i < 3; i++) add("path", { d: "M-44 0H44M-30 -12L-18 0L-30 12M30 -12L18 0L30 12", fill: "none", stroke: BLUE, "stroke-width": 7, "stroke-linecap": "round", transform: `rotate(${i * 60 + 90})` }, g);
+  return g;
+};
+const put = (e, x, y, s = 1, o = 1) => set(e, { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(3)})`, o });
+const KIND = ["sun", "cloud", "rain", "snow"];
+// Boxes whose width is a chance and whose height is a number of bits.
+const boxes = (parent, { x = 190, y = 850, w = 800, h = 215, fill = [RED, RED, RED, RED], axis = 3 } = {}) => {
+  const g = add("g", {}, parent);
+  for (let k = 0; k <= axis; k++) { add("line", { x1: x - 14, x2: x + w, y1: y - k * h, y2: y - k * h, stroke: k ? RULE : INK, "stroke-width": 4 }, g); add("text", { x: x - 28, y: y - k * h + 16, "text-anchor": "end", class: "sm q", text: k }, g); }
+  add("text", { x: x - 70, y: y - axis * h - 40, class: "sm q", text: "bits" }, g);
+  const rs = KIND.map((_, i) => add("rect", { fill: fill[i], stroke: PAPER, "stroke-width": 6 }, g)), ic = KIND.map((k) => icon(k, g));
+  return { g, rs, draw: (ws, hs, o = [1, 1, 1, 1]) => { let a = x; ws.forEach((p, i) => { set(rs[i], { x: a, y: y - hs[i] * h, width: p * w, height: Math.max(0, hs[i] * h), o: hs[i] > 0.001 ? o[i] : 0 }); put(ic[i], a + (p * w) / 2, y + 64, Math.min(1, (p * w) / 118), o[i]); a += p * w; }); } };
+};
+const mixA = (a, b, s) => a.map((v, i) => v + (b[i] - v) * s);
+const bump = (m, s) => (x) => Math.exp(-((x - m) ** 2) / 2 / s / s) / s / Math.sqrt(2 * Math.PI);
+const area = (P, f, a, b, n = 160) => { let d = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(b)} ${P.Y(0)}Z`; };
+// The code tree: 0 is sun, 10 cloud, 110 rain, 111 snow.
+const tree = (parent) => {
+  const g = add("g", {}, parent), N = { "": [430, 130], 0: [220, 370], 1: [600, 370], 10: [430, 610], 11: [760, 610], 110: [600, 850], 111: [920, 850] }, es = {};
+  for (const k of ["0", "1", "10", "11", "110", "111"]) { const [a, c] = N[k.slice(0, -1)], [x, y] = N[k]; es[k] = add("line", { x1: a, y1: c, x2: x, y2: y, "stroke-linecap": "round" }, g); }
+  for (const k of ["0", "1", "10", "11", "110", "111"]) { const [a, c] = N[k.slice(0, -1)], [x, y] = N[k]; mid((a + x) / 2 + (x > a ? 46 : -46), (c + y) / 2 + 8, k.slice(-1), "", g); }
+  ["", "1", "11"].forEach((k) => add("circle", { cx: N[k][0], cy: N[k][1], r: 15, fill: INK }, g));
+  const ends = ["0", "10", "110", "111"], ic = ends.map((k, i) => { add("circle", { cx: N[k][0], cy: N[k][1] + 38, r: 76, fill: PAPER }, g); const e = icon(KIND[i], g); return [e, N[k][0], N[k][1] + 40]; });
+  // lit: how strongly each of the four paths is drawn, 0 to 1.
+  return { g, draw: (lit) => { for (const k in es) { const on = Math.max(...ends.map((c, i) => (c.startsWith(k) ? lit[i] : 0))); set(es[k], { stroke: on > 0.5 ? RED : INK, "stroke-width": 6 + 12 * on }); } ic.forEach(([e, x, y], i) => put(e, x, y, 1.1 + 0.3 * lit[i])); } };
+};
+
+const A = add("g", {}), S = 245, y0 = 880; for (let k = 0; k <= 3; k++) { add("line", { x1: 170, x2: 1000, y1: y0 - k * S, y2: y0 - k * S, stroke: k ? RULE : INK, "stroke-width": 4 }, A); add("text", { x: 145, y: y0 - k * S + 16, "text-anchor": "end", class: "sm q", text: k }, A); } add("text", { x: 110, y: 100, class: "sm q", text: "bits a day" }, A);
+const b1 = add("rect", { x: 240, width: 300, fill: BLUE }, A), b2 = add("rect", { x: 640, width: 300, fill: RED }, A), b3 = add("rect", { x: 640, width: 300, fill: GOLD }, A); mid(390, 950, "right code", "", A); mid(790, 950, "wrong code", "", A); const base = add("line", { x1: 240, x2: 940, y1: y0 - 1.75 * S, y2: y0 - 1.75 * S, stroke: INK, "stroke-width": 5, "stroke-dasharray": "16 12" }, A), ex = mid(790, 0, "extra", "bare", A);
+const B = add("g", {}), coin = (x, y, p, c, s) => { const g = add("g", {}, B); add("rect", { x, y, width: 390 * p, height: 100, fill: c }, g); add("rect", { x: x + 390 * p, y, width: 390 * (1 - p), height: 100, fill: c, "fill-opacity": 0.4 }, g); add("text", { x: x + 16, y: y + 68, class: "sm on", text: "heads" }, g); add("text", { x, y: y - 24, text: s }, g); return g; };
+const c1 = coin(120, 200, 0.5, BLUE, "fair"), c2 = coin(600, 200, 0.9, RED, "loaded"); const kb = [[0.737, 460, "truth: fair", "belief: loaded"], [0.531, 730, "truth: loaded", "belief: fair"]].map(([v, y, s, u], i) => { const g = add("g", {}, B); add("text", { x: 120, y: y + 20, class: i ? "red" : "blue", text: s }, g); add("text", { x: 600, y: y + 20, class: i ? "blue" : "red", text: u }, g); return { g, v, r: add("rect", { x: 120, y: y + 60, height: 100, fill: GOLD }, g) }; });
+const mix2 = (x) => 0.6 * bump(-2, 0.7)(x) + 0.4 * bump(2.4, 0.7)(x), hill = (parent, box, top) => { const P = plane({ x: [-6.5, 6.5], y: [0, top], step: [0, 0], box, parent }); const a = add("path", { d: area(P, mix2, -6.5, 6.5, 260), fill: BLUE, "fill-opacity": 0.4 }, parent), m = add("path", { fill: "none", stroke: RED, "stroke-width": 13, "stroke-linejoin": "round" }, parent); add("line", { x1: box[0], x2: box[0] + box[2], y1: P.Y(0), y2: P.Y(0), stroke: INK, "stroke-width": 5 }, parent); return { P, a, m }; };
+const C = add("g", {}), H = hill(C, [95, 170, 930, 700], 0.62), val = mid(H.P.X(0.2), 955, "empty valley", "q", C);
+const D = add("g", {}), h1 = hill(D, [95, 100, 930, 330], 0.62), h2 = hill(D, [95, 590, 930, 330], 0.62); set(h1.m, { d: h1.P.path(bump(-0.25, 2.25), -6.5, 6.5) }); set(h2.m, { d: h2.P.path(bump(-2, 0.7), -6.5, 6.5, 260) });
+const Z = add("g", {}); add("line", { x1: 130, x2: 1000, y1: 850, y2: 850, stroke: INK, "stroke-width": 5 }, Z); add("rect", { x: 200, y: 640, width: 170, height: 210, fill: BLUE }, Z); add("rect", { x: 400, y: 845, width: 170, height: 5, fill: RED }, Z); const rn = icon("rain", Z); put(rn, 385, 935, 1.2); mid(285, 610, "truth", "blue", Z); mid(485, 810, "model: 0", "red", Z); const up = add("path", { fill: GOLD }, Z), ul = mid(800, 930, "surprise", "shade", Z);
+lesson((t) => {
+  set(A, { o: show(0.1, "coins-0.3") }); const g1 = go(0.5, 1), g2 = go("bill:paid", 1), same = show("zero:only", "zero:same+1.4", 0.8), e = 0.875 * go("extra:extra", 0.6) * 1, w = 1.75 + 0.875 * (1 - same); set(b1, { y: y0 - 1.75 * S * g1, height: 1.75 * S * g1 }); set(b2, { y: y0 - w * S * g2, height: w * S * g2 });
+  set(b3, { y: y0 - w * S, height: Math.max(0, (w - 1.75) * S), o: go("extra:extra") }); set(base, { o: go("extra") }); set(ex, { y: y0 - (1.75 + 0.4375) * S + 18, o: go("extra:extra") * (1 - same) });
+  set(B, { o: show("coins-0.2", "hills-0.3") }); set(c1, { o: go("coins:one") }); set(c2, { o: go("coins:other") }); kb.forEach(({ g, v, r }, i) => { set(g, { o: go(i ? "ba" : "ab") }); set(r, { width: 1000 * v * go(i ? "ba:point" : "ab:point", 0.9) }); });
+  set(C, { o: show("hills-0.2", "ml-0.3") }); const a = go("fwd:spreads-0.4", 1.4), c = go("rev:picks-0.4", 1.4), m = 0.8 + (-0.25 - 0.8) * a + (-2 + 0.25) * c, s = 1.1 + (2.25 - 1.1) * a + (0.7 - 2.25) * c; set(H.m, { d: H.P.path(bump(m, s), -6.5, 6.5, 260), o: go("hills:model") }); set(val, { o: show("fwd:empty", "rev-0.3") });
+  set(D, { o: show("ml-0.2", "quiz-0.4") });
+  set(Z, { o: go("quiz", 0.4) }); const u = go("answer", 1.6); set(up, { d: arrow(800, 850, 800, 850 - 770 * u, 60) }); set(ul, { o: go("answer") });
+});
+</script>
+</body>
+</html>

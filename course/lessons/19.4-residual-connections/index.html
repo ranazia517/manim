@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>19.4 Residual connections</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="90.06" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="worse-0.3">19.4</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="worse-0.3">Residual connections</div>
+    <div class="mid q" style="top: 330px;" data-in="worse" data-out="odd-0.3">training error (sketch)</div>
+    <div class="say" style="top: 400px;" data-in="worse:worse" data-out="odd-0.3">more layers,<br>more error</div>
+    <div class="say" style="top: 330px;" data-in="odd" data-out="add-0.3">copying is hard to learn</div>
+    <div class="eq" style="top: 330px;" data-in="add:shortcut" data-out="back-0.3"><i>x</i> + <span class='red'><i>f</i>(<i>x</i>)</span></div>
+    <div class="say" style="top: 480px;" data-in="change" data-out="back-0.3">learn only the change</div>
+    <div class="mid q" style="top: 330px;" data-in="back" data-out="paths-0.3">slope on the way back</div>
+    <div class="eq" style="top: 400px;" data-in="back:one-0.3" data-out="paths-0.3"><span class='shade'>1</span> + <span class='red'><i>f</i> ′</span></div>
+    <div class="mid q" style="top: 560px;" data-in="one" data-out="paths-0.3">ten blocks, <i>f</i> ′ = 0.1</div>
+    <div class="say" style="top: 630px; font-size:70px" data-in="one:nothing-0.6" data-out="paths-0.3">without: <span class='red'>0.0000000001</span></div>
+    <div class="say" style="top: 730px; font-size:70px" data-in="one:there-0.6" data-out="paths-0.3">with: <span class='shade'>2.6</span></div>
+    <div class="say" style="top: 330px;" data-in="paths" data-out="eight-0.3">through, or around</div>
+    <div class="eq" style="top: 330px;" data-in="eight" data-out="ml-0.3">2 × 2 × 2 = <span class='red'>8</span></div>
+    <div class="say" style="top: 330px;" data-in="ml" data-out="quiz-0.4">152 layers in 2015</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">4 blocks,<br>4 shortcuts</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer:sixteen-0.3" data-out="end-0.4">2<sup>4</sup> = <span class='red'>16</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Learn what to add to the input</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 19.5 Dropout, weight decay, augmentation</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="88.56" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595", GREY = "#8b8a86", WHITE = "#fffdf7", SAND = "#e9e2d2";
+const mid = (x, y, text, cls = "", parent = "art") => add("text", { x, y, text, class: cls, "text-anchor": "middle" }, parent), sum = (a) => a.reduce((s, v) => s + v, 0), seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+// Random numbers that are the same every time.
+const uni = (i, s = 0) => { let h = (i * 374761393 + s * 668265263 + 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 15), 2246822519); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const nrm = (i, s = 0) => Math.sqrt(-2 * Math.log(uni(i, s) + 1e-12)) * Math.cos(6.283185307 * uni(i, s + 7919)), bell = (x, m = 0, s = 1) => Math.exp(-((x - m) ** 2) / 2 / s / s);
+const area = (P, f, a, b, n = 160) => { let d = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(b)} ${P.Y(0)}Z`; };
+const col = (a, b, s) => { const h = (c, i) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16); return `rgb(${[0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * clamp(s))).join(",")})`; };
+let count = 0;
+const clip = (parent, [x, y, w, h]) => { const id = "clip" + count++; add("rect", { x, y, width: w, height: h }, add("clipPath", { id }, parent)); return add("g", { "clip-path": `url(#${id})` }, parent); };
+const curve = (parent, stroke, w = 12, more = {}) => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, parent), dash = { "stroke-dasharray": "16 13" };
+const dot = (parent, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, parent), box = (parent, x, y, w, h, fill, rx = 10, more = {}) => add("rect", { x, y, width: w, height: h, fill, rx, ...more }, parent);
+const pathOf = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+// Bars for a signal that starts at 1 on the right and is multiplied by f at every layer on its way to the left.
+const chain = (parent, n, fill = RED, base = 930, top = 780) => { const w = 930 / n, bs = seq(n, (i) => { box(parent, 95 + i * w + 4, base, w - 8, 34, SAND, 6); return box(parent, 95 + i * w + 4, base, w - 8, 0, fill, 4); }); return (f, upto = n) => { const mx = Math.max(1.6, f ** n); bs.forEach((e, i) => { const k = n - i, h = Math.max(2, (top * f ** k) / mx); set(e, { y: base - 8 - h, height: h, o: clamp(upto - k + 1) }); }); }; };
+// Layers of units with lines between them.
+const net = (parent, sizes, [x, y, w, h], rad = 30, fill = BLUE) => { const at2 = sizes.map((n, l) => seq(n, (i) => [x + (w * l) / (sizes.length - 1), y + (h * (i + 0.5)) / n])), lines = sizes.slice(1).map((n, l) => seq(sizes[l], (i) => seq(n, (j) => add("line", { x1: at2[l][i][0], y1: at2[l][i][1], x2: at2[l + 1][j][0], y2: at2[l + 1][j][1], stroke: GREY, "stroke-width": 4 }, parent)))), units = at2.map((a) => a.map(([p, q]) => dot(parent, p, q, rad, fill))); return { at2, lines, units }; };
+
+const A = add("g", {}), P = plane({ x: [0, 10], y: [0, 10], step: [2, 2], parent: A }), e20 = (x) => 1.6 + 7.2 * Math.exp(-x / 1.7), e56 = (x) => 2.9 + 6.4 * Math.exp(-x / 2.2), c1 = curve(A, BLUE, 13), c2 = curve(A, RED, 13), t1 = mid(840, P.Y(1.6) + 66, "20 layers", "blue", A), t2 = mid(840, P.Y(2.9) - 56, "56 layers", "red", A); mid(560, 1052, "training steps", "sm q", A);
+const O = add("g", {}); const ob = seq(5, (i) => box(O, 130 + i * 180, 420, 130, 220, i < 2 ? TB : SAND, 14)); const op = add("path", { fill: GREY, d: seq(6, (i) => arrow(80 + i * 180 + (i ? 0 : 0), 530, 126 + i * 180, 530, 9)).join("") }, O), oq = seq(3, (i) => mid(555 + i * 180, 555, "copy", "sm bare", O)), ol = [mid(285, 740, "useful layers", "blue", O), mid(735, 740, "extra layers", "", O)];
+const B = add("g", {}), bx = box(B, 380, 560, 360, 190, TR, 18, { stroke: RED, "stroke-width": 6 }); mid(560, 680, "f", "xl bare", B).style.fontStyle = "italic"; const sc = curve(B, GOLD, 16), w1 = add("path", { fill: INK, d: arrow(110, 655, 372, 655, 13) }, B), w2 = add("path", { fill: INK, d: arrow(740, 655, 822, 655, 13) }, B), pl = add("g", {}, B); dot(pl, 868, 655, 44, PAPER, { stroke: INK, "stroke-width": 8 }); mid(868, 678, "+", "lg bare", pl); add("path", { fill: INK, d: arrow(914, 655, 1022, 655, 13) }, B); mid(140, 610, "x", "lg", B).style.fontStyle = "italic"; const zero = mid(560, 830, "output: 0", "red", B), bk = add("path", { fill: GOLD }, B), bk2 = add("path", { fill: RED }, B);
+const R1 = add("g", {}), r1 = chain(R1, 10, RED, 440, 250), r2 = chain(R1, 10, GOLD, 900, 330); mid(560, 145, "without the shortcut", "red", R1); mid(560, 565, "with the shortcut", "shade", R1);
+// One path through n blocks; bit i says whether block i is used.
+const way = (parent, n, x, y, w, h, thick) => { const g = add("g", {}, parent), s = w / n, up = add("path", { fill: "none", stroke: RULE, "stroke-width": thick * 0.7 }, g), bs = seq(n, (i) => box(g, x + i * s + s * 0.25, y - h * 0.3, s * 0.5, h * 0.6, SAND, 8)), p = add("path", { fill: "none", stroke: RED, "stroke-width": thick, "stroke-linejoin": "round", "stroke-linecap": "round" }, g); const seg = (i, on) => (on ? `L${x + (i + 1) * s} ${y}` : `L${x + (i + 0.12) * s} ${y}Q${x + (i + 0.16) * s} ${y - h * 0.62} ${x + (i + 0.5) * s} ${y - h * 0.62}Q${x + (i + 0.84) * s} ${y - h * 0.62} ${x + (i + 0.88) * s} ${y}L${x + (i + 1) * s} ${y}`); up.setAttribute("d", `M${x} ${y}` + seq(n, (i) => seg(i, true)).join("") + `M${x} ${y}` + seq(n, (i) => seg(i, false)).join("")); return (bits, o = 1) => { set(p, { d: `M${x} ${y}` + seq(n, (i) => seg(i, (bits >> i) & 1)).join("") }); bs.forEach((e, i) => set(e, { fill: (bits >> i) & 1 ? TR : SAND })); set(g, { o }); }; };
+const W = add("g", {}), big = way(W, 3, 95, 560, 930, 330, 14), V = add("g", {}), eight = seq(8, (i) => way(V, 3, i % 2 ? 580 : 95, 220 + Math.floor(i / 2) * 215, 440, 140, 9));
+const M = add("g", {}), mb = seq(152, (i) => box(M, 95 + (i % 38) * 24.4, 190 + Math.floor(i / 38) * 200, 17, 110, BLUE, 4)); 
+const Z = add("g", {}), zw = way(Z, 4, 95, 520, 930, 260, 13), Y = add("g", {}), z16 = seq(16, (i) => way(Y, 4, 95 + (i % 2) * 485, 150 + Math.floor(i / 2) * 113, 440, 84, 7));
+lesson((t) => {
+  set(A, { o: show(0.1, "odd-0.3") }); const p = clamp((t - 1.2) / 5), q = go("worse", 3.2); set(c1, { d: P.path(e20, 0, Math.max(0.05, 10 * p)) }); set(c2, { d: P.path(e56, 0, Math.max(0.05, 10 * q)), o: q > 0 ? 1 : 0 }); set(t1, { o: go("worse:twenty") }); set(t2, { o: go("worse:fifty") });
+  set(O, { o: show("odd-0.2", "add-0.3") }); ob.forEach((e, i) => set(e, { o: i < 2 ? 1 : go("odd:extra") })); oq.forEach((e) => set(e, { o: go("odd:copy") })); set(ol[1], { o: go("odd:extra") });
+  set(B, { o: show("add-0.2", "one-0.3") }); const s = go("add:carry", 1.6); set(sc, { d: `M250 655Q250 380 560 380Q868 380 868 600`, "stroke-dasharray": `${1100 * s} 2000`, o: s > 0 ? 1 : 0 }); set(pl, { o: 1 }); set(zero, { o: show("change:nothing", "back-0.1") }); set(bx, { fill: t > at("change:zero-0.2") && t < at("back") ? SAND : TR }); const k = go("back", 1.2), k2 = go("back:plus", 1.2); set(bk, { d: k > 0.03 ? arrow(860, 300, 860 - 600 * k, 300, 14) : "" }); set(bk2, { d: k2 > 0.03 ? arrow(860, 850, 860 - 600 * k2, 850, 5) : "" });
+  set(R1, { o: show("one-0.2", "paths-0.3") }); r1(0.1, 10 * go("one", 1.4)); r2(1.1, 10 * go("one:with-0.2", 1.4));
+  set(W, { o: show("paths-0.2", "eight-0.3") }); big(t < at("paths:through-0.2") ? 7 : t < at("paths:around-0.2") ? 7 : 5 ^ (Math.floor((t - at("paths:around-0.2")) / 0.9) * 3 % 8)); set(V, { o: show("eight-0.2", "ml-0.3") }); eight.forEach((f, i) => f([7, 3, 5, 6, 1, 2, 4, 0][i], go(`eight+${(i * 0.4).toFixed(1)}`)));
+  set(M, { o: show("ml-0.2", "quiz-0.4") }); const mm = 152 * go("ml", 2.6); mb.forEach((e, i) => set(e, { o: clamp(mm - i) }));
+  const a = go("answer-0.1"); set(Z, { o: go("quiz", 0.4) * (1 - a) }); zw(15); set(Y, { o: a }); z16.forEach((f, i) => f(15 - i, go(`answer+${(i * 0.13).toFixed(2)}`)));
+});
+</script>
+</body>
+</html>
