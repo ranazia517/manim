@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>28.9 Differential privacy and federated learning</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="coin-0.3">28.9</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="coin-0.3">Differential privacy and federated learning</div>
+    <div class="say" style="top: 330px;" data-in="coin:heads" data-out="deny-0.3"><span class='blue'>heads</span>: the truth</div>
+    <div class="say" style="top: 450px;" data-in="coin:tails" data-out="deny-0.3"><span class='red'>tails</span>: the second coin</div>
+    <div class="say" style="top: 330px;" data-in="deny:nothing" data-out="solve-0.3">a “yes” proves nothing</div>
+    <div class="eq" style="top: 330px;" data-in="solve:double" data-out="eps-0.3">2 × (yes − ¼)</div>
+    <div class="say" style="top: 330px;" data-in="eps:almost" data-out="sgd-0.3">with you or without you: almost the same</div>
+    <div class="say" style="top: 520px;" data-in="eps:epsilon" data-out="sgd-0.3">small <span class='red'>ε</span>: very private</div>
+    <div class="say" style="top: 330px;" data-in="sgd:cut" data-out="fed-0.3">cut to a fixed length, then add noise</div>
+    <div class="say" style="top: 330px;" data-in="fed:model" data-out="ml-0.3">the model travels, the data stays</div>
+    <div class="say" style="top: 520px;" data-in="both:change" data-out="ml-0.3">add noise to the change, too</div>
+    <div class="say" style="top: 330px;" data-in="ml:price" data-out="quiz-0.4">more privacy needs more people</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">40% say yes.<br>How many really?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">2 × (40 − 25) = <span class='red'>30%</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Learn from everyone, without knowing anyone</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: build something of your own</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="1" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const node = (x, y, s, c, p, w = 240) => { const e = grp(p); box(x - w / 2, y - 56, w, 112, c, e, { rx: 56 }); T(x, y + 16, s, "on", e); return e; };
+const link = (x1, y1, x2, y2, p, c = INK, w = 14) => add("path", { d: arrow(x1, y1, x2, y2, w), fill: c }, p);
+const cut = (x, y, p, s = 44) => ln(`M${x - s} ${y - s}L${x + s} ${y + s}M${x + s} ${y - s}L${x - s} ${y + s}`, RED, 17, p);
+const man = (x, y, c, p, s = 1) => { const e = grp(p), f = [add("circle", { cx: 0, cy: -46, r: 25, fill: c }, e), add("path", { d: "M-40 52V22A40 40 0 0 1 40 22V52Z", fill: c }, e)]; e.setAttribute("transform", `translate(${x} ${y}) scale(${s})`); return { e, put: (u, v, o = 1) => set(e, { transform: `translate(${u.toFixed(1)} ${v.toFixed(1)}) scale(${s})`, o }), paint: (k) => f.forEach((q) => set(q, { fill: k })) }; };
+
+const A = grp(), am = Array.from({ length: 10 }, (_, i) => man(170 + (i % 5) * 195, 400 + Math.floor(i / 5) * 220, i === 9 ? RED : BLUE, A, 1.25)), at1 = T(560, 200, "", "xl", A), am2 = T(560, 860, "10 × 3000 − 9 × 2900", "lg", A), am3 = T(560, 950, "= 3900, your pay", "lg red", A);
+const coin = (x, y, s, c, p) => { const e = grp(p); add("circle", { cx: x, cy: y, r: 84, fill: c, stroke: INK, "stroke-width": 9 }, e); add("circle", { cx: x, cy: y, r: 66, fill: "none", stroke: INK, "stroke-width": 4 }, e); T(x, y + 26, s, "lg bare", e).setAttribute("fill", INK); return e; };
+const B = grp(); coin(200, 540, "?", GOLD, B); const b1 = grp(B), b2 = grp(B), b3 = grp(B); link(290, 470, 460, 330, b1); T(330, 350, "heads", "blue", b1); box(490, 210, 440, 150, BLUE, b1, { rx: 26 }); T(710, 308, "the truth", "lg on", b1); link(290, 610, 430, 720, b2); T(310, 740, "tails", "red", b2); coin(530, 780, "?", GOLD, b2); link(625, 740, 740, 680, b3); link(625, 825, 740, 885, b3); box(770, 590, 230, 130, RED, b3, { rx: 26 }); T(885, 680, "yes", "lg on", b3); box(770, 830, 230, 130, "#8b887f", b3, { rx: 26 }); T(885, 920, "no", "lg on", b3);
+const D = grp(), dm = Array.from({ length: 40 }, (_, i) => man(130 + (i % 10) * 95, 300 + Math.floor(i / 10) * 150, "#8b887f", D, 0.72)), rr = rng(15), yes = Array.from({ length: 40 }, () => rr() < 0.45); const dq = T(560, 180, "yes: the truth, or the coin?", "lg", D), dn = T(560, 960, "each one hidden, the average clear", "", D);
+const share = (p, k) => { const e = grp(p), X = (v) => 110 + 9 * v, y = 420, h = 230, tru = [box(X(0), y, 9 * k / 2, h, BLUE, e), box(X(k / 2), y, 9 * (50 - k / 2), h, "#b9cbe0", e)], cy = box(X(50), y, 225, h, RED, e), cn = box(X(75), y, 225, h, "#cfc6b3", e); ln(`M${X(50)} ${y - 50}V${y + h + 50}`, INK, 8, e); T(X(25), y - 40, "told the truth", "", e); T(X(75), y - 40, "coin decided", "", e); T(X(62.5), y + 140, "yes", "lg on", e); T(X(87.5), y + 140, "no", "lg", e); T(X(k / 4), y + 140, "yes", k > 40 ? "lg on" : "on", e); T(X(k / 2 + (50 - k / 2) / 2), y + 140, "no", "lg", e); return { e, tru, cy, cn, X, y, h }; };
+const S = share(undefined, 60), s1 = T(785 - 112, 760, "¼", "xl red", S.e), sx = cut(785 - 112, 535, S.e, 80), s2 = [box(110, 800, 270, 90, BLUE, S.e), box(110 + 270, 800, 270, 90, BLUE, S.e)], s3 = T(690, 868, "× 2", "lg blue", S.e, "start");
+const E = grp(), P = plane({ x: [0, 10], y: [0, 5], step: [2, 1], box: [120, 160, 880, 660], parent: E }), eb = [BLUE, RED].map((c) => add("path", { fill: c, "fill-opacity": 0.3, stroke: c, "stroke-width": 10 }, E)); T(150, 110, "with you", "blue", E, "start"); T(970, 110, "without you", "red", E, "end"); T(560, 900, "the published result", "q", E); const en = T(560, 990, "", "lg", E);
+const F = grp(), fo = [400, 560], an = [[-1.2, 330], [-0.6, 560], [0.1, 180], [0.5, 480], [-1.9, 250], [1.2, 140]], fa = an.map((q, i) => add("path", { fill: i === 1 ? RED : BLUE }, F)), fc = add("circle", { cx: fo[0], cy: fo[1], r: 220, fill: "none", stroke: INK, "stroke-width": 9, "stroke-dasharray": "4 20" }, F); add("circle", { cx: fo[0], cy: fo[1], r: 20, fill: INK }, F); const un = gauss(rng(8)), fz = Array.from({ length: 50 }, () => add("circle", { cx: 760 + 85 * Math.max(-2, Math.min(2, un())), cy: 420 + 85 * Math.max(-2, Math.min(2, un())), r: 12, fill: GOLD, "fill-opacity": 0.8 }, F)), fsum = add("path", { d: arrow(400, 560, 750, 425, 22), fill: INK }, F), ft = T(560, 950, "", "", F);
+const N = grp(); box(420, 120, 280, 190, INK, N, { rx: 24 }); T(560, 240, "model", "lg on", N); const ph = [0, 1, 2, 3].map((i) => { const x = 130 + i * 240; box(x, 640, 140, 240, "#fffdf7", N, { rx: 24, stroke: INK, "stroke-width": 9 }); box(x + 20, 676, 100, 150, "#dce6f1", N, { rx: 8 }); for (let k = 0; k < 3; k++) ln(`M${x + 34} ${704 + k * 42}h${[72, 50, 64][k]}`, BLUE, 10, N); ln(`M${x + 54} 853h32`, INK, 9, N); const x0 = 470 + i * 60, x1 = x + 70; return [add("path", { d: arrow(x0, 330, x1 - 12, 620, 12), fill: "#8b887f" }, N), x0, x1, add("circle", { r: 24, fill: INK }, N), add("circle", { r: 24, fill: RED }, N), box(0, 0, 58, 58, "none", N, { rx: 10, stroke: GOLD, "stroke-width": 9 })]; }); T(560, 960, "data stays at home", "", N);
+const H = share(undefined, 30), hb = [box(110, 800, 135, 90, BLUE, H.e), box(245, 800, 135, 90, BLUE, H.e)], ht = T(410, 868, "30%", "lg red", H.e, "start"), hx = cut(673, 535, H.e, 80), hl = T(560, 260, "40% yes", "xl", H.e);
+lesson((t) => {
+  set(A, { o: show(0.1, "coin-0.3") }); const lv = go("leak:leave", 0.9); am.forEach((m, i) => { if (i === 9) m.put(950 + 40 * lv, 620, 1 - 0.8 * lv); }); set(at1, { text: t > at("leak:new") ? "average 2900" : "average 3000", o: go("leak:average") }); set(am2, { o: go("leak:anyone") }); set(am3, { o: go("leak:pay") * go("leak:anyone+0.5") });
+  set(B, { o: show("coin", "deny-0.3") }); set(b1, { o: go("coin:heads") }); set(b2, { o: go("coin:tails") }); set(b3, { o: go("coin:second") });
+  set(D, { o: show("deny", "solve-0.3") }); dm.forEach((m, i) => m.paint(yes[i] && t > at("deny:yes") + i * 0.02 ? RED : "#8b887f")); set(dq, { o: go("deny:yes") }); set(dn, { o: go("deny:average") });
+  set(S.e, { o: show("solve", "eps-0.3") }); const tk = go("solve:take"); set(s1, { o: go("solve:quarter") }); set(sx, { o: tk }); set(S.cy, { o: 1 - 0.7 * tk }); set(s2[0], { o: tk }); set(s2[1], { o: go("solve:double") }); set(s3, { o: go("solve:double") });
+  set(E, { o: show("eps", "sgd-0.3") }); const dd = track(2.4, ["eps:almost", 1.4, 0.35], ["eps:different", 1.2, 1.5], ["eps:small", 1.2, 0.2]), bl = (m) => P.path((x) => 4.1 * Math.exp(-0.5 * ((x - m) / 1.25) ** 2), 0, 10) + `L${P.X(10)} ${P.Y(0)}L${P.X(0)} ${P.Y(0)}Z`; set(eb[0], { d: bl(5 - dd / 2) }); set(eb[1], { d: bl(5 + dd / 2) }); set(en, { text: "ε = " + fix(dd * 2, 1), o: go("eps:epsilon") });
+  set(F, { o: show("sgd", "fed-0.3") }); const ct = go("sgd:cut", 1), sm = go("sgd:sum"); an.forEach(([a, l], i) => { const v = mix(l, Math.min(l, 220), ct); set(fa[i], { d: arrow(fo[0], fo[1], fo[0] + v * Math.cos(a), fo[1] + v * Math.sin(a), 13), o: 1 - 0.75 * sm }); }); set(fc, { o: go("sgd:cut") }); set(fsum, { o: sm }); fz.forEach((e, i) => set(e, { o: go(at("sgd:noise") + i * 0.02, 0.3) })); set(ft, { text: sm > 0.5 ? "the sum, blurred by noise" : "one arrow for each person", o: 1 });
+  set(N, { o: show("fed", "quiz-0.4") }); const cyc = t < at("fed:back-0.4") ? go("fed:phones", 1.4) : 1, back = go("fed:back", 1.4); ph.forEach(([e, x0, x1, a, c, n], i) => { const p = (k) => [mix(x0, x1, k), mix(330, 610, k)], u = p(cyc), later = t > at("both"), bk = later ? ((t - at("both")) / 2.2 + i * 0.13) % 1 : back, w = p(1 - bk); set(a, { cx: u[0], cy: u[1], o: show("fed:phones", "fed:back-0.2") }); set(c, { cx: w[0], cy: w[1], o: later ? 1 : go("fed:back", 0.2) * (1 - go("fed:average+0.8")) }); set(n, { x: w[0] - 29, y: w[1] - 29, o: go("both:change") }); });
+  set(H.e, { o: go("quiz", 0.4) }); set(hl, { o: go("quiz:forty") }); const ha = go("answer:minus"); set(hx, { o: ha }); set(H.cy, { o: 1 - 0.7 * ha }); set(hb[0], { o: ha }); set(hb[1], { o: go("answer:twice") }); set(ht, { o: go("answer:thirty#2") });
+});
+</script>
+</body>
+</html>

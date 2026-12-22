@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>28.1 Causal graphs and the do-operator</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="sun-0.3">28.1</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="sun-0.3">Causal graphs and the <span style='white-space:nowrap'>do-operator</span></div>
+    <div class="say" style="top: 330px;" data-in="sun:summer" data-out="arrow-0.3">the hidden cause: <span class='shade'>summer</span></div>
+    <div class="say" style="top: 330px;" data-in="arrow:arrow" data-out="three-0.3">an arrow means: this causes that</div>
+    <div class="say" style="top: 330px;" data-in="three:shapes" data-out="coll-0.3">chain, fork, collider</div>
+    <div class="say" style="top: 330px;" data-in="coll:start" data-out="see-0.3">look only where they met, and a fake link appears</div>
+    <div class="say" style="top: 330px;" data-in="see:see" data-out="back-0.3"><span class='blue'>see</span> it fall: expect rain</div>
+    <div class="say" style="top: 450px;" data-in="see:push" data-out="back-0.3"><span class='red'>push</span> it down: nothing</div>
+    <div class="eq" style="top: 600px;" data-in="do:do" data-out="back-0.3">do(X = x)</div>
+    <div class="say" style="top: 330px;" data-in="back:hot" data-out="quiz-0.4">hot with hot,<br>cold with cold:<br>the link is gone</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">you hand out umbrellas.<br>Do the streets get wet?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="say" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='red'>no</span>: that arrow is cut</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Ask what happens when you act</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 28.2 Potential outcomes</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="1" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const node = (x, y, s, c, p, w = 240) => { const e = grp(p); box(x - w / 2, y - 56, w, 112, c, e, { rx: 56 }); T(x, y + 16, s, "on", e); return e; };
+const link = (x1, y1, x2, y2, p, c = INK, w = 14) => add("path", { d: arrow(x1, y1, x2, y2, w), fill: c }, p);
+const cut = (x, y, p, s = 44) => ln(`M${x - s} ${y - s}L${x + s} ${y + s}M${x + s} ${y - s}L${x - s} ${y + s}`, RED, 17, p);
+const man = (x, y, c, p, s = 1) => { const e = grp(p), f = [add("circle", { cx: 0, cy: -46, r: 25, fill: c }, e), add("path", { d: "M-40 52V22A40 40 0 0 1 40 22V52Z", fill: c }, e)]; e.setAttribute("transform", `translate(${x} ${y}) scale(${s})`); return { e, put: (u, v, o = 1) => set(e, { transform: `translate(${u.toFixed(1)} ${v.toFixed(1)}) scale(${s})`, o }), paint: (k) => f.forEach((q) => set(q, { fill: k })) }; };
+
+const A = grp(), mon = [1, 1.5, 2.6, 4.2, 5.6, 6.6, 6.9, 6.2, 4.6, 3, 1.6, 1], ib = mon.map((v, i) => box(120 + i * 75, 0, 32, 0, BLUE, A)), db = mon.map((v, i) => box(154 + i * 75, 0, 24, 0, RED, A)); base(100, 1020, 860, A); T(120, 940, "January", "q", A, "start"); T(1010, 940, "December", "q", A, "end"); T(120, 150, "ice cream", "blue", A, "start"); T(120, 220, "drowning", "red", A, "start"); const sn = grp(A); add("circle", { cx: 860, cy: 190, r: 60, fill: GOLD }, sn); for (let i = 0; i < 10; i++) { const a = (i * Math.PI) / 5; ln(`M${860 + 80 * Math.cos(a)} ${190 + 80 * Math.sin(a)}L${860 + 108 * Math.cos(a)} ${190 + 108 * Math.sin(a)}`, GOLD, 12, sn); } const tmp = ln("M" + mon.map((v, i) => `${152 + i * 75} ${860 - 84 * v - 34}`).join("L"), GOLD, 13, sn);
+const B = grp(); node(560, 260, "summer", GOLD, B, 280); node(270, 780, "ice cream", BLUE, B, 300); node(850, 780, "drowning", RED, B, 300); const ba = [link(490, 335, 310, 700, B), link(630, 335, 810, 700, B)], no = grp(B); ln("M435 780H685", "#8b887f", 10, no, { "stroke-dasharray": "4 22" }); cut(560, 780, no);
+const D = grp(), tri = [["chain", 240, [[190, 0], [560, 0], [930, 0]], [[290, 0, 460, 0], [660, 0, 830, 0]]], ["fork", 540, [[190, 0], [560, 0], [930, 0]], [[460, 0, 290, 0], [660, 0, 830, 0]]], ["collider", 840, [[190, 0], [560, 0], [930, 0]], [[290, 0, 460, 0], [830, 0, 660, 0]]]].map(([w, y, ps, as], k) => { const e = grp(D); ps.forEach(([x, z], i) => { add("circle", { cx: x, cy: y + z, r: 72, fill: i === 1 ? GOLD : BLUE }, e); T(x, y + z + 26, "ABC"[i], "lg on", e); }); as.forEach((q) => link(q[0], y + q[1], q[2], y + q[3], e)); T(120, y - 100, w, "", e, "start"); return e; });
+const E = grp(), un = gauss(rng(14)), pts = Array.from({ length: 90 }, () => [un(), un()]).filter(([a, c]) => Math.abs(a) < 2.4 && Math.abs(c) < 2.4), pl = plane({ x: [-2.6, 2.6], y: [-2.6, 2.6], step: [1, 1], box: [140, 110, 820, 820], parent: E }), pd = pts.map(([a, c]) => [add("circle", { cx: pl.X(a), cy: pl.Y(c), r: 15, fill: BLUE, "fill-opacity": 0.75 }, E), a + c > 1.1]), trd = ln(`M${pl.X(-0.9)} ${pl.Y(2.3)}L${pl.X(2.3)} ${pl.Y(-0.75)}`, RED, 11, E, { "stroke-dasharray": "4 22" }); T(550, 1000, "cause A", "q", E); T(140, 80, "cause B", "q", E, "start");
+const F = grp(); node(560, 170, "air pressure", GOLD, F, 360); const f1 = link(470, 240, 330, 400, F), f2 = link(650, 240, 810, 400, F), sc = cut(400, 320, F), cc = [300, 610, 170]; add("circle", { cx: cc[0], cy: cc[1], r: cc[2], fill: "#fffdf7", stroke: INK, "stroke-width": 14 }, F); for (let i = 0; i < 9; i++) { const a = Math.PI * (0.8 + (1.4 * i) / 8); ln(`M${cc[0] + 128 * Math.cos(a)} ${cc[1] + 128 * Math.sin(a)}L${cc[0] + 148 * Math.cos(a)} ${cc[1] + 148 * Math.sin(a)}`, INK, 8, F); } const nee = ln("", RED, 15, F); add("circle", { cx: cc[0], cy: cc[1], r: 20, fill: INK }, F); T(300, 860, "barometer", "", F); const cl = grp(F); for (const [x, y, q] of [[760, 560, 70], [850, 520, 92], [940, 570, 66]]) add("circle", { cx: x, cy: y, r: q, fill: "#8b887f" }, cl); box(750, 560, 200, 78, "#8b887f", cl, { rx: 36 }); const rn = Array.from({ length: 8 }, (_, i) => ln("", BLUE, 9, F)); T(850, 860, "rain", "", F); const hand = add("path", { fill: RED }, F);
+const K = grp(), kp = plane({ x: [0, 10], y: [0, 10], step: [2, 2], box: [140, 110, 840, 800], parent: K }), ug = gauss(rng(77)), kd = Array.from({ length: 44 }, (_, i) => { const h = i % 2, x = (h ? 7.2 : 2.8) + 0.85 * Math.max(-2, Math.min(2, ug())), y = (h ? 7 : 3) + 0.75 * Math.max(-2, Math.min(2, ug())); return [add("circle", { cx: kp.X(x), cy: kp.Y(y), r: 16, fill: INK, "fill-opacity": 0.75 }, K), h]; }), al = ln(`M${kp.X(1)} ${kp.Y(1.3)}L${kp.X(9.2)} ${kp.Y(8.9)}`, INK, 11, K), fl = [ln(`M${kp.X(0.8)} ${kp.Y(3)}H${kp.X(4.8)}`, BLUE, 13, K), ln(`M${kp.X(5.2)} ${kp.Y(7)}H${kp.X(9.2)}`, RED, 13, K)], ft = [T(kp.X(2.8), kp.Y(0.6), "cold days", "blue", K), T(kp.X(7.2), kp.Y(9.4), "hot days", "red", K)]; T(560, 985, "ice cream", "q", K); T(140, 80, "drowning", "q", K, "start");
+const H = grp(); node(560, 260, "rain", BLUE, H); node(270, 780, "umbrellas", RED, H, 320); node(850, 780, "wet streets", INK, H, 340); const h1 = link(490, 335, 310, 700, H), h2 = link(630, 335, 810, 700, H), hc = cut(400, 517, H);
+lesson((t) => {
+  set(A, { o: show(0.1, "arrow-0.3") }); const k1 = go("ice:ice", 1), k2 = go("ice:drown", 1); ib.forEach((e, i) => { const v = 84 * mon[i] * k1; set(e, { y: 860 - v, height: v }); }); db.forEach((e, i) => { const v = 70 * mon[i] * k2; set(e, { y: 860 - v, height: v }); }); set(sn, { o: go("sun:summer") });
+  set(B, { o: show("arrow", "three-0.3") }); ba.forEach((e, i) => set(e, { o: go(at("arrow:arrow") + 0.4 * i) })); set(no, { o: go("arrow:no") }); set(D, { o: show("three", "coll-0.3") }); tri.forEach((e, i) => set(e, { o: 0.15 + 0.85 * go(["three:chain", "three:fork", "three:collider"][i]) }));
+  set(E, { o: show("coll", "see-0.3") }); const sl = go("coll:look", 0.8); pd.forEach(([e, k]) => set(e, k ? { fill: sl > 0.5 ? RED : BLUE } : { o: 1 - 0.85 * sl })); set(trd, { o: go("coll:look+0.6") });
+  set(F, { o: show("see", "back-0.3") }); const dn = track(0, ["see:falls", 1.2, 1], ["see:push-0.8", 0.6, 0], ["see:push", 0.8, 1]), a = Math.PI * (1.5 + 0.35 - 0.75 * dn), wet = show("see:expect", "see:push-0.8"); set(nee, { d: `M${cc[0]} ${cc[1]}L${(cc[0] + 118 * Math.cos(a)).toFixed(1)} ${(cc[1] + 118 * Math.sin(a)).toFixed(1)}` }); set(cl, { o: wet }); rn.forEach((e, i) => { const y = 650 + ((t * 260 + i * 47) % 130); set(e, { d: `M${745 + i * 30} ${y.toFixed(1)}l-10 32`, o: wet }); }); set(hand, { d: arrow(560, 480, 440, 520, 20), o: show("see:push", "back-0.3") }); set(f1, { o: 1 - 0.75 * go("do:cuts") }); set(sc, { o: go("do:cuts") });
+  set(K, { o: show("back", "quiz-0.4") }); const bk = go("back:compare", 0.8); kd.forEach(([e, h]) => set(e, { fill: bk > 0.5 ? (h ? RED : BLUE) : INK })); set(al, { o: 1 - bk }); fl.forEach((e, i) => set(e, { o: go(i ? "back:hot" : "back:cold") })); ft.forEach((e, i) => set(e, { o: go(i ? "back:hot" : "back:cold") }));
+  set(H, { o: go("quiz", 0.4) }); set(hc, { o: go("answer:cut") }); set(h1, { o: 1 - 0.75 * go("answer:cut") });
+});
+</script>
+</body>
+</html>
