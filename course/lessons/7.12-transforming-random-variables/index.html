@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>7.12 Transforming random variables</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="double-0.3">7.12</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="double-0.3">Transforming random variables</div>
+    <div class="say" style="top: 330px;" data-in="double:twice" data-out="square-0.3">2 × wider, 2 × lower</div>
+    <div class="say" style="top: 480px;" data-in="rule:area" data-out="square-0.3">the area stays 1</div>
+    <div class="eq" style="top: 330px;" data-in="square:square" data-out="many-0.3"><i>y</i> = <i>x</i>²</div>
+    <div class="say" style="top: 460px;" data-in="half:half" data-out="form-0.3">half the sand: below ¼</div>
+    <div class="eq" style="top: 500px;" data-in="form:new" data-out="many-0.3">new = <span class='op'><span style='border-bottom:5px solid;padding:0 14px'>old</span><span>slope</span></span></div>
+    <div class="say" style="top: 330px;" data-in="many:determinant" data-out="ml-0.3">area grows by | det <b>J</b> |</div>
+    <div class="say" style="top: 400px;" data-in="ml:flows" data-out="quiz-0.4">normalizing flows: bend a bell into data</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">0 to 1, times 4.<br>How high?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4">1 ÷ 4 = <span class='red'>0.25</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Chance is never lost. It gets thinner or thicker</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 7.13 Conditional expectation</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="1" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+
+const grain = rng(6), A = grp(), P = plane({ x: [0, 2.2], y: [0, 1.6], step: [0, 0], box: [130, 180, 860, 620], parent: A }), sa = add("path", { fill: "#efd08c", stroke: GOLD, "stroke-width": 6 }, A), band = ln("", INK, 14, A), kn = [add("circle", { cy: P.Y(0), r: 16, fill: INK }, A), add("circle", { cy: P.Y(0), r: 16, fill: INK }, A)]; [0, 1, 2].forEach((v) => T(P.X(v), P.Y(0) + 80, v, "", A)); const ht = T(0, 0, "", "shade", A), gr = Array.from({ length: 150 }, (_, i) => { const u = grain(), w = grain(); return [u, w, add("circle", { r: 5, fill: "#a8740a" }, A)]; });
+const B = grp(), Xx = (v) => 160 + 800 * v, tp = 400, bot = 860, cols = ["#c8381a", "#1f5fa8", "#e2a413", "#22252b"], strips = Array.from({ length: 10 }, (_, i) => { const f = i % 2 ? "#e2a413" : "#efd08c"; return { i, a: box(Xx(i / 10), tp - 160, 80, 160, f, B), l: add("path", { fill: f, "fill-opacity": 0.35 }, B), b: add("path", { fill: f }, B) }; }); base(150, 970, tp, B); base(150, 970, bot, B); T(110, tp + 14, "x", "", B); T(110, bot + 14, "y", "", B); for (const v of [0, 0.5, 1]) T(Xx(v), tp - 185, v === 0.5 ? "½" : v, "sm q", B); for (const [v, s] of [[0, "0"], [0.25, "¼"], [1, "1"]]) T(Xx(v), bot + 66, s, "sm q", B); const half = ln(`M${Xx(0.5)} ${tp}L${Xx(0.25)} ${bot}`, RED, 9, B), hl = [box(Xx(0), tp - 160, 400, 160, RED, B, { "fill-opacity": 0.35 }), add("path", { fill: RED, "fill-opacity": 0.35 }, B)];
+const D = grp(), small = plane({ x: [-0.5, 5.5], y: [-0.5, 5.5], step: [0, 0], box: [110, 90, 900, 900], parent: D }), quads = []; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) quads.push([i, j, add("path", { fill: (i + j) % 2 ? "#efd08c" : "#f7e6bd", stroke: GOLD, "stroke-width": 5 }, D)]); const warp = (x, y, k) => [x + k * (0.32 * y + 0.18 * Math.sin(1.1 * y) + 0.08 * x), y + k * (0.22 * x + 0.05 * x * y * 0.5)];
+const F = grp(), V = plane({ x: [-5, 5], y: [0, 0.45], step: [0, 0], box: [95, 200, 930, 640], parent: F }), fl = add("path", { fill: "#e9b9aa", stroke: RED, "stroke-width": 9 }, F); base(95, 1025, V.Y(0), F);
+const H = grp(), W = plane({ x: [0, 4.2], y: [0, 1.4], step: [0, 0], box: [130, 180, 860, 620], parent: H }), sh = add("path", { fill: "#efd08c", stroke: GOLD, "stroke-width": 6 }, H); base(130, 990, W.Y(0), H); [0, 1, 2, 3, 4].forEach((v) => T(W.X(v), W.Y(0) + 76, v, "", H)); const wh = T(0, 0, "", "shade", H);
+lesson((t) => {
+  set(A, { o: show(0.1, "square-0.3") }); const w = 1 + go("double:twice", 1.4), pour = go("sand:sand-0.4", 1), X = P.X(w); set(sa, { d: pour > 0 ? `M${P.X(0)} ${P.Y(0)}V${P.Y(pour / w)}H${X}V${P.Y(0)}Z` : "" }); set(band, { d: `M${P.X(0)} ${P.Y(0)}H${X}` }); set(kn[0], { cx: P.X(0) }); set(kn[1], { cx: X }); gr.forEach(([u, v, e]) => set(e, { cx: P.X(0.01 * w + u * w * 0.98), cy: P.Y((0.03 + v * 0.94) * (pour / w)), o: pour })); set(ht, { x: P.X(w / 2), y: P.Y(1 / w) - 26, text: `height ${fix(1 / w, w === 1 || w === 2 ? (w === 1 ? 0 : 1) : 2)}`, o: pour });
+  set(B, { o: show("square", "many-0.3") }); const m = go("square:zero", 1.4), pile = go("dens:squeezed", 1.2); strips.forEach((s) => { const x0 = s.i / 10, x1 = x0 + 0.1, y0 = mix(x0, x0 * x0, m), y1 = mix(x1, x1 * x1, m), o = m > 0 ? 1 : 0, yb = mix(tp, bot, Math.min(1, m * 1.2)); set(s.l, { d: `M${Xx(x0)} ${tp}H${Xx(x1)}L${Xx(y1)} ${yb}H${Xx(y0)}Z`, o }); let q = `M${Xx(y0)} ${bot}`; for (let j = 0; j <= 12; j++) { const y = y0 + ((y1 - y0) * j) / 12, h = Math.min(330, 90 / Math.max(2 * Math.sqrt(y), 0.02)); q += `L${Xx(y)} ${bot - h * pile}`; } set(s.b, { d: q + `L${Xx(y1)} ${bot}Z`, stroke: "#a8740a", "stroke-width": pile > 0 ? 3 : 0, o: pile > 0 ? 1 : 0 }); });
+  const hf = show("half", "dens-0.2"); set(half, { o: go("square:half") }); set(hl[0], { o: hf }); set(hl[1], { d: `M${Xx(0)} ${tp}H${Xx(0.5)}L${Xx(0.25)} ${bot}H${Xx(0)}Z`, o: hf });
+  set(D, { o: show("many", "ml-0.3") }); const k = go("many:become", 1.6); quads.forEach(([i, j, e]) => { const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([x, y]) => warp(x, y, k)); set(e, { d: "M" + c.map(([x, y]) => `${small.X(x)} ${small.Y(y)}`).join("L") + "Z" }); });
+  set(F, { o: show("ml", "quiz-0.4") }); const b1 = 1.9 * go("ml:bend", 2.4); let q = `M${V.X(-5)} ${V.Y(0)}`; for (let i = 0; i <= 240; i++) { const z = -4 + i / 30, y = z * (1 - 0.13 * b1) + b1 * Math.tanh(2 * z), dy = 1 - 0.13 * b1 + (2 * b1) / Math.cosh(2 * z) ** 2; q += `L${V.X(y)} ${V.Y(bell(z) / dy)}`; } set(fl, { d: q + `L${V.X(5)} ${V.Y(0)}Z` });
+  set(H, { o: go("quiz", 0.4) }); const s = 1 + 3 * go("answer:four", 1.2); set(sh, { d: `M${W.X(0)} ${W.Y(0)}V${W.Y(1 / s)}H${W.X(s)}V${W.Y(0)}Z` }); set(wh, { x: W.X(s / 2), y: W.Y(1 / s) - 26, text: s === 1 ? "height 1" : `height ${(1 / s).toFixed(2)}` });
+});
+</script>
+</body>
+</html>

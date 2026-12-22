@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>7.9 Joint, marginal and conditional distributions</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="78.05" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="joint-0.3">7.9</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="joint-0.3">Joint, marginal and conditional distributions</div>
+    <div class="say" style="top: 330px;" data-in="joint:joint" data-out="marg-0.3"><span class='shade'>joint</span>: every pair has its share</div>
+    <div class="say" style="top: 330px;" data-in="marg:add" data-out="cond-0.3"><span class='shade'>marginal</span>: add up what you do not care about</div>
+    <div class="say" style="top: 330px;" data-in="cond:keep" data-out="ind-0.3">given <span class='blue'>rain</span>: keep one row</div>
+    <div class="eq" style="top: 540px;" data-in="scale:half" data-out="ind-0.3">20 ÷ 40 = <span class='blue'>50%</span></div>
+    <div class="say" style="top: 700px;" data-in="scale:conditional" data-out="ind-0.3"><span class='shade'>conditional</span></div>
+    <div class="say" style="top: 330px;" data-in="ind:independent" data-out="hill-0.3">independent: every row the same after rescaling</div>
+    <div class="say" style="top: 330px;" data-in="hill:squash" data-out="ml-0.3">squash: <span class='shade'>marginal</span></div>
+    <div class="say" style="top: 450px;" data-in="hill:slice" data-out="ml-0.3">slice: <span class='red'>conditional</span></div>
+    <div class="eq" style="top: 400px;" data-in="ml:answer" data-out="quiz-0.4">P(answer | input)</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">P(walk | dry)</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='op'><span style='border-bottom:5px solid;padding:0 14px'>30</span><span>60</span></span> = <span class='red'>50%</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Add up to forget. Cut and rescale to learn</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 7.10 Covariance and correlation</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="76.55" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+
+const G = grp(), J = [[30, 20, 10], [5, 20, 15]], Wd = 215, Ht = 190, X0 = 330, Y0 = 210, cx = (j) => X0 + j * Wd, cy = (i) => Y0 + i * (Ht + 14);
+["walk", "bus", "car"].forEach((s, j) => T(cx(j) + 100, Y0 - 40, s, "", G)); const rows = ["dry", "rain"].map((s, i) => T(X0 - 40, cy(i) + 112, s, i ? "blue" : "red", G, "end"));
+const cells = J.flatMap((q, i) => q.map((v, j) => ({ i, j, v, e: box(cx(j), cy(i), Wd - 14, Ht, i ? BLUE : RED, G, { rx: 14 }), l: T(cx(j) + 100, cy(i) + 122, v, "lg bare", G) })));
+const sums = [35, 40, 25].map((v, j) => { const e = grp(G); box(cx(j), cy(2) + 30, Wd - 14, 130, GOLD, e, { rx: 14, "fill-opacity": 0.9 }); T(cx(j) + 100, cy(2) + 122, v, "lg bare", e); return e; }), res = [[[50, 33.3, 16.7]], [[12.5, 50, 37.5]]], rl = [0, 1].map((i) => res[i][0].map((v, j) => T(cx(j) + 100, cy(i) + 116, (v % 1 ? v.toFixed(1) : v) + "%", "bare", G)));
+const H = grp(), P = plane({ x: [-3, 3], y: [-3, 3], step: [0, 0], box: [330, 90, 640, 640], parent: H }), rho = 0.7, rng1 = rng(3), nn = gauss(rng1); for (let i = 0; i < 260; i++) { const a = nn(), c = rho * a + Math.sqrt(1 - rho * rho) * nn(); if (Math.abs(a) < 2.9 && Math.abs(c) < 2.9) add("circle", { cx: P.X(a), cy: P.Y(c), r: 7, fill: INK, "fill-opacity": 0.4 }, H); }
+for (const k of [0.8, 1.5, 2.2]) { let q = ""; for (let i = 0; i <= 90; i++) { const a = (i / 90) * 2 * Math.PI, u = k * Math.cos(a), w = k * (rho * Math.cos(a) + Math.sqrt(1 - rho * rho) * Math.sin(a)); q += `${i ? "L" : "M"}${P.X(u)} ${P.Y(w)}`; } ln(q, INK, 5, H); }
+const M = plane({ x: [-3, 3], y: [0, 0.45], step: [0, 0], box: [330, 770, 640, 200], parent: H }), mb = add("path", { fill: "#efd08c", stroke: GOLD, "stroke-width": 7 }, H), cut = ln("", RED, 9, H), sl = add("path", { fill: "#e9b9aa", stroke: RED, "stroke-width": 7 }, H); base(330, 970, 970, H); const wall = ln("M300 90V730", INK, 5, H);
+const F = grp(), io = [["dry or rain", BLUE, 170], ["walk, bus or car", RED, 690]]; box(400, 440, 320, 200, INK, F, { rx: 26 }); T(560, 562, "model", "lg on", F); add("path", { d: arrow(130, 540, 385, 540, 18), fill: BLUE }, F); add("path", { d: arrow(735, 540, 990, 540, 18), fill: RED }, F); T(250, 480, "input", "blue", F); T(870, 480, "answer", "red", F); T(250, 625, "it rains", "q", F); T(870, 625, "bus: 50%", "q", F);
+lesson((t) => {
+  const quiz = t > at("quiz-0.3"); set(G, { o: show(0.1, "hill-0.3") + go("quiz", 0.4) }); const cond = quiz ? 0 : go("cond:keep", 0.7), scale = quiz ? 0 : go("scale:divide", 0.7), all = quiz ? 0 : go("ind:every", 0.7), dry = quiz ? go("quiz:dry", 0.6) : 0, ans = quiz ? go("answer:half", 0.7) : 0;
+  cells.forEach((c, n) => { const fade = c.i === 0 ? cond * (1 - all) : dry, a = go(`joint:every+${n * 0.15}`), rate = c.v / 40; const pct = c.i ? scale : Math.max(all, 0); const sh = mix(c.v / 45, res[c.i][0][c.j] / 60, pct); set(c.e, { "fill-opacity": 0.12 + 0.55 * sh, o: 1 - 0.82 * fade, stroke: c.i ? BLUE : RED, "stroke-width": quiz && !c.i && c.j === 0 ? 10 * ans : 0 }); set(c.l, { o: a * (1 - 0.82 * fade) * (1 - pct) }); });
+  rl.forEach((q, i) => q.forEach((e) => set(e, { o: i ? scale : all }))); rows.forEach((e, i) => set(e, { o: 1 - 0.8 * (i ? dry : cond * (1 - all)) }));
+  sums.forEach((e, j) => set(e, { o: show(["marg:thirty", "marg:forty", "marg:twenty"][j], "cond-0.2") }));
+  set(H, { o: show("hill", "ml-0.3") }); const sq = go("hill:squash", 1.2); set(mb, { d: under(M, (x) => bell(x) * sq, -3, 3), o: sq > 0 ? 1 : 0 }); const x = 1, ct = go("hill:cut", 0.7), cd = go("hill:conditional", 1); set(cut, { d: `M${P.X(x)} ${P.Y(3)}V${mix(P.Y(3), P.Y(-3), ct)}`, o: ct }); set(wall, { o: go("hill:cut") * 0 }); let q = `M${P.X(x)} ${P.Y(3)}`; for (let i = 0; i <= 80; i++) { const y = 3 - (6 * i) / 80; q += `L${P.X(x) - 330 * cd * bell(y, rho * x, 0.714) } ${P.Y(y)}`; } set(sl, { d: q + "Z", o: cd > 0 ? 0.9 : 0 });
+  set(F, { o: show("ml", "quiz-0.4") });
+});
+</script>
+</body>
+</html>

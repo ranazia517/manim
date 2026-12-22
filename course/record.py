@@ -5,7 +5,8 @@ Usage: python course/record.py <folder of finished lessons> <record.xlsx>
 plan.json lists the lessons. A finished lesson has a folder named like
 2.4-dot-product that holds its video, youtube.json and links.json, which says
 where the files are: {"video": url, "thumbnail": url, "captions": url,
-"made": "2026-12-22", "youtube": url or missing}.
+"made": "2026-12-22", "youtube": url or missing, "drive_copy": "reduced" if the
+video in Drive is a smaller copy}.
 """
 import json
 import subprocess
@@ -19,7 +20,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 COLS = [("Lesson", 9), ("Module", 30), ("Title", 38), ("Status", 11), ("Length", 9), ("Video", 9),
-        ("Thumbnail", 11), ("Captions", 10), ("Date made", 12), ("On YouTube", 13),
+        ("Thumbnail", 11), ("Captions", 10), ("Date made", 12), ("Drive video", 13), ("On YouTube", 13),
         ("What it covers", 48), ("YouTube title", 48), ("YouTube description", 60), ("YouTube tags", 40)]
 FONT, HEAD = "Arial", PatternFill("solid", fgColor="22252B")
 
@@ -52,9 +53,10 @@ def main(made, out):
         folder = done.get(item["lesson"])
         if folder:
             links, tube = json.loads((folder / "links.json").read_text()), json.loads((folder / "youtube.json").read_text())
-            row |= {"Status": "Made", "Length": seconds(next(folder.glob("*.mp4"))) / 86400,
+            row |= {"Status": "Made", "Length": seconds(folder / f"{folder.name}.mp4") / 86400,
                     "Video": links["video"], "Thumbnail": links["thumbnail"], "Captions": links["captions"],
-                    "Date made": date.fromisoformat(links["made"]), "On YouTube": links.get("youtube", "Not yet"),
+                    "Date made": date.fromisoformat(links["made"]), "Drive video": "Smaller copy" if links.get("drive_copy") == "reduced" else "Full quality",
+                    "On YouTube": links.get("youtube", "Not yet"),
                     "YouTube title": tube["title"], "YouTube description": tube["description"],
                     "YouTube tags": ", ".join(tube["tags"])}
         for i, (name, _) in enumerate(COLS, 1):

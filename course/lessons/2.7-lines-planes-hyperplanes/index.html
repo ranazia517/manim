@@ -1,1 +1,71 @@
-<div id="root" data-duration="1"></div><audio data-duration="1">
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>2.7 Lines, planes and hyperplanes</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="79.5" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="normal-0.3">2.7</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="normal-0.3">Lines, planes and hyperplanes</div>
+    <div class="eq" style="top: 230px;" data-in="normal:one" data-out="turn-0.3">normal <span class='red'>(1, 2)</span></div>
+    <div class="eq" style="top: 335px;" data-in="score:every" data-out="turn-0.3">1<i>x</i> + 2<i>y</i> = 8</div>
+    <div class="say" style="top: 490px;" data-in="side:more" data-out="turn-0.3"><span class='red'>more than 8:<br>spam</span></div>
+    <div class="say" style="top: 670px;" data-in="side:less" data-out="turn-0.3"><span class='blue'>less than 8:<br>not spam</span></div>
+    <div class="eq" style="top: 860px;" data-in="test:six#2" data-out="turn-0.3">6 + 2×3 = 12</div>
+    <div class="say" style="top: 330px;" data-in="turn:normal" data-out="plane-0.3"><span class='red'>normal</span>: which way the line faces</div>
+    <div class="say" style="top: 560px;" data-in="turn:number" data-out="plane-0.3">number: where the line sits</div>
+    <div class="say" style="top: 330px;" data-in="plane:three" data-out="ml-0.3">3 measurements: a plane</div>
+    <div class="say" style="top: 560px;" data-in="hyper:hyperplane" data-out="ml-0.3">100: a <span class='red'>hyperplane</span></div>
+    <div class="eq" style="top: 760px;" data-in="hyper:rule" data-out="ml-0.3"><b>w</b> · <b>x</b> = <i>c</i></div>
+    <div class="say" style="top: 400px;" data-in="ml:finding" data-out="quiz-0.4">training: find a good arrow and a good number</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">2 marks, 2 links.<br>Which side?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer:two" data-out="end-0.4">2 + 2×2 = 6</div>
+    <div class="say" style="top: 760px;" data-in="answer:spam" data-out="end-0.4"><span class='blue'>not spam</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">A flat cut is one arrow and one number</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 2.8 Vector spaces and subspaces</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="78.00" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const iso = (x, y, z) => [560 + (x - y) * 390, 790 + (x + y - 1) * 170 - z * 480], isoPath = (ps) => 'M' + ps.map((p) => iso(...p).map((v) => v.toFixed(1)).join(' ')).join('L');
+
+const G = add("g", {}), cp = add("clipPath", { id: "box" }, G); add("rect", { x: 95, y: 75, width: 930, height: 930 }, cp); const wash = add("g", { "clip-path": "url(#box)" }, G), hot = add("path", { fill: RED, "fill-opacity": 0.14 }, wash), cold = add("path", { fill: BLUE, "fill-opacity": 0.14 }, wash);
+const P = plane({ x: [0, 9], y: [0, 9], parent: G }), clip = add("g", { "clip-path": "url(#box)" }, G), cut = add("path", { stroke: INK, "stroke-width": 11 }, clip), nor = add("path", { fill: RED }, G);
+add("text", { x: 1025, y: 1056, "text-anchor": "end", class: "q", text: "exclamation marks" }, G); add("text", { x: 115, y: 130, class: "q", text: "links" }, G);
+const spam = [[4, 5], [7, 5], [3, 7], [8, 3], [5, 7.4], [2, 5.6], [7.4, 7.2], [5.4, 4]], ham = [[1, 1.2], [2.6, 1.6], [3.4, 0.9], [0.8, 2.9], [5, 0.8], [1.2, 2]];
+const dots = [...spam.map((p) => [...p, RED]), ...ham.map((p) => [...p, BLUE])].map(([x, y, f]) => add("circle", { cx: P.X(x), cy: P.Y(y), fill: f }, G));
+const eights = [[2, 3], [4, 2], [6, 1]].map(([x, y]) => { const e = add("g", {}, G); add("circle", { cx: P.X(x), cy: P.Y(y), r: 13, fill: GOLD }, e); add("text", { x: P.X(x) - 14, y: P.Y(y) + 62, "text-anchor": "middle", class: "shade", text: "8" }, e); return e; });
+const probe = (x, y) => { const e = add("g", {}, G); add("circle", { cx: P.X(x), cy: P.Y(y), r: 30, fill: "#f4efe4", stroke: INK, "stroke-width": 9 }, e); add("text", { x: P.X(x), y: P.Y(y) + 17, "text-anchor": "middle", class: "sm bare", text: "?" }, e); return [e, e.firstChild, e.lastChild]; }, p1 = probe(6, 3), p2 = probe(2, 2);
+const B = add("g", {}), lines3 = [[[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1], [0, 0, 1]], [[1, 0, 0], [1, 0, 1]], [[1, 1, 0], [1, 1, 1]], [[0, 1, 0], [0, 1, 1]]]; for (const e of lines3) add("path", { d: isoPath(e), fill: "none", stroke: PALE, "stroke-width": 5 }, B);
+const pts3 = [[0.2, 0.2, -0.3], [0.55, 0.2, -0.35], [0.15, 0.65, -0.25], [0.45, 0.5, -0.3], [0.8, 0.45, -0.4], [0.7, 0.85, -0.35], [0.9, 0.75, 0.2], [0.6, 0.9, 0.3], [0.75, 0.3, 0.2], [0.35, 0.75, 0.35], [0.2, 0.35, 0.3], [0.5, 0.45, 0.35]].map(([x, y, h]) => [x, y, 0.45 + 0.35 * x - 0.2 * y + h]), under = [], over = [];
+const point = (p, col) => { const [x, y] = iso(...p); return add("circle", { cx: x, cy: y, r: 17, fill: col }, B); }; pts3.slice(0, 6).forEach((p) => under.push(point(p, BLUE)));
+const wall = add("path", { d: isoPath([[0, 0, 0.45], [1, 0, 0.8], [1, 1, 0.6], [0, 1, 0.25]]) + "Z", fill: "#efd08c", "fill-opacity": 0.75, stroke: INK, "stroke-width": 7 }, B); pts3.slice(6).forEach((p) => over.push(point(p, RED)));
+lesson((t) => {
+  const quiz = t > at("quiz-0.4"); set(G, { o: show(0.1, "plane-0.3") + go("ml", 0.4) });
+  dots.forEach((e, i) => set(e, { r: 19 * go(`mail:point+${(i * 0.06).toFixed(2)}`, 0.3) }));
+  const th = track(Math.atan2(2, 1), ["turn", 1.1, 0.45], ["turn:turns", 1.1, 1.9], ["turn:change-0.4", 0.7, Math.atan2(2, 1)], ["ml-0.2", 0.1, 0.2], ["ml:finding-0.6", 1.8, Math.atan2(2, 1)]), c = track(8 / Math.sqrt(5), ["turn:line#2-0.3", 0.9, 5.6], ["turn:line#2+0.7", 0.9, 8 / Math.sqrt(5)], ["ml-0.2", 0.1, 6], ["ml:finding-0.6", 1.8, 8 / Math.sqrt(5)]);
+  const n = [Math.cos(th), Math.sin(th)], mid = [n[0] * c, n[1] * c], far = (s, d) => [P.X(mid[0] - n[1] * s + n[0] * d), P.Y(mid[1] + n[0] * s + n[1] * d)].map((v) => v.toFixed(1)).join(" "), k = 14 * go("cut:line", 1);
+  set(cut, { d: `M${far(-k, 0)}L${far(k, 0)}`, o: k > 0 ? 1 : 0 }); set(hot, { d: `M${far(-20, 0)}L${far(20, 0)}L${far(20, 20)}L${far(-20, 20)}Z`, o: go("cut:side") }); set(cold, { d: `M${far(-20, 0)}L${far(20, 0)}L${far(20, -20)}L${far(-20, -20)}Z`, o: go("cut:side") });
+  // The normal starts at (2.4, 2.8) on the line x + 2y = 8.
+  const m = Math.sqrt(5) * go("normal:arrow", 0.9);
+  const off = track(-0.894, ["turn", 0.8, 0]), q = [mid[0] - n[1] * off, mid[1] + n[0] * off]; set(nor, { d: P.vec(q[0], q[1], q[0] + n[0] * m, q[1] + n[1] * m, 18), o: m > 0 ? 1 : 0 });
+  eights.forEach((e, i) => set(e, { o: show(`score:every+${i * 0.25}`, "side") }));
+  const seen = go("test:spam", 0.3); set(p1[0], { o: show("test:six", "turn") }); set(p1[1], { fill: seen > 0.5 ? RED : "#f4efe4" }); set(p1[2], { o: 1 - seen });
+  const no = go("answer:spam", 0.3); set(p2[0], { o: go("quiz:two") }); set(p2[1], { fill: no > 0.5 ? BLUE : "#f4efe4" }); set(p2[2], { o: 1 - no });
+  set(B, { o: show("plane", "ml-0.3") }); set(wall, { o: go("plane:cut", 0.8) });
+});
+</script>
+</body>
+</html>

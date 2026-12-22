@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>7.13 Conditional expectation</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="name-0.3">7.13</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="name-0.3">Conditional expectation</div>
+    <div class="eq" style="top: 330px; font-size: 80px" data-in="name" data-out="all-0.3">E[score | <span class='red'>red</span>] = 70</div>
+    <div class="eq" style="top: 440px; font-size: 80px" data-in="name+0.6" data-out="all-0.3">E[score | <span class='blue'>blue</span>] = 80</div>
+    <div class="eq" style="top: 330px;" data-in="tower:seventy" data-out="spread-0.3"><span class='red'>0.6 × 70</span></div>
+    <div class="eq" style="top: 440px;" data-in="tower:eighty" data-out="spread-0.3">+ <span class='blue'>0.4 × 80</span></div>
+    <div class="eq" style="top: 550px;" data-in="tower:four" data-out="spread-0.3">= 74</div>
+    <div class="say" style="top: 720px;" data-in="tower:rule" data-out="spread-0.3"><span class='shade'>tower rule</span></div>
+    <div class="say" style="top: 330px;" data-in="within:hundred" data-out="best-0.3">within: 100</div>
+    <div class="say" style="top: 440px;" data-in="between:four" data-out="best-0.3">between: 24</div>
+    <div class="say" style="top: 550px;" data-in="between:four#2" data-out="best-0.3">total: <span class='red'>124</span></div>
+    <div class="say" style="top: 720px;" data-in="between:law" data-out="best-0.3"><span class='shade'>law of total variance</span></div>
+    <div class="say" style="top: 330px;" data-in="guess:cheapest" data-out="ml-0.3">the cheapest guess is the average</div>
+    <div class="say" style="top: 400px;" data-in="ml:average" data-out="quiz-0.4">a model learns the average answer, given the input</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">heads: 1 die.<br>Tails: 2 dice, added.</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='op'><span style='border-bottom:5px solid;padding:0 14px'>3.5 + 7</span><span>2</span></span> = <span class='red'>5.25</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Average inside the groups, then over the groups</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 7.14 Inequalities</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="1" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+
+const G = grp(), P = plane({ x: [35, 115], y: [0, 0.041], step: [0, 0], box: [110, 150, 900, 600], parent: G }), f1 = (x) => 0.6 * bell(x, 70, 10), f2 = (x) => 0.4 * bell(x, 80, 10), tot = ln("", INK, 9, G), a1 = add("path", { fill: RED, "fill-opacity": 0.4 }, G), a2 = add("path", { fill: BLUE, "fill-opacity": 0.4 }, G); base(110, 1010, P.Y(0), G); for (const v of [40, 60, 80, 100]) T(P.X(v), P.Y(0) + 62, v, "sm q", G); T(560, P.Y(0) + 250, "test score", "q", G);
+const m1 = ln(`M${P.X(70)} ${P.Y(0)}V${P.Y(0.0255)}`, RED, 8, G), m2 = ln(`M${P.X(80)} ${P.Y(0)}V${P.Y(0.0255)}`, BLUE, 8, G), t1 = T(P.X(70) - 14, P.Y(0.0268), "70", "red", G, "end"), t2 = T(P.X(80) + 14, P.Y(0.0268), "80", "blue", G, "start"), mm = ln(`M${P.X(74)} ${P.Y(0) + 80}V${P.Y(0.0385)}`, INK, 10, G), mt = T(P.X(74), P.Y(0) + 150, "74", "lg", G), w1 = add("path", { fill: RED, d: arrow(P.X(70), 860, P.X(80), 860, 12) + arrow(P.X(70), 860, P.X(60), 860, 12) }, G), w2 = add("path", { fill: BLUE, d: arrow(P.X(80), 905, P.X(90), 905, 12) + arrow(P.X(80), 905, P.X(70), 905, 12) }, G), bt = add("path", { fill: INK, d: arrow(P.X(74), P.Y(0.0278), P.X(70), P.Y(0.0278), 10) + arrow(P.X(74), P.Y(0.0278), P.X(80), P.Y(0.0278), 10) }, G);
+const B = grp(), Q = plane({ x: [45, 95], y: [0, 620], step: [0, 0], box: [130, 160, 860, 640], parent: B }), cost = (v) => 100 + (v - 70) ** 2; base(130, 990, Q.Y(0), B); ln(Q.path(cost, 48, 92), RED, 11, B); for (const v of [50, 60, 70, 80, 90]) T(Q.X(v), Q.Y(0) + 62, v, "sm q", B); T(560, Q.Y(0) + 140, "your guess for a red student", "q", B); T(150, 140, "average cost", "q", B, "start"); const ball = add("circle", { r: 24, fill: INK }, B), low = T(Q.X(70), Q.Y(100) + 78, "lowest", "", B);
+const S = grp(), V = plane({ x: [0, 10], y: [0, 10], step: [2, 2], parent: S }), reg = (x) => 2 + 0.9 * x - 0.055 * x * x + 0.9 * Math.sin(0.8 * x), nn = gauss(rng(17)), sc = Array.from({ length: 170 }, (_, i) => { const x = 0.2 + 9.6 * ((i * 0.618034) % 1); return add("circle", { cx: V.X(x), cy: V.Y(reg(x) + 0.75 * nn()), r: 10, fill: INK, "fill-opacity": 0.35 }, S); }), rc = ln("", RED, 14, S); T(1010, 1056, "input", "q", S, "end"); T(115, 130, "answer", "q", S, "start");
+const H = grp(), coin = (x, y, s, f) => { const e = grp(H); add("circle", { cx: x, cy: y, r: 95, fill: f, stroke: INK, "stroke-width": 7 }, e); T(x, y + 18, s, f === GOLD ? "bare" : "on", e); return e; }, dice = (x, y, e) => { box(x - 60, y - 60, 120, 120, "#fffdf7", e, { rx: 18, stroke: INK, "stroke-width": 7 }); T(x, y + 20, "?", "q bare", e); }, c0 = coin(210, 540, "coin", GOLD), h1 = grp(H), h2 = grp(H); add("path", { d: arrow(320, 490, 520, 320, 12), fill: INK }, h1); dice(620, 290, h1); add("path", { d: arrow(320, 590, 520, 760, 12), fill: INK }, h2); dice(620, 790, h2); dice(770, 790, h2); T(390, 350, "heads", "sm", h1); T(390, 780, "tails", "sm", h2); const v1 = T(770, 312, "3.5", "lg red", H, "start"), v2 = T(870, 820, "7", "lg red", H, "start");
+lesson((t) => {
+  set(G, { o: show(0.1, "best-0.3") }); const p1 = go("two:red", 0.9), p2 = go("two:blue", 0.9); set(a1, { d: under(P, (x) => f1(x) * p1, 35, 115) }); set(a2, { d: under(P, (x) => f2(x) * p2, 35, 115) }); set(m1, { o: go("two:seventy") }); set(t1, { o: go("two:seventy") }); set(m2, { o: go("two:eighty") }); set(t2, { o: go("two:eighty") }); set(tot, { d: P.path((x) => f1(x) + f2(x), 35, 35 + 80 * go("all:whole", 1.2), 200), o: go("all:whole", 0.2) }); set(mm, { o: show("tower:four", "spread:inside-0.2") }); set(mt, { o: show("tower:four", "spread:inside-0.2") });
+  set(w1, { o: go("spread:inside") }); set(w2, { o: go("spread:inside+0.2") }); set(bt, { o: go("spread:themselves") });
+  set(B, { o: show("best", "ml-0.3") }); const v = track(49, ["best:guess", 1.2, 88], ["best:square", 1.3, 56], ["guess:cheapest-0.4", 1.4, 70]); set(ball, { cx: Q.X(v), cy: Q.Y(cost(v)) - 24 }); set(low, { o: go("guess:average") });
+  set(S, { o: show("ml", "quiz-0.4") }); set(rc, { d: V.path(reg, 0.1, 0.1 + 9.8 * go("ml:average", 1.6)) });
+  set(H, { o: go("quiz", 0.4) }); set(h1, { o: go("quiz:heads") }); set(h2, { o: go("quiz:tails") }); set(v1, { o: go("answer:three") }); set(v2, { o: go("answer:seven") });
+});
+</script>
+</body>
+</html>

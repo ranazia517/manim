@@ -1,1 +1,75 @@
-<div id="root" data-duration="1"></div><audio data-duration="1">
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>2.9 Life in many dimensions</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="90.68" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="grid:hundred-0.4">2.9</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="grid:hundred-0.4">Life in many dimensions</div>
+    <div class="eq" style="top: 330px;" data-in="grid:hundred" data-out="ball-0.3">line: 10</div>
+    <div class="eq" style="top: 440px;" data-in="grid:hundred" data-out="ball-0.3">square: 100</div>
+    <div class="eq" style="top: 550px;" data-in="grid:thousand" data-out="ball-0.3">cube: 1,000</div>
+    <div class="eq" style="top: 690px;" data-in="empty:ten" data-out="ball-0.3">10 dimensions:</div>
+    <div class="eq" style="top: 800px;" data-in="empty:billion" data-out="ball-0.3"><span class='red'>10,000,000,000</span></div>
+    <div class="eq" style="top: 330px;" data-in="ball:seventy" data-out="skin-0.3">2: 79%</div>
+    <div class="eq" style="top: 440px;" data-in="ball:fifty" data-out="skin-0.3">3: 52%</div>
+    <div class="eq" style="top: 550px;" data-in="ball:quarter" data-out="skin-0.3">10: <span class='red'>0.25%</span></div>
+    <div class="mid q" style="top: 655px;" data-in="ball:percent" data-out="skin-0.3">how much of the box the ball fills, by dimension</div>
+    <div class="say" style="top: 840px;" data-in="corner:corners" data-out="skin-0.3"><span class='shade'>the rest is corners</span></div>
+    <div class="mid q" style="top: 330px;" data-in="skin:holds" data-out="angle-0.3">share held by the skin</div>
+    <div class="eq" style="top: 410px;" data-in="skin:twenty" data-out="angle-0.3">3: 27%</div>
+    <div class="eq" style="top: 520px;" data-in="skin:nearly" data-out="angle-0.3">100: <span class='red'>99.997%</span></div>
+    <div class="mid q" style="top: 330px;" data-in="angle:random" data-out="room-0.3">angle between two random arrows</div>
+    <div class="eq" style="top: 520px;" data-in="angle:plane" data-out="room-0.3"><span id='dm'>2</span> dimensions</div>
+    <div class="say" style="top: 630px;" data-in="angle:close" data-out="room-0.3">almost always near 90°</div>
+    <div class="say" style="top: 400px;" data-in="room:leaves" data-out="kind-0.3">room for many directions</div>
+    <div class="say" style="top: 400px;" data-in="kind:possible" data-out="quiz-0.4">real data fills only a <span class='shade'>thin sheet</span></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">10 boxes a side, 6 dimensions</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer:million" data-out="end-0.4">1,000,000</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Mostly empty, mostly corners, mostly right angles</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 3.1 A matrix moves space</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="89.18" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const iso = (x, y, z) => [560 + (x - y) * 390, 790 + (x + y - 1) * 170 - z * 480], isoPath = (ps) => 'M' + ps.map((p) => iso(...p).map((v) => v.toFixed(1)).join(' ')).join('L');
+
+const A = add("g", {}), cell = (g, x, y) => add("rect", { x, y, width: 30, height: 30, rx: 4, fill: INK }, g), a1 = add("g", {}, A), a2 = add("g", {}, A), a3 = add("g", {}, A); for (let i = 0; i < 10; i++) cell(a1, 120 + i * 36, 170); const sq = []; for (let j = 0; j < 10; j++) for (let i = 0; i < 10; i++) sq.push([j, cell(a2, 120 + i * 36, 330 + j * 36)]);
+const cu = (x, y, z) => [800 + (x - y) * 20, 640 + (x + y - 10) * 10 - z * 24]; for (const [f, m] of [["#22252b", (i, j) => [[i, 10, j], [i + 1, 10, j], [i + 1, 10, j + 1], [i, 10, j + 1]]], ["#4a4e57", (i, j) => [[10, i, j], [10, i + 1, j], [10, i + 1, j + 1], [10, i, j + 1]]], ["#7a7f8a", (i, j) => [[i, j, 10], [i + 1, j, 10], [i + 1, j + 1, 10], [i, j + 1, 10]]]]) for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) add("path", { d: "M" + m(i, j).map((p) => cu(...p).join(" ")).join("L") + "Z", fill: f, stroke: "#f4efe4", "stroke-width": 3 }, a3);
+const B = add("g", {}), corn = add("path", { d: "M330 110H790V570H330ZM560 110a230 230 0 1 0 0.1 0Z", "fill-rule": "evenodd", fill: GOLD }, B); add("rect", { x: 330, y: 110, width: 460, height: 460, fill: "none", stroke: INK, "stroke-width": 8 }, B); const disc = add("circle", { cx: 560, cy: 340, fill: BLUE }, B);
+const vol = (d) => { let v = d % 2 ? 2 : Math.PI; for (let k = d % 2 ? 3 : 4; k <= d; k += 2) v *= (2 * Math.PI) / k; return v / 2 ** d; }; add("line", { x1: 130, x2: 1000, y1: 930, y2: 930, stroke: INK, "stroke-width": 5 }, B);
+const bars = [2, 3, 4, 5, 6, 7, 8, 9, 10].map((n, i) => { add("text", { x: 185 + i * 95, y: 985, "text-anchor": "middle", class: "sm q", text: n }, B); return { n, r: add("rect", { x: 150 + i * 95, width: 70, fill: BLUE }, B) }; });
+const O = add("g", {}); add("circle", { cx: 560, cy: 540, r: 380, fill: GOLD }, O); const fruit = add("circle", { cx: 560, cy: 540, r: 342, fill: "#f7dfa8" }, O), core = add("circle", { cx: 560, cy: 540, r: 10, fill: INK }, O); add("path", { d: "M560 540H902", stroke: INK, "stroke-width": 5 }, O); add("path", { d: "M902 540H940", stroke: RED, "stroke-width": 16 }, O); add("text", { x: 730, y: 515, "text-anchor": "middle", class: "bare", text: "0.9" }, O); add("text", { x: 985, y: 557, "text-anchor": "middle", class: "red", text: "0.1" }, O);
+const N = add("g", {}), X = (v) => 120 + (v / 180) * 880; for (const v of [0, 90, 180]) add("text", { x: X(v), y: 930, "text-anchor": "middle", class: "q", text: `${v}°` }, N); add("line", { x1: 120, x2: 1000, y1: 850, y2: 850, stroke: INK, "stroke-width": 6 }, N); const hill = add("path", { fill: BLUE, "fill-opacity": 0.85 }, N);
+const F = add("g", {}), rays = Array.from({ length: 48 }, (_, i) => { const a = (i * 137.508 * Math.PI) / 180, l = 270 + 130 * ((i * 0.618034) % 1); return add("path", { d: arrow(560, 540, 560 + l * Math.cos(a), 540 + l * Math.sin(a), 8), fill: [RED, BLUE, GOLD, INK][i % 4] }, F); });
+const Z = add("g", {}); for (const e of [[[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1], [0, 0, 1]], [[1, 0, 0], [1, 0, 1]], [[1, 1, 0], [1, 1, 1]], [[0, 1, 0], [0, 1, 1]]]) add("path", { d: isoPath(e), fill: "none", stroke: PALE, "stroke-width": 5 }, Z);
+const surf = (x, y) => [x, y, 0.5 + 0.26 * Math.sin(2 * Math.PI * x) * (0.6 + 0.4 * y)], net = add("g", {}, Z); for (let k = 0; k <= 10; k++) { const s = Array.from({ length: 41 }, (_, i) => i / 40); add("path", { d: isoPath(s.map((v) => surf(v, k / 10))), fill: "none", stroke: GOLD, "stroke-width": 5 }, net); add("path", { d: isoPath(s.map((v) => surf(k / 10, v))), fill: "none", stroke: GOLD, "stroke-width": 5 }, net); }
+const faces = Array.from({ length: 30 }, (_, i) => { const [x, y] = iso(...surf((i * 0.618034 + 0.07) % 1, (i * 0.754878 + 0.2) % 1)); return add("circle", { cx: x, cy: y, r: 14, fill: RED }, Z); });
+const J = add("g", {}), tens = Array.from({ length: 6 }, (_, i) => add("text", { x: 250 + (i % 3) * 310, y: 460 + Math.floor(i / 3) * 210, "text-anchor": "middle", class: "xl", text: i ? "× 10" : "10" }, J));
+lesson((t) => {
+  set(A, { o: show(0.1, "ball-0.3") }); set(a1, { o: go(0.5) }); sq.forEach(([j, e]) => set(e, { o: go(`grid:square+${(j * 0.09).toFixed(2)}`, 0.3) })); set(a3, { o: go("grid:cube", 0.8) });
+  set(B, { o: show("ball", "skin-0.3") }); set(disc, { r: 230 * go("ball:ball", 0.8) }); set(corn, { o: go("corner:corners") });
+  bars.forEach(({ n, r }, i) => { const h = 300 * vol(n) * go(n === 2 ? "ball:seventy" : n === 3 ? "ball:fifty" : `ball:ten+${((i - 2) * 0.12).toFixed(2)}`, 0.6); set(r, { y: 928 - h, height: h, fill: n === 10 ? RED : BLUE }); });
+  set(O, { o: show("skin", "angle-0.3") });
+  set(N, { o: show("angle", "room-0.3") }); const dim = Math.round(track(Math.log(2), ["angle:thousand-0.3", 3, Math.log(1000)]) * 1e6) / 1e6, dd = Math.exp(dim); $("dm").textContent = Math.round(dd).toLocaleString("en-US");
+  let d = "M120 850"; for (let i = 0; i <= 360; i++) { const s = Math.sin((i / 360) * Math.PI); d += `L${X(i / 2).toFixed(1)} ${(850 - 620 * go("angle:every", 0.8) * (s <= 0 ? (dd < 2.001 ? 1 : 0) : Math.exp((dd - 2) * Math.log(s)))).toFixed(1)}`; } set(hill, { d: d + "L1000 850Z" });
+  set(F, { o: show("room", "kind-0.3") }); rays.forEach((e, i) => set(e, { o: go(`room:room+${(i * 0.04).toFixed(2)}`, 0.3) }));
+  set(Z, { o: show("kind", "quiz-0.4") }); set(net, { o: go("kind:thin", 0.8) }); faces.forEach((e, i) => set(e, { o: go(`kind:faces+${(i * 0.03).toFixed(2)}`, 0.3) }));
+  set(J, { o: go("quiz", 0.4) }); tens.forEach((e, i) => set(e, { o: i ? go(`answer:multiplied+${(i * 0.18).toFixed(2)}`, 0.3) : go("quiz:ten") }));
+});
+</script>
+</body>
+</html>
