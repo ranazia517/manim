@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>10.22 Series and parallel</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="150.07" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="148.67" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+// Two circuits drawn with the usual signs. net(p, x, y, kind): three bulbs in series or side by side; go(t, broken 0 to 1, brightness, flow).
+const seg = (g) => ln("", C.ink, 10, g), run = (path, u) => { let L = 0; const l = path.slice(1).map((q, i) => Math.hypot(q[0] - path[i][0], q[1] - path[i][1])); const T = l.reduce((a, b) => a + b, 0); let d = (((u % 1) + 1) % 1) * T, i = 0; while (i < l.length - 1 && d > l[i]) d -= l[i++]; const k = d / l[i]; return [path[i][0] + (path[i + 1][0] - path[i][0]) * k, path[i][1] + (path[i + 1][1] - path[i][1]) * k]; };
+const net = (p, x, y, kind, z = 1, n = 3) => { const g = put(G(p), x, y, z), w = seg(g), ser = kind === "series", R = ser ? [[-330, 260], [-330, -260], [330, -260], [330, 260], [-330, 260]] : null, xs = Array.from({ length: n }, (_, i) => (i - (n - 1) / 2) * (ser ? 205 : 240) + (ser ? 0 : 120));
+  if (ser) set(w, { d: "M" + R.map((q) => q.join(" ")).join("L") }); else { let d = `M${-350} 260V-260H${xs[n - 1]}M-350 260H${xs[n - 1]}`; xs.forEach((a) => (d += `M${a} -260V260`)); set(w, { d }); }
+  const e = Array.from({ length: 24 }, () => dot(0, 0, 12, "#ffd257", g, { stroke: "#a5630f", "stroke-width": 4 })), cl = put(P.sym(g, "cell", 1.1), ser ? 0 : -350, ser ? 260 : 0, 1, ser ? 0 : -90), b = xs.map((a) => put(P.sym(g, "bulb", 1.05), a, ser ? -260 : 0)), hx = b.map((q, i) => { const c = put(P.cross(g, 64, 13), xs[i], ser ? -260 : 0); return c; }), BR = 1;
+  g.go = (t, brk = 0, br = 0.5, fl = 1) => { b.forEach((q, i) => q.go(brk && (ser || i === BR) ? 0 : br)); hx.forEach((c, i) => c.go(i === BR ? brk : 0)); e.forEach((q, i) => { if (ser) { const [a, c] = run(R, t * 0.05 + i / 24); set(q, { cx: a, cy: c }); op(q, fl * (brk ? 0 : 1)); } else { const j = i % n, m = Math.floor(i / n), P1 = [[-350, 260], [-350, -260], [xs[j], -260], [xs[j], 260], [-350, 260]], [a, c] = run(P1, t * 0.05 + m / (24 / n)); set(q, { cx: a, cy: c }); op(q, brk && j === BR ? 0 : fl); } }); return g; }; return g; };
+const A = P.paper(), strg = [0, 1].map((j) => { const g = put(G(A), 0, 0); ln(j ? "M1040 330Q1420 470 1800 330M1040 240Q1420 380 1800 240" : "M120 330Q500 470 880 330", C.leaf, 12, g); g.b = [0, 1, 2].map((i) => put(P.bulb(g, 0.85), (j ? 1190 : 270) + i * 230, i === 1 ? 400 : 374, 1, 180)); return g; }), wA = [P.word(A, 500, 820, 110, C.red), P.word(A, 1420, 820, 110, C.leaf)];
+const B = P.paper(), n1 = net(B, 500, 500, "series"), n2 = net(B, 1400, 500, "parallel"), wB = [P.word(B, 500, 900, 120, C.red), P.word(B, 1440, 900, 120, C.leaf), P.word(B, 960, 110, 90, C.ink)];
+const D = P.paper(), hs = G(D); box(420, 330, 1080, 560, "#fdf0cf", hs, 0, { stroke: C.ink, "stroke-width": 11 }); shape("M360 330L960 70L1560 330Z", C.red, hs, { stroke: C.ink, "stroke-width": 11 }); ln("M960 330V890", C.ink, 9, hs); const lb = put(P.bulb(D, 0.9), 690, 640, 1, 180), fr = G(D); box(1130, 470, 220, 410, C.white, fr, 12, { stroke: C.ink, "stroke-width": 9 }); ln("M1130 610H1350M1160 520V570M1160 650V730", C.ink, 9, fr); const hum = [0, 1].map((i) => ln("", C.blue, 8, D)), swD = put(P.switch(D, 110), 480, 800, 0.9), wD = [P.word(D, 960, 980, 100, C.leaf)];
+const Y = P.ask(), ny = net(Y, 960, 480, "parallel", 0.72, 2), yw = P.word(Y, 960, 880, 110, C.leaf), st = stars(18);
+film("Series and parallel", (t) => {
+  const s = scenes([[A], [B, "ser-0.2"], [D, "home-0.2"], [G(B), "fin-0.2"], [Y, "you-0.2"]]); if (s === 3) op(B, 1);
+  if (s === 0) { const br = t > at("two:breaks"); strg.forEach((g, j) => g.b.forEach((b, i) => b.go(br ? (j === 0 || i === 1 ? 0 : 0.8) : 0.8))); wA[0].show("all dark", pop("w1:dark"), C.red); wA[1].show("two shine on", pop("w1:shine"), C.leaf); }
+  if (s === 1 || s === 3) { const f = s === 3, b1 = f ? 1 : t > at("bri") - 0.1 ? 0 : go("s1:broken", 0.4), b2 = f ? 0 : t > at("bri") - 0.1 ? 0 : go("p1:broken", 0.4), q = t > at("bri") - 0.1; n1.go(t, b1, q ? 0.16 : 0.5); n2.go(t, b2, q ? 0.9 : 0.5); op(n2, f || t > at("par") - 0.2 ? 1 : 0); wB[0].show(f ? "one gap, all dark" : q ? "each one dim" : "series", f ? 1 : q ? pop("bri:dim") : pop("ser:series"), C.red); wB[1].show(f ? "" : q ? "each one bright" : "parallel", q ? pop("b1:bright") : pop("par:parallel"), C.leaf); wB[2].show(f ? "test every bulb!" : "the battery runs down faster", f ? pop("fin:test") : pop("b2:faster"), C.ink, f ? 960 : 1300, 110); }
+  if (s === 2) { const off = t > at("home:off"), sw = t > at("swi") - 0.1, on = sw ? Math.floor((t - at("swi")) / 1.4) % 2 === 1 : !off; lb.go(on ? 0.8 : 0); swD.go(on ? 1 : 0); hum.forEach((e, i) => { set(e, { d: `M${1390 + i * 34} ${600 + 5 * Math.sin(t * 9)}q22 30 0 60q-22 30 0 60` }); op(e, 0.5 + 0.4 * Math.sin(t * 6 + i)); }); wD[0].show(sw ? "a switch: in series with its own lamp" : "a home: parallel", sw ? pop("swi:series") : pop("home:parallel"), C.leaf); }
+  if (s === 4) { ny.go(t, t > at("you:unscrew") ? 1 : 0, 0.8, 1); yw.show("just as bright", pop("yes:brightly"), C.leaf); Y.go(); }
+  st.burst(s === 2 ? "home:parallel" : "yes:brightly", 960, 420, 500);
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>8.30 Moving shapes</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 8;</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="135.55" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="134.15" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const who = { noor: [150, 1050, 1.35], sami: [1770, 1050, 1.35] }, PN = { panel: [280, 60, 1360, 860] };
+const RB = [[1, 1], [4, 1], [4, 3], [3, 3], [3, 4], [2, 4], [2, 3], [1, 3]], bot = (p, z, c = C.blue) => { const g = G(p), pt = (a, b) => `${(a - 1) * z} ${-(b - 1) * z}`; shape("M" + RB.map(([a, b]) => pt(a, b)).join("L") + "Z", c, g, { stroke: C.ink, "stroke-width": 9 }); dot(1.3 * z, -2.5 * z, z * 0.13, C.white, g); dot(1.7 * z, -2.5 * z, z * 0.13, C.white, g); box(0.6 * z, -1.4 * z, 1.8 * z, 0.7 * z, C.gold, g, 8); for (let i = 0; i < 3; i++) dot((0.95 + i * 0.55) * z, -1.05 * z, z * 0.12, C.red, g); return g; };
+const A = P.stage(who, { ...PN, wall: "#dbe8ef", rug: "#7fa9d6" }); box(400, 130, 1120, 660, C.ink, A, 40); box(440, 170, 1040, 580, "#bfe3f2", A, 14); box(440, 640, 1040, 110, C.green, A, 0); for (const [x, y, w] of [[620, 470, 200], [1080, 380, 220]]) box(x, y, w, 40, C.wood, A, 8); const cA = [600, 900, 1250].map((x) => dot(x, 590, 26, C.gold, A, { stroke: C.dark, "stroke-width": 6 })), bA = bot(A, 60);
+const B = P.stage({ ...who, pip: [1510, 1055, 1.4] }, PN), g = P.grid(B, 430, 780, 88, 12, 7, 0), gn = G(B); for (let i = 0; i <= 12; i++) say(g.X(i), 836, i, 48, C.blue, gn); for (let i = 0; i <= 7; i++) say(388, g.Y(i) + 16, i, 48, C.red, gn); const gh = put(bot(B, 88, "#a9c8e6"), g.X(1), g.Y(1)), b2 = bot(B, 88), t1 = P.poly(B, 3, 13), t2 = P.poly(B, 3, 13), wr = ln("", C.gold, 14, B), ho = ln("", C.red, 14, B), ve = ln("", C.leaf, 14, B), cn = RB.map(() => dot(0, 0, 17, C.gold, B, { stroke: C.ink, "stroke-width": 6 })), co = RB.map(() => dot(0, 0, 17, C.white, B, { stroke: C.ink, "stroke-width": 6 })), wh = P.word(B, 0, 0, 76, C.red), wv = P.word(B, 0, 0, 76, C.leaf), wB = P.word(B, 960, 872, 84, C.leaf), sB = [0, 1].map(() => shape("", "#bfe0ee", B, { stroke: C.blue, "stroke-width": 12 }));
+const D = P.stage(who, { ...PN, wall: "#e6efd9", rug: "#e98a72" }), tl = Array.from({ length: 32 }, (_, i) => { const q = G(D); box(0, 0, 160, 160, "#fdf0cf", q, 0, { stroke: C.white, "stroke-width": 5 }); shape("M0 0H80L160 80V160H80L0 80Z", C.blue, q); shape("M80 0H160V80Z", C.gold, q); shape("M0 80L80 160H0Z", C.red, q); return q; }), st = stars(18);
+film("Moving shapes", (t) => {
+  const s = scenes([[A], [B, "grid-0.2"], [D, "pat-0.2"], [G(B), "you-0.2"]]); if (s === 3) op(B, 1);
+  if (s === 0) { const k = go("game:slides", 2.2), x = 480 + 760 * k; put(bA, x, 640 - 8 * Math.abs(Math.sin(t * 5))); cA.forEach((e, i) => op(e, x + 180 > [600, 900, 1250][i] ? 0 : 1)); A.go({ noor: { mood: during("game") ? "hmm" : "smile" }, sami: { rh: [60, -120] } }); }
+  if (s === 1 || s === 3) {
+    const v = (a, b) => t >= at(a) - 0.1 && (!b || t < at(b) - 0.1), y3 = s === 3; op(gn, v("num", "back") || y3 ? 1 : 0); [gh, b2, t1, t2, ho, ve, ...cn, ...co, ...sB].forEach((e) => op(e, 0)); wr.setAttribute("d", ""); let W = ["", 0, C.leaf], H = ["", 0], V = ["", 0];
+    const path = (a, b, dx, dy, k1, k2) => { set(ho, { d: `M${g.X(a)} ${g.Y(b)}H${g.X(a + dx * k1)}` }); set(ve, { d: `M${g.X(a + dx)} ${g.Y(b)}V${g.Y(b + dy * k2)}` }); op(ho, k1 > 0.02 ? 1 : 0); op(ve, k2 > 0.02 ? 1 : 0); };
+    if (v("grid", "read")) { op(gh, 1); const m = go("j", 0.6), done = go("j:join", 0.5); put(b2, g.X(6), g.Y(3)); op(b2, done); const k0 = t < at("cor") ? 0 : 1, i0 = 0; op(cn[0], k0); set(cn[0], { cx: g.X(1), cy: g.Y(1) }); if (v("cor", "j")) path(1, 1, 5, 2, go("cor:five", 0.8), go("cor:two", 0.6)); set(co[0], { cx: g.X(6), cy: g.Y(3) }); op(co[0], pop("cor:mark") > 0.2 ? 1 : 0); for (let i = 1; i < 8; i++) { const r = i === 1 ? at("all:next") : i === 2 ? at("all:next#2") : at("all:next#3") + (i - 3) * 0.28, k = go(r, 0.6), [a, b] = RB[i]; op(cn[i], k > 0.01 ? 1 : 0); set(cn[i], { cx: g.X(a), cy: g.Y(b) }); set(co[i], { cx: g.X(a + 5 * k), cy: g.Y(b + 2 * k) }); op(co[i], k > 0.01 ? 1 : 0); } if (t < at("cor") && t > at("grid:five")) { H = ["5 right", pop("grid:five"), C.red]; V = ["2 up", pop("grid:two"), C.leaf]; } if (v("name")) W = ["a translation", pop("name:translation"), C.blue]; else if (v("j")) W = ["the same robot", pop("j:same"), C.leaf]; else if (v("cor")) W = ["5 right, 2 up", pop("cor:two"), C.ink]; }
+    else if (v("read", "num")) { const P0 = [[7, 4], [9, 4], [7, 6]], f = (q) => q.map(([a, b]) => [g.X(a), g.Y(b)]), k = go("read:triangle", 0.4); op(t1, 1); t1.go(f(P0), { fill: "#f7d98a" }); op(t2, k); t2.go(f(P0.map(([a, b]) => [a - 4, b - 3])), { fill: "#bfe0ee", c: [C.blue, C.blue, C.blue] }); op(cn[0], pop("read:corner") > 0.2 ? 1 : 0); set(cn[0], { cx: g.X(7), cy: g.Y(4) }); op(co[0], pop("read:corner") > 0.2 ? 1 : 0); set(co[0], { cx: g.X(3), cy: g.Y(1) }); path(7, 4, -4, -3, go("r1:left", 0.7), go("r1:down", 0.6)); W = ["4 left, 3 down", pop("r1:down"), C.leaf]; }
+    else if (v("num", "back")) { op(cn[0], 1); set(cn[0], { cx: g.X(2), cy: g.Y(3) }); path(2, 3, 5, 2, go("num:right", 0.8), go("num:up", 0.6)); op(co[0], go("n1:seven", 0.3)); set(co[0], { cx: g.X(7), cy: g.Y(5) }); H = ["2 + 5 = 7", pop("num:seven"), C.red, 8.7, 3]; V = ["3 + 2 = 5", pop("num:five#2"), C.leaf, 8.9, 4]; W = ["(2, 3) moves to (7, 5)", 0, C.ink]; if (v("n1")) V = ["(7, 5)", pop("n1:five"), C.ink, 8.6, 5.7]; }
+    else if (v("back", "pip")) { op(gh, 1); const a = go("b1:left", 0.9), b = go("b1:down", 0.7); op(b2, 1); put(b2, g.X(6 - 5 * a), g.Y(3 - 2 * b)); W = ["5 left, 2 down", pop("b1:down"), C.leaf]; }
+    else if (v("pip", "two")) { [1, 7].forEach((x, i) => { set(sB[i], { d: `M${g.X(x)} ${g.Y(2)}H${g.X(x + 4)}L${g.X(x + 2)} ${g.Y(5)}Z`, fill: i ? "#bfe0ee" : "#f7d98a" }); op(sB[i], 1); }); const n = t > at("no:follow") - 0.1; if (!n) { set(ho, { d: `M${g.X(5)} ${g.Y(1.5)}H${g.X(7)}` }); op(ho, pop("pip:gap") > 0.2 ? 1 : 0); H = [t < at("no") ? "2 ?" : "2", pop("pip:two"), C.red, 6, 0.85]; } else { path(1, 2, 6, 0, go("no:partner", 0.9), 0); op(cn[0], 1); set(cn[0], { cx: g.X(1), cy: g.Y(2) }); op(co[0], 1); set(co[0], { cx: g.X(7), cy: g.Y(2) }); W = ["6 boxes", pop("no:six"), C.leaf]; } }
+    else if (v("two", "pat")) { const a = 3 * go("two:three", 0.7), b = 4 * go("two:four", 0.8); op(b2, 1); put(b2, g.X(1 + a + b), g.Y(2)); op(gh, 0); set(ho, { d: `M${g.X(1)} ${g.Y(1.4)}H${g.X(1 + a)}` }); op(ho, a > 0.05 ? 1 : 0); set(ve, { d: `M${g.X(4)} ${g.Y(1.4)}H${g.X(4 + b)}` }); op(ve, b > 0.05 ? 1 : 0); H = ["3", pop("two:three"), C.red, 2.5, 0.75]; V = ["4", pop("two:four"), C.leaf, 6, 0.75]; W = ["3 + 4 = 7", pop("t1:seven"), C.ink]; }
+    else if (y3) { op(cn[0], 1); set(cn[0], { cx: g.X(8), cy: g.Y(6) }); path(8, 6, -3, -1, go("you:left", 0.8), go("you:down", 0.6)); V = [t < at("yes") ? "?" : "(5, 5)", t < at("yes") ? pop("you:where") : pop("yes:five#2"), t < at("yes") ? C.red : C.leaf, 3.8, 5]; op(co[0], go("you:down", 0.6)); set(co[0], { cx: g.X(5), cy: g.Y(5) }); }
+    const [ht, hk, hc = C.red, hx = 8, hy = 1.6] = H, [vt, vk, vc = C.leaf, vx = 10.6, vy = 1.6] = V; wh.show(ht, hk, hc, g.X(hx), g.Y(hy)); wv.show(vt, vk, vc, g.X(vx), g.Y(vy)); wB.show(...W); B.go({ pip: { hide: !v("pip", "two"), up: hop("pip:two", 50) }, noor: { mood: during("read") || during("back") || during("two") || during("you") ? "hmm" : "smile" } });
+  }
+  if (s === 2) { tl.forEach((e, i) => { const c = i % 8, r = Math.floor(i / 8), k = i === 0 ? 1 : clamp((t - at("pat:again") - i * 0.09) / 0.35); put(e, 320 + (c - (i ? 1 - k : 0)) * 160, 170 + r * 160); op(e, k > 0.01 ? 1 : 0); }); D.go(); }
+  st.burst(s === 1 ? (t < at("name") ? "j:same" : t < at("read") ? "name:translation" : t < at("num") ? "r1:down" : t < at("back") ? "n1:five" : t < at("pip") ? "b1:down" : t < at("two") ? "no:six" : "t1:seven") : "yes:five#2", 900, 420, 500);
+});
+}
+</script>
+</body>
+</html>

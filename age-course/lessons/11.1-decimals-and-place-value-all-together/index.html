@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>11.1 Decimals and place value, all together</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 11; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="166.27" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="164.87" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const A = P.paper(), wA = P.lines(A, [[500, 480, 330, C.red, "0.5", "ask:five"], [1400, 480, 330, C.blue, "0.35", "ask:three"], [900, 480, 200, C.ink, "?", "ask:longer"]]);
+const N = ["million", "100,000", "10,000", "1,000", "100", "10", "1", "0.1", "0.01", "0.001"], T = P.paper(), tb = P.table(T, 60, 360, 180, 330, N.map((n) => n), 6, 190), hi = [box(60, 360, 1260, 330, C.blue, T, 0, { opacity: 0.16 }), box(1320, 360, 540, 330, C.red, T, 0, { opacity: 0.16 })], wT = P.word(T, 960, 850, 120, C.leaf), ar = P.ray(T, C.gold, 14), w10 = P.word(T, 960, 160, 90, C.ink);
+const B = P.paper(), t2 = [150, 560].map((y) => P.table(B, 420, y, 240, 250, ["1", "tenths", "hundredths"], 0, 190)), wB = P.lines(B, [[1500, 275, 110, C.leaf, "bigger", "cmp:wins"], [960, 920, 100, C.ink, "50 hundredths, 35 hundredths", "c1:fifty"]]), rg = ring(B, C.gold);
+const O = P.paper(), on = ["2.1", "2.09", "2.101"].map((w, i) => P.word(O, 480 + i * 480, 330, 190, [C.red, C.blue, C.leaf][i])), oa = P.ray(O, C.ink, 12);
+const Y = P.ask(), wY = P.lines(Y, [[960, 380, 170, C.ink, "0.06 × 1,000", "you:six"], [960, 640, 200, C.leaf, "= 60", "yes:sixty"]]), st = stars(18);
+film("Decimals and place value, all together", (t) => {
+  const s = scenes([[A], [T, "col-0.2"], [B, "cmp-0.2"], [O, "ord-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) wA.go();
+  if (s === 1) { const n = go("num", 0.6), a = go("ten:left", 1), b = go("tho:left", 1.4), r = go("div", 0.8), d = go("div:right", 1), sh = (-a - 2 * b) * (1 - r) + d, c = [C.red, C.blue, C.leaf, "#b3860f"];
+    tb.digits([["3", 5], ["4", 6], ["2", 7], ["7", 8]].map(([x, y], i) => [x, y, c[i], n > 0.01 ? clamp(go(["num:three", "num:four", "num:tenths", "num:seven"][i], 0.3)) : 0]).concat([["0", 6, C.grey, clamp(go("tho:zero", 0.4)) * (1 - r), true]]), sh, n > 0.01 ? 1 : 0);
+    op(hi[0], 0.16 * (1 - n)); op(hi[1], 0.16 * go("rig:tenth", 0.4) * (1 - n));
+    const l = t < at("ten") ? (t > at("rig") ? "each column: ten times smaller" : "each column: ten times bigger") : t < at("tho") ? "34.27 × 10 = 342.7" : t < at("div") ? "34.27 × 1,000 = 34,270" : "34.27 ÷ 10 = 3.427";
+    wT.show(l, t < at("ten") ? (t < at("rig") ? pop("col:ten") * (1 - go("col.end", 0.2)) : pop("rig:thousandth") * (1 - go("num", 0.2))) : t < at("tho") ? pop("ten:three") : t < at("div") ? pop("tho:thirty-four") : pop("div:three"), t < at("ten") ? C.ink : C.leaf);
+    w10.show(t > at("dot") && t < at("tho") ? "the point stays, the digits move" : "", t > at("dot") && t < at("tho") ? pop("dot:digits") : 0, C.red); }
+  if (s === 2) { const f = go("c1:zero", 0.3); t2[0].digits([["0", 0], ["5", 1, C.red], ["0", 2, C.grey, f]], 0, 1); t2[1].digits([["0", 0], ["3", 1, C.blue], ["5", 2]], 0, 1); wB.go(); rg.show(780, 480, 150, 390, t > at("c1") ? 0 : go("cmp:tenths", 0.8)); }
+  if (s === 3) { const k = go("ord:first", 1.2), to = [960, 480, 1440]; on.forEach((w, i) => w.show(["2.1", "2.09", "2.101"][i], pop(["ord:one", "ord:nine", "ord:one#3"][i]), [C.red, C.blue, C.leaf][i], 480 + i * 480 + (to[i] - 480 - i * 480) * k, 330 + 230 * k + (i ? -120 : 120) * Math.sin(Math.PI * k))); oa.go([[300, 760], [1620, 760]], go("ord:then", 1)); }
+  if (s === 4) { Y.go(); wY.go(); }
+  st.burst(s === 2 ? "cmp:wins" : "yes:sixty", 960, 520, 500);
+});
+}
+</script>
+</body>
+</html>

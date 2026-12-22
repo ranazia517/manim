@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>11.36 Plotting a rule</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 11; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="180.2" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="178.80" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+// Squared paper with both axes: plane(p, x of 0, y of 0, size of a square, [left, right, down, up]).
+const plane = (p, ox, oy, z, [l, r, d, u], sz = 44) => { const g = G(p), X = (a) => ox + a * z, Y = (b) => oy - b * z; for (let i = l; i <= r; i++) ln(`M${X(i)} ${Y(d)}V${Y(u)}`, "#d8cdb4", 4, g); for (let i = d; i <= u; i++) ln(`M${X(l)} ${Y(i)}H${X(r)}`, "#d8cdb4", 4, g); ln(`M${X(l)} ${oy}H${X(r) + 24}M${ox} ${Y(d)}V${Y(u) - 24}`, C.ink, 9, g); for (let i = l; i <= r; i++) if (i) say(X(i), oy + sz * 1.05, i < 0 ? "−" + -i : i, sz, C.blue, g); for (let i = Math.max(d, 1); i <= u; i++) if (i % (z < 60 ? 2 : 1) === 0) say(ox - sz * 0.8, Y(i) + sz * 0.33, i, sz, C.red, g); say(X(r) + 50, oy + 14, "x", 56, C.blue, g, { "font-style": "italic" }); say(ox + 40, Y(u) - 24, "y", 56, C.red, g, { "font-style": "italic" }); g.X = X; g.Y = Y; g.lim = [l, r, d, u]; return g; };
+const line = (pl, c, w = 12) => { const l = ln("", c, w, pl); l.go = (f, k = 1, a = pl.lim[0], b = pl.lim[1]) => { const [, , d, u] = pl.lim; let s = "", on = 0; for (let i = 0; i <= 160 * k; i++) { const x = a + ((b - a) * i) / 160, y = f(x); if (y < d - 0.01 || y > u + 0.01) { on = 0; continue; } s += `${on ? "L" : "M"}${pl.X(x).toFixed(1)} ${pl.Y(y).toFixed(1)}`; on = 1; } set(l, { d: k > 0.01 ? s : "" }); }; return l; };
+const pts = (pl, n, c) => { const e = Array.from({ length: n }, () => dot(0, 0, 17, c, pl, { stroke: C.ink, "stroke-width": 5 })); return (L) => e.forEach((d, i) => { const q = L[i]; op(d, q ? q[2] ?? 1 : 0); if (q) set(d, { cx: pl.X(q[0]), cy: pl.Y(q[1]) }); }); };
+const A = P.paper(), wA = P.lines(A, [[960, 400, 220, C.leaf, "y = x + 2", "ask:equals"], [960, 760, 110, C.red, "what is its shape?", "ask:shape"]]);
+const B = P.paper(), mc = G(B); ln("M160 480H560M960 480H1420", "#8d97a3", 60, mc); box(560, 280, 400, 380, C.blue, mc, 26, { stroke: C.ink, "stroke-width": 11 }); say(760, 510, "+ 2", 150, C.white, mc); const bi = G(B), bt = (dot(0, 0, 64, C.gold, bi, { stroke: C.ink, "stroke-width": 8 }), say(0, 30, "", 90, C.ink, bi)), TB = [[0, 2], [1, 3], [2, 4], [3, 5], [-1, 1]], tB = TB.map((_, i) => [P.word(B, 1610, 300 + i * 120, 90, C.blue), P.word(B, 1760, 300 + i * 120, 90, C.red)]), wB = P.lines(B, [[1610, 170, 90, C.blue, "x", "mac:x"], [1760, 170, 90, C.red, "y", "mac:y"], [760, 860, 130, C.leaf, "y = x + 2", "mac:adds"]]); ln("M1685 110V840", C.ink, 6, B);
+const D = P.paper(), pD = plane(D, 640, 880, 118, [-3, 5, -1, 6]), lD = line(pD, C.leaf), qD = pts(pD, 5, C.gold), xD = ln("", C.red, 8, D, { "stroke-dasharray": "20 14" }), wD = P.lines(D, [[1570, 260, 110, C.leaf, "y = x + 2", 0], [1570, 460, 90, C.ink, "(0, 2)", "pai:two"], [1570, 570, 90, C.ink, "(1, 3)", "pai:one"], [1570, 680, 90, C.ink, "(2, 4)", "pai:two#2"], [1570, 850, 90, C.red, "(2.5, 4.5)", "all:four"]]);
+const E = P.paper(), pE = plane(E, 640, 900, 78, [-3, 7, -1, 10]), lE = [C.red, C.blue, C.leaf, "#8a5cc0", C.ink].map((c) => line(pE, c)), qE = pts(pE, 4, C.gold), wE = P.lines(E, [[1540, 230, 100, C.red, "y = 2x", "two:equals"], [1540, 370, 100, C.blue, "y = 2x + 3", "shi:equals"], [1540, 510, 100, C.leaf, "y = 6 − x", "dow:equals"], [1540, 650, 100, "#8a5cc0", "y = 4", "fla:four"], [1540, 790, 100, C.ink, "x = 4", "fla:four#2"], [1540, 960, 72, C.ink, "2 is the steepness", "six:steep", "shi"], [1540, 960, 72, C.ink, "3 is where it starts", "shi:end", "dow"]]);
+const F = P.paper(), pF = plane(F, 560, 880, 78, [-3, 6, -1, 9]), lF = [line(pF, C.leaf), line(pF, C.red)], qF = pts(pF, 5, C.gold), xF = P.cross(F, 44, 14), wF = P.lines(F, [[1500, 330, 90, C.red, "check this point!", "err:check", "cur"], [1500, 330, 130, C.red, "y = x²", "cur:squared"], [1500, 520, 84, C.ink, "0, 1, 4, 9", "cur:nine"], [1500, 690, 84, C.ink, "a curve", "cur:curve"]]);
+const Y = P.ask(), wY = P.lines(Y, [[700, 330, 130, C.red, "(5, 11)", "you:five"], [1220, 330, 130, C.blue, "y = 2x + 1", "you:equals"], [960, 620, 130, C.ink, "2 × 5 + 1 = 11", "yes:eleven"], [960, 860, 150, C.leaf, "yes!", "yes:yes"]]), st = stars(18);
+film("Plotting a rule", (t) => {
+  const s = scenes([[A], [B, "mac-0.2"], [D, "pai-0.2"], [E, "two-0.2"], [F, "err-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) wA.go();
+  if (s === 1) { const r = ["tab:zero", "tab:one", "tab:two#2", "tab:three#2", "tab:minus"], T0 = r.map((q) => at(q)); let i = -1; T0.forEach((v, j) => { if (t >= v - 0.2) i = j; }); const D0 = i < 0 ? 1 : Math.min(1.2, (i < 4 ? T0[i + 1] : T0[i] + 1.4) - T0[i] - 0.1), u = i < 0 ? 0 : clamp((t - T0[i] + 0.2) / D0), f = (v) => (v < 0 ? "−" + -v : "" + v); put(bi, 160 + 1260 * u, 480); op(bi, i < 0 || u >= 1 || (u > 0.3 && u < 0.65) ? 0 : 1); if (i >= 0) set(bt, { text: f(TB[i][u > 0.5 ? 1 : 0]) }); TB.forEach(([a, b], j) => { const k = j < i ? 1 : j === i ? 1 : 0; tB[j][0].show(f(a), k, C.blue); tB[j][1].show(f(b), j < i || (j === i && u > 0.8) ? 1 : 0, C.red); }); wB.go(); }
+  if (s === 2) { lD.go((x) => x + 2, go("dro:join", 1.4)); qD([[0, 2, go("pai:two", 0.3)], [1, 3, go("pai:three", 0.3)], [2, 4, go("pai:four", 0.3)], [3, 5, go("dro", 0.3)], [-1, 1, go("dro", 0.3)]]); const k = go("all:half", 0.6), m = go("all:four", 0.6); set(xD, { d: k > 0.02 ? `M${pD.X(2.5)} ${pD.Y(0)}V${pD.Y(4.5 * k)}${m > 0.02 ? `H${pD.X(2.5 - 2.5 * m)}` : ""}` : "" }); wD.go(); }
+  if (s === 3) { lE[0].go((x) => 2 * x, go("two:steeper", 1)); qE([[0, 0, go("two:nought", 0.3)], [1, 2, go("two:one", 0.3)], [2, 4, go("two:four", 0.3)], [3, 6, go("two:six", 0.3)]]); const j = go("shi:higher", 1); lE[1].go((x) => 2 * x + 3 * j, go("shi:equals", 0.6)); lE[2].go((x) => 6 - x, go("dow:down", 1)); lE[3].go(() => 4, go("fla:flat", 0.8)); set(lE[4], { d: `M${pE.X(4)} ${pE.Y(-1)}V${pE.Y(-1 + 11 * go("fla:straight", 0.8))}` }); op(lE[4], go("fla:straight", 0.2)); wE.go(); }
+  if (s === 4) { const c = t > at("cur") - 0.1; lF[0].go((x) => x + 2, c ? 0 : 1); lF[1].go((x) => x * x, go("cur:curve", 1.4)); qF(c ? [[0, 0, go("cur:nought", 0.3)], [1, 1, go("cur:one", 0.3)], [2, 4, go("cur:four", 0.3)], [3, 9, go("cur:nine", 0.3)]] : [[-2, 0], [-1, 1], [1, 3], [2, 1.2], [4, 6]]); put(xF, pF.X(2), pF.Y(1.2)); xF.go(c ? 0 : go("err:check", 0.4)); wF.go(); }
+  if (s === 5) { Y.go(); wY.go(); }
+  st.burst(s === 2 ? "dro:line" : "yes:yes", s === 2 ? 760 : 960, s === 2 ? 500 : 820, 420);
+});
+}
+</script>
+</body>
+</html>

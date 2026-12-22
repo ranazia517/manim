@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>10.18 Circuit symbols</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="174.39" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="172.99" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+// The same loop, first as real things, then as signs: k = 0 real, 1 sign.
+const A = P.paper(), wr = ln("", C.ink, 11, A), rl = [put(P.bulb(A, 1.2), 960, 330), put(P.battery(A, 1.2), 960, 830), put(P.switch(A, 170), 1330, 560)], sy = [P.sym(A, "bulb", 1.35), P.sym(A, "cell", 1.35), P.sym(A, "switch", 1.35)], wA = P.word(A, 930, 570, 66, C.leaf), cp = P.word(A, 320, 560, 90, C.blue);
+const B = P.paper(), ex = [["motor", "motor"], ["buzzer", "buzzer"]].map(([k, w], i) => { const g = put(G(B), 600 + i * 720, 420); ln("M-230 0H230", C.ink, 12, g); g.s = P.sym(g, k, 1.7); say(0, 260, w, 100, C.blue, g); return g; }), bt = put(G(B), 960, 440); ln("M-330 0H330", C.ink, 14, bt); const cs = [-70, 70].map((x) => put(P.sym(bt, "cell", 1.9), x, 0)); const wB = [say(-72, 210, "long, short", 1, C.ink, bt), P.word(B, 960, 760, 110, C.leaf)];
+const D = P.paper(), lp = put(P.loop(D, 1100, 480, 24, C.ink), 960, 500), dS = [P.sym(D, "cell", 1.35), P.sym(D, "switch", 1.35), P.sym(D, "motor", 1.35), P.sym(D, "bulb", 1.35)], wD = P.word(D, 960, 940, 96, C.leaf);
+const E = P.paper(), wE1 = ln("", C.ink, 11, E), eS = [P.sym(E, "bulb", 1.35), P.sym(E, "cell", 1.35), P.sym(E, "cell", 1.35), P.sym(E, "switch", 1.35)], fin = dot(0, 0, 26, "none", E, { stroke: C.blue, "stroke-width": 9 }), rE = ring(E, C.red), wE = P.word(E, 960, 960, 100, C.red);
+const Y = P.ask(), ywr = box(620, 300, 680, 360, "none", Y, 0, { stroke: C.ink, "stroke-width": 10 }), yS = [put(P.sym(Y, "cell", 1.05), 960, 660), put(P.sym(Y, "switch", 1.05), 1300, 480, 1, 90), put(P.sym(Y, "bulb", 1.05), 960, 300)], yw = P.word(Y, 960, 860, 110, C.leaf), st = stars(18);
+const X0 = 520, X1 = 1400, Y0 = 330, Y1 = 830;
+film("Circuit symbols", (t) => {
+  const s = scenes([[A], [B, "mot-0.2"], [D, "read-0.2"], [E, "find-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const kb = go("bul:becomes", 0.8), kc = go("cel:becomes", 0.8), ks = go("swi:switch", 0.8), kw = go("wir:straight", 1.2), cl = go("swi:closed", 0.4), pts = [[960, Y0], [X1, Y0], [X1, Y1], [960, Y1], [X0, Y1], [X0, Y0], [960, Y0]]; let d = `M960 ${Y0}`; for (let i = 0; i < 6; i++) { const [a, b] = [pts[i], pts[i + 1]]; for (let j = 1; j <= 12; j++) { const u = j / 12, w = (1 - kw) * Math.sin(u * Math.PI), z = 46 * w * Math.sin(u * 9 + i * 2); d += `L${(a[0] + (b[0] - a[0]) * u + z).toFixed(1)} ${(a[1] + (b[1] - a[1]) * u + z).toFixed(1)}`; } } set(wr, { d }); [kb, kc, ks].forEach((k, i) => { op(rl[i], 1 - k); op(sy[i], k); }); put(rl[2], X1 - 85, 560); put(sy[0], 960, Y0); put(sy[1], 960, Y1); put(sy[2], X1, 560, 1, 90); rl[0].go(0); rl[2].go(0); sy[2].go(cl); sy[0].go(cl); wA.show(t > at("done") - 0.1 ? "the whole circuit" : t > at("wir") - 0.1 ? "" : cl > 0.5 ? "closed" : ks > 0.5 ? "open" : t > at("cel") - 0.1 ? "long = plus,  short = minus" : kb > 0.5 ? "bulb" : "", t > at("done") - 0.1 ? pop("done:diagram") : 1, C.leaf); cp.show("", 0); }
+  if (s === 1) { const b = t > at("bat") - 0.1; ex.forEach((g, i) => op(g, b ? 0 : go(["mot:circle", "mot:box"][i], 0.4))); ex[0].s.go(t > at("mot:motor") ? t * 200 : 0); op(bt, b ? 1 : 0); op(wB[0], 0); wB[1].show("2 cells = a battery", b ? pop("bat:battery") : 0, C.leaf); }
+  if (s === 2) { const k = go("read:closes", 0.4), on = k > 0.9; put(dS[0], 960, 740); put(dS[1], 1510, 500, 1, 90); put(dS[2], 740, 260); put(dS[3], 1180, 260); dS[1].go(k); const T0 = Math.max(0, t - at("read:closes") - 0.4); lp.go(T0 * 0.09, on ? 1 : 0.0001, on ? undefined : undefined); dS[2].go(on ? T0 * 260 + 1 : 0); dS[3].go(on ? 0.9 : 0); wD.show("one path, through both", pop("r1:path"), C.leaf); }
+  if (s === 3) { const b = t > at("f2") - 0.1, gap = !b; set(wE1, { d: gap ? "M960 260H1510V740H410V560M410 440V260H960" : "M960 260H1510V740H410V260H960" }); put(eS[0], 960, 260); eS[0].go(0); put(eS[1], b ? 880 : 960, 740); put(eS[2], 1040, 740); op(eS[2], b ? 1 : 0); eS[1].go(1); eS[2].go(-1); put(eS[3], 1510, 500, 1, 90); eS[3].go(1); const q = b ? 0 : clamp((t - at("find:follow")) / (at("f1:there") - at("find:follow"))), L = [[960, 740], [1510, 740], [1510, 260], [410, 260], [410, 440]]; let r = q * (550 + 480 + 1100 + 180), i = 0, p = L[0]; while (i < 4) { const a = L[i], c = L[i + 1], l = Math.hypot(c[0] - a[0], c[1] - a[1]); if (r <= l) { p = [a[0] + ((c[0] - a[0]) * r) / l, a[1] + ((c[1] - a[1]) * r) / l]; break; } r -= l; p = c; i++; } set(fin, { cx: p[0], cy: p[1] }); op(fin, q > 0 && !b ? 1 : 0); rE.show(b ? 960 : 410, b ? 740 : 500, b ? 190 : 90, b ? 120 : 110, b ? go("f2:wrong", 0.5) : go("f1:there", 0.5)); wE.show(b ? "plus meets plus" : "a gap in the loop", b ? pop("f2:plus") : pop("f1:gap"), C.red); }
+  if (s === 4) { const k = ["yes:cell", "yes:switch", "yes:bulb"].map((r) => go(r, 0.4)); yS.forEach((g, i) => op(g, k[i])); op(ywr, go("yes:joined", 0.5)); const on = t > at("yes:loop") && Math.floor((t - at("yes:loop")) / 1.2) % 2 === 0; yS[1].go(on ? 1 : 0); yS[2].go(on ? 0.9 : 0); yw.show("cell, switch, bulb", pop("yes:bulb"), C.leaf); Y.go(); }
+  st.burst(s === 0 ? "done:clearer" : s === 2 ? "r1:glows" : "yes:loop", 960, 420, 500);
+});
+}
+</script>
+</body>
+</html>

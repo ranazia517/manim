@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>11.25 Energy stores and transfers</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 11; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="184.38" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="182.98" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const K = [[90, 250], [370, 770], [650, 430], [930, 770], [1200, 560]], Yy = (x) => { for (let i = 1; i < K.length; i++) if (x <= K[i][0]) { const [a, b] = K[i - 1], [c, d] = K[i], u = clamp((x - a) / (c - a)); return b + ((d - b) * (1 - Math.cos(Math.PI * u))) / 2; } return K[K.length - 1][1]; };
+// The run, step by step: speed from the energy that is left, with or without friction.
+const run = (f) => { const L = []; let x = 90, w = 0; const E = 540; while (x < 1200) { const h = 770 - Yy(x), m = Math.max(1.2, E - h - w); L.push([x, h, w, m]); const v = Math.sqrt(2 * 900 * m), dy = (Yy(x + 0.5) - Yy(x)) / 0.5, ds = v * 0.004; x += ds / Math.hypot(1, dy); w += f * ds; } return L; }, R0 = run(0), R1 = run(0.11);
+const coaster = (p) => { let d = `M90 ${Yy(90)}`, u = ""; for (let x = 96; x <= 1200; x += 6) d += `L${x} ${Yy(x).toFixed(1)}`; for (let x = 90; x <= 1200; x += 74) u += `M${x} ${Yy(x) + 8}V860`; ln(u, "#b9ad90", 9, p); ln(d, C.ink, 16, p); ln("M40 862H1250", C.leaf, 12, p); const c = G(p); box(-62, -66, 124, 48, C.red, c, 14, { stroke: C.ink, "stroke-width": 7 }); [-34, 34].forEach((q) => { dot(q, -12, 13, C.ink, c); dot(q, -84, 20, "#c98d5f", c, { stroke: C.ink, "stroke-width": 5 }); }); c.go = (x) => { const a = (Math.atan2(Yy(x + 3) - Yy(x - 3), 6) * 180) / Math.PI; put(c, x, Yy(x) - 8, 1, x < 96 ? 0 : a); }; return c; };
+const tanks = (p, L, x0 = 1380, y = 780, h = 480, w = 150, gap = 180, size = 52) => { const g = G(p), q = L.map(([n, c], i) => { const m = G(g), x = x0 + i * gap; const f = box(x - w / 2, y, w, 0, c, m, 0), b = box(x - w / 2, y - h, w, h, "none", m, 8, { stroke: C.ink, "stroke-width": 9 }), l = P.word(m, x, y + 62, size, c); return { m, f, l, n, x }; }); g.go = (v, k) => { q.forEach((o, i) => { const a = clamp(v[i]); set(o.f, { y: y - h * a, height: h * a }); o.l.show(o.n, 1); op(o.m, k ? k[i] : 1); }); return g; }; return g; };
+const T3 = [["height", C.blue], ["movement", C.red], ["warmth", "#e8792a"]];
+const A = P.paper(), cA = coaster(A), tA = tanks(A, T3, 1370, 780, 480, 150, 190, 46), wA = P.lines(A, [[1560, 180, 90, C.red, "no engine!", "ask:engine", "sto"], [1560, 180, 90, C.ink, "energy stores", "sto:stores", "num"], [1560, 180, 90, C.ink, "100,000 J", "num:hundred", "los"], [1370, 268, 50, C.blue, "50,000", "num:fifty", "los"], [1560, 268, 50, C.red, "50,000", "num:fifty", "los"], [640, 980, 90, C.leaf, "never made, never destroyed", "l1:never"]]);
+const B = P.paper(), wB = P.lines(B, [[960, 200, 110, C.ink, "rubber band: stretch", "oth:rubber"], [960, 390, 110, C.leaf, "food, fuel, battery: chemical", "oth:food"], [960, 580, 110, C.red, "hot soup: thermal", "oth:soup"], [960, 770, 110, C.blue, "atoms: nuclear", "oth:atoms"]]);
+const D = P.paper(), fD = P.force(D, C.red, 24), blk = box(300, 300, 130, 130, C.wood, D, 6, { stroke: C.ink, "stroke-width": 8 }), lp = put(P.loop(D, 340, 170), 1390, 360), lb = put(P.sym(D, "bulb", 0.8), 1390, 275), hh = [0, 1].map((i) => box(330 + i * 130, 700, 130, 130, C.red, D, 0, { stroke: C.ink, "stroke-width": 8 })), wv = ln("", C.gold, 14, D), wD = P.lines(D, [[480, 530, 80, C.ink, "1. a force", "way:force"], [1390, 530, 80, C.ink, "2. a current", "way:current"], [480, 940, 80, C.ink, "3. heating", "way:hot"], [1390, 940, 80, C.ink, "4. waves", "way:waves"]]);
+const E = P.paper(), bE = put(P.battery(E, 1.4), 340, 420), uE = put(P.bulb(E, 1.5), 1180, 560), aE = [P.force(E, C.gold, 20), P.force(E, C.gold, 20), P.force(E, C.red, 20)], wE = P.lines(E, [[340, 640, 80, C.ink, "chemical", "cha:chemical"], [740, 330, 80, C.ink, "current", "cha:current"], [1720, 340, 80, C.ink, "light", "cha:light"], [1720, 640, 80, C.red, "warmth", "cha:warm"]]);
+const F = P.paper(), sF = put(P.sun(F, 100), 330, 260), cl = put(cloud(0, 0, 1, F), 900, 230, 1.1), dm = shape("M1180 420H1300V900H1100Z", "#aeb6bf", F, { stroke: C.ink, "stroke-width": 8 }), wt = shape("M700 480H1168L1105 900H700Z", "#6bbbe2", F), wh = G(F), up = P.force(F, "#8cc8e6", 24), dn = P.force(F, C.blue, 24), wF = P.lines(F, [[330, 480, 90, "#b3860f", "the sun", "sun:sun"], [1560, 560, 90, C.ink, "electricity", "sun:electricity"], [480, 760, 80, C.blue, "lifts water", "sun:lifted"]]); dot(0, 0, 80, C.gold, wh, { stroke: C.ink, "stroke-width": 8 }); ln("M-80 0H80M0 -80V80M-56 -56L56 56M-56 56L56 -56", C.ink, 9, wh);
+const Y = P.ask(), rp = ln("", C.ink, 10, Y), se = G(Y), tY = tanks(Y, T3.slice(0, 2), 1180, 730, 380, 130, 200, 48), wY = P.lines(Y, [[1180, 310, 72, C.blue, "600 J", "you:six"], [1380, 310, 72, C.red, "600 J", "yes:six"]]), st = stars(18); box(-90, -18, 180, 36, C.wood, se, 6, { stroke: C.ink, "stroke-width": 7 });
+film("Energy stores and transfers", (t) => {
+  const s = scenes([[A], [B, "oth-0.2"], [D, "way-0.2"], [E, "cha-0.2"], [F, "sun-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const los = t > at("los") - 0.1, R = los ? R1 : R0, ix = (X) => { let i = 0; while (i < R.length - 1 && R[i][0] < X) i++; return i; }, n = R.length - 1; let i; if (los) i = n * clamp((t - at("los:friction") + 0.3) / 6.5); else if (t > at("num:half") - 0.3) { let j = 0; while (R[j][1] > 270) j++; i = j * go("num:half", 0.9); } else if (t > at("num")) i = 0; else if (t > at("up")) i = ix(370) + (ix(650) - ix(370)) * clamp((t - at("up")) / (at("up.end") - at("up"))); else i = ix(370) * clamp((t - at("run:falls") + 0.2) / (at("run.end") - at("run:falls") - 0.3)); const a = R[Math.min(n, Math.floor(i))]; cA.go(a[0]); const z = go("sto:tanks", 0.5); tA.go([a[1] / 540, a[3] / 540, a[2] / 540], [go("sto:height", 0.4), go("sto:movement", 0.4), los ? go("los:third", 0.4) : 0]); wA.go(); }
+  if (s === 1) wB.go();
+  if (s === 2) { const k = go("way:pushes", 1.6), f = go("way:force", 0.4), c = go("way:current", 0.4), h = go("way:hot", 0.4), w = go("way:waves", 0.4); op(blk, f); set(blk, { x: 380 + 180 * k }); fD.go(200 + 180 * k, 365, 160, 0, f); op(lp, c); op(lb, c); lp.go(t * 0.25, 1); lb.go(go("way:flows", 0.4)); hh.forEach((e, i) => { const T = i ? 0.1 + 0.4 * go("way:warms", 2) : 1 - 0.4 * go("way:warms", 2); op(e, h); set(e, { fill: `rgb(${Math.round(60 + 170 * T)},${Math.round(110 - 40 * T)},${Math.round(200 - 150 * T)})` }); }); op(wv, w); let d = ""; for (let x = 0; x <= 520; x += 10) d += `${x ? "L" : "M"}${1130 + x} ${765 + 60 * Math.sin(x / 32 - t * 6)}`; set(wv, { d }); wD.go(); }
+  if (s === 3) { const L = go("cha:light", 0.4); op(bE, go("cha:battery", 0.4)); uE.go(L); aE[0].go(560, 420, 380, 0, go("cha:current", 0.6)); aE[1].go(1370, 370, 200, -40, L); aE[2].go(1370, 540, 190, 60, go("cha:warm", 0.5)); wE.go(); }
+  if (s === 4) { put(wh, 1390, 820, 1, t * 140); op(wh, go("sun:electricity", 0.4)); up.go(640, 640, 90, -270, go("sun:lifted", 0.8)); dn.go(1310, 600, 60, 190, go("sun:falling", 0.6)); wF.go(); sF.go && sF.go(t); }
+  if (s === 5) { const w = 2.1, a0 = at("you") , th = 0.75 * Math.cos((t - a0) * w), L = 420, x = 690 + L * Math.sin(th), y = 270 + L * Math.cos(th); set(rp, { d: `M690 270L${x} ${y}` }); put(se, x, y, 1, (-th * 180) / Math.PI); const h = (1 - Math.cos(th)) / (1 - Math.cos(0.75)); tY.go([h, 1 - h]); Y.go(); wY.go(); }
+  st.burst(s === 0 ? "l1:never" : "yes:six", s === 0 ? 1560 : 1280, 520, 400);
+});
+}
+</script>
+</body>
+</html>

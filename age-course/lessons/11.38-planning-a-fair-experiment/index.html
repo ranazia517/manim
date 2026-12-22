@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>11.38 Planning a fair experiment</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 11; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="197.15" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="195.75" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const ramp = (p, x, y, h, c, floor) => { const g = G(p); box(x - 20, y, 860, 34, floor, g, 0, { stroke: C.ink, "stroke-width": 6 }); shape(`M${x} ${y}V${y - h}L${x + 330} ${y}Z`, C.wood, g, { stroke: C.ink, "stroke-width": 8 }); const car = P.car(g, c); g.go = (d) => { const L = Math.hypot(330, h), a = (Math.atan2(h, 330) * 180) / Math.PI, u = Math.min(1, d / L), on = d < L; put(car, on ? x + 40 + 290 * u : x + 330 + (d - L), on ? y - h + h * ((40 + 290 * u) / 330) - 6 : y - 4, 0.42, on ? a : 0); car.go(d / 0.42); }; return g; };
+const A = P.paper(), rA = [ramp(A, 60, 520, 260, C.red, "#e3b36b"), ramp(A, 1000, 520, 110, C.blue, "#7fb7a4")], wA = P.lines(A, [[480, 680, 80, C.ink, "red, high, wood", "ask:wood"], [1420, 680, 80, C.ink, "blue, low, carpet", "ask:carpet"], [960, 880, 110, C.red, "red cars are better?", "ask:better", "a1"], [960, 880, 110, C.leaf, "no: three things changed", "a1:three"]]);
+const B = P.paper(), rB = put(ramp(B, 60, 420, 200, C.red, "#e3b36b"), 420, 0), hB = P.force(B, C.leaf, 14), dB = ln("", C.blue, 12, B), wB = P.lines(B, [[960, 130, 84, C.ink, "How does the height change the distance?", "que:how"], [285, 330, 72, C.leaf, "height", "que:height"], [1170, 540, 72, C.blue, "distance", "que:distance"], [420, 680, 84, C.leaf, "change", "cha:change"], [1200, 680, 76, C.ink, "height: independent", "cha:independent"], [420, 820, 84, C.blue, "measure", "mea:measure"], [1200, 820, 76, C.ink, "distance: dependent", "mea:dependent"], [420, 960, 84, C.red, "keep the same", "kee:keep"], [1200, 960, 76, C.ink, "car, floor, ramp: control", "kee:control"]]);
+const D = P.paper(), wD = P.lines(D, [[960, 180, 96, C.leaf, "I think: higher means further", "hyp:higher"], [960, 290, 72, C.ink, "because there is more energy", "hyp:energy"]]), rD = P.rects(D, 30), ov = put(P.cross(D, 50, 14), 0, 0), wD2 = P.lines(D, [[1570, 780, 80, C.red, "hit the wall!", "odd:wall"]]);
+const E = P.paper(), gE = P.graph(E, 420, 830, 1000, 640, 6, 5, { xs: 10, ys: 50, size: 48, xw: "height in cm", yw: "distance in cm" }), qE = Array.from({ length: 5 }, () => dot(0, 0, 20, C.gold, E, { stroke: C.ink, "stroke-width": 6 })), lE = ln("", C.leaf, 13, E), zE = ln("", C.red, 7, E, { "stroke-dasharray": "14 12" }), wE = P.lines(E, [[1660, 300, 72, C.red, "no zigzag", "gra:zigzag", "con"], [1650, 420, 60, C.leaf, "twice as high,", "con:twice"], [1650, 500, 60, C.leaf, "about twice as far", "con:distance"], [1660, 720, 72, C.ink, "2 metres high?", "eva:metres"], [1660, 810, 72, C.red, "not tested", "eva:test"]]);
+const Y = P.ask(), gs = [0, 1].map((i) => { const g = put(G(Y), i ? 1290 : 630, 520); box(-110, -210, 220, 210, i ? "#f7cdb8" : "#bfe3f4", g, 8, { stroke: C.ink, "stroke-width": 9 }); box(-30, -46, 60, 46, C.white, g, 6, { stroke: C.ink, "stroke-width": 5 }); return g; }), sm = put(P.steam(Y), 1290, 300, 0.7), wY = P.lines(Y, [[630, 620, 76, C.blue, "cold", "you"], [1290, 620, 76, C.red, "warm", "you:warm"], [960, 760, 76, C.leaf, "change: temperature", "yes:temperature"], [960, 870, 76, C.blue, "measure: time", "yes:time"], [960, 980, 76, C.red, "same: water, sugar, stirring", "yes:same"]]), st = stars(18);
+film("Planning a fair experiment", (t) => {
+  const s = scenes([[A], [B, "que-0.2"], [D, "hyp-0.2"], [E, "gra-0.2"], [Y, "you-0.2"]]);
+  const roll = (r, S) => { const u = Math.max(0, t - at(r)); return S * (1 - Math.pow(1 - clamp(u / 2.2), 2)) * Math.min(1, u / 0.4); };
+  if (s === 0) { rA[0].go(roll("ask:roll", 760)); rA[1].go(roll("ask:lets#2", 440)); wA.go(); }
+  if (s === 1) { rB.go(roll("que:height", 740)); hB.go(420, 420, 0, -200, go("que:height", 0.5)); const k = go("que:distance", 0.8); set(dB, { d: k > 0.02 ? `M810 480H${810 + 420 * k}` : "" }); wB.go(); }
+  if (s === 2) { const H = ["height", "1st try", "2nd try", "3rd try", "mean"], R = [[10, 41, 39, 40, 40], [20, 79, 82, 79, 80], [30, 119, 121, 70, 120], [40, 161, 158, 161, 160], [50, 201, 199, 200, 200]], L = [], fix = t > at("odd:repeat"); H.forEach((h, c) => L.push([260 + c * 220, 380, 220, 100, C.blue, h, go(c === 0 ? "doi:five" : c < 4 ? "doi:three" : "tab:mean", 0.4), 1, 60])); R.forEach((r, i) => r.forEach((v, c) => { const k = c === 0 ? clamp(go("doi:ten", 1) * 5 - i) : i === 0 ? go(["", "tab:forty-one", "tab:thirty-nine", "tab:forty", "tab:forty#2"][c], 0.3) : i === 2 ? go(["", "odd:nineteen", "odd:twenty-one", "odd:seventy", "odd:repeat"][c], 0.3) : go("tab.end", 0.4); const bad = i === 2 && c === 3; L.push([260 + c * 220, 480 + i * 100, 220, 100, bad && !fix ? "#f4c3b8" : c === 4 ? "#dcecc8" : "#efe7d6", bad && fix ? 120 : v, k, 1, 60, C.ink]); })); rD.go(L); put(ov, 1030, 730); ov.go(go("odd:hit", 0.3) * (1 - go("odd:repeat", 0.3))); wD.go(); wD2.go(); }
+  if (s === 3) { [[10, 40], [20, 80], [30, 120], [40, 160], [50, 200]].forEach(([a, b], i) => { set(qE[i], { cx: gE.X(a), cy: gE.Y(b + [3, -4, 4, -3, 2][i]) }); op(qE[i], clamp(go("gra:across", 2) * 6 - i)); }); const k = go("gra:line", 1); set(lE, { d: k > 0.02 ? `M${gE.X(0)} ${gE.Y(0)}L${gE.X(56 * k)} ${gE.Y(224 * k)}` : "" }); wE.go(); }
+  if (s === 4) { sm.go(t); Y.go(); wY.go(); }
+  st.burst(s === 3 ? "con:answer" : "yes:same", s === 3 ? 900 : 960, s === 3 ? 480 : 880, 420);
+});
+}
+</script>
+</body>
+</html>

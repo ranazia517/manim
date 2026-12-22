@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>11.8 Prime factor trees</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 11; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="178.5" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="177.10" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+// A tree of factors: nodes [id, text, x, y, prime, parent, moment].
+const ftree = (p, N, z = 100) => { const g = G(p), at0 = Object.fromEntries(N.map((n) => [n[0], n])), l = N.map(() => ln("", C.ink, 9, g)), q = N.map(([, w, x, y, pr]) => { const m = put(G(g), x, y); if (pr) dot(0, 0, z * 0.66, "#dcefc9", m, { stroke: C.leaf, "stroke-width": 9 }); say(0, z * 0.34, w, z, pr ? C.leaf : C.ink, m); return m; }); g.go = (k0 = 1) => { N.forEach(([, , x, y, , par, ref], i) => { const k = go(ref, 0.45); put(q[i], x, y, Math.max(0.001, pop(ref))); op(q[i], k > 0.01 ? k0 : 0); if (par) { const [, , X, Y] = at0[par], a = 0.66 * z, a1 = z * (0.36 + 0.2 * at0[par][1].length), L = Math.hypot(x - X, y - Y), ux = (x - X) / L, uy = (y - Y) / L; set(l[i], { d: `M${X + ux * a1} ${Y + uy * a1}L${X + ux * (a1 + (L - a - a1) * k)} ${Y + uy * (a1 + (L - a - a1) * k)}` }); op(l[i], k > 0.01 ? k0 : 0); } }); return g; }; return g; };
+const A = P.paper(), at3 = [C.red, C.blue, C.leaf, C.gold].map((c, i) => dot(0, 0, [70, 50, 90, 60][i], c, A, { stroke: C.ink, "stroke-width": 8 })), wA = P.word(A, 960, 830, 120, C.ink);
+const B = P.paper(), pn = [2, 3, 5, 7, 11, 13].map((v, i) => { const g = G(B); dot(0, 0, 92, "#dcefc9", g, { stroke: C.leaf, "stroke-width": 10 }); say(0, 40, v, 116, C.leaf, g); return put(g, 335 + i * 250, 540); }), wB = P.lines(B, [[960, 240, 100, C.ink, "prime: only 1 and itself", "pri:two"], [960, 830, 110, C.red, "1 is not a prime", "one:not"]]);
+const D = P.paper(), tD = ftree(D, [["a", "60", 480, 170, 0, 0, "tre:sixty"], ["b", "6", 300, 400, 0, "a", "tre:six"], ["c", "10", 660, 400, 0, "a", "tre:ten"], ["d", "2", 200, 640, 1, "b", "tre:two"], ["e", "3", 390, 640, 1, "b", "tre:three"], ["f", "2", 570, 640, 1, "c", "tre:two#2"], ["g", "5", 760, 640, 1, "c", "tre:five"]]), t2 = ftree(D, [["a", "60", 1430, 170, 0, 0, "oth:noor"], ["b", "4", 1240, 400, 0, "a", "oth:four"], ["c", "15", 1620, 400, 0, "a", "oth:fifteen"], ["d", "2", 1150, 640, 1, "b", "oth:two"], ["e", "2", 1335, 640, 1, "b", "oth:two#2"], ["f", "3", 1525, 640, 1, "c", "oth:three"], ["g", "5", 1720, 640, 1, "c", "oth:five"]]), wD = P.lines(D, [[480, 815, 92, C.leaf, "2 × 2 × 3 × 5", "t1:multiply"], [1430, 815, 92, C.leaf, "2 × 2 × 3 × 5", "o1:same"], [960, 960, 110, C.ink, "60 = 2² × 3 × 5", "pow:squared#2"]]);
+const E = P.paper(), tE = ftree(E, [["a", "360", 960, 130, 0, 0, "big:three"], ["b", "36", 620, 320, 0, "a", "big:thirty-six"], ["c", "10", 1400, 320, 0, "a", "big:ten"], ["d", "6", 400, 520, 0, "b", "big:six"], ["e", "6", 840, 520, 0, "b", "big:six#2"], ["f", "2", 1280, 520, 1, "c", "big:two"], ["g", "5", 1520, 520, 1, "c", "big:five"], ["h", "2", 300, 740, 1, "d", "big:two#2"], ["i", "3", 500, 740, 1, "d", "big:three#2"], ["j", "2", 740, 740, 1, "e", "big:twice"], ["k", "3", 940, 740, 1, "e", "big:twice"]], 92), wE = P.lines(E, [[960, 940, 130, C.leaf, "360 = 2³ × 3² × 5", "b1:cubed"]]);
+const F = P.paper(), ld = [["2", "84", "lad:two"], ["2", "42", "lad:two#2"], ["3", "21", "lad:three"], ["7", "7", "lad:prime"], ["", "1", "lad:done"]], lw = ld.map(([a, b], i) => [P.word(F, 820, 220 + i * 150, 120, C.leaf), P.word(F, 1050, 220 + i * 150, 120, C.ink)]), lb = ln("", C.ink, 9, F), wF = P.word(F, 1500, 500, 96, C.leaf);
+const H = P.paper(), lf = [2, 2, 3, 5].map((v, i) => { const g = G(H); g.c = dot(0, 0, 80, "#dcefc9", g, { stroke: C.leaf, "stroke-width": 9 }); say(0, 36, v, 104, C.leaf, g); return put(g, 600 + i * 240, 330); }), wH = P.lines(H, [[300, 330, 120, C.ink, "60 =", 0], [960, 600, 110, C.leaf, "12 = 2 × 2 × 3   yes", "use:yes"], [960, 760, 110, C.red, "8 = 2 × 2 × 2   no", "u1:no"], [960, 930, 80, C.blue, "secret codes use gigantic numbers", "cod:codes"]]);
+const Y = P.ask(), tY = ftree(Y, [["a", "90", 960, 230, 0, 0, "you:ninety"], ["b", "9", 760, 410, 0, "a", "yes:nine"], ["c", "10", 1160, 410, 0, "a", "yes:ten"], ["d", "3", 660, 610, 1, "b", "yes:three"], ["e", "3", 860, 610, 1, "b", "yes:three#2"], ["f", "2", 1060, 610, 1, "c", "yes:two"], ["g", "5", 1260, 610, 1, "c", "yes:five"]], 88), wY = P.lines(Y, [[960, 850, 120, C.leaf, "2 × 3² × 5", "yes:squared"]]), st = stars(18);
+film("Prime factor trees", (t) => {
+  const s = scenes([[A], [B, "pri-0.2"], [D, "tre-0.2"], [E, "big-0.2"], [F, "lad-0.2"], [H, "use-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { at3.forEach((e, i) => set(e, { cx: 960 + (150 + 30 * i) * Math.cos(t * 0.7 + i * 1.57), cy: 430 + (150 + 30 * i) * Math.sin(t * 0.7 + i * 1.57) })); wA.show("do numbers have atoms?", pop("ask:numbers"), C.ink); }
+  if (s === 1) { pn.forEach((g, i) => put(g, 335 + i * 250, 540, Math.max(0.001, pop(["pri:two#2", "pri:three", "pri:five", "pri:seven", "pri:eleven", "pri:thirteen"][i])))); wB.go(); }
+  if (s === 2) { tD.go(); t2.go(); wD.go(); }
+  if (s === 3) { tE.go(); wE.go(); }
+  if (s === 4) { let n = 0; ld.forEach(([a, b, r], i) => { const k = pop(i === 0 ? "lad:eighty-four" : ["", "lad:forty-two", "lad:twenty-one", "lad:seven", "lad:done"][i]); lw[i][1].show(b, k, C.ink); lw[i][0].show(a, a ? pop(r) : 0, C.leaf); if (k > 0.3) n = i + 1; }); set(lb, { d: n ? `M930 150V${150 + n * 150}` : "" }); wF.show("2² × 3 × 7", pop("lad:done"), C.leaf); }
+  if (s === 5) { const a = t > at("use:two") && t < at("u1") - 0.1, b = t > at("u1:three") - 0.1 && t < at("cod"); lf.forEach((g, i) => set(g.c, { fill: (a && i < 3) || (b && i < 2) ? "#ffe08a" : "#dcefc9" })); wH.go(); }
+  if (s === 6) { Y.go(); tY.go(); wY.go(); }
+  st.burst(s === 2 ? "o1:same" : "yes:squared", 960, 560, 520);
+});
+}
+</script>
+</body>
+</html>

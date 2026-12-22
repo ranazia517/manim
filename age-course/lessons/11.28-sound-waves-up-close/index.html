@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>11.28 Sound waves up close</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 11; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="175.51" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="174.11" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+// Air: rows of particles, each pushed to and fro along the way the wave goes. s(x) = a sin(kx - wt), so the crowding is -ds/dx.
+const air = (p, x0, y0, w, h, nx = 60, ny = 7, r = 9) => { const g = G(p), e = Array.from({ length: nx * ny }, () => dot(0, 0, r, C.blue, g)); g.go = (ph, a, L, red = -1, front = 1e9) => { const k = (2 * Math.PI) / L; e.forEach((q, i) => { const c = i % nx, l = Math.floor(i / nx), X = x0 + ((c + 0.5 + 0.35 * Math.sin(i * 12.9)) * w) / nx, on = X - x0 < front ? 1 : 0; set(q, { cx: X + on * a * Math.sin(k * (X - x0) - ph), cy: y0 + ((l + 0.5 + 0.3 * Math.cos(i * 7.7)) * h) / ny, r: i === red ? r * 1.9 : r, fill: i === red ? C.red : C.blue }); }); return g; }; return g; };
+const speaker = (p) => { const g = G(p); box(-130, -230, 90, 460, C.ink, g, 12); const m = G(g); shape("M-40 -60L60 -200V200L-40 60Z", "#8d97a3", m, { stroke: C.ink, "stroke-width": 8 }); dot(-6, 0, 46, C.ink, m); g.go = (d) => { put(m, d, 0); return g; }; return g; };
+const A = P.paper({ kids: true }), nA = kid("noor", A), sA = kid("sami", A), rgA = [0, 1, 2].map(() => ln("", C.red, 9, A)), wA = P.lines(A, [[960, 260, 120, C.red, "what flew over?", "ask:what"]]);
+const B = P.paper(), sp = put(speaker(B), 260, 440), aB = air(B, 330, 220, 1440, 440), gx = ln("M330 860H1770", C.ink, 6, B), gl = ln("", C.red, 14, B), wB = P.lines(B, [[960, 150, 90, C.leaf, "a sound wave", "com:wave", "one"], [960, 150, 90, C.red, "it only shakes on the spot", "one:spot", "lon"], [960, 150, 90, C.leaf, "longitudinal wave", "lon:longitudinal", "mic"], [960, 150, 90, C.red, "crowded: high,  thin: low", "mic:high", "amp"], [960, 1030, 76, C.ink, "a graph, not a snake", "tra:graph"]]);
+const D = P.paper(), gr = [0, 1].map((i) => { const y = 300 + i * 420; ln(`M200 ${y}H1300`, C.ink, 6, D); return ln("", i ? C.blue : C.red, 14, D); }), am = P.force(D, C.leaf, 14), wD = P.lines(D, [[1590, 260, 90, C.red, "loudness:", "amp:louder"], [1590, 360, 90, C.leaf, "amplitude", "amp:amplitude"], [1590, 680, 90, C.blue, "pitch:", "fre:higher"], [1590, 780, 90, C.leaf, "frequency", "fre:frequency"], [750, 980, 90, C.ink, "262 Hz = middle C", "f1:hertz"]]);
+const E = P.paper(), rg = [["elephant", 14, 12000, C.ink], ["you", 20, 20000, C.red], ["dog", 65, 45000, C.leaf]], lx = (f) => 520 + (1280 * Math.log10(f / 10)) / Math.log10(10000), bE = rg.map(([n, a, b, c], i) => { const y = 260 + i * 170; say(280, y + 60, n, 84, c, E); return box(lx(a), y, lx(b) - lx(a), 90, c, E, 14); }), wE = P.lines(E, [...[[10, "10"], [100, "100"], [1000, "1,000"], [10000, "10,000"], [100000, "100,000"]].map(([f, w]) => [lx(f), 850, 60, C.ink, w, 0]), [1160, 950, 70, C.ink, "hertz", 0]]); ln("M520 770H1800", C.ink, 9, E); [10, 100, 1000, 10000, 100000].forEach((f) => ln(`M${lx(f)} 750v40`, C.ink, 8, E));
+const F = P.night(add("g", {}), 80), cF = [palm(F), palm(F, "#b97f55", C.blue)], wF = P.lines(F, [[960, 860, 110, C.white, "no air, no sound", "vac:nobody"]]);
+const H = P.paper(), rH = [["air", 340, C.blue], ["water", 1480, C.leaf], ["steel", 5100, C.red]].map(([n, v, c], i) => { const y = 290 + i * 230; say(260, y + 28, n, 90, c, H); ln(`M430 ${y}H1760`, "#cfc5b0", 14, H); return { d: dot(0, y, 40, c, H, { stroke: C.ink, "stroke-width": 7 }), v }; }), wH = P.lines(H, [[1100, 460 - 20, 72, C.leaf, "× 4", "sol:four"], [1100, 690 - 20, 72, C.red, "× 15", "sol:fifteen"]]);
+const Y = P.ask(), gY = [0, 1].map((i) => ln("", i ? C.blue : C.red, 13, Y)), wY = P.lines(Y, [[960, 960, 100, C.leaf, "number 2: narrow is higher", "yes:second"], [390, 330, 90, C.red, "1", "you:first"], [390, 680, 90, C.blue, "2", "you:second"]]), st = stars(18);
+film("Sound waves up close", (t) => {
+  const s = scenes([[A], [B, "spk-0.2"], [D, "amp-0.2"], [E, "ran-0.2"], [F, "vac-0.2"], [H, "sol-0.2"], [Y, "you-0.2"]]);
+  const wave = (e, x0, w, y, a, L, ph) => { let d = ""; for (let x = 0; x <= w; x += 8) d += `${x ? "L" : "M"}${x0 + x} ${(y - a * Math.sin((2 * Math.PI * x) / L - ph)).toFixed(1)}`; set(e, { d }); };
+  if (s === 0) { const c = Math.abs(t - at("ask:clap")) < 0.5 ? Math.abs(t - at("ask:clap")) * 2 : 1; nA.pose({ x: 330, y: 1000, s: 1.2, look: [1, 0], mood: "open", rh: [20 + 60 * c, -190], lh: [20 - 40 * c, -190] }); sA.pose({ x: 1590, y: 1000, s: 1.2, look: [-1, 0], mood: t > at("ask:hears") ? "oh" : "smile" }); rgA.forEach((r, i) => { const u = t - at("ask:clap") - i * 0.25, R = u * 700; op(r, u > 0 && R < 1200 ? 1 - R / 1500 : 0); set(r, { d: `M${360 + R * 0.92} ${770 - R * 0.39}A${Math.max(1, R)} ${Math.max(1, R)} 0 0 1 ${360 + R * 0.92} ${770 + R * 0.39}` }); }); wA.go(); }
+  if (s === 1) { const T0 = at("spk:out"), ph = Math.max(0, t - T0) * 4.2, a = 42, L = 400, fr = (Math.max(0, t - T0) * 4.2 * L) / (2 * Math.PI); sp.go(t > T0 ? a * Math.sin(-ph) : 0); aB.go(ph, a, L, t > at("one") - 0.1 && t < at("mic") ? 3 * 60 + 29 : -1, fr); const m = go("mic:draws", 2); let d = ""; for (let x = 0; x <= 1440 * m; x += 8) d += `${x ? "L" : "M"}${330 + x} ${(860 + 95 * Math.cos((2 * Math.PI * x) / L - ph)).toFixed(1)}`; set(gl, { d: m > 0.01 ? d : "" }); op(gx, go("mic:line", 0.4)); wB.go(); }
+  if (s === 2) { const A1 = 50 + 100 * go("amp:taller", 1), L = 360 - 210 * go("fre:faster", 1.2); wave(gr[0], 200, 1100, 300, A1, 360, t * 4); wave(gr[1], 200, 1100, 720, 90, L, t * 4); op(gr[1], go("fre", 0.4)); am.go(160, 300, 0, -A1, go("amp:height", 0.4)); wD.go(); }
+  if (s === 3) { bE.forEach((b, i) => op(b, go(["ran:elephants", "ran:hear", "ran:dogs"][i], 0.5))); wE.go(); }
+  if (s === 4) { const c = 100 + 130 * Math.abs(Math.sin(t * 4)); cF.forEach((h, i) => { h.show([1, 1, 1, 1, 1]); const m = i ? 1 : -1; h.setAttribute("transform", `translate(${960 + m * c} 480) scale(${m * 1.5} 1.5)`); }); wF.go(); }
+  if (s === 5) { rH.forEach((o) => { const k = Math.max(0, t - at("sol:water")) * (o.v / 5100) * 0.9; set(o.d, { cx: 430 + 1330 * clamp(k) }); }); wH.go(); }
+  if (s === 6) { wave(gY[0], 480, 960, 300, 110, 480, t * 3); wave(gY[1], 480, 960, 650, 45, 130, t * 3); op(gY[1], go("you:second", 0.4)); Y.go(); wY.go(); }
+  st.burst(s === 1 ? "com:wave" : "yes:second", 960, s === 1 ? 420 : 860, 460);
+});
+}
+</script>
+</body>
+</html>

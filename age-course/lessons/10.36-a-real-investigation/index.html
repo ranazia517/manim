@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>10.36 A real investigation</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="167.94" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="166.54" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+// A pendulum of true timing: length in metres, T = 2 pi sqrt(L / 9.81); go(t, length, coins, start angle).
+const pen = (p, x, y, z = 420) => { const g = G(p); box(x - 130, y - 26, 260, 26, C.wood, g, 6); const l = ln("", C.ink, 6, g), b = G(g), cs = [0, 1, 2, 3].map((i) => box(-34, 8 + i * 17, 68, 15, C.gold, b, 6, { stroke: C.ink, "stroke-width": 4 })); dot(0, 0, 13, C.ink, b); g.go = (t, L = 0.5, n = 1, a0 = 0.3) => { const a = a0 * Math.cos((2 * Math.PI * t) / (2 * Math.PI * Math.sqrt(L / 9.81))), X = x + L * z * Math.sin(a), Yy = y + L * z * Math.cos(a); set(l, { d: `M${x} ${y}L${X} ${Yy}` }); b.setAttribute("transform", `translate(${X} ${Yy}) rotate(${-a * 57.3})`); cs.forEach((e, i) => op(e, i < n ? 1 : 0)); return g; }; return g; };
+const tbl = (p, x, y, a, b, rows) => { const g = G(p); box(x, y, 720, 110 + rows * 110, "#fbf7ee", g, 14, { stroke: C.ink, "stroke-width": 7 }); ln(`M${x} ${y + 110}H${x + 720}M${x + 360} ${y}V${y + 110 + rows * 110}`, C.ink, 6, g); say(x + 180, y + 76, a, 60, C.blue, g); say(x + 540, y + 76, b, 60, C.red, g); g.r = Array.from({ length: rows }, (_, i) => [P.word(g, x + 180, y + 170 + i * 110, 74, C.ink), P.word(g, x + 540, y + 170 + i * 110, 74, C.ink)]); g.row = (i, u, v, k, k2 = k) => { g.r[i][0].show(u, k); g.r[i][1].show(v, k2); }; return g; };
+const A = P.paper(), pA = pen(A, 960, 130, 900), kA = [kid("noor", A), kid("sami", A)], wA = [P.word(A, 380, 330, 92, C.red), P.word(A, 1540, 330, 92, C.blue), P.word(A, 960, 960, 92, C.leaf)];
+const B = P.paper(), pB = [0, 1, 2].map((i) => pen(B, 240 + i * 290, 190, 760)), tB = tbl(B, 1100, 200, "coins", "10 swings", 3), wB = P.word(B, 960, 930, 92, C.leaf);
+const D = P.paper(), pD = [0, 1, 2].map((i) => pen(D, 220 + i * 290, 160, 640)), tD = tbl(D, 1100, 200, "length", "10 swings", 3), wD = P.word(D, 960, 980, 92, C.leaf);
+const E = P.paper(), gE = P.graph(E, 420, 860, 1000, 720, 10, 7, { xs: 25, ys: 5, size: 50, xw: "length, cm", yw: "10 swings, seconds", num: true }), cE = P.ray(E, C.red, 9), dE = [[25, 10], [50, 14.2], [100, 20], [225, 30.1]].map(([a, b], i) => dot(420 + a * 4, 860 - (b * 720) / 35, 19, i === 3 ? C.leaf : C.red, E, { stroke: C.ink, "stroke-width": 5 })), wE = [P.word(E, 1680, 320, 66, C.blue), P.word(E, 1680, 430, 66, C.red), P.word(E, 1680, 620, 66, C.leaf), P.word(E, 1680, 720, 66, C.leaf)];
+const F = P.paper(), cs = G(F); box(700, 60, 520, 960, C.wood, cs, 20, { stroke: C.ink, "stroke-width": 11 }); box(760, 420, 400, 550, "#fff3d6", cs, 10, { stroke: C.ink, "stroke-width": 8 }); const cf = put(P.clock(F, 150), 960, 240), pr = ln("", C.ink, 9, F), pb = dot(0, 0, 46, C.gold, F, { stroke: C.ink, "stroke-width": 7 }), wF = [P.word(F, 380, 520, 110, C.ink), P.word(F, 1560, 520, 110, C.leaf)];
+const Y = P.ask(), pY = [pen(Y, 720, 230, 330), pen(Y, 1200, 230, 330)], yw = P.word(Y, 960, 860, 130, C.leaf), st = stars(18);
+film("A real investigation", (t) => {
+  const s = scenes([[A], [B, "wei-0.2"], [D, "len-0.2"], [E, "cha-0.2"], [F, "clo-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { pA.go(t, 0.6, 1, 0.32); kA[0].pose({ x: 380, y: 880, s: 1.2, look: [1, -0.3], mood: "smile" }); kA[1].pose({ x: 1540, y: 880, s: 1.2, look: [-1, -0.3], mood: "smile" }); wA[0].show("weight?", pop("gue:weight"), C.red); wA[1].show("length?", pop("gue:length"), C.blue); wA[2].show("time 10 swings, then ÷ 10", pop("how:ten"), C.leaf); }
+  if (s === 1) { const p = t > at("pul") - 0.1; pB.forEach((g, i) => { op(g, p ? (i < 2 ? 1 : 0) : go(["wei:one", "wei:two", "wei:four"][i], 0.3)); g.go(t, 0.5, p ? 1 : [1, 2, 4][i], p ? [0.16, 0.3][i] : 0.24); }); op(tB, 1); ["wei:fourteen", "wei:fourteen#2", "wei:fourteen#3"].forEach((r, i) => tB.row(i, [1, 2, 4][i], "14 s", go(["wei:one", "wei:two", "wei:four"][i], 0.3), pop(r))); wB.show(p ? "a little further: still 14 s" : "the weight makes no difference", p ? pop("pul:fourteen") : pop("w1:difference"), C.leaf); }
+  if (s === 2) { pD.forEach((g, i) => { const L = [0.25, 0.5, 1][i]; op(g, go(["len:twenty-five", "len:fifty", "len:metre"][i], 0.3)); g.go(t, L, 1, 0.2); tD.row(i, ["25 cm", "50 cm", "100 cm"][i], ["10 s", "14 s", "20 s"][i], go(["len:twenty-five", "len:fifty", "len:metre"][i], 0.3), pop(["len:ten", "len:fourteen", "len:twenty"][i])); }); wD.show("longer string, slower swing", pop("l1:longer"), C.leaf); }
+  if (s === 3) { gE.go([], 0, 0); const pts = []; for (let i = 0; i <= 40; i++) { const L = 6 + i * 6; pts.push([420 + L * 4, 860 - ((20.06 * Math.sqrt(L / 100)) * 720) / 35]); } cE.go(pts, go("cha:curve", 1.6), false); dE.forEach((e, i) => op(e, i < 3 ? go(at("cha") + 0.2 * i, 0.2) : go("p1:thirty", 0.3))); wE[0].show("length × 4", pop("c1:four"), C.blue); wE[1].show("time × 2", pop("c1:doubles"), C.red); wE[2].show("225 cm: 30 s?", pop("pre:thirty"), C.leaf); wE[3].show("it works!", pop("p1:works"), C.leaf); }
+  if (s === 4) { const a = 0.13 * Math.cos((2 * Math.PI * t) / 2), X = 960 + 480 * Math.sin(a), W = 400 + 480 * Math.cos(a); set(pr, { d: `M${960 + 20 * Math.sin(a)} 424L${X} ${W}` }); set(pb, { cx: X, cy: W }); cf.go(9 + t / 60); wF[0].show("1 metre", pop("clo:metre"), C.ink); wF[1].show("2 seconds", pop("clo:two"), C.leaf); }
+  if (s === 5) { const k = go("yes", 1); pY[0].go(t, 1, 1, 0.22); pY[1].go(t, 0.5, 1, 0.22); yw.show("shorter: faster", pop("yes:shorter"), C.leaf); Y.go(); }
+  st.burst(s === 3 ? "p1:works" : "yes:shorter", 960, 420, 500);
+});
+}
+</script>
+</body>
+</html>

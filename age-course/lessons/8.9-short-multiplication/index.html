@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>8.9 Short multiplication</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 8;</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="138.4" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="137.00" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const who = { noor: [150, 1050, 1.35], sami: [1770, 1050, 1.35] }, PN = { panel: [280, 60, 1360, 860] };
+const A = P.stage(who, PN), tr = Array.from({ length: 6 }, (_, i) => put(P.train(A, [C.red, C.blue, C.leaf, C.gold, "#8a63b5", C.red][i]), 0, 0)), nA = tr.map((_, i) => P.word(A, 1180, 190 + i * 100 - 44, 66)), wA = P.word(A, 960, 830, 110);
+const B = P.stage(who, { ...PN, wall: "#dbe8ef", rug: "#7fa9d6" }), rB = P.rects(B, 3), hB = [P.word(B, 0, 0, 90, C.blue), P.word(B, 0, 0, 90, C.red), P.word(B, 0, 0, 90, "#c98a08"), P.word(B, 0, 0, 90)], wB = P.word(B, 960, 740, 100), wB2 = P.word(B, 960, 850, 0.1);
+const D = P.stage({ ...who, pip: [1510, 1055, 1.4] }, { ...PN, wall: "#e6efd9", rug: "#e98a72" }), sq = G(D); for (let i = 0; i <= 5; i++) ln(`M${385 + i * 140} 110V850`, "#e3d8bd", 4, sq); for (let i = 0; i <= 5; i++) ln(`M385 ${110 + i * 148}H1085`, "#e3d8bd", 4, sq); const cD = P.cells(D, 455, 340, 140, 148, 140), bar = ln("M400 560H1070", C.ink, 11, D), nt = P.word(D, 1355, 330, 90), nt2 = P.word(D, 1355, 470, 90, C.red), wD = P.word(D, 1355, 660, 100, C.leaf), xD = P.cross(put(G(D), 1355, 640), 90, 22), st = stars(20);
+// One written multiplication: digits of the number, the multiplier, result digits [digit, cue], carries [column, digit, cue], notes [cue, text, colour].
+const J = {
+  wr: { n: "243", m: "6", in: "wr:shorter", res: [["1", "w3:fourteen"], ["4", "w3:fourteen"], ["5", "w2:five#2"], ["8", "w1:eight"]], up: [[2, "1", "w1:carry"], [1, "2", "w2:carry"]], notes: [["wr:three", "3 × 6 = 18"], ["w2:four", "4 × 6 = 24"], ["w2:makes", "24 + 1 = 25"], ["w3:two", "2 × 6 = 12"], ["w3:makes", "12 + 2 = 14"]], end: ["w4", "the same!"] },
+  pip: { n: "127", m: "3", in: "pip:hundred", res: [["", "pip"], ["3", "pip:three#2"], ["6", "pip:sixty"], ["1", "pip:one#2"]], up: [[2, "2", "c1:carried"]], notes: [["c1:three", "3 × 7 = 21"], ["c1:three#2", "3 × 2 = 6"], ["c1:makes", "6 + 2 = 8"]], fix: ["8", "c1:eight"], end: ["c2", "381"] },
+  zero: { n: "205", m: "4", in: "zero:two", res: [["", "zero"], ["8", "z1:eight"], ["2", "z1:goes"], ["0", "zero:carry-0.4"]], up: [[2, "2", "zero:carry"]], notes: [["zero:four#2", "4 × 5 = 20"], ["z1:four", "4 × 0 = 0"], ["z1:goes", "0 + 2 = 2"], ["z1:eight", "4 × 2 = 8"]], end: ["z1:twenty", "820"] },
+  you: { n: "132", m: "3", in: "you:hundred", res: [["", "you"], ["3", "yes:three"], ["9", "yes:ninety"], ["6", "yes:six"]], up: [], notes: [], end: ["yes:nothing", "396"] } };
+film("Short multiplication", (t) => {
+  const s = scenes([[A], [B, "spl-0.2"], [D, "wr-0.2"]]);
+  if (s === 0) { tr.forEach((g, i) => { const k = go(at("bus:six") - 0.2 + i * 0.18, 0.9); put(g, -500 + 900 * k, 190 + i * 100, 1); op(g, k > 0.02 ? 1 : 0); nA[i].show("243", pop(at("bus:two") + i * 0.1), C.ink, 1180, 146 + i * 100); }); wA.show(t < at("est") ? "243 × 6 = ?" : "200 × 6 = 1200", t < at("est") ? pop("bus:many") : pop("est:twelve"), t < at("est") ? C.ink : C.blue); A.go({ noor: { mood: during("bus") ? "hmm" : "smile" } }); }
+  if (s === 1) { const g = 34 * go("spl:split", 0.6), k = pop("spl"), X = [470 - g, 1050, 1330 + g], W = [580, 280, 170]; rB.go([[X[0], 270, W[0], 300, C.blue, "1200", k, pop("p1:twelve"), 110], [X[1], 270, W[1], 300, C.red, "240", k, pop("p2:two"), 100], [X[2], 270, W[2], 300, C.gold, "18", k, pop("p3:eighteen"), 90, C.ink]]); ["200", "40", "3"].forEach((w, i) => hB[i].show(w, pop(["spl:two", "spl:forty", "spl:three"][i]), undefined, X[i] + W[i] / 2, 205)); hB[3].show("6", k, C.ink, 400 - g, 420); wB.show(t < at("tot:thousand") - 0.2 ? "1200 + 240 + 18" : "= 1458", t < at("tot:thousand") - 0.2 ? pop("tot") : pop("tot:thousand"), t < at("tot:thousand") - 0.2 ? C.ink : C.leaf); B.go(); }
+  if (s === 2) { const id = t < at("pip") - 0.1 ? "wr" : t < at("zero") - 0.1 ? "pip" : t < at("you") - 0.1 ? "zero" : "you", j = J[id], k = pop(j.in), o = {}, foc = {}; [...j.n].forEach((d, i) => { o[`0,${i + 1}`] = [d, k]; }); o["1,3"] = [j.m, k, C.blue]; o["1,1"] = ["×", k, C.blue]; j.res.forEach(([d, c], i) => { if (d) { const fx = id === "pip" && i === 2 && t > at(j.fix[1]) - 0.05; o[`2.1,${i}`] = [fx ? j.fix[0] : d, fx ? pop(j.fix[1]) : pop(c), fx || !(id === "pip" && i === 2 && t > at("chk")) ? C.leaf : C.red]; } }); j.up.forEach(([c, d, r]) => { o[`-1,${c}`] = [d, pop(r), C.red, 0.55, 0, 40]; }); cD.go(o); op(bar, k > 0.1 ? 1 : 0); let n = null; j.notes.forEach((q) => { if (t >= at(q[0]) - 0.05) n = q; }); nt.show(n ? n[1] : "", n ? pop(n[0]) : 0); nt2.show(id === "pip" && t > at("chk") - 0.05 && t < at("c1") ? "?" : "", 1.4 * pop("chk"), C.red); wD.show(j.end[1], pop(j.end[0]), C.leaf); xD.go(0); D.go({ pip: { hide: id !== "pip", up: hop("pip:hundred", 60) }, noor: { mood: during("chk") || during("you") ? "hmm" : "smile" } }); }
+  st.burst(s === 0 ? "est:twelve" : s === 1 ? "tot:thousand" : t < at("pip") ? "w4" : t < at("zero") ? "c2" : t < at("you") ? "z1:twenty" : "yes:six", 960, 430, 520);
+});
+}
+</script>
+</body>
+</html>
