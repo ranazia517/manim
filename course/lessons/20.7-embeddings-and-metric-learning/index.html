@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>20.7 Embeddings and contrastive learning</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="85.67" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="pair-0.3">20.7</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="pair-0.3">Embeddings and contrastive learning</div>
+    <div class="say" style="top: 330px;" data-in="pair:partners" data-out="sim-0.3"><span class='red'>partners: pull</span></div>
+    <div class="say" style="top: 450px;" data-in="push:strangers" data-out="sim-0.3"><span class='blue'>strangers: push</span></div>
+    <div class="say" style="top: 330px;" data-in="sim:dot" data-out="game-0.3">closeness = dot product</div>
+    <div class="eq" style="top: 450px;" data-in="sim:dot" data-out="game-0.3"><span id='dp'></span></div>
+    <div class="say" style="top: 330px;" data-in="game:partner" data-out="soft-0.3">which one is the partner?</div>
+    <div class="say" style="top: 330px;" data-in="soft:softmax" data-out="temp-0.3">softmax, then −log</div>
+    <div class="say" style="top: 450px;" data-in="soft:loss" data-out="temp-0.3">loss = <span id='ls'></span></div>
+    <div class="eq" style="top: 330px; font-size:80px" data-in="temp:temperature" data-out="clip-0.3">exp(<span class='op'><span style='border-bottom:5px solid;padding:0 14px'>closeness</span><span>τ</span></span>)</div>
+    <div class="say" style="top: 520px;" data-in="temp:temperature" data-out="clip-0.3">τ = <span id='tp'>1.0</span></div>
+    <div class="say" style="top: 620px;" data-in="temp:temperature" data-out="clip-0.3">loss = <span id='l2'></span></div>
+    <div class="say" style="top: 330px;" data-in="clip" data-out="quiz-0.4">a picture and its caption</div>
+    <div class="mid q" style="top: 450px;" data-in="clip:clip" data-out="quiz-0.4">CLIP</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">4 choices, equally close</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='op'><span style='border-bottom:5px solid;padding:0 14px'>1</span><span>4</span></span></div>
+    <div class="say" style="top: 790px;" data-in="answer:loss" data-out="end-0.4">loss = log 4 = 1.39</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Pull partners together, push strangers apart</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 20.8 Autoencoders and self-supervised learning</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="84.17" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", SOFT = "#d9d1c0";
+const blend = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const surface = ({ f, r: [x0, x1, y0, y1], z: [lo, hi], n = 30, k = 1, cx = 560, cy = 560, parent = "art", sea = null, low = [246, 236, 212], high = [226, 164, 19] }) => {
+  const g = add("g", {}, parent), S = { g, f, a: -35, p: 35, s: 150 }, xm = (x0 + x1) / 2, ym = (y0 + y1) / 2, zm = (lo + hi) / 2, quads = [];
+  const px = (i) => x0 + ((x1 - x0) * i) / n, py = (j) => y0 + ((y1 - y0) * j) / n;
+  for (let j = n - 1; j >= 0; j--) for (let i = 0; i < n; i++) quads.push([i, j, add("path", { stroke: INK, "stroke-opacity": 0.16, "stroke-width": 1.5, "stroke-linejoin": "round" }, g)]);
+  const paint = () => quads.forEach(([i, j, e]) => {
+    const h = [S.f(px(i), py(j)), S.f(px(i + 1), py(j)), S.f(px(i + 1), py(j + 1)), S.f(px(i), py(j + 1))], z = (h[0] + h[1] + h[2] + h[3]) / 4;
+    const dx = ((h[1] + h[2] - h[0] - h[3]) / 2 / (px(1) - px(0))) * k, dy = ((h[2] + h[3] - h[0] - h[1]) / 2 / (py(1) - py(0))) * k, lit = (0.55 * dx - 0.35 * dy + 0.76) / Math.hypot(dx, dy, 1);
+    const c = blend(sea === null ? low : [203, 217, 226], blend(low, high, clamp((z - lo) / (hi - lo))), sea === null ? 1 : clamp((z - sea) / 0.09 + 0.5));
+    e.setAttribute("fill", `rgb(${c.map((v) => Math.round(v * clamp(0.84 + 0.2 * lit))).join()})`);
+  });
+  S.pt = (x, y, z = S.f(x, y)) => {
+    const c = Math.cos(S.a * R), s = Math.sin(S.a * R), X = (x - xm) * c - (y - ym) * s, Y = (x - xm) * s + (y - ym) * c;
+    return [cx + S.s * X, cy - S.s * (Y * Math.sin(S.p * R) + (z - zm) * k * Math.cos(S.p * R))];
+  };
+  // Can this point be seen, or does the surface stand in front of it?
+  S.seen = (x, y, z = S.f(x, y)) => {
+    const c = Math.cos(S.p * R), dx = -c * Math.sin(S.a * R), dy = -c * Math.cos(S.a * R), dz = Math.sin(S.p * R) / k, e = (hi - lo) * 0.012;
+    for (let t = 0.04; t < 9; t += 0.06) {
+      const X = x + t * dx, Y = y + t * dy, Z = z + t * dz;
+      if (Z > hi || X < x0 || X > x1 || Y < y0 || Y > y1) return true;
+      if (S.f(X, Y) > Z + e) return false;
+    }
+    return true;
+  };
+  const xy = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  S.path = (pts, all) => { let d = "", pen = false; for (const p of pts) { if (!all && !S.seen(...p)) { pen = false; continue; } d += (pen ? "L" : "M") + xy(S.pt(...p)); pen = true; } return d; };
+  S.curve = (fn, a, b, m = 80, all) => S.path(Array.from({ length: m + 1 }, (_, i) => fn(a + ((b - a) * i) / m)), all);
+  S.level = (v, m = 60) => contour(S.f, [x0, x1, y0, y1], v, m).filter(([p]) => S.seen(p[0], p[1], v)).map(([p, q]) => "M" + xy(S.pt(p[0], p[1], v)) + "L" + xy(S.pt(q[0], q[1], v))).join("");
+  let last = "", painted = null;
+  S.view = (o, view = {}, version = 0) => {
+    Object.assign(S, view); g.style.opacity = o;
+    if (o === 0) return;
+    if (painted !== version) { painted = version; paint(); }
+    const key = [S.a, S.p, S.s, version].join();
+    if (key === last) return; last = key;
+    const grid = Array.from({ length: n + 1 }, (_, j) => Array.from({ length: n + 1 }, (_, i) => xy(S.pt(px(i), py(j)))));
+    quads.forEach(([i, j, e]) => e.setAttribute("d", `M${grid[j][i]}L${grid[j][i + 1]}L${grid[j + 1][i + 1]}L${grid[j + 1][i]}Z`));
+  };
+  // Arrows and names for the two inputs, along the front edges.
+  S.axes = (nx, ny, base = lo) => {
+    const G = add("g", {}, parent), m = (x1 - x0) * 0.07, it = nx.length === 1 ? { "font-style": "italic" } : {}, e = [0, 1].map(() => add("path", { fill: INK }, G)), t = [nx, ny].map((s) => add("text", { "text-anchor": "middle", class: "q", text: s, ...it }, G));
+    return (o) => {
+      G.style.opacity = o; if (!o) return;
+      const at3 = (x, y) => S.pt(x, y, base), A = at3(x0, y0 - m), B = at3(x1, y0 - m), C = at3(x1 + m, y0), D = at3(x1 + m, y1);
+      set(e[0], { d: arrow(...A, ...B, 5) }); set(e[1], { d: arrow(...C, ...D, 5) });
+      set(t[0], { x: (A[0] + B[0]) / 2 - (nx.length > 1 ? 70 : 40), y: (A[1] + B[1]) / 2 + 62 }); set(t[1], { x: (C[0] + D[0]) / 2 + (ny.length > 1 ? 96 : 62), y: (C[1] + D[1]) / 2 + 46 });
+    };
+  };
+  return S;
+};
+// Short pieces of the line where f equals v.
+const contour = (f, [x0, x1, y0, y1], v, n = 60) => {
+  const out = [], hx = (x1 - x0) / n, hy = (y1 - y0) / n, F = Array.from({ length: n + 1 }, (_, j) => Array.from({ length: n + 1 }, (_, i) => f(x0 + i * hx, y0 + j * hy) - v || 1e-9));
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], hit = [];
+    for (let q = 0; q < 4; q++) { const [a, b] = c[q], [d, e] = c[(q + 1) % 4], u = F[b][a], w = F[e][d]; if (u > 0 !== w > 0) { const t = u / (u - w); hit.push([x0 + (a + (d - a) * t) * hx, y0 + (b + (e - b) * t) * hy]); } }
+    for (let q = 0; q + 1 < hit.length; q += 2) out.push([hit[q], hit[q + 1]]);
+  }
+  return out;
+};
+const lines = (P, segs) => segs.map(([p, q]) => `M${P.X(p[0]).toFixed(1)} ${P.Y(p[1]).toFixed(1)}L${P.X(q[0]).toFixed(1)} ${P.Y(q[1]).toFixed(1)}`).join("");
+const pen = (col, w, parent = "art", more = {}) => add("path", { fill: "none", stroke: col, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, parent);
+const shape = (col, parent = "art") => add("path", { fill: col }, parent);
+const word = (x, y, text, cls = "", parent = "art", anchor = "middle") => add("text", { x, y, "text-anchor": anchor, class: cls, text }, parent);
+
+// The first k steps of a walk through pts, k need not be whole. Returns the path and its head, in pixels.
+const trace = (P, pts, k) => {
+  k = Math.max(0, Math.min(pts.length - 1, k)); const n = Math.floor(k), q = pts.slice(0, n + 1).map(([x, y]) => [P.X(x), P.Y(y)]);
+  if (k > n) { const [a, b] = q[n], c = P.X(pts[n + 1][0]), e = P.Y(pts[n + 1][1]); q.push([a + (c - a) * (k - n), b + (e - b) * (k - n)]); }
+  return { d: "M" + q.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L"), head: q.at(-1) };
+};
+// A dot swells and settles at each moment, so that a still picture follows the voice.
+const pulse = (e, ...ms) => { const r = +(e.dataset.r ??= e.getAttribute("r")), k = ms.reduce((s, m) => s + Math.sin(Math.PI * go(m, 0.9)), 0); e.setAttribute("r", (r * (1 + Math.min(0.5, 14 / r) * k)).toFixed(2)); };
+const run = (next, p, n) => { const out = [p]; for (let i = 0; i < n; i++) out.push(next(out.at(-1), i)); return out; };
+const rings = (P, n, kap, parent = "art") => { const g = add("g", {}, parent), e = Array.from({ length: n }, () => add("ellipse", { cx: P.X(0), cy: P.Y(0), fill: "none", stroke: "#a89f8b", "stroke-width": 4 }, g)); const fit = (k) => e.forEach((c, i) => { const r = (P.X(10) - P.X(0)) * ((i + 1) / n); set(c, { rx: r, ry: r / Math.sqrt(k) }); }); fit(kap); return { g, fit }; };
+const disc = (col, r = 18, parent = "art") => add("circle", { r, fill: col }, parent);
+const put = (e, [x, y], o = 1) => set(e, { cx: x, cy: y, o });
+// Repeatable noise.
+const dice = (seed) => { let s = seed; const u = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; return { u, n: () => Math.sqrt(-2 * Math.log(u())) * Math.cos(6.28318 * u()) }; };
+const plain = (o) => plane({ step: [0, 0], ...o });
+
+const cell = (x, y, w, s, fill, parent, cls = "sm on", h = w) => { const g = add("g", {}, parent), r = add("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 14, fill }, g), e = word(x, y + (cls.includes("sm") ? 17 : 22), s, cls, g); if (fill === GOLD) e.style.stroke = "none"; g.box = r; g.say = e; return g; };
+const pixels = (x, y, n, s, parent, m = n) => { const g = add("g", {}, parent), e = []; for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) e.push(add("rect", { x: x + i * s + 1, y: y + j * s + 1, width: s - 2, height: s - 2, fill: SOFT }, g)); return { g, e, paint: (f) => e.forEach((c, k) => c.setAttribute("fill", f(k % n, Math.floor(k / n)))) }; };
+const mix = (a, b, t) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); return `rgb(${blend(h(a), h(b), clamp(t)).map(Math.round).join()})`; };
+const PALE = "#e9e1d0", segm = (x1, y1, x2, y2, k = 1) => `M${x1} ${y1}L${x1 + (x2 - x1) * k} ${y1 + (y2 - y1) * k}`;
+const hue = (v) => (v > 0 ? mix(PALE, RED, v) : mix(PALE, BLUE, -v));
+
+const A = add("g", {}), G = dice(12), P = plain({ x: [0, 10], y: [0, 10], parent: A }), hubs = [[2.3, 7.6], [7.7, 7.7], [2.5, 2.3], [7.6, 2.4]], cols = [RED, BLUE, GOLD, INK], pts = []; add("rect", { x: 95, y: 75, width: 930, height: 930, fill: "none", stroke: "#b9ad93", "stroke-width": 4 }, A);
+for (let i = 0; i < 24; i++) { const c = i % 4; pts.push({ c, a: [1 + 8 * G.u(), 1 + 8 * G.u()], b: [hubs[c][0] + 1.5 * (G.u() - 0.5) * 2, hubs[c][1] + 1.5 * (G.u() - 0.5) * 2] }); } pts[0].a = [2.2, 3]; pts[4].a = [7.6, 6.4]; pts[1].a = [5.3, 3.4]; pts[6].a = [4.4, 6];
+const tie = pen(RED, 8, A), far = [1, 6].map(() => shape(BLUE, A)), dots = pts.map((p) => disc(cols[p.c], 24, A));
+const B = add("g", {}); add("circle", { cx: 560, cy: 540, r: 400, fill: "none", stroke: "#b9ad93", "stroke-width": 6 }, B); const va = shape(RED, B), vb = shape(BLUE, B), arc = pen(GOLD, 9, B);
+// One photo and four candidates: closeness, then probability.
+const C = add("g", {}), sims = [0.3, 0.8, 0.5, -0.2], who = 1, row = (i) => 190 + i * 215, pic = (x, y, kind, p, w = 130) => { const g = add("g", { transform: `translate(${x} ${y}) scale(${w / 130})` }, p); add("rect", { x: -65, y: -65, width: 130, height: 130, rx: 16, fill: PALE, stroke: INK, "stroke-width": 5 }, g); if (kind === "dog" || kind === "dog2") { const c = kind === "dog" ? "#9a6a35" : "#7d5427"; add("circle", { cx: 0, cy: 4, r: 36, fill: c }, g); add("ellipse", { cx: -36, cy: 0, rx: 13, ry: 30, fill: INK, transform: kind === "dog" ? "" : "rotate(18 -36 0)" }, g); add("ellipse", { cx: 36, cy: 0, rx: 13, ry: 30, fill: INK, transform: kind === "dog" ? "" : "rotate(-18 36 0)" }, g); add("circle", { cx: -13, cy: -4, r: 5, fill: INK }, g); add("circle", { cx: 13, cy: -4, r: 5, fill: INK }, g); add("ellipse", { cx: 0, cy: 16, rx: 9, ry: 7, fill: INK }, g); } if (kind === "car") { add("path", { d: "M-48 22V-2H-30L-16 -26H20L34 -2H48V22Z", fill: BLUE }, g); add("circle", { cx: -24, cy: 24, r: 12, fill: INK }, g); add("circle", { cx: 24, cy: 24, r: 12, fill: INK }, g); } if (kind === "cat") { add("path", { d: "M-34 -40L-30 0A32 34 0 1 0 30 0L34 -40L10 -26H-10Z", fill: "#6f7681" }, g); add("circle", { cx: -12, cy: 0, r: 5, fill: "#f4efe4" }, g); add("circle", { cx: 12, cy: 0, r: 5, fill: "#f4efe4" }, g); } if (kind === "tree") { add("rect", { x: -8, y: 10, width: 16, height: 42, fill: "#7d5427" }, g); add("circle", { cx: 0, cy: -14, r: 34, fill: "#55723f" }, g); } return g; };
+const me = pic(190, 512, "dog", C, 190), cand = ["car", "dog2", "cat", "tree"].map((k, i) => { const g = pic(480, row(i), k, C, 150), w = pen("#a89f8b", 6, C, { d: segm(300, 512, 392, row(i)) }), s = word(0, 0, L.fix(sims[i], 1), "sm q", C); set(s, { x: 590, y: row(i) + 16, "text-anchor": "start" }); return [g, w, s, add("rect", { x: 700, y: row(i) - 40, height: 80, rx: 8, fill: i === who ? RED : BLUE }, C), word(0, row(i) + 18, "", "sm", C, "start")]; });
+const D = add("g", {}), cp = pic(300, 540, "dog", D, 330), cap = add("g", {}, D); add("rect", { x: 620, y: 440, width: 400, height: 200, rx: 22, fill: PALE, stroke: INK, "stroke-width": 6 }, cap); word(820, 525, "“a brown dog", "sm", cap); word(820, 585, "looks at you”", "sm", cap); const cl = pen(RED, 14, D);
+lesson((t) => {
+  set(A, { o: 1 - go("sim-0.3", 0.3) }); const pl = go("pair:pull", 1.2), sq0 = track(0, ["push:everything", 1.4, 0.8], ["push:push-0.3", 0.8, 0]), cn = go("clean:map-0.5", at("clean.end") - at("clean:map") + 0.6); const cur = pts.map((p, i) => { let q = p.a; if (i === 4) q = blend(q, [pts[0].a[0] + 1, pts[0].a[1] + 0.8], pl); if (i === 1 || i === 6) q = blend(q, i === 1 ? [8.6, 1.4] : [6.9, 9], go("push:push", 1)); q = blend(q, [5, 5], sq0); return blend(q, p.b, cn); }); const hl = t > at("pair-0.2") && t < at("push:everything-0.3");
+  dots.forEach((e, i) => put(e, [P.X(cur[i][0]), P.Y(cur[i][1])], go(0.1 + 0.03 * i, 0.3) * (hl && i !== 0 && i !== 4 ? 0.3 : 1))); set(tie, { d: segm(P.X(cur[0][0]), P.Y(cur[0][1]), P.X(cur[4][0]), P.Y(cur[4][1]), go("pair:partners-0.3", 0.5)), o: show("pair:partners-0.3", "push:everything-0.4") }); far.forEach((e, k) => { const i = [1, 6][k], a = pts[i].a, z = cur[i], o = show("push:push", "clean"); set(e, { d: arrow(P.X(a[0]), P.Y(a[1]), P.X(z[0]) , P.Y(z[1]), 9), o }); });
+  set(B, { o: show("sim-0.1", "game-0.3") }); const th = track(1.9, ["sim:dot", 1, 1.1], ["sim:same", 1.4, 0]), a0 = 0.5, vv = (e, a, r = 385) => e.setAttribute("d", arrow(560, 540, 560 + r * Math.cos(a), 540 - r * Math.sin(a), 16)); vv(va, a0); vv(vb, a0 + th, th < 0.02 ? 300 : 385); set(va, { o: go("sim:circle-0.3") }); set(vb, { o: go("sim:circle") }); set(arc, { d: th < 0.03 ? "" : `M${560 + 130 * Math.cos(a0)} ${540 - 130 * Math.sin(a0)}A130 130 0 0 0 ${560 + 130 * Math.cos(a0 + th)} ${540 - 130 * Math.sin(a0 + th)}`, o: go("sim:dot") }); $("dp").textContent = L.fix(Math.cos(th), 2);
+  const qz = t > at("quiz-0.3"), S = qz ? [0.5, 0.5, 0.5, 0.5] : sims; set(C, { o: show("game-0.1", "clip-0.3") + go("quiz-0.1", 0.4) }); const T = qz ? 1 : track(1, ["temp:small-0.2", 2.6, 0.1]), z = S.map((s) => Math.exp(s / T)), tot = z.reduce((a, b) => a + b, 0), pr = z.map((v) => v / tot), gb = qz ? go("answer", 0.7) : go("soft:probabilities-0.3", 0.8); set(me, { o: 1 });
+  cand.forEach(([g, w, s, r, l], i) => { const o = qz ? 1 : go("game:four+" + (0.15 * i).toFixed(2), 0.4); set(g, { o }); set(w, { o, stroke: i === who && (qz ? go("answer") : go("game:partner", 0.4)) > 0.5 ? RED : "#a89f8b" }); set(s, { text: L.fix(S[i], 1), o: qz ? 1 : go("soft:closeness", 0.4) }); set(r, { width: Math.max(2, 215 * pr[i] * gb), o: gb > 0 ? 1 : 0 }); set(l, { x: 715 + 215 * pr[i] * gb, text: `${Math.round(100 * pr[i])}%`, o: gb }); }); const lo = (-Math.log(pr[who])).toFixed(2); $("ls").textContent = lo; $("l2").textContent = lo; $("tp").textContent = T.toFixed(1);
+  set(D, { o: show("clip-0.1", "quiz-0.4") }); set(cap, { o: go("clip:caption", 0.5) }); set(cl, { d: segm(480, 540, 605, 540, go("clip:links-0.2", 0.6)), o: go("clip:links-0.2", 0.1) });
+});
+</script>
+</body>
+</html>

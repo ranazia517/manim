@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>25.1 Sub‑Gaussiantails</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="104.87" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="small-0.3">25.1</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="small-0.3">Sub‑Gaussian<br>tails</div>
+    <div class="say" style="top: 330px;" data-in="small" data-out="tail-0.3">100 flips: 3%</div>
+    <div class="say" style="top: 450px;" data-in="small:chance" data-out="tail-0.3"><span class='red'>1000 flips: below 1 in 100 million</span></div>
+    <div class="say" style="top: 330px;" data-in="tail:tail" data-out="gap-0.3">how fast does the tail die?</div>
+    <div class="mid" style="top: 530px;" data-in="two:two" data-out="subg-0.3"><span class='blue'>Gaussian</span><br><span class='red'>exponential, both sides</span></div>
+    <div class="say" style="top: 330px;" data-in="gap:six" data-out="subg-0.3">at 6: 100,000 times apart</div>
+    <div class="eq" style="top: 330px; font-size:80px" data-in="subg:sub-gaussian" data-out="sube-0.3">P(|<i>x</i>| > <i>t</i>) ≤ 2<i>e</i><sup>−t²/K²</sup></div>
+    <div class="mid q" style="top: 470px;" data-in="subg:variable" data-out="sube-0.3">sub-Gaussian: below a Gaussian</div>
+    <div class="eq" style="top: 330px; font-size:80px" data-in="sube:minus" data-out="why-0.3">P(|<i>x</i>| > <i>t</i>) ≤ 2<i>e</i><sup>−t/K</sup></div>
+    <div class="mid q" style="top: 470px;" data-in="sube:sub-exponential" data-out="why-0.3">sub-exponential: below a line</div>
+    <div class="say" style="top: 330px;" data-in="why:survives" data-out="hoeff-0.3">sums stay in the class</div>
+    <div class="eq" style="top: 330px;" data-in="hoeff:bound" data-out="bern-0.3">P ≤ <i>e</i><sup>−2nt²</sup></div>
+    <div class="mid q" style="top: 470px;" data-in="hoeff:bound" data-out="bern-0.3">for numbers between 0 and 1</div>
+    <div class="say" style="top: 560px;" data-in="hoeff:samples" data-out="bern-0.3"><span id='nn'></span></div>
+    <div class="mid" style="top: 330px;" data-in="bern:middle" data-out="quiz-0.4"><span class='blue'>near: like e<sup>−t²</sup></span></div>
+    <div class="mid" style="top: 420px;" data-in="bern:far" data-out="quiz-0.4"><span class='red'>far: like e<sup>−t</sup></span></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">−1 ≤ <i>x</i> ≤ 1</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="say" style="top: 640px;" data-in="answer" data-out="end-0.4">yes: the tail is zero</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Know how fast the tail dies, and you can bound the surprise</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 25.2 Random projections</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="103.37" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", SOFT = "#d9d1c0";
+const blend = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const surface = ({ f, r: [x0, x1, y0, y1], z: [lo, hi], n = 30, k = 1, cx = 560, cy = 560, parent = "art", sea = null, low = [246, 236, 212], high = [226, 164, 19] }) => {
+  const g = add("g", {}, parent), S = { g, f, a: -35, p: 35, s: 150 }, xm = (x0 + x1) / 2, ym = (y0 + y1) / 2, zm = (lo + hi) / 2, quads = [];
+  const px = (i) => x0 + ((x1 - x0) * i) / n, py = (j) => y0 + ((y1 - y0) * j) / n;
+  for (let j = n - 1; j >= 0; j--) for (let i = 0; i < n; i++) quads.push([i, j, add("path", { stroke: INK, "stroke-opacity": 0.16, "stroke-width": 1.5, "stroke-linejoin": "round" }, g)]);
+  const paint = () => quads.forEach(([i, j, e]) => {
+    const h = [S.f(px(i), py(j)), S.f(px(i + 1), py(j)), S.f(px(i + 1), py(j + 1)), S.f(px(i), py(j + 1))], z = (h[0] + h[1] + h[2] + h[3]) / 4;
+    const dx = ((h[1] + h[2] - h[0] - h[3]) / 2 / (px(1) - px(0))) * k, dy = ((h[2] + h[3] - h[0] - h[1]) / 2 / (py(1) - py(0))) * k, lit = (0.55 * dx - 0.35 * dy + 0.76) / Math.hypot(dx, dy, 1);
+    const c = blend(sea === null ? low : [203, 217, 226], blend(low, high, clamp((z - lo) / (hi - lo))), sea === null ? 1 : clamp((z - sea) / 0.09 + 0.5));
+    e.setAttribute("fill", `rgb(${c.map((v) => Math.round(v * clamp(0.84 + 0.2 * lit))).join()})`);
+  });
+  S.pt = (x, y, z = S.f(x, y)) => {
+    const c = Math.cos(S.a * R), s = Math.sin(S.a * R), X = (x - xm) * c - (y - ym) * s, Y = (x - xm) * s + (y - ym) * c;
+    return [cx + S.s * X, cy - S.s * (Y * Math.sin(S.p * R) + (z - zm) * k * Math.cos(S.p * R))];
+  };
+  // Can this point be seen, or does the surface stand in front of it?
+  S.seen = (x, y, z = S.f(x, y)) => {
+    const c = Math.cos(S.p * R), dx = -c * Math.sin(S.a * R), dy = -c * Math.cos(S.a * R), dz = Math.sin(S.p * R) / k, e = (hi - lo) * 0.012;
+    for (let t = 0.04; t < 9; t += 0.06) {
+      const X = x + t * dx, Y = y + t * dy, Z = z + t * dz;
+      if (Z > hi || X < x0 || X > x1 || Y < y0 || Y > y1) return true;
+      if (S.f(X, Y) > Z + e) return false;
+    }
+    return true;
+  };
+  const xy = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  S.path = (pts, all) => { let d = "", pen = false; for (const p of pts) { if (!all && !S.seen(...p)) { pen = false; continue; } d += (pen ? "L" : "M") + xy(S.pt(...p)); pen = true; } return d; };
+  S.curve = (fn, a, b, m = 80, all) => S.path(Array.from({ length: m + 1 }, (_, i) => fn(a + ((b - a) * i) / m)), all);
+  S.level = (v, m = 60) => contour(S.f, [x0, x1, y0, y1], v, m).filter(([p]) => S.seen(p[0], p[1], v)).map(([p, q]) => "M" + xy(S.pt(p[0], p[1], v)) + "L" + xy(S.pt(q[0], q[1], v))).join("");
+  let last = "", painted = null;
+  S.view = (o, view = {}, version = 0) => {
+    Object.assign(S, view); g.style.opacity = o;
+    if (o === 0) return;
+    if (painted !== version) { painted = version; paint(); }
+    const key = [S.a, S.p, S.s, version].join();
+    if (key === last) return; last = key;
+    const grid = Array.from({ length: n + 1 }, (_, j) => Array.from({ length: n + 1 }, (_, i) => xy(S.pt(px(i), py(j)))));
+    quads.forEach(([i, j, e]) => e.setAttribute("d", `M${grid[j][i]}L${grid[j][i + 1]}L${grid[j + 1][i + 1]}L${grid[j + 1][i]}Z`));
+  };
+  // Arrows and names for the two inputs, along the front edges.
+  S.axes = (nx, ny, base = lo) => {
+    const G = add("g", {}, parent), m = (x1 - x0) * 0.07, it = nx.length === 1 ? { "font-style": "italic" } : {}, e = [0, 1].map(() => add("path", { fill: INK }, G)), t = [nx, ny].map((s) => add("text", { "text-anchor": "middle", class: "q", text: s, ...it }, G));
+    return (o) => {
+      G.style.opacity = o; if (!o) return;
+      const at3 = (x, y) => S.pt(x, y, base), A = at3(x0, y0 - m), B = at3(x1, y0 - m), C = at3(x1 + m, y0), D = at3(x1 + m, y1);
+      set(e[0], { d: arrow(...A, ...B, 5) }); set(e[1], { d: arrow(...C, ...D, 5) });
+      set(t[0], { x: (A[0] + B[0]) / 2 - (nx.length > 1 ? 70 : 40), y: (A[1] + B[1]) / 2 + 62 }); set(t[1], { x: (C[0] + D[0]) / 2 + (ny.length > 1 ? 96 : 62), y: (C[1] + D[1]) / 2 + 46 });
+    };
+  };
+  return S;
+};
+// Short pieces of the line where f equals v.
+const contour = (f, [x0, x1, y0, y1], v, n = 60) => {
+  const out = [], hx = (x1 - x0) / n, hy = (y1 - y0) / n, F = Array.from({ length: n + 1 }, (_, j) => Array.from({ length: n + 1 }, (_, i) => f(x0 + i * hx, y0 + j * hy) - v || 1e-9));
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], hit = [];
+    for (let q = 0; q < 4; q++) { const [a, b] = c[q], [d, e] = c[(q + 1) % 4], u = F[b][a], w = F[e][d]; if (u > 0 !== w > 0) { const t = u / (u - w); hit.push([x0 + (a + (d - a) * t) * hx, y0 + (b + (e - b) * t) * hy]); } }
+    for (let q = 0; q + 1 < hit.length; q += 2) out.push([hit[q], hit[q + 1]]);
+  }
+  return out;
+};
+const lines = (P, segs) => segs.map(([p, q]) => `M${P.X(p[0]).toFixed(1)} ${P.Y(p[1]).toFixed(1)}L${P.X(q[0]).toFixed(1)} ${P.Y(q[1]).toFixed(1)}`).join("");
+const pen = (col, w, parent = "art", more = {}) => add("path", { fill: "none", stroke: col, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, parent);
+const shape = (col, parent = "art") => add("path", { fill: col }, parent);
+const word = (x, y, text, cls = "", parent = "art", anchor = "middle") => add("text", { x, y, "text-anchor": anchor, class: cls, text }, parent);
+
+// The first k steps of a walk through pts, k need not be whole. Returns the path and its head, in pixels.
+const trace = (P, pts, k) => {
+  k = Math.max(0, Math.min(pts.length - 1, k)); const n = Math.floor(k), q = pts.slice(0, n + 1).map(([x, y]) => [P.X(x), P.Y(y)]);
+  if (k > n) { const [a, b] = q[n], c = P.X(pts[n + 1][0]), e = P.Y(pts[n + 1][1]); q.push([a + (c - a) * (k - n), b + (e - b) * (k - n)]); }
+  return { d: "M" + q.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L"), head: q.at(-1) };
+};
+// A dot swells and settles at each moment, so that a still picture follows the voice.
+const pulse = (e, ...ms) => { const r = +(e.dataset.r ??= e.getAttribute("r")), k = ms.reduce((s, m) => s + Math.sin(Math.PI * go(m, 0.9)), 0); e.setAttribute("r", (r * (1 + Math.min(0.5, 14 / r) * k)).toFixed(2)); };
+const run = (next, p, n) => { const out = [p]; for (let i = 0; i < n; i++) out.push(next(out.at(-1), i)); return out; };
+const rings = (P, n, kap, parent = "art") => { const g = add("g", {}, parent), e = Array.from({ length: n }, () => add("ellipse", { cx: P.X(0), cy: P.Y(0), fill: "none", stroke: "#a89f8b", "stroke-width": 4 }, g)); const fit = (k) => e.forEach((c, i) => { const r = (P.X(10) - P.X(0)) * ((i + 1) / n); set(c, { rx: r, ry: r / Math.sqrt(k) }); }); fit(kap); return { g, fit }; };
+const disc = (col, r = 18, parent = "art") => add("circle", { r, fill: col }, parent);
+const put = (e, [x, y], o = 1) => set(e, { cx: x, cy: y, o });
+// Repeatable noise.
+const dice = (seed) => { let s = seed; const u = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; return { u, n: () => Math.sqrt(-2 * Math.log(u())) * Math.cos(6.28318 * u()) }; };
+const plain = (o) => plane({ step: [0, 0], ...o });
+
+const segm = (x1, y1, x2, y2, k = 1) => `M${x1} ${y1}L${x1 + (x2 - x1) * k} ${y1 + (y2 - y1) * k}`, PALE = "#e9e1d0";
+const mix = (a, b, t) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); return `rgb(${blend(h(a), h(b), clamp(t)).map(Math.round).join()})`; }, hue = (v) => (v > 0 ? mix(PALE, RED, v) : mix(PALE, BLUE, -v));
+// A block of random numbers, as coloured cells.
+const speckle = (x, y, nx, ny, s, D, parent, sym) => { const g = add("g", {}, parent), v = []; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const c = sym && i < j ? v[i * nx + j] : D.n() / 2; v.push(c); add("rect", { x: x + i * s + 1, y: y + j * s + 1, width: s - 2, height: s - 2, fill: hue(c) }, g); } return g; };
+// The chance that a Gaussian is further than t from zero.
+const erfc = (z) => { if (z < 2) { let s = z, a = z; for (let k = 1; k < 60; k++) { a *= (-z * z) / k; s += a / (2 * k + 1); } return 1 - (2 / Math.sqrt(Math.PI)) * s; } let f = 0; for (let k = 60; k > 0; k--) f = k / 2 / (z + f); return Math.exp(-z * z) / Math.sqrt(Math.PI) / (z + f); };
+
+const lgf = [0]; for (let i = 1; i <= 1000; i++) lgf.push(lgf[i - 1] + Math.log(i)); const pmf = (n, k) => Math.exp(lgf[n] - lgf[k] - lgf[n - k] - n * Math.LN2);
+const A = add("g", {}), bx = (p) => 560 + (p - 0.5) * 2200, bars = Array.from({ length: 41 }, (_, i) => add("rect", { x: bx((30 + i) / 100) - 9, width: 18, fill: i >= 30 ? RED : INK }, A)), thin = pen(BLUE, 9, A), cut = pen(GOLD, 7, A, { "stroke-dasharray": "4 15" }); add("line", { x1: 95, x2: 1025, y1: 880, y2: 880, stroke: INK, "stroke-width": 5 }, A); [0.3, 0.4, 0.5, 0.6, 0.7].forEach((p) => word(bx(p), 945, Math.round(p * 100) + "%", "sm q", A)); word(560, 1015, "share of heads", "sm q", A);
+const B = add("g", {}), P = plain({ x: [-7, 7], y: [0, 0.75], box: [95, 90, 930, 800], parent: B }), ga = pen(BLUE, 10, B), la = pen(RED, 10, B); add("line", { x1: 95, x2: 1025, y1: 890, y2: 890, stroke: INK, "stroke-width": 5 }, B); [-6, -3, 0, 3, 6].forEach((v) => word(P.X(v), 955, L.fix(v), "sm q", B)); const hot = [-1, 1].map(() => add("path", { fill: GOLD, "fill-opacity": 0.4 }, B)); word(560, 1030, "standard deviations from the mean", "sm q", B); const G = (x, s = 1) => Math.exp((-x * x) / 2 / s / s) / 2.5066 / s, La = (x) => Math.SQRT1_2 * Math.exp(-Math.SQRT2 * Math.abs(x));
+// Tails on a logarithmic scale.
+const C = add("g", {}), Z = plain({ x: [0, 7], y: [-12, 0.5], box: [230, 90, 790, 800], parent: C }); [0, -3, -6, -9, -12].forEach((v, i) => { add("line", { x1: 230, x2: 1020, y1: Z.Y(v), y2: Z.Y(v), stroke: SOFT, "stroke-width": 3 }, C); word(212, Z.Y(v) + 15, ["1", "10⁻³", "10⁻⁶", "10⁻⁹", "10⁻¹²"][i], "sm q", C, "end"); }); add("path", { d: "M230 90V890H1025", fill: "none", stroke: INK, "stroke-width": 5 }, C); [0, 2, 4, 6].forEach((v) => word(Z.X(v), 955, v, "sm q", C)); word(625, 1030, "how far out", "sm q", C); word(255, 78, "chance to be further out", "sm q", C, "start"); const lg = (f) => (x) => Math.log10(Math.max(1e-300, f(x))), c1 = pen(BLUE, 10, C), c2 = pen(RED, 10, C), gap = pen(GOLD, 10, C), c3 = pen(INK, 10, C), gl = word(Z.X(6) + 22, 0, "× 10⁵", "sm", C, "start"), cl = word(Z.X(1.12), Z.Y(-10.7), "a coin: ±1", "sm", C, "start"), sl = word(Z.X(6.9), Z.Y(-1.2), "Gaussian squared", "sm", C, "end");
+const tG = (x) => erfc(x / Math.SQRT2), tL = (x) => Math.exp(-Math.SQRT2 * x), tS = (x) => erfc(Math.sqrt(x / 2)), bern = (x) => -(1.1 * x * x) / (1 + 0.9 * x);
+const D = add("g", {}), V = plain({ x: [-6, 6], y: [0, 0.45], box: [95, 90, 930, 800], parent: D }), s1 = pen(BLUE, 8, D), s2 = pen(GOLD, 8, D), s3 = pen(RED, 12, D), tail = add("path", { fill: RED, "fill-opacity": 0.6 }, D), th = pen(INK, 6, D, { "stroke-dasharray": "4 15" }); add("line", { x1: 95, x2: 1025, y1: 890, y2: 890, stroke: INK, "stroke-width": 5 }, D); const dl = word(560, 965, "", "sm q", D);
+const Q = add("g", {}), qb = add("path", { d: "M330 890V430Q560 180 790 430V890Z", fill: BLUE, "fill-opacity": 0.3, stroke: BLUE, "stroke-width": 9 }, Q), qz0 = [segm(120, 890, 330, 890), segm(790, 890, 1000, 890)].map((q) => pen(RED, 16, Q, { d: q })); add("line", { x1: 95, x2: 1025, y1: 890, y2: 890, stroke: INK, "stroke-width": 5 }, Q); word(330, 960, "−1", "sm q", Q); word(790, 960, "1", "sm q", Q); const q00 = [225, 895].map((x) => word(x, 850, "0", "red", Q)); Q.appendChild(qz0[0]); Q.appendChild(qz0[1]);
+const area = (P, f, a, b) => `M${P.X(a)} ${P.Y(0)}` + Array.from({ length: 41 }, (_, i) => { const x = a + ((b - a) * i) / 40; return `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; }).join("") + `L${P.X(b)} ${P.Y(0)}Z`;
+lesson((t) => {
+  set(A, { o: 1 - go("tail-0.3", 0.3) }); const big = go("small:thousand", 0.6); bars.forEach((e, i) => { const k = go(0.2 + 0.02 * i, 0.5), H = 8800 * pmf(100, 30 + i) * k; set(e, { y: 878 - H, height: H, fill: i >= 30 && t > at("flip:sixty") ? RED : INK, o: 1 - 0.72 * big }); }); set(cut, { d: `M${bx(0.595)} 200V880`, o: go("flip:sixty", 0.4) }); let s = ""; for (let k = 400; k <= 600; k += 2) s += (s ? "L" : "M") + bx(k / 1000).toFixed(1) + " " + (878 - 28000 * pmf(1000, k)).toFixed(1); set(thin, { d: s, o: big });
+  set(B, { o: show("tail-0.1", "two:tails-0.2") }); const gr = -7 + 14 * line("tail", 1.4); ga.setAttribute("d", P.path(G, -7, gr, 300)); la.setAttribute("d", P.path(La, -7, -7 + 14 * line("two:two-0.2", 1.2), 300)); set(la, { o: t > at("two:two-0.2") ? 1 : 0 }); hot.forEach((e, i) => set(e, { d: i ? area(P, G, 2, 7) : area(P, G, -7, -2), o: show("tail:tail", "two-0.2") }));
+  const br = t > at("bern-0.2"); set(C, { o: show("two:tails", "why-0.3") + (br ? show("bern-0.1", "quiz-0.4") : 0) }); const ph = t > at("sube-0.2") ? 2 : t > at("subg-0.2") ? 1 : 0, p = line("two:tails+0.2", 2);
+  c1.setAttribute("d", Z.path(br ? (x) => -1.1 * x * x : lg(tG), 0, 7 * (br ? line("bern:gaussian-0.3", 1) : p), 300)); set(c1, { o: br ? 0.9 : ph === 2 ? 1 - 0.8 * go("sube", 0.4) : 1, "stroke-width": br ? 6 : 10 }); c2.setAttribute("d", Z.path(br ? bern : lg(tL), 0, 7 * (br ? line("bern:bound", 2) : p), 300)); set(c2, { o: ph === 1 ? 1 - 0.8 * go("subg", 0.4) : 1 });
+  const g6 = go("gap:six", 0.6), y1 = Z.Y(lg(tG)(6)), y2 = Z.Y(lg(tL)(6)); set(gap, { d: segm(Z.X(6), y2 + 8, Z.X(6), y1 - 8, g6), o: ph || br || !g6 ? 0 : 1 }); set(gl, { y: (y1 + y2) / 2 + 60, o: ph || br ? 0 : g6 }); set(c3, { d: ph === 2 ? Z.path(lg(tS), 0, 7 * line("sube:square", 1.4), 300) : `M${Z.X(0)} ${Z.Y(0)}H${Z.X(1)}V${Z.Y(0) + (Z.Y(-12) - Z.Y(0)) * go("subg:coin-0.4", 0.7)}`, o: br ? 0 : ph === 2 ? go("sube:square", 0.2) : ph === 1 ? go("subg:everything", 0.4) : 0 }); set(cl, { o: ph === 1 && !br ? go("subg:coin") : 0 }); set(sl, { o: ph === 2 && !br ? go("sube:gaussian") : 0 });
+  set(D, { o: show("why-0.1", "bern-0.3") }); const hf = t > at("hoeff-0.2"), n = 1 + 19 * line("hoeff:average", at("hoeff.end") - at("hoeff:average")) , sd = hf ? 2.2 / Math.sqrt(n) : 0; s1.setAttribute("d", V.path((x) => G(x, 1), -6, 6, 240)); s2.setAttribute("d", V.path((x) => G(x, 1.3), -6, 6, 240)); set(s1, { o: hf ? 0 : go("why") }); set(s2, { o: hf ? 0 : go("why:care") }); s3.setAttribute("d", V.path((x) => (hf ? 0.18 * Math.exp((-x * x) / 2 / sd / sd) * 2.2 : G(x, 1.64)), -6, 6, 300)); set(s3, { o: hf ? 1 : go("why:sum-0.3") }); const gh = (x) => 0.396 * Math.exp((-x * x) / 2 / (sd || 1) ** 2); set(tail, { d: area(V, gh, 2, 6), o: hf ? go("hoeff:tiny-0.6") : 0 }); set(th, { d: `M${V.X(2)} 260V890`, o: hf ? go("hoeff:tiny-0.6") : 0 }); set(dl, { text: hf ? "the average of n numbers" : "thin: two variables, thick: their sum" }); $("nn").innerHTML = `<i>n</i> = ${Math.round(n)}`;
+  set(Q, { o: go("quiz", 0.4) }); set(qb, { o: go("quiz:number", 0.5) }); [...qz0, ...q00].forEach((e) => set(e, { o: go("answer:zero-0.4", 0.4) }));
+});
+</script>
+</body>
+</html>

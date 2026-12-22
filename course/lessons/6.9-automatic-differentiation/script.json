@@ -1,0 +1,106 @@
+{
+ "title": "6.9 Automatic differentiation",
+ "voice": "af_heart",
+ "speed": 0.95,
+ "lead_in": 0.8,
+ "tail": 1.5,
+ "youtube": {
+  "title": "How Computers Find Derivatives: Forward vs Reverse Mode | ML Math 6.9",
+  "about": "PyTorch, JAX and TensorFlow all find exact derivatives without guessing and without a giant formula. They break a program into small steps and apply the chain rule to each one. This lesson runs the same small calculation in forward mode and in reverse mode, and shows why training a network goes backwards.",
+  "learn": [
+   "How automatic differentiation records a calculation",
+   "Forward mode: one pass for each input",
+   "Reverse mode: one pass for each output",
+   "Why neural networks use reverse mode, and what it costs in memory"
+  ],
+  "references": [
+   "Baydin et al., Automatic Differentiation in Machine Learning, a Survey: https://arxiv.org/abs/1502.05767",
+   "Deisenroth, Faisal and Ong, Mathematics for Machine Learning (free PDF): https://mml-book.github.io/ (section 5.6.2)",
+   "PyTorch, A Gentle Introduction to torch.autograd: https://docs.pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html"
+  ],
+  "tags": [
+   "automatic differentiation",
+   "autograd",
+   "reverse mode",
+   "forward mode"
+  ],
+  "next": "6.10 Multiple integrals and change of variables"
+ },
+ "lines": [
+  {
+   "id": "how",
+   "text": "How does a computer find a derivative? Not by guessing with tiny steps, and not by writing one enormous formula.",
+   "pause": 0.6,
+   "chapter": "Small steps"
+  },
+  {
+   "id": "steps",
+   "text": "It records the calculation as small steps. Here, a is x times y, b is x squared, and f adds them.",
+   "pause": 0.7
+  },
+  {
+   "id": "vals",
+   "text": "With x at three and y at two, a is six, b is nine, and f is fifteen.",
+   "pause": 0.8
+  },
+  {
+   "id": "fwd",
+   "text": "Forward mode sends slopes along with the values. To ask about x, give x a slope of one, and y a slope of zero.",
+   "pause": 0.6,
+   "chapter": "Forward mode"
+  },
+  {
+   "id": "fwdb",
+   "text": "Then a changes at rate two, b at rate six, and f at rate eight.",
+   "pause": 0.7
+  },
+  {
+   "id": "again",
+   "text": "That only answers for x. For y, run it all again. This time you get three.",
+   "pause": 0.9
+  },
+  {
+   "id": "rev",
+   "text": "Reverse mode starts at the other end. Give f a slope of one, and pass it back. a gets one, and b gets one.",
+   "pause": 0.6,
+   "chapter": "Reverse mode"
+  },
+  {
+   "id": "revb",
+   "text": "Then x collects two from a and six from b. Eight. And y gets three. Both answers in one pass.",
+   "pause": 0.9
+  },
+  {
+   "id": "cost",
+   "text": "So forward mode needs one pass for each input. Reverse mode needs one for each output.",
+   "pause": 0.8,
+   "chapter": "Which one to use"
+  },
+  {
+   "id": "ml",
+   "text": "A network has millions of weights going in, and one loss coming out. So we go backwards, once. That is backpropagation.",
+   "pause": 0.8
+  },
+  {
+   "id": "price",
+   "text": "The price is memory. It has to keep the values from the way forward.",
+   "pause": 0.9
+  },
+  {
+   "id": "quiz",
+   "text": "Your turn. One input, and a thousand outputs. Which mode?",
+   "pause": 3.5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "answer",
+   "text": "Forward. One input means one pass.",
+   "pause": 0.8
+  },
+  {
+   "id": "end",
+   "text": "Same chain rule, two directions. Many inputs and one loss: go backwards.",
+   "pause": 1
+  }
+ ]
+}

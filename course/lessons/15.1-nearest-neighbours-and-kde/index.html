@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>15.1 Nearest neighbours and kernels</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="83.95" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="ask-0.3">15.1</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="ask-0.3">Nearest neighbours and kernels</div>
+    <div class="say" style="top: 330px;" data-in="ask:three" data-out="name-0.3">3 red, 2 blue</div>
+    <div class="say" style="top: 450px;" data-in="ask:say" data-out="name-0.3"><span class='red'>so: red</span></div>
+    <div class="say" style="top: 330px;" data-in="name:called" data-out="one-0.3">k nearest neighbours</div>
+    <div class="eq" style="top: 450px;" data-in="name:five" data-out="one-0.3"><i>k</i> = 5</div>
+    <div class="eq" style="top: 330px;" data-in="one:one" data-out="many-0.3"><i>k</i> = 1</div>
+    <div class="say" style="top: 480px;" data-in="one:accident-0.8" data-out="many-0.3">it trusts every accident</div>
+    <div class="eq" style="top: 330px;" data-in="many" data-out="dens-0.3"><i>k</i> = 15</div>
+    <div class="say" style="top: 480px;" data-in="many:smooth" data-out="dens-0.3">a smooth border</div>
+    <div class="mid q" style="top: 620px;" data-in="many:large" data-out="dens-0.3">too large: one colour everywhere</div>
+    <div class="say" style="top: 330px;" data-in="bump" data-out="width-0.3">a bump on each point</div>
+    <div class="say" style="top: 450px;" data-in="bump:add" data-out="width-0.3"><span class='red'>then the sum</span></div>
+    <div class="mid q" style="top: 600px;" data-in="bump:kernel" data-out="width-0.3">a kernel density estimate</div>
+    <div class="say" style="top: 330px;" data-in="width" data-out="high-0.3">the bandwidth</div>
+    <div class="mid" style="top: 450px;" data-in="width:narrow" data-out="high-0.3">too narrow: every point</div>
+    <div class="mid" style="top: 530px;" data-in="width:wide" data-out="high-0.3">too wide: one lump</div>
+    <div class="say" style="top: 330px;" data-in="high:hundreds" data-out="quiz-0.4">many features: nobody is near</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">10 neighbours, 8 of them blue</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='op'><span style='border-bottom:5px solid;padding:0 14px'>8</span><span>10</span></span> = 0.8</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Look near you, and choose how far to look</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 15.2 Decision trees</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="82.45" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", SOFT = "#d9d1c0";
+const blend = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const surface = ({ f, r: [x0, x1, y0, y1], z: [lo, hi], n = 30, k = 1, cx = 560, cy = 560, parent = "art", sea = null, low = [246, 236, 212], high = [226, 164, 19] }) => {
+  const g = add("g", {}, parent), S = { g, f, a: -35, p: 35, s: 150 }, xm = (x0 + x1) / 2, ym = (y0 + y1) / 2, zm = (lo + hi) / 2, quads = [];
+  const px = (i) => x0 + ((x1 - x0) * i) / n, py = (j) => y0 + ((y1 - y0) * j) / n;
+  for (let j = n - 1; j >= 0; j--) for (let i = 0; i < n; i++) quads.push([i, j, add("path", { stroke: INK, "stroke-opacity": 0.16, "stroke-width": 1.5, "stroke-linejoin": "round" }, g)]);
+  const paint = () => quads.forEach(([i, j, e]) => {
+    const h = [S.f(px(i), py(j)), S.f(px(i + 1), py(j)), S.f(px(i + 1), py(j + 1)), S.f(px(i), py(j + 1))], z = (h[0] + h[1] + h[2] + h[3]) / 4;
+    const dx = ((h[1] + h[2] - h[0] - h[3]) / 2 / (px(1) - px(0))) * k, dy = ((h[2] + h[3] - h[0] - h[1]) / 2 / (py(1) - py(0))) * k, lit = (0.55 * dx - 0.35 * dy + 0.76) / Math.hypot(dx, dy, 1);
+    const c = blend(sea === null ? low : [203, 217, 226], blend(low, high, clamp((z - lo) / (hi - lo))), sea === null ? 1 : clamp((z - sea) / 0.09 + 0.5));
+    e.setAttribute("fill", `rgb(${c.map((v) => Math.round(v * clamp(0.84 + 0.2 * lit))).join()})`);
+  });
+  S.pt = (x, y, z = S.f(x, y)) => {
+    const c = Math.cos(S.a * R), s = Math.sin(S.a * R), X = (x - xm) * c - (y - ym) * s, Y = (x - xm) * s + (y - ym) * c;
+    return [cx + S.s * X, cy - S.s * (Y * Math.sin(S.p * R) + (z - zm) * k * Math.cos(S.p * R))];
+  };
+  // Can this point be seen, or does the surface stand in front of it?
+  S.seen = (x, y, z = S.f(x, y)) => {
+    const c = Math.cos(S.p * R), dx = -c * Math.sin(S.a * R), dy = -c * Math.cos(S.a * R), dz = Math.sin(S.p * R) / k, e = (hi - lo) * 0.012;
+    for (let t = 0.04; t < 9; t += 0.06) {
+      const X = x + t * dx, Y = y + t * dy, Z = z + t * dz;
+      if (Z > hi || X < x0 || X > x1 || Y < y0 || Y > y1) return true;
+      if (S.f(X, Y) > Z + e) return false;
+    }
+    return true;
+  };
+  const xy = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  S.path = (pts, all) => { let d = "", pen = false; for (const p of pts) { if (!all && !S.seen(...p)) { pen = false; continue; } d += (pen ? "L" : "M") + xy(S.pt(...p)); pen = true; } return d; };
+  S.curve = (fn, a, b, m = 80, all) => S.path(Array.from({ length: m + 1 }, (_, i) => fn(a + ((b - a) * i) / m)), all);
+  S.level = (v, m = 60) => contour(S.f, [x0, x1, y0, y1], v, m).filter(([p]) => S.seen(p[0], p[1], v)).map(([p, q]) => "M" + xy(S.pt(p[0], p[1], v)) + "L" + xy(S.pt(q[0], q[1], v))).join("");
+  let last = "", painted = null;
+  S.view = (o, view = {}, version = 0) => {
+    Object.assign(S, view); g.style.opacity = o;
+    if (o === 0) return;
+    if (painted !== version) { painted = version; paint(); }
+    const key = [S.a, S.p, S.s, version].join();
+    if (key === last) return; last = key;
+    const grid = Array.from({ length: n + 1 }, (_, j) => Array.from({ length: n + 1 }, (_, i) => xy(S.pt(px(i), py(j)))));
+    quads.forEach(([i, j, e]) => e.setAttribute("d", `M${grid[j][i]}L${grid[j][i + 1]}L${grid[j + 1][i + 1]}L${grid[j + 1][i]}Z`));
+  };
+  // Arrows and names for the two inputs, along the front edges.
+  S.axes = (nx, ny, base = lo) => {
+    const G = add("g", {}, parent), m = (x1 - x0) * 0.07, it = nx.length === 1 ? { "font-style": "italic" } : {}, e = [0, 1].map(() => add("path", { fill: INK }, G)), t = [nx, ny].map((s) => add("text", { "text-anchor": "middle", class: "q", text: s, ...it }, G));
+    return (o) => {
+      G.style.opacity = o; if (!o) return;
+      const at3 = (x, y) => S.pt(x, y, base), A = at3(x0, y0 - m), B = at3(x1, y0 - m), C = at3(x1 + m, y0), D = at3(x1 + m, y1);
+      set(e[0], { d: arrow(...A, ...B, 5) }); set(e[1], { d: arrow(...C, ...D, 5) });
+      set(t[0], { x: (A[0] + B[0]) / 2 - (nx.length > 1 ? 70 : 40), y: (A[1] + B[1]) / 2 + 62 }); set(t[1], { x: (C[0] + D[0]) / 2 + (ny.length > 1 ? 96 : 62), y: (C[1] + D[1]) / 2 + 46 });
+    };
+  };
+  return S;
+};
+// Short pieces of the line where f equals v.
+const contour = (f, [x0, x1, y0, y1], v, n = 60) => {
+  const out = [], hx = (x1 - x0) / n, hy = (y1 - y0) / n, F = Array.from({ length: n + 1 }, (_, j) => Array.from({ length: n + 1 }, (_, i) => f(x0 + i * hx, y0 + j * hy) - v || 1e-9));
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], hit = [];
+    for (let q = 0; q < 4; q++) { const [a, b] = c[q], [d, e] = c[(q + 1) % 4], u = F[b][a], w = F[e][d]; if (u > 0 !== w > 0) { const t = u / (u - w); hit.push([x0 + (a + (d - a) * t) * hx, y0 + (b + (e - b) * t) * hy]); } }
+    for (let q = 0; q + 1 < hit.length; q += 2) out.push([hit[q], hit[q + 1]]);
+  }
+  return out;
+};
+const lines = (P, segs) => segs.map(([p, q]) => `M${P.X(p[0]).toFixed(1)} ${P.Y(p[1]).toFixed(1)}L${P.X(q[0]).toFixed(1)} ${P.Y(q[1]).toFixed(1)}`).join("");
+const pen = (col, w, parent = "art", more = {}) => add("path", { fill: "none", stroke: col, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, parent);
+const shape = (col, parent = "art") => add("path", { fill: col }, parent);
+const word = (x, y, text, cls = "", parent = "art", anchor = "middle") => add("text", { x, y, "text-anchor": anchor, class: cls, text }, parent);
+
+// The first k steps of a walk through pts, k need not be whole. Returns the path and its head, in pixels.
+const trace = (P, pts, k) => {
+  k = Math.max(0, Math.min(pts.length - 1, k)); const n = Math.floor(k), q = pts.slice(0, n + 1).map(([x, y]) => [P.X(x), P.Y(y)]);
+  if (k > n) { const [a, b] = q[n], c = P.X(pts[n + 1][0]), e = P.Y(pts[n + 1][1]); q.push([a + (c - a) * (k - n), b + (e - b) * (k - n)]); }
+  return { d: "M" + q.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L"), head: q.at(-1) };
+};
+// A dot swells and settles at each moment, so that a still picture follows the voice.
+const pulse = (e, ...ms) => { const r = +(e.dataset.r ??= e.getAttribute("r")), k = ms.reduce((s, m) => s + Math.sin(Math.PI * go(m, 0.9)), 0); e.setAttribute("r", (r * (1 + Math.min(0.5, 14 / r) * k)).toFixed(2)); };
+const run = (next, p, n) => { const out = [p]; for (let i = 0; i < n; i++) out.push(next(out.at(-1), i)); return out; };
+const rings = (P, n, kap, parent = "art") => { const g = add("g", {}, parent), e = Array.from({ length: n }, () => add("ellipse", { cx: P.X(0), cy: P.Y(0), fill: "none", stroke: "#a89f8b", "stroke-width": 4 }, g)); const fit = (k) => e.forEach((c, i) => { const r = (P.X(10) - P.X(0)) * ((i + 1) / n); set(c, { rx: r, ry: r / Math.sqrt(k) }); }); fit(kap); return { g, fit }; };
+const disc = (col, r = 18, parent = "art") => add("circle", { r, fill: col }, parent);
+const put = (e, [x, y], o = 1) => set(e, { cx: x, cy: y, o });
+// Repeatable noise.
+const dice = (seed) => { let s = seed; const u = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; return { u, n: () => Math.sqrt(-2 * Math.log(u())) * Math.cos(6.28318 * u()) }; };
+const plain = (o) => plane({ step: [0, 0], ...o });
+
+const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+const tree = (pts, depth, leaf = 1) => {
+  const m = mean(pts.map((p) => p[1])), sse = (a) => { const c = mean(a.map((p) => p[1])); return a.reduce((s, p) => s + (p[1] - c) ** 2, 0); };
+  if (depth === 0 || pts.length < 2 * leaf) return () => m;
+  const s = [...pts].sort((a, b) => a[0] - b[0]); let best = [sse(s) - 1e-9, -1];
+  for (let i = leaf; i <= s.length - leaf; i++) if (s[i][0] > s[i - 1][0]) { const e = sse(s.slice(0, i)) + sse(s.slice(i)); if (e < best[0]) best = [e, i]; }
+  if (best[1] < 0) return () => m;
+  const i = best[1], c = (s[i][0] + s[i - 1][0]) / 2, L = tree(s.slice(0, i), depth - 1, leaf), H = tree(s.slice(i), depth - 1, leaf); return (x) => (x < c ? L(x) : H(x));
+};
+const gini = (a) => { if (!a.length) return 0; const p = mean(a.map((q) => q[2])); return 2 * p * (1 - p); };
+const boxes = (pts, depth, b = [0, 10, 0, 10]) => {
+  const own = [{ b, c: mean(pts.map((p) => p[2])) >= 0.5 ? 1 : 0 }]; if (depth === 0 || gini(pts) === 0) return own;
+  let best = [1e9]; for (const k of [0, 1]) { const v = pts.map((p) => p[k]).sort((a, b) => a - b); for (let i = 1; i < v.length; i++) { const c = (v[i] + v[i - 1]) / 2, L = pts.filter((p) => p[k] < c), H = pts.filter((p) => p[k] >= c); if (!L.length || !H.length) continue; const g = L.length * gini(L) + H.length * gini(H); if (g < best[0] - 1e-9) best = [g, k, c, L, H]; } }
+  if (best.length < 2) return own; const [, k, c, L, H] = best, bl = [...b], bh = [...b]; bl[2 * k + 1] = c; bh[2 * k] = c; return [...boxes(L, depth - 1, bl), ...boxes(H, depth - 1, bh)];
+};
+const tint = (P, list, parent) => list.map(({ b: [x0, x1, y0, y1], c }) => add("rect", { x: P.X(x0), y: P.Y(y1), width: P.X(x1) - P.X(x0), height: P.Y(y0) - P.Y(y1), fill: c ? RED : BLUE, "fill-opacity": 0.22, stroke: INK, "stroke-width": 3 }, parent));
+const wave = (x) => 2.2 * Math.sin(0.72 * x) + 0.12 * x;
+
+const A = add("g", {}), P = plain({ x: [0, 10], y: [0, 10], parent: A }), D = dice(7), pts = [];
+for (let i = 0; i < 44; i++) { const c = i % 2, m = c ? [6.4, 6.2] : [3.6, 3.9]; let q, k = 0; do { q = [m[0] + 1.75 * D.n(), m[1] + 1.75 * D.n()]; k++; } while (k < 200 && (q[0] < 0.5 || q[0] > 9.5 || q[1] < 0.5 || q[1] > 9.5 || pts.some((p) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.62))); pts.push([...q, c]); }
+const near = (x, y, k) => pts.map((p, i) => [Math.hypot(p[0] - x, p[1] - y), i]).sort((a, b) => a[0] - b[0]).slice(0, k).map((v) => v[1]), votes = (x, y, k) => near(x, y, k).reduce((s, i) => s + (pts[i][2] ? -1 : 1), 0);
+// The map for one k: runs of equal colour in a fine grid.
+const paint = (k) => { const n = 93, h = 10 / n, d = ["", ""]; for (let j = 0; j < n; j++) { let s = 0, c = null; for (let i = 0; i <= n; i++) { const v = i === n ? null : votes((i + 0.5) * h, (j + 0.5) * h, k) > 0 ? 0 : 1; if (v !== c) { if (c !== null) d[c] += `M${P.X(s * h).toFixed(1)} ${P.Y((j + 1) * h).toFixed(1)}H${P.X(i * h).toFixed(1)}V${(P.Y(j * h) + 0.6).toFixed(1)}H${P.X(s * h).toFixed(1)}Z`; s = i; c = v; } } } const g = add("g", { "fill-opacity": 0.24 }, A); add("path", { d: d[0], fill: RED }, g); add("path", { d: d[1], fill: BLUE }, g); return g; };
+const maps = [1, 15].map(paint); add("rect", { x: 95, y: 75, width: 930, height: 930, fill: "none", stroke: "#b9ad93", "stroke-width": 4 }, A);
+const Q0 = [5.2, 4.6], five = near(...Q0, 5), ties = five.map(() => pen(GOLD, 7, A)), ring = add("circle", { cx: P.X(Q0[0]), cy: P.Y(Q0[1]), fill: GOLD, "fill-opacity": 0.13, stroke: GOLD, "stroke-width": 7 }, A), dots = pts.map((p) => put(disc(p[2] ? BLUE : RED, 17, A), [P.X(p[0]), P.Y(p[1])])), nw = put(disc(INK, 30, A), [P.X(Q0[0]), P.Y(Q0[1])]), qm = word(P.X(Q0[0]), P.Y(Q0[1]) + 16, "?", "sm on", A);
+const B = add("g", {}), xs = [1.1, 1.7, 2.1, 2.4, 2.9, 3.3, 4.2, 6.3, 6.9, 7.2, 7.5, 8.4], Z = plain({ x: [0, 10], y: [0, 0.4], box: [95, 90, 930, 800], parent: B }), bumps = xs.map(() => pen(BLUE, 5, B)), total = pen(RED, 11, B); add("line", { x1: 85, x2: 1035, y1: 890, y2: 890, stroke: INK, "stroke-width": 5 }, B); xs.forEach((x) => put(disc(INK, 15, B), [Z.X(x), 935]));
+const N = (x, m, h) => Math.exp(-((x - m) ** 2) / 2 / h / h) / h / 2.5066;
+// How near is the nearest of a hundred random points, next to the average one?
+const C = add("g", {}), U = dice(5), dims = [1, 2, 10, 100, 1000], ratio = dims.map((d) => { let s = 0; for (let r = 0; r < 6; r++) { const q = Array.from({ length: d }, () => U.u()), e = Array.from({ length: 100 }, () => Math.sqrt(q.reduce((a, v) => a + (v - U.u()) ** 2, 0))); s += Math.min(...e) / mean(e) / 6; } return s; });
+const bars = ratio.map((v, i) => { word(205 + i * 178, 960, dims[i], "sm q", C); return [add("rect", { x: 145 + i * 178, width: 120, rx: 8, fill: RED }, C), word(205 + i * 178, 0, v.toFixed(2), "sm", C), v]; }); add("line", { x1: 105, x2: 1015, y1: 900, y2: 900, stroke: INK, "stroke-width": 5 }, C); word(560, 1035, "number of features", "sm q", C); word(105, 100, "nearest distance ÷ average distance", "sm", C, "start");
+const E = add("g", {}), ten = Array.from({ length: 10 }, (_, i) => put(disc(i === 3 || i === 7 ? RED : BLUE, 60, E), [200 + (i % 5) * 180, 440 + Math.floor(i / 5) * 200]));
+lesson((t) => {
+  set(A, { o: 1 - go("dens-0.3", 0.3) }); dots.forEach((e, i) => set(e, { o: go(0.1 + 0.012 * i, 0.3) })); const k = go("ask", 1.6); set(ring, { r: 93 * 1.35 * k, o: k > 0 ? 1 - go("one-0.2", 0.3) : 0 });
+  five.forEach((j, i) => { const v = go("ask:five+" + (0.12 * i).toFixed(2), 0.4); set(ties[i], { d: `M${P.X(Q0[0])} ${P.Y(Q0[1])}L${P.X(Q0[0] + (pts[j][0] - Q0[0]) * v)} ${P.Y(Q0[1] + (pts[j][1] - Q0[1]) * v)}`, o: v > 0 ? 1 - go("one-0.2", 0.3) : 0 }); });
+  set(nw, { o: go("new:new", 0.3) * (1 - go("one-0.2", 0.3)), fill: go("ask:red#2", 0.3) > 0.5 ? RED : INK }); set(qm, { o: show("new:new", "ask:red#2") * 1 }); pulse(nw, "new:arrives", "new:one", "ask:red#2", "name:method", "name:nearest");
+  five.forEach((j, i) => pulse(dots[j], ["ask:three", "ask:blue"][pts[j][2]], "name:neighbours")); set(maps[0], { o: show("one:map-0.3", "many-0.1", 0.7) }); set(maps[1], { o: go("many", 0.7) });
+  set(B, { o: show("dens-0.1", "high-0.3") }); const h = track(0.5, ["width:narrow-0.3", 1.2, 0.13], ["width:wide-0.4", 1.4, 1.9]), n = xs.length; bumps.forEach((e, i) => { const v = go("bump+" + (0.14 * i).toFixed(2), 0.5); e.setAttribute("d", Z.path((x) => (N(x, xs[i], h) / n) * v, 0, 10, 220)); set(e, { o: v ? 0.55 : 0 }); });
+  const s = line("bump:add", 1.8) * 10; total.setAttribute("d", Z.path((x) => xs.reduce((a, m) => a + N(x, m, h), 0) / n, 0, s, 320)); set(total, { o: s > 0 ? 1 : 0 });
+  set(C, { o: show("high-0.1", "quiz-0.4") }); bars.forEach(([e, w, v], i) => { const g = go(i < 2 ? "high:neighbours+" + 0.4 * i : "high:hundreds+" + 0.4 * (i - 2), 0.9); set(e, { y: 900 - 720 * v * g, height: 720 * v * g }); set(w, { y: 880 - 720 * v * g, o: g }); });
+  set(E, { o: go("quiz", 0.4) }); ten.forEach((e, i) => { set(e, { o: go("quiz:ten+" + (0.08 * i).toFixed(2), 0.3) }); if (i !== 3 && i !== 7) pulse(e, "answer:eight+" + (0.05 * i).toFixed(2)); });
+});
+</script>
+</body>
+</html>

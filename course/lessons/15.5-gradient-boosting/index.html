@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>15.5 Gradient boosting</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="88.69" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="resid-0.3">15.5</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="resid-0.3">Gradient boosting</div>
+    <div class="say" style="top: 330px;" data-in="resid:residuals" data-out="fit-0.3">residual = target − guess</div>
+    <div class="say" style="top: 330px;" data-in="fit" data-out="why-0.3">fit a small tree to the gaps</div>
+    <div class="say" style="top: 530px;" data-in="fit:add" data-out="why-0.3">add a part of it</div>
+    <div class="mid q" style="top: 680px;" data-in="again" data-out="why-0.3"><span id='nt'>1</span></div>
+    <div class="eq" style="top: 330px; font-size:84px" data-in="why:squared" data-out="space-0.3">loss = ½(<i>p</i> − <i>y</i>)<sup>2</sup></div>
+    <div class="eq" style="top: 470px; font-size:84px" data-in="neg" data-out="space-0.3">slope = <i>p</i> − <i>y</i></div>
+    <div class="eq" style="top: 610px; font-size:84px" data-in="neg:downhill" data-out="space-0.3"><span class='red'>downhill = <i>y</i> − <i>p</i></span></div>
+    <div class="mid q" style="top: 740px;" data-in="neg:residual" data-out="space-0.3">that is the residual</div>
+    <div class="say" style="top: 330px;" data-in="space:axis" data-out="other-0.3">one axis for each point</div>
+    <div class="say" style="top: 530px;" data-in="space:tree" data-out="other-0.3"><span class='red'>each tree: one step</span></div>
+    <div class="say" style="top: 330px;" data-in="other" data-out="rate-0.3">another loss, another gradient</div>
+    <div class="mid q" style="top: 530px;" data-in="other:same" data-out="rate-0.3">the recipe stays</div>
+    <div class="say" style="top: 330px;" data-in="rate:small" data-out="quiz-0.4"><span class='blue'>error on the training data</span></div>
+    <div class="say" style="top: 520px;" data-in="rate:new" data-out="quiz-0.4"><span class='red'>error on new data</span></div>
+    <div class="mid" style="top: 660px;" data-in="rate:stop" data-out="quiz-0.4">lowest: stop here</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="mid" style="top: 395px;" data-in="quiz+0.3" data-out="end-0.4">target 10, guess 6<br>learning rate 0.1</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="say" style="top: 630px;" data-in="answer:six" data-out="end-0.4">6 + 0.1 × 4 = 6.4</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Boosting is gradient descent, and each step is a tree</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 16.1 Principal component analysis</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="87.19" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", SOFT = "#d9d1c0";
+const blend = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const surface = ({ f, r: [x0, x1, y0, y1], z: [lo, hi], n = 30, k = 1, cx = 560, cy = 560, parent = "art", sea = null, low = [246, 236, 212], high = [226, 164, 19] }) => {
+  const g = add("g", {}, parent), S = { g, f, a: -35, p: 35, s: 150 }, xm = (x0 + x1) / 2, ym = (y0 + y1) / 2, zm = (lo + hi) / 2, quads = [];
+  const px = (i) => x0 + ((x1 - x0) * i) / n, py = (j) => y0 + ((y1 - y0) * j) / n;
+  for (let j = n - 1; j >= 0; j--) for (let i = 0; i < n; i++) quads.push([i, j, add("path", { stroke: INK, "stroke-opacity": 0.16, "stroke-width": 1.5, "stroke-linejoin": "round" }, g)]);
+  const paint = () => quads.forEach(([i, j, e]) => {
+    const h = [S.f(px(i), py(j)), S.f(px(i + 1), py(j)), S.f(px(i + 1), py(j + 1)), S.f(px(i), py(j + 1))], z = (h[0] + h[1] + h[2] + h[3]) / 4;
+    const dx = ((h[1] + h[2] - h[0] - h[3]) / 2 / (px(1) - px(0))) * k, dy = ((h[2] + h[3] - h[0] - h[1]) / 2 / (py(1) - py(0))) * k, lit = (0.55 * dx - 0.35 * dy + 0.76) / Math.hypot(dx, dy, 1);
+    const c = blend(sea === null ? low : [203, 217, 226], blend(low, high, clamp((z - lo) / (hi - lo))), sea === null ? 1 : clamp((z - sea) / 0.09 + 0.5));
+    e.setAttribute("fill", `rgb(${c.map((v) => Math.round(v * clamp(0.84 + 0.2 * lit))).join()})`);
+  });
+  S.pt = (x, y, z = S.f(x, y)) => {
+    const c = Math.cos(S.a * R), s = Math.sin(S.a * R), X = (x - xm) * c - (y - ym) * s, Y = (x - xm) * s + (y - ym) * c;
+    return [cx + S.s * X, cy - S.s * (Y * Math.sin(S.p * R) + (z - zm) * k * Math.cos(S.p * R))];
+  };
+  // Can this point be seen, or does the surface stand in front of it?
+  S.seen = (x, y, z = S.f(x, y)) => {
+    const c = Math.cos(S.p * R), dx = -c * Math.sin(S.a * R), dy = -c * Math.cos(S.a * R), dz = Math.sin(S.p * R) / k, e = (hi - lo) * 0.012;
+    for (let t = 0.04; t < 9; t += 0.06) {
+      const X = x + t * dx, Y = y + t * dy, Z = z + t * dz;
+      if (Z > hi || X < x0 || X > x1 || Y < y0 || Y > y1) return true;
+      if (S.f(X, Y) > Z + e) return false;
+    }
+    return true;
+  };
+  const xy = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  S.path = (pts, all) => { let d = "", pen = false; for (const p of pts) { if (!all && !S.seen(...p)) { pen = false; continue; } d += (pen ? "L" : "M") + xy(S.pt(...p)); pen = true; } return d; };
+  S.curve = (fn, a, b, m = 80, all) => S.path(Array.from({ length: m + 1 }, (_, i) => fn(a + ((b - a) * i) / m)), all);
+  S.level = (v, m = 60) => contour(S.f, [x0, x1, y0, y1], v, m).filter(([p]) => S.seen(p[0], p[1], v)).map(([p, q]) => "M" + xy(S.pt(p[0], p[1], v)) + "L" + xy(S.pt(q[0], q[1], v))).join("");
+  let last = "", painted = null;
+  S.view = (o, view = {}, version = 0) => {
+    Object.assign(S, view); g.style.opacity = o;
+    if (o === 0) return;
+    if (painted !== version) { painted = version; paint(); }
+    const key = [S.a, S.p, S.s, version].join();
+    if (key === last) return; last = key;
+    const grid = Array.from({ length: n + 1 }, (_, j) => Array.from({ length: n + 1 }, (_, i) => xy(S.pt(px(i), py(j)))));
+    quads.forEach(([i, j, e]) => e.setAttribute("d", `M${grid[j][i]}L${grid[j][i + 1]}L${grid[j + 1][i + 1]}L${grid[j + 1][i]}Z`));
+  };
+  // Arrows and names for the two inputs, along the front edges.
+  S.axes = (nx, ny, base = lo) => {
+    const G = add("g", {}, parent), m = (x1 - x0) * 0.07, it = nx.length === 1 ? { "font-style": "italic" } : {}, e = [0, 1].map(() => add("path", { fill: INK }, G)), t = [nx, ny].map((s) => add("text", { "text-anchor": "middle", class: "q", text: s, ...it }, G));
+    return (o) => {
+      G.style.opacity = o; if (!o) return;
+      const at3 = (x, y) => S.pt(x, y, base), A = at3(x0, y0 - m), B = at3(x1, y0 - m), C = at3(x1 + m, y0), D = at3(x1 + m, y1);
+      set(e[0], { d: arrow(...A, ...B, 5) }); set(e[1], { d: arrow(...C, ...D, 5) });
+      set(t[0], { x: (A[0] + B[0]) / 2 - (nx.length > 1 ? 70 : 40), y: (A[1] + B[1]) / 2 + 62 }); set(t[1], { x: (C[0] + D[0]) / 2 + (ny.length > 1 ? 96 : 62), y: (C[1] + D[1]) / 2 + 46 });
+    };
+  };
+  return S;
+};
+// Short pieces of the line where f equals v.
+const contour = (f, [x0, x1, y0, y1], v, n = 60) => {
+  const out = [], hx = (x1 - x0) / n, hy = (y1 - y0) / n, F = Array.from({ length: n + 1 }, (_, j) => Array.from({ length: n + 1 }, (_, i) => f(x0 + i * hx, y0 + j * hy) - v || 1e-9));
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], hit = [];
+    for (let q = 0; q < 4; q++) { const [a, b] = c[q], [d, e] = c[(q + 1) % 4], u = F[b][a], w = F[e][d]; if (u > 0 !== w > 0) { const t = u / (u - w); hit.push([x0 + (a + (d - a) * t) * hx, y0 + (b + (e - b) * t) * hy]); } }
+    for (let q = 0; q + 1 < hit.length; q += 2) out.push([hit[q], hit[q + 1]]);
+  }
+  return out;
+};
+const lines = (P, segs) => segs.map(([p, q]) => `M${P.X(p[0]).toFixed(1)} ${P.Y(p[1]).toFixed(1)}L${P.X(q[0]).toFixed(1)} ${P.Y(q[1]).toFixed(1)}`).join("");
+const pen = (col, w, parent = "art", more = {}) => add("path", { fill: "none", stroke: col, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, parent);
+const shape = (col, parent = "art") => add("path", { fill: col }, parent);
+const word = (x, y, text, cls = "", parent = "art", anchor = "middle") => add("text", { x, y, "text-anchor": anchor, class: cls, text }, parent);
+
+// The first k steps of a walk through pts, k need not be whole. Returns the path and its head, in pixels.
+const trace = (P, pts, k) => {
+  k = Math.max(0, Math.min(pts.length - 1, k)); const n = Math.floor(k), q = pts.slice(0, n + 1).map(([x, y]) => [P.X(x), P.Y(y)]);
+  if (k > n) { const [a, b] = q[n], c = P.X(pts[n + 1][0]), e = P.Y(pts[n + 1][1]); q.push([a + (c - a) * (k - n), b + (e - b) * (k - n)]); }
+  return { d: "M" + q.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L"), head: q.at(-1) };
+};
+// A dot swells and settles at each moment, so that a still picture follows the voice.
+const pulse = (e, ...ms) => { const r = +(e.dataset.r ??= e.getAttribute("r")), k = ms.reduce((s, m) => s + Math.sin(Math.PI * go(m, 0.9)), 0); e.setAttribute("r", (r * (1 + Math.min(0.5, 14 / r) * k)).toFixed(2)); };
+const run = (next, p, n) => { const out = [p]; for (let i = 0; i < n; i++) out.push(next(out.at(-1), i)); return out; };
+const rings = (P, n, kap, parent = "art") => { const g = add("g", {}, parent), e = Array.from({ length: n }, () => add("ellipse", { cx: P.X(0), cy: P.Y(0), fill: "none", stroke: "#a89f8b", "stroke-width": 4 }, g)); const fit = (k) => e.forEach((c, i) => { const r = (P.X(10) - P.X(0)) * ((i + 1) / n); set(c, { rx: r, ry: r / Math.sqrt(k) }); }); fit(kap); return { g, fit }; };
+const disc = (col, r = 18, parent = "art") => add("circle", { r, fill: col }, parent);
+const put = (e, [x, y], o = 1) => set(e, { cx: x, cy: y, o });
+// Repeatable noise.
+const dice = (seed) => { let s = seed; const u = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; return { u, n: () => Math.sqrt(-2 * Math.log(u())) * Math.cos(6.28318 * u()) }; };
+const plain = (o) => plane({ step: [0, 0], ...o });
+
+const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+const tree = (pts, depth, leaf = 1) => {
+  const m = mean(pts.map((p) => p[1])), sse = (a) => { const c = mean(a.map((p) => p[1])); return a.reduce((s, p) => s + (p[1] - c) ** 2, 0); };
+  if (depth === 0 || pts.length < 2 * leaf) return () => m;
+  const s = [...pts].sort((a, b) => a[0] - b[0]); let best = [sse(s) - 1e-9, -1];
+  for (let i = leaf; i <= s.length - leaf; i++) if (s[i][0] > s[i - 1][0]) { const e = sse(s.slice(0, i)) + sse(s.slice(i)); if (e < best[0]) best = [e, i]; }
+  if (best[1] < 0) return () => m;
+  const i = best[1], c = (s[i][0] + s[i - 1][0]) / 2, L = tree(s.slice(0, i), depth - 1, leaf), H = tree(s.slice(i), depth - 1, leaf); return (x) => (x < c ? L(x) : H(x));
+};
+const gini = (a) => { if (!a.length) return 0; const p = mean(a.map((q) => q[2])); return 2 * p * (1 - p); };
+const boxes = (pts, depth, b = [0, 10, 0, 10]) => {
+  const own = [{ b, c: mean(pts.map((p) => p[2])) >= 0.5 ? 1 : 0 }]; if (depth === 0 || gini(pts) === 0) return own;
+  let best = [1e9]; for (const k of [0, 1]) { const v = pts.map((p) => p[k]).sort((a, b) => a - b); for (let i = 1; i < v.length; i++) { const c = (v[i] + v[i - 1]) / 2, L = pts.filter((p) => p[k] < c), H = pts.filter((p) => p[k] >= c); if (!L.length || !H.length) continue; const g = L.length * gini(L) + H.length * gini(H); if (g < best[0] - 1e-9) best = [g, k, c, L, H]; } }
+  if (best.length < 2) return own; const [, k, c, L, H] = best, bl = [...b], bh = [...b]; bl[2 * k + 1] = c; bh[2 * k] = c; return [...boxes(L, depth - 1, bl), ...boxes(H, depth - 1, bh)];
+};
+const tint = (P, list, parent) => list.map(({ b: [x0, x1, y0, y1], c }) => add("rect", { x: P.X(x0), y: P.Y(y1), width: P.X(x1) - P.X(x0), height: P.Y(y0) - P.Y(y1), fill: c ? RED : BLUE, "fill-opacity": 0.22, stroke: INK, "stroke-width": 3 }, parent));
+const wave = (x) => 2.2 * Math.sin(0.72 * x) + 0.12 * x;
+
+const D = dice(31), make = (n) => Array.from({ length: n }, (_, i) => { const x = 0.25 + (9.5 * (i + 0.8 * D.u())) / n; return [x, wave(x) + 0.75 * D.n()]; }), data = make(26), test = make(120), rate = 0.3, slow = 0.1, M = 150, base = mean(data.map((p) => p[1])), trees = [], F = [data.map(() => base)], F1 = [F[0]], G = [test.map(() => base)];
+for (let m = 0; m < 40; m++) { const f = tree(data.map((p, i) => [p[0], p[1] - F[m][i]]), 2, 1); trees.push(f); F.push(F[m].map((v, i) => v + rate * f(data[i][0]))); }
+// The same with small steps, for the errors.
+for (let m = 0; m < M; m++) { const f = tree(data.map((p, i) => [p[0], p[1] - F1[m][i]]), 2, 1); F1.push(F1[m].map((v, i) => v + slow * f(data[i][0]))); G.push(G[m].map((v, i) => v + slow * f(test[i][0]))); }
+const grid = Array.from({ length: 301 }, (_, i) => i / 30), curve = [grid.map(() => base)]; for (let m = 0; m < 40; m++) curve.push(curve[m].map((v, i) => v + rate * trees[m](grid[i]))); const err = (H, S) => H.map((h) => mean(h.map((v, i) => (v - S[i][1]) ** 2))), eT = err(F1, data), eN = err(G, test), low = eN.indexOf(Math.min(...eN));
+const A = add("g", {}), P = plain({ x: [0, 10], y: [-4.2, 4.6], parent: A }), gaps = data.map(() => pen(GOLD, 6, A)), guess = pen(RED, 11, A), small = pen(BLUE, 8, A), dots = data.map((p) => put(disc(INK, 15, A), [P.X(p[0]), P.Y(p[1])]));
+const B = add("g", {}), Z = plain({ x: [-3, 3], y: [0, 4.6], box: [130, 110, 860, 780], parent: B }), par0 = pen(INK, 10, B), tan = pen(BLUE, 8, B), dn = shape(RED, B), bd = disc(RED, 26, B); add("line", { x1: 105, x2: 1015, y1: 890, y2: 890, stroke: INK, "stroke-width": 5 }, B); const yl = word(Z.X(0), 958, "target y", "sm q", B), pl = word(0, 958, "prediction p", "sm red", B), bl = word(560, 1035, "", "sm q", B);
+const C = add("g", {}), V = plane({ x: [0, 6], y: [0, 6], parent: C }), goal = [4.9, 4.3], walk = [[0.9, 1.2], [1.9, 1.3], [2.3, 2.5], [3.3, 2.7], [3.7, 3.4], [4.3, 3.6], [4.55, 4.05], [4.8, 4.15]]; [1, 2, 3, 4, 5].forEach((k) => add("circle", { cx: V.X(goal[0]), cy: V.Y(goal[1]), r: 125 * k, fill: "none", stroke: "#a89f8b", "stroke-width": 4 }, C)); add("rect", { x: 1027, y: 0, width: 900, height: 1080, fill: "#f4efe4" }, C); add("rect", { x: 0, y: 0, width: 93, height: 1080, fill: "#f4efe4" }, C); add("rect", { x: 0, y: 0, width: 1030, height: 73, fill: "#f4efe4" }, C); const wp = pen(RED, 10, C), wd = disc(RED, 25, C); put(disc(INK, 20, C), [V.X(goal[0]), V.Y(goal[1])]); word(V.X(goal[0]), V.Y(goal[1]) - 40, "the targets", "sm", C); word(1010, 1060, "prediction at point 1", "sm q", C, "end"); word(115, 62, "prediction at point 2", "sm q", C, "start");
+const E = add("g", {}), U = plain({ x: [0, M], y: [0, 3.2], box: [150, 110, 860, 800], parent: E }), ct = pen(BLUE, 9, E), cn = pen(RED, 10, E), sp = pen(INK, 5, E, { "stroke-dasharray": "3 14" }), ld = disc(RED, 24, E); add("path", { d: "M150 100V910H1015", fill: "none", stroke: INK, "stroke-width": 4 }, E); word(580, 985, "number of trees", "sm q", E); word(180, 92, "error", "sm q", E, "start"); const poly = (a, n) => "M" + a.slice(0, Math.max(1, n)).map((v, i) => `${U.X(i).toFixed(1)} ${U.Y(Math.min(3.2, v)).toFixed(1)}`).join("L");
+const Q = add("g", {}), qx = numline({ x0: 5, x1: 11, parent: Q }), qa = shape(GOLD, Q), qt = put(disc(INK, 24, Q), [qx(10), 540]), qg = disc(RED, 26, Q); word(qx(10), 480, "target", "sm", Q); const qs = word(qx(6), 480, "guess", "sm red", Q); const qn = word(qx(6.4), 700, "6.4", "red", Q);
+const steps = (c, n) => "M" + c.map((v, i) => `${P.X(grid[i]).toFixed(1)} ${P.Y(v).toFixed(1)}`).slice(0, n).join("L");
+lesson((t) => {
+  set(A, { o: 1 - go("why-0.3", 0.3) }); dots.forEach((e, i) => set(e, { o: go(0.1 + 0.02 * i, 0.3) }));
+  const m = go("fit:add", 0.9) + 29 * line("again:gaps-0.2", at("again.end") + 1.2 - at("again:gaps-0.2")) ** 1.6, a = Math.floor(m), k = m - a, now = curve[a].map((v, i) => v + ((curve[a + 1] ?? curve[a])[i] - v) * k), pr = data.map((p) => now[Math.round(p[0] * 30)]); guess.setAttribute("d", steps(now, Math.max(2, Math.ceil(301 * go("flat:flat-0.6", 1.2))))); set(guess, { o: go("flat:flat-0.6", 0.2) });
+  gaps.forEach((e, i) => { const g = go("resid+" + (0.03 * i).toFixed(2), 0.4); set(e, { d: `M${P.X(data[i][0])} ${P.Y(pr[i])}V${P.Y(pr[i] + (data[i][1] - pr[i]) * g)}`, o: g ? 1 : 0 }); }); if (m <= 1) small.setAttribute("d", steps(grid.map((x) => base + trees[0](x)), Math.max(2, Math.ceil(301 * line("fit:tree-0.3", 1))))); set(small, { o: show("fit:tree-0.3", "again-0.2", 0.3) }); $("nt").textContent = `after ${Math.max(1, Math.round(m))} ${Math.round(m) > 1 ? "trees" : "tree"}`;
+  set(B, { o: show("why-0.1", "space-0.3") + show("other-0.1", "rate-0.3") }); const ot = t > at("other-0.2"), ls = ot ? (x) => (1 - go("other:loss", 0.8)) * x * x / 2 + go("other:loss", 0.8) * Math.abs(x) * 1.35 : (x) => (x * x) / 2, p = ot ? track(2.2, ["other:rank", 2, 0.4]) : track(-2.4, ["why:change", 1.2, -1.7], ["neg:downhill", 0.1, -1.7], ["neg:residual", 1.4, 0]); par0.setAttribute("d", Z.path(ls, -3, 3, 200)); put(bd, [Z.X(p), Z.Y(ls(p))]); set(pl, { x: Z.X(p), o: Math.abs(p) > 1.35 ? 1 : 0 });
+  const s = (ls(p + 0.01) - ls(p - 0.01)) / 0.02; set(tan, { d: `M${Z.X(p - 0.55)} ${Z.Y(ls(p) - 0.55 * s)}L${Z.X(p + 0.55)} ${Z.Y(ls(p) + 0.55 * s)}`, o: ot ? 1 : show("neg:slope-0.2", "neg:residual") }); const ar = ot ? 0 : show("neg:downhill", "neg:residual+0.8"); set(dn, { d: arrow(Z.X(p), 835, Z.X(p) + (Z.X(0) - Z.X(p)) * go("neg:downhill", 0.8), 835, 16), o: ar }); set(bl, { text: ot ? "absolute loss: it leads to the median" : "", o: ot ? go("other:loss") : 0 });
+  set(C, { o: show("space-0.1", "other-0.3") }); const w = trace(V, walk, 7 * line("space:model", at("space.end") + 0.9 - at("space:model"))); wp.setAttribute("d", w.d); put(wd, w.head);
+  set(E, { o: show("rate-0.1", "quiz-0.4") }); const kE = Math.round((M + 1) * line("rate:small", 3)), kN = Math.round((M + 1) * line("rate:new-0.3", 2.6)); ct.setAttribute("d", poly(eT, kE)); set(ct, { o: kE ? 1 : 0 }); cn.setAttribute("d", poly(eN, kN)); set(cn, { o: kN ? 1 : 0 }); set(sp, { d: `M${U.X(low)} ${U.Y(eN[low])}V910`, o: go("rate:stop-0.4") }); put(ld, [U.X(low), U.Y(eN[low])], go("rate:stop-0.4", 0.3)); pulse(ld, "rate:stop");
+  set(Q, { o: go("quiz", 0.4) }); const q = go("answer:tenth", 0.9); put(qg, [qx(6 + 0.4 * q), 540]); set(qs, { x: qx(6 + 0.4 * q) }); set(qa, { d: arrow(qx(6) + 34, 620, qx(6) + 34 + (qx(10) - qx(6) - 34) * go("answer:gap", 0.7), 620, 14), o: go("answer:gap", 0.2) * (1 - go("answer:tenth", 0.4)) }); set(qn, { o: go("answer:six") });
+});
+</script>
+</body>
+</html>
