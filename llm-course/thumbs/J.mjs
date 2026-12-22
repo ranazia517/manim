@@ -1,7 +1,6 @@
 // Thumbnails of module J. Picture area: x 640 to 1240, y 40 to 680.
 import { bot, tile } from "./kit.mjs";
-const book = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${c}"/><rect x="${x + 12}" y="${y + h * 0.32}" width="${w - 24}" height="${h * 0.14}" fill="#f4efe4"/>`;
-const page = (x, y, w, h, r = 0, c = "#fffdf7", ink = "#22252b") => `<g transform="rotate(${r} ${x + w / 2} ${y + h / 2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${c}" stroke="${ink}" stroke-width="7"/>` + [0.25, 0.45, 0.65].map((k, i) => `<rect x="${x + w * 0.15}" y="${y + h * k}" width="${w * (i === 2 ? 0.45 : 0.7)}" height="${h * 0.07}" rx="4" fill="#7c8797"/>`).join("") + "</g>";
+import { book, page } from "./kit2.mjs";
 export default ({ RED, BLUE, GOLD, INK, arrow, text, curve }) => ({
   "J1-where-the-text-comes-from": ["Where does<br>it read?", `<g fill="#cfe0ea" stroke="${BLUE}" stroke-width="13"><circle cx="950" cy="270" r="205"/><ellipse cx="950" cy="270" rx="95" ry="205"/><path d="M745 270H1155M775 165H1125M775 375H1125" fill="none"/></g>` + `<path d="M915 490H985V525H1020L950 582L880 525H915Z" fill="${GOLD}"/>` + [RED, BLUE, "#3b7a4b", INK, GOLD].map((c, i) => book(690 + i * 105, 590, 95, 80, c)).join("")],
   "J2-cleaning-the-library": ["Cleaning<br>the web", page(690, 90, 190, 240, -9) + page(1010, 70, 190, 240, 8) + page(850, 150, 200, 250, 2, "#f4e3b8") + `<path d="M720 430H1180L1010 590H890Z" fill="${GOLD}" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>` + tile(870, 610, 160, 66, "clean", BLUE, "#f4efe4", 52)],
