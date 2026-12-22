@@ -51,6 +51,7 @@ MAKE = {
     "jingle": lambda: tune([523, 659, 784, 1047], 0.17, 0.8),
     "yay": lambda: tune([784, 988, 1175], 0.09, 0.7),
     "ding": lambda: bell(1047, 0.7),
+    "bell": lambda: bell(880, 1.6),
     "tick": lambda: bell(660, 0.25),
     "pop": lambda: fade(t(0.16), 0.004, 0.04) * sweep(350 + 700 * t(0.16) / 0.16),
     "boing": lambda: fade(t(0.55), 0.01, 0.2) * sweep(190 + 130 * np.sin(2 * np.pi * 9 * t(0.55)) * np.exp(-t(0.55) / 0.25) + 120 * t(0.55)),
