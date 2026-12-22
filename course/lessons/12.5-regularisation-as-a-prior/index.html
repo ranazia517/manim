@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>12.5 Regularisation as a prior</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="99.72" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="pen-0.3">12.5</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="pen-0.3">Regularisation as a prior</div>
+    <div class="mid q" style="top: 300px;" data-in="pen:cost" data-out="prior-0.3">the cost is now</div>
+    <div class="say" style="top: 380px;" data-in="pen:error" data-out="prior-0.3"><span class='red'>squared error</span></div>
+    <div class="say" style="top: 480px;" data-in="pen:lambda" data-out="prior-0.3">+ <i>λ</i> · <span class='blue'>sum of <i>w</i><sup>2</sup></span></div>
+    <div class="say" style="top: 640px;" data-in="turn" data-out="prior-0.3"><i>λ</i> = <span class='shade' id='lam'>0</span></div>
+    <div class="mid q" style="top: 760px;" data-in="turn" data-out="prior-0.3"><span id='mood'>&nbsp;</span></div>
+    <div class="say" style="top: 330px;" data-in="prior" data-out="prior:believe-0.3">but why this price?</div>
+    <div class="say" style="top: 330px;" data-in="prior:believe" data-out="log-0.3">before any data: <span class='blue'>probably near zero</span></div>
+    <div class="say" style="top: 330px;" data-in="log:minus" data-out="lasso-0.3">− log of a <span class='blue'>bell</span></div>
+    <div class="say" style="top: 430px;" data-in="log:squared" data-out="lasso-0.3">= a <span class='red'>squared price</span></div>
+    <div class="mid q" style="top: 620px;" data-in="log:map" data-out="lam-0.3">ridge is the MAP answer</div>
+    <div class="say" style="top: 620px;" data-in="lam:narrow" data-out="lasso-0.3">narrow bell, large <i>λ</i></div>
+    <div class="say" style="top: 330px;" data-in="lasso:sharp" data-out="geo-0.3">− log of a <span class='blue'>sharp peak</span></div>
+    <div class="say" style="top: 430px;" data-in="lasso:absolute" data-out="geo-0.3">= an <span class='red'>absolute price</span></div>
+    <div class="say" style="top: 620px;" data-in="lasso:lasso" data-out="geo-0.3">the lasso</div>
+    <div class="mid q" style="top: 300px;" data-in="geo" data-out="geo:ovals-0.3">two weights, two budgets</div>
+    <div class="mid q" style="top: 300px;" data-in="geo:ovals" data-out="sparse-0.3">ovals: same error</div>
+    <div class="mid" style="top: 390px;" data-in="geo:circle" data-out="sparse-0.3"><span class='blue'>circle</span>: both weights stay</div>
+    <div class="mid" style="top: 490px;" data-in="geo:diamond" data-out="sparse-0.3"><span class='blue'>diamond</span>: a corner</div>
+    <div class="eq" style="top: 620px;" data-in="geo:zero" data-out="sparse-0.3"><i>w</i><sub>1</sub> = <span class='red'>0</span></div>
+    <div class="say" style="top: 180px;" data-in="sparse" data-out="ml-0.3">lasso: <span class='red' id='nz'>0</span> of 10 dropped</div>
+    <div class="say" style="top: 660px;" data-in="sparse:ridge" data-out="ml-0.3">ridge: all smaller, <span class='blue'>none dropped</span></div>
+    <div class="say" style="top: 330px;" data-in="ml" data-out="quiz-0.4">weight decay</div>
+    <div class="mid q" style="top: 430px;" data-in="ml:keep" data-out="quiz-0.4">each step shrinks every weight a little, unless the data pulls it back</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">1,000 features</div>
+    <div class="say" style="top: 490px;" data-in="quiz+1.5" data-out="end-0.4">about 10 matter</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="say" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='red'>lasso</span></div>
+    <div class="say" style="top: 740px;" data-in="answer:rest" data-out="end-0.4">the rest exactly 0</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">A penalty is a belief, written as a cost</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 12.6 Validation and data leakage</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="98.22" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const INK = "#22252b", RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", RULE = "#d9d1c0", PAPER = "#f4efe4", BOX = [130, 75, 880, 860];
+const pen = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, p);
+const dash = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-dasharray": "4 16", "stroke-linecap": "round" }, p);
+const fill = (c, o, p = "art") => add("path", { fill: c, "fill-opacity": o }, p);
+const dot = (c, p = "art", r = 19) => add("circle", { r, fill: c }, p);
+const rect = (x, y, w, h, c, p = "art", o = 1, rx = 0) => add("rect", { x, y, width: Math.max(0, w), height: Math.max(0, h), fill: c, "fill-opacity": o, rx }, p);
+const txt = (x, y, s, cls = "", p = "art", a = "middle") => { const e = add("text", { x, y, "text-anchor": a, class: cls }, p); e.innerHTML = s; return e; };
+const poly = (a) => "M" + a.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L");
+const span = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+const under = (P, f, a, b, n = 120) => (b - a < 1e-6 ? "" : poly([[P.X(a), P.Y(0)], ...span(n + 1, (i) => { const x = a + ((b - a) * i) / n; return [P.X(x), P.Y(f(x))]; }), [P.X(b), P.Y(0)]]) + "Z");
+const ticks = (P, xs, ys, y0 = 0, x0 = 0, f = (v) => String(v).replace("-", "−")) => { for (const v of xs) txt(P.X(v), P.Y(y0) + 58, f(v), "sm q", P.g); for (const v of ys) txt(P.X(x0) - 18, P.Y(v) + 15, f(v), "sm q", P.g, "end"); };
+const sum = (a) => a.reduce((x, y) => x + y, 0), mean = (a) => sum(a) / a.length, median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+// Random numbers that are the same every time, uniform and bell shaped.
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let x = Math.imul(s ^ (s >>> 15), 1 | s); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+const bellof = (r) => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r());
+const normal = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const lgam = (z) => { if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgam(1 - z); z -= 1; let x = 0.99999999999980993; [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7].forEach((c, i) => { x += c / (z + i + 1); }); const t = z + 7.5; return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x); };
+const beta = (a, b) => (p) => (p <= 0 || p >= 1 ? 0 : Math.exp(lgam(a + b) - lgam(a) - lgam(b) + (a - 1) * Math.log(p) + (b - 1) * Math.log(1 - p)));
+const binom = (n, p, k) => Math.exp(lgam(n + 1) - lgam(k + 1) - lgam(n - k + 1) + k * Math.log(p) + (n - k) * Math.log(1 - p));
+// Least squares with n knobs, and a price lam on every knob but the first.
+const solve = (A, b) => { const n = b.length, M = A.map((r, i) => [...r, b[i]]); for (let i = 0; i < n; i++) { let p = i; for (let j = i; j < n; j++) if (Math.abs(M[j][i]) > Math.abs(M[p][i])) p = j; [M[i], M[p]] = [M[p], M[i]]; for (let j = i + 1; j < n; j++) { const f = M[j][i] / M[i][i]; for (let k = i; k <= n; k++) M[j][k] -= f * M[i][k]; } } const x = Array(n).fill(0); for (let i = n - 1; i >= 0; i--) x[i] = (M[i][n] - M[i].slice(i + 1, n).reduce((s, v, k) => s + v * x[i + 1 + k], 0)) / M[i][i]; return x; };
+const leg = (x, n) => { const p = [1, x]; for (let k = 1; k < n; k++) p.push(((2 * k + 1) * x * p[k] - k * p[k - 1]) / (k + 1)); return p.slice(0, n); };
+const pow = (x, n) => Array.from({ length: n }, (_, k) => x ** k);
+const fit = (xs, ys, n, lam = 0, base = leg) => { const B = xs.map((x) => base(x, n)), A = Array.from({length:n}, (_, i) => Array.from({length:n}, (_, j) => B.reduce((s, r) => s + r[i] * r[j], 0) + (i === j && i ? lam : 0))), w = solve(A, Array.from({length:n}, (_, i) => B.reduce((s, r, k) => s + r[i] * ys[k], 0))); const f = (x) => base(x, n).reduce((s, v, i) => s + v * w[i], 0); f.w = w; return f; };
+const cdf = (z) => { const u = 1 / (1 + 0.2316419 * Math.abs(z)), q = normal(z) * u * (0.31938153 + u * (-0.356563782 + u * (1.781477937 + u * (-1.821255978 + u * 1.330274429)))); return z > 0 ? 1 - q : q; };
+const seg = (x1, y1, x2, y2) => `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`;
+const mix = (a, b, u) => a + (b - a) * u;
+// A coin that shows H or T.
+const coin = (x, y, h, p = "art", r = 38) => { const g = add("g", {}, p); add("circle", { cx: x, cy: y, r, fill: h ? RED : BLUE }, g); const e = txt(x, y + r * 0.38, h ? "H" : "T", "on", g); e.style.fontSize = r * 1.15 + "px"; return g; };
+
+const T = (x) => 0.8 * Math.sin(3 * x), xs = span(10, (i) => -0.95 + (1.9 * i) / 9), r = rng(12), ys = xs.map((x) => T(x) + 0.25 * bellof(r)), wf = (l) => fit(xs, ys, 10, l, pow), w0 = wf(1e-9).w.slice(1), big = Math.max(...w0.map(Math.abs));
+const G = add("g", {}), P = plane({ x: [-1, 1], y: [-1.7, 1.7], step: [0, 0], box: [110, 80, 900, 560], parent: G }); const cv = pen(RED, 10, G); xs.forEach((x, i) => set(dot(INK, G, 18), { cx: P.X(x), cy: P.Y(ys[i]) })); set(pen(INK, 5, G), { d: "M110 830H1010" }); const wb = w0.map((_, i) => rect(130 + i * 97, 830, 70, 0, BLUE, G)), wm = txt(110, 1010, "nine weights", "sm q", G, "start"), wh = txt(1010, 1010, "", "sm q", G, "end");
+// A belief above, and its minus log below.
+const B = add("g", {}), Pa = plane({ x: [-4, 4], y: [0, 1.15], step: [0, 0], box: [130, 110, 860, 340], parent: B }), Pb = plane({ x: [-4, 4], y: [0, 5], step: [0, 0], box: [130, 560, 860, 340], parent: B }); set(pen(INK, 5, B), { d: "M105 450H1015" }); const bf = fill(BLUE, 0.2, B), bc = pen(BLUE, 10, B), bp = pen(RED, 10, B), bt = txt(130, 110, "your belief", "blue", B, "start"), bq = txt(560, 610, "the price", "red", B), ax2 = add("g", {}, B); set(pen(INK, 5, ax2), { d: "M105 900H1015" }); txt(560, 512, "0", "sm q", B); txt(560, 962, "0", "sm q", ax2); txt(1010, 512, "weight", "sm q", B, "end"); txt(1010, 962, "weight", "sm q", ax2, "end");
+// Ovals around the best fit, grown until they touch the budget.
+const O = add("g", {}), c = [0.75, 1.75], M11 = 1, M22 = 1.5, M12 = 0.55, qf = (x, y) => { const a = x - c[0], b = y - c[1]; return M11 * a * a + 2 * M12 * a * b + M22 * b * b; }, th = 0.5 * Math.atan2(2 * M12, M11 - M22), ev = (s) => (M11 + M22) / 2 + s * Math.hypot((M11 - M22) / 2, M12), e1 = ev(1), e2 = ev(-1), U = 140, oval = (cx, cy, L) => poly(span(91, (i) => { const u = (i / 90) * 2 * Math.PI, a = Math.sqrt(L / e1) * Math.cos(u), b = Math.sqrt(L / e2) * Math.sin(u); return [cx + U * (c[0] + a * Math.cos(th) - b * Math.sin(th)), cy - U * (c[1] + a * Math.sin(th) + b * Math.cos(th))]; }));
+const ball = [(u) => [Math.cos(u), Math.sin(u)], (u) => { const s = Math.abs(Math.cos(u)) + Math.abs(Math.sin(u)); return [Math.cos(u) / s, Math.sin(u) / s]; }], geo = [[255, 720], [700, 720]].map(([cx, cy], k) => { const g = add("g", {}, O), pt = span(3600, (i) => ball[k]((i / 1800) * Math.PI)).reduce((a, b) => (qf(...a) <= qf(...b) ? a : b)), L = qf(...pt); set(pen(INK, 4, g), { d: `M${cx - 160} ${cy}H${cx + 235}M${cx} ${cy + 200}V${cy - 590}` }); const s = add("path", { fill: BLUE, "fill-opacity": 0.25, stroke: BLUE, "stroke-width": 8, d: poly(span(121, (i) => { const [x, y] = ball[k]((i / 60) * Math.PI); return [cx + U * x, cy - U * y]; })) }, g), ov = [0.25, 0.6, 1].map((m) => [pen(RED, m === 1 ? 8 : 5, g), m]); set(dot(RED, g, 11), { cx: cx + U * c[0], cy: cy - U * c[1] }); const p = set(dot(GOLD, g, 20), { cx: cx + U * pt[0], cy: cy - U * pt[1] }); txt(cx + 225, cy + 52, "w₁", "sm q", g, "end"); txt(cx - 20, cy - 555, "w₂", "sm q", g, "end"); txt(cx, 985, k ? "lasso" : "ridge", "", g); return { cx, cy, L, s, ov, p }; });
+const S = add("g", {}), wv = [2.1, -0.4, 0.3, 1.5, -0.25, -1.8, 0.45, 0.2, -0.5, 1.1], sb = [270, 760].map((y) => { set(pen(INK, 5, S), { d: `M110 ${y}H1010` }); return wv.map((_, i) => rect(130 + i * 90, y, 62, 0, INK, S)); }), kill = wv.filter((v) => Math.abs(v) <= 0.55).length;
+const N = add("g", {}), lay = [[170, [230, 420, 610, 800]], [560, [180, 340, 500, 660, 820, 950].slice(0, 5)], [950, [330, 520, 710]]], rr = rng(9), ed = []; for (const k of [0, 1]) for (const a of lay[k][1]) for (const b of lay[k + 1][1]) ed.push([set(pen(rr() < 0.5 ? BLUE : RED, 4, N), { d: seg(lay[k][0], a, lay[k + 1][0], b) }), rr() < 0.22 ? 1 : 0.12, 0.45 + 0.55 * rr()]); for (const [x, a] of lay) for (const y of a) set(dot(INK, N, 34), { cx: x, cy: y });
+const Z = add("g", {}), zr = rng(21), hot = new Set(); while (hot.size < 10) hot.add(Math.floor(zr() * 1000)); const zd = span(1000, (i) => set(dot(INK, Z, 7.5), { cx: 118 + (i % 40) * 22.6, cy: 230 + Math.floor(i / 40) * 22.6 }));
+lesson((t) => {
+  set(G, { o: show(0.1, "prior-0.3") }); const e = track(-9, ["turn:lambda", 3, -2], ["turn:far", 2, 4]), l = 10 ** e, f = wf(l), sc = t < at("turn") ? big : big; set(cv, { d: P.path(f, -0.98, 0.98, 700) });
+  const g0 = go("wild:weights", 0.9), W = f.w.slice(1); wb.forEach((b, i) => { const v = (W[i] / sc) * 145 * g0; set(b, { y: 830 - Math.max(v, 0), height: Math.abs(v), fill: v > 0 ? BLUE : RED }); }); wh.textContent = "largest: " + fix(Math.max(...W.map(Math.abs)), Math.max(...W.map(Math.abs)) < 10 ? 1 : 0); set(wm, { o: g0 }); set(wh, { o: go("wild:huge") });
+  $("lam").textContent = t < at("turn:lambda") ? "0" : l < 1e-3 ? Math.max(l, 1e-6).toFixed(6) : l < 0.095 ? l.toFixed(3) : l < 10 ? l.toFixed(1) : Math.round(l).toLocaleString("en"); $("mood").textContent = e < -6 ? "wild" : e < 0.8 ? "calm" : "flat";
+  set(B, { o: show("prior", "geo-0.3") }); const s = track(1.3, ["lam:narrow", 1.4, 0.6], ["lasso", 0.8, 0.9]), u = go("lasso:sharp", 1), pr = (x) => mix(Math.abs(x / s) ** 2 / 2, Math.abs(x) * 1.25, u), be = (x) => Math.exp(-pr(x)); set(bc, { d: Pa.path(be, -4, -4 + 8 * go("prior:bell", 1.2), 400), o: go("prior:bell", 0.1) }); set(bf, { d: under(Pa, be, -4, 4, 300), o: go("prior:bell+0.8") }); set(bt, { o: go("prior:believe") }); set(bp, { d: Pb.path(pr, -4, -4 + 8 * go("log:minus", 1.4), 400), o: go("log:minus", 0.1) }); set(bq, { o: go("log:minus") }); set(ax2, { o: go("log") });
+  set(O, { o: show("geo", "sparse-0.3") }); geo.forEach((q, k) => { const h = go("geo:ovals", 1.4); q.ov.forEach(([p, m]) => set(p, { d: oval(q.cx, q.cy, Math.max(q.L * m * h, 1e-4)) })); set(q.s, { o: go(k ? "geo:diamond" : "geo:circle") }); set(q.p, { o: go(k ? "geo:corner" : "geo:circle+0.5") }); });
+  set(S, { o: show("sparse", "ml-0.3") }); const a = go("sparse:drop", 1.6), b = go("sparse:smaller-0.6", 1.2); let z = 0; wv.forEach((v, i) => { const lv = Math.sign(v) * Math.max(0, Math.abs(v) - 0.55 * a), rv = v / (1 + 0.8 * b); if (!lv) z++; [lv, rv].forEach((q, k) => set(sb[k][i], { y: [270, 760][k] - Math.max(q * 95, 0), height: Math.abs(q) * 95, fill: k ? BLUE : RED })); }); $("nz").textContent = z;
+  set(N, { o: show("ml", "quiz-0.4") }); const de = line("ml:same", 5); ed.forEach(([p, end, st]) => set(p, { "stroke-width": 13 * mix(st, end, 1 - Math.exp(-3 * de)) }));
+  set(Z, { o: go("quiz") }); const zz = go("answer:rest", 1); zd.forEach((p, i) => set(p, { fill: hot.has(i) && t > at("answer") ? RED : INK, r: hot.has(i) ? 7.5 + 6 * go("answer") : 7.5, "fill-opacity": hot.has(i) ? 1 : 1 - 0.85 * zz }));
+});
+</script>
+</body>
+</html>

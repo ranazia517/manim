@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>22.14 Judging a generator</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="108.79" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="hard-0.3">22.14</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="hard-0.3">Judging a generator</div>
+    <div class="say" style="top: 330px;" data-in="hard:compare#2" data-out="feat-0.3">compare two crowds, not two pictures</div>
+    <div class="say" style="top: 330px;" data-in="feat:numbers" data-out="fid-0.3">picture → numbers</div>
+    <div class="say" style="top: 430px;" data-in="feat:bell" data-out="fid-0.3">one bell for <span class='blue'>real</span>, one for <span class='red'>fake</span></div>
+    <div class="mid" style="top: 300px;" data-in="fid:squared-1" data-out="one-0.3">centres: 8 − 5 = 3</div>
+    <div class="mid" style="top: 370px;" data-in="fid:squared-0.6" data-out="one-0.3">widths: 2 − 1 = 1</div>
+    <div class="eq" style="top: 470px;" data-in="fid:ten-0.5" data-out="one-0.3">3² + 1² = <span class='red'>10</span></div>
+    <div class="say" style="top: 330px;" data-in="one:bad" data-out="prec-0.3">bad, or missing?</div>
+    <div class="say" style="top: 330px;" data-in="prec:fakes" data-out="like-0.3"><span class='red'>precision</span>: fakes that look real</div>
+    <div class="say" style="top: 530px;" data-in="prec:real#2" data-out="like-0.3"><span class='blue'>recall</span>: real ones it could make</div>
+    <div class="say" style="top: 330px;" data-in="like:ninety" data-out="copy-0.3">99% noise</div>
+    <div class="say" style="top: 430px;" data-in="like:drops" data-out="copy-0.3">log p drops by only <span class='red'>4.6</span></div>
+    <div class="say" style="top: 330px;" data-in="copy:wonderful" data-out="quiz-0.4">copies score very well</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">ten kinds of animals</div>
+    <div class="say" style="top: 490px;" data-in="quiz+1.5" data-out="end-0.4">only perfect dogs</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="mid" style="top: 640px;" data-in="answer:hundred" data-out="end-0.4">precision <span class='red'>100%</span></div>
+    <div class="mid" style="top: 710px;" data-in="answer:ten#2" data-out="end-0.4">recall <span class='red'>10%</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Ask how good, ask how varied, and then look for yourself</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 23.1 Bandits</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="107.29" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const INK = "#22252b", RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", RULE = "#d9d1c0", PAPER = "#f4efe4", BOX = [130, 75, 880, 860];
+const pen = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, p);
+const dash = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-dasharray": "4 16", "stroke-linecap": "round" }, p);
+const fill = (c, o, p = "art") => add("path", { fill: c, "fill-opacity": o }, p);
+const dot = (c, p = "art", r = 19) => add("circle", { r, fill: c }, p);
+const rect = (x, y, w, h, c, p = "art", o = 1, rx = 0) => add("rect", { x, y, width: Math.max(0, w), height: Math.max(0, h), fill: c, "fill-opacity": o, rx }, p);
+const txt = (x, y, s, cls = "", p = "art", a = "middle") => { const e = add("text", { x, y, "text-anchor": a, class: cls }, p); e.innerHTML = s; return e; };
+const poly = (a) => "M" + a.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L");
+const span = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+const under = (P, f, a, b, n = 120) => (b - a < 1e-6 ? "" : poly([[P.X(a), P.Y(0)], ...span(n + 1, (i) => { const x = a + ((b - a) * i) / n; return [P.X(x), P.Y(f(x))]; }), [P.X(b), P.Y(0)]]) + "Z");
+const ticks = (P, xs, ys, y0 = 0, x0 = 0, f = (v) => String(v).replace("-", "−")) => { for (const v of xs) txt(P.X(v), P.Y(y0) + 58, f(v), "sm q", P.g); for (const v of ys) txt(P.X(x0) - 18, P.Y(v) + 15, f(v), "sm q", P.g, "end"); };
+const sum = (a) => a.reduce((x, y) => x + y, 0), mean = (a) => sum(a) / a.length, median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+// Random numbers that are the same every time, uniform and bell shaped.
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let x = Math.imul(s ^ (s >>> 15), 1 | s); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+const bellof = (r) => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r());
+const normal = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const lgam = (z) => { if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgam(1 - z); z -= 1; let x = 0.99999999999980993; [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7].forEach((c, i) => { x += c / (z + i + 1); }); const t = z + 7.5; return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x); };
+const beta = (a, b) => (p) => (p <= 0 || p >= 1 ? 0 : Math.exp(lgam(a + b) - lgam(a) - lgam(b) + (a - 1) * Math.log(p) + (b - 1) * Math.log(1 - p)));
+const binom = (n, p, k) => Math.exp(lgam(n + 1) - lgam(k + 1) - lgam(n - k + 1) + k * Math.log(p) + (n - k) * Math.log(1 - p));
+// Least squares with n knobs, and a price lam on every knob but the first.
+const solve = (A, b) => { const n = b.length, M = A.map((r, i) => [...r, b[i]]); for (let i = 0; i < n; i++) { let p = i; for (let j = i; j < n; j++) if (Math.abs(M[j][i]) > Math.abs(M[p][i])) p = j; [M[i], M[p]] = [M[p], M[i]]; for (let j = i + 1; j < n; j++) { const f = M[j][i] / M[i][i]; for (let k = i; k <= n; k++) M[j][k] -= f * M[i][k]; } } const x = Array(n).fill(0); for (let i = n - 1; i >= 0; i--) x[i] = (M[i][n] - M[i].slice(i + 1, n).reduce((s, v, k) => s + v * x[i + 1 + k], 0)) / M[i][i]; return x; };
+const leg = (x, n) => { const p = [1, x]; for (let k = 1; k < n; k++) p.push(((2 * k + 1) * x * p[k] - k * p[k - 1]) / (k + 1)); return p.slice(0, n); };
+const pow = (x, n) => Array.from({ length: n }, (_, k) => x ** k);
+const fit = (xs, ys, n, lam = 0, base = leg) => { const B = xs.map((x) => base(x, n)), A = Array.from({length:n}, (_, i) => Array.from({length:n}, (_, j) => B.reduce((s, r) => s + r[i] * r[j], 0) + (i === j && i ? lam : 0))), w = solve(A, Array.from({length:n}, (_, i) => B.reduce((s, r, k) => s + r[i] * ys[k], 0))); const f = (x) => base(x, n).reduce((s, v, i) => s + v * w[i], 0); f.w = w; return f; };
+const cdf = (z) => { const u = 1 / (1 + 0.2316419 * Math.abs(z)), q = normal(z) * u * (0.31938153 + u * (-0.356563782 + u * (1.781477937 + u * (-1.821255978 + u * 1.330274429)))); return z > 0 ? 1 - q : q; };
+const seg = (x1, y1, x2, y2) => `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`;
+const mix = (a, b, u) => a + (b - a) * u;
+// A coin that shows H or T.
+const coin = (x, y, h, p = "art", r = 38) => { const g = add("g", {}, p); add("circle", { cx: x, cy: y, r, fill: h ? RED : BLUE }, g); const e = txt(x, y + r * 0.38, h ? "H" : "T", "on", g); e.style.fontSize = r * 1.15 + "px"; return g; };
+// A circle with a word in it, and an arrow or a line between two circles.
+const node = (x, y, s, c = INK, p = "art", r = 88, size = 46) => { const g = add("g", {}, p), e = set(add("circle", { cx: x, cy: y, r, fill: PAPER }, g), { stroke: c, "stroke-width": 8 }), t = txt(x, y + size * 0.3, s, "bare", g); t.style.fontSize = size + "px"; return { g, e, t, x, y, r, c, lit(o) { set(e, { fill: c, "fill-opacity": 0.02 + 0.98 * o }); t.style.fill = o > 0.5 ? PAPER : ""; } }; };
+const link = (a, b, p = "art", c = INK, w = 11) => { const L = Math.hypot(b.x - a.x, b.y - a.y), u = (b.x - a.x) / L, v = (b.y - a.y) / L; return add("path", { d: arrow(a.x + u * (a.r + 10), a.y + v * (a.r + 10), b.x - u * (b.r + 12), b.y - v * (b.r + 12), w), fill: c }, p); };
+const tie = (a, b, p = "art", c = INK, w = 8) => { const L = Math.hypot(b.x - a.x, b.y - a.y), u = (b.x - a.x) / L, v = (b.y - a.y) / L; return set(pen(c, w, p), { d: seg(a.x + u * (a.r + 4), a.y + v * (a.r + 4), b.x - u * (b.r + 4), b.y - v * (b.r + 4)) }); };
+const base = (y, p, a = 105, b = 1015) => set(pen(INK, 5, p), { d: `M${a} ${y}H${b}` });
+const bell = (P, m, s, h, a, b) => poly(span(161, (i) => { const x = a + ((b - a) * i) / 160; return [P.X(x), P.Y(h * Math.exp(-0.5 * ((x - m) / s) ** 2))]; }));
+// A cat's face, with or without a hat. A dog's and a human's as well.
+const cat = (x, y, s, p, c = INK, hat = 0) => { const g = add("g", { transform: `translate(${x} ${y}) scale(${s})` }, p); add("path", { d: "M-88 -20L-84 -112L-28 -78A100 88 0 0 1 28 -78L84 -112L88 -20A92 84 0 1 1 -88 -20Z", fill: c }, g); for (const u of [-36, 36]) { add("ellipse", { cx: u, cy: -8, rx: 15, ry: 19, fill: "#f4efe4" }, g); add("ellipse", { cx: u, cy: -8, rx: 5, ry: 15, fill: INK }, g); } add("path", { d: "M-10 24H10L0 36Z", fill: GOLD }, g); add("path", { d: "M0 36V46M0 46Q-14 60 -28 48M0 46Q14 60 28 48M-52 28L-118 16M-52 38L-118 44M52 28L118 16M52 38L118 44", fill: "none", stroke: c === INK ? "#8b8678" : INK, "stroke-width": 5, "stroke-linecap": "round" }, g); g.hat = add("g", {}, g); add("path", { d: "M-70 -84H70M-44 -88V-172H44V-88", fill: RED, stroke: RED, "stroke-width": 14, "stroke-linejoin": "round", "stroke-linecap": "round" }, g.hat); set(g.hat, { o: hat }); return g; };
+const dog = (x, y, s, p, c = "#805600") => { const g = add("g", { transform: `translate(${x} ${y}) scale(${s})` }, p); add("circle", { r: 84, fill: c }, g); for (const u of [-1, 1]) { add("path", { d: `M${u * 60} -66Q${u * 130} -70 ${u * 112} 40Q${u * 84} 44 ${u * 70} -10Z`, fill: INK }, g); add("circle", { cx: u * 30, cy: -18, r: 11, fill: INK }, g); } add("ellipse", { cy: 32, rx: 42, ry: 32, fill: "#f4efe4" }, g); add("ellipse", { cy: 18, rx: 16, ry: 11, fill: INK }, g); add("path", { d: "M0 28V42M-18 46Q0 60 18 46", fill: "none", stroke: INK, "stroke-width": 5, "stroke-linecap": "round" }, g); return g; };
+const face = (x, y, s, p) => { const g = add("g", { transform: `translate(${x} ${y}) scale(${s})` }, p), h = add("ellipse", { rx: 80, ry: 90, fill: "#f0d9b5", stroke: INK, "stroke-width": 6 }, g), hr = add("path", { fill: "#805600" }, g), e = [-30, 30].map((u) => add("circle", { cx: u, cy: -8, r: 9, fill: INK }, g)), m = add("path", { fill: "none", stroke: RED, "stroke-width": 9, "stroke-linecap": "round" }, g); return { g, to(a, b) { set(h, { rx: 76 + 12 * b }); const w = 78 + 12 * b; set(hr, { d: `M${-w} -20Q${-w - 4} -106 0 -108Q${w + 4} -106 ${w} -20Q${w * 0.7} -${52 - 16 * b} 0 -${58 - 14 * b}Q${-w * 0.7} -${52 - 16 * b} ${-w} -20Z` }); set(m, { d: `M-32 ${40 - 9 * a}Q0 ${40 + 24 * a} 32 ${40 - 9 * a}` }); return this; } }; };
+const dice = (x, y, s, p, n = 5) => { const g = add("g", { transform: `translate(${x} ${y}) scale(${s})` }, p); set(add("rect", { x: -60, y: -60, width: 120, height: 120, rx: 20, fill: "#fbf8f1" }, g), { stroke: INK, "stroke-width": 7 }); const P5 = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, 1], [-1, 1], [1, -1]], 5: [[-1, -1], [1, 1], [-1, 1], [1, -1], [0, 0]] }[n]; P5.forEach(([a, b]) => add("circle", { cx: a * 30, cy: b * 30, r: 11, fill: INK }, g)); return g; };
+const clip = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = (u) => u * u * (3 - 2 * u);
+const specks = (a) => a.map(([x, y]) => `M${x.toFixed(1)} ${y.toFixed(1)}h.01`).join("") || "M0 0";
+const box = (x, y, w, h, c, p, f = "#fbf8f1", sw = 7) => set(rect(x, y, w, h, f, p, 1, 14), { stroke: c, "stroke-width": sw });
+const arr = (x1, y1, x2, y2, c, p, w = 12) => add("path", { d: arrow(x1, y1, x2, y2, w), fill: c }, p);
+
+const an = (k, x, y, s, p) => { if (k === 0) return dog(x, y, s, p); if (k === 1) return cat(x, y, s * 0.85, p); const g = add("g", { transform: `translate(${x} ${y}) scale(${s})` }, p), eye = (u, v, r = 9) => add("circle", { cx: u, cy: v, r, fill: INK }, g); if (k === 2) { add("path", { d: "M-105 0Q-20 -80 60 0L112 -48V48L60 0Q-20 80 -105 0Z", fill: BLUE }, g); eye(-55, -10); } if (k === 3) { for (const u of [-1, 1]) add("ellipse", { cx: u * 32, cy: -80, rx: 20, ry: 52, fill: "#8b8678" }, g); add("circle", { r: 72, fill: "#8b8678" }, g); eye(-26, -10); eye(26, -10); add("circle", { cy: 16, r: 10, fill: RED }, g); } if (k === 4) { add("circle", { r: 74, fill: GOLD }, g); add("path", { d: "M-20 4H20L0 38Z", fill: RED }, g); eye(-28, -18); eye(28, -18); } if (k === 5) { for (const u of [-1, 1]) add("circle", { cx: u * 62, cy: -58, r: 30, fill: "#805600" }, g); add("circle", { r: 82, fill: "#805600" }, g); add("ellipse", { cy: 26, rx: 38, ry: 28, fill: "#f4efe4" }, g); eye(0, 14, 12); eye(-30, -20); eye(30, -20); } if (k === 6) { add("circle", { r: 78, fill: "#8fa36b" }, g); for (const u of [-1, 1]) { add("circle", { cx: u * 42, cy: -66, r: 30, fill: "#8fa36b" }, g); add("circle", { cx: u * 42, cy: -66, r: 18, fill: "#f4efe4" }, g); eye(u * 42, -66, 9); } add("path", { d: "M-42 20Q0 54 42 20", fill: "none", stroke: INK, "stroke-width": 7, "stroke-linecap": "round" }, g); } if (k === 7) { for (const u of [-1, 1]) add("circle", { cx: u * 62, cy: -52, r: 42, fill: "#c9c1ae" }, g); add("circle", { r: 66, fill: "#c9c1ae" }, g); eye(-22, -10); eye(22, -10); add("circle", { cy: 22, r: 11, fill: RED }, g); } if (k === 8) { for (const u of [-1, 1]) add("path", { d: `M${u * 30} -60L${u * 76} -104L${u * 74} -30Z`, fill: "#c4622d" }, g); add("path", { d: "M-78 -40Q0 -90 78 -40L0 84Z", fill: "#c4622d" }, g); eye(-28, -18); eye(28, -18); add("circle", { cy: 74, r: 13, fill: INK }, g); } if (k === 9) { for (const u of [-1, 1]) add("ellipse", { cx: u * 78, cy: -30, rx: 32, ry: 18, fill: "#8b8678" }, g); add("ellipse", { rx: 66, ry: 80, fill: "#fbf8f1", stroke: INK, "stroke-width": 6 }, g); add("ellipse", { cy: 48, rx: 44, ry: 27, fill: "#e6b8a8" }, g); eye(-24, -14); eye(24, -14); eye(-15, 48, 6); eye(15, 48, 6); } return g; };
+const blur = add("filter", { id: "bl", x: "-30%", y: "-30%", width: "160%", height: "160%" }, add("defs", {})); add("feGaussianBlur", { stdDeviation: 9 }, blur);
+const G = add("g", {}); [["model A", 110], ["model B", 580]].forEach(([s, x], m) => { box(x, 170, 430, 720, m ? BLUE : RED, G); txt(x + 215, 130, s, m ? "blue" : "red", G); for (let i = 0; i < 6; i++) { const g = add("g", {}, G); if (m) g.setAttribute("filter", "url(#bl)"); an(m ? [1, 2, 4, 5, 0, 6][i] : 0, x + 115 + (i % 2) * 200, 300 + Math.floor(i / 2) * 230, 0.75, g); } }); 
+const H = add("g", {}), hq = rng(3); for (let m = 0; m < 2; m++) { box(110 + m * 475, 230, 425, 620, m ? RED : BLUE, H); txt(322 + m * 475, 190, m ? "fakes" : "real", m ? "red" : "blue", H); for (let i = 0; i < 12; i++) an(Math.floor(hq() * 10), 185 + m * 475 + (i % 3) * 135, 320 + Math.floor(i / 3) * 145, 0.5, H); }
+const F = add("g", {}), f1 = add("g", {}, F), Fp = plane({ x: [0, 12], y: [0, 0.42], step: [0, 0], box: [105, 420, 910, 400], parent: F }); dog(200, 230, 0.95, f1); arr(310, 230, 420, 230, INK, f1); box(435, 150, 210, 160, BLUE, f1); txt(540, 248, "network", "sm blue", f1); arr(655, 230, 765, 230, INK, f1); ["0.7", "−1.2", "3.1"].forEach((s, i) => txt(870, 170 + i * 65, s, "", f1)); base(820, F); for (const v of [1, 5, 8, 11]) txt(Fp.X(v), 885, v, "sm q", F); const fb = [[5, 2, BLUE, "real"], [8, 1, RED, "fake"]].map(([m, s, c, l]) => { const g = add("g", {}, F), f = (x) => normal(x, m, s); set(fill(c, 0.28, g), { d: under(Fp, f, 0, 12) }); set(pen(c, 10, g), { d: Fp.path(f, 0, 12, 200) }); txt(Fp.X(m) + (c === RED ? 110 : -130), Fp.Y(f(m)) + (c === RED ? 70 : 20), l, c === RED ? "red" : "blue", g); return g; }), fd = add("g", {}, F); add("path", { d: arrow(Fp.X(5), 940, Fp.X(8), 940, 14), fill: GOLD }, fd); txt(Fp.X(6.5), 1005, "3", "shade", fd);
+const O = add("g", {}); txt(560, 330, "10", "xl red", O); const o1 = add("g", {}, O), o2 = add("g", {}, O); const og = add("g", { filter: "url(#bl)" }, o1); an(1, 300, 640, 1.3, og); txt(300, 860, "bad?", "", o1); box(690, 510, 260, 260, "#8b8678", o2); txt(820, 675, "?", "xl q", o2); txt(820, 860, "missing?", "", o2);
+const P = add("g", {}); set(add("circle", { cx: 400, cy: 480, r: 290, fill: BLUE, "fill-opacity": 0.2 }, P), { stroke: BLUE, "stroke-width": 9 }); const pc = set(add("circle", { fill: RED, "fill-opacity": 0.25 }, P), { stroke: RED, "stroke-width": 9 }); txt(230, 150, "real", "blue", P); const pf = txt(0, 0, "fakes", "red", P), bars = [["precision", RED], ["recall", BLUE]].map(([s, c], i) => { const y = 860 + i * 85; txt(330, y + 40, s, "sm", P, "end"); set(rect(350, y, 600, 55, "none", P), { stroke: "#8b8678", "stroke-width": 4 }); return rect(350, y, 0, 55, c, P); }), pm = txt(870, 790, "", "red", P), rv = rng(77), real = span(3000, () => { const a = rv() * 6.2832, r = 290 * Math.sqrt(rv()); return [400 + r * Math.cos(a), 480 + r * Math.sin(a)]; }), unit = span(3000, () => { const a = rv() * 6.2832, r = Math.sqrt(rv()); return [r * Math.cos(a), r * Math.sin(a)]; });
+const K1 = add("g", {}), kq = rng(8), kc = span(100, (i) => { const x = 130 + (i % 10) * 88, y = 80 + Math.floor(i / 10) * 74, g = add("g", {}, K1); if (i === 37) { cat(x + 35, y + 33, 0.33, g); return g; } for (let j = 0; j < 25; j++) rect(x + (j % 5) * 13, y + Math.floor(j / 5) * 12, 13.4, 12.4, [INK, "#8b8678", "#d9d1c0", RED, BLUE][Math.floor(kq() * 5)], g); return g; }), kg = cat(560, 430, 2.2, K1), kb = add("g", {}, K1); txt(110, 925, "log likelihood of a large picture", "sm q", kb, "start"); rect(110, 950, 900, 34, BLUE, kb); const kr = rect(1006, 950, 4, 34, RED, kb);
+const C = add("g", {}); txt(300, 170, "training", "sm blue", C); txt(830, 170, "“new”", "sm red", C); const cq = [0, 1, 5, 6].map((k, i) => { const y = 280 + i * 200; an(k, 300, y, 0.85, C); const g = add("g", {}, C); an(k, 830, y, 0.85, g); arr(440, y, 690, y, "#8b8678", g); return g; }), cs = add("g", {}, C); txt(565, 100, "FID 0!", "lg red", cs);
+const Z = add("g", {}), za = span(10, (k) => { const g = add("g", {}, Z), x = 195 + (k % 4) * 245, y = 230 + Math.floor(k / 4) * 270; an(k, k > 7 ? x + 245 : x, y, 0.95, g); return g; }), zb = set(rect(80, 95, 232, 250, "none", Z, 1, 20), { stroke: RED, "stroke-width": 10 });
+lesson((t) => {
+  set(G, { o: show(0.1, "hard-0.3") }); set(H, { o: show("hard", "feat-0.3") });
+  set(F, { o: show("feat", "one-0.3") }); set(fb[0], { o: go("feat:bell") }); set(fb[1], { o: go("feat:another") }); set(fd, { o: go("fid:three") });
+  set(O, { o: show("one", "prec-0.3") }); set(o1, { o: go("one:bad") }); set(o2, { o: go("one:missing") });
+  set(P, { o: show("prec", "like-0.3") }); const pos = track(0, ["dogs", 1.2, 1], ["dogs:blurred", 1.4, 2]), A = [[620, 480, 220], [430, 400, 75], [450, 480, 360]], i = Math.min(1, Math.floor(pos)), f = pos - i, [cx, cy, r] = [0, 1, 2].map((k) => mix(A[i][k], A[i + 1][k], f)); set(pc, { cx, cy, r }); set(pf, { x: Math.min(930, cx + r * 0.75 + 60), y: cy - r * 0.75 - 15 }); if (t > at("prec") - 1 && t < at("like") + 1) { const pr = unit.filter(([a, b]) => Math.hypot(cx + a * r - 400, cy + b * r - 480) < 290).length / 3000, rc = real.filter(([a, b]) => Math.hypot(a - cx, b - cy) < r).length / 3000; set(bars[0], { width: 600 * pr * go("prec:precision") }); set(bars[1], { width: 600 * rc * go("prec:recall") }); } pm.textContent = pos > 1.5 ? "blurred zoo" : pos > 0.5 ? "only dogs" : "";
+  set(K1, { o: show("like", "copy-0.3") }); kg.style.opacity = 1 - go("like:noise-0.6"); kc.forEach((e, k) => set(e, { o: go(at("like:noise") - 0.3 + 0.012 * k, 0.3) })); set(kb, { o: go("like:log") }); set(kr, { o: go("like:five") });
+  set(C, { o: show("copy", "quiz-0.4") }); cq.forEach((e, k) => set(e, { o: go(at("copy:repeats") + k * 0.3) })); set(cs, { o: go("copy:score") });
+  set(Z, { o: go("quiz") }); const z = go("answer:covers"); za.forEach((e, k) => set(e, { o: k ? 1 - 0.75 * z : 1 })); set(zb, { o: z });
+});
+</script>
+</body>
+</html>

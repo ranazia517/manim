@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>8.1 Describing and sampling data</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="99.21" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="mean-0.2">8.1</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="mean-0.2">Describing and sampling data</div>
+    <div class="say" style="top: 330px;" data-in="mean:mean" data-out="spread-0.3"><span class='red'>mean</span></div>
+    <div class="big" style="top: 420px;" data-in="mean:five" data-out="spread-0.3"><span class='red' id='mn'>5</span></div>
+    <div class="say" style="top: 660px;" data-in="median:median" data-out="spread-0.3"><span class='blue'>median</span></div>
+    <div class="big" style="top: 750px;" data-in="median:four" data-out="spread-0.3"><span class='blue'>4</span></div>
+    <div class="say" style="top: 300px;" data-in="spread:standard" data-out="quant-0.3">standard deviation</div>
+    <div class="mid" style="top: 420px; font-size:66px;white-space:nowrap" data-in="spread:average" data-out="quant-0.3">√ average of <span class='red'>distance</span><sup>2</sup></div>
+    <div class="big" style="top: 560px;" data-in="spread:two" data-out="quant-0.3"><span class='shade'>2.7</span></div>
+    <div class="mid q" style="top: 760px;" data-in="spread:two" data-out="quant-0.3">a typical distance from the mean</div>
+    <div class="say" style="top: 330px;" data-in="quant" data-out="quant:nine-0.2">each dot is one wait in a hundred</div>
+    <div class="say" style="top: 330px;" data-in="quant:nine" data-out="pop-0.3"><span class='blue'>90 waits are shorter</span></div>
+    <div class="say" style="top: 530px;" data-in="quant:decile" data-out="pop-0.3"><span class='red'>10 are longer</span></div>
+    <div class="mid q" style="top: 700px;" data-in="quant:often" data-out="pop-0.3">the cut is the ninth decile</div>
+    <div class="mid q" style="top: 300px;" data-in="pop" data-out="ml-0.3">in the whole crowd</div>
+    <div class="say" style="top: 370px;" data-in="pop" data-out="ml-0.3"><span class='red' id='crowd'>0%</span> red</div>
+    <div class="mid q" style="top: 540px;" data-in="bias:sample" data-out="ml-0.3">in your sample</div>
+    <div class="say" style="top: 610px;" data-in="bias:sample" data-out="ml-0.3"><span class='red' id='samp'>0%</span> red</div>
+    <div class="mid q" style="top: 720px;" data-in="bias:sample" data-out="ml-0.3"><span id='ns'>0</span> people asked</div>
+    <div class="say" style="top: 350px;" data-in="ml:skewed" data-out="quiz-0.4">skewed sample in, skewed model out</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">1, 2, 3, 4, 100</div>
+    <div class="say" style="top: 490px;" data-in="quiz+1.5" data-out="end-0.4">mean or median?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="say" style="top: 640px;" data-in="answer" data-out="end-0.4">median <span class='blue'>3</span></div>
+    <div class="say" style="top: 740px;" data-in="answer:mean" data-out="end-0.4">mean <span class='red'>22</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Ask for the middle, the spread, and who was left out</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 8.2 Estimators</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="97.71" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const INK = "#22252b", RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", RULE = "#d9d1c0", PAPER = "#f4efe4", BOX = [130, 75, 880, 860];
+const pen = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, p);
+const dash = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-dasharray": "4 16", "stroke-linecap": "round" }, p);
+const fill = (c, o, p = "art") => add("path", { fill: c, "fill-opacity": o }, p);
+const dot = (c, p = "art", r = 19) => add("circle", { r, fill: c }, p);
+const rect = (x, y, w, h, c, p = "art", o = 1, rx = 0) => add("rect", { x, y, width: Math.max(0, w), height: Math.max(0, h), fill: c, "fill-opacity": o, rx }, p);
+const txt = (x, y, s, cls = "", p = "art", a = "middle") => { const e = add("text", { x, y, "text-anchor": a, class: cls }, p); e.innerHTML = s; return e; };
+const poly = (a) => "M" + a.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L");
+const span = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+const under = (P, f, a, b, n = 120) => (b - a < 1e-6 ? "" : poly([[P.X(a), P.Y(0)], ...span(n + 1, (i) => { const x = a + ((b - a) * i) / n; return [P.X(x), P.Y(f(x))]; }), [P.X(b), P.Y(0)]]) + "Z");
+const ticks = (P, xs, ys, y0 = 0, x0 = 0, f = (v) => String(v).replace("-", "−")) => { for (const v of xs) txt(P.X(v), P.Y(y0) + 58, f(v), "sm q", P.g); for (const v of ys) txt(P.X(x0) - 18, P.Y(v) + 15, f(v), "sm q", P.g, "end"); };
+const sum = (a) => a.reduce((x, y) => x + y, 0), mean = (a) => sum(a) / a.length, median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+// Random numbers that are the same every time, uniform and bell shaped.
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let x = Math.imul(s ^ (s >>> 15), 1 | s); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+const bellof = (r) => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r());
+const normal = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const lgam = (z) => { if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgam(1 - z); z -= 1; let x = 0.99999999999980993; [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7].forEach((c, i) => { x += c / (z + i + 1); }); const t = z + 7.5; return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x); };
+const beta = (a, b) => (p) => (p <= 0 || p >= 1 ? 0 : Math.exp(lgam(a + b) - lgam(a) - lgam(b) + (a - 1) * Math.log(p) + (b - 1) * Math.log(1 - p)));
+const binom = (n, p, k) => Math.exp(lgam(n + 1) - lgam(k + 1) - lgam(n - k + 1) + k * Math.log(p) + (n - k) * Math.log(1 - p));
+// A coin that shows H or T.
+const coin = (x, y, h, p = "art", r = 38) => { const g = add("g", {}, p); add("circle", { cx: x, cy: y, r, fill: h ? RED : BLUE }, g); const e = txt(x, y + r * 0.38, h ? "H" : "T", "on", g); e.style.fontSize = r * 1.15 + "px"; return g; };
+
+const D = [2, 3, 4, 4, 5, 6, 11], G = add("g", {}), Y0 = 640; add("line", { x1: 105, x2: 1015, y1: Y0, y2: Y0, stroke: INK, "stroke-width": 5 }, G);
+const tk = [0, 2, 4, 6, 8, 10, 12, 20, 30, 40, 50].map((v) => [v, add("line", { y1: Y0, y2: Y0 + 16, stroke: INK, "stroke-width": 4 }, G), txt(0, Y0 + 66, v, "sm q", G)]);
+const ful = add("path", { fill: RED }, G), ds = D.map((_, i) => dot(INK, G, 27)), medr = add("circle", { r: 40, fill: "none", stroke: BLUE, "stroke-width": 8 }, G), mt = txt(560, 790, "minutes", "sm q", G);
+const S = add("g", {}), sx = (v) => 130 + v * 71; add("line", { x1: 105, x2: 1015, y1: 860, y2: 860, stroke: INK, "stroke-width": 5 }, S); for (const v of [0, 2, 4, 6, 8, 10, 12]) txt(sx(v), 926, v, "sm q", S);
+const sdv = Math.sqrt(mean(D.map((v) => (v - 5) ** 2))), bd = rect(sx(5 - sdv), 110, sx(2 * sdv) - sx(0), 750, GOLD, S, 0.28); set(pen(RED, 7, S), { d: `M${sx(5)} 110V860` });
+const seg = D.map(() => pen(RED, 8, S)), sd = D.map((v, i) => set(dot(INK, S, 24), { cx: sx(v), cy: 175 + i * 100 }));
+// One hundred waits: the quantiles of a gamma curve, piled into columns.
+const Q = add("g", {}), qx = (v) => 130 + v * 86, cdf = (x) => 1 - Math.exp(-x) * (1 + x + x * x / 2), qs = span(100, (i) => { let a = 0, b = 30; for (let k = 0; k < 50; k++) { const m = (a + b) / 2; cdf(m) < (i + 0.5) / 100 ? (a = m) : (b = m); } return a; });
+add("line", { x1: 105, x2: 1015, y1: 860, y2: 860, stroke: INK, "stroke-width": 5 }, Q); txt(130, 926, "short", "sm q", Q, "start"); txt(1010, 926, "long", "sm q", Q, "end"); const q90 = (qs[89] + qs[90]) / 2, pileQ = {}, qd = qs.map((v) => { const b = Math.floor((v - q90) * 2); pileQ[b] = (pileQ[b] || 0) + 1; return set(dot(INK, Q, 20), { cx: qx(q90 + (b + 0.5) / 2), cy: 862 - 42 * pileQ[b] + 18 }); });
+const cutx = qx(q90), cut = pen(GOLD, 9, Q);
+// A crowd that is mostly red, but mostly blue near the lower left corner.
+const C = add("g", {}), r = rng(5), crowd = []; for (let i = 0; i < 20; i++) for (let j = 0; j < 20; j++) { const x = 118 + i * 46 + (r() - 0.5) * 18, y = 98 + j * 46 + (r() - 0.5) * 18, h = Math.hypot(x - 95, 1005 - y); crowd.push({ x, y, h, red: r() > (h < 470 ? 0.86 : 0.17) }); }
+const cd = crowd.map((c) => set(dot(c.red ? RED : BLUE, C, 16), { cx: c.x, cy: c.y })), arc = pen(INK, 8, C), order = crowd.map((c, i) => [r(), i]).sort((a, b) => a[0] - b[0]).map((a) => a[1]), rank = []; order.forEach((i, k) => (rank[i] = k));
+$("crowd").textContent = Math.round(100 * mean(crowd.map((c) => +c.red))) + "%";
+const M = add("g", {}); [1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0].forEach((c, i) => set(dot(c ? RED : BLUE, M, 30), { cx: 160 + (i % 3) * 78, cy: 400 + Math.floor(i / 3) * 78 }));
+const Mb = add("g", {}, M); add("path", { d: arrow(385, 517, 480, 517, 14), fill: INK }, Mb); rect(500, 407, 250, 220, "none", Mb).setAttribute("stroke", INK); Mb.lastChild.setAttribute("stroke-width", 7); txt(625, 535, "model", "", Mb); const Mc = add("g", {}, M); add("path", { d: arrow(770, 517, 865, 517, 14), fill: INK }, Mc); rect(890, 330, 110, 281, BLUE, Mc); rect(890, 611, 110, 94, RED, Mc);
+const Z = add("g", {}), zx = (v) => 130 + v * 8.6; add("line", { x1: 105, x2: 1015, y1: 540, y2: 540, stroke: INK, "stroke-width": 5 }, Z); for (const v of [0, 50, 100]) txt(zx(v), 610, v, "sm q", Z); for (const v of [1, 2, 3, 4, 100]) set(dot(INK, Z, 14), { cx: zx(v), cy: 520 }); const za = add("path", { fill: BLUE, d: arrow(zx(3), 330, zx(3), 490) }, Z), zb = add("path", { fill: RED, d: arrow(zx(22), 330, zx(22), 520) }, Z), zt = txt(zx(3), 300, "3", "blue", Z), zu = txt(zx(22), 300, "22", "red", Z);
+lesson((t) => {
+  set(G, { o: show(0.1, "spread-0.3") }); const last = track(11, ["out:forty", 1.8, 46]), top_ = 12 + 40 * go("out:forty-0.3", 1.8), X = (v) => 130 + (860 * v) / top_, vals = [...D.slice(0, 6), last], m = mean(vals);
+  const wide = top_ > 24; tk.forEach(([v, l, s]) => { const on = v % 10 === 0 ? (v <= top_ + 0.01 ? 1 : 0) : wide ? 0 : 1; set(l, { x1: X(v), x2: X(v), o: on }); set(s, { x: X(v), o: on * (go("mean:where") && Math.abs(X(v) - X(m)) < 50 ? 0 : 1) }); });
+  const names = ["wait:two", "wait:three", "wait:four", "wait:four#2", "wait:five", "wait:six", "wait:eleven"], squeeze = go("out:forty-0.3", 1.8), rr = 27 - 14 * squeeze, u = go("median:line", 1.2) * (1 - go("out-0.3", 0.8));
+  const px = (v, i) => X(v) + (190 + i * 123 - X(v)) * u, py = (i) => { const base = Y0 - rr - 4 - (i === 3 ? 2 * rr + 4 : 0); return base + (330 - base) * u; };
+  ds.forEach((e, i) => set(e, { cx: px(vals[i], i), cy: py(i) - 220 * (1 - go(names[i], 0.4)), r: rr, o: go(names[i], 0.3), fill: i === 3 && t > at("median:middle") ? BLUE : INK }));
+  set(medr, { cx: px(4, 3), cy: py(3), r: rr + 13, o: go("median:middle") });
+  set(ful, { d: `M${X(m)} ${Y0 + 6}l42 78h-84Z`, o: go("mean:where") }); $("mn").textContent = fix(m, m > 5.02 && m < 9.98 ? 1 : 0);
+  set(S, { o: show("spread", "quant-0.3") }); seg.forEach((e, i) => set(e, { d: `M${sx(D[i])} ${175 + i * 100}H${sx(D[i] + (5 - D[i]) * go(at("spread:distance") + i * 0.15, 0.5))}`, o: go(at("spread:distance") + i * 0.15, 0.1) })); set(bd, { o: go("spread:two") });
+  set(Q, { o: show("quant", "pop-0.3") }); qd.forEach((e, i) => set(e, { o: go(at("quant") + i * 0.012, 0.2), fill: i < 90 ? (t > at("quant:nine") + i * 0.035 ? BLUE : INK) : t > at("quant:decile") ? RED : INK, r: 20 + (i < 90 ? 0 : 5 * show("quant:customer", "quant:feels+0.6")) })); set(cut, { d: `M${cutx} 868V${868 - 620 * go("quant:shorter")}`, o: go("quant:shorter", 0.1) });
+  set(C, { o: show("pop", "ml-0.3") }); const rad = track(0, ["bias:near", 1, 250], ["more:more", 1.6, 440]), pick = t > at("more:random"), np = Math.round(80 * line("more:random", 1.6)); let k = 0, q = 0;
+  crowd.forEach((c, i) => { const inn = pick ? rank[i] < np : c.h < rad; if (inn) { k++; q += c.red; } set(cd[i], { r: inn && t > at("bias:near") ? 21 : 16, "fill-opacity": t < at("bias:near") || inn ? 1 : 0.22 }); });
+  set(arc, { d: `M95 ${1005 - rad}A${rad} ${rad} 0 0 1 ${95 + rad} 1005`, o: show("bias:near+0.3", "more:random-0.2", 0.3) }); $("samp").textContent = k ? Math.round((100 * q) / k) + "%" : "–"; $("ns").textContent = k;
+  set(M, { o: show("ml", "quiz-0.4") }); set(Mb, { o: go("ml:model") }); set(Mc, { o: go("ml:skewed") });
+  set(Z, { o: go("quiz") }); for (const e of [za, zt]) set(e, { o: go("answer") }); for (const e of [zb, zu]) set(e, { o: go("answer:mean") });
+});
+</script>
+</body>
+</html>

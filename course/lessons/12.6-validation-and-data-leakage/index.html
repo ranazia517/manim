@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>12.6 Validation and data leakage</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="101.44" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="split-0.3">12.6</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="split-0.3">Validation and data leakage</div>
+    <div class="mid q" style="top: 300px;" data-in="split" data-out="split:learn-0.3">never test on what you trained on</div>
+    <div class="say" style="top: 330px;" data-in="split:learn" data-out="luck-0.3">learn from this</div>
+    <div class="say" style="top: 470px;" data-in="split:compare" data-out="luck-0.3"><span class='blue'>compare settings</span></div>
+    <div class="say" style="top: 610px;" data-in="split:lock" data-out="luck-0.3"><span class='red'>locked until the end</span></div>
+    <div class="mid q" style="top: 300px;" data-in="luck" data-out="fold-0.3">100 models that only guess</div>
+    <div class="mid q" style="top: 390px;" data-in="luck:best" data-out="fold-0.3">best score</div>
+    <div class="big" style="top: 460px;" data-in="luck:best" data-out="fold-0.3"><span class='red' id='bs'>0%</span></div>
+    <div class="say" style="top: 680px;" data-in="luck:luck" data-out="fold-0.3">its true level: 50%</div>
+    <div class="say" style="top: 330px;" data-in="fold" data-out="fold:train-0.3">little data? cut it in five</div>
+    <div class="say" style="top: 330px;" data-in="fold:train" data-out="mean-0.3">train on four, check on the <span class='red'>fifth</span></div>
+    <div class="mid q" style="top: 330px;" data-in="mean" data-out="leak-0.3">average score</div>
+    <div class="big" style="top: 400px;" data-in="mean" data-out="leak-0.3">0.80</div>
+    <div class="mid q" style="top: 620px;" data-in="mean:vary" data-out="leak-0.3">from 0.76 to 0.84</div>
+    <div class="say" style="top: 330px;" data-in="leak" data-out="one-0.3">leakage: the test slips into the training</div>
+    <div class="say" style="top: 330px;" data-in="one" data-out="twin-0.3">1. average first, split later</div>
+    <div class="mid q" style="top: 560px;" data-in="one:seen" data-out="twin-0.3">split first, then compute</div>
+    <div class="say" style="top: 330px;" data-in="twin" data-out="time-0.3">2. one patient, both sides</div>
+    <div class="mid q" style="top: 560px;" data-in="twin:remembers" data-out="time-0.3">keep each patient on one side</div>
+    <div class="say" style="top: 330px;" data-in="time" data-out="ml-0.3">3. Monday, from Tuesday</div>
+    <div class="mid q" style="top: 560px;" data-in="time:train" data-out="ml-0.3">train on the past, test on the future</div>
+    <div class="say" style="top: 330px;" data-in="ml" data-out="quiz-0.4">the test question was in the training text</div>
+    <div class="say" style="top: 620px;" data-in="ml:high" data-out="quiz-0.4">a high score means <span class='red'>little</span></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">1,000 examples</div>
+    <div class="say" style="top: 490px;" data-in="quiz+1.5" data-out="end-0.4">10 folds</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="say" style="top: 640px;" data-in="answer" data-out="end-0.4">test on 100</div>
+    <div class="say" style="top: 740px;" data-in="answer:trains" data-out="end-0.4">train on <span class='blue'>900</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Only trust a score on data the model never met</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 12.7 Measuring a model</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="99.94" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const INK = "#22252b", RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", RULE = "#d9d1c0", PAPER = "#f4efe4", BOX = [130, 75, 880, 860];
+const pen = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, p);
+const dash = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-dasharray": "4 16", "stroke-linecap": "round" }, p);
+const fill = (c, o, p = "art") => add("path", { fill: c, "fill-opacity": o }, p);
+const dot = (c, p = "art", r = 19) => add("circle", { r, fill: c }, p);
+const rect = (x, y, w, h, c, p = "art", o = 1, rx = 0) => add("rect", { x, y, width: Math.max(0, w), height: Math.max(0, h), fill: c, "fill-opacity": o, rx }, p);
+const txt = (x, y, s, cls = "", p = "art", a = "middle") => { const e = add("text", { x, y, "text-anchor": a, class: cls }, p); e.innerHTML = s; return e; };
+const poly = (a) => "M" + a.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L");
+const span = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+const under = (P, f, a, b, n = 120) => (b - a < 1e-6 ? "" : poly([[P.X(a), P.Y(0)], ...span(n + 1, (i) => { const x = a + ((b - a) * i) / n; return [P.X(x), P.Y(f(x))]; }), [P.X(b), P.Y(0)]]) + "Z");
+const ticks = (P, xs, ys, y0 = 0, x0 = 0, f = (v) => String(v).replace("-", "−")) => { for (const v of xs) txt(P.X(v), P.Y(y0) + 58, f(v), "sm q", P.g); for (const v of ys) txt(P.X(x0) - 18, P.Y(v) + 15, f(v), "sm q", P.g, "end"); };
+const sum = (a) => a.reduce((x, y) => x + y, 0), mean = (a) => sum(a) / a.length, median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+// Random numbers that are the same every time, uniform and bell shaped.
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let x = Math.imul(s ^ (s >>> 15), 1 | s); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+const bellof = (r) => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r());
+const normal = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const lgam = (z) => { if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgam(1 - z); z -= 1; let x = 0.99999999999980993; [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7].forEach((c, i) => { x += c / (z + i + 1); }); const t = z + 7.5; return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x); };
+const beta = (a, b) => (p) => (p <= 0 || p >= 1 ? 0 : Math.exp(lgam(a + b) - lgam(a) - lgam(b) + (a - 1) * Math.log(p) + (b - 1) * Math.log(1 - p)));
+const binom = (n, p, k) => Math.exp(lgam(n + 1) - lgam(k + 1) - lgam(n - k + 1) + k * Math.log(p) + (n - k) * Math.log(1 - p));
+// Least squares with n knobs, and a price lam on every knob but the first.
+const solve = (A, b) => { const n = b.length, M = A.map((r, i) => [...r, b[i]]); for (let i = 0; i < n; i++) { let p = i; for (let j = i; j < n; j++) if (Math.abs(M[j][i]) > Math.abs(M[p][i])) p = j; [M[i], M[p]] = [M[p], M[i]]; for (let j = i + 1; j < n; j++) { const f = M[j][i] / M[i][i]; for (let k = i; k <= n; k++) M[j][k] -= f * M[i][k]; } } const x = Array(n).fill(0); for (let i = n - 1; i >= 0; i--) x[i] = (M[i][n] - M[i].slice(i + 1, n).reduce((s, v, k) => s + v * x[i + 1 + k], 0)) / M[i][i]; return x; };
+const leg = (x, n) => { const p = [1, x]; for (let k = 1; k < n; k++) p.push(((2 * k + 1) * x * p[k] - k * p[k - 1]) / (k + 1)); return p.slice(0, n); };
+const pow = (x, n) => Array.from({ length: n }, (_, k) => x ** k);
+const fit = (xs, ys, n, lam = 0, base = leg) => { const B = xs.map((x) => base(x, n)), A = Array.from({length:n}, (_, i) => Array.from({length:n}, (_, j) => B.reduce((s, r) => s + r[i] * r[j], 0) + (i === j && i ? lam : 0))), w = solve(A, Array.from({length:n}, (_, i) => B.reduce((s, r, k) => s + r[i] * ys[k], 0))); const f = (x) => base(x, n).reduce((s, v, i) => s + v * w[i], 0); f.w = w; return f; };
+const cdf = (z) => { const u = 1 / (1 + 0.2316419 * Math.abs(z)), q = normal(z) * u * (0.31938153 + u * (-0.356563782 + u * (1.781477937 + u * (-1.821255978 + u * 1.330274429)))); return z > 0 ? 1 - q : q; };
+const seg = (x1, y1, x2, y2) => `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`;
+const mix = (a, b, u) => a + (b - a) * u;
+// A coin that shows H or T.
+const coin = (x, y, h, p = "art", r = 38) => { const g = add("g", {}, p); add("circle", { cx: x, cy: y, r, fill: h ? RED : BLUE }, g); const e = txt(x, y + r * 0.38, h ? "H" : "T", "on", g); e.style.fontSize = r * 1.15 + "px"; return g; };
+
+const box = (x, y, w, h, c, p, o = 0.12) => set(rect(x, y, w, h, c, p, o, 16), { stroke: c, "stroke-width": 7 });
+const G = add("g", {}); set(rect(270, 110, 580, 820, "#fbf8f1", G, 1, 12), { stroke: INK, "stroke-width": 6 }); txt(330, 200, "Exam", "bare", G, "start"); const qs = span(5, (i) => { set(pen(RULE, 12, G), { d: `M330 ${330 + i * 115}H${640 + (i % 3) * 30}` }); return set(pen(RED, 11, G), { d: `M745 ${325 + i * 115}l20 24l42 -56` }); }), full = txt(760, 205, "100%", "red bare", G);
+const D = add("g", {}), pr = rng(6), pt = span(100, (i) => [i % 10, Math.floor(i / 10)]), part = pt.map(([, y]) => (y < 6 ? 0 : y < 8 ? 1 : 2)), pd = pt.map(([x, y]) => set(dot(INK, D, 22), { cx: 0, cy: 0 })), frame = [["training", INK, 0], ["validation", BLUE, 1], ["test", RED, 2]].map(([s, c, k]) => { const y = [90, 590, 800][k], h = [450, 160, 160][k]; return [box(300, y, 660, h, c, D, 0.06), txt(284, y + h / 2 + 14, s, "sm " + ["", "blue", "red"][k], D, "end")]; });
+const lock = add("g", {}, D); set(rect(550, 806, 160, 148, PAPER, lock, 1, 12), {}); set(pen(INK, 12, lock), { d: "M602 868V846a28 28 0 0 1 56 0V868" }); rect(577, 866, 106, 74, INK, lock, 1, 8);
+const L_ = add("g", {}), lr = rng(4), sc = span(100, () => { let k = 0; for (let i = 0; i < 50; i++) k += lr() < 0.5; return k; }), hi = Math.max(...sc), lx = (k) => 560 + (k - 25) * 37, pile = {}; set(pen(INK, 5, L_), { d: "M105 860H1015" }); for (const v of [30, 50, 70]) txt(lx(v / 2), 925, v + "%", "sm q", L_); txt(560, 995, "score on 50 questions", "sm q", L_); const sd = sc.map((k) => { pile[k] = (pile[k] || 0) + 1; return [set(dot(INK, L_, 16), { cx: lx(k), cy: 876 - 35 * pile[k] }), k]; }), ring = set(add("circle", { fill: "none", stroke: RED, "stroke-width": 8, r: 32 }, L_), { cx: lx(hi), cy: 841 }), bi = sc.indexOf(hi); $("bs").textContent = hi * 2 + "%";
+const F = add("g", {}), cells = span(5, (i) => span(5, (j) => rect(120 + j * 142, 170 + i * 140, 128, 104, "#8b8678", F, 1, 8))), scs = [0.81, 0.78, 0.84, 0.81, 0.76], fs = scs.map((v, i) => txt(920, 240 + i * 140, v.toFixed(2), "red", F)), fh = txt(920, 130, "score", "sm q", F); txt(475, 130, "the data, cut in five", "sm q", F); const fv = [0, 1, 2, 3, 4].map((i) => txt(184 + i * 142, 235 + i * 140, "test", "on", F));
+const A = add("g", {}); const ab = [box(110, 260, 400, 560, INK, A, 0.05), box(610, 260, 400, 560, RED, A, 0.08)]; const al = [txt(310, 220, "training", "", A), txt(810, 220, "test", "red", A)];
+const lk = add("g", {}, A), drops = span(6, (i) => dot(RED, lk, 20)), O = add("g", {}, A), or = rng(13), od = span(24, (i) => { const te = i % 3 === 0; return [set(dot(te ? RED : INK, O, 17), { cx: te ? 650 + 320 * or() : 150 + 320 * or() }), te, 300 + 480 * or()]; }), avg = pen(GOLD, 11, O), at_ = txt(560, 900, "one average, from both sides", "shade", O);
+const person = (x, y, c, p) => { const g = add("g", {}, p); add("circle", { cx: x, cy: y, r: 38, fill: c }, g); add("path", { d: `M${x - 62} ${y + 130}V${y + 100}a62 50 0 0 1 124 0v30Z`, fill: c }, g); return g; }, W = add("g", {}, A), who = [[220, 330, INK], [400, 330, BLUE], [220, 580, "#8b8678"], [400, 580, GOLD], [720, 330, "#5c5a55"], [900, 330, GOLD], [810, 580, RED]].map(([x, y, c]) => person(x, y, c, W)), tie = dash(GOLD, 9, W); set(tie, { d: "M470 640C600 640 700 560 850 450" });
+const Y = add("g", {}), dn = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], db = dn.map((s, i) => [set(rect(105 + i * 132, 420, 118, 150, INK, Y, 0.08, 10), { stroke: INK, "stroke-width": 5 }), txt(164 + i * 132, 515, s, "sm bare", Y)]), bad = add("path", { fill: RED, d: "" }, Y), bc = pen(RED, 11, Y), bx = txt(230, 290, "not allowed", "red", Y), tl = txt(370, 680, "train", "blue", Y), tr = txt(890, 680, "test", "red", Y), ta = add("path", { fill: INK, d: arrow(110, 790, 1010, 790, 12) }, Y), tt = txt(560, 870, "time", "sm q", Y);
+const M = add("g", {}); box(110, 110, 900, 560, INK, M, 0.04); txt(140, 175, "training text", "sm q", M, "start"); const mr = rng(3), hid = rect(150, 414, 720, 62, RED, M, 0.9, 8); for (let i = 0; i < 7; i++) if (i !== 3) set(pen(RULE, 24, M), { d: `M165 ${235 + i * 70}H${780 + 180 * mr()}` }); const ht = txt(170, 461, "What is 17 times 24?", "bare", M, "start"), tq = add("g", {}, M); box(110, 770, 900, 170, RED, tq, 0.08); txt(140, 828, "test", "sm red", tq, "start"); txt(170, 900, "What is 17 times 24?", "", tq, "start"); const jn = add("path", { d: arrow(560, 500, 560, 755, 14), fill: RED }, M);
+const Z = add("g", {}), zb = span(10, (i) => [rect(120 + (i % 5) * 180, 330 + Math.floor(i / 5) * 210, 160, 180, INK, Z, 1, 10), txt(200 + (i % 5) * 180, 438 + Math.floor(i / 5) * 210, "100", "on", Z)]);
+lesson((t) => {
+  set(G, { o: show(0.1, "split-0.3") }); qs.forEach((e, i) => set(e, { o: go(at("exam:full") - 0.6 + i * 0.12, 0.2) })); set(full, { o: go("exam:full+0.3") });
+  set(D, { o: show("split", "luck-0.3") }); const sp = go("split:split", 1.6); pd.forEach((e, i) => { const [x, y] = pt[i], k = part[i], ex = 337 + x * 65, ey = [125 + y * 76, 633 + (y - 6) * 74, 843 + (y - 8) * 74][k]; set(e, { cx: mix(200 + x * 80, ex, sp), cy: mix(180 + y * 80, ey, sp), fill: t > at(["split:learn", "split:compare", "split:lock"][k]) ? [INK, BLUE, RED][k] : "#8b8678" }); }); frame.forEach(([a, b]) => { set(a, { o: sp }); set(b, { o: sp }); }); set(lock, { o: go("split:lock") });
+  set(L_, { o: show("luck", "fold-0.3") }); sd.forEach(([e, k], i) => set(e, { o: go(at("luck:hundred") + i * 0.02, 0.2), fill: i === bi && t > at("luck:best") ? RED : INK })); set(ring, { o: go("luck:best") });
+  set(F, { o: show("fold", "leak-0.3") }); const turn = [at("fold:train"), ...[0, 1, 2, 3].map((k) => at("fold:rotate") + k * 0.75)]; cells.forEach((r, i) => r.forEach((e, j) => { const on = go(turn[i], 0.4); set(e, { fill: i === j ? RED : "#5d83ae", o: 0.12 + 0.88 * on * (i || j < 0 || 1) }); })); fv.forEach((e, i) => set(e, { o: go(turn[i], 0.4) })); fs.forEach((e, i) => set(e, { o: go(turn[i] + 0.4, 0.3) })); set(fh, { o: go(turn[0]) });
+  set(A, { o: show("leak", "time-0.3") }); set(lk, { o: show("leak:something", "one-0.3") }); drops.forEach((e, i) => { const u = clamp((t - at("leak:slips") - i * 0.18) / 1.2); set(e, { cx: mix(700 + (i % 3) * 110, 230 + (i % 3) * 80, u), cy: 420 + Math.floor(i / 3) * 190 - 120 * Math.sin(Math.PI * u) }); });
+  set(O, { o: show("one", "twin-0.3") }); od.forEach(([e, , y]) => set(e, { cy: y })); set(avg, { d: `M130 540H${130 + 860 * go("one:average", 1.4)}` , o: go("one:average", 0.1) }); set(at_, { o: go("one:average") }); 
+  set(W, { o: show("twin", "time-0.3") }); who.forEach((e, i) => set(e, { o: i === 3 || i === 5 ? 1 : 1 - 0.7 * go("twin:same") })); set(tie, { o: go("twin:both") });
+  set(Y, { o: show("time", "ml-0.3") }); const g = go("time:train"); set(bc, { d: "M296 405C296 310 164 310 164 385", o: go("time:monday") * (1 - g) }); set(bad, { d: "M164 412l-26 -44h52Z", o: go("time:monday") * (1 - g) }); set(bx, { o: go("time:monday") * (1 - g) }); db.forEach(([e], i) => set(e, { fill: i < 5 ? BLUE : RED, "fill-opacity": 0.08 + 0.4 * (i < 5 ? g : go("time:test")) })); for (const e of [tl, ta, tt]) set(e, { o: g }); set(tr, { o: go("time:test") });
+  set(M, { o: show("ml", "quiz-0.4") }); set(tq, { o: go("ml:questions") }); set(hid, { "fill-opacity": 0.35 * go("ml:somewhere") }); set(ht, { o: go("ml:somewhere") }); set(jn, { d: arrow(560, 500, 560, 500 + 255 * go("ml:training"), 14), o: go("ml:training", 0.1) });
+  set(Z, { o: go("quiz") }); zb.forEach(([e], i) => set(e, { fill: t < at("answer") ? INK : i === 9 ? RED : BLUE }));
+});
+</script>
+</body>
+</html>
