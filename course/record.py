@@ -9,6 +9,7 @@ where the files are: {"video": url, "thumbnail": url, "captions": url,
 video in Drive is a smaller copy}.
 """
 import json
+import os
 import subprocess
 import sys
 from datetime import date
@@ -39,7 +40,9 @@ def head(ws, row, names):
 
 
 def main(made, out):
-    plan = json.loads((Path(__file__).parent / "plan.json").read_text())
+    home = Path(os.environ.get("COURSE", Path(__file__).parent))
+    plan = json.loads((home / "plan.json").read_text())
+    name = json.loads((home / "course.json").read_text())["name"] if (home / "course.json").exists() else "Visual math for machine learning"
     done = {p.parent.name.split("-")[0]: p.parent for p in Path(made).glob("*/links.json")}
     wb = Workbook()
     top, ws = wb.active, wb.create_sheet("Lessons")
@@ -72,7 +75,7 @@ def main(made, out):
     ws.freeze_panes, ws.auto_filter.ref = "D2", f"A1:{get_column_letter(len(COLS))}{last}"
     ws.conditional_formatting.add(f"D2:D{last}", FormulaRule(formula=['$D2="Made"'], fill=PatternFill("solid", bgColor="CFE8D5")))
 
-    top["A1"], top["A1"].font = "Visual math for machine learning: video record", Font(name=FONT, bold=True, size=14)
+    top["A1"], top["A1"].font = f"{name}: video record", Font(name=FONT, bold=True, size=14)
     top["A2"], top["A2"].font = f"Updated {date.today():%d %B %Y}. The Lessons sheet has every lesson, with links to its files.", Font(name=FONT, color="5C5A55")
     head(top, 4, ["Stage", "Module", "Lessons", "Made", "Still to make", "Done"])
     modules = list(dict.fromkeys((p["stage"], p["module"]) for p in plan))

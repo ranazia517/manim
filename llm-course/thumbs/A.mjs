@@ -1,0 +1,9 @@
+// Thumbnails of module A. Picture area: x 640 to 1240, y 40 to 680.
+import { bot, tile } from "./kit.mjs";
+export default ({ RED, BLUE, GOLD, INK, arrow, text, cat, man }) => ({
+  "A1-what-is-an-llm": ["Who wrote<br>this?", `<rect x="690" y="70" width="520" height="150" rx="40" fill="${BLUE}"/><path d="M1080 215L1160 280L1165 215Z" fill="${BLUE}"/>` + text(950, 170, "Why is the sky blue?", "#f4efe4", 58) + bot(950, 480, 1.7)],
+  "A2-guess-the-next-word": ["Guess the<br>next word", tile(700, 100, 230, 110, "The cat", INK) + tile(945, 100, 290, 110, "sat on the", INK) + `<rect x="820" y="260" width="260" height="170" rx="26" fill="${GOLD}"/>` + text(950, 390, "?", INK, 150) + tile(690, 490, 160, 100, "mat", BLUE) + tile(870, 490, 160, 100, "bed", BLUE) + tile(1050, 490, 170, 100, "edge", RED)],
+  "A3-what-can-it-do": ["1 lost cat<br>6 jobs", `<rect x="720" y="50" width="470" height="620" rx="16" fill="#fffdf7" stroke="${INK}" stroke-width="10"/>` + text(955, 180, "LOST", RED, 130) + cat(955, 390, 1.5, "#d9822b") + text(955, 610, "Biscuit", INK, 90)],
+  "A4-what-can-it-not-do": ["5 things<br>it can’t do", bot(950, 420, 1.8, "sad") + text(950, 130, "40 km to the Moon?", RED, 62)],
+  "A5-model-chatbot-app": ["GPT or<br>ChatGPT?", `<g transform="translate(960 610) scale(.85)"><path d="M-310 -52V-130Q-302 -172 -230 -182L-150 -188L-82 -292Q-72 -306 -46 -306H118Q146 -306 160 -290L226 -188L280 -178Q310 -170 310 -130V-52Z" fill="${BLUE}"/><path d="M-112 -190L-58 -280H34V-190ZM54 -190V-280H112Q124 -280 132 -270L184 -190Z" fill="#fffdf7"/><circle cx="-182" cy="-56" r="58" fill="${INK}"/><circle cx="190" cy="-56" r="58" fill="${INK}"/><circle cx="-182" cy="-56" r="24" fill="#e6ddca"/><circle cx="190" cy="-56" r="24" fill="#e6ddca"/><rect x="-300" y="-172" width="150" height="82" rx="12" fill="${GOLD}" stroke="${INK}" stroke-width="7"/></g>` + text(769, 517, "GPT", INK, 48) + text(975, 515, "ChatGPT", "#fffdf7", 62)],
+});

@@ -1,10 +1,13 @@
 """Writes a lesson's script.json and index.html. Used by the files in modules/."""
 import json
+import os
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).parent / "lessons"
-PLAN = [f'{p["lesson"]} {p["title"]}' for p in json.loads((Path(__file__).parent / "plan.json").read_text())]
+# COURSE is the folder of the course to build: this one unless it is set.
+HOME = Path(os.environ.get("COURSE", Path(__file__).parent)).resolve()
+ROOT = HOME / "lessons"
+PLAN = [f'{p["lesson"]} {p["title"]}' for p in json.loads((HOME / "plan.json").read_text())]
 
 # Books that many lessons refer to.
 MML = "Deisenroth, Faisal and Ong, Mathematics for Machine Learning (free PDF): https://mml-book.github.io/"
@@ -51,9 +54,9 @@ def script(slug, title, yt, about, learn, refs, lines, tags=()):
     page = here / "index.html"
     if not page.exists():
         page.write_text('<div id="root" data-duration="1"></div><audio data-duration="1">')
-    sample = ROOT / "2.4-dot-product"
+    sample = Path(__file__).parent / "lessons/2.4-dot-product"
     (here / "hyperframes.json").write_text((sample / "hyperframes.json").read_text())
-    (here / "package.json").write_text((sample / "package.json").read_text().replace("2-4-dot-product", slug.replace(".", "-")))
+    (here / "package.json").write_text((sample / "package.json").read_text().replace("2-4-dot-product", slug.replace(".", "-").lower()))
     (here / "meta.json").write_text(json.dumps({"id": "lesson-" + slug.replace(".", "-"), "name": o["title"]}) + "\n")
 
 

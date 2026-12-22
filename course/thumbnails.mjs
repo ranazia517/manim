@@ -1,11 +1,11 @@
 // Draws a lesson's YouTube thumbnail, 1280 x 720, from the words and picture below.
 // Usage: node course/thumbnails.mjs 2.4-dot-product [more lessons]
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 const { chromium } = createRequire(import.meta.url)("playwright");
-const here = dirname(fileURLToPath(import.meta.url));
+const here = dirname(fileURLToPath(import.meta.url)), home = resolve(process.env.COURSE || here);
 const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b";
 
 const arrow = (x1, y1, x2, y2, col, w = 26) => {
@@ -310,6 +310,16 @@ const thumbs = {
   "27.8-what-is-still-unknown": ["Nobody<br>knows<br>why", `<path d="M690 200Q760 70 900 110Q1030 40 1130 120Q1260 190 1215 330Q1270 480 1150 580Q1010 690 880 620Q740 640 700 500Q640 350 690 200Z" fill="#e8dcc0" stroke="${INK}" stroke-width="16"/><path d="M880 120Q930 260 850 360Q800 470 870 615" fill="none" stroke="${BLUE}" stroke-width="16"/><ellipse cx="1050" cy="350" rx="135" ry="155" fill="#fdfbf6" stroke="#8b8678" stroke-width="10" stroke-dasharray="26 20"/>` + text(1050, 430, "?", RED, 240)],
 };
 
+// Another course keeps its thumbnails in thumbs/, one file per module.
+let label = "ML math";
+if (process.env.COURSE) {
+  label = JSON.parse(readFileSync(join(home, "course.json"))).label;
+  for (const slug of process.argv.slice(2)) {
+    const file = join(home, "thumbs", `${slug[0]}.mjs`);
+    if (existsSync(file)) Object.assign(thumbs, (await import(file)).default({ RED, BLUE, GOLD, INK, arrow, text, grid, curve, tiles, man, star, cat }));
+  }
+}
+
 const browser = await chromium.launch();
 const tab = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 for (const slug of process.argv.slice(2)) {
@@ -319,12 +329,12 @@ for (const slug of process.argv.slice(2)) {
     body { margin: 0; background: #f4efe4; color: ${INK}; font-family: "EB Garamond"; font-weight: 600; font-variant-numeric: lining-nums; }
     svg { position: absolute; inset: 0; } p { position: absolute; margin: 0; left: 60px; }
   </style><svg width="1280" height="720" font-family="EB Garamond" font-weight="600" text-anchor="middle">${art}</svg>
-  <p style="top:60px;font-size:54px;color:#5c5a55">ML math ${number}</p>
+  <p style="top:60px;font-size:54px;color:#5c5a55">${label} ${number}</p>
   <p style="top:190px;font-size:136px;line-height:1">${words}</p>`, { waitUntil: "networkidle" });
   await tab.evaluate(() => document.fonts.ready);
   const ok = await tab.evaluate(() => document.fonts.check('600 40px "EB Garamond"') && [...document.fonts].some((f) => f.status === "loaded"));
   if (!ok) throw new Error("The font did not load");
-  await tab.screenshot({ path: join(here, "lessons", slug, "thumbnail.png") });
+  await tab.screenshot({ path: join(home, "lessons", slug, "thumbnail.png") });
   console.log(slug);
 }
 await browser.close();
