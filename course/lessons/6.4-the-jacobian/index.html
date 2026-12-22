@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>6.4 The Jacobian</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="89.25" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="warp:first-0.3">6.4</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="warp:first-0.3">The Jacobian</div>
+    <div class="eq" style="top: 330px;" data-in="warp:first-0.2" data-out="zoom-0.3">(<i>x</i>, <i>y</i>) →</div>
+    <div class="eq" style="top: 440px;" data-in="warp:first" data-out="zoom-0.3">(<span class='red'><i>x</i><sup>2</sup></span>, <span class='blue'><i>x</i> + <i>y</i></span>)</div>
+    <div class="say" style="top: 610px;" data-in="bent:single" data-out="zoom-0.3">no single matrix</div>
+    <div class="say" style="top: 330px;" data-in="zoom:zoom" data-out="cols-0.3">zoom in</div>
+    <div class="say" style="top: 440px;" data-in="para:parallelogram" data-out="cols-0.3">a parallelogram, like a matrix makes</div>
+    <div class="eq" style="top: 330px; font-size:110px" data-in="cols:nudge" data-out="entries-0.3"><i>J</i> = <span style='display:inline-grid;grid-template-columns:repeat(2,auto);column-gap:36px;row-gap:10px;vertical-align:middle;text-align:center;line-height:1.1;border:solid;border-width:0 6px;border-radius:22px;padding:0 22px'><span><span class='red'><span id='j1'>2</span></span></span><span><span class='blue'><span id='j3'>0</span></span></span><span><span class='red'><span id='j2'>1</span></span></span><span><span class='blue'><span id='j4'>1</span></span></span></span></div>
+    <div class="mid" style="top: 610px;" data-in="cols:small" data-out="entries-0.3"><span class='red'>nudge <i>x</i></span>: first column</div>
+    <div class="mid" style="top: 700px;" data-in="cols:small#2" data-out="entries-0.3"><span class='blue'>nudge <i>y</i></span>: second column</div>
+    <div class="eq" style="top: 290px; font-size:72px" data-in="entries" data-out="use-0.3"><i>J</i> = <span style='display:inline-grid;grid-template-columns:repeat(2,auto);column-gap:36px;row-gap:10px;vertical-align:middle;text-align:center;line-height:1.1;border:solid;border-width:0 6px;border-radius:22px;padding:0 22px'><span><span class='red'><span class='op'><span style='border-bottom:5px solid;padding:0 14px'>∂<i>u</i></span><span>∂<i>x</i></span></span></span></span><span><span class='blue'><span class='op'><span style='border-bottom:5px solid;padding:0 14px'>∂<i>u</i></span><span>∂<i>y</i></span></span></span></span><span><span class='red'><span class='op'><span style='border-bottom:5px solid;padding:0 14px'>∂<i>v</i></span><span>∂<i>x</i></span></span></span></span><span><span class='blue'><span class='op'><span style='border-bottom:5px solid;padding:0 14px'>∂<i>v</i></span><span>∂<i>y</i></span></span></span></span></span></div>
+    <div class="mid" style="top: 660px;" data-in="entries:rows" data-out="use-0.3">rows: outputs <i>u</i>, <i>v</i></div>
+    <div class="mid" style="top: 740px;" data-in="entries:columns" data-out="use-0.3">columns: inputs <i>x</i>, <i>y</i></div>
+    <div class="eq" style="top: 320px; font-size:74px;white-space:nowrap" data-in="use:multiply" data-out="ml-0.3"><span style='display:inline-grid;grid-template-columns:repeat(2,auto);column-gap:36px;row-gap:10px;vertical-align:middle;text-align:center;line-height:1.1;border:solid;border-width:0 6px;border-radius:22px;padding:0 22px'><span><span class='red'>2</span></span><span><span class='blue'>0</span></span><span><span class='red'>1</span></span><span><span class='blue'>1</span></span></span> <span style='display:inline-grid;grid-template-columns:repeat(1,auto);column-gap:36px;row-gap:10px;vertical-align:middle;text-align:center;line-height:1.1;border:solid;border-width:0 6px;border-radius:22px;padding:0 22px'><span>0.1</span><span>0.1</span></span> = <span style='display:inline-grid;grid-template-columns:repeat(1,auto);column-gap:36px;row-gap:10px;vertical-align:middle;text-align:center;line-height:1.1;border:solid;border-width:0 6px;border-radius:22px;padding:0 22px'><span><span class='shade'>0.2</span></span><span><span class='shade'>0.2</span></span></span></div>
+    <div class="mid" style="top: 560px;" data-in="use:very" data-out="ml-0.3">the true change: (0.21, 0.2)</div>
+    <div class="say" style="top: 330px;" data-in="ml:layer" data-out="quiz-0.4">one Jacobian for each layer</div>
+    <div class="eq" style="top: 560px;" data-in="ml:chains" data-out="quiz-0.4"><i>J</i><sub>3</sub> <i>J</i><sub>2</sub> <i>J</i><sub>1</sub></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">3 inputs, 2 outputs</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="big" style="top: 620px;" data-in="answer" data-out="end-0.4">2 × 3</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Up close, every smooth function is a matrix</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 6.5 The multivariable chain rule and computation graphs</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="87.75" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", SOFT = "#d9d1c0";
+const blend = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const surface = ({ f, r: [x0, x1, y0, y1], z: [lo, hi], n = 30, k = 1, cx = 560, cy = 560, parent = "art", sea = null, low = [246, 236, 212], high = [226, 164, 19] }) => {
+  const g = add("g", {}, parent), S = { g, f, a: -35, p: 35, s: 150 }, xm = (x0 + x1) / 2, ym = (y0 + y1) / 2, zm = (lo + hi) / 2, quads = [];
+  const px = (i) => x0 + ((x1 - x0) * i) / n, py = (j) => y0 + ((y1 - y0) * j) / n;
+  for (let j = n - 1; j >= 0; j--) for (let i = 0; i < n; i++) quads.push([i, j, add("path", { stroke: INK, "stroke-opacity": 0.16, "stroke-width": 1.5, "stroke-linejoin": "round" }, g)]);
+  const paint = () => quads.forEach(([i, j, e]) => {
+    const h = [S.f(px(i), py(j)), S.f(px(i + 1), py(j)), S.f(px(i + 1), py(j + 1)), S.f(px(i), py(j + 1))], z = (h[0] + h[1] + h[2] + h[3]) / 4;
+    const dx = ((h[1] + h[2] - h[0] - h[3]) / 2 / (px(1) - px(0))) * k, dy = ((h[2] + h[3] - h[0] - h[1]) / 2 / (py(1) - py(0))) * k, lit = (0.55 * dx - 0.35 * dy + 0.76) / Math.hypot(dx, dy, 1);
+    const c = blend(sea === null ? low : [203, 217, 226], blend(low, high, clamp((z - lo) / (hi - lo))), sea === null ? 1 : clamp((z - sea) / 0.09 + 0.5));
+    e.setAttribute("fill", `rgb(${c.map((v) => Math.round(v * clamp(0.84 + 0.2 * lit))).join()})`);
+  });
+  S.pt = (x, y, z = S.f(x, y)) => {
+    const c = Math.cos(S.a * R), s = Math.sin(S.a * R), X = (x - xm) * c - (y - ym) * s, Y = (x - xm) * s + (y - ym) * c;
+    return [cx + S.s * X, cy - S.s * (Y * Math.sin(S.p * R) + (z - zm) * k * Math.cos(S.p * R))];
+  };
+  // Can this point be seen, or does the surface stand in front of it?
+  S.seen = (x, y, z = S.f(x, y)) => {
+    const c = Math.cos(S.p * R), dx = -c * Math.sin(S.a * R), dy = -c * Math.cos(S.a * R), dz = Math.sin(S.p * R) / k, e = (hi - lo) * 0.012;
+    for (let t = 0.04; t < 9; t += 0.06) {
+      const X = x + t * dx, Y = y + t * dy, Z = z + t * dz;
+      if (Z > hi || X < x0 || X > x1 || Y < y0 || Y > y1) return true;
+      if (S.f(X, Y) > Z + e) return false;
+    }
+    return true;
+  };
+  const xy = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  S.path = (pts, all) => { let d = "", pen = false; for (const p of pts) { if (!all && !S.seen(...p)) { pen = false; continue; } d += (pen ? "L" : "M") + xy(S.pt(...p)); pen = true; } return d; };
+  S.curve = (fn, a, b, m = 80, all) => S.path(Array.from({ length: m + 1 }, (_, i) => fn(a + ((b - a) * i) / m)), all);
+  S.level = (v, m = 60) => contour(S.f, [x0, x1, y0, y1], v, m).filter(([p]) => S.seen(p[0], p[1], v)).map(([p, q]) => "M" + xy(S.pt(p[0], p[1], v)) + "L" + xy(S.pt(q[0], q[1], v))).join("");
+  let last = "", painted = null;
+  S.view = (o, view = {}, version = 0) => {
+    Object.assign(S, view); g.style.opacity = o;
+    if (o === 0) return;
+    if (painted !== version) { painted = version; paint(); }
+    const key = [S.a, S.p, S.s, version].join();
+    if (key === last) return; last = key;
+    const grid = Array.from({ length: n + 1 }, (_, j) => Array.from({ length: n + 1 }, (_, i) => xy(S.pt(px(i), py(j)))));
+    quads.forEach(([i, j, e]) => e.setAttribute("d", `M${grid[j][i]}L${grid[j][i + 1]}L${grid[j + 1][i + 1]}L${grid[j + 1][i]}Z`));
+  };
+  // Arrows and names for the two inputs, along the front edges.
+  S.axes = (nx, ny, base = lo) => {
+    const G = add("g", {}, parent), m = (x1 - x0) * 0.07, it = nx.length === 1 ? { "font-style": "italic" } : {}, e = [0, 1].map(() => add("path", { fill: INK }, G)), t = [nx, ny].map((s) => add("text", { "text-anchor": "middle", class: "q", text: s, ...it }, G));
+    return (o) => {
+      G.style.opacity = o; if (!o) return;
+      const at3 = (x, y) => S.pt(x, y, base), A = at3(x0, y0 - m), B = at3(x1, y0 - m), C = at3(x1 + m, y0), D = at3(x1 + m, y1);
+      set(e[0], { d: arrow(...A, ...B, 5) }); set(e[1], { d: arrow(...C, ...D, 5) });
+      set(t[0], { x: (A[0] + B[0]) / 2 - (nx.length > 1 ? 70 : 40), y: (A[1] + B[1]) / 2 + 62 }); set(t[1], { x: (C[0] + D[0]) / 2 + (ny.length > 1 ? 96 : 62), y: (C[1] + D[1]) / 2 + 46 });
+    };
+  };
+  return S;
+};
+// Short pieces of the line where f equals v.
+const contour = (f, [x0, x1, y0, y1], v, n = 60) => {
+  const out = [], hx = (x1 - x0) / n, hy = (y1 - y0) / n, F = Array.from({ length: n + 1 }, (_, j) => Array.from({ length: n + 1 }, (_, i) => f(x0 + i * hx, y0 + j * hy) - v || 1e-9));
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], hit = [];
+    for (let q = 0; q < 4; q++) { const [a, b] = c[q], [d, e] = c[(q + 1) % 4], u = F[b][a], w = F[e][d]; if (u > 0 !== w > 0) { const t = u / (u - w); hit.push([x0 + (a + (d - a) * t) * hx, y0 + (b + (e - b) * t) * hy]); } }
+    for (let q = 0; q + 1 < hit.length; q += 2) out.push([hit[q], hit[q + 1]]);
+  }
+  return out;
+};
+const lines = (P, segs) => segs.map(([p, q]) => `M${P.X(p[0]).toFixed(1)} ${P.Y(p[1]).toFixed(1)}L${P.X(q[0]).toFixed(1)} ${P.Y(q[1]).toFixed(1)}`).join("");
+const pen = (col, w, parent = "art", more = {}) => add("path", { fill: "none", stroke: col, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, parent);
+const shape = (col, parent = "art") => add("path", { fill: col }, parent);
+const word = (x, y, text, cls = "", parent = "art", anchor = "middle") => add("text", { x, y, "text-anchor": anchor, class: cls, text }, parent);
+
+const F = (x, y) => [x * x, x + y];
+add("rect", { x: 95, y: 75, width: 930, height: 930 }, add("clipPath", { id: "win" }));
+const G = add("g", {}), C = add("g", { "clip-path": "url(#win)" }, G), sq = add("path", { fill: GOLD, "fill-opacity": 0.45, stroke: "none" }, C);
+const ink = pen(SOFT, 3, C), hor = pen(RED, 6, C), ver = pen(BLUE, 6, C), hor2 = pen(RED, 4, C), ver2 = pen(BLUE, 4, C), rim = pen("#805600", 7, C);
+add("rect", { x: 95, y: 75, width: 930, height: 930, fill: "none", stroke: SOFT, "stroke-width": 4 }, G);
+const ax = shape(RED, G), ay = shape(BLUE, G), p0 = add("circle", { r: 17, fill: INK }, G), la = word(0, 0, "(2, 1)", "lg red", G), lb = word(0, 0, "(0, 1)", "lg blue", G);
+// Layers of a network, each with its Jacobian.
+const N = add("g", {}); [1, 2, 3].forEach((k) => { const x = 270 + (k - 1) * 290; add("rect", { x: x - 95, y: 430, width: 190, height: 220, rx: 16, fill: INK }, N); add("text", { x, y: 570, "text-anchor": "middle", class: "lg on", text: "layer" }, N).style.fontSize = "60px"; add("path", { d: arrow(x - 195 + (k === 1 ? 20 : 0), 540, x - 102, 540, 9), fill: INK }, N); });
+add("path", { d: arrow(945, 540, 1030, 540, 9), fill: INK }, N);
+const js = [1, 2, 3].map((k) => word(270 + (k - 1) * 290, 760, `J${"₁₂₃"[k - 1]}`, "lg red", N)); js.forEach((e) => e.setAttribute("font-style", "italic"));
+const M = add("g", {}); add("rect", { x: 410, y: 130, width: 300, height: 260, rx: 16, fill: INK }, M);
+for (const i of [0, 1, 2]) add("path", { d: arrow(230, 180 + i * 80, 398, 180 + i * 80, 12), fill: BLUE }, M); for (const i of [0, 1]) add("path", { d: arrow(722, 210 + i * 100, 890, 210 + i * 100, 12), fill: RED }, M);
+const cells = [0, 1].flatMap((r) => [0, 1, 2].map((c) => [r, c, add("rect", { x: 335 + c * 155, y: 560 + r * 155, width: 140, height: 140, rx: 10, fill: GOLD }, M)]));
+const rl = [0, 1].map((r) => add("path", { d: arrow(810, 630 + r * 155, 930, 630 + r * 155, 12), fill: RED }, M)), cl = [0, 1, 2].map((c) => add("path", { d: arrow(405 + c * 155, 450, 405 + c * 155, 548, 12), fill: BLUE }, M));
+lesson((t) => {
+  const s = go("warp:watch-0.3", 2.6), z = go("zoom:zoom-0.3", 3.2), o = 1 - go("ml-0.4", 0.4);
+  // From the whole plane down to a window 0.2 wide around the image of (1, 1).
+  const h = 2.25 * (0.1 / 2.25) ** z, w = (h - 0.1) / 2.15, cx = 1.05 + 0.95 * w, cy = 2.05 - 0.05 * w;
+  const at2 = (x, y) => { const [u, v] = F(x, y); return [560 + (465 * (x + (u - x) * s - cx)) / h, 540 - (465 * (y + (v - y) * s - cy)) / h]; };
+  const draw = (fn, a, b, n = 24) => { let d = ""; for (let i = 0; i <= n; i++) { const q = fn(a + ((b - a) * i) / n); d += `${i ? "L" : "M"}${clampBig(q[0])} ${clampBig(q[1])}`; } return d; };
+  set(G, { o });
+  if (o) {
+    const near = z > 0.98, k = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    let gx = ""; const st = z > 0.5 ? 0 : 1; if (st) for (let v = 0; v <= 4; v++) { const X = 560 + (465 * (v - cx)) / h, Y = 540 - (465 * (v - cy)) / h; gx += `M${X} 75V1005M95 ${Y}H1025`; } set(ink, { d: gx, o: 1 - clamp(z * 4) });
+    const wide = near ? 0 : 1; set(hor, { d: wide ? k.map((i) => draw((x) => at2(x, i / 4), 0, 2)).join("") : "", o: 1 - clamp(z * 3 - 1.6) }); set(ver, { d: wide ? k.map((i) => draw((y) => at2(i / 4, y), 0, 2)).join("") : "", o: 1 - clamp(z * 3 - 1.6) });
+    const f = clamp(z * 3 - 1.2), m = Array.from({ length: 11 }, (_, i) => 0.75 + i * 0.05); set(hor2, { d: f ? m.map((v) => draw((x) => at2(x, v), 0.75, 1.25)).join("") : "", o: f }); set(ver2, { d: f ? m.map((v) => draw((y) => at2(v, y), 0.75, 1.25)).join("") : "", o: f });
+    const e = 0.05, side = draw((x) => at2(x, 1), 1, 1 + e, 8) + draw((y) => at2(1 + e, y), 1, 1 + e, 8).replace("M", "L") + draw((x) => at2(x, 1 + e), 1 + e, 1, 8).replace("M", "L") + "Z", on = go("zoom:follow", 0.4);
+    set(sq, { d: side, o: on }); set(rim, { d: side, o: on });
+  }
+  const a = at2(1, 1), i = go("cols:small", 0.8), j = go("cols:small#2", 0.8), u = 465;
+  set(p0, { cx: a[0], cy: a[1], o: go("zoom:point") }); set(ax, { d: arrow(...a, a[0] + u * i, a[1] - (u / 2) * i, 18), o }); set(ay, { d: arrow(...a, a[0], a[1] - (u / 2) * j, 18), o });
+  set(la, { x: a[0] + 330, y: a[1] - 50, o: o * go("cols:two") }); set(lb, { x: a[0] - 115, y: a[1] - 100, o: o * go("cols:zero") });
+  $("j1").style.opacity = go("cols:two"); $("j2").style.opacity = go("cols:one"); $("j3").style.opacity = go("cols:zero"); $("j4").style.opacity = go("cols:one#2");
+  set(N, { o: show("ml", "quiz-0.4") }); js.forEach((e, k) => set(e, { o: go(`ml:jacobian+${0.2 * k}`) }));
+  set(M, { o: go("quiz", 0.4) }); cells.forEach(([r, c, e]) => set(e, { o: go(`answer+${0.15 * (r * 3 + c)}`, 0.3) })); rl.forEach((e) => set(e, { o: go("answer:two") })); cl.forEach((e) => set(e, { o: go("answer:three") }));
+});
+function clampBig(v) { return Math.max(-4000, Math.min(6000, v)).toFixed(1); }
+</script>
+</body>
+</html>
