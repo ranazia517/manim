@@ -7,10 +7,10 @@ import { spawn, execFileSync } from "node:child_process";
 import { once } from "node:events";
 import { cpus, tmpdir } from "node:os";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 const { chromium } = createRequire(import.meta.url)("playwright");
-const here = dirname(fileURLToPath(import.meta.url)), FPS = 30, parts = Number(process.env.PARTS || cpus().length);
+const here = resolve(process.env.COURSE || dirname(fileURLToPath(import.meta.url))), FPS = 30, parts = Number(process.env.PARTS || cpus().length);
 const FONTS = "https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono&display=block";
 
 async function capture(dir, out, k) {

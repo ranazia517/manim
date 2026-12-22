@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Y5 Tools for coding</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="76.03" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="chat-0.3">Y5</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="chat-0.3">Tools for coding</div>
+    <div class="say" style="top: 330px;" data-in="chat" data-out="editor-0.3">1  You copy</div>
+    <div class="say" style="top: 330px;" data-in="editor" data-out="agent-0.3">2  It suggests</div>
+    <div class="say" style="top: 330px;" data-in="agent" data-out="names-0.3">3  It does the job</div>
+    <div class="say" style="top: 330px;" data-in="names" data-out="rules-0.3">Five tools</div>
+    <div class="mid q" style="top: 430px;" data-in="names" data-out="rules-0.3">December 2026</div>
+    <div class="say" style="top: 330px;" data-in="rules" data-out="quiz-0.4">Three safety rules</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">“All done!”</div>
+    <div class="say" style="top: 490px;" data-in="quiz+1.5" data-out="end-0.4">What do you do now?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq red" style="top: 640px;" data-in="answer" data-out="end-0.4">run it yourself</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">It can write the code. You still answer for it.</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: Y6 Tools for research, pictures, voice and video</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="74.53" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const SOFT = "#e6ddca", CREAM = "#fffdf7", GREY = "#7d8a99", GREEN = "#3f7d4e";
+const G = (p = "art") => add("g", {}, p);
+// Move, size and turn a drawing; fade it.
+const put = (e, x, y, s = 1, a = 0) => { e.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a}) scale(${s})`); return e; };
+const op = (e, v) => { e.style.opacity = v; return e; };
+const dot = (x, y, r, c, p, more = {}) => add("circle", { cx: x, cy: y, r, fill: c, ...more }, p);
+// Several lines of text; returns them.
+const para = (x, y, lines, cls = "", p = "art", a = "start", lh = 66) => lines.map((s, i) => T(x, y + i * lh, s, cls, p, a));
+// The first n words of a list of lines, for text that appears word by word.
+const typed = (els, lines, n) => els.forEach((e, i) => { const w = lines[i].split(" "); set(e, { text: w.slice(0, Math.max(0, Math.floor(n))).join(" ") }); n -= w.length; });
+const count = (lines) => lines.join(" ").split(" ").length;
+// A word on a coloured tile, centred on its own origin.
+const tile = (w, h, s, fill, p, cls = "on", more = {}) => { const g = G(p); g.box = box(-w / 2, -h / 2, w, h, fill, g, { rx: 16, ...more }); g.say = T(0, 17, s, cls, g); return g; };
+// The robot that stands for the model, about 220 wide, centred on its origin.
+const bot = (p = "art", c = INK) => {
+  const g = G(p); ln("M0 -92V-128", c, 10, g); dot(0, -136, 15, GOLD, g);
+  box(-110, -92, 220, 196, c, g, { rx: 46 }); box(-84, -66, 168, 104, CREAM, g, { rx: 30 });
+  const e = [-36, 36].map((x) => add("ellipse", { cx: x, cy: -22, rx: 12, ry: 15, fill: INK }, g)); ln("M-20 10Q0 26 20 10", INK, 7, g); g.slot = box(-52, 62, 104, 14, GOLD, g, { rx: 7 });
+  g.look = (dx, dy = 0, t = 0) => { const shut = (t % 4.3) > 4.15 ? 0.15 : 1; e.forEach((q, i) => set(q, { cx: [-36, 36][i] + dx * 14, cy: -22 + dy * 10, ry: 15 * shut })); };
+  return g;
+};
+// A person, about 150 wide and 220 high, centred.
+const man = (c, p = "art") => { const g = G(p); dot(0, -58, 48, c, g); add("path", { d: "M-78 110V60A78 70 0 0 1 78 60V110Z", fill: c }, g); return g; };
+// A speech bubble with its tail at the bottom left ("l") or right ("r"), or none.
+const bubble = (x, y, w, h, p, side = "l", fill = CREAM, edge = INK) => { const g = G(p), r = 34, t = side === "l" ? `H${x + 110}L${x + 40} ${y + h + 46}L${x + 54} ${y + h}` : side === "r" ? `H${x + w - 54}L${x + w - 40} ${y + h + 46}L${x + w - 110} ${y + h}` : "";
+  add("path", { d: `M${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h - r}Q${x + w} ${y + h} ${x + w - r} ${y + h}${t}H${x + r}Q${x} ${y + h} ${x} ${y + h - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`, fill, stroke: edge, "stroke-width": 6, "stroke-linejoin": "round" }, g); return g; };
+// A closed book standing up, its foot on the origin.
+const book = (w, h, c, p) => { const g = G(p); box(-w / 2, -h, w, h, c, g, { rx: 6 }); box(-w / 2, -h + 22, w, 9, CREAM, g, { opacity: 0.7 }); box(-w / 2, -34, w, 9, CREAM, g, { opacity: 0.7 }); return g; };
+// The cat Biscuit, about 220 wide, centred.
+const cat = (p, c = "#d9822b") => { const g = G(p); add("path", { d: "M-88 -20L-84 -112L-28 -78A100 88 0 0 1 28 -78L84 -112L88 -20A92 84 0 1 1 -88 -20Z", fill: c }, g);
+  for (const x of [-36, 36]) { add("ellipse", { cx: x, cy: -8, rx: 15, ry: 19, fill: CREAM }, g); add("ellipse", { cx: x, cy: -8, rx: 5, ry: 15, fill: INK }, g); }
+  add("path", { d: "M-10 24H10L0 36Z", fill: INK }, g); ln("M0 36V46M0 46Q-14 60 -28 48M0 46Q14 60 28 48M-52 28L-118 16M-52 38L-118 44M52 28L118 16M52 38L118 44", INK, 5, g); return g; };
+const tick = (x, y, p, c = GREEN, s = 1) => ln(`M${x - 24 * s} ${y}L${x - 6 * s} ${y + 20 * s}L${x + 28 * s} ${y - 24 * s}`, c, 13 * s, p);
+const cross = (x, y, p, c = RED, s = 1) => ln(`M${x - 22 * s} ${y - 22 * s}L${x + 22 * s} ${y + 22 * s}M${x + 22 * s} ${y - 22 * s}L${x - 22 * s} ${y + 22 * s}`, c, 13 * s, p);
+// A car seen from the side, 620 wide, its wheels on the origin, nose to the left. g.nose holds the engine, g.seat the driver.
+const car = (c, p) => { const g = G(p); add("path", { d: "M-310 -52V-130Q-302 -172 -230 -182L-150 -188L-82 -292Q-72 -306 -46 -306H118Q146 -306 160 -290L226 -188L280 -178Q310 -170 310 -130V-52Z", fill: c }, g);
+  add("path", { d: "M-112 -190L-58 -280H34V-190Z", fill: CREAM }, g); add("path", { d: "M54 -190V-280H112Q124 -280 132 -270L184 -190Z", fill: CREAM }, g); g.seat = put(G(g), -30, -190); g.nose = put(G(g), -222, -112);
+  g.wheels = [-182, 190].map((x) => { const w = put(G(g), x, -56); dot(0, 0, 58, INK, w); dot(0, 0, 24, SOFT, w); ln("M0 -20V20M-20 0H20", INK, 5, w); return w; });
+  g.roll = (d) => g.wheels.forEach((w, i) => put(w, i ? 190 : -182, -56, 1, (d / 58) * 57.3)); return g; };
+// An engine, about 130 wide, centred.
+const engine = (p, c = GOLD) => { const g = G(p); for (const x of [-42, 0, 42]) box(x - 13, -58, 26, 26, INK, g, { rx: 4 }); box(-64, -38, 128, 84, c, g, { rx: 12, stroke: INK, "stroke-width": 6 }); g.gear = put(G(g), 0, 4); dot(0, 0, 24, INK, g.gear); ln("M0 -30V30M-30 0H30M-21 -21L21 21M21 -21L-21 21", INK, 9, g.gear); dot(0, 0, 10, c, g.gear); g.turn = (a) => put(g.gear, 0, 4, 1, a); return g; };
+// A sheet of paper with a border.
+const sheet = (x, y, w, h, p, fill = CREAM, edge = INK) => box(x, y, w, h, fill, p, { rx: 14, stroke: edge, "stroke-width": 6 });
+const msg = (p, x, y, w, lines, mine) => { const g = G(p), h = lines.length * 62 + 44; box(x, y, w, h, mine ? BLUE : SOFT, g, { rx: 34 }); g.t = para(x + 36, y + 66, lines, mine ? "on" : "bare", g, "start", 62); g.h = h; return g; };
+const me = (p, y, lines, w = 640) => msg(p, 1010 - w, y, w, lines, 1), it = (p, y, lines, w = 700) => msg(p, 110, y, w, lines, 0);
+// A drawing that pops in: grows a little and appears.
+const pop = (e, x, y, k, s = 1) => { put(e, x, y, s * (0.8 + 0.2 * k)); return op(e, k); };
+const chip = (p, x, y, w, h, s, c, cls = "on", a = "middle") => { const g = G(p); g.box = box(x, y, w, h, c, g, { rx: 20 }); g.t = T(a === "middle" ? x + w / 2 : x + 34, y + h / 2 + 16, s, cls, g, a); return g; };
+const to = (x1, x2, y, p, c = GOLD) => add("path", { d: arrow(x1, y, x2, y, 14), fill: c }, p);
+
+const code3 = ["total = 0", "for p in prices:", "    total += p", "print(total)"], mono = (x, y, s, p, c = INK) => { const e = add("text", { x, y, class: "mono", text: s }, p); e.style.fill = c; e.style.fontSize = "40px"; return e; };
+const win = (p, x, y, w, h, s) => { const g = G(p); box(x, y, w, h, CREAM, g, { rx: 16, stroke: INK, "stroke-width": 6 }); add("path", { d: `M${x} ${y + 62}V${y + 16}Q${x} ${y} ${x + 16} ${y}H${x + w - 16}Q${x + w} ${y} ${x + w} ${y + 16}V${y + 62}Z`, fill: INK }, g); T(x + 26, y + 46, s, "on sm", g, "start").style.fontSize = "38px"; return g; };
+const O = G(), os = [["1", "chat", BLUE], ["2", "editor", GREEN], ["3", "agent", RED]].map(([n, s, c], i) => { const g = put(G(O), 235 + i * 325, 520); box(-140, -170, 280, 340, c, g, { rx: 26 }); T(0, -20, n, "on xl", g); T(0, 100, s, "on", g); return g; });
+const A = G(), a1 = me(A, 90, ["Add up my prices."], 520), w1 = win(A, 110, 250, 620, 320, "the chat"), l1 = code3.map((s, i) => mono(150, 370 + i * 54, s, w1)), w2 = win(A, 400, 660, 610, 320, "your program"), l2 = code3.map((s, i) => mono(440, 780 + i * 54, s, w2)), cp = add("path", { d: arrow(300, 590, 300, 800, 16), fill: GOLD }, A), cpt = T(250, 870, "copy", "q sm", A);
+const B = G(), w3 = win(B, 110, 210, 900, 520, "your editor"), l3 = code3.map((s, i) => { const e = mono(160, 360 + i * 84, s, w3, i > 1 ? "#6b7480" : INK); e.style.fontSize = "52px"; return e; }), key = chip(B, 420, 790, 280, 120, "Tab", INK);
+const D = G(), db = put(bot(D, RED), 560, 500, 0.95), ring = [["read", 560, 190], ["change", 880, 500], ["test", 560, 850], ["try again", 240, 500]].map(([s, x, y]) => put(tile(s.length > 7 ? 270 : 240, 110, s, INK, D, "on sm"), x, y)), arcs = ["M700 200Q850 240 880 420", "M880 580Q850 780 700 845", "M420 845Q270 780 240 580", "M240 420Q270 240 420 200"].map((s) => ln(s, GOLD, 12, D));
+const E = G(), tl = [["Antigravity", "Google", "free start"], ["Claude Code", "Anthropic", "from $20"], ["Codex", "OpenAI", "free start"], ["GitHub Copilot", "Microsoft", "free start"], ["Grok Build", "was Cursor", "free start"]].map(([a, b, c], i) => { const g = G(E), y = 105 + i * 176; chip(g, 105, y, 390, 140, a, BLUE, "on sm"); T(520, y + 86, b, "q sm", g, "start"); g.p = chip(g, 765, y + 20, 250, 100, c, i === 1 ? "#805600" : GREEN, "on sm"); return g; });
+const F = G(), ru = [["Save a copy first", BLUE], ["Read what it changed", GREEN], ["Give it no passwords", RED]].map(([s, c], i) => { const g = G(F), y = 270 + i * 260; dot(200, y, 76, c, g); T(200, y + 28, i + 1, "on lg", g); T(310, y + 18, s, "", g, "start"); return g; });
+const Q = G(), qb = put(bot(Q, RED), 280, 480, 1.15), qm = msg(Q, 460, 240, 550, ["All done!", "Everything works."], 0), play = G(Q); dot(740, 700, 120, GREEN, play); add("path", { d: "M700 632V768L812 700Z", fill: CREAM }, play); const you = T(740, 890, "you press run", "sm", Q);
+lesson((t) => {
+  const end = t > at("end-0.3"); op(O, show(0.05, "chat-0.3")); os.forEach((g, i) => op(g, go(0.1 + i * 0.5)));
+  op(A, show("chat-0.1", "editor-0.3")); op(w1, go("chat:ask-0.1")); l1.forEach((e, i) => op(e, go(`chat:writes+${(i * 0.18).toFixed(2)}`, 0.2))); op(cp, go("chat:copy-0.3")); op(cpt, go("chat:copy-0.3")); op(w2, go("chat:copy-0.6")); l2.forEach((e) => op(e, go("chat:copy+0.3")));
+  op(B, show("editor-0.1", "agent-0.3")); l3.forEach((e, i) => { op(e, i < 2 ? go(`editor:type-${(0.6 - i * 0.5).toFixed(1)}`) : go("editor:suggests-0.1")); if (i > 1) e.style.fill = t > at("editor:press+0.3") ? INK : "#6b7480"; }); op(key, go("editor:press-0.3")); 
+  op(D, show("agent-0.1", "names-0.3")); db.look(0, 0, t); const rw = ["agent:reads-0.2", "agent:changes-0.2", "agent:tests-0.4", "agent:tries-0.2"]; ring.forEach((g, i) => { op(g, go(rw[i])); op(arcs[i], go(rw[i] === rw[3] ? "agent:again-0.1" : rw[i + 1])); });
+  op(E, show("names-0.1", "rules-0.3")); tl.forEach((g, i) => { op(g, 0.3 * go("names") + 0.7 * go(["names:antigravity-0.4", "names:claude-0.2", "names:codex-0.2", "names:github-0.2", "names:grok-0.2"][i])); op(g.p, go(i === 1 ? "cost:claude-0.2" : `cost+${(i * 0.15).toFixed(2)}`)); });
+  op(F, end ? go("end-0.2") : show("rules-0.1", "quiz-0.4")); ru.forEach((g, i) => op(g, end ? 1 : go(["rules", "rules:read-0.2", "rules:give-0.2"][i])));
+  op(Q, show("quiz-0.1", "end-0.4")); qb.look(1, -0.4, t); op(qm, go("quiz:all-0.3")); op(play, go("answer")); op(you, go("answer"));
+});
+</script>
+</body>
+</html>

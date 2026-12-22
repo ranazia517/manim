@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Z1 What is changing fastest</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="82.58" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="task-0.3">Z1</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="task-0.3">What is changing fastest</div>
+    <div class="say" style="top: 330px;" data-in="task" data-out="price-0.3">1  Longer jobs</div>
+    <div class="mid q" style="top: 430px;" data-in="task:hour-0.6" data-out="now-0.3">early 2025: about 1 hour</div>
+    <div class="mid q" style="top: 430px;" data-in="now:twenty-0.3" data-out="price-0.3">Nov 2026: up to 27 hours</div>
+    <div class="say red" style="top: 530px;" data-in="half:half-0.3" data-out="price-0.3">right half of the time</div>
+    <div class="say" style="top: 330px;" data-in="price" data-out="small-0.3">2  Lower prices</div>
+    <div class="mid q" style="top: 430px;" data-in="price:thirteen-0.3" data-out="small-0.3">13 times cheaper a year</div>
+    <div class="say" style="top: 330px;" data-in="small" data-out="slow-0.3">3  Smaller models</div>
+    <div class="say" style="top: 330px;" data-in="slow" data-out="quiz-0.4">And some things are slow</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">$100 today.</div>
+    <div class="say" style="top: 490px;" data-in="quiz+1.5" data-out="end-0.4">In two years?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq red" style="top: 640px;" data-in="answer" data-out="end-0.4">about 60 cents</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Longer jobs, lower prices, smaller models. And still, mistakes.</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: Z2 What experts disagree about</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="81.08" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const SOFT = "#e6ddca", CREAM = "#fffdf7", GREY = "#7d8a99", GREEN = "#3f7d4e";
+const G = (p = "art") => add("g", {}, p);
+// Move, size and turn a drawing; fade it.
+const put = (e, x, y, s = 1, a = 0) => { e.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a}) scale(${s})`); return e; };
+const op = (e, v) => { e.style.opacity = v; return e; };
+const dot = (x, y, r, c, p, more = {}) => add("circle", { cx: x, cy: y, r, fill: c, ...more }, p);
+// Several lines of text; returns them.
+const para = (x, y, lines, cls = "", p = "art", a = "start", lh = 66) => lines.map((s, i) => T(x, y + i * lh, s, cls, p, a));
+// The first n words of a list of lines, for text that appears word by word.
+const typed = (els, lines, n) => els.forEach((e, i) => { const w = lines[i].split(" "); set(e, { text: w.slice(0, Math.max(0, Math.floor(n))).join(" ") }); n -= w.length; });
+const count = (lines) => lines.join(" ").split(" ").length;
+// A word on a coloured tile, centred on its own origin.
+const tile = (w, h, s, fill, p, cls = "on", more = {}) => { const g = G(p); g.box = box(-w / 2, -h / 2, w, h, fill, g, { rx: 16, ...more }); g.say = T(0, 17, s, cls, g); return g; };
+// The robot that stands for the model, about 220 wide, centred on its origin.
+const bot = (p = "art", c = INK) => {
+  const g = G(p); ln("M0 -92V-128", c, 10, g); dot(0, -136, 15, GOLD, g);
+  box(-110, -92, 220, 196, c, g, { rx: 46 }); box(-84, -66, 168, 104, CREAM, g, { rx: 30 });
+  const e = [-36, 36].map((x) => add("ellipse", { cx: x, cy: -22, rx: 12, ry: 15, fill: INK }, g)); ln("M-20 10Q0 26 20 10", INK, 7, g); g.slot = box(-52, 62, 104, 14, GOLD, g, { rx: 7 });
+  g.look = (dx, dy = 0, t = 0) => { const shut = (t % 4.3) > 4.15 ? 0.15 : 1; e.forEach((q, i) => set(q, { cx: [-36, 36][i] + dx * 14, cy: -22 + dy * 10, ry: 15 * shut })); };
+  return g;
+};
+// A person, about 150 wide and 220 high, centred.
+const man = (c, p = "art") => { const g = G(p); dot(0, -58, 48, c, g); add("path", { d: "M-78 110V60A78 70 0 0 1 78 60V110Z", fill: c }, g); return g; };
+// A speech bubble with its tail at the bottom left ("l") or right ("r"), or none.
+const bubble = (x, y, w, h, p, side = "l", fill = CREAM, edge = INK) => { const g = G(p), r = 34, t = side === "l" ? `H${x + 110}L${x + 40} ${y + h + 46}L${x + 54} ${y + h}` : side === "r" ? `H${x + w - 54}L${x + w - 40} ${y + h + 46}L${x + w - 110} ${y + h}` : "";
+  add("path", { d: `M${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h - r}Q${x + w} ${y + h} ${x + w - r} ${y + h}${t}H${x + r}Q${x} ${y + h} ${x} ${y + h - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`, fill, stroke: edge, "stroke-width": 6, "stroke-linejoin": "round" }, g); return g; };
+// A closed book standing up, its foot on the origin.
+const book = (w, h, c, p) => { const g = G(p); box(-w / 2, -h, w, h, c, g, { rx: 6 }); box(-w / 2, -h + 22, w, 9, CREAM, g, { opacity: 0.7 }); box(-w / 2, -34, w, 9, CREAM, g, { opacity: 0.7 }); return g; };
+// The cat Biscuit, about 220 wide, centred.
+const cat = (p, c = "#d9822b") => { const g = G(p); add("path", { d: "M-88 -20L-84 -112L-28 -78A100 88 0 0 1 28 -78L84 -112L88 -20A92 84 0 1 1 -88 -20Z", fill: c }, g);
+  for (const x of [-36, 36]) { add("ellipse", { cx: x, cy: -8, rx: 15, ry: 19, fill: CREAM }, g); add("ellipse", { cx: x, cy: -8, rx: 5, ry: 15, fill: INK }, g); }
+  add("path", { d: "M-10 24H10L0 36Z", fill: INK }, g); ln("M0 36V46M0 46Q-14 60 -28 48M0 46Q14 60 28 48M-52 28L-118 16M-52 38L-118 44M52 28L118 16M52 38L118 44", INK, 5, g); return g; };
+const tick = (x, y, p, c = GREEN, s = 1) => ln(`M${x - 24 * s} ${y}L${x - 6 * s} ${y + 20 * s}L${x + 28 * s} ${y - 24 * s}`, c, 13 * s, p);
+const cross = (x, y, p, c = RED, s = 1) => ln(`M${x - 22 * s} ${y - 22 * s}L${x + 22 * s} ${y + 22 * s}M${x + 22 * s} ${y - 22 * s}L${x - 22 * s} ${y + 22 * s}`, c, 13 * s, p);
+// A car seen from the side, 620 wide, its wheels on the origin, nose to the left. g.nose holds the engine, g.seat the driver.
+const car = (c, p) => { const g = G(p); add("path", { d: "M-310 -52V-130Q-302 -172 -230 -182L-150 -188L-82 -292Q-72 -306 -46 -306H118Q146 -306 160 -290L226 -188L280 -178Q310 -170 310 -130V-52Z", fill: c }, g);
+  add("path", { d: "M-112 -190L-58 -280H34V-190Z", fill: CREAM }, g); add("path", { d: "M54 -190V-280H112Q124 -280 132 -270L184 -190Z", fill: CREAM }, g); g.seat = put(G(g), -30, -190); g.nose = put(G(g), -222, -112);
+  g.wheels = [-182, 190].map((x) => { const w = put(G(g), x, -56); dot(0, 0, 58, INK, w); dot(0, 0, 24, SOFT, w); ln("M0 -20V20M-20 0H20", INK, 5, w); return w; });
+  g.roll = (d) => g.wheels.forEach((w, i) => put(w, i ? 190 : -182, -56, 1, (d / 58) * 57.3)); return g; };
+// An engine, about 130 wide, centred.
+const engine = (p, c = GOLD) => { const g = G(p); for (const x of [-42, 0, 42]) box(x - 13, -58, 26, 26, INK, g, { rx: 4 }); box(-64, -38, 128, 84, c, g, { rx: 12, stroke: INK, "stroke-width": 6 }); g.gear = put(G(g), 0, 4); dot(0, 0, 24, INK, g.gear); ln("M0 -30V30M-30 0H30M-21 -21L21 21M21 -21L-21 21", INK, 9, g.gear); dot(0, 0, 10, c, g.gear); g.turn = (a) => put(g.gear, 0, 4, 1, a); return g; };
+// A sheet of paper with a border.
+const sheet = (x, y, w, h, p, fill = CREAM, edge = INK) => box(x, y, w, h, fill, p, { rx: 14, stroke: edge, "stroke-width": 6 });
+const msg = (p, x, y, w, lines, mine) => { const g = G(p), h = lines.length * 62 + 44; box(x, y, w, h, mine ? BLUE : SOFT, g, { rx: 34 }); g.t = para(x + 36, y + 66, lines, mine ? "on" : "bare", g, "start", 62); g.h = h; return g; };
+const me = (p, y, lines, w = 640) => msg(p, 1010 - w, y, w, lines, 1), it = (p, y, lines, w = 700) => msg(p, 110, y, w, lines, 0);
+// A drawing that pops in: grows a little and appears.
+const pop = (e, x, y, k, s = 1) => { put(e, x, y, s * (0.8 + 0.2 * k)); return op(e, k); };
+const chip = (p, x, y, w, h, s, c, cls = "on", a = "middle") => { const g = G(p); g.box = box(x, y, w, h, c, g, { rx: 20 }); g.t = T(a === "middle" ? x + w / 2 : x + 34, y + h / 2 + 16, s, cls, g, a); return g; };
+const to = (x1, x2, y, p, c = GOLD) => add("path", { d: arrow(x1, y, x2, y, 14), fill: c }, p);
+
+const O = G(), os = [["longer jobs", BLUE], ["lower prices", GREEN], ["smaller models", "#805600"]].map(([s, c], i) => { const g = G(O), y = 170 + i * 265; chip(g, 130, y, 860, 210, "", c); T(260, y + 130, i + 1, "on lg", g); T(350, y + 124, s, "on", g, "start").style.fontSize = "72px"; return g; });
+const A = G(), W = 860; T(130, 180, "early 2025", "q", A, "start"); const b1 = box(130, 215, W / 27, 120, BLUE, A), h1 = T(190, 292, "1 hour", "", A, "start"), n2 = T(130, 450, "November 2026", "q", A, "start"), b2 = box(130, 485, 1, 120, RED, A), h2 = T(560, 562, "up to 27 hours", "on", A); const co = Array.from({ length: 10 }, (_, i) => { const g = G(A), x = 190 + (i % 5) * 180, y = 740 + Math.floor(i / 5) * 140; dot(x, y, 54, i % 2 ? RED : GREEN, g); (i % 2 ? cross : tick)(x, y, g, CREAM, 0.95); return g; });
+const B = G(), pr = [["$100", 640, "now"], ["$7.69", 640 / 13, "1 year"], ["$0.59", 640 / 169, "2 years"]].map(([s, h, w], i) => { const g = G(B), x = 170 + i * 290; g.h = h; g.r = box(x, 850, 210, 0, i ? GREEN : INK, g, { rx: h > 20 ? 10 : 2 }); g.s = T(x + 105, 830, s, "", g); T(x + 105, 920, w, "q sm", g); return g; }); base(120, 1010, 850, B);
+const D = G(), rack = G(D); [0, 1, 2, 3, 4].forEach((i) => { box(120, 260 + i * 108, 260, 92, INK, rack, { rx: 8 }); for (let j = 0; j < 4; j++) dot(160 + j * 40, 306 + i * 108, 9, GOLD, rack); }); const lap = G(D); box(465, 470, 300, 210, INK, lap, { rx: 14 }); box(482, 486, 266, 178, CREAM, lap, { rx: 6 }); box(435, 680, 360, 26, GREY, lap, { rx: 12 }); put(bot(lap), 615, 588, 0.55); const phn = G(D); box(870, 500, 120, 230, INK, phn, { rx: 22 }); box(880, 522, 100, 186, CREAM, phn, { rx: 6 }); put(bot(phn), 930, 625, 0.36); const dl = [["a server", 250, 870, rack], ["a laptop", 615, 780, lap], ["a phone", 930, 800, phn]].map(([s, x, y, g]) => T(x, y, s, "q sm", g)); const a1 = to(395, 455, 580, D), a2 = to(790, 855, 610, D);
+const E = G(), sl = [["it makes mistakes", RED], ["people learn slowly", BLUE], ["laws take years", INK]].map(([s, c], i) => { const g = G(E), y = 180 + i * 250; dot(210, y + 80, 74, CREAM, g, { stroke: c, "stroke-width": 12 }); g.k = ln("M0 0V-48", c, 11, g); g.m = ln("M0 0H34", c, 11, g); g.k.setAttribute("transform", `translate(210 ${y + 80})`); g.m.setAttribute("transform", `translate(210 ${y + 80})`); g.y = y; T(340, y + 98, s, "", g, "start"); return g; });
+const Q = G(), qs = [["$100", "today"], ["÷ 13", "after 1 year"], ["÷ 13", "after 2 years"]].map(([a, b], i) => { const g = G(Q), y = 200 + i * 230; T(420, y + 40, a, "lg", g, "end"); T(480, y + 34, b, "q", g, "start"); return g; }), qa = ["$7.69", "$0.59"].map((s, i) => T(1010, 470 + i * 230, s, "red", Q, "end"));
+lesson((t) => {
+  const end = t > at("end-0.3"); op(O, end ? go("end-0.2") : show(0.05, "task-0.3")); os.forEach((g, i) => op(g, end ? 1 : go(0.1 + i * 0.5)));
+  op(A, show("task-0.1", "price-0.3")); op(h1, go("task:hour-0.5")); set(b1, { width: (W / 27) * go("task:finish-0.2") + 0.01 }); op(n2, go("now")); const k = go("now:measured-0.2", 1.6); set(b2, { width: W * k + 0.01 }); op(b2, go("now")); op(h2, go("now:twenty")); co.forEach((g, i) => op(g, go(`half:worked+${(i * 0.08).toFixed(2)}`, 0.2)));
+  op(B, show("price-0.1", "small-0.3")); pr.forEach((g, i) => { const h = g.h * go(["price", "price:thirteen-0.2", "price:every-0.2"][i], 0.8); set(g.r, { y: 850 - h, height: Math.max(0.01, h) }); set(g.s, { y: 825 - h }); op(g, go(["price", "price:thirteen-0.2", "price:every-0.2"][i])); });
+  op(D, show("small-0.1", "slow-0.3")); op(rack, go("small")); op(lap, go("small:laptop-0.4")); op(a1, go("small:laptop-0.4")); op(phn, go("small:phone-0.4")); op(a2, go("small:phone-0.4"));
+  op(E, show("slow-0.1", "quiz-0.4")); sl.forEach((g, i) => { op(g, go(["slow", "slow:people-0.2", "slow:laws-0.2"][i])); g.k.setAttribute("transform", `translate(210 ${g.y + 80}) rotate(${t * 40})`); g.m.setAttribute("transform", `translate(210 ${g.y + 80}) rotate(${t * 4})`); });
+  op(Q, show("quiz-0.1", "end-0.4")); qs.forEach((g, i) => op(g, go(["quiz", "quiz:thirteen-0.2", "quiz:two-0.2"][i]))); qa.forEach((g, i) => op(g, go(i ? "answer:thirteen#2-0.1" : "answer:thirteen-0.1")));
+});
+</script>
+</body>
+</html>

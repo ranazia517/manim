@@ -13,6 +13,7 @@ Usage: python course/build_voice.py course/lessons/2.4-dot-product
 The model files are downloaded by the first `npx hyperframes tts` run.
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -23,6 +24,13 @@ import numpy as np
 import soundfile as sf
 from kokoro_onnx import Kokoro
 
+# What every description of the course says; another course has its own course.json.
+COURSE = {"about": "This is part of Visual Math for Machine Learning, a course that starts from basic "
+                   "arithmetic and builds up to the math behind modern AI.",
+          "hashtags": "#MachineLearning #Math #MathForML",
+          "tags": ["machine learning math", "math for machine learning", "visual math", "learn machine learning"]}
+if "COURSE" in os.environ:
+    COURSE = json.loads((Path(os.environ["COURSE"]) / "course.json").read_text())
 CACHE = Path.home() / ".cache/hyperframes/tts"
 
 
@@ -79,13 +87,12 @@ def youtube(script, cues, total):
         "Chapters:\n" + "\n".join(f"{int(t) // 60}:{int(t) % 60:02} {name}" for t, name in chapters),
         "References and further reading:\n" + "\n".join(f"• {x}" for x in info["references"]),
         f"Next lesson: {info['next']}",
-        "This is part of Visual Math for Machine Learning, a course that starts from basic "
-        "arithmetic and builds up to the math behind modern AI.",
+        COURSE["about"],
         "Animated with HyperFrames. The narration is a computer-generated voice.",
-        "#MachineLearning #Math #MathForML",
+        COURSE["hashtags"],
     ]
     description = "\n\n".join(parts)
-    tags = info.get("tags", []) + ["machine learning math", "math for machine learning", "visual math", "learn machine learning"]
+    tags = info.get("tags", []) + COURSE["tags"]
     assert len(info["title"]) <= 100 and len(description) <= 5000 and len(",".join(tags)) <= 450
     assert "<" not in description and ">" not in description  # YouTube refuses these.
     return {"title": info["title"], "description": description, "tags": tags,
