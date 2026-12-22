@@ -89,7 +89,7 @@ These pages describe the current source, so this is the recommended way to insta
 
 .. code-block:: sh
 
-   git clone https://github.com/3b1b/manim.git
+   git clone https://github.com/ranazia517/manim.git
    cd manim
 
    # Install manimgl and its python requirements
@@ -116,7 +116,7 @@ From source (Windows)
 
 .. code-block:: sh
 
-   git clone https://github.com/3b1b/manim.git
+   git clone https://github.com/ranazia517/manim.git
    cd manim
    pip install -e .
    manimgl example_scenes.py OpeningManimExample
@@ -129,7 +129,7 @@ For Anaconda
 
 .. code-block:: sh
 
-   git clone https://github.com/3b1b/manim.git
+   git clone https://github.com/ranazia517/manim.git
    cd manim
    conda create -n manim python=3.10
    conda activate manim
