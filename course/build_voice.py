@@ -12,6 +12,7 @@ The model files are downloaded by the first `npx hyperframes tts` run.
 """
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -55,7 +56,14 @@ def main(lesson):
 
     assets = lesson / "assets"
     assets.mkdir(exist_ok=True)
-    sf.write(assets / "voice.wav", voice, rate)
+    # Bring the voice to about the loudness YouTube plays at.
+    sf.write(assets / "raw.wav", voice, rate)
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-i", assets / "raw.wav",
+         "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", "48000", assets / "voice.wav"],
+        check=True,
+    )
+    (assets / "raw.wav").unlink()
     (assets / "cues.js").write_text(
         f"window.CUES = {json.dumps(cues)};\nwindow.TOTAL = {total};\n"
     )
