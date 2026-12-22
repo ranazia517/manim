@@ -1,1 +1,50 @@
-<div id="root" data-duration="1"></div><audio data-duration="1">
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>13.39 Internal energy</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 13; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="177.86" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="176.46" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const thermo = (p, x, y, H = 520) => { const g = put(G(p), x, y); box(-26, -H, 52, H, "#fffaf0", g, 26, { stroke: C.ink, "stroke-width": 8 }); dot(0, 30, 52, C.red, g, { stroke: C.ink, "stroke-width": 8 }); const m = box(-12, 0, 24, 10, C.red, g, 0), z = say(-90, 0, "0°", 70, C.ink, g); set(z, { y: -H * 0.3 + 22 }); ln(`M-44 ${-H * 0.3}H-26`, C.ink, 7, g); g.go = (T) => { const h = H * (0.3 + 0.6 * T / 100); set(m, { y: -h, height: h }); }; return g; };
+const plate = (p, x, y, w) => { box(x - w / 2, y, w, 36, C.ink, p, 10); const e = Array.from({ length: 6 }, (_, i) => ln(`M${x - w / 2 + 60 + i * (w - 120) / 5} ${y + 100}q20 -20 0 -40`, C.red, 10, p)); return (k) => e.forEach((q, i) => op(q, k * (0.5 + 0.5 * Math.sin(now * 5 + i)))); };
+let now = 0;
+const lat = (p, x0, y0, n = 5, z = 84, r = 30, c = C.blue) => { const g = G(p), e = Array.from({ length: n * n }, () => dot(0, 0, r, c, g, { stroke: C.white, "stroke-width": 5 })); g.go = (t, a, sp = 1, col = c) => e.forEach((q, i) => { const cx = (i % n - (n - 1) / 2) * z * sp, cy = (Math.floor(i / n) - (n - 1) / 2) * z * sp; set(q, { cx: x0 + cx + a * Math.sin(t * 17 + i * 2.1), cy: y0 + cy + a * Math.cos(t * 19 + i * 3.7), fill: col }); }); return g; };
+const A = P.paper(), pA = plate(A, 700, 800, 620), iA = [put(P.ice(A, 220), 560, 800), put(P.ice(A, 220), 830, 800)], tA = thermo(A, 1250, 760), wA = P.lines(A, [[1580, 330, 100, C.red, "stopped at 0°", "ask:stopped"], [1580, 520, 90, C.ink, "where is", "ask:heat"], [1580, 620, 90, C.ink, "the heat?", "ask:heat"]]);
+const B = P.paper(), l1 = lat(B, 480, 500), l2 = lat(B, 1430, 500), wB = P.lines(B, [[480, 860, 100, C.red, "move faster", "par:faster"], [1430, 860, 100, C.blue, "pulled apart", "par:pulled"], [960, 130, 110, C.ink, "internal energy", "int:internal"], [480, 990, 80, C.leaf, "the thermometer sees this", "tem:first"]]), plB = say(960, 540, "+", 160, C.ink, B);
+const X0 = 260, K = 1400 / 3052, Q = [0, 42, 376, 795, 3052], TT = [-20, 0, 0, 100, 100], X = (q) => X0 + q * K, Yy = (v) => 780 - v * 4.6;
+const S = P.paper(), cv = ln("", C.red, 15, S), dtS = dot(0, 0, 20, C.gold, S, { stroke: C.ink, "stroke-width": 6 }), wS = P.lines(S, [[400, 950, 76, C.blue, "melts", "mel:break"], [1150, 220, 96, C.red, "boils, for much longer", "wat:longer"], [1080, 560, 90, C.ink, "melting = heating 0° to 80°", "num:eighty"], [1080, 700, 90, C.red, "boiling away: 5 × 0° to 100°", "num:five"]]); [0, 100].forEach((v) => { ln(`M${X0} ${Yy(v)}H1720`, "#d9ccab", 6, S); say(170, Yy(v) + 24, v + "°", 76, C.ink, S); }); ln(`M${X0} 160V900H1720`, C.ink, 10, S); say(1500, 985, "heat put in", 72, C.ink, S); say(340, 130, "temperature", 72, C.ink, S); S.append(cv, dtS);
+const D = P.paper(), wD = P.lines(D, [[960, 260, 120, C.red, "steam to water: gives it all back", "ste:back"], [960, 440, 90, C.ink, "that is why steam burns so badly", "ste:steam"], [960, 720, 120, C.blue, "sweat to vapour: takes it away", "swe:energy"], [960, 890, 90, C.ink, "that is why sweat cools", "swe:skin"]]);
+const E = P.paper({ grid: false, bg: "#bfe3f2" }), snE = put(P.sun(E, 90), 960, 170), wE = P.lines(E, [[480, 640, 110, C.ink, "sand: hot", "sea:sand"], [1440, 640, 110, C.white, "sea: cool", "sea:sea"], [960, 950, 100, C.ink, "1 kg of water needs 5 × the heat", "sea:five"], [960, 400, 100, C.leaf, "milder at the coast", "coa:milder"]]), sd = [box(0, 520, 960, 560, "#ecd08c", E, 0), box(960, 520, 960, 560, "#4a9cc7", E, 0)], stE = P.steam(E, 7); E.append(stE, wE); put(stE, 480, 510);
+const Y = P.ask(), pY = plate(Y, 780, 780, 380), po = put(G(Y), 780, 780), sY = put(P.steam(Y, 5), 780, 520), tY = thermo(Y, 1130, 740, 420), wY = P.lines(Y, [[1390, 420, 110, C.leaf, "still 100°", "yes:hundred"], [1390, 580, 76, C.ink, "it only boils", "yes:boils"], [1390, 660, 76, C.ink, "away faster", "yes:faster"]]), st = stars(18); box(-170, -230, 340, 230, C.grey, po, 20, { stroke: C.ink, "stroke-width": 9 }); ln("M-220 -170H-170M170 -170H220", C.ink, 20, po); set(tY.children[3], { "font-size": 1 }); op(tY.children[3], 0); op(tY.children[4], 0);
+film("Internal energy", (t) => {
+  now = t; const s = scenes([[A], [B, "par-0.2"], [S, "gra-0.2"], [D, "ste-0.2"], [E, "sea-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { pA(1); tA.go(-30 + 30 * clamp((t - at("ask")) / (at("ask:stopped") - at("ask")))); wA.go(); }
+  if (s === 1) { l1.go(t, 5 + 16 * go("par:faster", 0.6), 1, C.red); l2.go(t, 5, 1 + 0.38 * go("par:pulled", 1)); op(l1, 1); op(l2, 1); op(plB, go("int", 0.3)); wB.go(); }
+  if (s === 2) { const q = 42 * go("gra:line", 1.4) + 334 * clamp((t - at("mel:stops")) / 4) + 419 * clamp((t - at("wat:warms")) / 1.6) + 2257 * clamp((t - at("wat:stops")) / (at("num") - at("wat:stops"))); let d = `M${X(0)} ${Yy(-20)}`, T1 = -20; for (let i = 1; i < 5; i++) { if (q >= Q[i]) { d += `L${X(Q[i])} ${Yy(TT[i])}`; T1 = TT[i]; } else { T1 = TT[i - 1] + (TT[i] - TT[i - 1]) * (q - Q[i - 1]) / (Q[i] - Q[i - 1]); d += `L${X(q)} ${Yy(T1)}`; break; } } set(cv, { d }); set(dtS, { cx: X(q), cy: Yy(T1) }); wS.go(); }
+  if (s === 3) wD.go();
+  if (s === 4) { snE.go(t * 6); stE.go(t, 0.9); wE.go(); }
+  if (s === 5) { const f = go("you:high", 0.5); pY(0.5 + 0.5 * f); sY.go(t * (1 + f * 0), 0.7 + 0.3 * f); tY.go(100); Y.go(); wY.go(); }
+  st.burst(s === 2 ? "num:eighty" : "yes:hundred", s === 2 ? 1080 : 1390, s === 2 ? 560 : 420, 360);
+});
+}
+</script>
+</body>
+</html>
