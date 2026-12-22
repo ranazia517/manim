@@ -1,0 +1,11 @@
+// Thumbnails of module U. Picture area: x 640 to 1240, y 40 to 680.
+import { bot, tile } from "./kit.mjs";
+import { laptop, win } from "./T.mjs";
+const cake = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="92" rx="190" ry="26" fill="#e6ddca" stroke="#22252b" stroke-width="5"/><rect x="-140" y="-40" width="280" height="125" rx="14" fill="#d9a066"/><rect x="-140" y="10" width="280" height="22" fill="#fffdf7"/><path d="M-150 -30Q-150 -72 -110 -72H110Q150 -72 150 -30V-6Q130 20 110 -6Q90 -26 70 4Q50 26 30 -4Q10 -24 -10 6Q-30 28 -50 -2Q-70 -24 -90 6Q-112 26 -130 -4Z" fill="#e58a9b"/>${[-90, -30, 30, 90].map((c) => `<circle cx="${c}" cy="-88" r="17" fill="#c8381a"/>`).join("")}</g>`;
+export default ({ RED, BLUE, GOLD, INK, text }) => ({
+  "U1-open-weights-or-open-source": ["How<br>open?", cake(900, 250, 1.25) + `<rect x="1010" y="380" width="220" height="280" rx="14" fill="#fffdf7" stroke="${INK}" stroke-width="9"/>` + text(1120, 455, "recipe", INK, 62) + text(1120, 600, "?", RED, 150)],
+  "U2-will-it-fit": ["Will it<br>fit?", `<path d="M650 640H1240" stroke="${INK}" stroke-width="9"/>` + [[690, 16.4, INK], [880, 8.7, BLUE], [1070, 5, RED]].map(([x, v, c]) => `<rect x="${x}" y="${636 - v * 30}" width="140" height="${v * 30}" rx="10" fill="${c}"/>` + text(x + 70, 612 - v * 30, v === 5 ? "5 GB" : v.toFixed(0) + " GB", INK, 58)).join("")],
+  "U3-run-one-tonight": ["Your own<br>AI tonight", laptop(960, 420, 1.6) + bot(960, 390, 0.85) + `<path transform="translate(1160 130)" d="M30 -80A85 85 0 1 0 60 70A68 68 0 1 1 30 -80Z" fill="${GOLD}"/>`],
+  "U4-read-the-licence": ["Free AI.<br>Can I sell it?", `<rect x="820" y="280" width="350" height="390" rx="14" fill="#fffdf7" stroke="${INK}" stroke-width="10"/>` + text(995, 370, "LICENSE", INK, 74) + `<path d="M870 420H1120M870 470H1090M870 520H1120M870 570H1040" stroke="#7d8a99" stroke-width="13"/>` + tile(930, 90, 220, 120, "$ 5", GOLD, INK, 84)],
+  "U5-your-computer-or-the-cloud": ["Home or<br>cloud?", `<g transform="translate(810 230) scale(1.1)"><path d="M-150 -20L0 -140L150 -20H120V100H-120V-20Z" fill="#3f7d4e"/><rect x="-28" y="20" width="56" height="80" fill="#fffdf7"/></g><g transform="translate(1060 530) scale(1.05)"><path d="M-150 70A72 72 0 0 1 -138 -70A98 98 0 0 1 48 -108A84 84 0 0 1 150 -28A54 54 0 0 1 140 70Z" fill="${BLUE}"/></g>`],
+});
