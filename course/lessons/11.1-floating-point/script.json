@@ -1,0 +1,112 @@
+{
+ "title": "11.1 Floating point",
+ "voice": "af_heart",
+ "speed": 0.95,
+ "lead_in": 0.8,
+ "tail": 1.5,
+ "youtube": {
+  "title": "Why 0.1 + 0.2 Is Not 0.3: Floating Point | ML Math 11.1",
+  "about": "A computer has only so many bits for each number, so it keeps a fixed set of numbers and rounds everything else. This lesson draws that set, shows where the gaps are, and then fixes the overflow that breaks a naive softmax with the log-sum-exp trick.",
+  "learn": [
+   "Why 0.1 + 0.2 is not exactly 0.3",
+   "Why the gaps between floating point numbers grow",
+   "What overflow and underflow are",
+   "How the log-sum-exp trick keeps softmax safe"
+  ],
+  "references": [
+   "Goodfellow, Bengio and Courville, Deep Learning: https://www.deeplearningbook.org/ (chapter 4.1)",
+   "David Goldberg, What Every Computer Scientist Should Know About Floating-Point Arithmetic: https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html",
+   "Blanchard, Higham and Higham, Accurate Computation of the Log-Sum-Exp and Softmax Functions: https://arxiv.org/abs/1909.03469"
+  ],
+  "tags": [
+   "floating point",
+   "rounding error",
+   "log-sum-exp",
+   "softmax"
+  ],
+  "next": "11.2 Conditioning and stability"
+ },
+ "lines": [
+  {
+   "id": "ask",
+   "text": "Ask a computer to add zero point one and zero point two. It does not say zero point three.",
+   "pause": 1.2,
+   "chapter": "0.1 + 0.2"
+  },
+  {
+   "id": "why",
+   "text": "A computer has only a few bits for each number. So it can only store some numbers, and it rounds the rest.",
+   "pause": 0.8
+  },
+  {
+   "id": "dots",
+   "text": "Here is a tiny computer. These are all the numbers it knows, from one to fifteen.",
+   "pause": 0.9,
+   "chapter": "The numbers it knows"
+  },
+  {
+   "id": "gaps",
+   "text": "Look at the gaps. After every power of two, they double. Small numbers are packed tight, and big ones are far apart.",
+   "pause": 0.9
+  },
+  {
+   "id": "round",
+   "text": "Ask it for nine point three, and it lands on the nearest dot: nine. That is rounding.",
+   "pause": 0.9
+  },
+  {
+   "id": "lost",
+   "text": "Now take eight, and add zero point three. Nothing happens. The step is too small to reach the next dot.",
+   "pause": 1
+  },
+  {
+   "id": "over",
+   "text": "And the dots end. Go past the last one, and you get infinity. That is overflow.",
+   "pause": 0.9,
+   "chapter": "Overflow"
+  },
+  {
+   "id": "soft",
+   "text": "This bites in machine learning. To turn scores into probabilities, softmax takes e to the power of each score.",
+   "pause": 0.8,
+   "chapter": "Softmax breaks"
+  },
+  {
+   "id": "boom",
+   "text": "With scores of one thousand and one thousand and one, both powers are infinity. Infinity over infinity is not a number.",
+   "pause": 1
+  },
+  {
+   "id": "trick",
+   "text": "The fix is simple. Subtract the biggest score first. Now the scores are minus one, and zero.",
+   "pause": 0.9,
+   "chapter": "The log-sum-exp trick"
+  },
+  {
+   "id": "safe",
+   "text": "The answer is the same, because only the difference counts. Twenty seven percent, and seventy three percent.",
+   "pause": 1
+  },
+  {
+   "id": "lse",
+   "text": "The same trick for the log of a sum is called log sum exp. The big machine learning libraries all use it.",
+   "pause": 0.9
+  },
+  {
+   "id": "quiz",
+   "text": "Your turn. Two scores, both five hundred thousand. What are the two probabilities?",
+   "pause": 4,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "answer",
+   "text": "One half each. Subtract the biggest, and both scores are zero.",
+   "pause": 0.8
+  },
+  {
+   "id": "end",
+   "text": "A computer rounds every number. Keep yours in the range where the dots are.",
+   "pause": 1
+  }
+ ]
+}

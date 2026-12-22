@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>21.11 Mixture of experts</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+.mx { display: inline-grid; position: relative; vertical-align: middle; gap: 0 0.42em; padding: 0 0.3em; margin: 0 0.06em; line-height: 1.08; text-align: center; }
+.mx::before, .mx::after { content: ""; position: absolute; top: 4px; bottom: -2px; width: 14px; border: 5px solid; }
+.mx::before { left: 0; border-right: 0; } .mx::after { right: 0; border-left: 0; }
+#art text.tiny { font-size: 38px; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="93.02" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="experts-0.3">21.11</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="experts-0.3">Mixture of experts</div>
+    <div class="say" style="top: 330px;" data-in="experts" data-out="router-0.3">8 copies of the feed forward part</div>
+    <div class="say" style="top: 330px;" data-in="router" data-out="pick-0.3">the router: a score for every expert</div>
+    <div class="say" style="top: 330px;" data-in="pick" data-out="count-0.3"><span class='red'>only the best 2 work</span></div>
+    <div class="say" style="top: 480px;" data-in="mix:seventy" data-out="next-0.2">70% + 30%</div>
+    <div class="say" style="top: 480px;" data-in="next" data-out="count-0.3">another word, other experts</div>
+    <div class="say" style="top: 330px;" data-in="count:mixtral-0.2" data-out="names-0.3">Mixtral 8 × 7B</div>
+    <div class="say" style="top: 450px;" data-in="count:forty" data-out="names-0.3">holds 47 billion</div>
+    <div class="say" style="top: 540px;" data-in="count:thirteen" data-out="names-0.3"><span class='red'>uses 13 billion a word</span></div>
+    <div class="say" style="top: 330px;" data-in="count" data-out="count:mixtral-0.4">8 stored, 2 paid</div>
+    <div class="say" style="top: 330px;" data-in="names" data-out="load-0.3">not “the history expert”</div>
+    <div class="say" style="top: 480px;" data-in="names:commas" data-out="load-0.3"><span class='red'>more like “the comma expert”</span></div>
+    <div class="say" style="top: 330px;" data-in="load" data-out="bal-0.3">a few get all the words</div>
+    <div class="say" style="top: 330px;" data-in="bal" data-out="mem-0.3">a penalty keeps the load even</div>
+    <div class="say" style="top: 330px;" data-in="mem" data-out="quiz-0.4">but all must sit in memory</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 380px;" data-in="quiz+0.3" data-out="end-0.4">16 experts, 2 used: what share works?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="big" style="top: 660px;" data-in="answer" data-out="end-0.4">⅛</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Store a lot, and use only what this word needs</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 21.12 Fine-tuning with LoRA</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="91.52" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0";
+const I2 = [[1, 0], [0, 1]], mix = (A, B, s) => A.map((r, i) => r.map((v, j) => v + (B[i][j] - v) * s));
+const mm = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const ap = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+const rot = (d) => [[Math.cos(d * R), -Math.sin(d * R)], [Math.sin(d * R), Math.cos(d * R)]], diag = (a, b) => [[a, 0], [0, b]];
+const poly = (pts, end = "") => "M" + pts.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join("L") + end;
+add("path", { d: "M95 75H1025V1005H95Z" }, add("clipPath", { id: "frame" }));
+// A plane whose drawings stay inside its frame.
+const world = (r, o = {}) => {
+  const g = add("g", {}), P = plane({ x: o.x || [-r, r], y: o.y || [-r, r], parent: g }), c = add("g", { "clip-path": "url(#frame)" }, g);
+  return { g, c, X: P.X, Y: P.Y, path: P.path, to: (v) => [P.X(v[0]), P.Y(v[1])] };
+};
+// The grid after a matrix has moved it.
+const warp = (W, col = BLUE, n = 9) => {
+  const e = add("path", { fill: "none", stroke: col, "stroke-width": 3.5, "stroke-opacity": 0.45 }, W.c);
+  return (M, o = 1) => { let d = ""; for (let i = -n; i <= n; i++) d += poly([[i, -n], [i, n]].map((v) => W.to(ap(M, v)))) + poly([[-n, i], [n, i]].map((v) => W.to(ap(M, v)))); set(e, { d, o, "stroke-width": 3.5 + 9 * Math.max(0, 1 - Math.abs(M[0][0] * M[1][1] - M[0][1] * M[1][0]) / 0.06) }); };
+};
+const vec = (W, col, w = 13) => { const e = add("path", { fill: col }, W.c); return (v, o = 1, from = [0, 0]) => set(e, { d: arrow(...W.to(from), ...W.to(v), w), o }); };
+const ray = (W, col, w = 5) => { const e = add("line", { stroke: col, "stroke-width": w, "stroke-dasharray": "4 15", "stroke-linecap": "round" }, W.c); return ([x, y], o = 1) => { const k = 20 / Math.hypot(x, y), a = W.to([-x * k, -y * k]), b = W.to([x * k, y * k]); set(e, { x1: a[0], y1: a[1], x2: b[0], y2: b[1], o }); }; };
+// A circle after a matrix has moved it.
+const loop = (W, col, w = 9, fill = "none") => { const e = add("path", { fill, "fill-opacity": 0.13, stroke: col, "stroke-width": w, "stroke-linejoin": "round" }, W.c); return (M, o = 1, r = 1) => set(e, { d: poly(Array.from({ length: 97 }, (_, i) => W.to(ap(M, [r * Math.cos(i * 3.75 * R), r * Math.sin(i * 3.75 * R)]))), "Z"), o }); };
+const word = (g, cls = "", anchor = "middle") => { const e = add("text", { class: cls, "text-anchor": anchor }, g); return (x, y, text, o = 1) => set(e, { x, y, text, o }); };
+// A matrix of numbers in brackets: x, y is its top left corner, s the size of a cell.
+const mat = (g, x, y, s, rows, cls = "lg", w = s) => {
+  const n = rows.length, m = rows[0].length, box = add("g", {}, g);
+  add("path", { d: `M${x + 22} ${y}H${x}V${y + n * s}H${x + 22}M${x + m * w - 22} ${y}H${x + m * w}V${y + n * s}H${x + m * w - 22}`, fill: "none", stroke: INK, "stroke-width": 6 }, box);
+  return { box, t: rows.map((r, i) => r.map((v, j) => add("text", { x: x + (j + 0.5) * w, y: y + (i + 0.5) * s + 27, "text-anchor": "middle", class: cls, text: v }, box))) };
+};
+// Filled tiles, with a number in each if given.
+const tiles = (g, x, y, s, rows, fill, cls = "on") => rows.map((r, i) => r.map((v, j) => {
+  const c = add("g", {}, g), e = add("rect", { x: x + j * s + 3, y: y + i * s + 3, width: s - 6, height: s - 6, rx: Math.min(8, s / 8), fill: typeof fill === "function" ? fill(v, i, j) : fill }, c);
+  return { c, e, t: add("text", { x: x + (j + 0.5) * s, y: y + (i + 0.5) * s + 18, "text-anchor": "middle", class: v === 0 ? cls.replace("on", "bare q") : cls, text: v }, c) };
+}));
+// The sign for a Kronecker product.
+const ox = (g, x, y, r = 34) => add("path", { d: `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0M${x - r / 2} ${y - r / 2}l${r} ${r}M${x + r / 2} ${y - r / 2}l${-r} ${r}`, fill: "none", stroke: INK, "stroke-width": 6 }, g);
+const block = (g, x, y, w, h, col, text = "", cls = "lg on") => { const b = add("g", {}, g); add("rect", { x, y, width: w, height: h, rx: 6, fill: col }, b); if (text) add("text", { x: x + w / 2, y: y + h / 2 + 26, "text-anchor": "middle", class: cls, "font-style": "italic", text }, b); return b; };
+// Random dots that are the same every time.
+const dice = (n, seed = 7) => { let s = seed; const u = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) u(); return Array.from({ length: n }, () => { const a = Math.sqrt(-2 * Math.log(u())), b = 2 * Math.PI * u(); return [a * Math.cos(b), a * Math.sin(b)]; }); };
+
+// A group, or a text, that shows from one moment to another.
+const grp = (i, o, g = "art") => add("g", { ...(i ? { "data-in": i } : {}), ...(o ? { "data-out": o } : {}) }, g);
+const tx = (g, x, y, text, cls = "", i, o, anchor = "middle") => add("text", { x, y, class: cls, "text-anchor": anchor, text, ...(i ? { "data-in": i } : {}), ...(o ? { "data-out": o } : {}) }, g);
+const stroke = (g, col, w = 8, more = {}) => add("path", { fill: "none", stroke: col, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, g);
+const dot = (g, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, g);
+const rnd = (seed) => { let s = seed; const u = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) u(); return u; };
+const range = (n) => Array.from({ length: n }, (_, i) => i);
+
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const blend = (a, b, s) => { const p = rgb(a), q = rgb(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * clamp(s))).join(",")})`; };
+const lerp = (a, b, s) => a + (b - a) * s, soft = (s) => { const m = Math.max(...s), e = s.map((v) => Math.exp(v - m)), t = e.reduce((a, b) => a + b, 0); return e.map((v) => v / t); };
+// A word in a box; move it with set(chip.g, { transform }).
+const chip = (g, x, y, w, text, o = {}) => { const c = add("g", { ...(o.i ? { "data-in": o.i } : {}), ...(o.o ? { "data-out": o.o } : {}) }, g), r = add("rect", { x: x - w / 2, y: y - 42, width: w, height: 84, rx: 12, fill: o.fill || "#fbf8f1", stroke: o.stroke || INK, "stroke-width": 5 }, c), t = tx(c, x, y + 17, text, o.cls || "bare"); return { g: c, r, t, x, y, w }; };
+// An arc from one box to another, over the words.
+const arc = (g, x1, x2, y, h, col, w = 9) => add("path", { d: `M${x1} ${y}C${x1} ${y - h} ${x2} ${y - h} ${x2} ${y}`, fill: "none", stroke: col, "stroke-width": w, "stroke-linecap": "round" }, g);
+const cells = (g, x, y, s, n, m, more = () => ({})) => range(n).map((i) => range(m).map((j) => add("rect", { x: x + j * s + 2, y: y + i * s + 2, width: s - 4, height: s - 4, rx: Math.min(8, s / 7), fill: BLUE, ...more(i, j) }, g)));
+// Bars side by side on the line y = base.
+const barrow = (g, xs, w, base, cols) => { const b = xs.map((x, i) => add("rect", { x: x - w / 2, width: w, rx: 5, fill: Array.isArray(cols) ? cols[i] : cols }, g)); return (hs, o = 1) => b.forEach((e, i) => set(e, { y: base - Math.max(0, hs[i]), height: Math.max(0, hs[i]), o })); };
+const ease3 = (x) => { x = clamp(x); return x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2; };
+const ital = (e) => { e.setAttribute("font-style", "italic"); return e; };
+
+const B = grp(0.1, "experts-0.3"), big = add("rect", { fill: BLUE, rx: 14 }, B), bw = ["the", "cat", "sat"].map((w) => chip(B, 0, 540, 130, w));
+// A word, the router and eight experts.
+const M = grp("experts-0.1", "names-0.2"), EX = range(8).map((i) => 152 + i * 116.5), W = [["comma", [0.4, 2.6, 0.2, 0.7, 1.1, 1.752, 0.3, 0.1]], ["river", [1.9, 0.2, 0.6, 0.1, 0.5, 0.3, 2.7, 0.4]], ["seven", [0.3, 0.5, 0.2, 2.3, 0.1, 0.6, 0.4, 2.0]]], ex = EX.map((x, i) => { const r = add("rect", { x: x - 50, y: 330, width: 100, height: 190, rx: 10, stroke: BLUE, "stroke-width": 6 }, M), n = tx(M, x, 445, i + 1, "lg"); return { r, n }; }), Rg = grp("router-0.1", null, M), rl = EX.map((x) => add("line", { x1: 560, y1: 760, x2: x, y2: 640, stroke: INK }, Rg)), sb = barrow(Rg, EX, 60, 640, GOLD); add("rect", { x: 410, y: 755, width: 300, height: 90, rx: 45, fill: GOLD }, Rg); tx(Rg, 560, 815, "router", "bare"); add("path", { d: "M560 905V850", stroke: INK, "stroke-width": 7 }, Rg); const wd = chip(M, 560, 950, 210, ""); const Og = grp("mix-0.1", null, M), ol = [0, 1].map(() => add("line", { x2: 560, y2: 190, y1: 325, stroke: RED }, Og)), os = [0, 1].map(() => tx(Og, 0, 280, "", "red")); add("circle", { cx: 560, cy: 160, r: 44, fill: "#fbf8f1", stroke: INK, "stroke-width": 7 }, Og); add("path", { d: "M535 160H585M560 135V185", stroke: INK, "stroke-width": 8 }, Og);
+const sh = W.map(([, s]) => { const o = s.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).slice(0, 2), p = soft(o.map((v) => v[0])); return { i: o.map((v) => v[1]), p }; });
+// What experts really learn.
+const N = grp("names-0.1", "load-0.3"); [["history", 0], ["maths", 0], [",  ;  :", 1], ["the, a, an", 1]].forEach(([s, y], i) => { const x = 320 + (i % 2) * 480, yy = 330 + y * 400, g = grp(y ? "names:commas" : null, null, N); add("rect", { x: x - 190, y: yy - 120, width: 380, height: 240, rx: 14, fill: "#fbf8f1", stroke: y ? RED : "#9a968c", "stroke-width": 8 }, g); tx(g, x, yy + 22, s, "lg" + (y ? " red" : " q")); }); const cross = grp("names:not", null, N); add("path", { d: "M130 330H990", stroke: RED, "stroke-width": 9 }, cross);
+// Loads of the experts, and their place in memory.
+const Lo = grp("load-0.1", "mem-0.3"), lb = barrow(Lo, EX, 90, 850, RED), l0 = [430, 90, 40, 610, 25, 60, 20, 45], sm = l0.reduce((a, b) => a + b) / 8; add("line", { x1: 95, x2: 1025, y1: 850, y2: 850, stroke: INK, "stroke-width": 5 }, Lo); EX.forEach((x, i) => tx(Lo, x, 920, i + 1, "q")); tx(Lo, 95, 130, "words for each expert", "q", null, null, "start");
+const Y = grp("mem-0.1", "quiz-0.4"); add("rect", { x: 100, y: 230, width: 920, height: 620, rx: 20, fill: "none", stroke: INK, "stroke-width": 9 }, Y); tx(Y, 560, 930, "memory", "q"); range(8).forEach((i) => { const x = 235 + (i % 4) * 217, y = 385 + Math.floor(i / 4) * 300, a = i === 1 || i === 5; add("rect", { x: x - 90, y: y - 110, width: 180, height: 220, rx: 12, fill: a ? RED : "#c9c2b3" }, Y); tx(Y, x, y + 22, a ? "" : "z z", "lg", "mem:sleep-0.3"); });
+const Q = grp("quiz-0.2"), qr = range(16).map((i) => add("rect", { x: 130 + (i % 4) * 220, y: 120 + Math.floor(i / 4) * 220, width: 195, height: 195, rx: 12, fill: BLUE }, Q));
+lesson((t) => {
+  const z = go("ask", 2.6); set(big, { x: 560 - lerp(150, 330, z), y: 540 - lerp(130, 400, z), width: lerp(300, 660, z), height: lerp(260, 800, z), "fill-opacity": 0.85 }); bw.forEach((c, i) => { const u = ((t * 0.28 + i / 3) % 1); c.g.setAttribute("transform", `translate(${95 + 65 + u * 800} 0)`); c.g.style.opacity = Math.min(1, u * 8, (1 - u) * 8); });
+  const nx = at("next"), k = t < nx ? 0 : t < nx + 1.6 ? 1 : 2, since = t < nx ? 9 : (t - nx) % 1.6, st = k === 2 && t > nx + 3.2 ? 9 : since, on = k === 0 ? go("pick:two") : clamp(st / 0.4), s = W[k][1], h = sh[k]; ex.forEach((e, i) => { e.r.style.opacity = go(i ? at("experts:eight") + i * 0.1 - 0.3 : at("experts") - 0.1); const a = h.i.includes(i); set(e.r, { fill: a && on > 0 ? blend("#fbf8f1", RED, on) : "#fbf8f1", stroke: a && on > 0.5 ? RED : BLUE, "stroke-opacity": a ? 1 : 1 - 0.7 * on }); set(e.n, { class: a && on > 0.5 ? "lg on" : "lg", o: go(i ? at("experts:eight") + i * 0.1 - 0.3 : at("experts") - 0.1) * (a ? 1 : 1 - 0.7 * on) }); rl[i].setAttribute("stroke-width", a ? 5 + 8 * on : 5 - 3 * on); rl[i].setAttribute("stroke", a && on > 0.5 ? RED : INK); }); sb(s.map((v) => 32 * v * (k ? 1 : go("router:score", 0.7)))); wd.t.textContent = W[k][0]; h.i.forEach((i, j) => { set(ol[j], { x1: EX[i], "stroke-width": 26 * h.p[j], o: k ? on : 1 }); set(os[j], { x: EX[i] < 560 ? EX[i] - 40 : Math.min(980, EX[i] + 40), y: 270, text: Math.round(h.p[j] * 100) + "%", o: k ? on : go("mix:share") }); });
+  const g = line("load", 3.2), e = go("bal:penalty", 1.8); lb(l0.map((v) => lerp(lerp(sm * 0.5, v, g), sm, e)));
+  qr.forEach((r, i) => r.setAttribute("fill", (i === 5 || i === 14) && t > at("answer") ? RED : t > at("answer") ? "#c9c2b3" : BLUE));
+});
+</script>
+</body>
+</html>

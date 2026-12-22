@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>16.8 Matrix completion and recommender systems</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+.mx { display: inline-grid; position: relative; vertical-align: middle; gap: 0 0.42em; padding: 0 0.3em; margin: 0 0.06em; line-height: 1.08; text-align: center; }
+.mx::before, .mx::after { content: ""; position: absolute; top: 4px; bottom: -2px; width: 14px; border: 5px solid; }
+.mx::before { left: 0; border-right: 0; } .mx::after { right: 0; border-left: 0; }
+#art text.tiny { font-size: 38px; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="103.73" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="ask:holes-0.3">16.8</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="ask:holes-0.3"><span style='font-size:100px'>Matrix completion and recommender systems</span></div>
+    <div class="say" style="top: 330px;" data-in="ask:holes" data-out="taste-0.3">what goes in the holes?</div>
+    <div class="say" style="top: 330px;" data-in="taste:action" data-out="dot-0.3">taste = <span class='red'>action</span>, <span class='blue'>romance</span></div>
+    <div class="say" style="top: 560px;" data-in="film:action" data-out="dot-0.3">film = <span class='red'>action</span>, <span class='blue'>romance</span></div>
+    <div class="eq" style="top: 330px;" data-in="dot:two#2" data-out="rank-0.3"><span class='red'>2 · 1</span> + <span class='blue'>1 · 1</span> = 3</div>
+    <div class="say" style="top: 470px;" data-in="dot:product" data-out="rank-0.3">a dot product</div>
+    <div class="say" style="top: 330px;" data-in="rank:tall" data-out="learn-0.3">tall × wide = the table</div>
+    <div class="say" style="top: 560px;" data-in="rank:rank" data-out="learn-0.3">rank 2</div>
+    <div class="say" style="top: 330px;" data-in="learn" data-out="fill-0.3">start at random, change until it fits</div>
+    <div class="mid q" style="top: 650px;" data-in="learn:change" data-out="fill-0.3">error on the known cells</div>
+    <div class="big" style="top: 720px; font-size:120px" data-in="learn:change" data-out="fill-0.3"><span id='er'></span></div>
+    <div class="say" style="top: 330px;" data-in="fill" data-out="big-0.3"><span class='red'>the holes are filled</span></div>
+    <div class="say" style="top: 330px;" data-in="big" data-out="reg-0.3">100 million ratings</div>
+    <div class="say" style="top: 540px;" data-in="big:ninety" data-out="reg-0.3">99% is empty</div>
+    <div class="say" style="top: 330px;" data-in="reg" data-out="cold-0.3">error + <span class='shade'>size of the numbers</span></div>
+    <div class="mid q" style="top: 560px;" data-in="reg:regularisation" data-out="cold-0.3">regularisation</div>
+    <div class="say" style="top: 330px;" data-in="cold" data-out="quiz-0.4">cold start</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 380px;" data-in="quiz+0.3" data-out="end-0.4">you: <span class='red'>2</span>, <span class='blue'>1</span></div>
+    <div class="say" style="top: 470px;" data-in="quiz+1.5" data-out="end-0.4">film: <span class='red'>1</span>, <span class='blue'>2</span></div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="big" style="top: 660px;" data-in="answer" data-out="end-0.4">4</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">A few numbers for you, a few for the film, one dot product</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 16.9 Topic models and anomaly detection</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="102.23" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0";
+const I2 = [[1, 0], [0, 1]], mix = (A, B, s) => A.map((r, i) => r.map((v, j) => v + (B[i][j] - v) * s));
+const mm = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const ap = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+const rot = (d) => [[Math.cos(d * R), -Math.sin(d * R)], [Math.sin(d * R), Math.cos(d * R)]], diag = (a, b) => [[a, 0], [0, b]];
+const poly = (pts, end = "") => "M" + pts.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join("L") + end;
+add("path", { d: "M95 75H1025V1005H95Z" }, add("clipPath", { id: "frame" }));
+// A plane whose drawings stay inside its frame.
+const world = (r, o = {}) => {
+  const g = add("g", {}), P = plane({ x: o.x || [-r, r], y: o.y || [-r, r], parent: g }), c = add("g", { "clip-path": "url(#frame)" }, g);
+  return { g, c, X: P.X, Y: P.Y, path: P.path, to: (v) => [P.X(v[0]), P.Y(v[1])] };
+};
+// The grid after a matrix has moved it.
+const warp = (W, col = BLUE, n = 9) => {
+  const e = add("path", { fill: "none", stroke: col, "stroke-width": 3.5, "stroke-opacity": 0.45 }, W.c);
+  return (M, o = 1) => { let d = ""; for (let i = -n; i <= n; i++) d += poly([[i, -n], [i, n]].map((v) => W.to(ap(M, v)))) + poly([[-n, i], [n, i]].map((v) => W.to(ap(M, v)))); set(e, { d, o, "stroke-width": 3.5 + 9 * Math.max(0, 1 - Math.abs(M[0][0] * M[1][1] - M[0][1] * M[1][0]) / 0.06) }); };
+};
+const vec = (W, col, w = 13) => { const e = add("path", { fill: col }, W.c); return (v, o = 1, from = [0, 0]) => set(e, { d: arrow(...W.to(from), ...W.to(v), w), o }); };
+const ray = (W, col, w = 5) => { const e = add("line", { stroke: col, "stroke-width": w, "stroke-dasharray": "4 15", "stroke-linecap": "round" }, W.c); return ([x, y], o = 1) => { const k = 20 / Math.hypot(x, y), a = W.to([-x * k, -y * k]), b = W.to([x * k, y * k]); set(e, { x1: a[0], y1: a[1], x2: b[0], y2: b[1], o }); }; };
+// A circle after a matrix has moved it.
+const loop = (W, col, w = 9, fill = "none") => { const e = add("path", { fill, "fill-opacity": 0.13, stroke: col, "stroke-width": w, "stroke-linejoin": "round" }, W.c); return (M, o = 1, r = 1) => set(e, { d: poly(Array.from({ length: 97 }, (_, i) => W.to(ap(M, [r * Math.cos(i * 3.75 * R), r * Math.sin(i * 3.75 * R)]))), "Z"), o }); };
+const word = (g, cls = "", anchor = "middle") => { const e = add("text", { class: cls, "text-anchor": anchor }, g); return (x, y, text, o = 1) => set(e, { x, y, text, o }); };
+// A matrix of numbers in brackets: x, y is its top left corner, s the size of a cell.
+const mat = (g, x, y, s, rows, cls = "lg", w = s) => {
+  const n = rows.length, m = rows[0].length, box = add("g", {}, g);
+  add("path", { d: `M${x + 22} ${y}H${x}V${y + n * s}H${x + 22}M${x + m * w - 22} ${y}H${x + m * w}V${y + n * s}H${x + m * w - 22}`, fill: "none", stroke: INK, "stroke-width": 6 }, box);
+  return { box, t: rows.map((r, i) => r.map((v, j) => add("text", { x: x + (j + 0.5) * w, y: y + (i + 0.5) * s + 27, "text-anchor": "middle", class: cls, text: v }, box))) };
+};
+// Filled tiles, with a number in each if given.
+const tiles = (g, x, y, s, rows, fill, cls = "on") => rows.map((r, i) => r.map((v, j) => {
+  const c = add("g", {}, g), e = add("rect", { x: x + j * s + 3, y: y + i * s + 3, width: s - 6, height: s - 6, rx: Math.min(8, s / 8), fill: typeof fill === "function" ? fill(v, i, j) : fill }, c);
+  return { c, e, t: add("text", { x: x + (j + 0.5) * s, y: y + (i + 0.5) * s + 18, "text-anchor": "middle", class: v === 0 ? cls.replace("on", "bare q") : cls, text: v }, c) };
+}));
+// The sign for a Kronecker product.
+const ox = (g, x, y, r = 34) => add("path", { d: `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0M${x - r / 2} ${y - r / 2}l${r} ${r}M${x + r / 2} ${y - r / 2}l${-r} ${r}`, fill: "none", stroke: INK, "stroke-width": 6 }, g);
+const block = (g, x, y, w, h, col, text = "", cls = "lg on") => { const b = add("g", {}, g); add("rect", { x, y, width: w, height: h, rx: 6, fill: col }, b); if (text) add("text", { x: x + w / 2, y: y + h / 2 + 26, "text-anchor": "middle", class: cls, "font-style": "italic", text }, b); return b; };
+// Random dots that are the same every time.
+const dice = (n, seed = 7) => { let s = seed; const u = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) u(); return Array.from({ length: n }, () => { const a = Math.sqrt(-2 * Math.log(u())), b = 2 * Math.PI * u(); return [a * Math.cos(b), a * Math.sin(b)]; }); };
+
+// A group, or a text, that shows from one moment to another.
+const grp = (i, o, g = "art") => add("g", { ...(i ? { "data-in": i } : {}), ...(o ? { "data-out": o } : {}) }, g);
+const tx = (g, x, y, text, cls = "", i, o, anchor = "middle") => add("text", { x, y, class: cls, "text-anchor": anchor, text, ...(i ? { "data-in": i } : {}), ...(o ? { "data-out": o } : {}) }, g);
+const stroke = (g, col, w = 8, more = {}) => add("path", { fill: "none", stroke: col, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, g);
+const dot = (g, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, g);
+const rnd = (seed) => { let s = seed; const u = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) u(); return u; };
+const range = (n) => Array.from({ length: n }, (_, i) => i);
+
+const cloud = (n, seed, [mx, my], sx, sy = sx, deg = 0) => dice(n, seed).map(([a, b]) => { const p = ap(rot(deg), [a * sx, b * sy]); return [mx + p[0], my + p[1]]; });
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const blend = (a, b, s) => { const p = rgb(a), q = rgb(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * clamp(s))).join(",")})`; };
+const bell = (x, m, s) => Math.exp(-((x - m) ** 2) / (2 * s * s)) / (s * Math.sqrt(2 * Math.PI));
+const oval = ([mx, my], M, r) => (v) => { const p = ap(M, [r * v[0], r * v[1]]); return [mx + p[0], my + p[1]]; };
+const ringPts = range(73).map((i) => [Math.cos(i * 5 * R), Math.sin(i * 5 * R)]);
+const d2 = (p, q) => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2;
+const avg = (ps) => ps.reduce((s, p) => [s[0] + p[0] / ps.length, s[1] + p[1] / ps.length], [0, 0]);
+// k-means: every round of labels and centres, from a start.
+const rounds = (pts, cs) => { const out = []; for (let it = 0; it < 30; it++) { const l = pts.map((p) => cs.map((c, i) => [d2(p, c), i]).sort((a, b) => a[0] - b[0])[0][1]), nx = cs.map((c, i) => { const g = pts.filter((_, j) => l[j] === i); return g.length ? avg(g) : c; }); out.push({ l, from: cs, to: nx, cost: pts.reduce((s, p, j) => s + d2(p, nx[l[j]]), 0) }); if (nx.every((c, i) => d2(c, cs[i]) < 1e-9)) break; cs = nx; } return out; };
+const star = (g, col, r = 30) => { const e = add("path", { fill: col, stroke: INK, "stroke-width": 7 }, g); return (x, y, o = 1) => set(e, { d: `M${x} ${y - r}L${x + r} ${y}L${x} ${y + r}L${x - r} ${y}Z`, o }); };
+
+const U = [[2, 1], [0.5, 2], [2, 2], [1, 2]], V = [[1, 1], [2, 0], [0, 2], [1, 1.5]], names = ["Ana", "Ben", "Cara", "Dan"], hole = [[1, 1], [1, 2], [0, 3], [3, 0]], isH = (i, k) => hole.some((h) => h[0] === i && h[1] === k), dotp = (a, b) => a[0] * b[0] + a[1] * b[1], sh = (v) => (Math.abs(v - Math.round(v)) < 0.05 ? fix(v) : fix(v, 1));
+// Learn the two small matrices from the known cells alone.
+const u = dice(16, 4), RUN = []; let A = U.map((_, i) => [0.9 + 0.45 * u[i][0], 0.9 + 0.45 * u[i][1]]), B = V.map((_, i) => [0.9 + 0.45 * u[i + 4][0], 0.9 + 0.45 * u[i + 4][1]]); const truth = U.map((a) => V.map((b) => dotp(a, b)));
+for (let it = 0; it <= 24000; it++) { const E = A.map((a, i) => B.map((b, k) => (isH(i, k) ? 0 : dotp(a, b) - truth[i][k]))); if (it % 20 === 0) RUN.push({ A, B, e: Math.sqrt(E.flat().reduce((s, v) => s + v * v, 0) / 12) }); const a2 = A.map((a, i) => a.map((v, d) => v - 0.03 * E[i].reduce((s, e, k) => s + e * B[k][d], 0))); B = B.map((b, k) => b.map((v, d) => v - 0.03 * E.reduce((s, r, i) => s + r[k] * A[i][d], 0))); A = a2; }
+window.RUN = RUN;
+const S = 165, X0 = 365, Y0 = 345, G = add("g", {}), cells = names.map((n, i) => { tx(G, 78, Y0 + (i + 0.5) * S + 18, n, "", null, null, "start"); return V.map((_, k) => { const c = add("g", {}, G), r = add("rect", { x: X0 + k * S + 4, y: Y0 + i * S + 4, width: S - 8, height: S - 8, rx: 8 }, c); return { c, r, t: tx(c, X0 + (k + 0.5) * S, Y0 + (i + 0.5) * S + 22, "", "bare") }; }); });
+const film = V.map((_, k) => tx(G, X0 + (k + 0.5) * S, 130, "film " + (k + 1), "sm q")), fu = U.map((_, i) => [0, 1].map((d) => tx(G, 233 + d * 84, Y0 + (i + 0.5) * S + 18, "", "sm bare " + ["red", "blue"][d]))), fv = V.map((_, k) => [0, 1].map((d) => tx(G, X0 + (k + 0.5) * S, 215 + d * 70, "", "sm bare " + ["red", "blue"][d]))), box1 = add("rect", { x: 62, y: Y0 + 8, width: 293, height: S - 16, rx: 10, fill: "none", stroke: GOLD, "stroke-width": 7 }, G), box2 = add("rect", { x: X0 + 10, y: 158, width: S - 20, height: 145, rx: 10, fill: "none", stroke: GOLD, "stroke-width": 7 }, G), tall = add("rect", { x: 190, y: Y0, width: 168, height: 4 * S, rx: 10, fill: "none", stroke: INK, "stroke-width": 6 }, G), wide = add("rect", { x: X0, y: 158, width: 4 * S, height: 145, rx: 10, fill: "none", stroke: INK, "stroke-width": 6 }, G);
+// A big table with one cell in a hundred filled.
+const BG = grp("big-0.1", "cold-0.3"), K = 62; add("rect", { x: 95, y: 75, width: K * 15, height: K * 15, fill: "#e6decd" }, BG); const v = rnd(3), full = range(K * K).filter(() => v() < 0.012).map((q, i) => { const e = add("rect", { x: 95 + (q % K) * 15, y: 75 + Math.floor(q / K) * 15, width: 15, height: 15, fill: i % 3 ? BLUE : RED }, BG); return e; });
+const C = grp("cold-0.1", "quiz-0.4"); range(6).forEach((i) => range(6).forEach((k) => { const n = k === 5, e = add("rect", { x: 110 + k * 150 + (n ? 20 : 0), y: 180 + i * 130, width: 140, height: 120, rx: 8, fill: n ? "none" : (i * 5 + k * 3) % 4 ? BLUE : "#e6decd", "fill-opacity": n ? 1 : 0.35 + 0.13 * ((i * 7 + k * 5) % 5), stroke: n ? RED : "none", "stroke-width": 6, ...(n ? { "data-in": "cold:new" } : {}) }, C); if (n) tx(C, 950, 265 + i * 130, "?", "red", "cold:new"); })); tx(C, 950, 140, "new", "red", "cold:new");
+const Q = grp("quiz-0.2"); tiles(Q, 180, 330, 190, [["2", "1"]], (_, i, k) => (k ? BLUE : RED), "lg on"); tiles(Q, 180, 640, 190, [["1", "2"]], (_, i, k) => (k ? BLUE : RED), "lg on"); tx(Q, 370, 290, "you", "q"); tx(Q, 370, 910, "film", "q"); tx(Q, 275, 600, "×"); tx(Q, 465, 600, "×"); tx(Q, 720, 455, "2", "lg red", "answer"); tx(Q, 860, 455, "+ 2", "lg blue", "answer+0.4"); tx(Q, 790, 640, "= 4", "xl", "answer+0.9");
+lesson((t) => {
+  G.style.opacity = show(0.1, "big-0.3"); const learn = t >= at("learn:random") - 0.1, s = t < at("learn:change") ? 0 : line("learn:change", at("fill") - at("learn:change")), n = Math.round((RUN.length - 1) * s ** 3), M = learn ? RUN[n] : { A: U, B: V, e: 0 };
+  const sw = learn ? 1 : 1 - go("learn", 0.4) * 0.8, fo = go("fill:holes");
+  names.forEach((_, i) => { fu[i].forEach((e, d) => set(e, { text: learn ? fix(M.A[i][d], 1) : sh(U[i][d]), o: go(at("taste:" + (d ? "romance" : "action")) + i * 0.12, 0.3) * sw })); });
+  V.forEach((_, k) => { fv[k].forEach((e, d) => set(e, { text: learn ? fix(M.B[k][d], 1) : sh(V[k][d]), o: go(at("film:" + (d ? "romance" : "action")) + k * 0.12, 0.3) * sw })); });
+  cells.forEach((r, i) => r.forEach((c, k) => { const h = isH(i, k), p = dotp(M.A[i], M.B[k]), tr = truth[i][k], off = learn ? Math.min(1, Math.abs(p - tr)) : 0, ho = h ? fo : 1; set(c.r, { fill: h ? (fo > 0 ? GOLD : PAPER) : BLUE, "fill-opacity": h ? 0.35 * fo : (0.12 + 0.13 * tr).toFixed(3), stroke: h ? RED : "none", "stroke-width": h ? 5 : 0, "stroke-dasharray": h ? "12 10" : "" }); set(c.t, { text: h ? (fo > 0.3 ? sh(tr) : "?") : sh(tr), class: h ? "bare red" : tr > 4.5 ? "bare on" : "bare" }); c.c.style.opacity = go(at(0.2) + (i + k) * 0.08, 0.3) * (h && t > at("only") && t < at("fill") ? 1 - 0.7 * show("only", "fill-0.2") : 1); }));
+  box1.style.opacity = show("dot:ana", "rank-0.3"); box2.style.opacity = show("dot:film", "rank-0.3"); tall.style.opacity = show("rank:tall", "learn-0.3"); wide.style.opacity = show("rank:wide", "learn-0.3"); $("er").textContent = fix(M.e, 2);
+  const bn = cells[1][1].r, by = cells[1][2].r; set(bn, { "stroke-width": 5 + 9 * show("fill:like", "fill:love-0.3") }); set(by, { "stroke-width": 5 + 9 * go("fill:love") });
+  full.forEach((e, i) => { e.style.opacity = go(at("big") + i * 0.025, 0.2); });
+});
+</script>
+</body>
+</html>

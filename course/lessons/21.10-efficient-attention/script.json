@@ -1,0 +1,102 @@
+{
+ "title": "21.10 Efficient attention",
+ "voice": "af_heart",
+ "speed": 0.95,
+ "lead_in": 0.8,
+ "tail": 1.5,
+ "youtube": {
+  "title": "KV Cache and Efficient Attention Explained | ML Math 21.10",
+  "about": "The attention table grows with the square of the text. This lesson shows where the work goes, how a cache saves most of it when a model writes, and three ways to draw fewer cells.",
+  "learn": [
+   "Why attention costs grow with the square of the length",
+   "What a KV cache stores, and what it saves",
+   "How a sliding window makes attention sparse",
+   "What a low-rank version does to the table"
+  ],
+  "references": [
+   "Pope et al., Efficiently Scaling Transformer Inference: https://arxiv.org/abs/2211.05102",
+   "Beltagy, Peters and Cohan, Longformer: https://arxiv.org/abs/2004.05150",
+   "Wang et al., Linformer: https://arxiv.org/abs/2006.04768",
+   "Dao et al., FlashAttention: https://arxiv.org/abs/2205.14135"
+  ],
+  "tags": [
+   "kv cache",
+   "efficient attention",
+   "sparse attention",
+   "linformer"
+  ],
+  "next": "21.11 Mixture of experts"
+ },
+ "lines": [
+  {
+   "id": "ask",
+   "text": "Every word looks at every word. Four words, sixteen cells. Eight words, sixty four cells.",
+   "pause": 1,
+   "chapter": "A table that grows"
+  },
+  {
+   "id": "big",
+   "text": "A book of a hundred thousand words? Ten billion cells. In every head, and in every layer.",
+   "pause": 1.1
+  },
+  {
+   "id": "write",
+   "text": "Now watch a model write. For each new word, it needs the keys and the values of all the words before.",
+   "pause": 1,
+   "chapter": "The KV cache"
+  },
+  {
+   "id": "waste",
+   "text": "The simple way computes all of them again, every time. But the old ones have not changed.",
+   "pause": 1.1
+  },
+  {
+   "id": "cache",
+   "text": "So keep them. This is the KV cache. Now each new word adds just one key, one value, and one row.",
+   "pause": 1.3
+  },
+  {
+   "id": "mem",
+   "text": "The price is memory. The cache grows with every word. In long chats, it can be bigger than the model itself.",
+   "pause": 1.1
+  },
+  {
+   "id": "window",
+   "text": "To save more, draw fewer cells. A sliding window looks only at the nearest words. This is sparse attention.",
+   "pause": 1.2,
+   "chapter": "Fewer cells"
+  },
+  {
+   "id": "layers",
+   "text": "Far words are not lost. In the next layer, the news travels one window further.",
+   "pause": 1.1
+  },
+  {
+   "id": "low",
+   "text": "Or squeeze the columns. Mix a thousand keys into a few summary keys. The table gets thin. This is the low rank idea.",
+   "pause": 1.2,
+   "chapter": "Low rank"
+  },
+  {
+   "id": "flash",
+   "text": "And sometimes you keep every cell, but handle them in small blocks that fit the fast memory of the chip. The answer is exact, and it comes much sooner.",
+   "pause": 1.1
+  },
+  {
+   "id": "quiz",
+   "text": "Your turn. The text gets three times as long. How many times bigger is the full attention table?",
+   "pause": 4,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "answer",
+   "text": "Nine times.",
+   "pause": 0.8
+  },
+  {
+   "id": "end",
+   "text": "Never compute the same thing twice, and skip the cells you do not need.",
+   "pause": 1
+  }
+ ]
+}

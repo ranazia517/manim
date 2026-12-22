@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>4.5 LU, Cholesky and QR</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+.mx { display: inline-grid; position: relative; vertical-align: middle; gap: 0 0.42em; padding: 0 0.3em; margin: 0 0.06em; line-height: 1.08; text-align: center; }
+.mx::before, .mx::after { content: ""; position: absolute; top: 4px; bottom: -2px; width: 14px; border: 5px solid; }
+.mx::before { left: 0; border-right: 0; } .mx::after { right: 0; border-left: 0; }
+#art text.tiny { font-size: 38px; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="102.65" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="elim-0.3">4.5</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="elim-0.3">LU, Cholesky and QR</div>
+    <div class="eq" style="top: 330px;" data-in="elim" data-out="lu-0.3"><span class='red'>4<i>x</i> + 2<i>y</i> = 8</span></div>
+    <div class="eq" style="top: 450px;" data-in="elim" data-out="elim:now-0.3"><span class='blue'>2<i>x</i> + 5<i>y</i> = 12</span></div>
+    <div class="eq" style="top: 450px;" data-in="elim:now" data-out="lu-0.3"><span class='blue'>4<i>y</i> = 8</span></div>
+    <div class="mid q" style="top: 580px;" data-in="elim:half" data-out="lu-0.3">row 2 − ½ × row 1</div>
+    <div class="eq" style="top: 690px;" data-in="back:two" data-out="lu-0.3"><span class='blue'><i>y</i> = 2</span></div>
+    <div class="eq" style="top: 790px;" data-in="back:one" data-out="lu-0.3"><span class='red'><i>x</i> = 1</span></div>
+    <div class="big" style="top: 330px;" data-in="lu:equals" data-out="chol-0.3"><i>A</i> = <i>LU</i></div>
+    <div class="mid" style="top: 530px;" data-in="lu:lower" data-out="chol-0.3"><i>L</i> remembers the step</div>
+    <div class="mid" style="top: 650px;" data-in="reuse" data-out="chol-0.3">new right side <i>b</i>?</div>
+    <div class="mid" style="top: 730px;" data-in="reuse:two" data-out="chol-0.3">solve <i>Lc</i> = <i>b</i>, then <i>Ux</i> = <i>c</i></div>
+    <div class="say" style="top: 330px;" data-in="lu:keep" data-out="lu:equals-0.3">keep the ½</div>
+    <div class="say" style="top: 330px;" data-in="chol:symmetric" data-out="chol:transpose-0.3">symmetric, positive definite</div>
+    <div class="big" style="top: 330px;" data-in="chol:transpose" data-out="qr-0.3"><i>A</i> = <i>LL</i><sup>T</sup></div>
+    <div class="say" style="top: 530px;" data-in="chol:square" data-out="cloud-0.3">a square root for matrices</div>
+    <div class="say" style="top: 530px;" data-in="cloud:multiply" data-out="qr-0.3">round dots → <i>Lz</i></div>
+    <div class="mid q" style="top: 630px;" data-in="cloud:shape" data-out="qr-0.3">covariance becomes <i>A</i></div>
+    <div class="eq" style="top: 330px;" data-in="qr:columns" data-out="q-0.3"><span class='mx' style='grid-template-columns:repeat(2,auto);'><span><span class='red'>3</span></span><span><span class='blue'>1</span></span><span><span class='red'>4</span></span><span><span class='blue'>3</span></span></span></div>
+    <div class="say" style="top: 590px;" data-in="shadow:remove" data-out="q-0.3"><span class='shade'>shadow</span> removed: a right angle</div>
+    <div class="big" style="top: 330px;" data-in="q" data-out="use-0.3"><i>A</i> = <i>QR</i></div>
+    <div class="mid" style="top: 530px;" data-in="q:clean" data-out="use-0.3"><i>Q</i> = <span class='mx' style='grid-template-columns:repeat(2,auto);'><span>0.6</span><span>−0.8</span><span>0.8</span><span>0.6</span></span></div>
+    <div class="mid" style="top: 700px;" data-in="q:triangle" data-out="use-0.3"><i>R</i> = <span class='mx' style='grid-template-columns:repeat(2,auto);'><span>5</span><span>3</span><span>0</span><span>1</span></span></div>
+    <div class="say" style="top: 400px;" data-in="use" data-out="quiz-0.4">none of them inverts the matrix</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 380px;" data-in="quiz+0.3" data-out="end-0.4">2<i>x</i> + <i>y</i> = 7</div>
+    <div class="eq" style="top: 480px;" data-in="quiz+1.5" data-out="end-0.4">3<i>y</i> = 9</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer:three" data-out="end-0.4"><span class='blue'><i>y</i> = 3</span></div>
+    <div class="eq" style="top: 750px;" data-in="answer:two#2" data-out="end-0.4"><span class='red'><i>x</i> = 2</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Split a hard matrix into easy ones</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 4.6 Singular value decomposition</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="101.15" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0";
+const I2 = [[1, 0], [0, 1]], mix = (A, B, s) => A.map((r, i) => r.map((v, j) => v + (B[i][j] - v) * s));
+const mm = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const ap = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+const rot = (d) => [[Math.cos(d * R), -Math.sin(d * R)], [Math.sin(d * R), Math.cos(d * R)]], diag = (a, b) => [[a, 0], [0, b]];
+const poly = (pts, end = "") => "M" + pts.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join("L") + end;
+add("path", { d: "M95 75H1025V1005H95Z" }, add("clipPath", { id: "frame" }));
+// A plane whose drawings stay inside its frame.
+const world = (r, o = {}) => {
+  const g = add("g", {}), P = plane({ x: o.x || [-r, r], y: o.y || [-r, r], parent: g }), c = add("g", { "clip-path": "url(#frame)" }, g);
+  return { g, c, X: P.X, Y: P.Y, path: P.path, to: (v) => [P.X(v[0]), P.Y(v[1])] };
+};
+// The grid after a matrix has moved it.
+const warp = (W, col = BLUE, n = 9) => {
+  const e = add("path", { fill: "none", stroke: col, "stroke-width": 3.5, "stroke-opacity": 0.45 }, W.c);
+  return (M, o = 1) => { let d = ""; for (let i = -n; i <= n; i++) d += poly([[i, -n], [i, n]].map((v) => W.to(ap(M, v)))) + poly([[-n, i], [n, i]].map((v) => W.to(ap(M, v)))); set(e, { d, o, "stroke-width": 3.5 + 9 * Math.max(0, 1 - Math.abs(M[0][0] * M[1][1] - M[0][1] * M[1][0]) / 0.06) }); };
+};
+const vec = (W, col, w = 13) => { const e = add("path", { fill: col }, W.c); return (v, o = 1, from = [0, 0]) => set(e, { d: arrow(...W.to(from), ...W.to(v), w), o }); };
+const ray = (W, col, w = 5) => { const e = add("line", { stroke: col, "stroke-width": w, "stroke-dasharray": "4 15", "stroke-linecap": "round" }, W.c); return ([x, y], o = 1) => { const k = 20 / Math.hypot(x, y), a = W.to([-x * k, -y * k]), b = W.to([x * k, y * k]); set(e, { x1: a[0], y1: a[1], x2: b[0], y2: b[1], o }); }; };
+// A circle after a matrix has moved it.
+const loop = (W, col, w = 9, fill = "none") => { const e = add("path", { fill, "fill-opacity": 0.13, stroke: col, "stroke-width": w, "stroke-linejoin": "round" }, W.c); return (M, o = 1, r = 1) => set(e, { d: poly(Array.from({ length: 97 }, (_, i) => W.to(ap(M, [r * Math.cos(i * 3.75 * R), r * Math.sin(i * 3.75 * R)]))), "Z"), o }); };
+const word = (g, cls = "", anchor = "middle") => { const e = add("text", { class: cls, "text-anchor": anchor }, g); return (x, y, text, o = 1) => set(e, { x, y, text, o }); };
+// A matrix of numbers in brackets: x, y is its top left corner, s the size of a cell.
+const mat = (g, x, y, s, rows, cls = "lg", w = s) => {
+  const n = rows.length, m = rows[0].length, box = add("g", {}, g);
+  add("path", { d: `M${x + 22} ${y}H${x}V${y + n * s}H${x + 22}M${x + m * w - 22} ${y}H${x + m * w}V${y + n * s}H${x + m * w - 22}`, fill: "none", stroke: INK, "stroke-width": 6 }, box);
+  return { box, t: rows.map((r, i) => r.map((v, j) => add("text", { x: x + (j + 0.5) * w, y: y + (i + 0.5) * s + 27, "text-anchor": "middle", class: cls, text: v }, box))) };
+};
+// Filled tiles, with a number in each if given.
+const tiles = (g, x, y, s, rows, fill, cls = "on") => rows.map((r, i) => r.map((v, j) => {
+  const c = add("g", {}, g), e = add("rect", { x: x + j * s + 3, y: y + i * s + 3, width: s - 6, height: s - 6, rx: Math.min(8, s / 8), fill: typeof fill === "function" ? fill(v, i, j) : fill }, c);
+  return { c, e, t: add("text", { x: x + (j + 0.5) * s, y: y + (i + 0.5) * s + 18, "text-anchor": "middle", class: v === 0 ? cls.replace("on", "bare q") : cls, text: v }, c) };
+}));
+// The sign for a Kronecker product.
+const ox = (g, x, y, r = 34) => add("path", { d: `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0M${x - r / 2} ${y - r / 2}l${r} ${r}M${x + r / 2} ${y - r / 2}l${-r} ${r}`, fill: "none", stroke: INK, "stroke-width": 6 }, g);
+const block = (g, x, y, w, h, col, text = "", cls = "lg on") => { const b = add("g", {}, g); add("rect", { x, y, width: w, height: h, rx: 6, fill: col }, b); if (text) add("text", { x: x + w / 2, y: y + h / 2 + 26, "text-anchor": "middle", class: cls, "font-style": "italic", text }, b); return b; };
+// Random dots that are the same every time.
+const dice = (n, seed = 7) => { let s = seed; const u = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) u(); return Array.from({ length: n }, () => { const a = Math.sqrt(-2 * Math.log(u())), b = 2 * Math.PI * u(); return [a * Math.cos(b), a * Math.sin(b)]; }); };
+
+const W = world(0, { x: [-1, 5], y: [-1, 5] }), l1 = add("line", { stroke: RED, "stroke-width": 10 }, W.c), l2 = add("line", { stroke: BLUE, "stroke-width": 10 }, W.c), drop = add("path", { fill: "none", stroke: GOLD, "stroke-width": 9, "stroke-dasharray": "4 16", "stroke-linecap": "round" }, W.c), hit = add("circle", { r: 21, fill: INK }, W.c), lab = word(W.g, "", "start");
+for (const v of [1, 2, 3, 4]) { word(W.g, "sm q", "end")(W.X(v) - 10, W.Y(0) + 50, v); word(W.g, "sm q", "end")(W.X(0) - 14, W.Y(v) + 48, v); }
+const straight = (e, a, b, c) => { const m = Math.hypot(a, b), k = c / m / m, p = [a * k, b * k], d = [(-b / m) * 20, (a / m) * 20], [x1, y1] = W.to([p[0] - d[0], p[1] - d[1]]), [x2, y2] = W.to([p[0] + d[0], p[1] + d[1]]); set(e, { x1, y1, x2, y2 }); };
+// A = L U, then A = L Lᵀ.
+const F = add("g", {}), eq = (x, s) => add("text", { x, y: 568, "text-anchor": "middle", class: "lg", text: s }, F), C = 118;
+const mA = mat(F, 105, 540 - C, C, [["4", "2"], ["2", "5"]]), mL = mat(F, 445, 540 - C, C, [["1", "0"], ["½", "1"]]), mU = mat(F, 785, 540 - C, C, [["4", "2"], ["0", "4"]]);
+eq(393, "="); eq(733, "×"); ["A", "L", "U"].forEach((s, i) => add("text", { x: [223, 563, 903][i], y: 380, "text-anchor": "middle", "font-style": "italic", class: "lg q", text: s, id: "nm" + i }, F));
+// The cloud.
+const D = world(7), pts = dice(320, 5), dots = pts.map(() => add("circle", { r: 7.5, fill: INK }, D.c)), egg = loop(D, RED, 8);
+// Two columns and the shadow.
+const V = world(0, { x: [-1.7, 4.3], y: [-0.9, 5.1] }), va = vec(V, RED, 15), vb = vec(V, BLUE, 15), sh = add("line", { stroke: GOLD, "stroke-width": 20 }, V.c), dr = add("line", { stroke: GOLD, "stroke-width": 6, "stroke-dasharray": "4 15", "stroke-linecap": "round" }, V.c), rest = vec(V, BLUE, 15), cn = add("path", { fill: "none", stroke: INK, "stroke-width": 6 }, V.c), ga = vec(V, RED, 9), gb = vec(V, BLUE, 9), q1 = word(V.g, "red"), q2 = word(V.g, "blue");
+// Which one to use.
+const U = add("g", {}); [["LU", "a general square system", "use:general"], ["LLᵀ", "symmetric, positive definite", "use:cholesky"], ["QR", "fitting data", "use:qr"]].forEach(([n, s, m], i) => { const g = add("g", { "data-in": m }, U), y = 210 + i * 270; add("rect", { x: 100, y, width: 200, height: 200, rx: 12, fill: [INK, RED, BLUE][i] }, g); add("text", { x: 200, y: y + 128, "text-anchor": "middle", class: "lg on", "font-style": "italic", text: n.replace("ᵀ", "") }, g); if (n.length > 2) add("text", { x: 262, y: y + 98, "text-anchor": "middle", class: "sm on", text: "T" }, g); add("text", { x: 335, y: y + 118, text: s }, g); });
+lesson((t) => {
+  const q = t > at("quiz-0.5"), s = 0.5 * track(0, ["elim:take", 2.2, 1]);
+  set(W.g, { o: show(0.2, "lu-0.3") + go("quiz-0.3") });
+  if (q) { straight(l1, 2, 1, 7); straight(l2, 0, 3, 9); } else { straight(l1, 4, 2, 8); straight(l2, 2 - 4 * s, 5 - 2 * s, 12 - 8 * s); }
+  const [hx, hy] = q ? [2, 3] : [1, 2], d1 = q ? go("answer:three", 0.7) : go("back:y", 0.7), d2 = q ? go("answer:two#2", 0.7) : go("back:x", 0.8);
+  set(l1, { o: q ? 1 : go(0.3) }); set(l2, { o: q ? 1 : go(1) });
+  set(drop, { d: `M${W.X(hx * (1 - d1))} ${W.Y(hy)}H${W.X(hx)}`.replace(/^M.*?H/, `M${W.X(0)} ${W.Y(hy)}H`) + `V${W.Y(hy * (1 - d2))}`, o: Math.min(d1, 1) });
+  set(hit, { cx: W.X(hx), cy: W.Y(hy), o: q ? go("answer:three") : show("two:tangled", "lu-0.3") });
+  lab(W.X(hx) + 30, W.Y(hy) - 28, `(${hx}, ${hy})`, q ? d2 : d2);
+  set(F, { o: show("lu", "cloud-0.3") });
+  const ch = t > at("chol:mirror-0.3"), f = show("chol:mirror-0.8", "chol:mirror-0.3", 0.4), LL = ch ? [["2", "0"], ["1", "2"]] : [["1", "0"], ["½", "1"]], UU = ch ? [["2", "1"], ["0", "2"]] : [["4", "2"], ["0", "4"]], op = 1 - show("chol:mirror-0.7", "chol:mirror-0.2", 0.35);
+  [[mL, LL], [mU, UU]].forEach(([m, r]) => m.t.forEach((row, i) => row.forEach((e, j) => set(e, { text: r[i][j], o: op, class: "lg" + (r[i][j] === "0" ? " q" : ch ? (i !== j ? " shade" : " red") : r[i][j] === "½" ? " shade" : "") }))));
+  set("nm2", { text: ch ? "Lᵀ" : "U" }); set(mL.box, { o: go("lu:keep") }); set("nm1", { o: go("lu:keep") });
+  set(D.g, { o: show("cloud", "qr-0.3") });
+  const L = mix(I2, [[2, 0], [1, 2]], go("cloud:multiply", 2.2)); pts.forEach((p, i) => { const [x, y] = ap(L, p); set(dots[i], { cx: D.X(x), cy: D.Y(y), o: go(at("cloud") + 0.3 + (i % 20) * 0.05, 0.3) }); }); egg(L, go("cloud:dots"), 2);
+  set(V.g, { o: show("qr", "use-0.3") });
+  const k = go("q:clean", 1), away = go("shadow:left", 1), sd = go("shadow:shadow", 0.7);
+  va([3 - 2.4 * k, 4 - 3.2 * k], go("qr+0.2")); vb([1, 3], go("qr+0.7") * (1 - 0.75 * away) * (1 - k));
+  { const [x1, y1] = V.to([0, 0]), [x2, y2] = V.to([1.8 * sd, 2.4 * sd]), [x3, y3] = V.to([1, 3]), [x4, y4] = V.to([1.8, 2.4]); set(sh, { x1, y1, x2, y2, o: (1 - k) * go("shadow:shadow", 0.1) }); set(dr, { x1: x3, y1: y3, x2: x4, y2: y4, o: show("shadow:remove", "q:clean") }); }
+  rest([1.8 * (1 - away) - 0.8, 2.4 * (1 - away) + 0.6], go("shadow:left", 0.2), [1.8 * (1 - away), 2.4 * (1 - away)]);
+  const c = 0.26; set(cn, { d: poly([[0.6 * c, 0.8 * c], [-0.2 * c, 1.4 * c], [-0.8 * c, 0.6 * c]].map(V.to)), o: go("shadow:right") });
+  ga([3, 4], 0.4 * go("q:rebuild")); gb([1, 3], 0.4 * go("q:rebuild"));
+  q1(V.X(0.95), V.Y(0.75), "q₁", k); q2(V.X(-1.1), V.Y(0.65), "q₂", k);
+  set(U, { o: show("use", "quiz-0.4") });
+});
+</script>
+</body>
+</html>

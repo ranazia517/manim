@@ -1,0 +1,104 @@
+{
+ "title": "21.7 The whole transformer block, shape by shape",
+ "voice": "af_heart",
+ "speed": 0.95,
+ "lead_in": 0.8,
+ "tail": 1.5,
+ "youtube": {
+  "title": "The Whole Transformer Block, Shape by Shape | ML Math 21.7",
+  "about": "Follow a table of five words through one transformer block and write down its shape at every step. By the end you know what each part does, how many parameters it has, and why the shape never changes.",
+  "learn": [
+   "What goes into a transformer block and what comes out",
+   "What the residual path and the layer norm do",
+   "Why most parameters sit in the feed-forward part",
+   "How a stack of blocks predicts the next token"
+  ],
+  "references": [
+   "Vaswani et al., Attention Is All You Need: https://arxiv.org/abs/1706.03762",
+   "Harvard NLP, The Annotated Transformer: https://nlp.seas.harvard.edu/annotated-transformer/",
+   "Elhage et al., A Mathematical Framework for Transformer Circuits: https://transformer-circuits.pub/2021/framework/index.html"
+  ],
+  "tags": [
+   "transformer",
+   "residual connection",
+   "layer norm",
+   "feed-forward"
+  ],
+  "next": "21.8 Sampling"
+ },
+ "lines": [
+  {
+   "id": "ask",
+   "text": "This is one block of a transformer. Big models are the same block, again and again. Let us walk through it, and watch the shapes.",
+   "pause": 1,
+   "chapter": "One block"
+  },
+  {
+   "id": "input",
+   "text": "In come five tokens. Each one is a vector of five hundred and twelve numbers. So the table is five by five hundred and twelve.",
+   "pause": 1.1,
+   "chapter": "What comes in"
+  },
+  {
+   "id": "att",
+   "text": "First, attention. Here the words talk to each other. Out comes a table of the same shape.",
+   "pause": 1,
+   "chapter": "Attention"
+  },
+  {
+   "id": "add",
+   "text": "We do not replace the old table. We add the result to it. So every part only writes a correction.",
+   "pause": 1.1,
+   "chapter": "The residual path"
+  },
+  {
+   "id": "path",
+   "text": "This straight road is the residual path. It lets the gradient run back through many layers.",
+   "pause": 1
+  },
+  {
+   "id": "norm",
+   "text": "Before each part, a layer norm brings the numbers back to a normal size.",
+   "pause": 1
+  },
+  {
+   "id": "ff",
+   "text": "Then the feed forward part. Now each word is on its own. Stretch it to two thousand and forty eight numbers, bend, and press it back.",
+   "pause": 1.2,
+   "chapter": "The feed-forward part"
+  },
+  {
+   "id": "add2",
+   "text": "Add again. The shape is still five by five hundred and twelve. So the next block fits right on top.",
+   "pause": 1
+  },
+  {
+   "id": "params",
+   "text": "Count the parameters. Attention has four matrices, about one million numbers. Feed forward has two bigger ones, about two million.",
+   "pause": 1.2,
+   "chapter": "Counting parameters"
+  },
+  {
+   "id": "out",
+   "text": "After the last block, one more matrix turns each vector into a score for every word in the vocabulary. Softmax, and you have the next word.",
+   "pause": 1.2,
+   "chapter": "What comes out"
+  },
+  {
+   "id": "quiz",
+   "text": "Your turn. Ten tokens go in, with seven hundred and sixty eight numbers each. What shape comes out of the block?",
+   "pause": 4,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "answer",
+   "text": "The same. Ten by seven hundred and sixty eight.",
+   "pause": 0.8
+  },
+  {
+   "id": "end",
+   "text": "Attention moves information between words. Feed forward works on each word alone.",
+   "pause": 1
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>26.3 Functional analysis</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+.mx { display: inline-grid; position: relative; vertical-align: middle; gap: 0 0.42em; padding: 0 0.3em; margin: 0 0.06em; line-height: 1.08; text-align: center; }
+.mx::before, .mx::after { content: ""; position: absolute; top: 4px; bottom: -2px; width: 14px; border: 5px solid; }
+.mx::before { left: 0; border-right: 0; } .mx::after { right: 0; border-left: 0; }
+#art text.tiny { font-size: 38px; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="107.72" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="ask:function-0.3">26.3</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="ask:function-0.3"><span style='font-size:128px'>Functional analysis</span></div>
+    <div class="say" style="top: 330px;" data-in="ask:function" data-out="sample-0.3">what does a function make?</div>
+    <div class="say" style="top: 330px;" data-in="sample" data-out="space-0.3">read it at <span id='ns'></span> points</div>
+    <div class="say" style="top: 560px;" data-in="sample:itself" data-out="space-0.3"><span class='red'>the function is the vector</span></div>
+    <div class="say" style="top: 330px;" data-in="space" data-out="norm-0.3">add them, stretch them</div>
+    <div class="say" style="top: 330px;" data-in="norm" data-out="inner-0.3">how long is it?</div>
+    <div class="say" style="top: 450px;" data-in="norm:highest" data-out="inner-0.3"><span class='red'>its highest point</span></div>
+    <div class="say" style="top: 570px;" data-in="norm:size" data-out="inner-0.3"><span class='blue'>or all of its size</span></div>
+    <div class="say" style="top: 720px;" data-in="norm:banach" data-out="inner-0.3">Banach space</div>
+    <div class="say" style="top: 330px;" data-in="inner" data-out="inner:multiply-0.3">angles need a dot product</div>
+    <div class="eq" style="top: 330px;" data-in="inner:multiply" data-out="shadow-0.3">⟨<i>f</i>, <i>g</i>⟩ = ∫ <i>f g</i></div>
+    <div class="say" style="top: 480px;" data-in="inner:hilbert" data-out="right-0.3">Hilbert space</div>
+    <div class="say" style="top: 480px;" data-in="right:zero#2" data-out="shadow-0.3">= 0: a right angle</div>
+    <div class="say" style="top: 330px;" data-in="shadow" data-out="op-0.3">shadows on the sines</div>
+    <div class="eq" style="top: 550px;" data-in="shadow:shadow" data-out="op-0.3"><span id='nk'></span></div>
+    <div class="say" style="top: 330px;" data-in="op" data-out="bound-0.3">operator: function in, function out</div>
+    <div class="say" style="top: 330px;" data-in="bound" data-out="quiz-0.4">blur: <span class='blue'>bounded</span></div>
+    <div class="say" style="top: 450px;" data-in="bound:derivative" data-out="quiz-0.4">derivative: <span class='red'>no limit</span></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 380px;" data-in="quiz+0.3" data-out="end-0.4"><i>f</i> = <i>x</i>, <i>g</i> = 1</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 650px;" data-in="answer" data-out="end-0.4">∫ <i>x</i> d<i>x</i> = <span class='red'>½</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">A function is an arrow with endless directions</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 26.4 Calculus of variations</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="106.22" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0";
+const I2 = [[1, 0], [0, 1]], mix = (A, B, s) => A.map((r, i) => r.map((v, j) => v + (B[i][j] - v) * s));
+const mm = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const ap = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+const rot = (d) => [[Math.cos(d * R), -Math.sin(d * R)], [Math.sin(d * R), Math.cos(d * R)]], diag = (a, b) => [[a, 0], [0, b]];
+const poly = (pts, end = "") => "M" + pts.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join("L") + end;
+add("path", { d: "M95 75H1025V1005H95Z" }, add("clipPath", { id: "frame" }));
+// A plane whose drawings stay inside its frame.
+const world = (r, o = {}) => {
+  const g = add("g", {}), P = plane({ x: o.x || [-r, r], y: o.y || [-r, r], parent: g }), c = add("g", { "clip-path": "url(#frame)" }, g);
+  return { g, c, X: P.X, Y: P.Y, path: P.path, to: (v) => [P.X(v[0]), P.Y(v[1])] };
+};
+// The grid after a matrix has moved it.
+const warp = (W, col = BLUE, n = 9) => {
+  const e = add("path", { fill: "none", stroke: col, "stroke-width": 3.5, "stroke-opacity": 0.45 }, W.c);
+  return (M, o = 1) => { let d = ""; for (let i = -n; i <= n; i++) d += poly([[i, -n], [i, n]].map((v) => W.to(ap(M, v)))) + poly([[-n, i], [n, i]].map((v) => W.to(ap(M, v)))); set(e, { d, o, "stroke-width": 3.5 + 9 * Math.max(0, 1 - Math.abs(M[0][0] * M[1][1] - M[0][1] * M[1][0]) / 0.06) }); };
+};
+const vec = (W, col, w = 13) => { const e = add("path", { fill: col }, W.c); return (v, o = 1, from = [0, 0]) => set(e, { d: arrow(...W.to(from), ...W.to(v), w), o }); };
+const ray = (W, col, w = 5) => { const e = add("line", { stroke: col, "stroke-width": w, "stroke-dasharray": "4 15", "stroke-linecap": "round" }, W.c); return ([x, y], o = 1) => { const k = 20 / Math.hypot(x, y), a = W.to([-x * k, -y * k]), b = W.to([x * k, y * k]); set(e, { x1: a[0], y1: a[1], x2: b[0], y2: b[1], o }); }; };
+// A circle after a matrix has moved it.
+const loop = (W, col, w = 9, fill = "none") => { const e = add("path", { fill, "fill-opacity": 0.13, stroke: col, "stroke-width": w, "stroke-linejoin": "round" }, W.c); return (M, o = 1, r = 1) => set(e, { d: poly(Array.from({ length: 97 }, (_, i) => W.to(ap(M, [r * Math.cos(i * 3.75 * R), r * Math.sin(i * 3.75 * R)]))), "Z"), o }); };
+const word = (g, cls = "", anchor = "middle") => { const e = add("text", { class: cls, "text-anchor": anchor }, g); return (x, y, text, o = 1) => set(e, { x, y, text, o }); };
+// A matrix of numbers in brackets: x, y is its top left corner, s the size of a cell.
+const mat = (g, x, y, s, rows, cls = "lg", w = s) => {
+  const n = rows.length, m = rows[0].length, box = add("g", {}, g);
+  add("path", { d: `M${x + 22} ${y}H${x}V${y + n * s}H${x + 22}M${x + m * w - 22} ${y}H${x + m * w}V${y + n * s}H${x + m * w - 22}`, fill: "none", stroke: INK, "stroke-width": 6 }, box);
+  return { box, t: rows.map((r, i) => r.map((v, j) => add("text", { x: x + (j + 0.5) * w, y: y + (i + 0.5) * s + 27, "text-anchor": "middle", class: cls, text: v }, box))) };
+};
+// Filled tiles, with a number in each if given.
+const tiles = (g, x, y, s, rows, fill, cls = "on") => rows.map((r, i) => r.map((v, j) => {
+  const c = add("g", {}, g), e = add("rect", { x: x + j * s + 3, y: y + i * s + 3, width: s - 6, height: s - 6, rx: Math.min(8, s / 8), fill: typeof fill === "function" ? fill(v, i, j) : fill }, c);
+  return { c, e, t: add("text", { x: x + (j + 0.5) * s, y: y + (i + 0.5) * s + 18, "text-anchor": "middle", class: v === 0 ? cls.replace("on", "bare q") : cls, text: v }, c) };
+}));
+// The sign for a Kronecker product.
+const ox = (g, x, y, r = 34) => add("path", { d: `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0M${x - r / 2} ${y - r / 2}l${r} ${r}M${x + r / 2} ${y - r / 2}l${-r} ${r}`, fill: "none", stroke: INK, "stroke-width": 6 }, g);
+const block = (g, x, y, w, h, col, text = "", cls = "lg on") => { const b = add("g", {}, g); add("rect", { x, y, width: w, height: h, rx: 6, fill: col }, b); if (text) add("text", { x: x + w / 2, y: y + h / 2 + 26, "text-anchor": "middle", class: cls, "font-style": "italic", text }, b); return b; };
+// Random dots that are the same every time.
+const dice = (n, seed = 7) => { let s = seed; const u = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) u(); return Array.from({ length: n }, () => { const a = Math.sqrt(-2 * Math.log(u())), b = 2 * Math.PI * u(); return [a * Math.cos(b), a * Math.sin(b)]; }); };
+
+// A group, or a text, that shows from one moment to another.
+const grp = (i, o, g = "art") => add("g", { ...(i ? { "data-in": i } : {}), ...(o ? { "data-out": o } : {}) }, g);
+const tx = (g, x, y, text, cls = "", i, o, anchor = "middle") => add("text", { x, y, class: cls, "text-anchor": anchor, text, ...(i ? { "data-in": i } : {}), ...(o ? { "data-out": o } : {}) }, g);
+const stroke = (g, col, w = 8, more = {}) => add("path", { fill: "none", stroke: col, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, g);
+const dot = (g, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, g);
+const rnd = (seed) => { let s = seed; const u = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) u(); return u; };
+const range = (n) => Array.from({ length: n }, (_, i) => i);
+
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const blend = (a, b, s) => { const p = rgb(a), q = rgb(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * clamp(s))).join(",")})`; };
+const lerp = (a, b, s) => a + (b - a) * s, soft = (s) => { const m = Math.max(...s), e = s.map((v) => Math.exp(v - m)), t = e.reduce((a, b) => a + b, 0); return e.map((v) => v / t); };
+// A word in a box; move it with set(chip.g, { transform }).
+const chip = (g, x, y, w, text, o = {}) => { const c = add("g", { ...(o.i ? { "data-in": o.i } : {}), ...(o.o ? { "data-out": o.o } : {}) }, g), r = add("rect", { x: x - w / 2, y: y - 42, width: w, height: 84, rx: 12, fill: o.fill || "#fbf8f1", stroke: o.stroke || INK, "stroke-width": 5 }, c), t = tx(c, x, y + 17, text, o.cls || "bare"); return { g: c, r, t, x, y, w }; };
+// An arc from one box to another, over the words.
+const arc = (g, x1, x2, y, h, col, w = 9) => add("path", { d: `M${x1} ${y}C${x1} ${y - h} ${x2} ${y - h} ${x2} ${y}`, fill: "none", stroke: col, "stroke-width": w, "stroke-linecap": "round" }, g);
+const cells = (g, x, y, s, n, m, more = () => ({})) => range(n).map((i) => range(m).map((j) => add("rect", { x: x + j * s + 2, y: y + i * s + 2, width: s - 4, height: s - 4, rx: Math.min(8, s / 7), fill: BLUE, ...more(i, j) }, g)));
+// Bars side by side on the line y = base.
+const barrow = (g, xs, w, base, cols) => { const b = xs.map((x, i) => add("rect", { x: x - w / 2, width: w, rx: 5, fill: Array.isArray(cols) ? cols[i] : cols }, g)); return (hs, o = 1) => b.forEach((e, i) => set(e, { y: base - Math.max(0, hs[i]), height: Math.max(0, hs[i]), o })); };
+const ease3 = (x) => { x = clamp(x); return x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2; };
+const ital = (e) => { e.setAttribute("font-style", "italic"); return e; };
+
+const fA = (x) => 0.55 * Math.sin(1.7 * Math.PI * x + 0.4) + 0.3 * Math.sin(4.2 * Math.PI * x) + 0.1;
+const A = grp(0.1, "sample-0.3"); [["2", 0], ["1", 1], ["3", 2]].forEach(([s, i]) => tx(A, 230, 210 + i * 100, s, "lg")); add("path", { d: "M175 130H150V435H175M285 130H310V435H285", fill: "none", stroke: INK, "stroke-width": 6 }, A); add("path", { d: arrow(360, 285, 470, 285, 12), fill: "#8a8578" }, A); const o3 = [660, 340], e3 = [[95, 45], [85, -55], [0, -95]], p3 = (a, b, c) => [o3[0] + a * e3[0][0] + b * e3[1][0], o3[1] + a * e3[0][1] + b * e3[1][1] + c * e3[2][1]]; e3.forEach((e) => add("line", { x1: o3[0], y1: o3[1], x2: o3[0] + 2.6 * e[0], y2: o3[1] + 2.6 * e[1], stroke: "#9a968c", "stroke-width": 5 }, A)); stroke(A, RULE, 5, { d: poly([o3, p3(2, 0, 0), p3(2, 1, 0), p3(2, 1, 3)]) }); add("path", { d: arrow(...o3, ...p3(1.1, 0.55, 2.4), 16), fill: RED }, A); const A2 = grp("ask:function-0.4", null, A), AP = plane({ x: [0, 1], y: [-1, 1], step: [0, 1], parent: A2, box: [115, 600, 520, 360] }); stroke(A2, BLUE, 11, { d: AP.path(fA, 0, 1) }); add("path", { d: arrow(690, 780, 800, 780, 12), fill: "#8a8578" }, A2); tx(A2, 910, 825, "?", "xl red");
+// One plane, used for samples, sums and lengths.
+const B = grp("sample-0.1", "inner-0.3"), BP = plane({ x: [0, 1], y: [-1.25, 1.25], step: [0, 1], parent: B, box: [95, 130, 930, 760] }), stems = range(50).map(() => ({ l: add("line", { stroke: RED, "stroke-width": 6 }, B), o: dot(B, 0, 0, 10, RED) })), fillB = add("path", { fill: BLUE, "fill-opacity": 0.4 }, B), g1 = stroke(B, GOLD, 9), cB = stroke(B, BLUE, 11), sumB = stroke(B, RED, 11), gB = (x) => 0.28 * Math.cos(3 * Math.PI * x) - 0.12, hi = (() => { let m = 0; for (let i = 0; i <= 500; i++) if (Math.abs(fA(i / 500)) > Math.abs(fA(m))) m = i / 500; return m; })(), hl = add("line", { x1: BP.X(hi), x2: BP.X(hi), y1: BP.Y(0), stroke: RED, "stroke-width": 12 }, B), hd = dot(B, BP.X(hi), BP.Y(fA(hi)), 19, RED); const la = [["f", "blue", 0.52, 1.0], ["g", "shade", 0.66, 1.0], ["f + g", "red", 0.86, 1.0]].map(([s, c, x, y], i) => ital(tx(B, BP.X(x), BP.Y(y), s, c, i ? "space" + (i === 2 ? ":add" : "") : "space", "norm-0.3")));
+// Two functions and their product.
+const D = grp("inner-0.1", "shadow-0.3"), D1 = plane({ x: [0, 1], y: [-1.2, 1.2], step: [0, 1], parent: D, box: [95, 95, 930, 400] }), D2 = plane({ x: [0, 1], y: [-1.2, 1.2], step: [0, 1], parent: D, box: [95, 580, 930, 400] }), df = stroke(D, BLUE, 10), dg = stroke(D, GOLD, 10), dpP = add("path", { fill: RED, "fill-opacity": 0.45 }, D), dpN = add("path", { fill: BLUE, "fill-opacity": 0.45 }, D), dp = stroke(D, RED, 9); tx(D, 105, 575, "their product", "sm q", "inner:multiply", null, "start"); [["+", 0.125, 0.33, "red"], ["−", 0.41, -0.5, "blue"], ["+", 0.6, 0.33, "red"], ["−", 0.88, -0.5, "blue"]].forEach(([s, x, y, c]) => 0);
+// A square wave from its shadows.
+const W = grp("shadow-0.1", "op-0.3"), WP = plane({ x: [0, 2], y: [-1.6, 1.6], step: [0, 1], parent: W, box: [95, 110, 930, 820] }), sq = stroke(W, INK, 8, { d: poly([[0, 0], [0, 1], [0.5, 1], [0.5, -1], [1, -1], [1, 1], [1.5, 1], [1.5, -1], [2, -1], [2, 0]].map(([x, y]) => [WP.X(x), WP.Y(y)])) }), wl = stroke(W, RED, 11), wn = stroke(W, BLUE, 5, { "stroke-opacity": 0.8 });
+// Operators: a curve goes in, a curve comes out.
+const O = grp("op-0.1", "bound-0.3"), row = (g, y, fin, fout, name, col, i, sc = 90) => { const r = grp(i, null, g), sh = (x0, f, c) => { add("line", { x1: x0, x2: x0 + 290, y1: y, y2: y, stroke: RULE, "stroke-width": 4 }, r); return stroke(r, c, 9, { d: poly(range(121).map((k) => [x0 + 290 * k / 120, y - sc * f(k / 120)])) }); }; sh(95, fin, INK); block(r, 445, y - 75, 230, 150, col, "", ""); tx(r, 560, y + 17, name, "on"); add("path", { d: arrow(393, y, 440, y, 9), fill: INK }, r); add("path", { d: arrow(682, y, 728, y, 9), fill: INK }, r); sh(735, fout, RED); }; const step = (x) => (x > 0.3 && x < 0.7 ? 1 : -0.6), blur = (x) => { let s = 0, w = 0; for (let k = -30; k <= 30; k++) { const v = Math.exp(-((k / 14) ** 2)); s += v * step(clamp(x + k * 0.008)); w += v; } return s / w; }; row(O, 320, step, blur, "blur", BLUE, "op:blurring"); row(O, 740, (x) => Math.sin(2 * Math.PI * x), (x) => Math.cos(2 * Math.PI * x), "derivative", "#9b2c14", "op:derivative");
+const OG = grp("op:goes", "op:blurring-0.3"); add("path", { d: arrow(230, 540, 430, 540, 14) + arrow(690, 540, 890, 540, 14), fill: INK }, OG); const OB = grp("op-0.1", "op:blurring-0.3"); block(OB, 440, 430, 240, 220, INK, "operator", "on"); ital(tx(OG, 170, 565, "f", "lg blue")); ital(tx(OG, 950, 565, "g", "lg red"));
+// Faster and faster waves.
+const E = grp("bound-0.1", "quiz-0.4"), ey = [190, 430, 780], ew = ey.map((y, i) => { add("line", { x1: 95, x2: 1025, y1: y, y2: y, stroke: RULE, "stroke-width": 4 }, E); return stroke(E, [INK, BLUE, RED][i], 9, { }); }); tx(E, 100, 90, "in", "q", null, null, "start"); tx(E, 100, 345, "after the blur", "blue", null, null, "start"); tx(E, 100, 555, "after the derivative", "red", "bound:derivative", null, "start");
+const Q = grp("quiz-0.2"), QP = plane({ x: [-0.1, 1.2], y: [-0.1, 1.2], parent: Q, step: [1, 1] }); const qf = add("path", { fill: RED, "fill-opacity": 0.4, d: `M${QP.X(0)} ${QP.Y(0)}L${QP.X(1)} ${QP.Y(1)}V${QP.Y(0)}Z`, "data-in": "answer" }, Q); stroke(Q, BLUE, 11, { d: QP.path((x) => x, 0, 1) }); stroke(Q, GOLD, 11, { d: QP.path(() => 1, 0, 1) }); ital(tx(Q, QP.X(0.42), QP.Y(0.55), "f", "lg blue")); ital(tx(Q, QP.X(0.3), QP.Y(1.06), "g", "lg shade")); tx(Q, QP.X(0.68), QP.Y(0.25), "½", "lg red", "answer");
+const area = (P, f, a, b, sgn) => { let s = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= 160; i++) { const x = a + (b - a) * i / 160, v = f(x); s += `L${P.X(x).toFixed(1)} ${P.Y(sgn > 0 ? Math.max(0, v) : sgn < 0 ? Math.min(0, v) : v).toFixed(1)}`; } return s + `L${P.X(b)} ${P.Y(0)}Z`; };
+const ks = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19];
+lesson((t) => {
+  const nn = Math.round(track(5, ["sample:fifty-0.5", 1.4, 50])), tt = go("sample:keep", 1.4), end = go("space"); $("ns").textContent = tt > 0.5 ? "all" : nn; stems.forEach((e, i) => { if (i < nn) { const x = (i + 0.5) / nn, on = nn === 5 ? go(at("sample:five") - 0.6 + i * 0.12, 0.25) : 1, o = on * (1 - end); set(e.l, { x1: BP.X(x), x2: BP.X(x), y1: BP.Y(0), y2: BP.Y(fA(x)), o }); set(e.o, { cx: BP.X(x), cy: BP.Y(fA(x)), r: nn > 20 ? 8 : 16, o }); } else { e.l.style.opacity = 0; e.o.style.opacity = 0; } });
+  set(cB, { d: BP.path(fA, 0, 1), o: t < at("space") ? 0.25 + 0.75 * tt : 1 }); const sp = show("space", "norm-0.3"); set(g1, { d: BP.path(gB, 0, 1), o: sp }); const z = track(1, ["space:stretch", 0.6, 1.3], ["space:stretch+0.7", 0.7, 0.55]); set(sumB, { d: BP.path((x) => z * (fA(x) + gB(x)), 0, 1), o: sp * go("space:add") });
+  const h = go("norm:highest"); set(hl, { y2: BP.Y(fA(hi) * h), o: h * (1 - go("norm:size") * 0.7) }); hd.style.opacity = h; const ns = line("norm:add", 1.3); set(fillB, { d: area(BP, (x) => (x <= ns ? fA(x) : 0), 0, 1), o: go("norm:add") });
+  const m = go("right:sine", 1.0), f = (x) => lerp(0.35 + 0.55 * Math.sin(2.4 * x + 0.3), Math.sin(2 * Math.PI * x), m), g = (x) => lerp(0.75 - 0.9 * x * x, Math.sin(4 * Math.PI * x), m), w = line("inner:multiply", 1.6), pr = (x) => (x <= w ? f(x) * g(x) : 0); set(df, { d: D1.path(f, 0, 1) }); set(dg, { d: D1.path(g, 0, 1) }); set(dp, { d: D2.path((x) => f(x) * g(x), 0, w) }); set(dpP, { d: area(D2, pr, 0, 1, 1), o: go("inner:add") }); set(dpN, { d: area(D2, pr, 0, 1, -1), o: go("inner:add") });
+  const cs = [at("shadow:first") - 0.4, at("shadow:third") - 0.4, at("shadow:fifth") - 0.4, ...range(7).map((i) => at("shadow:more") + i * 0.32)], c = cs.map((a) => go(a, 0.6)); set(wl, { d: WP.path((x) => ks.reduce((s, k, i) => s + c[i] * 4 / Math.PI * Math.sin(2 * Math.PI * k * x) / k, 0), 0, 2, 500), o: c[0] }); const n = c.filter((v) => v > 0.5).length; $("nk").textContent = n < 1 ? "" : n + (n === 1 ? " sine" : " sines"); const cur = c.findIndex((v) => v > 0 && v < 1); set(wn, { d: cur > 0 && cur < 3 ? WP.path((x) => 4 / Math.PI * Math.sin(2 * Math.PI * ks[cur] * x) / ks[cur], 0, 2, 300) : "", o: 0.8 });
+  const k = track(1, ["bound+0.4", 2.2, 4], ["bound:derivative", 0.6, 1], ["bound:fast", at("bound.end") - at("bound:fast"), 7]), wave = (y, a, ph) => poly(range(281).map((i) => { const x = i / 280; return [95 + 930 * x, y - a * (ph ? Math.cos : Math.sin)(2 * Math.PI * k * x)]; })); set(ew[0], { d: wave(ey[0], 65) }); set(ew[1], { d: wave(ey[1], 65 * Math.exp(-0.045 * k * k)) }); set(ew[2], { d: wave(ey[2], 27 * k, 1), o: go("bound:derivative") });
+});
+</script>
+</body>
+</html>
