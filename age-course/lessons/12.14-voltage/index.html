@@ -1,1 +1,50 @@
-<div id="root" data-duration="1"></div><audio data-duration="1">
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>12.14 Voltage</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 12; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="185.29" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="183.89" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const meter = (p, z = 1) => { const g = G(p), q = put(G(g), 0, 0, z); dot(0, 0, 92, "#fffaf0", q, { stroke: C.ink, "stroke-width": 9 }); for (let i = 0; i <= 6; i++) { const a = ((-60 + i * 20) * Math.PI) / 180; ln(`M${74 * Math.sin(a)} ${20 - 84 * Math.cos(a)}L${62 * Math.sin(a)} ${20 - 70 * Math.cos(a)}`, C.ink, 5, q); } const n = ln("", C.red, 7, q); say(0, 74, "V", 50, C.ink, q); g.go = (v) => { const a = ((-60 + 120 * v) * Math.PI) / 180; set(n, { d: `M0 24L${66 * Math.sin(a)} ${24 - 78 * Math.cos(a)}` }); return g; }; return g.go(0); };
+// The hill: charges go up in n lifts of height h, along the top, down through the bulb, and back.
+const hill = (p) => { const g = G(p), bg = shape("", "#dfe9d4", g), fr = ln("", C.ink, 9, g), sh = [0, 1, 2].map(() => box(0, 0, 150, 10, "#cfd6dd", g, 6, { stroke: C.ink, "stroke-width": 7 })), b = put(P.bulb(g, 1.1), 1330, 0), q = Array.from({ length: 12 }, () => dot(0, 0, 22, C.gold, g, { stroke: C.ink, "stroke-width": 5 })), nm = [0, 1, 2].map(() => P.word(g, 0, 0, 56)); g.go = (t, H, n, on = 1) => { const y0 = 860, x0 = 420, x1 = 1330, yT = y0 - H; set(bg, { d: `M${x0 + 75} ${y0}V${yT}H${x1 - 160}Q${x1 - 80} ${yT} ${x1} ${(y0 + yT) / 2}T${x1 + 160} ${y0}Z` }); set(fr, { d: `M${x0 + 75} ${yT}H${x1 - 160}Q${x1 - 80} ${yT} ${x1} ${(y0 + yT) / 2}T${x1 + 160} ${y0}H${x0 - 75}` }); sh.forEach((e, i) => { op(e, i < n ? 1 : 0); set(e, { x: x0 - 75, y: y0 - (H * (i + 1)) / Math.max(1, n), height: H / Math.max(1, n) }); nm[i].show("1.5 V", i < n ? 1 : 0, C.ink, x0 - 190, y0 - (H * (i + 0.5)) / Math.max(1, n)); }); put(b, x1 + 60, (y0 + yT) / 2 - 40, 1); b.go(on * Math.min(1.3, H / 330)); const P0 = [[x0, y0], [x0, yT], [x1 - 160, yT], [x1, (y0 + yT) / 2], [x1 + 160, y0], [x0, y0]], L = P0.slice(1).map((a, i) => Math.hypot(a[0] - P0[i][0], a[1] - P0[i][1])), T = L.reduce((a, c) => a + c, 0); q.forEach((e, i) => { let d = ((((on ? t * 0.07 : 0) + i / 12) % 1) + 1) % 1 * T, j = 0; while (j < 4 && d > L[j]) d -= L[j++]; const u = d / L[j]; set(e, { cx: P0[j][0] + (P0[j + 1][0] - P0[j][0]) * u, cy: P0[j][1] + (P0[j + 1][1] - P0[j][1]) * u - 24 }); }); }; return g; };
+const A = P.paper(), sA = [put(P.battery(A, 1), 400, 420), put(G(A), 960, 420), put(P.socket(A), 1520, 420, 1)], wA = P.lines(A, [[400, 660, 120, C.ink, "1.5 V", "ask:one"], [960, 660, 120, C.ink, "12 V", "ask:twelve"], [1520, 660, 120, C.red, "230 V", "ask:two"], [960, 900, 110, C.red, "more of what?", "ask:more"]]); box(-150, -90, 300, 190, C.blue, sA[1], 10, { stroke: C.ink, "stroke-width": 8 }); box(-110, -124, 60, 36, C.grey, sA[1], 6, { stroke: C.ink, "stroke-width": 6 }); box(50, -124, 60, 36, C.grey, sA[1], 6, { stroke: C.ink, "stroke-width": 6 }); say(-80, 10, "−", 70, C.white, sA[1]); say(80, 14, "+", 70, C.white, sA[1]);
+const B = P.paper(), hB = hill(B), hh = ln("M1660 860V530M1630 530H1690M1630 860H1690", C.red, 11, B), wB = P.lines(B, [[420, 940, 76, C.ink, "battery = lift", "hil:lift"], [900, 440, 76, C.leaf, "full of energy", "hil:energy"], [1330, 1000, 76, C.ink, "the bulb takes the energy", "bul:energy"], [960, 170, 120, C.red, "height = voltage", "def:voltage"], [960, 310, 90, C.ink, "1 volt = 1 joule per coulomb", "def:joule"]]);
+const D = P.paper(), lpD = put(P.loop(D, 1000, 420, 22, C.ink), 960, 620), sD = [put(P.sym(D, "cell", 1.35), 960, 830), put(P.sym(D, "bulb", 1.3), 960, 410)], arc = ln("M800 410V200H870M1050 200H1120V410", C.red, 9, D), mD = put(meter(D, 1.05), 960, 200), wD = P.lines(D, [[1330, 200, 96, C.red, "1.5 V", "mea:compares"], [960, 990, 90, C.ink, "across the bulb, not in the loop", "mea:across"]]);
+const E = P.paper(), hE = hill(E), wE = P.lines(E, [[960, 130, 100, C.leaf, "1.5 V + 1.5 V = 3 V", "cel:three", "wro"], [960, 130, 100, C.red, "one the wrong way: 0 V", "wro:wrong"]]);
+const F = P.paper(), wF = P.lines(F, [[520, 260, 130, C.blue, "current", "dif:current"], [520, 450, 90, C.ink, "how much flows", "dif:flows"], [520, 640, 90, C.blue, "through", "dif:through"], [1400, 260, 130, C.red, "voltage", "dif:voltage"], [1400, 450, 90, C.ink, "how hard it is pushed", "dif:pushed"], [1400, 640, 90, C.red, "across", "dif:across"], [960, 890, 96, C.leaf, "open switch: voltage, but no current", "ope:switch"]]); ln("M960 200V720", "#cbbf9f", 7, F);
+const H = P.paper({ grid: false, bg: "#cfe6f2" }), wrH = ln("M0 420Q960 520 1920 420", C.ink, 11, H), bd = put(G(H), 960, 452), wH = P.lines(H, [[960, 210, 100, C.leaf, "both feet at the same height: no current", "bir:difference"], [960, 800, 110, C.red, "never go near it yourself!", "bir:never"], [960, 960, 84, C.ink, "safe for experiments: up to about 25 V", "dan:twenty-five"]]); ln("M-20 0V-36M24 0V-36", "#d98a2b", 9, bd); oval(0, -90, 92, 62, C.red, bd, { stroke: C.ink, "stroke-width": 7 }); dot(76, -142, 42, C.red, bd, { stroke: C.ink, "stroke-width": 7 }); shape("M114 -150L160 -138L112 -126Z", "#e0a21d", bd); dot(88, -150, 7, C.ink, bd); shape("M-70 -110L-190 -80L-80 -64Z", "#b03020", bd, { stroke: C.ink, "stroke-width": 6 });
+const Y = P.ask(), bY = [0, 1, 2].map((i) => put(P.battery(Y, 0.95), 700 + i * 236, 480)), wY = P.lines(Y, [[960, 300, 120, C.ink, "4.5 V = ? × 1.5 V", "you:four"], [960, 700, 150, C.leaf, "3 batteries", "yes:three"], [960, 890, 100, C.ink, "1.5 × 3 = 4.5", "yes:times"]]), st = stars(18);
+film("Voltage", (t) => {
+  const s = scenes([[A], [B, "hil-0.2"], [D, "mea-0.2"], [E, "cel-0.2"], [F, "dif-0.2"], [H, "bir-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { sA.forEach((e, i) => op(e, go(["ask:small", "ask:car", "ask:socket"][i], 0.4))); wA.go(); }
+  if (s === 1) { hB.go(t, 330, 1); op(hh, go("def:height", 0.4)); wB.go(); }
+  if (s === 2) { lpD.go(t * 0.05, 1); sD[1].go(0.7); op(arc, go("mea:voltmeter", 0.4)); op(mD, go("mea:voltmeter", 0.4)); mD.go(0.5 * go("mea:across", 0.7)); wD.go(); }
+  if (s === 3) { const a = go("cel:two#2", 0.9), w = go("wro:wrong", 0.9); hE.go(t, 280 + 280 * a - 560 * w + 0.01, w > 0.5 ? 0 : a > 0.4 ? 2 : 1, w > 0.5 ? 0 : 1); wE.go(); }
+  if (s === 4) wF.go();
+  if (s === 5) { put(bd, 960, 468 + 4 * Math.sin(t * 2)); wH.go(); }
+  if (s === 6) { bY.forEach((e, i) => op(e, go(at("yes:three") + i * 0.25, 0.3))); Y.go(); wY.go(); }
+  st.burst(s === 1 ? "def:voltage" : "yes:three", 960, s === 1 ? 200 : 700, 420);
+});
+}
+</script>
+</body>
+</html>
