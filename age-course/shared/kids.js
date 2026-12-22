@@ -58,8 +58,9 @@
     const face = G(head); for (const x of [-38, 38]) oval(x, 21, 12, 8, "#e0705a", face, { opacity: 0.45 });
     const eyes = [-24, 24].map((x) => { const e = G(face); e.x = x; oval(0, 0, 8, 10, C.ink, e); dot(3, -4, 3, C.white, e); return e; });
     const brows = [-24, 24].map((x) => ln(`M${x - 10} -20Q${x} -25 ${x + 10} -20`, hair, 5, face)), mouth = add("path", { "stroke-linecap": "round", "stroke-width": 5 }, face), seed = noor ? 0 : 1.7;
-    // x, y feet; s size; front: arms in front of the face; lh and rh: hands, measured from the feet; walk: steps taken; look: -1 to 1; mood: smile, open, oh, sad, hmm.
-    g.pose = ({ x, y, s = 1.35, lh, rh, walk = 0, look = [0, 0], mood = "smile", tilt = 0, up = 0, lean = 0, front = false }) => {
+    // x, y feet; s size; front: arms in front of the face; sit: no legs, for someone behind the side of a boat or sledge; lh and rh: hands, measured from the feet; walk: steps taken; look: -1 to 1; mood: smile, open, oh, sad, hmm.
+    g.pose = ({ x, y, s = 1.35, lh, rh, walk = 0, look = [0, 0], mood = "smile", tilt = 0, up = 0, lean = 0, front = false, sit = false }) => {
+      legs.forEach((l) => op(l, sit ? 0 : 1));
       if (front !== g.front) { arms.forEach((a) => (front ? g.appendChild(a) : g.insertBefore(a, head))); g.front = front; }
       const breathe = Math.sin(T * 2.2 + seed) * 2, step = Math.sin(walk * Math.PI);
       put(g, x, y + up, s, lean);

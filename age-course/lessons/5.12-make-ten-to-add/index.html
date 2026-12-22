@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>5.12 Make ten to add</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="105.34" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="103.94" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film } = K;
+{ // the lesson
+box(0, 0, 1920, 1080, "#e2edf6", "art", 0); box(0, 900, 1920, 180, "#b9d3e8", "art", 0); const S = 148, FX = 330, FY = 330, fr = put(P.tenframe("art", S), FX, FY), red = Array.from({ length: 9 }, () => P.bead("art", C.red, 56)), blu = Array.from({ length: 5 }, () => P.bead("art", C.blue, 56)), sum = P.sum("art", 960, 160, 5, 176, 160), t10 = badge(690, 760, 90), tn = badge(1420, 760, 90), rg = [0, 1, 2].map(() => dot(0, 0, 58, "none", "art", { stroke: C.gold, "stroke-width": 11, "stroke-dasharray": "18 14" })), noor = kid("noor"), pp = pip(), st = stars();
+// Each sum: red dots, blue dots, and the moments when they come, jump over, and are answered.
+const Q = [{ a: 8, b: 5, r: "eight", l: "five", j: "mv:jump", y: "three:thirteen", from: "fr" }, { a: 9, b: 4, r: "n:nine", l: "n:four", j: "one:jumps", y: "th2:thirteen", from: "n-0.2" }, { a: 7, b: 5, r: "pip:seven", l: "pip:five", j: "q.end+1.2", y: "tw:twelve", from: "pip-0.2" }, { a: 9, b: 2, r: "you:nine", l: "you:two", j: "yes-0.8", y: "yes:eleven", from: "you-0.2" }];
+film("Make ten to add", (t) => {
+  const i = Math.max(0, Q.findLastIndex((q) => t >= at(q.from))), q = Q[i], need = 10 - q.a, left = q.b - need, ex = t > at("why") && t < at("n") - 0.2;
+  red.forEach((e, j) => { const k = j < q.a ? pop(`${q.r}+${(j * 0.07).toFixed(2)}`.replace(/(\+[\d.]+)(\+[\d.]+)$/, "$2"), 0.25) : 0, [x, y] = fr.mid(j); op(e, k > 0.01 ? 1 : 0); put(e, FX + x, FY + y, Math.max(0.001, k)); });
+  const LP = (n) => [1250 + (n % 3) * 150, FY + S / 2 + Math.floor(n / 3) * S], jr = at(q.j); blu.forEach((e, j) => { const jumps = j < need, k = j < q.b ? pop(`${q.l}+${(j * 0.09).toFixed(2)}`, 0.25) : 0, u = clamp((t - jr - (jumps ? j * 0.45 : need * 0.45 + 0.2)) / 0.5), v = u * u * (3 - 2 * u), [x0, y0] = LP(j), m = fr.mid(q.a + j), [x1, y1] = jumps ? [FX + m[0], FY + m[1]] : LP(j - need); let s = k; if (ex && !jumps) s = j - need < [["e1:one", 1], ["e1:two", 2], ["e1:three", 3]].reduce((c, [r, n]) => (t > at(r) ? n : c), t > at("e1") ? 0 : 3) ? 1 : 0; op(e, s > 0.01 ? 1 : 0); put(e, x0 + (x1 - x0) * v, y0 + (y1 - y0) * v - (jumps ? 700 : 60) * v * (1 - v), Math.max(0.001, s)); });
+  // Rings mark the empty boxes while the words ask about them.
+  const ask = [["eight:how", "five"], ["n:how", "one"], ["q", "q.end+1"], ["you:make", "yes-0.8"]][i]; rg.forEach((e, j) => { const on = j < need && t > at(ask[0]) && t < at(ask[1]); op(e, on ? 0.5 + 0.5 * Math.sin(t * 6) ** 2 : 0); const m = fr.mid(Math.min(9, q.a + j)); set(e, { cx: FX + m[0], cy: FY + m[1] }); });
+  const done = jr + need * 0.45 + 0.5, ten = clamp((t - done) / 0.3); t10.show(10, ten, C.leaf); const rem = [["three", 3], ["one:three", 3], ["tw", 2], ["yes:one", 1]][i], en = ex ? (t > at("e1:three") ? 3 : t > at("e1:two") ? 2 : t > at("e1:one") ? 1 : t > at("e1") ? "" : 3) : rem[1]; tn.show(ex || t > at(rem[0]) ? en : "?", en === "" ? 0 : t > at(rem[0]) ? pop(rem[0], 0.3) : i === 0 ? pop("left:how", 0.3) : i === 2 ? pop("q:how", 0.3) * (t > done ? 1 : 0) : 0, C.blue);
+  const T = q.a + q.b, tot = t > at(q.y), e3 = t > at("e1:thirteen") ? [3, 13] : t > at("e1:three") ? [3, ""] : t > at("e1:twelve") ? [2, 12] : t > at("e1:two") ? [2, ""] : t > at("e1:eleven") ? [1, 11] : t > at("e1:one") ? [1, ""] : ["", ""]; sum.show(ex && t > at("e1") ? [[10, 1, C.leaf], ["+", 1], [e3[0], 1, C.blue], ["=", 1], [e3[1], 1]] : [[q.a, 1, C.red], ["+", 1], [q.b, 1, C.blue], ["=", 1], [tot ? T : "?", tot ? pop(q.y, 0.3) : 1]], pop(["five:eight", "n:four", "pip:five", "you:two"][i], 0.35));
+  const yes = ["three", "sum", "th2", "tw", "yes", "e1"].some((r) => during(r)); noor.pose({ x: 160, y: 1030, s: 1.6, look: [0.9, -0.6], mood: yes ? "open" : ["eight", "left", "n", "q", "you"].some((r) => during(r, 0, 2)) ? "hmm" : "smile", rh: t > at("yes:bye-bye") ? wave(1) : undefined, up: hop("sum", 50) + hop("th2", 50) }); pp.pose({ x: 1760, y: 1035, s: 1.75, look: [-0.9, -0.6], talk: during("pip") || during("pip2"), up: hop("mv:ten", 60) + hop("pip2", 80), tilt: during("pip") ? 8 : 0 }); st.burst(i === 0 ? "sum" : i === 1 ? "th2" : i === 2 ? "pip2" : "yes:eleven", 960, 470, 660);
+});
+}
+</script>
+</body>
+</html>
