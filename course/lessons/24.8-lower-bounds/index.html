@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>24.8 Lower bounds</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="93.03" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="worlds-0.3">24.8</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="worlds-0.3">Lower bounds</div>
+    <div class="say" style="top: 330px;" data-in="worlds" data-out="over-0.3">two worlds that look almost the same</div>
+    <div class="mid q" style="top: 540px;" data-in="worlds:idea-0.3" data-out="over-0.3">Le Cam’s method</div>
+    <div class="say" style="top: 330px;" data-in="over" data-out="far-0.3">in the overlap,<br>you can only guess</div>
+    <div class="say" style="top: 330px;" data-in="far" data-out="rate-0.3">as far apart as you can</div>
+    <div class="mid q" style="top: 540px;" data-in="far:examples-0.3" data-out="rate-0.3">with <span class='blue'><span id='nw'></span></span> examples</div>
+    <div class="eq" style="top: 620px;" data-in="far:distance-0.3" data-out="rate-0.3">distance ≈ <span class='shade'>1/√<i>n</i></span></div>
+    <div class="mid q" style="top: 330px;" data-in="rate" data-out="fano-0.3">the minimax rate</div>
+    <div class="eq" style="top: 400px;" data-in="rate:one" data-out="fano-0.3">1 / √<i>n</i></div>
+    <div class="mid" style="top: 560px;" data-in="rate:plain-0.3" data-out="fano-0.3"><span class='blue'>the plain average gets it</span></div>
+    <div class="mid q" style="top: 330px;" data-in="fano" data-out="curse-0.3">Fano’s method</div>
+    <div class="say" style="top: 400px;" data-in="fano:name-0.3" data-out="curse-0.3">1024 worlds:<br>10 bits to name one</div>
+    <div class="mid" style="top: 620px;" data-in="bits" data-out="curse-0.3">your data: 4 bits</div>
+    <div class="mid" style="top: 700px; white-space:nowrap" data-in="bits:wrong-0.4" data-out="curse-0.3">error ≥ 1 − (4 + 1) / 10 = <span class='red'>0.5</span></div>
+    <div class="say" style="top: 330px;" data-in="curse" data-out="ml-0.3">smooth, but in many dimensions</div>
+    <div class="eq" style="top: 540px;" data-in="curse:escape-0.6" data-out="ml-0.3"><i>n</i><sup>−1/(<i>d</i> + 2)</sup></div>
+    <div class="say" style="top: 330px;" data-in="ml" data-out="quiz-0.4">at the bound? Get more data, or assume more</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">both worlds give the same data</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='red'>½</span>, a coin flip</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Some limits are in the data</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 24.9 Online learning and regret</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="91.53" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595", GREY = "#8b8a86", WHITE = "#fffdf7", SAND = "#e9e2d2";
+const mid = (x, y, text, cls = "", parent = "art") => add("text", { x, y, text, class: cls, "text-anchor": "middle" }, parent), sum = (a) => a.reduce((s, v) => s + v, 0), seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+// Random numbers that are the same every time.
+const uni = (i, s = 0) => { let h = (i * 374761393 + s * 668265263 + 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 15), 2246822519); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const nrm = (i, s = 0) => Math.sqrt(-2 * Math.log(uni(i, s) + 1e-12)) * Math.cos(6.283185307 * uni(i, s + 7919)), bell = (x, m = 0, s = 1) => Math.exp(-((x - m) ** 2) / 2 / s / s);
+const area = (P, f, a, b, n = 160) => { let d = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(b)} ${P.Y(0)}Z`; };
+const col = (a, b, s) => { const h = (c, i) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16); return `rgb(${[0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * clamp(s))).join(",")})`; };
+let count = 0;
+const clip = (parent, [x, y, w, h]) => { const id = "clip" + count++; add("rect", { x, y, width: w, height: h }, add("clipPath", { id }, parent)); return add("g", { "clip-path": `url(#${id})` }, parent); };
+const curve = (parent, stroke, w = 12, more = {}) => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, parent), dash = { "stroke-dasharray": "16 13" };
+const dot = (parent, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, parent), box = (parent, x, y, w, h, fill, rx = 10, more = {}) => add("rect", { x, y, width: w, height: h, fill, rx, ...more }, parent);
+const pathOf = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+// Bars for a signal that starts at 1 on the right and is multiplied by f at every layer on its way to the left.
+const chain = (parent, n, fill = RED, base = 930, top = 780) => { const w = 930 / n, bs = seq(n, (i) => { box(parent, 95 + i * w + 4, base, w - 8, 34, SAND, 6); return box(parent, 95 + i * w + 4, base, w - 8, 0, fill, 4); }); return (f, upto = n) => { const mx = Math.max(1.6, f ** n); bs.forEach((e, i) => { const k = n - i, h = Math.max(2, (top * f ** k) / mx); set(e, { y: base - 8 - h, height: h, o: clamp(upto - k + 1) }); }); }; };
+// Layers of units with lines between them.
+const net = (parent, sizes, [x, y, w, h], rad = 30, fill = BLUE) => { const at2 = sizes.map((n, l) => seq(n, (i) => [x + (w * l) / (sizes.length - 1), y + (h * (i + 0.5)) / n])), lines = sizes.slice(1).map((n, l) => seq(sizes[l], (i) => seq(n, (j) => add("line", { x1: at2[l][i][0], y1: at2[l][i][1], x2: at2[l + 1][j][0], y2: at2[l + 1][j][1], stroke: GREY, "stroke-width": 4 }, parent)))), units = at2.map((a) => a.map(([p, q]) => dot(parent, p, q, rad, fill))); return { at2, lines, units }; };
+
+const A = add("g", {}), P = plane({ x: [0, 400], y: [0, 0.25], step: [100, 0.05], parent: A }), no = add("path", { fill: TR, "fill-opacity": 0.75 }, A), fl = curve(A, RED, 12), av = curve(A, BLUE, 13), nt = mid(385, P.Y(0.02), "out of reach for everyone", "red", A), at1 = mid(610, P.Y(0.115), "the plain average", "blue", A), qm = mid(330, P.Y(0.03), "?", "xl red", A); add("text", { x: 120, y: 60, class: "q", text: "error (sketch)" }, A); mid(560, 1055, "examples", "sm q", A);
+const B = add("g", {}), Q2 = plane({ x: [-0.6, 0.8], y: [0, 9], step: [0.2, 0], parent: B }), a0 = add("path", { fill: BLUE, "fill-opacity": 0.4 }, B), a1 = add("path", { fill: RED, "fill-opacity": 0.4 }, B), a2 = add("path", { fill: GOLD }, B), k0 = curve(B, BLUE, 9), k1 = curve(B, RED, 9); add("line", { x1: 95, x2: 1025, y1: 1005, y2: 1005, stroke: INK, "stroke-width": 5 }, B); const w0 = mid(0, 0, "world 1", "blue", B), w1 = mid(0, 0, "world 2", "red", B), dd = curve(B, GOLD, 12), dq = mid(560, 1060, "the average of your data", "sm q", B);
+const C = add("g", {}), cells = seq(1024, (i) => box(C, 112 + (i % 32) * 28.2, 90 + Math.floor(i / 32) * 28.2, 24, 24, TB, 3)), T0 = [21, 13], ct = mid(560, 1050, "", "", C);
+const halves = (n) => { let x0 = 0, x1 = 32, y0 = 0, y1 = 32; for (let k = 0; k < n; k++) if (k % 2) { const m = (y0 + y1) / 2; T0[1] < m ? (y1 = m) : (y0 = m); } else { const m = (x0 + x1) / 2; T0[0] < m ? (x1 = m) : (x0 = m); } return (i) => { const x = i % 32, y = Math.floor(i / 32); return x >= x0 && x < x1 && y >= y0 && y < y1; }; };
+const D = add("g", {}), F = plane({ x: [0, 6], y: [0, 1], step: [1, 0.25], parent: D }), dl = [[1, BLUE], [4, GOLD], [20, RED], [100, INK]].map(([k, c]) => ({ k, c: curve(D, c, 13), l: mid(k > 50 ? 560 : 850, F.Y(10 ** (-(k > 50 ? 3 : 4.9) / (k + 2))) - (k > 50 ? -62 : { 1: 34, 4: 88, 20: 74 }[k]), `${k} dimension${k > 1 ? "s" : ""}`, c === RED ? "red" : c === BLUE ? "blue" : c === GOLD ? "shade" : "", D) })); add("text", { x: 120, y: 60, class: "q", text: "error" }, D); [2, 4, 6].forEach((k) => mid(F.X(k) - (k === 6 ? 60 : 0), 1058, ["100", "10,000", "1 million"][k / 2 - 1], "sm q", D)); mid(250, 1058, "examples", "sm q", D);
+lesson((t) => {
+  const rt = t > at("rate-0.2") && t < at("fano"); set(A, { o: show(0.1, "worlds-0.3") + show("rate-0.2", "fano-0.3") + show("ml-0.2", "quiz-0.4") }); const lo = (x) => 0.7 / Math.sqrt(x), hi = (x) => 1.02 / Math.sqrt(x), ml = t > at("ml-0.25"), u = rt || ml ? 1 : go("wall", 2), v = ml ? 1 : rt ? go("rate:plain-0.4", 1.8) : 0; const xs = seq(161, (i) => 8 + (392 * i) / 160); set(fl, { d: P.path(lo, 8, 8 + 392 * u, 300) }); set(no, { d: `M${P.X(8)} ${P.Y(0)}` + xs.filter((x) => x <= 8 + 392 * u).map((x) => `L${P.X(x)} ${P.Y(Math.min(0.25, lo(x)))}`).join("") + `L${P.X(8 + 392 * u)} ${P.Y(0)}Z` }); set(av, { d: P.path(hi, 16.7, 16.7 + 383 * v, 300) }); set(nt, { o: rt || ml ? 1 : go("wall:no-0.4") }); set(qm, { o: 0 }); set(at1, { o: ml ? 1 : go("rate:average#2") * (rt ? 1 : 0) });
+  const z = t > at("quiz-0.4"); set(B, { o: show("worlds-0.2", "rate-0.3") + go("quiz", 0.4) }); const n = z ? 25 : track(25, ["far:examples-0.4", 3.2, 100]), s = 0.5 / Math.sqrt(n), de = z ? 0 : track(0.3, ["far:push", 0.9, 0.42], ["far:overlap-0.5", 0.8, 0.2], ["far:examples-0.4", 3.2, 0.1]), f = (x) => bell(x, 0, s) / (s * 2.5066), g = (x) => bell(x, de, s) / (s * 2.5066); set(a0, { d: area(Q2, f, -0.6, 0.8, 300) }); set(a1, { d: area(Q2, g, -0.6, 0.8, 300) }); set(k0, { d: Q2.path(f, -0.6, 0.8, 300) }); set(k1, { d: Q2.path(g, -0.6, 0.8, 300) }); set(a2, { d: area(Q2, (x) => Math.min(f(x), g(x)), -0.6, 0.8, 300), o: z ? 1 : go("over") }); const top3 = Q2.Y(f(0)) - 40; set(w0, { x: Q2.X(0) - 150, y: top3 }); set(w1, { x: Q2.X(de) + 150, y: top3 }); set(dd, { d: `M${Q2.X(0)} ${top3 + 25}H${Q2.X(de)}`, o: z ? 0 : go("far") }); $("nw").textContent = Math.round(n);
+  set(C, { o: show("fano-0.2", "curse-0.3") }); const h = t < at("bits-0.2") ? Math.min(10, Math.max(0, Math.floor((t - at("fano:name")) / 0.32) + 1)) : Math.min(4, Math.max(0, Math.floor((t - at("bits:four")) / 0.45) + 1)), on = halves(h); cells.forEach((e, i) => set(e, { fill: on(i) ? (h === 10 ? RED : BLUE) : SAND })); set(ct, { text: h ? `${h} bit${h > 1 ? "s" : ""}: ${1024 / 2 ** h} world${h === 10 ? "" : "s"} left` : "1024 worlds" });
+  set(D, { o: show("curse-0.2", "ml-0.3") }); dl.forEach(({ k, c, l }, i) => { const q = go(`curse:learn+${(i * 0.7).toFixed(1)}`, 1.2); set(c, { d: F.path((x) => 10 ** (-x / (k + 2)), 0, 6 * q) }); set(l, { o: q }); });
+});
+</script>
+</body>
+</html>

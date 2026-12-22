@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>24.3 Uniform convergence and the VC dimension</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="102.36" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="luck-0.3">24.3</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="luck-0.3">Uniform convergence and the VC dimension</div>
+    <div class="say" style="top: 330px;" data-in="luck" data-out="unif-0.3">200 models that only guess</div>
+    <div class="mid q" style="top: 530px;" data-in="luck:good-0.3" data-out="unif-0.3">score of the best one</div>
+    <div class="eq" style="top: 600px;" data-in="luck:good-0.3" data-out="unif-0.3"><span class='red'><span id='bs'></span>%</span></div>
+    <div class="say" style="top: 330px;" data-in="unif" data-out="inf-0.3">close for every model at once</div>
+    <div class="mid q" style="top: 530px;" data-in="unif:called-0.3" data-out="inf-0.3">uniform convergence</div>
+    <div class="say" style="top: 330px;" data-in="inf" data-out="shat-0.3">infinitely many lines</div>
+    <div class="say" style="top: 330px;" data-in="shat" data-out="four-0.3">3 points,<br>8 colourings</div>
+    <div class="say" style="top: 530px;" data-in="shat:every-0.4" data-out="four-0.3"><span class='blue'>a line can do all</span></div>
+    <div class="say" style="top: 330px;" data-in="four" data-out="vcd-0.3">4 points: no line can do this</div>
+    <div class="mid q" style="top: 330px;" data-in="vcd" data-out="bound-0.3">VC dimension</div>
+    <div class="say" style="top: 400px;" data-in="vcd" data-out="bound-0.3">the most points you can shatter</div>
+    <div class="mid" style="top: 610px;" data-in="vcd:lines" data-out="bound-0.3">lines in the plane: <span class='red'>3</span></div>
+    <div class="mid" style="top: 690px;" data-in="vcd:dimensions-0.3" data-out="bound-0.3">in <i>d</i> dimensions: <span class='red'><i>d</i> + 1</span></div>
+    <div class="mid q" style="top: 330px;" data-in="bound" data-out="ml-0.3">the gap is about</div>
+    <div class="eq" style="top: 400px;" data-in="bound:square-0.3" data-out="ml-0.3">√(VC / <i>n</i>)</div>
+    <div class="say" style="top: 330px;" data-in="ml" data-out="quiz-0.4">for big networks,<br>it says nothing</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">an interval:<br>red inside</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='red'>2</span> points</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Count the labels, not the models</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 24.4 Rademacher complexity</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="100.86" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595", GREY = "#8b8a86", WHITE = "#fffdf7", SAND = "#e9e2d2";
+const mid = (x, y, text, cls = "", parent = "art") => add("text", { x, y, text, class: cls, "text-anchor": "middle" }, parent), sum = (a) => a.reduce((s, v) => s + v, 0), seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+// Random numbers that are the same every time.
+const uni = (i, s = 0) => { let h = (i * 374761393 + s * 668265263 + 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 15), 2246822519); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const nrm = (i, s = 0) => Math.sqrt(-2 * Math.log(uni(i, s) + 1e-12)) * Math.cos(6.283185307 * uni(i, s + 7919)), bell = (x, m = 0, s = 1) => Math.exp(-((x - m) ** 2) / 2 / s / s);
+const area = (P, f, a, b, n = 160) => { let d = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(b)} ${P.Y(0)}Z`; };
+const col = (a, b, s) => { const h = (c, i) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16); return `rgb(${[0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * clamp(s))).join(",")})`; };
+let count = 0;
+const clip = (parent, [x, y, w, h]) => { const id = "clip" + count++; add("rect", { x, y, width: w, height: h }, add("clipPath", { id }, parent)); return add("g", { "clip-path": `url(#${id})` }, parent); };
+const curve = (parent, stroke, w = 12, more = {}) => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, parent), dash = { "stroke-dasharray": "16 13" };
+const dot = (parent, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, parent), box = (parent, x, y, w, h, fill, rx = 10, more = {}) => add("rect", { x, y, width: w, height: h, fill, rx, ...more }, parent);
+const pathOf = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+// Bars for a signal that starts at 1 on the right and is multiplied by f at every layer on its way to the left.
+const chain = (parent, n, fill = RED, base = 930, top = 780) => { const w = 930 / n, bs = seq(n, (i) => { box(parent, 95 + i * w + 4, base, w - 8, 34, SAND, 6); return box(parent, 95 + i * w + 4, base, w - 8, 0, fill, 4); }); return (f, upto = n) => { const mx = Math.max(1.6, f ** n); bs.forEach((e, i) => { const k = n - i, h = Math.max(2, (top * f ** k) / mx); set(e, { y: base - 8 - h, height: h, o: clamp(upto - k + 1) }); }); }; };
+// Layers of units with lines between them.
+const net = (parent, sizes, [x, y, w, h], rad = 30, fill = BLUE) => { const at2 = sizes.map((n, l) => seq(n, (i) => [x + (w * l) / (sizes.length - 1), y + (h * (i + 0.5)) / n])), lines = sizes.slice(1).map((n, l) => seq(sizes[l], (i) => seq(n, (j) => add("line", { x1: at2[l][i][0], y1: at2[l][i][1], x2: at2[l + 1][j][0], y2: at2[l + 1][j][1], stroke: GREY, "stroke-width": 4 }, parent)))), units = at2.map((a) => a.map(([p, q]) => dot(parent, p, q, rad, fill))); return { at2, lines, units }; };
+
+const A = add("g", {}), P = plane({ x: [20, 80], y: [0, 30], step: [10, 0], parent: A }); add("line", { x1: 95, x2: 1025, y1: 1005, y2: 1005, stroke: INK, "stroke-width": 5 }, A); const seen = {}, sc = seq(200, (j) => 2 * sum(seq(50, (i) => (uni(i, 5000 + j) < 0.5 ? 1 : 0)))), top3 = Math.max(...sc), bi = sc.indexOf(top3), balls = sc.map((v, j) => { seen[v] = (seen[v] || 0) + 1; return dot(A, P.X(v), 989 - (seen[v] - 1) * 30, 14, TB); }), tl = mid(560, 60, "true score: 50%", "", A); [30, 40, 60, 70].forEach((v) => mid(P.X(v), 1062, v, "sm q", A)); mid(560, 1062, "score, in %", "sm q", A);
+const B = add("g", {}), G = plane({ x: [0, 10], y: [0, 10], step: [2, 2], parent: B }), tru = (x) => 3.4 + 0.12 * (x - 5.5) ** 2 + 0.5 * Math.sin(x * 1.1), trn = (x) => tru(x) + 0.55 * Math.sin(x * 3.1 + 1) + 0.35 * Math.sin(x * 5.7), bd = add("path", { fill: TG, "fill-opacity": 0.7 }, B), c1 = curve(B, INK, 13), c2 = curve(B, BLUE, 9); mid(560, 1055, "all the models", "sm q", B); const l1 = mid(330, G.Y(8), "true error", "", B), l2 = mid(700, G.Y(8), "training error", "blue", B);
+const C = add("g", {}), cc = clip(C, [95, 75, 930, 930]), cp = seq(18, (i) => dot(C, 150 + 820 * uni(i, 31), 130 + 800 * uni(i, 32), 20, i % 2 ? RED : BLUE)), cl = seq(60, (i) => { const a = Math.PI * uni(i, 41), r0 = 420 * (2 * uni(i, 42) - 1), x = 560 + r0 * Math.cos(a), y = 540 + r0 * Math.sin(a), u = -Math.sin(a) * 1500, v = Math.cos(a) * 1500; return curve(cc, GREY, 5, { d: `M${x - u} ${y - v}L${x + u} ${y + v}` }); });
+// The eight colourings of three points, each with a line that makes it.
+const D = add("g", {}), tri = [[0, -62], [-60, 48], [60, 48]], pan = seq(8, (k) => { const o = add("g", {}, D), cx = 215 + (k % 4) * 230, cy = 330 + Math.floor(k / 4) * 400; box(o, cx - 108, cy - 170, 216, 340, "none", 14, { stroke: RULE, "stroke-width": 5 }); const lab = [k & 1, (k >> 1) & 1, (k >> 2) & 1], one = sum(lab), odd = one === 1 ? lab.indexOf(1) : one === 2 ? lab.indexOf(0) : -1; let a, b2; if (odd < 0) { a = [-100, -128]; b2 = [100, -128]; } else { const [p, q] = tri.filter((_, i) => i !== odd), m = (u) => [(u[0] + tri[odd][0]) / 2, (u[1] + tri[odd][1]) / 2]; a = m(p); b2 = m(q); const e = (u, w) => u + (u - w) * 0.45; [a, b2] = [[e(a[0], b2[0]), e(a[1], b2[1])], [e(b2[0], a[0]), e(b2[1], a[1])]]; } const l = curve(o, INK, 9, { d: `M${cx + a[0]} ${cy + a[1]}L${cx + b2[0]} ${cy + b2[1]}` }); tri.forEach(([x, y], i) => dot(o, cx + x, cy + y, 25, lab[i] ? RED : BLUE)); return { o, l }; });
+const E = add("g", {}), ec = clip(E, [95, 75, 930, 930]), el = curve(ec, INK, 12), xo = [[330, 310, 1], [790, 770, 1], [790, 310, 0], [330, 770, 0]].map(([x, y, k]) => dot(E, x, y, 44, k ? RED : BLUE)), er = [0, 1, 2, 3].map((i) => add("circle", { r: 68, fill: "none", stroke: GOLD, "stroke-width": 11 }, E)); mid(560, 1050, "gold ring: on the wrong side", "shade", E);
+const F = add("g", {}), sets = [[[0, 0]], [[-45, 0], [45, 0]], [[0, -48], [-55, 40], [55, 40]], [[-50, -50], [50, -50], [-50, 50], [50, 50]]].map((s, k) => { const o = add("g", {}, F), cy = 190 + k * 235; s.forEach(([x, y]) => dot(o, 330 + x, cy + y, 26, INK)); add("text", { x: 500, y: cy + 18, text: `${k + 1} point${k ? "s" : ""}` }, o); const m = curve(o, k < 3 ? BLUE : RED, 20, { d: k < 3 ? `M820 ${cy}l38 42l78 -92` : `M830 ${cy - 45}l90 90m0 -90l-90 90` }); return o; });
+const H = add("g", {}), Q2 = plane({ x: [0, 1000], y: [0, 2], step: [250, 0.5], parent: H }), h1 = curve(H, BLUE, 14), h2 = curve(H, RED, 14), hl = curve(H, GOLD, 10, { d: `M95 ${Q2.Y(1)}H1025`, ...dash }), t1 = mid(560, Q2.Y(0.2), "VC dimension 3", "blue", H), t2 = mid(330, Q2.Y(1.72), "VC dimension 2000", "red", H), t3 = mid(330, Q2.Y(1) + 60, "an error of 100%", "shade", H); mid(560, 1055, "examples", "sm q", H);
+const Z = add("g", {}), zi = box(Z, 0, 470, 10, 140, TR, 14); add("line", { x1: 95, x2: 1025, y1: 540, y2: 540, stroke: INK, "stroke-width": 6 }, Z); const zp = [300, 560, 820].map((x) => dot(Z, x, 540, 40, INK)), zt = mid(560, 780, "", "", Z);
+lesson((t) => {
+  set(A, { o: show(0.1, "unif-0.3") }); const n = 200 * line(0.4, at("luck") + 1.5); balls.forEach((e, i) => set(e, { o: i < n ? 1 : 0, fill: i === bi && t > at("luck:one") ? RED : TB, r: i === bi && t > at("luck:one") ? 24 : 14 })); set(tl, { o: go("luck") }); $("bs").textContent = top3;
+  set(B, { o: show("unif-0.2", "inf-0.3") }); const w = go("unif:every-0.4", 1.4); let d = ""; for (let i = 0; i <= 100; i++) d += `${i ? "L" : "M"}${G.X(i / 10)} ${G.Y(tru(i / 10) + w)}`; for (let i = 100; i >= 0; i--) d += `L${G.X(i / 10)} ${G.Y(tru(i / 10) - w)}`; set(bd, { d: d + "Z" }); set(c1, { d: G.path(tru, 0, 10) }); set(c2, { d: G.path(trn, 0, 10 * go("unif:training-1.2", 2), 300) }); set(l2, { o: go("unif:training-0.4") });
+  set(C, { o: show("inf-0.2", "shat-0.3") }); const m = 60 * line("inf", 5); cl.forEach((e, i) => set(e, { o: i < m ? 0.7 : 0 }));
+  set(D, { o: show("shat-0.2", "four-0.3") }); pan.forEach(({ o, l }, i) => { set(o, { o: go(`shat+${(0.3 * i).toFixed(1)}`) }); set(l, { o: go(`shat:line+${(0.2 * i).toFixed(1)}`) }); });
+  set(E, { o: show("four-0.2", "vcd-0.3") }); const a = 0.3 + 1.05 * Math.max(0, t - at("four")) * 0.55, off = 170 * Math.sin((t - at("four")) * 0.9), cx = 560 + off * Math.cos(a), cy = 540 + off * Math.sin(a), side = ([x, y]) => (x - cx) * Math.cos(a) + (y - cy) * Math.sin(a) > 0; set(el, { d: `M${cx + 1500 * Math.sin(a)} ${cy - 1500 * Math.cos(a)}L${cx - 1500 * Math.sin(a)} ${cy + 1500 * Math.cos(a)}` }); const X = [[330, 310, 1], [790, 770, 1], [790, 310, 0], [330, 770, 0]], bad = [0, 1].map((f) => X.filter((p) => side(p) !== (p[2] === f))).sort((u, v) => u.length - v.length)[0]; er.forEach((e, i) => set(e, bad[i] ? { cx: bad[i][0], cy: bad[i][1], o: 1 } : { o: 0 }));
+  set(F, { o: show("vcd-0.2", "bound-0.3") }); sets.forEach((o, i) => set(o, { o: go(`vcd+${(0.6 * i).toFixed(1)}`) }));
+  set(H, { o: show("bound-0.2", "quiz-0.4") }); set(h1, { d: Q2.path((x) => Math.sqrt(3 / x), 1, 1 + 999 * go("bound:square-0.4", 1.8), 500) }); const u = go("ml", 1.4); set(h2, { d: Q2.path((x) => Math.sqrt(2000 / x), 500, 500 + 500 * u) }); [hl, t2, t3].forEach((e) => set(e, { o: u }));
+  set(Z, { o: go("quiz", 0.4) }); const an = t > at("answer"), three = t > at("answer:three-0.3"), cols = an ? (three ? [RED, BLUE, RED] : [RED, RED, null]) : [INK, INK, INK]; zp.forEach((e, i) => set(e, { fill: cols[i] || INK, o: cols[i] ? 1 : 0 })); set(zi, { x: 220, width: (three ? 680 : 420) * go("answer", 0.8) }); set(zt, { text: three ? "blue gets caught" : an ? "both inside" : "" });
+});
+</script>
+</body>
+</html>

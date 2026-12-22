@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>24.9 Online learning and regret</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="93.75" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="expert-0.3">24.9</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="expert-0.3">Online learning and regret</div>
+    <div class="say" style="top: 330px;" data-in="expert" data-out="regret-0.3">3 experts give advice</div>
+    <div class="mid q" style="top: 480px;" data-in="expert:wrong-0.6" data-out="regret-0.3">blue: right, <span class='red'>red: wrong</span></div>
+    <div class="mid q" style="top: 330px;" data-in="regret" data-out="lead-0.3">regret</div>
+    <div class="say" style="top: 400px;" data-in="regret:regret#2-0.3" data-out="lead-0.3">your mistakes, minus the best expert’s</div>
+    <div class="say" style="top: 330px;" data-in="lead" data-out="hedge-0.3">follow the leader:<br>it can always fail</div>
+    <div class="mid q" style="top: 330px;" data-in="hedge" data-out="bound-0.3">Hedge</div>
+    <div class="say" style="top: 400px;" data-in="hedge:give" data-out="bound-0.3">a weight for each expert</div>
+    <div class="say" style="top: 580px;" data-in="hedge:wrong-0.3" data-out="bound-0.3"><span class='red'>wrong</span>? Shrink it</div>
+    <div class="mid q" style="top: 330px;" data-in="bound" data-out="ogd-0.3"><i>T</i> days, <i>N</i> experts:<br>regret at most</div>
+    <div class="eq" style="top: 490px;" data-in="bound:root-0.3" data-out="ogd-0.3">√(<i>T</i> ln <i>N</i> / 2)</div>
+    <div class="mid" style="top: 640px;" data-in="avg:thousand-0.3" data-out="ogd-0.3">1000 experts, 10,000 days:<br><span class='red'>less than 2% a day</span></div>
+    <div class="say" style="top: 330px;" data-in="ogd" data-out="ml-0.3">one gradient step<br>after each example</div>
+    <div class="eq" style="top: 540px;" data-in="ogd:grows-0.4" data-out="ml-0.3">regret ≈ √<i>T</i></div>
+    <div class="say" style="top: 330px;" data-in="ml" data-out="quiz-0.4">boosting,<br>Adagrad, Adam</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">10,000 days,<br>a regret of 100</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='red'>0.01</span> a day</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Do as well as the best, in the long run</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 24.10 Computational limits of learning</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="92.25" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0", TR = "#eab4a6", TB = "#adc3dd", TG = "#f3d595", GREY = "#8b8a86", WHITE = "#fffdf7", SAND = "#e9e2d2";
+const mid = (x, y, text, cls = "", parent = "art") => add("text", { x, y, text, class: cls, "text-anchor": "middle" }, parent), sum = (a) => a.reduce((s, v) => s + v, 0), seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+// Random numbers that are the same every time.
+const uni = (i, s = 0) => { let h = (i * 374761393 + s * 668265263 + 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 15), 2246822519); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const nrm = (i, s = 0) => Math.sqrt(-2 * Math.log(uni(i, s) + 1e-12)) * Math.cos(6.283185307 * uni(i, s + 7919)), bell = (x, m = 0, s = 1) => Math.exp(-((x - m) ** 2) / 2 / s / s);
+const area = (P, f, a, b, n = 160) => { let d = `M${P.X(a)} ${P.Y(0)}`; for (let i = 0; i <= n; i++) { const x = a + ((b - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(b)} ${P.Y(0)}Z`; };
+const col = (a, b, s) => { const h = (c, i) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16); return `rgb(${[0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * clamp(s))).join(",")})`; };
+let count = 0;
+const clip = (parent, [x, y, w, h]) => { const id = "clip" + count++; add("rect", { x, y, width: w, height: h }, add("clipPath", { id }, parent)); return add("g", { "clip-path": `url(#${id})` }, parent); };
+const curve = (parent, stroke, w = 12, more = {}) => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, parent), dash = { "stroke-dasharray": "16 13" };
+const dot = (parent, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, parent), box = (parent, x, y, w, h, fill, rx = 10, more = {}) => add("rect", { x, y, width: w, height: h, fill, rx, ...more }, parent);
+const pathOf = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+// Bars for a signal that starts at 1 on the right and is multiplied by f at every layer on its way to the left.
+const chain = (parent, n, fill = RED, base = 930, top = 780) => { const w = 930 / n, bs = seq(n, (i) => { box(parent, 95 + i * w + 4, base, w - 8, 34, SAND, 6); return box(parent, 95 + i * w + 4, base, w - 8, 0, fill, 4); }); return (f, upto = n) => { const mx = Math.max(1.6, f ** n); bs.forEach((e, i) => { const k = n - i, h = Math.max(2, (top * f ** k) / mx); set(e, { y: base - 8 - h, height: h, o: clamp(upto - k + 1) }); }); }; };
+// Layers of units with lines between them.
+const net = (parent, sizes, [x, y, w, h], rad = 30, fill = BLUE) => { const at2 = sizes.map((n, l) => seq(n, (i) => [x + (w * l) / (sizes.length - 1), y + (h * (i + 0.5)) / n])), lines = sizes.slice(1).map((n, l) => seq(sizes[l], (i) => seq(n, (j) => add("line", { x1: at2[l][i][0], y1: at2[l][i][1], x2: at2[l + 1][j][0], y2: at2[l + 1][j][1], stroke: GREY, "stroke-width": 4 }, parent)))), units = at2.map((a) => a.map(([p, q]) => dot(parent, p, q, rad, fill))); return { at2, lines, units }; };
+
+// Fifteen days, three experts: 1 means the expert was wrong that day.
+const DAYS = 15, W = [[1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1], [0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0], [0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1]], ETA = 0.45, names = ["A", "B", "C"];
+const wts = [[1, 1, 1]]; for (let k = 0; k < DAYS; k++) wts.push(wts[k].map((w, i) => w * Math.exp(-ETA * W[i][k])));
+const A = add("g", {}), cells = W.map((r, i) => r.map((v, k) => box(A, 195 + k * 55, 200 + i * 210, 46, 120, SAND, 8))); names.forEach((n, i) => add("text", { x: 105, y: 285 + i * 210, class: "lg", text: n }, A)); const dn = mid(600, 900, "", "q", A), ca = curve(A, GOLD, 10);
+const B = add("g", {}), P = plane({ x: [0, 15], y: [0, 15], step: [3, 3], parent: B }), l1 = curve(B, INK, 14), l2 = curve(B, BLUE, 14), gp = add("line", { stroke: RED, "stroke-width": 14 }, B), t1 = mid(0, 0, "you", "", B), t2 = mid(0, 0, "best expert", "blue", B), t3 = mid(0, 0, "regret", "red", B); add("text", { x: 120, y: 60, class: "q", text: "mistakes so far" }, B); mid(560, 1055, "days", "sm q", B);
+const cum = (f) => { const o = [0]; for (let k = 0; k < DAYS; k++) o.push(o[k] + f(k)); return o; }, best = cum((k) => W[1][k]), hedge = cum((k) => sum(wts[k].map((w, i) => w * W[i][k])) / sum(wts[k])), ftl = cum(() => 1), rot = cum((k) => (k % 3 === 0 ? 1 : 0));
+const C = add("g", {}), bars = names.map((n, i) => { mid(215 + i * 345, 990, n, "lg", C); return box(C, 95 + i * 345, 0, 240, 0, BLUE, 10); }), rg = names.map((_, i) => mid(215 + i * 345, 0, "", "", C)); add("line", { x1: 75, x2: 1045, y1: 903, y2: 903, stroke: INK, "stroke-width": 6 }, C); const dc = mid(560, 70, "", "q", C);
+const D = add("g", {}), Q2 = plane({ x: [0, 10000], y: [0, 0.2], step: [2500, 0.05], parent: D }), qc = curve(D, RED, 14), qd = dot(D, Q2.X(10000), Q2.Y(0.01858), 26, INK), qt = mid(870, Q2.Y(0.045), "0.019", "lg shade", D); add("text", { x: 120, y: 60, class: "q", text: "regret per day, at most" }, D); mid(320, 1055, "days", "sm q", D); mid(920, 1055, "10,000", "sm q", D);
+const E = add("g", {}), G = plane({ x: [-3, 3], y: [-3, 3], parent: E }), tg = seq(60, (k) => [1.1 + 0.8 * nrm(k, 101), 0.9 + 0.8 * nrm(k, 102)]), pp = [[-2.6, -2.2]]; tg.forEach((q, k) => { const e = 0.6 / Math.sqrt(k + 1), p = pp[k]; pp.push([p[0] + e * (q[0] - p[0]), p[1] + e * (q[1] - p[1])]); }); const td = tg.map((q) => dot(E, G.X(q[0]), G.Y(q[1]), 14, TB)), pc = curve(E, INK, 10), pe = dot(E, 0, 0, 26, INK), pa = add("path", { fill: RED }, E), ed = mid(560, 1055, "", "sm q", E);
+const F = add("g", {}), ex = seq(9, (i) => dot(F, 250 + (i % 3) * 310, 240 + Math.floor(i / 3) * 290, 40, BLUE)); mid(560, 1040, "boosting: hard examples weigh more", "q", F);
+const Z = add("g", {}), zm = mid(560, 400, "100", "xl red", Z), zl = curve(Z, INK, 12, { d: "M330 460H790" }), zn = mid(560, 610, "10,000", "xl", Z); mid(560, 230, "regret", "q", Z); mid(560, 710, "days", "q", Z);
+lesson((t) => {
+  set(A, { o: show(0.1, "regret-0.3") }); const ex1 = t > at("expert"), n = Math.min(DAYS, ex1 ? 6 + 9 * line("expert:advice", at("regret") - at("expert:advice") - 0.8) : 6 * line(0.6, 6)), k0 = Math.floor(n); cells.forEach((r, i) => r.forEach((e, k) => set(e, { fill: k < k0 ? (W[i][k] ? RED : BLUE) : SAND }))); set(dn, { text: `day ${Math.max(1, k0)}` }); set(ca, { d: `M${195 + Math.max(0, k0 - 1) * 55 - 5} 185h56v570h-56Z` });
+  set(B, { o: show("regret-0.2", "hedge-0.3") }); const le = t > at("lead-0.2"), m = 15 * (le ? line("lead:turn-1.5", 4) : line("regret:promise", 5)), [u, v] = le ? [ftl, rot] : [hedge, best], val = (a) => { const i = Math.min(14, Math.floor(m)); return a[i] + (a[i + 1] - a[i]) * (m - i); }, pl = (a) => pathOf([...seq(Math.floor(m) + 1, (i) => [P.X(i), P.Y(a[i])]), [P.X(m), P.Y(val(a))]]); set(l1, { d: pl(u) }); set(l2, { d: pl(v) }); const x = P.X(m), ya = P.Y(val(u)), yb = P.Y(val(v)); set(t1, { x: x - 110, y: ya - 30, o: clamp(m - 5) }); set(t2, { x: 870, y: 930, o: clamp(m - 9) }); set(gp, { x1: x, x2: x, y1: ya, y2: yb, o: le ? 1 : go("regret:regret#2") }); set(t3, { x: x - 110, y: (ya + yb) / 2 + 18, o: le ? clamp(m - 8) : 0 });
+  set(C, { o: show("hedge-0.2", "bound-0.3") }); const h0 = at("hedge:one"), q = DAYS * clamp((t - h0) / (at("hedge.end") - h0)), i0 = Math.min(DAYS - 1, Math.floor(q)), fr = clamp((q - i0) * 1.6), w = wts[i0].map((a, i) => a + (wts[i0 + 1][i] - a) * fr), tot = sum(w), gv = go("hedge:give", 0.8); bars.forEach((e, i) => { const h = (780 * gv * w[i]) / tot; set(e, { y: 900 - h, height: h, fill: q > 0 && q < DAYS && W[i][i0] ? RED : BLUE }); set(rg[i], { text: `${Math.round((100 * w[i]) / tot)}%`, y: 875 - h, o: gv }); }); set(dc, { text: q > 0 ? `day ${i0 + 1}` : "" });
+  set(D, { o: show("bound-0.2", "ogd-0.3") }); const c = go("bound:regret", 2.4); set(qc, { d: Q2.path((s) => Math.sqrt(Math.log(1000) / 2 / s), 90, 90 + 9910 * c, 500) }); set(qd, { o: go("avg:thousand#2") }); set(qt, { o: go("avg:less") });
+  set(E, { o: show("ogd-0.2", "ml-0.3") }); const s = 59.99 * line("ogd", at("ogd.end") - at("ogd") - 0.4), j = Math.floor(s), a = pp[j], b2 = pp[j + 1], pt = [a[0] + (b2[0] - a[0]) * (s - j), a[1] + (b2[1] - a[1]) * (s - j)]; td.forEach((e, i) => set(e, { o: i <= j ? 1 : 0, fill: i === j ? BLUE : TB })); set(pc, { d: pathOf([...pp.slice(0, j + 1), pt].map((r) => [G.X(r[0]), G.Y(r[1])])) }); set(pe, { cx: G.X(pt[0]), cy: G.Y(pt[1]) }); set(ed, { text: `day ${j + 1}` });
+  set(F, { o: show("ml-0.2", "quiz-0.4") }); ex.forEach((e, i) => { const hard = [2, 4, 7].includes(i), y = go(`ml+${(0.5 + 0.1 * i).toFixed(1)}`, 1.6); set(e, { r: 60 + (hard ? 62 : -26) * y, fill: hard ? col(BLUE, RED, y) : BLUE }); });
+  set(Z, { o: go("quiz", 0.4) });
+});
+</script>
+</body>
+</html>
