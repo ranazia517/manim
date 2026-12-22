@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>12.8 Model selection</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="112.25" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="aic-0.3">12.8</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="aic-0.3">Model selection</div>
+    <div class="mid q" style="top: 300px;" data-in="aic" data-out="bic-0.3">AIC</div>
+    <div class="say" style="top: 380px;" data-in="aic:takes" data-out="bic-0.3"><span class='blue'>misfit</span></div>
+    <div class="say" style="top: 480px;" data-in="aic:two" data-out="bic-0.3">+ <span class='shade'>2 for each knob</span></div>
+    <div class="say" style="top: 660px;" data-in="aic:lowest" data-out="bic-0.3">lowest total wins: <span class='red'>4 knobs</span></div>
+    <div class="mid q" style="top: 300px;" data-in="bic" data-out="marg-0.3">price of one knob</div>
+    <div class="say" style="top: 380px;" data-in="bic" data-out="marg-0.3"><span class='blue'>AIC</span>: always 2</div>
+    <div class="say" style="top: 480px;" data-in="bic:log" data-out="marg-0.3"><span class='red'>BIC</span>: log <i>n</i></div>
+    <div class="mid" style="top: 660px;" data-in="goal:predictions" data-out="marg-0.3"><span class='blue'>AIC</span>: good predictions</div>
+    <div class="mid" style="top: 760px;" data-in="goal:true" data-out="marg-0.3"><span class='red'>BIC</span>: the true model, if listed</div>
+    <div class="say" style="top: 330px;" data-in="marg" data-out="marg:average-0.3">how well does each setting explain it?</div>
+    <div class="say" style="top: 330px;" data-in="marg:average" data-out="coin-0.3">the <span class='red'>average height</span>, not the peak</div>
+    <div class="mid q" style="top: 560px;" data-in="marg:marginal" data-out="coin-0.3">the marginal likelihood</div>
+    <div class="mid q" style="top: 300px;" data-in="coin" data-out="occam-0.3">chance of six heads in ten</div>
+    <div class="say" style="top: 390px;" data-in="coin:fair" data-out="occam-0.3"><span class='blue'>fair coin</span> 0.205</div>
+    <div class="say" style="top: 490px;" data-in="coin:averaged" data-out="occam-0.3"><span class='red'>any bend</span> 0.091</div>
+    <div class="say" style="top: 680px;" data-in="coin:wins" data-out="occam-0.3">2.3 to 1 for the <span class='blue'>fair coin</span></div>
+    <div class="say" style="top: 330px;" data-in="occam:flexible" data-out="nfl-0.3"><span class='red'>flexible</span>: bets on everything</div>
+    <div class="say" style="top: 560px;" data-in="occam:simple" data-out="nfl-0.3"><span class='blue'>simple</span>: bets on a few</div>
+    <div class="say" style="top: 330px;" data-in="nfl" data-out="real-0.3">every model has its problem</div>
+    <div class="say" style="top: 560px;" data-in="nfl:averaged" data-out="real-0.3">all average <span class='shade'>5</span></div>
+    <div class="say" style="top: 330px;" data-in="real" data-out="quiz-0.4">on the problems you really meet, one can win</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">A: 100, 3 knobs</div>
+    <div class="say" style="top: 490px;" data-in="quiz+1.5" data-out="end-0.4">B: 98, 5 knobs</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="say" style="top: 640px;" data-in="answer" data-out="end-0.4">A: 100 + 6 = <span class='red'>106</span></div>
+    <div class="say" style="top: 740px;" data-in="answer:against" data-out="end-0.4">B: 98 + 10 = 108</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Pay for every knob, keep those that earn it</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 12.9 Bayes-optimal decisions</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="110.75" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const INK = "#22252b", RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", RULE = "#d9d1c0", PAPER = "#f4efe4", BOX = [130, 75, 880, 860];
+const pen = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, p);
+const dash = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-dasharray": "4 16", "stroke-linecap": "round" }, p);
+const fill = (c, o, p = "art") => add("path", { fill: c, "fill-opacity": o }, p);
+const dot = (c, p = "art", r = 19) => add("circle", { r, fill: c }, p);
+const rect = (x, y, w, h, c, p = "art", o = 1, rx = 0) => add("rect", { x, y, width: Math.max(0, w), height: Math.max(0, h), fill: c, "fill-opacity": o, rx }, p);
+const txt = (x, y, s, cls = "", p = "art", a = "middle") => { const e = add("text", { x, y, "text-anchor": a, class: cls }, p); e.innerHTML = s; return e; };
+const poly = (a) => "M" + a.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L");
+const span = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+const under = (P, f, a, b, n = 120) => (b - a < 1e-6 ? "" : poly([[P.X(a), P.Y(0)], ...span(n + 1, (i) => { const x = a + ((b - a) * i) / n; return [P.X(x), P.Y(f(x))]; }), [P.X(b), P.Y(0)]]) + "Z");
+const ticks = (P, xs, ys, y0 = 0, x0 = 0, f = (v) => String(v).replace("-", "−")) => { for (const v of xs) txt(P.X(v), P.Y(y0) + 58, f(v), "sm q", P.g); for (const v of ys) txt(P.X(x0) - 18, P.Y(v) + 15, f(v), "sm q", P.g, "end"); };
+const sum = (a) => a.reduce((x, y) => x + y, 0), mean = (a) => sum(a) / a.length, median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+// Random numbers that are the same every time, uniform and bell shaped.
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let x = Math.imul(s ^ (s >>> 15), 1 | s); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+const bellof = (r) => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r());
+const normal = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const lgam = (z) => { if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgam(1 - z); z -= 1; let x = 0.99999999999980993; [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7].forEach((c, i) => { x += c / (z + i + 1); }); const t = z + 7.5; return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x); };
+const beta = (a, b) => (p) => (p <= 0 || p >= 1 ? 0 : Math.exp(lgam(a + b) - lgam(a) - lgam(b) + (a - 1) * Math.log(p) + (b - 1) * Math.log(1 - p)));
+const binom = (n, p, k) => Math.exp(lgam(n + 1) - lgam(k + 1) - lgam(n - k + 1) + k * Math.log(p) + (n - k) * Math.log(1 - p));
+// Least squares with n knobs, and a price lam on every knob but the first.
+const solve = (A, b) => { const n = b.length, M = A.map((r, i) => [...r, b[i]]); for (let i = 0; i < n; i++) { let p = i; for (let j = i; j < n; j++) if (Math.abs(M[j][i]) > Math.abs(M[p][i])) p = j; [M[i], M[p]] = [M[p], M[i]]; for (let j = i + 1; j < n; j++) { const f = M[j][i] / M[i][i]; for (let k = i; k <= n; k++) M[j][k] -= f * M[i][k]; } } const x = Array(n).fill(0); for (let i = n - 1; i >= 0; i--) x[i] = (M[i][n] - M[i].slice(i + 1, n).reduce((s, v, k) => s + v * x[i + 1 + k], 0)) / M[i][i]; return x; };
+const leg = (x, n) => { const p = [1, x]; for (let k = 1; k < n; k++) p.push(((2 * k + 1) * x * p[k] - k * p[k - 1]) / (k + 1)); return p.slice(0, n); };
+const pow = (x, n) => Array.from({ length: n }, (_, k) => x ** k);
+const fit = (xs, ys, n, lam = 0, base = leg) => { const B = xs.map((x) => base(x, n)), A = Array.from({length:n}, (_, i) => Array.from({length:n}, (_, j) => B.reduce((s, r) => s + r[i] * r[j], 0) + (i === j && i ? lam : 0))), w = solve(A, Array.from({length:n}, (_, i) => B.reduce((s, r, k) => s + r[i] * ys[k], 0))); const f = (x) => base(x, n).reduce((s, v, i) => s + v * w[i], 0); f.w = w; return f; };
+const cdf = (z) => { const u = 1 / (1 + 0.2316419 * Math.abs(z)), q = normal(z) * u * (0.31938153 + u * (-0.356563782 + u * (1.781477937 + u * (-1.821255978 + u * 1.330274429)))); return z > 0 ? 1 - q : q; };
+const seg = (x1, y1, x2, y2) => `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`;
+const mix = (a, b, u) => a + (b - a) * u;
+// A coin that shows H or T.
+const coin = (x, y, h, p = "art", r = 38) => { const g = add("g", {}, p); add("circle", { cx: x, cy: y, r, fill: h ? RED : BLUE }, g); const e = txt(x, y + r * 0.38, h ? "H" : "T", "on", g); e.style.fontSize = r * 1.15 + "px"; return g; };
+
+const T = (x) => 0.8 * Math.sin(3 * x), xs = span(20, (i) => -0.96 + (1.92 * i) / 19), r = rng(7), ys = xs.map((x) => T(x) + 0.25 * bellof(r)), kn = [2, 4, 12], fs = kn.map((n) => fit(xs, ys, n)), rss = fs.map((f) => sum(xs.map((x, i) => (f(x) - ys[i]) ** 2)));
+const G = add("g", {}), Ps = [0, 1, 2].map((k) => plane({ x: [-1, 1], y: [-1.5, 1.5], step: [0, 0], box: [120, 70 + k * 315, 620, 290], parent: G })), cur = Ps.map((P, k) => { set(rect(110, 70 + k * 315, 640, 290, "none", G, 1, 10), { stroke: RULE, "stroke-width": 5 }); const c = pen([BLUE, RED, "#805600"][k], 8, G); xs.forEach((x, i) => set(dot(INK, G, 9), { cx: P.X(x), cy: P.Y(ys[i]) })); return [c, txt(780, 200 + k * 315, kn[k] + " knobs", "", G, "start"), txt(780, 265 + k * 315, "misfit " + rss[k].toFixed(2), "sm q", G, "start")]; });
+const mis = rss.map((v) => 20 * Math.log(v / 20)), base = Math.min(...mis) - 6, tot = mis.map((m, k) => m - base + 2 * kn[k]);
+const A = add("g", {}); set(pen(INK, 5, A), { d: "M105 860H1015" }); const un = 700 / Math.max(...tot), ab = kn.map((n, k) => { const x = 170 + k * 290, h = (mis[k] - base) * un, g = 2 * n * un; txt(x + 100, 930, n + " knobs", "sm q", A); return [rect(x, 860 - h, 200, h, BLUE, A), rect(x, 860 - h - g, 200, g, GOLD, A), h, g, x]; }), win = tot.indexOf(Math.min(...tot)), wr = set(rect(ab[win][4] - 16, 860 - ab[win][2] - ab[win][3] - 16, 232, ab[win][2] + ab[win][3] + 22, "none", A, 1, 10), { stroke: RED, "stroke-width": 9 });
+const N = add("g", {}), Pn = plane({ x: [0, 3], y: [0, 8], step: [0, 0], box: [190, 110, 800, 740], parent: N }); set(pen(INK, 5, N), { d: "M190 110V850H1015" }); [[0, "1"], [1, "10"], [2, "100"], [3, "1,000"]].forEach(([v, s]) => txt(Pn.X(v), 915, s, "sm q", N)); for (const v of [0, 2, 4, 6]) txt(165, Pn.Y(v) + 15, v, "sm q", N, "end"); txt(590, 985, "data points", "sm q", N); const na = pen(BLUE, 11, N), nb = pen(RED, 11, N), nd = dot(INK, N, 22), nt = txt(Pn.X(2) + 34, Pn.Y(4.6) + 50, "4.6", "red", N, "start");
+const M = add("g", {}), Pm = plane({ x: [0, 1], y: [0, 0.29], step: [0, 0], box: [170, 280, 820, 560], parent: M }), lk = (p) => binom(10, p, 6), lf = (p) => (p <= 0 || p >= 1 ? 0 : lk(p)), AV = 1 / 11; set(pen(INK, 5, M), { d: "M145 840H1015" }); for (const v of [0, 0.5, 1]) txt(Pm.X(v), 905, v, "sm q", M); txt(580, 985, "chance of heads", "sm q", M); const mf = fill(RED, 0.25, M), mc = pen(RED, 10, M), mw = pen(RED, 6, M), ma = pen(RED, 10, M), mb = dot(BLUE, M, 26), mv = dash(BLUE, 8, M), coins = add("g", {}, M); [1, 0, 1, 1, 0, 1, 1, 0, 1, 0].forEach((h, i) => coin(150 + i * 91, 150, h, coins, 38));
+const O = add("g", {}), ob = span(11, (k) => [k, binom(10, 0.5, k)]), ox = (k) => 135 + k * 80; set(pen(INK, 5, O), { d: "M105 850H1015" }); const o1 = ob.map(([k, p]) => rect(ox(k) - 32, 850, 32, 0, BLUE, O)), o2 = ob.map(([k]) => rect(ox(k), 850, 32, 0, RED, O)); for (const k of [0, 2, 4, 6, 8, 10]) txt(ox(k), 915, k, "sm q", O); txt(560, 985, "heads in ten flips", "sm q", O); const oh = set(rect(ox(6) - 46, 90, 92, 772, GOLD, O, 0.25, 10), {});
+const F = add("g", {}), sc = [[9, 2, 6, 3], [3, 7, 2, 8], [4, 6, 8, 2]], cl = [RED, BLUE, "#805600"], fg = [0, 1, 2, 3].map((j) => { const g = add("g", {}, F), y = 250 + j * 215; set(pen(INK, 4, g), { d: `M330 ${y}H760` }); txt(300, y - 40, "problem " + (j + 1), "sm q", g, "end"); sc.forEach((s, i) => rect(360 + i * 130, y - s[j] * 17, 100, s[j] * 17, cl[i], g)); return g; }), fa = add("g", {}, F), fr = add("g", {}, F); txt(900, 170, "average", "sm q", F); ["A", "B", "C"].forEach((s, i) => { txt(860, 330 + i * 130, s, ["red", "blue", "shade"][i], F, "end"); txt(960, 330 + i * 130, mean(sc[i]), "lg", fa); txt(960, 330 + i * 130, (sc[i][0] + sc[i][2]) / 2, "lg", fr); });
+const Z = add("g", {}); set(pen(INK, 5, Z), { d: "M105 850H1015" }); const zs = [[100, 3, "A"], [98, 5, "B"]].map(([m, k, s], i) => { const x = 230 + i * 400, y = (v) => 850 - (v - 90) * 36; rect(x, y(m), 230, 850 - y(m), BLUE, Z); txt(x + 115, 930, s, "", Z); txt(x + 115, y(m) + 62, m, "on", Z); return [rect(x, y(m + 2 * k), 230, 72 * k, GOLD, Z), txt(x + 115, y(m + 2 * k) - 24, m + 2 * k, i ? "" : "red", Z)]; }); txt(110, 1000, "bars start at 90", "sm q", Z, "start");
+lesson((t) => {
+  set(G, { o: show(0.1, "aic-0.3") }); cur.forEach(([c, a, b], k) => { const g = go(0.5 + k * 1.1, 1); set(c, { d: Ps[k].path(fs[k], -0.97, mix(-0.97, 0.97, g), 300) }); set(a, { o: g }); set(b, { o: go("three:fit") }); });
+  set(A, { o: show("aic", "bic-0.3") }); ab.forEach(([a, b, h, g], k) => { const u = go(at("aic") + 0.1 + k * 0.4, 0.8), v = go(at("aic:two") + k * 0.15, 0.8); set(a, { y: 860 - h * u, height: h * u }); set(b, { y: 860 - h - g * v, height: g * v }); }); set(wr, { o: go("aic:lowest") });
+  set(N, { o: show("bic", "marg-0.3") }); const q = 3 * go("bic:grows-0.6", 2.4); set(na, { d: `M190 ${Pn.Y(2)}H990` }); set(nb, { d: Pn.path((x) => x * Math.LN10, 0, q) }); set(nd, { cx: Pn.X(2), cy: Pn.Y(2 * Math.LN10), o: go("bic:hundred") }); set(nt, { o: go("bic:hundred") });
+  set(M, { o: show("marg", "occam-0.3") }); const h = go("marg:every", 1.8), v = go("marg:marginal", 1.4), co = go("coin", 0.4); set(mc, { d: Pm.path(lf, 0, 1), o: go("marg", 0.8) }); const lev = (p) => mix(lf(p), AV, v); set(mf, { d: under(Pm, lev, 0, h), o: 1 }); set(ma, { d: `M${Pm.X(0)} ${Pm.Y(AV)}H${Pm.X(1)}`, o: v }); set(coins, { o: co }); set(mb, { cx: Pm.X(0.5), cy: Pm.Y(lk(0.5)), o: go("coin:fair") }); set(mv, { d: `M${Pm.X(0.5)} 840V${Pm.Y(lk(0.5))}`, o: go("coin:fair") }); set(mw, { d: "" });
+  set(O, { o: show("occam", "nfl-0.3") }); const u1 = go("occam:simple", 1.2), u2 = go("occam", 1.2); o1.forEach((e, k) => { const H = ob[k][1] * 2900 * u1; set(e, { y: 850 - H, height: H }); }); o2.forEach((e) => { const H = AV * 2900 * u2; set(e, { y: 850 - H, height: H }); }); set(oh, { o: go("occam:happen") });
+  set(F, { o: show("nfl", "quiz-0.4") }); const re = go("real:not"); fg.forEach((e, j) => set(e, { o: go(at("nfl") + j * 0.4) * (j % 2 ? 1 - 0.8 * re : 1) })); set(fa, { o: go("nfl:averaged") * (1 - re) }); set(fr, { o: re });
+  set(Z, { o: go("quiz") }); zs.forEach(([a, b], i) => { const k = go(["answer", "answer:against"][i]); set(a, { o: k }); set(b, { o: k }); });
+});
+</script>
+</body>
+</html>
