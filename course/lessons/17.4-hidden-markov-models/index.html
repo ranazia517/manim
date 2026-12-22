@@ -1,1 +1,105 @@
-<div id="root" data-duration="1"></div><audio data-duration="1">
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>17.4 Hidden Markov models</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="109.85" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="hidden-0.3">17.4</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="hidden-0.3">Hidden Markov models</div>
+    <div class="say" style="top: 330px;" data-in="hidden:seventy" data-out="one-0.3">the weather stays: <span class='shade'>70%</span></div>
+    <div class="mid q" style="top: 560px;" data-in="hidden:clue" data-out="one-0.3">umbrella</div>
+    <div class="say" style="top: 630px;" data-in="hidden:ninety" data-out="one-0.3"><span class='blue'>90%</span> if rain</div>
+    <div class="say" style="top: 730px;" data-in="hidden:twenty" data-out="one-0.3"><span class='red'>20%</span> if sun</div>
+    <div class="mid q" style="top: 300px;" data-in="one" data-out="fwd-0.3">chance of rain, <span id='dy'>day one</span></div>
+    <div class="big" style="top: 370px;" data-in="one" data-out="fwd-0.3"><span class='blue' id='pr'>50%</span></div>
+    <div class="say" style="top: 600px;" data-in="one" data-out="fwd-0.3"><span id='ph'>&nbsp;</span></div>
+    <div class="say" style="top: 330px;" data-in="fwd" data-out="back-0.3">predict, update, predict, update</div>
+    <div class="mid q" style="top: 330px;" data-in="back" data-out="path-0.3">day one, looking back</div>
+    <div class="big" style="top: 400px;" data-in="back" data-out="path-0.3"><span class='blue' id='sm'>82%</span></div>
+    <div class="say" style="top: 330px;" data-in="path:thirty" data-out="vit-0.3">2<sup>5</sup> = 32 stories</div>
+    <div class="say" style="top: 330px;" data-in="vit:keeps" data-out="ml-0.3">keep only the <span class='red'>best path</span></div>
+    <div class="say" style="top: 580px;" data-in="vit:walk" data-out="ml-0.3">then walk back</div>
+    <div class="say" style="top: 330px;" data-in="ml:words" data-out="quiz-0.4">hidden: <span class='blue'>words</span></div>
+    <div class="say" style="top: 430px;" data-in="ml:sound" data-out="quiz-0.4">clue: <span class='shade'>sound</span></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">today: rain</div>
+    <div class="say" style="top: 490px;" data-in="quiz+1.5" data-out="end-0.4">in two days?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="say" style="top: 640px;" data-in="answer" data-out="end-0.4">0.7 × 0.7 + 0.3 × 0.3</div>
+    <div class="say" style="top: 740px;" data-in="answer:fifty" data-out="end-0.4">= <span class='blue'>58%</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Predict with the past, correct with the clue</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 17.5 Kalman and particle filters</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="108.35" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const INK = "#22252b", RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", RULE = "#d9d1c0", PAPER = "#f4efe4", BOX = [130, 75, 880, 860];
+const pen = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, p);
+const dash = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-dasharray": "4 16", "stroke-linecap": "round" }, p);
+const fill = (c, o, p = "art") => add("path", { fill: c, "fill-opacity": o }, p);
+const dot = (c, p = "art", r = 19) => add("circle", { r, fill: c }, p);
+const rect = (x, y, w, h, c, p = "art", o = 1, rx = 0) => add("rect", { x, y, width: Math.max(0, w), height: Math.max(0, h), fill: c, "fill-opacity": o, rx }, p);
+const txt = (x, y, s, cls = "", p = "art", a = "middle") => { const e = add("text", { x, y, "text-anchor": a, class: cls }, p); e.innerHTML = s; return e; };
+const poly = (a) => "M" + a.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L");
+const span = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+const under = (P, f, a, b, n = 120) => (b - a < 1e-6 ? "" : poly([[P.X(a), P.Y(0)], ...span(n + 1, (i) => { const x = a + ((b - a) * i) / n; return [P.X(x), P.Y(f(x))]; }), [P.X(b), P.Y(0)]]) + "Z");
+const ticks = (P, xs, ys, y0 = 0, x0 = 0, f = (v) => String(v).replace("-", "−")) => { for (const v of xs) txt(P.X(v), P.Y(y0) + 58, f(v), "sm q", P.g); for (const v of ys) txt(P.X(x0) - 18, P.Y(v) + 15, f(v), "sm q", P.g, "end"); };
+const sum = (a) => a.reduce((x, y) => x + y, 0), mean = (a) => sum(a) / a.length, median = (a) => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+// Random numbers that are the same every time, uniform and bell shaped.
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let x = Math.imul(s ^ (s >>> 15), 1 | s); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+const bellof = (r) => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r());
+const normal = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const lgam = (z) => { if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgam(1 - z); z -= 1; let x = 0.99999999999980993; [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7].forEach((c, i) => { x += c / (z + i + 1); }); const t = z + 7.5; return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x); };
+const beta = (a, b) => (p) => (p <= 0 || p >= 1 ? 0 : Math.exp(lgam(a + b) - lgam(a) - lgam(b) + (a - 1) * Math.log(p) + (b - 1) * Math.log(1 - p)));
+const binom = (n, p, k) => Math.exp(lgam(n + 1) - lgam(k + 1) - lgam(n - k + 1) + k * Math.log(p) + (n - k) * Math.log(1 - p));
+// Least squares with n knobs, and a price lam on every knob but the first.
+const solve = (A, b) => { const n = b.length, M = A.map((r, i) => [...r, b[i]]); for (let i = 0; i < n; i++) { let p = i; for (let j = i; j < n; j++) if (Math.abs(M[j][i]) > Math.abs(M[p][i])) p = j; [M[i], M[p]] = [M[p], M[i]]; for (let j = i + 1; j < n; j++) { const f = M[j][i] / M[i][i]; for (let k = i; k <= n; k++) M[j][k] -= f * M[i][k]; } } const x = Array(n).fill(0); for (let i = n - 1; i >= 0; i--) x[i] = (M[i][n] - M[i].slice(i + 1, n).reduce((s, v, k) => s + v * x[i + 1 + k], 0)) / M[i][i]; return x; };
+const leg = (x, n) => { const p = [1, x]; for (let k = 1; k < n; k++) p.push(((2 * k + 1) * x * p[k] - k * p[k - 1]) / (k + 1)); return p.slice(0, n); };
+const pow = (x, n) => Array.from({ length: n }, (_, k) => x ** k);
+const fit = (xs, ys, n, lam = 0, base = leg) => { const B = xs.map((x) => base(x, n)), A = Array.from({length:n}, (_, i) => Array.from({length:n}, (_, j) => B.reduce((s, r) => s + r[i] * r[j], 0) + (i === j && i ? lam : 0))), w = solve(A, Array.from({length:n}, (_, i) => B.reduce((s, r, k) => s + r[i] * ys[k], 0))); const f = (x) => base(x, n).reduce((s, v, i) => s + v * w[i], 0); f.w = w; return f; };
+const cdf = (z) => { const u = 1 / (1 + 0.2316419 * Math.abs(z)), q = normal(z) * u * (0.31938153 + u * (-0.356563782 + u * (1.781477937 + u * (-1.821255978 + u * 1.330274429)))); return z > 0 ? 1 - q : q; };
+const seg = (x1, y1, x2, y2) => `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`;
+const mix = (a, b, u) => a + (b - a) * u;
+// A coin that shows H or T.
+const coin = (x, y, h, p = "art", r = 38) => { const g = add("g", {}, p); add("circle", { cx: x, cy: y, r, fill: h ? RED : BLUE }, g); const e = txt(x, y + r * 0.38, h ? "H" : "T", "on", g); e.style.fontSize = r * 1.15 + "px"; return g; };
+// A circle with a word in it, and an arrow or a line between two circles.
+const node = (x, y, s, c = INK, p = "art", r = 88, size = 46) => { const g = add("g", {}, p), e = set(add("circle", { cx: x, cy: y, r, fill: PAPER }, g), { stroke: c, "stroke-width": 8 }), t = txt(x, y + size * 0.3, s, "bare", g); t.style.fontSize = size + "px"; return { g, e, t, x, y, r, c, lit(o) { set(e, { fill: c, "fill-opacity": 0.02 + 0.98 * o }); t.style.fill = o > 0.5 ? PAPER : ""; } }; };
+const link = (a, b, p = "art", c = INK, w = 11) => { const L = Math.hypot(b.x - a.x, b.y - a.y), u = (b.x - a.x) / L, v = (b.y - a.y) / L; return add("path", { d: arrow(a.x + u * (a.r + 10), a.y + v * (a.r + 10), b.x - u * (b.r + 12), b.y - v * (b.r + 12), w), fill: c }, p); };
+const tie = (a, b, p = "art", c = INK, w = 8) => { const L = Math.hypot(b.x - a.x, b.y - a.y), u = (b.x - a.x) / L, v = (b.y - a.y) / L; return set(pen(c, w, p), { d: seg(a.x + u * (a.r + 4), a.y + v * (a.r + 4), b.x - u * (b.r + 4), b.y - v * (b.r + 4)) }); };
+const base = (y, p, a = 105, b = 1015) => set(pen(INK, 5, p), { d: `M${a} ${y}H${b}` });
+const bell = (P, m, s, h, a, b) => poly(span(161, (i) => { const x = a + ((b - a) * i) / 160; return [P.X(x), P.Y(h * Math.exp(-0.5 * ((x - m) / s) ** 2))]; }));
+
+const brolly = (x, y, s, c, p) => { const g = add("g", { transform: `translate(${x} ${y}) scale(${s})` }, p); add("path", { fill: c, d: "M-100 0A100 100 0 0 1 100 0Q84 -16 67 0Q50 -16 33 0Q17 -16 0 0Q-17 -16 -33 0Q-50 -16 -67 0Q-84 -16 -100 0Z" }, g); add("path", { fill: "none", stroke: INK, "stroke-width": 9, "stroke-linecap": "round", d: "M0 -4V85a16 16 0 0 1 -32 0" }, g); return g; };
+const sun = (x, y, s, p) => { const g = add("g", { transform: `translate(${x} ${y}) scale(${s})` }, p); add("circle", { r: 34, fill: GOLD }, g); for (let k = 0; k < 8; k++) add("path", { d: "M0 -48V-68", stroke: GOLD, "stroke-width": 11, "stroke-linecap": "round", transform: `rotate(${k * 45})` }, g); return g; }, cloud = (x, y, s, p) => { const g = add("g", { transform: `translate(${x} ${y}) scale(${s})` }, p); add("path", { fill: BLUE, d: "M-50 10a26 26 0 0 1 4 -51a36 36 0 0 1 68 -8a30 30 0 0 1 28 59Z" }, g); add("path", { stroke: BLUE, "stroke-width": 8, "stroke-linecap": "round", d: "M-30 26l-8 26M0 26l-8 26M30 26l-8 26" }, g); return g; };
+const obs = [1, 1, 0, 1, 1], stay = 0.7, em = (r, o) => (r ? (o ? 0.9 : 0.1) : o ? 0.2 : 0.8), dx = (i) => 160 + i * 200;
+const G = add("g", {}), door = obs.map((o, i) => { const g = add("g", {}, G); set(rect(dx(i) - 80, 560, 160, 270, "#fbf8f1", g, 1, 10), { stroke: "#8b8678", "stroke-width": 6 }); o ? brolly(dx(i), 690, 0.65, "#805600", g) : txt(dx(i), 715, "none", "sm q", g); txt(dx(i), 900, "day " + (i + 1), "sm q", g); return g; }), hid = obs.map((_, i) => { const a = node(dx(i), 280, "?", BLUE, G, 72, 90); return a; }); const hl = []; obs.forEach((_, i) => { if (i < 4) hl.push(link(hid[i], hid[i + 1], G, INK, 9)); hl.push( add("path", { d: arrow(dx(i), 365, dx(i), 545, 9), fill: "#8b8678" }, G)); });
+const H = add("g", {}), h1 = set(add("circle", { cx: 300, cy: 330, r: 130, fill: PAPER }, H), { stroke: BLUE, "stroke-width": 9 }), h2 = set(add("circle", { cx: 820, cy: 330, r: 130, fill: PAPER }, H), { stroke: RED, "stroke-width": 9 }); cloud(305, 325, 1.35, H); sun(820, 330, 1.35, H); const ha = add("g", {}, H); set(pen(INK, 9, ha), { d: "M445 290H660" }); add("path", { d: "M690 290l-44 -22v44Z", fill: INK }, ha); set(pen(INK, 9, ha), { d: "M675 375H460" }); add("path", { d: "M430 375l44 -22v44Z", fill: INK }, ha); txt(560, 260, "30%", "sm", ha); txt(560, 445, "30%", "sm", ha); set(pen(GOLD, 11, ha), { d: "M225 215A78 78 0 1 1 375 215" }); set(pen(GOLD, 11, ha), { d: "M745 215A78 78 0 1 1 895 215" }); txt(300, 90, "70%", "shade", ha); txt(820, 90, "70%", "shade", ha); const hb = [[300, BLUE, 0.9], [820, RED, 0.2]].map(([x, c, v]) => { const g = add("g", {}, H); brolly(x - 90, 680, 0.6, "#805600", g); set(rect(x + 10, 580, 90, 300, "none", g), { stroke: "#8b8678", "stroke-width": 5 }); rect(x + 10, 880 - 300 * v, 90, 300 * v, c, g); txt(x + 55, 945, v * 100 + "%", "sm", g); return g; });
+const F = add("g", {}); base(850, F); cloud(330, 930, 0.9, F); sun(790, 930, 0.9, F); const f1 = rect(230, 0, 200, 0, BLUE, F), f2 = rect(690, 0, 200, 0, RED, F), fb = [brolly(330, 180, 0.8, "#805600", F), brolly(790, 180, 0.8, "#805600", F)];
+const filt = [], sm = []; { let p = 0.5; obs.forEach((o, i) => { const q = i ? p * stay + (1 - p) * (1 - stay) : 0.5; p = (q * em(1, o)) / (q * em(1, o) + (1 - q) * em(0, o)); filt.push(p); }); }
+const D = add("g", {}); base(700, D); for (const v of [0, 50, 100]) txt(95, 700 - v * 5 + 15, v, "sm q", D, "end"); const db = obs.map((o, i) => { txt(dx(i), 760, "day " + (i + 1), "sm q", D); if (o) brolly(dx(i), 855, 0.5, "#805600", D); else txt(dx(i), 885, "none", "sm q", D); return [rect(dx(i) - 60, 0, 120, 0, BLUE, D), txt(dx(i), 0, "", "blue", D)]; }), da = pen(GOLD, 11, D), dh = add("path", { fill: GOLD, d: "M160 200l30 -44l-54 4Z" }, D); set(da, { d: "M360 165C330 85 210 85 172 162" });
+const B = add("g", {}), by = (s) => (s ? 330 : 730), seq = [1, 1, 0, 0, 1], V = [[0.5 * em(1, 1), 0.5 * em(0, 1)].map(Math.log)], from = [[]]; for (let i = 1; i < 5; i++) { const v = [], f = []; [1, 0].forEach((s, a) => { const c = [1, 0].map((q, b) => V[i - 1][b] + Math.log(q === s ? stay : 1 - stay)); const b = c[0] >= c[1] ? 0 : 1; v.push(c[b] + Math.log(em(s, seq[i]))); f.push(b); }); V.push(v); from.push(f); }
+const win = [V[4][0] >= V[4][1] ? 0 : 1]; for (let i = 4; i > 0; i--) win.unshift(from[i][win[0]]); const be = []; for (let i = 1; i < 5; i++) [0, 1].forEach((a) => [0, 1].forEach((b) => be.push([set(pen("#8b8678", 8, B), { d: seg(dx(i - 1), by(1 - b), dx(i), by(1 - a)) }), i, a, b]))); const bn = span(5, (i) => [0, 1].map((a) => { const g = add("g", {}, B); const c = set(add("circle", { cx: dx(i), cy: by(1 - a), r: 66, fill: PAPER }, g), { stroke: INK, "stroke-width": 7 }); (a ? sun : cloud)(dx(i) + (a ? 0 : 2), by(1 - a), 0.72, g); return c; })); seq.forEach((o, i) => (o ? brolly(dx(i), 900, 0.45, "#805600", B) : txt(dx(i), 930, "none", "sm q", B)));
+const M = add("g", {}), wv = pen("#805600", 7, M), mw = ["how", "are", "you"].map((w, i) => { const a = node(200 + i * 360, 340, w, BLUE, M, 110, 72); add("path", { d: arrow(a.x, 465, a.x, 620, 10), fill: "#8b8678" }, M); return a; }); link(mw[0], mw[1], M); link(mw[1], mw[2], M); set(wv, { d: poly(span(451, (i) => { const x = 105 + i * 2; return [x, 760 + 95 * Math.abs(Math.sin((i / 450) * 3 * Math.PI)) * Math.sin(i * 0.55) * (0.6 + 0.4 * Math.sin(i * 0.13))]; })) });
+const Z = add("g", {}), zn = [[170, 520, 1], [540, 320, 1], [540, 720, 0], [910, 520, 1]].map(([x, y, s]) => { const c = set(add("circle", { cx: x, cy: y, r: 90, fill: PAPER }, Z), { stroke: s ? BLUE : RED, "stroke-width": 8 }); (s ? cloud : sun)(x, y, 1, Z); return { x, y, r: 90 }; }), zl = [[0, 1, "0.7", 330, 355], [1, 3, "0.7", 750, 355], [0, 2, "0.3", 330, 720], [2, 3, "0.3", 750, 720]].map(([a, b, s, x, y]) => { link(zn[a], zn[b], Z); return txt(x, y, s, "", Z); }), zt = [txt(540, 160, "49%", "lg blue", Z), txt(540, 920, "9%", "lg red", Z)];
+lesson((t) => {
+  set(G, { o: show(0.1, "hidden-0.3") }); door.forEach((g, i) => set(g, { o: go(0.2 + i * 0.5) })); hid.forEach((a, i) => set(a.g, { o: go(at("room:weather") - 0.6 + i * 0.1) })); hl.forEach((a) => set(a, { o: go("room:weather") }));
+  set(H, { o: show("hidden", "one-0.3") }); set(ha, { o: go("hidden:stay") }); set(hb[0], { o: go("hidden:ninety") }); set(hb[1], { o: go("hidden:twenty") });
+  set(F, { o: show("one", "fwd-0.3") }); const p2 = 0.7 * filt[0] + 0.3 * (1 - filt[0]), p = track(0.5, ["one:weigh", 1.2, filt[0]], ["two:predict", 1.2, p2], ["two:rises", 1, filt[1]]); set(f1, { y: 850 - 620 * p, height: 620 * p }); set(f2, { y: 850 - 620 * (1 - p), height: 620 * (1 - p) }); $("pr").textContent = Math.round(p * 100) + "%"; $("dy").textContent = t > at("two") ? "day two" : "day one"; $("ph").innerHTML = t > at("two:umbrella") ? "update with the clue" : t > at("two:predict") ? "predict" : t > at("one:weigh") ? "update with the clue" : "&nbsp;"; set(fb[0], { o: go("one:umbrella") }); set(fb[1], { o: go("two:umbrella") });
+  set(D, { o: show("fwd", "path-0.3") }); const sm1 = 0.883, u = go("back:day#2", 1); db.forEach(([e, l], i) => { const k = go(at("fwd") + i * 0.5, 0.4), v = (i ? filt[i] : mix(filt[0], sm1, go("back:rises", 1))) * k, o = t > at("back") && i > 1 ? 0.2 : 1; set(e, { y: 700 - v * 500, height: v * 500, "fill-opacity": o }); l.textContent = Math.round(100 * v) + "%"; set(l, { y: 680 - v * 500, o: k * o }); }); $("sm").textContent = Math.round(100 * mix(filt[0], sm1, go("back:rises", 1))) + "%"; set(da, { o: go("back:look") }); set(dh, { o: go("back:look") });
+  set(B, { o: show("path", "ml-0.3") }); const dur = at("vit:rest") - at("vit:best"), w = 5 * line("vit:best", dur + 0.8), bk = 5 * line("vit:walk", 2); be.forEach(([e, i, a, b]) => { const best = from[i][a] === b, done = clamp(w - i + 0.6), on = win[i] === a && win[i - 1] === b, lit = clamp(bk - (4 - i)); set(e, { o: best ? 1 : 1 - done, stroke: on && lit > 0.5 ? RED : best && done > 0.5 ? INK : "#8b8678", "stroke-width": on && lit > 0.5 ? 17 : 8 }); }); bn.forEach((c, i) => c.forEach((e, a) => set(e, { stroke: win[i] === a && clamp(bk - (4 - i)) > 0.2 ? RED : INK })));
+  set(M, { o: show("ml", "quiz-0.4") }); mw.forEach((a, i) => { set(a.g, { o: go(at("ml:words") + i * 0.3) }); });
+  set(Z, { o: go("quiz") }); set(zt[0], { o: go("answer:forty") }); set(zt[1], { o: go("answer:nine#2") }); zl.forEach((e) => set(e, { o: go("quiz:seventy") }));
+});
+</script>
+</body>
+</html>
