@@ -2,20 +2,20 @@
 from kit2 import *
 
 COT = "Wei et al., Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, PaLM on GSM8K from 17.9% to 56.9% (2022): https://arxiv.org/abs/2201.11903"
-NA, NB, CT, W = 0, 0, "[['2 + 3', 100], ['a puzzle', 400]]", ["x", "x", "x"]  # our test
+NA, NB, CT, W = 25, 37, "[['2 + 3 = ?', 60], ['bat + ball = $1.10, bat = ball + $1', 993]]", ["sixty", "thousand", "thousand"]  # our test
 R1 = "DeepSeek-AI, DeepSeek-R1 (2025): https://arxiv.org/abs/2501.12948"
 
 script("L1-step-by-step", title="Step by step", yt="Why \"Think Step by Step\" Works on AI | ABC of LLMs L1",
  about="Ask a language model for a hard sum in one go, and it often gets it wrong. Let it write out the steps, and it often gets it right. See a real test on a small open model, and the simple reason why paper helps a machine, too.",
  learn=["Why one big jump is hard for a model", "What chain of thought means", "How much it helped in a real test", "How to ask for steps yourself"],
- refs=[COT, "Kojima et al., Large Language Models are Zero-Shot Reasoners, let's think step by step (2022): https://arxiv.org/abs/2205.11916", "Our own test: 40 products of two two-digit numbers with the open model Qwen2.5-1.5B-Instruct: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct"],
+ refs=[COT, "Kojima et al., Large Language Models are Zero-Shot Reasoners, let's think step by step (2022): https://arxiv.org/abs/2205.11916", "Our own test: 40 products of two two-digit numbers with the open model Qwen2.5-1.5B-Instruct (8-bit), 25 right in one jump, 37 with steps: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct"],
  tags=["chain of thought", "step by step", "AI reasoning", "prompting"],
  lines=[
  ("open", "Quick! What is forty seven times twenty eight? No paper. Hard, isn't it? It is hard for a language model, too.", .9, "Quick!"),
  ("one", "A model writes one token at a time. And for each token it gets the same small amount of work. If the first token must already be the answer, it has to jump.", 1.1, "One big jump"),
  ("steps", "Now give it paper. Forty seven times twenty is nine hundred and forty. Forty seven times eight is three hundred and seventy six. Together, one thousand three hundred and sixteen.", 1.1, "Give it paper"),
  ("why", "Why does this help? Everything it writes, it can read again. The page becomes its memory, and one hard jump becomes a few easy steps.", 1.1),
- ("test", "We tried it with a small open model, on forty sums like this. In one jump, @A@ right. Step by step, @B@.", 1.2, "Our test"),
+ ("test", "We tried it with a small open model, on forty sums like this one. In one jump, twenty five were right. Step by step, thirty seven.", 1.2, "Our test"),
  ("name", "This is called chain of thought. In twenty twenty two, researchers showed it to a very large model, with school maths problems. It went from eighteen percent right to fifty seven.", 1.1, "Chain of thought"),
  ("use", "You can use it today. Ask for the steps first, and the answer last. Not the other way round.", 1, "How to ask"),
  ("both", "It helps with puzzles, plans and sums. For a simple fact, like the capital of France, it helps very little.", 1),
@@ -27,14 +27,14 @@ script("L2-thinking-tokens", title="Thinking tokens", yt="What Is an AI Doing Wh
  about="Some models now write a long page of notes to themselves before they answer you. Those notes are thinking tokens. See how many a real open model used for an easy and for a harder question, and what more time can buy.",
  learn=["What thinking tokens are", "How models learned to write them", "What more thinking bought on a hard maths exam", "Why more is not always better"],
  refs=["OpenAI, Learning to reason with LLMs, AIME 2024 from 12% to 74% (September 2024): https://openai.com/index/learning-to-reason-with-llms/", R1, "Chen et al., Do NOT Think That Much for 2+3=? (2024): https://arxiv.org/abs/2412.21187",
-       "Our own test: token counts of the open model DeepSeek-R1-Distill-Qwen-1.5B: https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B"],
+       "Our own test: 60 and 993 thinking tokens by the open model DeepSeek-R1-Distill-Qwen-1.5B (8-bit): https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B"],
  tags=["thinking tokens", "reasoning models", "OpenAI o1", "DeepSeek R1"],
  lines=[
  ("open", "You ask a hard question. The screen says, thinking. For ten seconds, for a minute. What is going on in there?", .9, "Thinking …"),
  ("notes", "It is writing. A page of notes to itself, one token after another, just like any other text. These are called thinking tokens.", 1, "Notes to itself"),
  ("inside", "In the notes, it makes a plan. It tries an idea. It writes, wait, that is wrong, and starts again. Then, below the notes, comes the answer for you.", 1.1),
  ("learn", "Nobody wrote these notes for it. It learned the habit by practising on problems with answers that can be checked, as in the last module.", 1),
- ("count", "@C@", 1.2, "Our test"),
+ ("count", "We asked a small open model. For two plus three, it wrote sixty thinking tokens. Then a puzzle. A bat and a ball cost one dollar ten, and the bat costs one dollar more than the ball. How much is the ball? For that, it wrote about a thousand. And it got it right. Five cents.", 1.2, "Our test"),
  ("exam", "And it can pay. On a hard maths exam in twenty twenty four, OpenAI's usual model solved twelve percent. Its first thinking model solved seventy four.", 1.1, "What it buys"),
  ("over", "But more is not always better. Researchers found thinking models that wrote pages, only to add two and three.", 1, "Too much"),
  ("hide", "You may not see all of it. Many apps fold the notes away, or show you only a short summary.", 1),
@@ -103,7 +103,7 @@ const Z = G(); stairs(Z); const zb = put(bot(Z), 190, 805, 0.85), zf = put(tag("
 lesson((t) => {
   op(A, show(0.1, "one-0.3")); ab.look(Math.sin(t * 5), -0.5, t); ad.turn(t * 90);
   op(B, show("one-0.1", "steps-0.3")); const w = go("one:if-0.3"); tk.forEach((g, i) => { op(g, (1 - w) * go(`one+${i * 0.3}`)); g.w.style.opacity = go("one:same-0.2"); }); op(twt, (1 - w) * go("one:same-0.2")); [g1, jb, goal].forEach((g) => op(g, w)); op(arc, go("one:jump-0.8")); arc.setAttribute("stroke-dashoffset", (-t * 40).toFixed(1)); const j = go("one:jump-0.3", 0.9); put(jb, mix(200, 560, j), 800 - 420 * Math.sin(Math.PI * 0.62 * j) * j, 0.85, 20 * j); jb.look(0.6, -0.6, t);
-  op(C, show("steps-0.1", "why-0.3")); ["steps:forty-0.2", "steps:forty#4-0.2", "steps:together-0.2"].forEach((m, i) => { const s = cs[i]; set(ct[i], { text: s.slice(0, Math.floor(s.length * line(m, [2.2, 2.4, 2.2][i]))) }); }); op(ck, go("steps.end-0.3")); cb.look(-0.7, -0.4, t);
+  op(C, show("steps-0.1", "why-0.3")); ["steps:forty-0.2", "steps:forty#3-0.2", "steps:together-0.2"].forEach((m, i) => { const s = cs[i]; set(ct[i], { text: s.slice(0, Math.floor(s.length * line(m, [2.2, 2.4, 2.2][i]))) }); }); op(ck, go("steps.end-0.3")); cb.look(-0.7, -0.4, t);
   op(D, show("why-0.1", "test-0.3")); climb(db, line("why:hard-0.6", 3)); dl.forEach((e, i) => op(e, clamp((t - at("why:hard") + 0.6 - (i + 1) * 0.9) * 3))); db.look(0.4, 0.3, t);
   op(E, show("test-0.1", "name-0.3")); gr.forEach((g, r) => { const k = line(r ? "test:step-0.2" : "test:jump-0.6", 1.2), n = Math.floor(RT[r] * k); g.ds.forEach((e, i) => e.setAttribute("fill", i < n ? (r ? RED : INK) : PALE)); set(g.n, { text: String(n), o: k > 0 ? 1 : 0 }); op(g.m, k > 0 ? 1 : 0); });
   op(F, show("name-0.1", "use-0.3")); const k1 = go("name:eighteen-0.5", 0.7), k2 = go("name:fifty-0.7", 1.1), bar = (e, n, v) => { set(e, { y: P.Y(v), height: P.Y(0) - P.Y(v) }); set(n, { y: P.Y(v) - 24 }); }; bar(f1, n1, 17.9 * k1); bar(f2, n2, 56.9 * k2); op(n1, k1); op(n2, k2);
@@ -126,7 +126,7 @@ const D = G(), dr = [0, 1, 2, 3].map((i) => { const g = G(D), y = 210 + i * 180;
 const E = G(), CT = @CT@, mx = Math.max(...CT.map((c) => c[1])), er = CT.map(([s, n], i) => { const g = G(E), y = 170 + i * 270; T(110, y, s, "", g, "start"); g.b = hbar(110, y + 35, 90, i ? RED : BLUE, g); g.n = T(0, y + 100, "", "lg", g, "start"); g.v = n; return g; });
 const F = G(), P = plane({ x: [0, 1], y: [0, 100], box: [190, 130, 800, 700], step: [0, 25], parent: F }); [0, 25, 50, 75, 100].forEach((v) => T(170, P.Y(v) + 16, v + "%", "sm q", F, "end")); const f1 = box(300, 0, 200, 0, INK, F, { rx: 8 }), f2 = box(680, 0, 200, 0, RED, F, { rx: 8 }), n1 = T(400, 0, "12%", "", F), n2 = T(780, 0, "74%", "red", F); T(400, 900, "GPT-4o", "", F); T(780, 900, "o1 (thinking)", "", F);
 const O = G(), oq = put(tile(420, 150, "2 + 3 = ?", BLUE, O, "lg on"), 330, 190), op1 = Array.from({ length: 21 }, (_, i) => { const [x, y] = cell(i, 7, 170, 440, 130, 190); return put(doc(105, 150, O, ["#f4e3b8", CREAM][i % 2], 5), x, y, 1, (i * 37) % 11 - 5); }), oa = put(tile(170, 150, "5", RED, O, "lg on"), 860, 190);
-const H = G(), hp = G(H), hs = doc(700, 560, hp, "#f4e3b8", 7); put(hs, 560, 420); const hf = G(H); box(190, 120, 740, 620, INK, hf, { rx: 24 }); T(560, 400, "Thought for 40 seconds", "lg on", hf); ln("M530 480L560 510L590 480", GOLD, 12, hf); const hu = G(H); box(190, 790, 740, 130, CREAM, hu, { rx: 24, stroke: INK, "stroke-width": 5 }); T(560, 873, "I compared three routes.", "bare", hu);
+const H = G(), hp = G(H), hs = doc(700, 560, hp, "#f4e3b8", 7); put(hs, 560, 420); const hf = G(H); box(190, 120, 740, 620, INK, hf, { rx: 24 }); T(560, 400, "Thought for 40 seconds", "on", hf); ln("M530 480L560 510L590 480", GOLD, 12, hf); const hu = G(H); box(190, 790, 740, 130, CREAM, hu, { rx: 24, stroke: INK, "stroke-width": 5 }); T(560, 873, "I compared three routes.", "bare", hu);
 const Q = G(), qb = put(bot(Q), 270, 520, 1.7), ql = Array.from({ length: 9 }, (_, i) => box(560, 170 + i * 74, 400, 52, i % 2 ? BLUE : INK, Q, { rx: 12 })), qd = dot(760, 0, 26, GOLD, Q), qt = T(760, 910, "its layers", "", Q);
 const Z = G(), zp = Array.from({ length: 6 }, (_, i) => put(doc(330, 430, Z, i % 2 ? CREAM : "#f4e3b8", 7), 380 + i * 12, 480 - i * 12)), zd = put(dial(Z), 830, 480, 4);
 lesson((t) => {
