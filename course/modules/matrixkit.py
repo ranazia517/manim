@@ -1,4 +1,4 @@
-"""Matrices, warped grids, tiles and other drawing parts shared by modules 4 and 11."""
+"""Matrices, warped grids, tiles and other drawing parts shared by modules 4, 11 and 16."""
 import sys
 from pathlib import Path
 
@@ -67,3 +67,19 @@ const dice = (n, seed = 7) => { let s = seed; const u = () => (s = (s * 48271) %
 
 def draw(slug, title, first, side, quiz, answer, end, nxt, js, css=""):
     page(slug, title, first, side, quiz, answer, end, nxt, KIT + js, css=CSS + css)
+
+
+# More drawing functions, for lessons with many texts and groups.
+MORE = r'''
+// A group, or a text, that shows from one moment to another.
+const grp = (i, o, g = "art") => add("g", { ...(i ? { "data-in": i } : {}), ...(o ? { "data-out": o } : {}) }, g);
+const tx = (g, x, y, text, cls = "", i, o, anchor = "middle") => add("text", { x, y, class: cls, "text-anchor": anchor, text, ...(i ? { "data-in": i } : {}), ...(o ? { "data-out": o } : {}) }, g);
+const stroke = (g, col, w = 8, more = {}) => add("path", { fill: "none", stroke: col, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, g);
+const dot = (g, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, g);
+const rnd = (seed) => { let s = seed; const u = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) u(); return u; };
+const range = (n) => Array.from({ length: n }, (_, i) => i);
+'''
+
+
+def pic(slug, title, first, side, quiz, answer, end, nxt, js):
+    draw(slug, title, first, side, quiz, answer, end, nxt, MORE + js)

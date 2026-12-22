@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>16.5 The EM algorithm and why it works</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+.mx { display: inline-grid; position: relative; vertical-align: middle; gap: 0 0.42em; padding: 0 0.3em; margin: 0 0.06em; line-height: 1.08; text-align: center; }
+.mx::before, .mx::after { content: ""; position: absolute; top: 4px; bottom: -2px; width: 14px; border: 5px solid; }
+.mx::before { left: 0; border-right: 0; } .mx::after { right: 0; border-left: 0; }
+#art text.tiny { font-size: 38px; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="91.8" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="ask:knew#2-0.6">16.5</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="ask:knew#2-0.6"><span style='font-size:112px'>The EM algorithm and why it works</span></div>
+    <div class="say" style="top: 330px;" data-in="ask:neither" data-out="guess-0.3">which dots? which bells?</div>
+    <div class="say" style="top: 330px;" data-in="guess" data-out="e-0.3">start with a guess</div>
+    <div class="say" style="top: 330px;" data-in="e:colour" data-out="why-0.3"><b style='font-weight:500'>E step</b>: colour each dot</div>
+    <div class="say" style="top: 560px;" data-in="m:refit" data-out="why-0.3"><b style='font-weight:500'>M step</b>: refit each bell</div>
+    <div class="mid q" style="top: 810px;" data-in="loop" data-out="why-0.3">round <span id='rd'></span></div>
+    <div class="say" style="top: 330px;" data-in="why" data-out="hard-0.3">the likelihood</div>
+    <div class="mid" style="top: 330px;" data-in="hard" data-out="touch-0.3">log-likelihood =</div>
+    <div class="eq" style="top: 430px; font-size:80px" data-in="hard:sum" data-out="touch-0.3"><span class='op'><small></small><b>∑</b><small>dots</small></span>log ( <span class='blue'>□</span> + <span class='red'>□</span> )</div>
+    <div class="say" style="top: 330px;" data-in="touch" data-out="stuck-0.3"><span class='blue'>E step</span>: an easier curve, just below</div>
+    <div class="say" style="top: 620px;" data-in="top" data-out="stuck-0.3"><span class='red'>M step</span>: jump to its top</div>
+    <div class="say" style="top: 330px;" data-in="stuck" data-out="quiz-0.4">it finds a top, not always the highest</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 380px;" data-in="quiz+0.3" data-out="end-0.4">the likelihood went down</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="say" style="top: 650px;" data-in="answer" data-out="end-0.4"><span class='red'>a bug in the code</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Guess what is hidden, fit, and guess again</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 16.6 Spectral clustering and the graph Laplacian</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="90.30" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0";
+const I2 = [[1, 0], [0, 1]], mix = (A, B, s) => A.map((r, i) => r.map((v, j) => v + (B[i][j] - v) * s));
+const mm = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const ap = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+const rot = (d) => [[Math.cos(d * R), -Math.sin(d * R)], [Math.sin(d * R), Math.cos(d * R)]], diag = (a, b) => [[a, 0], [0, b]];
+const poly = (pts, end = "") => "M" + pts.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join("L") + end;
+add("path", { d: "M95 75H1025V1005H95Z" }, add("clipPath", { id: "frame" }));
+// A plane whose drawings stay inside its frame.
+const world = (r, o = {}) => {
+  const g = add("g", {}), P = plane({ x: o.x || [-r, r], y: o.y || [-r, r], parent: g }), c = add("g", { "clip-path": "url(#frame)" }, g);
+  return { g, c, X: P.X, Y: P.Y, path: P.path, to: (v) => [P.X(v[0]), P.Y(v[1])] };
+};
+// The grid after a matrix has moved it.
+const warp = (W, col = BLUE, n = 9) => {
+  const e = add("path", { fill: "none", stroke: col, "stroke-width": 3.5, "stroke-opacity": 0.45 }, W.c);
+  return (M, o = 1) => { let d = ""; for (let i = -n; i <= n; i++) d += poly([[i, -n], [i, n]].map((v) => W.to(ap(M, v)))) + poly([[-n, i], [n, i]].map((v) => W.to(ap(M, v)))); set(e, { d, o, "stroke-width": 3.5 + 9 * Math.max(0, 1 - Math.abs(M[0][0] * M[1][1] - M[0][1] * M[1][0]) / 0.06) }); };
+};
+const vec = (W, col, w = 13) => { const e = add("path", { fill: col }, W.c); return (v, o = 1, from = [0, 0]) => set(e, { d: arrow(...W.to(from), ...W.to(v), w), o }); };
+const ray = (W, col, w = 5) => { const e = add("line", { stroke: col, "stroke-width": w, "stroke-dasharray": "4 15", "stroke-linecap": "round" }, W.c); return ([x, y], o = 1) => { const k = 20 / Math.hypot(x, y), a = W.to([-x * k, -y * k]), b = W.to([x * k, y * k]); set(e, { x1: a[0], y1: a[1], x2: b[0], y2: b[1], o }); }; };
+// A circle after a matrix has moved it.
+const loop = (W, col, w = 9, fill = "none") => { const e = add("path", { fill, "fill-opacity": 0.13, stroke: col, "stroke-width": w, "stroke-linejoin": "round" }, W.c); return (M, o = 1, r = 1) => set(e, { d: poly(Array.from({ length: 97 }, (_, i) => W.to(ap(M, [r * Math.cos(i * 3.75 * R), r * Math.sin(i * 3.75 * R)]))), "Z"), o }); };
+const word = (g, cls = "", anchor = "middle") => { const e = add("text", { class: cls, "text-anchor": anchor }, g); return (x, y, text, o = 1) => set(e, { x, y, text, o }); };
+// A matrix of numbers in brackets: x, y is its top left corner, s the size of a cell.
+const mat = (g, x, y, s, rows, cls = "lg", w = s) => {
+  const n = rows.length, m = rows[0].length, box = add("g", {}, g);
+  add("path", { d: `M${x + 22} ${y}H${x}V${y + n * s}H${x + 22}M${x + m * w - 22} ${y}H${x + m * w}V${y + n * s}H${x + m * w - 22}`, fill: "none", stroke: INK, "stroke-width": 6 }, box);
+  return { box, t: rows.map((r, i) => r.map((v, j) => add("text", { x: x + (j + 0.5) * w, y: y + (i + 0.5) * s + 27, "text-anchor": "middle", class: cls, text: v }, box))) };
+};
+// Filled tiles, with a number in each if given.
+const tiles = (g, x, y, s, rows, fill, cls = "on") => rows.map((r, i) => r.map((v, j) => {
+  const c = add("g", {}, g), e = add("rect", { x: x + j * s + 3, y: y + i * s + 3, width: s - 6, height: s - 6, rx: Math.min(8, s / 8), fill: typeof fill === "function" ? fill(v, i, j) : fill }, c);
+  return { c, e, t: add("text", { x: x + (j + 0.5) * s, y: y + (i + 0.5) * s + 18, "text-anchor": "middle", class: v === 0 ? cls.replace("on", "bare q") : cls, text: v }, c) };
+}));
+// The sign for a Kronecker product.
+const ox = (g, x, y, r = 34) => add("path", { d: `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0M${x - r / 2} ${y - r / 2}l${r} ${r}M${x + r / 2} ${y - r / 2}l${-r} ${r}`, fill: "none", stroke: INK, "stroke-width": 6 }, g);
+const block = (g, x, y, w, h, col, text = "", cls = "lg on") => { const b = add("g", {}, g); add("rect", { x, y, width: w, height: h, rx: 6, fill: col }, b); if (text) add("text", { x: x + w / 2, y: y + h / 2 + 26, "text-anchor": "middle", class: cls, "font-style": "italic", text }, b); return b; };
+// Random dots that are the same every time.
+const dice = (n, seed = 7) => { let s = seed; const u = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) u(); return Array.from({ length: n }, () => { const a = Math.sqrt(-2 * Math.log(u())), b = 2 * Math.PI * u(); return [a * Math.cos(b), a * Math.sin(b)]; }); };
+
+// A group, or a text, that shows from one moment to another.
+const grp = (i, o, g = "art") => add("g", { ...(i ? { "data-in": i } : {}), ...(o ? { "data-out": o } : {}) }, g);
+const tx = (g, x, y, text, cls = "", i, o, anchor = "middle") => add("text", { x, y, class: cls, "text-anchor": anchor, text, ...(i ? { "data-in": i } : {}), ...(o ? { "data-out": o } : {}) }, g);
+const stroke = (g, col, w = 8, more = {}) => add("path", { fill: "none", stroke: col, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, g);
+const dot = (g, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, g);
+const rnd = (seed) => { let s = seed; const u = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) u(); return u; };
+const range = (n) => Array.from({ length: n }, (_, i) => i);
+
+const cloud = (n, seed, [mx, my], sx, sy = sx, deg = 0) => dice(n, seed).map(([a, b]) => { const p = ap(rot(deg), [a * sx, b * sy]); return [mx + p[0], my + p[1]]; });
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const blend = (a, b, s) => { const p = rgb(a), q = rgb(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * clamp(s))).join(",")})`; };
+const bell = (x, m, s) => Math.exp(-((x - m) ** 2) / (2 * s * s)) / (s * Math.sqrt(2 * Math.PI));
+const oval = ([mx, my], M, r) => (v) => { const p = ap(M, [r * v[0], r * v[1]]); return [mx + p[0], my + p[1]]; };
+const ringPts = range(73).map((i) => [Math.cos(i * 5 * R), Math.sin(i * 5 * R)]);
+const d2 = (p, q) => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2;
+const avg = (ps) => ps.reduce((s, p) => [s[0] + p[0] / ps.length, s[1] + p[1] / ps.length], [0, 0]);
+// k-means: every round of labels and centres, from a start.
+const rounds = (pts, cs) => { const out = []; for (let it = 0; it < 30; it++) { const l = pts.map((p) => cs.map((c, i) => [d2(p, c), i]).sort((a, b) => a[0] - b[0])[0][1]), nx = cs.map((c, i) => { const g = pts.filter((_, j) => l[j] === i); return g.length ? avg(g) : c; }); out.push({ l, from: cs, to: nx, cost: pts.reduce((s, p, j) => s + d2(p, nx[l[j]]), 0) }); if (nx.every((c, i) => d2(c, cs[i]) < 1e-9)) break; cs = nx; } return out; };
+const star = (g, col, r = 30) => { const e = add("path", { fill: col, stroke: INK, "stroke-width": 7 }, g); return (x, y, o = 1) => set(e, { d: `M${x} ${y - r}L${x + r} ${y}L${x} ${y + r}L${x - r} ${y}Z`, o }); };
+
+// EM on real dots.
+const xs = [...cloud(16, 5, [-2.1, 0], 0.62), ...cloud(12, 19, [1.9, 0], 0.75)].map((p) => p[0]).sort((a, b) => a - b), E = [{ m: [-0.6, 0.5], s: [1.1, 1.1], w: [0.5, 0.5] }], share = (x, p) => { const a = p.w[0] * bell(x, p.m[0], p.s[0]), b = p.w[1] * bell(x, p.m[1], p.s[1]); return b / (a + b); };
+for (let k = 0; k < 40; k++) { const p = E[k], r = xs.map((x) => share(x, p)), f = (g) => { const n = g.reduce((a, b) => a + b, 0), m = g.reduce((s, v, i) => s + v * xs[i], 0) / n; return [n / xs.length, m, Math.sqrt(g.reduce((s, v, i) => s + v * (xs[i] - m) ** 2, 0) / n)]; }, b = f(r), a = f(r.map((v) => 1 - v)); E.push({ m: [a[1], b[1]], s: [a[2], b[2]], w: [a[0], b[0]] }); }
+const G = add("g", {}), P = plane({ x: [-4.4, 4.4], y: [0, 0.5], step: [0, 0], box: [95, 200, 930, 560], parent: G }); add("line", { x1: 95, x2: 1025, y1: 760, y2: 760, stroke: INK, "stroke-width": 5 }, G);
+const c1 = stroke(G, BLUE, 10), c2 = stroke(G, RED, 10), up = xs.map((x, i) => { let n = 0; for (let j = i - 1; j >= 0 && x - xs[j] < 0.27; j--) n++; return n % 3; }), ds = xs.map((x, i) => dot(G, P.X(x), 815 + up[i] * 42, 18, "#8a8578"));
+// The likelihood for every place of the red bell, and the easier curves below it.
+const D = [...cloud(9, 23, [-3.4, 0], 0.5), ...cloud(14, 6, [0, 0], 0.55), ...cloud(16, 12, [4, 0], 0.7)].map((p) => p[0]), one = (x, m) => Math.exp(-((x - m) ** 2) / 2), LL = (m) => D.reduce((s, x) => s + Math.log(0.5 * one(x, 0) + 0.5 * one(x, m)), 0), rr = (m0) => D.map((x) => one(x, m0) / (one(x, 0) + one(x, m0))), bound = (m0) => { const r = rr(m0), l0 = LL(m0); return (m) => l0 + D.reduce((s, x, i) => s - (r[i] * ((x - m) ** 2 - (x - m0) ** 2)) / 2, 0); }, step = (m0) => { const r = rr(m0); return D.reduce((s, x, i) => s + r[i] * x, 0) / r.reduce((a, b) => a + b, 0); };
+const gridm = range(241).map((i) => -6 + i * 0.05), lls = gridm.map(LL), hi = Math.max(...lls), lo = Math.min(...lls), top1 = hi + 0.1 * (hi - lo), L_ = add("g", {}), V = plane({ x: [-6, 6], y: [lo - 0.04 * (hi - lo), top1], step: [0, 0], box: [95, 130, 930, 780], parent: L_ }); add("line", { x1: 95, x2: 1025, y1: 910, y2: 910, stroke: INK, "stroke-width": 5 }, L_); tx(L_, 560, 990, "place of the red bell", "q"); const real = stroke(L_, INK, 10), easy = stroke(L_, BLUE, 9), here = dot(L_, 0, 0, 22, RED), guide = add("path", { fill: RED }, L_);
+const walk = [1.05]; for (let k = 0; k < 14; k++) walk.push(step(walk[k])); const other = [-1.3]; for (let k = 0; k < 14; k++) other.push(step(other[k]));
+const Q = grp("quiz-0.2"), qv = [150, 330, 470, 560, 500]; add("path", { d: "M130 150V900H1010", fill: "none", stroke: INK, "stroke-width": 5 }, Q); tx(Q, 160, 140, "likelihood", "sm q", null, null, "start"); stroke(Q, INK, 9, { d: poly(qv.map((v, i) => [230 + i * 170, 880 - v])) }); qv.forEach((v, i) => { dot(Q, 230 + i * 170, 880 - v, i === 4 ? 26 : 17, i === 4 ? RED : INK); tx(Q, 230 + i * 170, 980, i + 1, "sm q"); });
+const lerp = (a, b, s) => a + (b - a) * s;
+lesson((t) => {
+  G.style.opacity = show(0.1, "why-0.3"); // Half steps: colour at tc[k], refit at tm[k].
+  const t0 = at("loop:refit#2") + 0.8, tc = [at("e:colour"), at("loop:colour"), at("loop:colour#2"), ...range(12).map((i) => t0 + i * 0.42)], tm = [at("m:refit"), at("loop:refit"), at("loop:refit#2"), ...range(12).map((i) => t0 + 0.2 + i * 0.42)];
+  let p = E[0], c = null, pc = null, a = 1, n = 0; tm.forEach((m, k) => { if (t >= tc[k]) { pc = c; c = E[k]; a = go(tc[k], 0.4); n = k + 1; } if (t >= m) { const s = go(m, k < 3 ? 0.9 : 0.3), q = E[k], z = E[k + 1]; p = { m: [0, 1].map((i) => lerp(q.m[i], z.m[i], s)), s: [0, 1].map((i) => lerp(q.s[i], z.s[i], s)), w: [0, 1].map((i) => lerp(q.w[i], z.w[i], s)) }; } }); $("rd").textContent = Math.max(1, n);
+  // At the start: the colours alone, then the bells alone.
+  const last = E[40], s1 = show("ask:colour", "ask:knew#2-0.2"), s2 = show("ask:fit", "ask:neither-0.2"), pre = t < at("guess") - 0.1, q = pre ? last : p, bo = pre ? s2 : go("guess:two");
+  set(c1, { d: P.path((x) => q.w[0] * bell(x, q.m[0], q.s[0]), -4.4, 4.4), o: bo }); set(c2, { d: P.path((x) => q.w[1] * bell(x, q.m[1], q.s[1]), -4.4, 4.4), o: bo });
+  ds.forEach((e, i) => { const x = xs[i], g = "#8a8578"; set(e, { fill: pre ? blend(g, share(x, last) > 0.5 ? RED : BLUE, Math.max(s1, show("ask:colour#2", "ask:neither-0.2"))) : c ? (() => { const v = pc ? lerp(share(x, pc), share(x, c), a) : share(x, c), m = blend(BLUE, RED, v); return pc || a >= 1 ? m : a < 0.5 ? g : m; })() : g, o: go(at(0.2) + i * 0.03, 0.3) }); });
+  L_.style.opacity = show("why-0.1", "quiz-0.4"); const dl = line("why", 1.8); set(real, { d: V.path(LL, -6, -6 + 12 * dl) });
+  const st = t > at("stuck:another"), W = st ? other : walk, tb = st ? range(8).map((i) => at("stuck:another") + 0.7 + i * 0.55) : [at("touch:builds"), ...range(7).map((i) => at("rep") + 0.1 + i * 0.75)], tj = st ? tb.map((v) => v + 0.25) : [at("top:jumps"), ...range(7).map((i) => at("rep") + 0.45 + i * 0.75)];
+  let m = W[0], k = -1, s = 0; tb.forEach((v, i) => { if (t >= v) k = i; if (t >= tj[i]) { s = go(tj[i], i || st ? 0.3 : 0.9); m = lerp(W[i], W[i + 1], s); } });
+  if (k >= 0) { const f = bound(W[k]); set(easy, { d: V.path(f, -6, 6), o: go(tb[k], 0.25) }); set(here, { cx: V.X(m), cy: V.Y(t >= tj[k] && s < 1 ? f(m) : LL(m)), o: 1 }); const u = !st && k === 0 && t >= tj[0] ? go("top:real") : 0, yb = V.Y(f(m)), yr = V.Y(LL(m)); set(guide, { d: "", o: u }); if (!st && k === 0 && t >= tj[0]) set(here, { cy: yb + (yr - yb) * u }); } else { easy.style.opacity = 0; set(here, { cx: V.X(m), cy: V.Y(LL(m)), o: go("touch-0.2") * (st ? 1 : 1) }); }
+});
+</script>
+</body>
+</html>
