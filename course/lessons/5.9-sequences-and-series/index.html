@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>5.9 Sequences and series</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="99.64" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="seq-0.3">5.9</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="seq-0.3">Sequences and series</div>
+    <div class="mid q" style="top: 330px;" data-in="seq:sequence" data-out="geo-0.3">sequence</div>
+    <div class="say" style="top: 400px;" data-in="seq:half" data-out="geo-0.3">½, ¼, ⅛, …</div>
+    <div class="mid q" style="top: 540px;" data-in="seq:series-0.4" data-out="geo-0.3">series</div>
+    <div class="say" style="top: 610px;" data-in="seq:add" data-out="geo-0.3">½ + ¼ + ⅛ + …</div>
+    <div class="eq" style="top: 740px;" data-in="conv:converges" data-out="geo-0.3">= <span class='red'>1</span></div>
+    <div class="say" style="top: 330px;" data-in="geo:one" data-out="big-0.3"><span class='red'><i>S</i></span> = 1 + <i>r</i> + <i>r</i><sup>2</sup> + …</div>
+    <div class="say" style="top: 450px;" data-in="trick:subtract" data-out="big-0.3"><i>S</i> − <i>r S</i> = 1</div>
+    <div class="eq" style="top: 570px;" data-in="form" data-out="big-0.3"><i>S</i> = <span class='op'><span style='border-bottom:5px solid;padding:0 14px 0.12em'>1</span><span>1 − <i>r</i></span></span></div>
+    <div class="mid" style="top: 820px;" data-in="form:works" data-out="big-0.3">only when −1 &lt; <i>r</i> &lt; 1</div>
+    <div class="eq" style="top: 330px;" data-in="big" data-out="harm-0.3"><i>r</i> = <span class='red' id='rr'>1</span></div>
+    <div class="say" style="top: 460px;" data-in="big:total" data-out="harm-0.3">the total runs away</div>
+    <div class="say" style="top: 330px;" data-in="harm:one" data-out="rl-0.3">1 + ½ + ⅓ + ¼ + …</div>
+    <div class="say" style="top: 470px;" data-in="harm:passes" data-out="rl-0.3">pieces: <span id='hn'>1</span></div>
+    <div class="say" style="top: 560px;" data-in="harm:passes" data-out="rl-0.3">total: <span class='red' id='hs'>1.00</span></div>
+    <div class="mid q" style="top: 720px;" data-in="harm:slowly" data-out="rl-0.3">it never settles</div>
+    <div class="say" style="top: 330px;" data-in="rl:robot" data-out="rl:nine-0.3">later rewards count for less</div>
+    <div class="say" style="top: 330px;" data-in="rl:nine" data-out="quiz-0.4">1 + 0.9 + 0.9<sup>2</sup> + …</div>
+    <div class="eq" style="top: 460px;" data-in="rl:worth" data-out="quiz-0.4">= <span class='op'><span style='border-bottom:5px solid;padding:0 14px 0.12em'>1</span><span>1 − 0.9</span></span> = <span class='red'>10</span></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">1 + ⅓ + <sup>1</sup>⁄<sub>9</sub> + … = ?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="say" style="top: 620px;" data-in="answer" data-out="end-0.4"><span class='op'><span style='border-bottom:5px solid;padding:0 14px 0.12em'>1</span><span>1 − ⅓</span></span> = <span class='red'>1.5</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Endless pieces can have a finite sum</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 6.1 Functions as landscapes</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="98.14" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const INK = "#22252b", RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", RULE = "#d9d1c0", PAPER = "#f4efe4", BOX = [130, 75, 880, 860];
+const pen = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, p);
+const dash = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-dasharray": "4 16", "stroke-linecap": "round" }, p);
+const fill = (c, o, p = "art") => add("path", { fill: c, "fill-opacity": o }, p);
+const dot = (c, p = "art", r = 19) => add("circle", { r, fill: c }, p);
+const ring = (c, p = "art", r = 17) => add("circle", { r, fill: PAPER, stroke: c, "stroke-width": 8 }, p);
+const txt = (x, y, s, cls = "", p = "art", a = "middle") => { const e = add("text", { x, y, "text-anchor": a, class: cls }, p); e.innerHTML = s; return e; };
+const poly = (a) => "M" + a.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L");
+const under = (P, f, a, b, n = 120) => (b - a < 1e-6 ? "" : poly([[P.X(a), P.Y(0)], ...Array.from({ length: n + 1 }, (_, i) => { const x = a + ((b - a) * i) / n; return [P.X(x), P.Y(f(x))]; }), [P.X(b), P.Y(0)]]) + "Z");
+const ticks = (P, xs, ys, y0 = 0, x0 = 0) => { for (const v of xs) txt(P.X(v), P.Y(y0) + 58, String(v).replace("-", "−"), "sm q", P.g); for (const v of ys) txt(P.X(x0) - 18, P.Y(v) + 15, String(v).replace("-", "−"), "sm q", P.g, "end"); };
+// A straight piece through (x, y) with the given slope, half-length h pixels.
+const touch = (P, x, y, m, h) => { const dx = P.X(1) - P.X(0), dy = (P.Y(1) - P.Y(0)) * m, l = Math.hypot(dx, dy); return poly([[P.X(x) - (dx / l) * h, P.Y(y) - (dy / l) * h], [P.X(x) + (dx / l) * h, P.Y(y) + (dy / l) * h]]); };
+
+const F = add("g", {}), cols = [RED, BLUE, GOLD], sq = []; { let x = 130, y = 110, w = 860, h = 860; for (let i = 0; i < 16; i++) { const v = i % 2 === 0; const r = v ? [x, y, w / 2, h] : [x, y, w, h / 2]; if (v) { x += w / 2; w /= 2; } else { y += h / 2; h /= 2; } sq.push({ r: add("rect", { x: r[0], y: r[1], width: r[2], height: r[3], fill: cols[i % 3] }, F), l: i < 5 ? txt(r[0] + r[2] / 2, r[1] + r[3] / 2 + [40, 28, 20, 16, 14][i], ["½", "¼", "⅛", "<tspan dy='-10' font-size='70%'>1</tspan><tspan dy='10'>⁄</tspan><tspan dy='6' font-size='70%'>16</tspan>", ""][i], ["xl on", "lg on", "lg bare", "sm on", ""][i], F) : null }); } }
+add("rect", { x: 130, y: 110, width: 860, height: 860, fill: "none", stroke: INK, "stroke-width": 7 }, F);
+const C = add("g", {}), P = plane({ x: [0, 10.5], y: [0, 1.15], step: [1, 0.25], box: BOX, parent: C }); ticks(P, [2, 4, 6, 8, 10], []); txt(112, P.Y(1) + 15, "1", "sm q", C, "end"); txt(112, P.Y(0.5) + 15, "½", "sm q", C, "end");
+const pb = Array.from({ length: 10 }, (_, i) => [add("rect", { x: P.X(i + 1) - 28, width: 56, fill: RULE }, C), add("rect", { x: P.X(i + 1) - 28, width: 56, fill: cols[i % 3] }, C)]), one = set(dash(INK, 7, C), { d: `M130 ${P.Y(1)}H1010` });
+// Two rows of tiles: S, and r times S, shifted by one.
+const W = add("g", {}), I = (s) => `<tspan font-style="italic">${s}</tspan>`, name = (k) => (k === 0 ? "1" : k === 1 ? I("r") : `${I("r")}<tspan dy="-20" font-size="62%">${k}</tspan>`), tx = (k) => 215 + k * 165;
+const tile = (k, y, c) => { const g = add("g", {}, W); add("rect", { x: tx(k), y, width: 145, height: 145, rx: 14, fill: c }, g); txt(tx(k) + 72, y + 95, name(k), "on lg", g); return g; }, r1 = [0, 1, 2, 3, 4].map((k) => tile(k, 330, RED)), r2 = [1, 2, 3, 4].map((k) => tile(k, 560, BLUE)), n1 = txt(140, 425, I("S"), "lg red", W), n2 = txt(130, 655, I("r S"), "lg blue", W), mi = txt(140, 540, "−", "lg", W);
+const G = add("g", {}), Q = plane({ x: [0, 12], y: [0, 14], step: [2, 2], box: BOX, parent: G }); ticks(Q, [2, 4, 6, 8, 10], [4, 8, 12]); const gd = Array.from({ length: 12 }, () => dot(RED, G, 15)), gl = pen(RED, 6, G); txt(152, 128, "running total", "sm q", G, "start");
+const Hm = [0]; for (let i = 1; i <= 13000; i++) Hm.push(Hm[i - 1] + 1 / i);
+const K0 = add("g", {}), H = plane({ x: [0, 13000], y: [0, 11], step: [2000, 2], box: BOX, parent: K0 }); ticks(H, [], [2, 4, 6, 8, 10]); for (const v of [4, 8, 12]) txt(H.X(v * 1000), 993, `${v},000`, "sm q", K0); const hc = pen(RED, 10, K0), hd = dot(INK, K0), ten = set(dash(GOLD, 8, K0), { d: `M130 ${H.Y(10)}H1010` });
+const Hb = add("g", {}), hb = Array.from({ length: 20 }, (_, k) => add("rect", { x: 130 + k * 45, width: 34, y: 900 - 640 / (k + 1), height: 640 / (k + 1), fill: RED }, Hb)), hf = ["1", "½", "⅓", "¼"].map((s, k) => txt(147 + k * 45, 875 - 640 / (k + 1), s, "sm", Hb)); add("line", { x1: 105, x2: 1035, y1: 900, y2: 900, stroke: INK, "stroke-width": 5 }, Hb);
+const Rw = add("g", {}), rb = Array.from({ length: 40 }, (_, k) => add("rect", { x: 130 + k * 22.4, width: 18, y: 900 - 640 * 0.9 ** k, height: 640 * 0.9 ** k, fill: k % 2 ? "#de7a63" : RED }, Rw)); add("line", { x1: 105, x2: 1035, y1: 900, y2: 900, stroke: INK, "stroke-width": 5 }, Rw); txt(130, 965, "now", "sm q", Rw, "start"); txt(1025, 965, "later", "sm q", Rw, "end"); txt(560, 200, "what each point is worth today", "sm q", Rw);
+const Z = add("g", {}), X = (v) => 130 + v * 430; add("line", { x1: 105, x2: 1015, y1: 620, y2: 620, stroke: INK, "stroke-width": 5 }, Z); for (const v of [0, 1, 2]) { add("line", { x1: X(v), x2: X(v), y1: 605, y2: 635, stroke: INK, "stroke-width": 5 }, Z); txt(X(v), 700, String(v), "q", Z); }
+let zx = 0; const zb = Array.from({ length: 9 }, (_, i) => { const w = 3 ** -i, e = add("rect", { x: X(zx), y: 490, width: 430 * w, height: 100, fill: cols[i % 3] }, Z); zx += w; return e; }), zm = set(pen(RED, 8, Z), { d: `M${X(1.5)} 440V640` }), zt = txt(X(1.5), 415, "1.5", "red", Z), zl = [txt(X(0.5), 460, "1", "", Z), txt(X(1 + 1 / 6), 460, "⅓", "", Z)];
+lesson((t) => {
+  set(F, { o: show(0.1, "seq-0.3") }); const T = [at("fill"), at("fill:half#2-0.6"), at("fill:half#3-0.4"), at("fill:again#2-0.2")]; sq.forEach((q, i) => { const o = go(i < 4 ? T[i] : at("never") + (i - 4) * 0.42, 0.5); set(q.r, { o }); if (q.l) set(q.l, { o }); });
+  set(C, { o: show("seq", "geo-0.3") }); pb.forEach(([a, b], i) => { const cum = go(at("seq:add") + i * 0.55, 0.8), p = 0.5 ** (i + 1), base = (1 - 2 * p) * cum, o = go(t < at("seq:add") ? at("seq") + i * 0.35 : at("seq"), 0.4); set(b, { y: P.Y(base + p), height: P.Y(0) - P.Y(p), o }); set(a, { y: P.Y(base), height: Math.max(0, P.Y(0) - P.Y(base)), o }); }); set(one, { o: go("conv") });
+  set(W, { o: show("geo", "form-0.3") }); r1.forEach((e, k) => { const u = go(["geo:one", "geo:plus", "geo:squared", "geo:so", "geo:on"][k], 0.4), gone = k ? go(`trick:subtract+${k * 0.2}`, 0.5) : 0; set(e, { o: u * (1 - 0.9 * gone) }); }); set(n1, { o: go("trick:sum-0.3") }); set(n2, { o: go("trick:multiply") }); set(mi, { o: go("trick:subtract") });
+  r2.forEach((e, k) => { const u = go(`trick:multiply+${k * 0.15}`, 0.5), sh = go("trick:shifts", 0.8); e.setAttribute("transform", `translate(${-165 * (1 - sh)} 0)`); set(e, { o: u * (1 - 0.9 * go(`trick:subtract+${(k + 1) * 0.2}`, 0.5)) }); });
+  const r = track(0.5, ["form:works", 1.6, 0.8], ["big-0.2", 0.7, 1], ["big:more", 1.6, 1.15]); set(G, { o: show("form", "harm-0.3") }); let s = 0, term = 1; const ps = gd.map((e, i) => { s += term; term *= r; const ok = s <= 14; set(e, { cx: Q.X(i + 0.5), cy: Q.Y(Math.min(s, 14)), o: ok ? 1 : 0 }); return [Q.X(i + 0.5), Q.Y(s), ok]; }).filter((p) => p[2]); set(gl, { d: poly(ps) }); $("rr").textContent = fix(r, 2);
+  set(Hb, { o: show("harm", "harm:passes-0.4") }); hb.forEach((e, k) => { const o = go(k < 4 ? at(["harm:one", "harm:half", "harm:third", "harm:quarter"][k]) : at("harm:quarter") + (k - 3) * 0.08, 0.3); set(e, { o }); if (k < 4) set(hf[k], { o }); }); set(K0, { o: show("harm:passes-0.3", "rl-0.3") }); const hn = Math.round(Math.exp(Math.log(12367) * line("harm:passes", at("harm:ten") + 0.3 - at("harm:passes")))); set(hc, { d: poly(Array.from({ length: 101 }, (_, i) => { const m = Math.max(1, Math.round(hn * (i / 100) ** 3)); return [H.X(m), H.Y(Hm[m])]; })) }); set(hd, { cx: H.X(hn), cy: H.Y(Hm[hn]) }); set(ten, { o: go("harm:takes") }); $("hn").textContent = hn.toLocaleString("en-US"); $("hs").textContent = Hm[hn].toFixed(2);
+  set(Rw, { o: show("rl", "quiz-0.4") }); rb.forEach((e, k) => set(e, { o: go(at("rl") + k * 0.12, 0.3) }));
+  set(Z, { o: go("quiz") }); zb.forEach((e, i) => set(e, { o: i < 3 ? go(at("quiz:one") + i * 0.7, 0.4) : go(at("answer") + (i - 3) * 0.2, 0.3) })); zl.forEach((e, i) => set(e, { o: go(at("quiz:one") + i * 0.7) })); set(zm, { o: go("answer:half") }); set(zt, { o: go("answer:half") });
+});
+</script>
+</body>
+</html>

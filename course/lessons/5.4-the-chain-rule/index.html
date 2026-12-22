@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>5.4 The chain rule</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="91.31" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="second-0.3">5.4</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="second-0.3">The chain rule</div>
+    <div class="say" style="top: 380px;" data-in="second" data-out="chain-0.3">first to second: <span class='red'>× 2</span></div>
+    <div class="say" style="top: 480px;" data-in="second:three" data-out="chain-0.3">second to third: <span class='blue'>× 3</span></div>
+    <div class="eq" style="top: 620px;" data-in="six:two" data-out="chain-0.3"><span class='red'>2</span> × <span class='blue'>3</span> = 6</div>
+    <div class="mid" style="top: 240px; left:-890px;width:300px;text-align:center;white-space:nowrap" data-in="chain:double" data-out="net-0.3">2<i>x</i> + 1</div>
+    <div class="mid" style="top: 240px; left:-535px;width:300px;text-align:center;white-space:nowrap" data-in="chain:square" data-out="net-0.3">(&nbsp;&nbsp;)<sup>2</sup></div>
+    <div class="eq" style="top: 340px;" data-in="chain:square" data-out="rule-0.3">(2<i>x</i> + 1)<sup>2</sup></div>
+    <div class="say" style="top: 500px;" data-in="nudge:two" data-out="rule-0.3">first slope: <span class='red'>2</span></div>
+    <div class="say" style="top: 590px;" data-in="nudge:two#2" data-out="rule-0.3">second slope: <span class='blue'>2 × 3 = 6</span></div>
+    <div class="eq" style="top: 730px;" data-in="twelve" data-out="rule-0.3"><span class='red'>2</span> × <span class='blue'>6</span> = 12</div>
+    <div class="eq" style="top: 330px;" data-in="rule" data-out="net-0.3"><i>f</i>&hairsp;(<i>g</i>(<i>x</i>))′ =</div>
+    <div class="eq" style="top: 450px;" data-in="rule:outer" data-out="net-0.3"><span class='blue'><i>f</i>&thinsp;&hairsp;′(<i>g</i>(<i>x</i>))</span> · <span class='red'><i>g</i>′(<i>x</i>)</span></div>
+    <div class="mid q" style="top: 620px;" data-in="rule:take" data-out="net-0.3">outer slope, taken at the value that arrives, times inner slope</div>
+    <div class="say" style="top: 350px;" data-in="net:long" data-out="back:multiply-0.3">slopes all along the chain</div>
+    <div class="say" style="top: 350px;" data-in="back:multiply" data-out="vanish-0.3">start at the error, and multiply the slopes going back</div>
+    <div class="say" style="top: 660px;" data-in="back:backpropagation" data-out="vanish-0.3"><span class='red'>backpropagation</span></div>
+    <div class="eq" style="top: 380px;" data-in="vanish:multiply" data-out="quiz-0.4">0.25<sup id='vk'>1</sup></div>
+    <div class="eq" style="top: 500px; font-size:80px" data-in="vanish:multiply" data-out="quiz-0.4">= <span class='red' id='vv'>0.25</span></div>
+    <div class="say" style="top: 660px;" data-in="vanish:early" data-out="quiz-0.4">early knobs barely learn</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">sin(3<i>x</i>) at 0</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 600px;" data-in="answer" data-out="end-0.4">cos(0) × 3</div>
+    <div class="big" style="top: 730px;" data-in="answer:answer" data-out="end-0.4">3</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Along a chain, slopes multiply</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 5.5 Maxima, minima and curvature</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="89.81" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const INK = "#22252b", RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", RULE = "#d9d1c0", PAPER = "#f4efe4", BOX = [130, 75, 880, 860];
+const pen = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, p);
+const dash = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-dasharray": "4 16", "stroke-linecap": "round" }, p);
+const fill = (c, o, p = "art") => add("path", { fill: c, "fill-opacity": o }, p);
+const dot = (c, p = "art", r = 19) => add("circle", { r, fill: c }, p);
+const ring = (c, p = "art", r = 17) => add("circle", { r, fill: PAPER, stroke: c, "stroke-width": 8 }, p);
+const txt = (x, y, s, cls = "", p = "art", a = "middle") => { const e = add("text", { x, y, "text-anchor": a, class: cls }, p); e.innerHTML = s; return e; };
+const poly = (a) => "M" + a.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L");
+const under = (P, f, a, b, n = 120) => (b - a < 1e-6 ? "" : poly([[P.X(a), P.Y(0)], ...Array.from({ length: n + 1 }, (_, i) => { const x = a + ((b - a) * i) / n; return [P.X(x), P.Y(f(x))]; }), [P.X(b), P.Y(0)]]) + "Z");
+const ticks = (P, xs, ys, y0 = 0, x0 = 0) => { for (const v of xs) txt(P.X(v), P.Y(y0) + 58, String(v).replace("-", "−"), "sm q", P.g); for (const v of ys) txt(P.X(x0) - 18, P.Y(v) + 15, String(v).replace("-", "−"), "sm q", P.g, "end"); };
+// A straight piece through (x, y) with the given slope, half-length h pixels.
+const touch = (P, x, y, m, h) => { const dx = P.X(1) - P.X(0), dy = (P.Y(1) - P.Y(0)) * m, l = Math.hypot(dx, dy); return poly([[P.X(x) - (dx / l) * h, P.Y(y) - (dy / l) * h], [P.X(x) + (dx / l) * h, P.Y(y) + (dy / l) * h]]); };
+
+const G = add("g", {}), Cc = 7.3, gear = (N, col, cx, cy) => { const R = N * Cc, g = add("g", {}, G), p = []; for (let i = 0; i < N; i++) for (const [a, r] of [[-0.3, -9], [-0.17, 9], [0.17, 9], [0.3, -9]]) { const q = ((i + a) * 2 * Math.PI) / N; p.push([(R + r) * Math.cos(q), (R + r) * Math.sin(q)]); } add("path", { d: poly(p) + "Z", fill: col, stroke: col, "stroke-width": 3, "stroke-linejoin": "round" }, g); add("circle", { r: Math.max(8, R * 0.12), fill: PAPER }, g); add("circle", { cy: -R * 0.68, r: Math.max(7, R * 0.09), fill: GOLD }, g); return (a) => g.setAttribute("transform", `translate(${cx} ${cy}) rotate(${a})`); };
+const R1 = 36 * Cc, R2 = 18 * Cc, R3 = 6 * Cc, c1 = 110 + R1, c2 = c1 + R1 + R2, c3 = c2 + R2 + R3, g1 = gear(36, INK, c1, 520), g2 = gear(18, RED, c2, 520), g3 = gear(6, BLUE, c3, 520), n1 = txt(c1, 880, "", "", G), n2 = txt(c2, 880, "", "red", G), n3 = txt(c3, 880, "", "blue", G); txt(c1, 940, "turns", "sm q", G);
+const H = add("g", {}), arr = (x1, x2) => add("path", { d: arrow(x1, 275, x2, 275, 12), fill: INK }, H), vals = [175, 588, 985];
+arr(205, 270); add("rect", { x: 285, y: 190, width: 250, height: 170, rx: 18, fill: "none", stroke: RED, "stroke-width": 8 }, H); const h2 = add("g", {}, H); arr(548, 635); add("rect", { x: 650, y: 190, width: 230, height: 170, rx: 18, fill: "none", stroke: BLUE, "stroke-width": 8 }, H); arr(893, 960);
+const nx = txt(160, 292, "<tspan font-style='italic'>x</tspan>", "", H), nv = ["1", "3", "9"].map((s, i) => txt([160, 592, 1000][i], 440, s, "lg", H)), bars = [INK, RED, BLUE].map((c, i) => add("rect", { x: [125, 557, 965][i], width: 70, fill: c }, H)), bl = ["1", "2", "12"].map((s, i) => txt([160, 592, 1000][i], 985, s, "", H)), mu = [txt(376, 800, "× 2", "red", H), txt(796, 800, "× 6", "blue", H)]; add("line", { x1: 105, x2: 1035, y1: 930, y2: 930, stroke: INK, "stroke-width": 4 }, H); const nl = txt(270, 700, "size of the nudge", "sm q", H, "middle");
+const N = add("g", {}), sx = [160, 360, 560, 760, 960], sl = [2, 0.5, 3, 1.5], pr = [4.5, 2.25, 4.5, 1.5];
+const fw = sl.map((v, i) => [add("path", { d: arrow(sx[i] + 52, 420, sx[i + 1] - 52, 420, 10), fill: INK }, N), txt(sx[i] + 100, 375, "× " + v, "sm", N)]);
+const nodes = sx.map((x, i) => add("circle", { cx: x, cy: 420, r: 44, fill: i === 4 ? INK : PAPER, stroke: INK, "stroke-width": 7 }, N)); sx.forEach((x, i) => txt(x, 315, i === 4 ? "error" : "knob", "sm q", N));
+const bw = sl.map((v, i) => [add("path", { fill: RED }, N), txt(sx[i], 690, fix(pr[i], 2), "red", N)]); const el = txt(sx[4], 690, "1", "red", N); const slab = txt(560, 780, "how much each one matters", "sm q", N);
+const V = add("g", {}); add("line", { x1: 95, x2: 1025, y1: 900, y2: 900, stroke: INK, "stroke-width": 5 }, V); const vb = Array.from({ length: 11 }, (_, k) => add("rect", { x: 940 - k * 83, width: 62, y: 900 - 700 * 0.25 ** k, height: 700 * 0.25 ** k, fill: k ? RED : INK }, V)); txt(971, 960, "error", "sm q", V); txt(141, 960, "early", "sm q", V);
+const Z = add("g", {}), P = plane({ x: [-2, 2], y: [-2, 2], parent: Z }); set(pen(INK, 10, Z), { d: P.path((x) => Math.sin(3 * x), -2, 2) }); const zt = pen(RED, 10, Z), zd = set(dot(INK, Z), { cx: P.X(0), cy: P.Y(0) }), zs = pen(GOLD, 9, Z);
+lesson((t) => {
+  set(G, { o: show(0.1, "chain-0.3") });
+  // One turn, then half a turn (one turn of the second gear), then one turn again.
+  const e = at("second-0.2"), s = at("six-0.1"), a = t < e ? 360 * line("gears:turn", e - 0.3 - at("gears:turn")) : t < s ? 180 * line("second", 3) : 360 * line("six", 3.2);
+  g1(a); g2(10 - 2 * a); g3(6 * a); n1.textContent = fix(a / 360, 1); n2.textContent = fix(a / 180, 1); n3.textContent = fix(a / 60, 1); set(n3, { o: go("second") });
+  set(H, { o: show("chain", "net-0.3") }); nv.forEach((x, i) => set(x, { o: go(["nums:one", "nums:three", "nums:nine"][i]) }));
+  const hs = [go("nudge:nudge", 0.6), go("nudge:two", 0.8), go("nudge:six", 1)]; bars.forEach((b, i) => { const h = [28, 56, 336][i] * hs[i]; set(b, { y: 930 - h, height: h }); set(bl[i], { o: hs[i] }); }); mu.forEach((x, i) => set(x, { o: hs[i + 1] })); set(nl, { o: show("nudge:nudge", "nudge:two") });
+  set(N, { o: show("net", "vanish-0.3") }); nodes.forEach((n, i) => set(n, { o: go(`net+${i * 0.25}`) })); fw.forEach((p, i) => p.forEach((q) => set(q, { o: go(`net+${0.2 + i * 0.25}`) })));
+  set(el, { o: go("back:error") }); set(slab, { o: go("back:knob") }); bw.forEach(([p, q], i) => { const b = at("back:backwards"), k = go(b + (3 - i) * 0.9, 0.7); set(p, { d: arrow(sx[i + 1] - 20, 560, sx[i + 1] - 20 - 160 * k, 560, 13), o: k > 0 ? 1 : 0 }); set(q, { o: go(b + 0.5 + (3 - i) * 0.9) }); });
+  set(V, { o: show("vanish", "quiz-0.4") }); const k = Math.min(10, 1 + Math.floor(line("vanish:multiply", 3) * 9.01)); vb.forEach((b, i) => set(b, { o: i <= (t > at("vanish:multiply") ? k : 0) ? 1 : 0 })); $("vk").textContent = k; $("vv").textContent = k < 5 ? String(0.25 ** k) : (0.25 ** k).toFixed(k > 7 ? 7 : 5);
+  set(Z, { o: go("quiz") }); set(zt, { d: touch(P, 0, 0, 3, 430), o: go("answer") }); const u = go("answer:three", 0.8); set(zs, { d: `M${P.X(0)} ${P.Y(0)}H${P.X(0.5 * u)}V${P.Y(1.5 * u)}`, o: u > 0 ? 1 : 0 });
+});
+</script>
+</body>
+</html>

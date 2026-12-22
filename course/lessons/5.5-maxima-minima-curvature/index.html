@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>5.5 Maxima, minima and curvature</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="91.52" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="solve-0.3">5.5</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="solve-0.3">Maxima, minima and curvature</div>
+    <div class="eq" style="top: 300px;" data-in="solve:cubed" data-out="trap-0.3"><i>f</i>&hairsp; = <i>x</i><sup>3</sup> − 3<i>x</i></div>
+    <div class="eq" style="top: 410px;" data-in="solve:three#2" data-out="trap-0.3"><i>f</i>&thinsp;&hairsp;′ = <span class='red'>3<i>x</i><sup>2</sup> − 3</span></div>
+    <div class="say" style="top: 550px;" data-in="solve:zero#2" data-out="second-0.3">zero at −1 and 1</div>
+    <div class="say" style="top: 680px;" data-in="which:watch" data-out="second-0.3">slope <span class='red' id='sl'>0</span></div>
+    <div class="eq" style="top: 520px;" data-in="second:six" data-out="trap-0.3"><i>f</i>&thinsp;&hairsp;″ = <span class='blue'>6<i>x</i></span></div>
+    <div class="say" style="top: 660px;" data-in="second:negative" data-out="trap-0.3">negative: hill</div>
+    <div class="say" style="top: 745px;" data-in="second:positive" data-out="trap-0.3">positive: valley</div>
+    <div class="mid" style="top: 860px;" data-in="inflect:switches" data-out="trap-0.3"><span class='shade'>zero: the bend switches</span></div>
+    <div class="eq" style="top: 330px;" data-in="trap:cubed" data-out="local-0.3"><i>f</i>&hairsp; = <i>x</i><sup>3</sup></div>
+    <div class="say" style="top: 460px;" data-in="trap:flat#2" data-out="local-0.3">flat at 0, but not a top and not a bottom</div>
+    <div class="say" style="top: 380px;" data-in="local:local" data-out="curv-0.3"><span class='blue'>local minimum</span></div>
+    <div class="mid q" style="top: 470px;" data-in="local:local" data-out="curv-0.3">lowest nearby</div>
+    <div class="say" style="top: 620px;" data-in="local:global" data-out="curv-0.3"><span class='red'>global minimum</span></div>
+    <div class="mid q" style="top: 710px;" data-in="local:global" data-out="curv-0.3">lowest of all</div>
+    <div class="say" style="top: 330px;" data-in="curv:narrow" data-out="quiz-0.4">narrow valley: big <i>f</i>&thinsp;&hairsp;″, <span class='red'>small steps</span></div>
+    <div class="say" style="top: 560px;" data-in="curv:wide" data-out="quiz-0.4">wide valley: small <i>f</i>&thinsp;&hairsp;″, <span class='blue'>big steps</span></div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="eq" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4"><i>x</i><sup>2</sup> − 6<i>x</i></div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 590px;" data-in="answer:two" data-out="end-0.4">2<i>x</i> − 6 = 0</div>
+    <div class="eq" style="top: 710px;" data-in="answer:three" data-out="end-0.4"><i>x</i> = <span class='red'>3</span></div>
+    <div class="mid" style="top: 850px;" data-in="answer:second" data-out="end-0.4"><i>f</i>&thinsp;&hairsp;″ = 2, a valley</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Slope zero, then check the bend</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 5.6 Taylor series</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="90.02" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const INK = "#22252b", RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", RULE = "#d9d1c0", PAPER = "#f4efe4", BOX = [130, 75, 880, 860];
+const pen = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, p);
+const dash = (stroke, w, p = "art") => add("path", { fill: "none", stroke, "stroke-width": w, "stroke-dasharray": "4 16", "stroke-linecap": "round" }, p);
+const fill = (c, o, p = "art") => add("path", { fill: c, "fill-opacity": o }, p);
+const dot = (c, p = "art", r = 19) => add("circle", { r, fill: c }, p);
+const ring = (c, p = "art", r = 17) => add("circle", { r, fill: PAPER, stroke: c, "stroke-width": 8 }, p);
+const txt = (x, y, s, cls = "", p = "art", a = "middle") => { const e = add("text", { x, y, "text-anchor": a, class: cls }, p); e.innerHTML = s; return e; };
+const poly = (a) => "M" + a.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L");
+const under = (P, f, a, b, n = 120) => (b - a < 1e-6 ? "" : poly([[P.X(a), P.Y(0)], ...Array.from({ length: n + 1 }, (_, i) => { const x = a + ((b - a) * i) / n; return [P.X(x), P.Y(f(x))]; }), [P.X(b), P.Y(0)]]) + "Z");
+const ticks = (P, xs, ys, y0 = 0, x0 = 0) => { for (const v of xs) txt(P.X(v), P.Y(y0) + 58, String(v).replace("-", "−"), "sm q", P.g); for (const v of ys) txt(P.X(x0) - 18, P.Y(v) + 15, String(v).replace("-", "−"), "sm q", P.g, "end"); };
+// A straight piece through (x, y) with the given slope, half-length h pixels.
+const touch = (P, x, y, m, h) => { const dx = P.X(1) - P.X(0), dy = (P.Y(1) - P.Y(0)) * m, l = Math.hypot(dx, dy); return poly([[P.X(x) - (dx / l) * h, P.Y(y) - (dy / l) * h], [P.X(x) + (dx / l) * h, P.Y(y) + (dy / l) * h]]); };
+
+const cl = add("clipPath", { id: "cl" }); add("rect", { x: 95, y: 75, width: 930, height: 930 }, cl);
+const G = add("g", {}), P = plane({ x: [-2.3, 2.3], y: [-4, 4], parent: G }), f = (x) => x ** 3 - 3 * x, cv = pen(INK, 10, G), hill = pen(RED, 13, G), dale = pen(BLUE, 13, G);
+txt(P.X(-1), P.Y(0) + 62, "−1", "sm q", G); txt(P.X(1), P.Y(0) - 26, "1", "sm q", G);
+const f1 = set(pen(GOLD, 9, G), { d: touch(P, -1, 2, 0, 140) }), f2 = set(pen(GOLD, 9, G), { d: touch(P, 1, -2, 0, 140) }), tn = pen(RED, 9, G), w = dot(RED, G, 21), mid = set(dot(GOLD, G), { cx: P.X(0), cy: P.Y(0) });
+const s1 = txt(P.X(-1), P.Y(2) - 45, "6 × (−1) = −6", "red", G), s2 = txt(P.X(1), P.Y(-2) + 85, "6 × 1 = 6", "blue", G);
+const T = add("g", {}), Q = plane({ x: [-2, 2], y: [-4, 4], parent: T }); set(pen(INK, 10, T), { d: Q.path((x) => x ** 3, -2, 2) }); const tt = pen(RED, 9, add("g", { "clip-path": "url(#cl)" }, T)), td = dot(RED, T, 21);
+const L0 = add("g", {}), B = plane({ x: [-2.3, 2.3], y: [-4, 4], parent: L0 }), g = (x) => 0.5 * x ** 4 - 2 * x * x + 0.6 * x; set(pen(INK, 10, L0), { d: B.path(g, -2.3, 2.3) });
+const root = (x) => { for (let i = 0; i < 30; i++) x -= (2 * x ** 3 - 4 * x + 0.6) / (6 * x * x - 4); return x; }, lo = root(1.3), gl = root(-1.5), ld = set(dot(BLUE, L0, 23), { cx: B.X(lo), cy: B.Y(g(lo)) }), gd = set(dot(RED, L0, 23), { cx: B.X(gl), cy: B.Y(g(gl)) });
+const C = add("g", {}), side = (l, k) => { const p = plane({ x: [-2, 2], y: [0, 4], box: [l, 280, 440, 560], parent: C }), h = (x) => (k * x * x) / 2; set(pen(INK, 9, C), { d: p.path(h, -2, 2) }); return { p, h }; };
+const N = side(95, 8), W = side(585, 1.6); txt(315, 910, "narrow", "sm q", C); txt(805, 910, "wide", "sm q", C);
+// Steps of gradient descent: x moves by minus eta times the slope.
+const hops = (S, k, eta, x0, n, c) => { const xs = [x0]; for (let i = 0; i < n; i++) xs.push(xs[i] * (1 - eta * k)); const tr = pen(c, 6, C), ds = xs.map((x) => set(dot(c, C, 15), { cx: S.p.X(x), cy: S.p.Y(S.h(x)) })); return (u, o) => { const m = u * n, i = Math.min(n - 1, Math.floor(m)), q = m - i, a = xs.slice(0, i + 1).map((x) => [S.p.X(x), S.p.Y(S.h(x))]); if (q > 0) a.push([S.p.X(xs[i] + (xs[i + 1] - xs[i]) * q), S.p.Y(S.h(xs[i]) + (S.h(xs[i + 1]) - S.h(xs[i])) * q)]); set(tr, { d: poly(a), o }); ds.forEach((e, j) => set(e, { o: j <= m + 1e-6 ? o : 0 })); }; };
+const small = hops(N, 8, 0.05, -0.95, 5, RED), over = hops(N, 8, 0.238, -0.95, 5, RED), big = hops(W, 1.6, 0.4, -1.9, 4, BLUE);
+const Z = add("g", {}), V = plane({ x: [-1, 7], y: [-10, 4], step: [1, 2], parent: Z }); const q = (x) => x * x - 6 * x; set(pen(INK, 10, Z), { d: V.path(q, -1, 7, 300) }); const zd = set(dot(RED, Z, 22), { cx: V.X(3), cy: V.Y(-9) }), zf = set(pen(GOLD, 9, Z), { d: touch(V, 3, -9, 0, 140) }), zl = txt(V.X(3), V.Y(0) - 28, "3", "red", Z), zg = set(dash(GOLD, 7, Z), { d: `M${V.X(3)} ${V.Y(0)}V${V.Y(-8.6)}` });
+lesson((t) => {
+  set(G, { o: show(0.1, "trap-0.3") }); set(cv, { d: P.path(f, -2.2, -2.2 + 4.4 * go(0.1, 1.2)) });
+  const x = t < at("which") ? -2.15 + 4.3 * line("walk", at("flat") - 0.2 - at("walk")) : t < at("which:through") - 0.3 ? track(-1.7, ["which:over", at("which:through") - 0.5 - at("which:over"), -0.3]) : track(0.3, ["which:through", 2.2, 1.7]);
+  const sh = show("walk-0.4", "flat-0.1", 0.3) + show("which", "second-0.3"); set(w, { cx: P.X(x), cy: P.Y(f(x)), o: sh }); set(tn, { d: touch(P, x, f(x), 3 * x * x - 3, 150), o: show("which", "second-0.3") }); $("sl").textContent = fix(3 * x * x - 3, 1);
+  const fo = 1 - 0.99 * go("which-0.2") ; set(f1, { o: go("flat:top") * (t > at("which-0.2") ? fo : 1) }); set(f2, { o: go("flat:bottom") * (t > at("which-0.2") ? fo : 1) });
+  set(hill, { d: P.path(f, -2.2, -2.2 + 2.2 * go("second:negative-0.2", 0.9)), o: go("second:negative-0.2", 0.1) }); set(dale, { d: P.path(f, 0, 2.2 * go("second:positive-0.2", 0.9)), o: go("second:positive-0.2", 0.1) }); set(s1, { o: go("second:negative") }); set(s2, { o: go("second:positive") }); set(mid, { o: go("inflect:middle") });
+  set(T, { o: show("trap", "local-0.3") }); const y = track(-1.45, ["trap:flat#2-0.8", 1, 0], ["trap:keeps-0.3", 1.4, 1.5]); set(td, { cx: Q.X(y), cy: Q.Y(y ** 3) }); set(tt, { d: touch(Q, y, y ** 3, 3 * y * y, 170) });
+  set(L0, { o: show("local", "curv-0.3") }); set(ld, { o: go("local:local", 0.4) }); set(gd, { o: go("local:global", 0.4) });
+  set(C, { o: show("curv", "quiz-0.4") }); const jump = t > at("curv:jump-0.5"); small(line("curv:take", 1.6), t > at("curv:narrow") && !jump ? 1 : 0); over(line("curv:jump-0.4", 2), jump ? 1 : 0); big(line("curv:wide", 2), go("curv:wide", 0.3));
+  set(Z, { o: go("quiz") }); const u = go("answer:three", 0.5); for (const e of [zd, zf, zl, zg]) set(e, { o: u });
+});
+</script>
+</body>
+</html>
