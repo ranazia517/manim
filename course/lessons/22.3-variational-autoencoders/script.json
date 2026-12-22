@@ -1,0 +1,103 @@
+{
+ "title": "22.3 Variational autoencoders and the reparameterisation trick",
+ "voice": "af_heart",
+ "speed": 0.95,
+ "lead_in": 0.8,
+ "tail": 1.5,
+ "youtube": {
+  "title": "Variational Autoencoders and the Reparameterisation Trick | ML Math 22.3",
+  "about": "Squeeze a picture into two numbers, then paint it again from those two numbers. Do it with little clouds instead of points, and you can walk between pictures and invent new ones. The hard part is learning through a roll of the dice, and one small trick solves it.",
+  "learn": [
+   "Encoder, code and decoder",
+   "Why the code must be a cloud, not a point",
+   "The two parts of the loss",
+   "Why you cannot send a gradient through a dice roll",
+   "The reparameterisation trick"
+  ],
+  "references": [
+   "Kingma and Welling, Auto-Encoding Variational Bayes: https://arxiv.org/abs/1312.6114",
+   "Kingma and Welling, An Introduction to Variational Autoencoders: https://arxiv.org/abs/1906.02691",
+   "Simon Prince, Understanding Deep Learning (free): https://udlbook.github.io/udlbook/ (chapter 17)",
+   "Stanford CS236 notes on deep generative models: https://deepgenerativemodels.github.io/notes/vae/"
+  ],
+  "tags": [
+   "variational autoencoder",
+   "vae",
+   "reparameterization trick",
+   "latent space"
+  ],
+  "next": "22.4 Vector quantisation and discrete latents"
+ },
+ "lines": [
+  {
+   "id": "code",
+   "text": "Describe a face with only two numbers. Then let somebody draw it again from those numbers. Could that work?",
+   "pause": 0.7,
+   "chapter": "A face in two numbers"
+  },
+  {
+   "id": "auto",
+   "text": "One network squeezes the picture into a code. Another one paints it again. If the copy is good, the code has kept what matters.",
+   "pause": 0.9,
+   "chapter": "Encoder and decoder"
+  },
+  {
+   "id": "gap",
+   "text": "Now pick a random code, to get a new face. But most codes were never used. You land in a gap, and get nonsense.",
+   "pause": 0.9,
+   "chapter": "Gaps in the map"
+  },
+  {
+   "id": "cloud",
+   "text": "So don't use points. Let the encoder give a small cloud, with a centre and a width. Now everything near the centre must give a good picture too.",
+   "pause": 0.9,
+   "chapter": "Clouds, not points"
+  },
+  {
+   "id": "pull",
+   "text": "And pull all the clouds towards one common bell. They overlap, and the gaps close. That is a variational autoencoder.",
+   "pause": 0.9,
+   "chapter": "Pull them together"
+  },
+  {
+   "id": "loss",
+   "text": "So the loss has two parts. Paint a good copy, and stay close to the bell. Together, they are the ELBO, from module seventeen.",
+   "pause": 0.9,
+   "chapter": "Two parts of the loss"
+  },
+  {
+   "id": "dice",
+   "text": "But there is a problem. The code is drawn at random. How would you move a dice roll a little to the left? The gradient stops here.",
+   "pause": 0.9,
+   "chapter": "A dice roll in the way"
+  },
+  {
+   "id": "trick",
+   "text": "The trick is to move the dice aside. Roll a standard number first. Then multiply by the width, and add the centre. The result is the same. But now the centre and the width can learn.",
+   "pause": 1,
+   "chapter": "The trick"
+  },
+  {
+   "id": "walk",
+   "text": "Now you can walk. From one face to another, every step on the way is a face as well.",
+   "pause": 0.9,
+   "chapter": "Walk between faces"
+  },
+  {
+   "id": "quiz",
+   "text": "Your turn. The centre is three, and the width is two. The dice give minus one. What is the code?",
+   "pause": 4.5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "answer",
+   "text": "Three, plus two times minus one. One.",
+   "pause": 0.8
+  },
+  {
+   "id": "end",
+   "text": "Keep the dice outside, and learning can pass through.",
+   "pause": 1
+  }
+ ]
+}
