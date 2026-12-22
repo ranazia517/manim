@@ -21,6 +21,7 @@ by hand.)
 | `thumbnails.mjs` | Thumbnails: add a line per lesson |
 | `render.mjs`, `finish.sh` | Render, check and copy the finished files |
 | `record.py` | Excel record of all lessons |
+| `upload.py` | Upload finished lessons to YouTube |
 
 ## Set up
 
@@ -52,6 +53,31 @@ npx hyperframes@0.10.59 tts "Hello" -o /tmp/hello.wav   # first time only: downl
 `render.mjs` gives the same picture as `hyperframes render` (SSIM above 0.99 on
 every frame compared) about four times faster, because it reuses frames in
 which nothing moves.
+
+## Upload to YouTube
+
+`upload.py` uses a Google key that the channel's owner makes once, at
+[console.cloud.google.com](https://console.cloud.google.com):
+
+1. Make a project and turn on **YouTube Data API v3** in it.
+2. Under **Google Auth Platform**, fill in the app name and email, choose
+   **External**, then press **Publish app** under **Audience**. A sign-in to an
+   app left in "Testing" stops working after 7 days.
+3. Under **Clients**, make a client of type **TVs and Limited Input devices**.
+4. Set `YOUTUBE_CLIENT_ID` and `YOUTUBE_CLIENT_SECRET` in the environment.
+   Never put them, or the sign-in file, in this repository.
+
+```sh
+pip install requests
+python upload.py signin                                      # prints a code to enter at google.com/device
+python upload.py upload <folder> --privacy private 2.4       # one lesson
+python upload.py upload <folder> --privacy private --all --dry-run
+```
+
+It works only on the course's channel, skips lessons that are already there, and
+writes each link to the lesson's `links.json`. YouTube allows a project 100
+uploads a day, so it stops at 90. It does not add captions: YouTube wants a
+permission for those that this kind of sign-in can't give.
 
 ## House style
 
