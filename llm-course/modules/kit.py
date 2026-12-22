@@ -60,3 +60,22 @@ const me = (p, y, lines, w = 640) => msg(p, 1010 - w, y, w, lines, 1), it = (p, 
 // A drawing that pops in: grows a little and appears.
 const pop = (e, x, y, k, s = 1) => { put(e, x, y, s * (0.8 + 0.2 * k)); return op(e, k); };
 '''
+
+
+def spoken(slug, **words):
+    """Say a name in another spelling, for names that the voice reads wrongly; the captions keep the real one."""
+    p = ROOT / slug / "script.json"
+    o = json.loads(p.read_text())
+    for x in o["lines"]:
+        say = x["text"]
+        for a, b in words.items():
+            say = say.replace(a.replace("_", "-"), b)
+        if say != x["text"]:
+            x["say"] = say
+    p.write_text(json.dumps(o, indent=1, ensure_ascii=False) + "\n")
+
+
+# CHAT and coloured cards: chip(parent, x, y, w, h, words, colour), corner at (x, y).
+CARDS = CHAT + r"""const chip = (p, x, y, w, h, s, c, cls = "on", a = "middle") => { const g = G(p); g.box = box(x, y, w, h, c, g, { rx: 20 }); g.t = T(a === "middle" ? x + w / 2 : x + 34, y + h / 2 + 16, s, cls, g, a); return g; };
+const to = (x1, x2, y, p, c = GOLD) => add("path", { d: arrow(x1, y, x2, y, 14), fill: c }, p);
+"""
