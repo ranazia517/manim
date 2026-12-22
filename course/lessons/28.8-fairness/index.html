@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>28.8 Fairness</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="blind-0.3">28.8</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="blind-0.3">Fairness</div>
+    <div class="say" style="top: 330px;" data-in="blind:street" data-out="par-0.3">hide the group? The street gives it away</div>
+    <div class="say" style="top: 330px;" data-in="par:five" data-out="opp-0.3"><span class='blue'>equal shares</span>: 5 and 5</div>
+    <div class="say" style="top: 330px;" data-in="opp:chance" data-out="calib-0.3"><span class='shade'>equal chance</span> for those who would pay back</div>
+    <div class="say" style="top: 330px;" data-in="calib:eighty" data-out="clash-0.3"><span class='red'>same meaning</span>: 80% is 80% in both groups</div>
+    <div class="say" style="top: 330px;" data-in="clash:perfect" data-out="force-0.3">perfect, and still 6 against 3</div>
+    <div class="say" style="top: 330px;" data-in="force:force" data-out="real-0.3">equal shares force mistakes</div>
+    <div class="say" style="top: 520px;" data-in="force:theorem" data-out="real-0.3"><span class='red'>a theorem, not a bug</span></div>
+    <div class="say" style="top: 330px;" data-in="real:meant" data-out="quiz-0.4">same numbers, two meanings of fair</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">3 of 6 good ones here,<br>2 of 4 there. Fair?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="say" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='red'>yes</span>: ½ and ½</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Say which kind of fair you mean</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 28.9 Privacy and federated learning</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="1" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const node = (x, y, s, c, p, w = 240) => { const e = grp(p); box(x - w / 2, y - 56, w, 112, c, e, { rx: 56 }); T(x, y + 16, s, "on", e); return e; };
+const link = (x1, y1, x2, y2, p, c = INK, w = 14) => add("path", { d: arrow(x1, y1, x2, y2, w), fill: c }, p);
+const cut = (x, y, p, s = 44) => ln(`M${x - s} ${y - s}L${x + s} ${y + s}M${x + s} ${y - s}L${x - s} ${y + s}`, RED, 17, p);
+const man = (x, y, c, p, s = 1) => { const e = grp(p), f = [add("circle", { cx: 0, cy: -46, r: 25, fill: c }, e), add("path", { d: "M-40 52V22A40 40 0 0 1 40 22V52Z", fill: c }, e)]; e.setAttribute("transform", `translate(${x} ${y}) scale(${s})`); return { e, put: (u, v, o = 1) => set(e, { transform: `translate(${u.toFixed(1)} ${v.toFixed(1)}) scale(${s})`, o }), paint: (k) => f.forEach((q) => set(q, { fill: k })) }; };
+
+const GR = "#b9b2a3", A = grp(), X = (k, i) => 157 + k * 480 + (i % 5) * 84, Y = (i) => 380 + Math.floor(i / 5) * 200, good = [6, 3], ppl = [0, 1].map((k) => { box(105 + k * 480, 250, 440, 440, "#fffdf7", A, { rx: 24, stroke: k ? RED : BLUE, "stroke-width": 9 }); T(325 + k * 480, 200, k ? "group B" : "group A", k ? "lg red" : "lg blue", A); return Array.from({ length: 10 }, (_, i) => { const ring = box(X(k, i) - 41, Y(i) - 86, 82, 158, GOLD, A, { rx: 18, "fill-opacity": 0.75 }), m = man(X(k, i), Y(i), INK, A, 0.82), c = cut(X(k, i), Y(i) - 4, A, 32); return [m, ring, c]; }); }), leg = [grp(A), grp(A)]; box(150, 775, 50, 66, GOLD, leg[0], { rx: 12 }); T(220, 826, "gets a loan", "", leg[0], "start"); add("circle", { cx: 560, cy: 808, r: 25, fill: BLUE }, leg[1]); add("circle", { cx: 598, cy: 808, r: 25, fill: RED }, leg[1]); T(640, 826, "would pay it back", "", leg[1], "start"); const cnt = [0, 1].map((k) => T(325 + k * 480, 940, "", "lg", A));
+const D = grp(); const tb = ["street", "school", "shopping"].map((s, i) => { const e = grp(D); node(270, 260 + i * 260, s, INK, e, 330); link(450, 260 + i * 260, 640, 520 + (i - 1) * 60, e, GOLD); return e; }), gp = node(840, 520, "the group", BLUE, D, 360), hid = cut(840, 520, D, 80);
+const E = grp(), ec = [0, 1].map((k) => { const x = 105 + k * 480; box(x, 230, 440, 470, "#fffdf7", E, { rx: 24, stroke: k ? RED : BLUE, "stroke-width": 9 }); T(x + 220, 190, k ? "group B" : "group A", k ? "lg red" : "lg blue", E); T(x + 220, 330, "score 80%", "lg", E); const m = Array.from({ length: 5 }, (_, i) => man(x + 52 + i * 84, 500, INK, E, 0.85)); const n = T(x + 220, 650, "4 of 5 pay back", "", E); return [m, n]; });
+const F = grp(), rc = [[110, "“More harmless", "people of B", "are flagged”", BLUE], [580, "“A score of 7", "means the same", "in both groups”", RED]].map(([x, a, c, q, col]) => { const e = grp(F); box(x, 300, 440, 380, "#fffdf7", e, { rx: 30, stroke: col, "stroke-width": 11 }); [a, c, q].forEach((s, i) => T(x + 220, 430 + i * 80, s, "bare", e)); ln(`M${x + 170} 790l34 36l70 -84`, GOLD, 22, e); return e; });
+const H = grp(), hq = [[6, 3, BLUE, 340], [4, 2, RED, 700]].map(([n, m, c, y], k) => { T(110, y - 120, k ? "good payers, group B" : "good payers, group A", k ? "red" : "blue", H, "start"); return Array.from({ length: n }, (_, i) => { const r1 = box(120 + i * 148, y - 92, 100, 176, GOLD, H, { rx: 20, "fill-opacity": 0.75 }); man(170 + i * 148, y, c, H, 0.95); return [r1, i < m]; }); }), hh = [T(1020, 360, "½", "xl red", H), T(1020, 720, "½", "xl red", H)];
+lesson((t) => {
+  set(A, { o: show(0.1, "blind-0.3") + show("par", "calib-0.3") + show("clash", "real-0.3") });
+  const s = t < at("par-0.2") ? 0 : t < at("opp-0.2") ? 1 : t < at("calib") ? 2 : t < at("force:force") ? 3 : 4, knows = s === 1 ? 0 : s === 0 ? 0 : 1, ro = [0, go("par:five"), go("opp:chance"), go("clash:perfect"), go("force:force")][s], got = [() => 0, (k, i) => i % 2 === 0 || 0, (k, i) => i < (k ? 2 : 4), (k, i) => i < good[k], (k, i) => i < 5][s];
+  ppl.forEach((q, k) => q.forEach(([m, r1, c], i) => { m.paint(knows && go(s === 2 ? "opp:pay" : "clash:six") > 0.5 ? (i < good[k] ? (k ? RED : BLUE) : GR) : INK); set(r1, { o: got(k, i) ? ro : 0 }); set(c, { o: s === 4 && ((k === 0 && i === 5) || (k === 1 && (i === 3 || i === 4))) ? go(k ? "force:accept" : "force:refuse") : 0 }); }));
+  set(leg[0], { o: s ? 1 : go("loan:loan") }); set(leg[1], { o: s === 0 || s === 1 ? 0 : 1 }); cnt.forEach((e, k) => set(e, { text: ["", "5 of 10", k ? "2 of 3" : "4 of 6", k ? "3 of 10" : "6 of 10", "5 of 10"][s], o: ro }));
+  set(D, { o: show("blind", "par-0.3") }); tb.forEach((e, i) => set(e, { o: go(["blind:street", "blind:school", "blind:shopping"][i]) })); set(hid, { o: show("blind:tell", "blind:enough+0.4") });
+  set(E, { o: show("calib", "clash-0.3") }); ec.forEach(([m, n], k) => { m.forEach((q, i) => q.paint(t > at("calib:pay") ? (i < 4 ? (k ? RED : BLUE) : GR) : INK)); set(n, { o: go("calib:pay") }); });
+  set(F, { o: show("real", "quiz-0.4") }); rc.forEach((e, i) => set(e, { o: go(i ? "real:defended" : "real:attacked") }));
+  set(H, { o: go("quiz", 0.4) }); hq.forEach((q, k) => q.forEach(([e, y]) => set(e, { o: y ? go(k ? "quiz:two" : "quiz:three") : 0 }))); hh.forEach((e) => set(e, { o: go("answer:half") }));
+});
+</script>
+</body>
+</html>
