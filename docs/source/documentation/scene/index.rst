@@ -275,7 +275,8 @@ Interactive development
 
 - ``embed()``
     Pause the scene and open an IPython terminal where the local variables are available.
-    It needs a window, so it is ignored with the ``-w`` flag. The scene ends when you leave the terminal, unless you pass ``close_scene_on_exit=False``.
+    It needs a window, so it is ignored with the ``-w`` flag. The scene ends when
+    you leave the terminal, unless you pass ``close_scene_on_exit=False``.
 
 The ``-e <line number>`` flag does the same at a line of your file, without changing
 the code. In the terminal you can type the following without ``self.``:
@@ -313,7 +314,7 @@ part of the configuration file.
 - Hold ``d`` and move the mouse : rotate the view
 - Scroll : zoom
 - ``r`` : reset the frame
-- ``ctrl`` + ``z`` : undo
+- ``ctrl`` + ``z`` : go back to the last state saved with ``save_state``
 - ``ctrl`` + ``q`` : quit
 - Space or right arrow : continue in presenter mode
 

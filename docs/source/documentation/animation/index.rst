@@ -6,7 +6,8 @@ mobject it acts on, and pass it to ``Scene.play()``, which runs it
 (see :doc:`../scene/index`).
 
 All of the animations on this page are available after ``from manimlib import *``,
-and their source code is in the ``manimlib/animation/`` folder.
+and their source code is in the ``manimlib/animation/`` folder, except for
+``ClockPassesTime``, which is in ``manimlib/mobject/svg/drawings.py``.
 
 .. code-block:: python
 
@@ -39,6 +40,8 @@ below pass extra keyword arguments on to it, so they accept these too.
 - ``time_span``
     A tuple ``(start, end)`` in seconds. The animation only happens between those
     two times, and ``run_time`` is extended to ``end`` if it is shorter.
+    ``MoveAlongPath``, ``PhaseFlow``, ``ShowIncreasingSubsets`` and the classes based on
+    it don't follow ``time_span``, and run for the whole ``run_time``.
 
 - ``lag_ratio``
     How the animation is spread over the mobject and its submobjects. With ``0``
@@ -141,7 +144,8 @@ Creation
     Show the first submobject of the group, then the first two, and so on.
 
 - ``ShowSubmobjectsOneByOne(group)``
-    Show one submobject at a time, each one replacing the previous one.
+    Show one submobject at a time, each one replacing the previous one. It currently stops
+    at the second to last submobject, so the last one is never shown.
 
 - ``AddTextWordByWord(string_mobject)``
     Add the pieces that a ``Text`` or ``Tex`` is grouped into one after another.
