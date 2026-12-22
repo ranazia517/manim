@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>26.1 Measure theory</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+.mx { display: inline-grid; position: relative; vertical-align: middle; gap: 0 0.42em; padding: 0 0.3em; margin: 0 0.06em; line-height: 1.08; text-align: center; }
+.mx::before, .mx::after { content: ""; position: absolute; top: 4px; bottom: -2px; width: 14px; border: 5px solid; }
+.mx::before { left: 0; border-right: 0; } .mx::after { right: 0; border-left: 0; }
+#art text.tiny { font-size: 38px; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="114.7" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="ask:chance-0.3">26.1</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="ask:chance-0.3">Measure theory</div>
+    <div class="say" style="top: 330px;" data-in="ask:chance" data-out="length-0.3">every point has chance 0</div>
+    <div class="say" style="top: 540px;" data-in="ask:yet" data-out="length-0.3"><span class='red'>but it lands somewhere</span></div>
+    <div class="say" style="top: 330px;" data-in="length" data-out="rules-0.3">chance is a length</div>
+    <div class="eq" style="top: 450px; font-size:80px" data-in="length:three" data-out="rules-0.3"><span class='red'>0.5 − 0.2 = 0.3</span></div>
+    <div class="say" style="top: 330px;" data-in="rules" data-out="rules:never-0.3">a size for every set</div>
+    <div class="say" style="top: 330px;" data-in="rules:never" data-out="null-0.3">never negative</div>
+    <div class="say" style="top: 450px;" data-in="rules:nothing" data-out="null-0.3">nothing has size 0</div>
+    <div class="say" style="top: 570px;" data-in="rules:pieces" data-out="null-0.3"><span class='red'>separate pieces add up</span></div>
+    <div class="say" style="top: 330px;" data-in="null" data-out="sigma-0.3">all the fractions</div>
+    <div class="say" style="top: 450px;" data-in="null:cover" data-out="sigma-0.3">cover them with tiny pieces</div>
+    <div class="say" style="top: 660px;" data-in="null:size" data-out="sigma-0.3"><span class='red'>their size is 0</span></div>
+    <div class="say" style="top: 330px;" data-in="sigma" data-out="money-0.3">a list of the sets we may measure</div>
+    <div class="say" style="top: 620px;" data-in="sigma:whole" data-out="money-0.3"><span class='red'>the whole has size 1</span></div>
+    <div class="say" style="top: 330px;" data-in="money" data-out="strips-0.3">sort first, then add</div>
+    <div class="eq" style="top: 480px; font-size:76px" data-in="money:four" data-out="strips-0.3">4 · 1 + 3 · 2 + 2 · 5</div>
+    <div class="eq" style="top: 590px;" data-in="money:twenty" data-out="strips-0.3"><span class='red'>= 20</span></div>
+    <div class="say" style="top: 330px;" data-in="strips" data-out="rn-0.3">the usual way: cut the floor</div>
+    <div class="say" style="top: 560px;" data-in="strips:lebesgue" data-out="rn-0.3"><span class='red'>Lebesgue: cut the height</span></div>
+    <div class="say" style="top: 330px;" data-in="rn" data-out="rn:divide-0.6">two measures on one line</div>
+    <div class="mid" style="top: 330px;" data-in="rn:divide-0.3" data-out="quiz-0.4">chance of the piece</div>
+    <div class="mid" style="top: 410px; border-top:6px solid;padding-top:8px;width:470px" data-in="rn:divide-0.3" data-out="quiz-0.4">length of the piece</div>
+    <div class="big" style="top: 540px; color:var(--red)" data-in="rn:divide" data-out="quiz-0.4"><span id='rat'></span></div>
+    <div class="say" style="top: 750px;" data-in="name:radon" data-out="quiz-0.4">Radon-Nikodym derivative</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 380px;" data-in="quiz+0.3" data-out="end-0.4">2 on size ¼, 5 on size ½</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 650px;" data-in="answer" data-out="end-0.4">½ + 2½ = <span class='red'>3</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Probability is a measure, and the whole has size one</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 26.2 Metric spaces, completeness and fixed points</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="113.20" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PAPER = "#f4efe4", RULE = "#d9d1c0";
+const I2 = [[1, 0], [0, 1]], mix = (A, B, s) => A.map((r, i) => r.map((v, j) => v + (B[i][j] - v) * s));
+const mm = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const ap = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+const rot = (d) => [[Math.cos(d * R), -Math.sin(d * R)], [Math.sin(d * R), Math.cos(d * R)]], diag = (a, b) => [[a, 0], [0, b]];
+const poly = (pts, end = "") => "M" + pts.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join("L") + end;
+add("path", { d: "M95 75H1025V1005H95Z" }, add("clipPath", { id: "frame" }));
+// A plane whose drawings stay inside its frame.
+const world = (r, o = {}) => {
+  const g = add("g", {}), P = plane({ x: o.x || [-r, r], y: o.y || [-r, r], parent: g }), c = add("g", { "clip-path": "url(#frame)" }, g);
+  return { g, c, X: P.X, Y: P.Y, path: P.path, to: (v) => [P.X(v[0]), P.Y(v[1])] };
+};
+// The grid after a matrix has moved it.
+const warp = (W, col = BLUE, n = 9) => {
+  const e = add("path", { fill: "none", stroke: col, "stroke-width": 3.5, "stroke-opacity": 0.45 }, W.c);
+  return (M, o = 1) => { let d = ""; for (let i = -n; i <= n; i++) d += poly([[i, -n], [i, n]].map((v) => W.to(ap(M, v)))) + poly([[-n, i], [n, i]].map((v) => W.to(ap(M, v)))); set(e, { d, o, "stroke-width": 3.5 + 9 * Math.max(0, 1 - Math.abs(M[0][0] * M[1][1] - M[0][1] * M[1][0]) / 0.06) }); };
+};
+const vec = (W, col, w = 13) => { const e = add("path", { fill: col }, W.c); return (v, o = 1, from = [0, 0]) => set(e, { d: arrow(...W.to(from), ...W.to(v), w), o }); };
+const ray = (W, col, w = 5) => { const e = add("line", { stroke: col, "stroke-width": w, "stroke-dasharray": "4 15", "stroke-linecap": "round" }, W.c); return ([x, y], o = 1) => { const k = 20 / Math.hypot(x, y), a = W.to([-x * k, -y * k]), b = W.to([x * k, y * k]); set(e, { x1: a[0], y1: a[1], x2: b[0], y2: b[1], o }); }; };
+// A circle after a matrix has moved it.
+const loop = (W, col, w = 9, fill = "none") => { const e = add("path", { fill, "fill-opacity": 0.13, stroke: col, "stroke-width": w, "stroke-linejoin": "round" }, W.c); return (M, o = 1, r = 1) => set(e, { d: poly(Array.from({ length: 97 }, (_, i) => W.to(ap(M, [r * Math.cos(i * 3.75 * R), r * Math.sin(i * 3.75 * R)]))), "Z"), o }); };
+const word = (g, cls = "", anchor = "middle") => { const e = add("text", { class: cls, "text-anchor": anchor }, g); return (x, y, text, o = 1) => set(e, { x, y, text, o }); };
+// A matrix of numbers in brackets: x, y is its top left corner, s the size of a cell.
+const mat = (g, x, y, s, rows, cls = "lg", w = s) => {
+  const n = rows.length, m = rows[0].length, box = add("g", {}, g);
+  add("path", { d: `M${x + 22} ${y}H${x}V${y + n * s}H${x + 22}M${x + m * w - 22} ${y}H${x + m * w}V${y + n * s}H${x + m * w - 22}`, fill: "none", stroke: INK, "stroke-width": 6 }, box);
+  return { box, t: rows.map((r, i) => r.map((v, j) => add("text", { x: x + (j + 0.5) * w, y: y + (i + 0.5) * s + 27, "text-anchor": "middle", class: cls, text: v }, box))) };
+};
+// Filled tiles, with a number in each if given.
+const tiles = (g, x, y, s, rows, fill, cls = "on") => rows.map((r, i) => r.map((v, j) => {
+  const c = add("g", {}, g), e = add("rect", { x: x + j * s + 3, y: y + i * s + 3, width: s - 6, height: s - 6, rx: Math.min(8, s / 8), fill: typeof fill === "function" ? fill(v, i, j) : fill }, c);
+  return { c, e, t: add("text", { x: x + (j + 0.5) * s, y: y + (i + 0.5) * s + 18, "text-anchor": "middle", class: v === 0 ? cls.replace("on", "bare q") : cls, text: v }, c) };
+}));
+// The sign for a Kronecker product.
+const ox = (g, x, y, r = 34) => add("path", { d: `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0M${x - r / 2} ${y - r / 2}l${r} ${r}M${x + r / 2} ${y - r / 2}l${-r} ${r}`, fill: "none", stroke: INK, "stroke-width": 6 }, g);
+const block = (g, x, y, w, h, col, text = "", cls = "lg on") => { const b = add("g", {}, g); add("rect", { x, y, width: w, height: h, rx: 6, fill: col }, b); if (text) add("text", { x: x + w / 2, y: y + h / 2 + 26, "text-anchor": "middle", class: cls, "font-style": "italic", text }, b); return b; };
+// Random dots that are the same every time.
+const dice = (n, seed = 7) => { let s = seed; const u = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) u(); return Array.from({ length: n }, () => { const a = Math.sqrt(-2 * Math.log(u())), b = 2 * Math.PI * u(); return [a * Math.cos(b), a * Math.sin(b)]; }); };
+
+// A group, or a text, that shows from one moment to another.
+const grp = (i, o, g = "art") => add("g", { ...(i ? { "data-in": i } : {}), ...(o ? { "data-out": o } : {}) }, g);
+const tx = (g, x, y, text, cls = "", i, o, anchor = "middle") => add("text", { x, y, class: cls, "text-anchor": anchor, text, ...(i ? { "data-in": i } : {}), ...(o ? { "data-out": o } : {}) }, g);
+const stroke = (g, col, w = 8, more = {}) => add("path", { fill: "none", stroke: col, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", ...more }, g);
+const dot = (g, x, y, r, fill, more = {}) => add("circle", { cx: x, cy: y, r, fill, ...more }, g);
+const rnd = (seed) => { let s = seed; const u = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) u(); return u; };
+const range = (n) => Array.from({ length: n }, (_, i) => i);
+
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const blend = (a, b, s) => { const p = rgb(a), q = rgb(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * clamp(s))).join(",")})`; };
+const lerp = (a, b, s) => a + (b - a) * s, soft = (s) => { const m = Math.max(...s), e = s.map((v) => Math.exp(v - m)), t = e.reduce((a, b) => a + b, 0); return e.map((v) => v / t); };
+// A word in a box; move it with set(chip.g, { transform }).
+const chip = (g, x, y, w, text, o = {}) => { const c = add("g", { ...(o.i ? { "data-in": o.i } : {}), ...(o.o ? { "data-out": o.o } : {}) }, g), r = add("rect", { x: x - w / 2, y: y - 42, width: w, height: 84, rx: 12, fill: o.fill || "#fbf8f1", stroke: o.stroke || INK, "stroke-width": 5 }, c), t = tx(c, x, y + 17, text, o.cls || "bare"); return { g: c, r, t, x, y, w }; };
+// An arc from one box to another, over the words.
+const arc = (g, x1, x2, y, h, col, w = 9) => add("path", { d: `M${x1} ${y}C${x1} ${y - h} ${x2} ${y - h} ${x2} ${y}`, fill: "none", stroke: col, "stroke-width": w, "stroke-linecap": "round" }, g);
+const cells = (g, x, y, s, n, m, more = () => ({})) => range(n).map((i) => range(m).map((j) => add("rect", { x: x + j * s + 2, y: y + i * s + 2, width: s - 4, height: s - 4, rx: Math.min(8, s / 7), fill: BLUE, ...more(i, j) }, g)));
+// Bars side by side on the line y = base.
+const barrow = (g, xs, w, base, cols) => { const b = xs.map((x, i) => add("rect", { x: x - w / 2, width: w, rx: 5, fill: Array.isArray(cols) ? cols[i] : cols }, g)); return (hs, o = 1) => b.forEach((e, i) => set(e, { y: base - Math.max(0, hs[i]), height: Math.max(0, hs[i]), o })); };
+const ease3 = (x) => { x = clamp(x); return x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2; };
+const ital = (e) => { e.setAttribute("font-style", "italic"); return e; };
+
+const NX = (x) => 140 + 840 * x;
+const axis = (g, y, lab = true) => { add("line", { x1: NX(0), x2: NX(1), y1: y, y2: y, stroke: INK, "stroke-width": 7, "stroke-linecap": "round" }, g); if (lab) [0, 1].forEach((v) => { add("line", { x1: NX(v), x2: NX(v), y1: y - 22, y2: y + 22, stroke: INK, "stroke-width": 7, "stroke-linecap": "round" }, g); tx(g, NX(v), y + 90, v); }); };
+const A = grp(0.1, "rules-0.3"); axis(A, 620); const hit = [0.37, 0.81, 0.13, 0.62, 0.46, 0.28, 0.93], hd = hit.map((x) => ({ a: add("path", { fill: RED }, A), o: dot(A, NX(x), 620, 13, RED) })), seg = add("line", { y1: 620, y2: 620, stroke: RED, "stroke-width": 34, "stroke-linecap": "butt" }, A), sgt = tx(A, NX(0.35), 560, "0.3", "lg red", "length:three"); ["0.2", "0.5"].forEach((s) => tx(A, NX(+s), 705, s, "sm", "length:land"));
+// Pieces that add up.
+const B = grp("rules-0.1", "null-0.3"); axis(B, 420); axis(B, 780); const pc = [[0.08, 0.2, RED], [0.42, 0.12, BLUE], [0.7, 0.25, GOLD]], pe = pc.map(([a, w, c]) => { const r = add("rect", { width: 840 * w, height: 90, rx: 6, fill: c }, B), t = tx(B, 0, 0, w.toFixed(2).replace(/0$/, "")); return { r, t }; }); tx(B, NX(0.285), 660, "0.57", "lg", "rules:add+0.8");
+// The fractions, drawn at the height 1 / bottom number, and a cover that shrinks.
+const C = grp("null-0.1", "sigma-0.3"), gcd = (a, b) => (b ? gcd(b, a % b) : a), fr = []; axis(C, 640); for (let q = 2; q <= 34; q++) for (let p = 1; p < q; p++) if (gcd(p, q) === 1) fr.push([p, q]); const fd = fr.map(([p, q]) => ({ q, o: dot(C, NX(p / q), 640 - 900 / q, Math.max(4, 15 - q * 0.6), BLUE) })); [["½", 1 / 2, 2], ["⅓", 1 / 3, 3], ["⅔", 2 / 3, 3], ["¼", 1 / 4, 4], ["¾", 3 / 4, 4]].forEach(([s, x, q]) => tx(C, NX(x), 640 - 900 / q - 32, s, "sm"));
+const cv = range(12).map((k) => add("rect", { y: 800, height: 90, fill: k % 2 ? "#e07a5f" : RED }, C)), cvt = tx(C, 0, 960, "", "lg red", "null:together");
+// The list of sets with a size.
+const S = grp("sigma-0.1", "money-0.3"); [["0.2 to 0.5", "0.3"], ["one point", "0"], ["all fractions", "0"], ["the whole line", "1"]].forEach(([a, b], i) => { const y = 260 + i * 165, g = grp(i === 3 ? "sigma:whole" : i ? "sigma:list+" + (i * 0.35).toFixed(2) : "sigma+0.1", null, S); tx(g, 150, y, a, i === 3 ? "red" : "", null, null, "start"); tx(g, 950, y, b, i === 3 ? "lg red" : "lg", null, null, "end"); add("line", { x1: 140, x2: 960, y1: y + 45, y2: y + 45, stroke: RULE, "stroke-width": 5 }, g); }); tx(S, 150, 140, "set", "q", null, null, "start"); tx(S, 950, 140, "size", "q", null, null, "end");
+// Coins as they lie, and sorted.
+const M = grp("money-0.1", "strips-0.3"), coin = [1, 5, 2, 1, 2, 1, 5, 2, 1], lie = [[210, 300], [430, 210], [640, 330], [860, 230], [300, 560], [540, 520], [780, 560], [420, 800], [700, 810]], cnt = { 1: 0, 2: 0, 5: 0 }, cn = coin.map((v, i) => { const g = add("g", {}, M), r = { 1: 62, 2: 74, 5: 88 }[v]; dot(g, 0, 0, r, { 1: "#c9b58a", 2: GOLD, 5: RED }[v], { stroke: INK, "stroke-width": 5 }); tx(g, 0, 26, v, "lg " + (v === 5 ? "on" : "bare")); const row = { 1: 0, 2: 1, 5: 2 }[v], to = [190 + cnt[v]++ * 200, 260 + row * 270]; return { g, a: lie[i], b: to }; }); [["4", 260], ["6", 530], ["10", 800]].forEach(([s, y], i) => tx(M, 1000, y + 28, s, "lg", ["money:four", "money:three", "money:two"][i], null, "end"));
+// Strips on the floor, and slices of the height.
+const F = grp("strips-0.1", "rn-0.3"), FP = plane({ x: [0, 1], y: [0, 1], step: [0, 0], parent: F, box: [140, 130, 840, 700] }), f = (x) => 0.12 + 0.72 * Math.exp(-(((x - 0.3) / 0.13) ** 2)) + 0.5 * Math.exp(-(((x - 0.74) / 0.12) ** 2)); axis(F, 830, false);
+const st = range(22).map((i) => add("rect", { x: FP.X(i / 22) + 2, width: 840 / 22 - 4, fill: BLUE, "fill-opacity": 0.55 }, F)), LV = 8, inv = range(LV).map((k) => { const o = []; let a = null; for (let i = 0; i <= 600; i++) { const on = f(i / 600) >= (k + 0.5) / 9.2; if (on && a === null) a = i / 600; if ((!on || i === 600) && a !== null) { o.push([a, i / 600]); a = null; } } return o; }), sl = inv.map((o, k) => { const g = add("g", {}, F); o.forEach(([a, b]) => { add("rect", { x: FP.X(a), width: 840 * (b - a), y: FP.Y((k + 1) / 9.2) + 2, height: 700 / 9.2 - 4, fill: RED, "fill-opacity": 0.6 }, g); }); return g; }), fl = inv.map((o) => { const g = add("g", {}, F); o.forEach(([a, b]) => add("line", { x1: FP.X(a), x2: FP.X(b), y1: 885, y2: 885, stroke: RED, "stroke-width": 26 }, g)); return g; });
+stroke(F, INK, 9, { d: FP.path(f, 0, 1) }); tx(F, 560, 985, "how much floor?", "red", "strips:how");
+// Chance divided by length.
+const D = grp("rn-0.1", "quiz-0.4"), DP = plane({ x: [0, 1], y: [0, 1.75], step: [0, 0], parent: D, box: [140, 110, 840, 600] }), pdf = (x) => 6 * x * (1 - x), cdf = (x) => 3 * x * x - 2 * x ** 3, ar = add("path", { fill: RED, "fill-opacity": 0.55 }, D), bx = add("rect", { fill: "none", stroke: INK, "stroke-width": 5, "stroke-dasharray": "12 10" }, D); stroke(D, INK, 9, { d: DP.path(pdf, 0, 1) }); axis(D, 710, false); const dd = grp("rn:data", null, D), u = rnd(5); range(150).forEach(() => { let x, y; do { x = u(); y = u() * 1.5; } while (y > pdf(x)); add("line", { x1: NX(x), x2: NX(x), y1: 800, y2: 860, stroke: BLUE, "stroke-width": 4, "stroke-opacity": 0.7 }, dd); }); tx(dd, 560, 950, "your data", "blue"); const pl = add("line", { y1: 710, y2: 710, stroke: RED, "stroke-width": 24 }, D), pd = dot(D, DP.X(0.3), DP.Y(1.26), 18, RED);
+const Q = grp("quiz-0.2"), QP = plane({ x: [0, 1], y: [0, 6], step: [0.25, 1], parent: Q, box: [165, 110, 840, 780] }), qa = [[0, 0.25, 2, BLUE], [0.5, 1, 5, RED]].map(([a, b, h, c], i) => { const g = grp(i ? "answer+0.5" : "answer", null, Q); add("rect", { x: QP.X(a), width: 840 * (b - a), y: QP.Y(h), height: 130 * h, fill: c, "fill-opacity": 0.5 }, g); tx(g, QP.X((a + b) / 2), QP.Y(h / 2) + 28, i ? "2½" : "½", "lg"); add("line", { x1: QP.X(a), x2: QP.X(b), y1: QP.Y(h), y2: QP.Y(h), stroke: c, "stroke-width": 14 }, Q); return g; }); [[0, "0"], [0.25, "¼"], [0.5, "½"], [1, "1"]].forEach(([v, s]) => tx(Q, QP.X(v), 965, s, "sm q")); [2, 5].forEach((v) => tx(Q, 140, QP.Y(v) + 16, v, "sm q", null, null, "end"));
+lesson((t) => {
+  hd.forEach((h, i) => { const a = 0.5 + i * 1.15, s = clamp((t - a) / 0.5), o = (1 - go("length")) * (t > a ? 1 : 0); set(h.a, { d: arrow(NX(hit[i]), 200 + 240 * s, NX(hit[i]), 420 + 185 * s, 12), o: o * (1 - go(a + 0.9, 0.3)) }); set(h.o, { o: s >= 1 ? o : 0 }); }); const s = go("length:land"); set(seg, { x1: NX(0.2), x2: NX(0.2 + 0.3 * s), o: s });
+  const m = go("rules:add", 1.0); let x = 0; pc.forEach(([a, w], i) => { const X = NX(a + (x - a) * m), Y = 420 + 360 * m - 45, o = go(i ? "rules:nothing" : "rules+0.2"); set(pe[i].r, { x: X, y: Y, o }); set(pe[i].t, { x: X + 420 * w, y: Y - 25, o: o * (1 - go("rules:add", 0.3)) }); x += w; });
+  const kq = 2 + 32 * line("null:fractions", 2.6); fd.forEach((e) => { e.o.style.opacity = e.q <= kq ? 1 : 0; }); const w0 = track(300, ["null:small-0.4", 1.8, 5]); let cx = NX(0); cv.forEach((e, k) => { const w = w0 / 2 ** k; set(e, { x: cx, width: w, o: k ? go(at("null:next") + (k - 1) * 0.28, 0.25) : go("null:first") }); cx += w; }); set(cvt, { x: Math.max(240, NX(0) + w0), text: fix(2 * w0 / 840, 2) });
+  cn.forEach(({ g, a, b }, i) => { const s = go(at("money:sort") + i * 0.07, 0.8); g.setAttribute("transform", `translate(${lerp(a[0], b[0], s)} ${lerp(a[1], b[1], s)})`); });
+  const lb = go("strips:lebesgue"); st.forEach((e, i) => { const h = f((i + 0.5) / 22); set(e, { y: FP.Y(h), height: 700 * h, o: go(at("strips:cuts") - 0.6 + i * 0.05, 0.3) * (1 - lb) }); }); const kf = 0.6 + line("strips:how", at("strips.end") + 0.7 - at("strips:how")) * 8.4; sl.forEach((g, k) => { g.style.opacity = go(at("strips:cuts#2") - 0.5 + k * 0.12, 0.3); }); fl.forEach((g, k) => { g.style.opacity = t > at("strips:how") && Math.floor(kf) === Math.min(LV, k + 1) || (k === LV - 1 && kf >= LV && t > at("strips:how")) ? 1 : 0; });
+  const h = track(0.55, ["rn:smaller-0.3", 2.2, 0.02]), r = (cdf(0.3 + h) - cdf(0.3)) / h, o = go("rn:piece"); let p = `M${DP.X(0.3)} ${DP.Y(0)}`; for (let i = 0; i <= 40; i++) p += `L${DP.X(0.3 + h * i / 40).toFixed(1)} ${DP.Y(pdf(0.3 + h * i / 40)).toFixed(1)}`; set(ar, { d: p + `L${DP.X(0.3 + h)} ${DP.Y(0)}Z`, o }); set(bx, { x: DP.X(0.3), width: 840 * h, y: DP.Y(r), height: DP.Y(0) - DP.Y(r), o: go("rn:divide") }); set(pl, { x1: DP.X(0.3), x2: DP.X(0.3 + h), o }); pd.style.opacity = go("rn:limit"); $("rat").textContent = fix(r, 2);
+});
+</script>
+</body>
+</html>

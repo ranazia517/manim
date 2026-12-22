@@ -1,0 +1,97 @@
+{
+ "title": "21.4 Why divide by the square root of d",
+ "voice": "af_heart",
+ "speed": 0.95,
+ "lead_in": 0.8,
+ "tail": 1.5,
+ "youtube": {
+  "title": "Why Attention Divides by √d | ML Math 21.4",
+  "about": "There is a small square root in the attention formula, and leaving it out can stop a model from learning. This lesson adds up random numbers to see where it comes from, and watches softmax freeze without it.",
+  "learn": [
+   "Why dot products grow with the dimension",
+   "Why the spread grows like a square root",
+   "What large scores do to softmax",
+   "Why dividing by the square root of d fixes it"
+  ],
+  "references": [
+   "Vaswani et al., Attention Is All You Need: https://arxiv.org/abs/1706.03762 (section 3.2.1)",
+   "Harvard NLP, The Annotated Transformer: https://nlp.seas.harvard.edu/annotated-transformer/",
+   "Jurafsky and Martin, Speech and Language Processing (free draft): https://web.stanford.edu/~jurafsky/slp3/ (transformer chapter)"
+  ],
+  "tags": [
+   "scaled dot-product attention",
+   "softmax",
+   "variance",
+   "transformer"
+  ],
+  "next": "21.5 Multi-head attention and masking"
+ },
+ "lines": [
+  {
+   "id": "ask",
+   "text": "In the attention formula, there is a small square root. Take it out, and a big model may not learn. Why?",
+   "pause": 0.9,
+   "chapter": "A small square root"
+  },
+  {
+   "id": "sum",
+   "text": "A dot product is a sum. One term for each dimension. With random vectors, each term is a small step up or down.",
+   "pause": 1,
+   "chapter": "A sum of many steps"
+  },
+  {
+   "id": "walk",
+   "text": "So the score is a random walk. The more steps, the further away you can end.",
+   "pause": 1.1
+  },
+  {
+   "id": "grow",
+   "text": "But steps up and steps down partly cancel. With four times as many steps, you only get twice as far. The spread is the square root of d.",
+   "pause": 1.2,
+   "chapter": "The spread grows"
+  },
+  {
+   "id": "hist",
+   "text": "Here are the scores for four dimensions. Now for sixteen. And for sixty four. The spread is two, four, and eight.",
+   "pause": 1.3
+  },
+  {
+   "id": "soft",
+   "text": "Give such scores to softmax. Small scores make soft shares. Every word gets something.",
+   "pause": 1,
+   "chapter": "What softmax does"
+  },
+  {
+   "id": "hard",
+   "text": "Make the scores eight times bigger, and one word takes it all.",
+   "pause": 1
+  },
+  {
+   "id": "flat",
+   "text": "And then softmax is stuck. Change a score a little, and the shares do not move. No change means no gradient. And no gradient means no learning.",
+   "pause": 1.2
+  },
+  {
+   "id": "fix",
+   "text": "So divide by the square root of d. The spread is one again, for any size.",
+   "pause": 1.2,
+   "chapter": "The fix"
+  },
+  {
+   "id": "quiz",
+   "text": "Your turn. The vectors have two hundred and fifty six numbers. What do you divide by?",
+   "pause": 4,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "answer",
+   "text": "By sixteen, because sixteen times sixteen is two hundred and fifty six.",
+   "pause": 0.8
+  },
+  {
+   "id": "end",
+   "text": "Keep the scores small at the start, so that softmax can still learn.",
+   "pause": 1
+  }
+ ]
+}
