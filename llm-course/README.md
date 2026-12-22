@@ -20,6 +20,10 @@ style apply here too.
 4. Add `thumbs/X.mjs`, run `./t thumbs <lessons>`, look at them.
 5. `./t finish <folder> <lessons>` renders and copies. Look at a few frames of the finished video.
 
+6. Copy `<folder>/<lesson>` to `/mnt/project-files/llm-course/`. Put three files in the Drive folder:
+   `<lesson>.mp4`, `<lesson>.srt` and `<lesson>-thumbnail.png`. Set `disableConversionToGoogleType` to
+   true, or Drive turns the picture into a Google Doc. Then `./t links ...` writes `links.json`.
+
 ## House style, on top of the math course's
 
 - A curious 10-year-old must be able to follow modules A to D, and any adult the rest. Short spoken

@@ -3,6 +3,7 @@
 #   ./t voice A1-what-is-an-llm      narrate      ./t shots A1-what-is-an-llm out.jpg   contact sheet
 #   ./t check A1-what-is-an-llm      layout       ./t finish <folder> <lessons>         render and copy
 #   ./t record <folder> <record.xlsx>             Excel record
+#   ./t links <lesson> <video id> <thumbnail id> <captions id> [reduced]   record where the Drive files are
 export COURSE="$(cd "$(dirname "$0")" && pwd)" DO_NOT_TRACK=1
 tools=$COURSE/../course; what=$1; shift
 case $what in
@@ -11,5 +12,14 @@ case $what in
   thumbs) node "$tools/thumbnails.mjs" "$@" ;;
   check) cd "$COURSE/lessons/$1" && npx -y hyperframes@0.10.59 check ;;
   finish) "$tools/finish.sh" "$@" ;;
+  links) python3 - "$@" <<'PY'
+import datetime, json, sys
+lesson, video, thumbnail, captions, *more = sys.argv[1:]
+url = lambda i: f"https://drive.google.com/file/d/{i}/view"
+o = {"video": url(video), "thumbnail": url(thumbnail), "captions": url(captions), "made": str(datetime.date.today())}
+if more: o["drive_copy"] = more[0]
+open(f"/mnt/project-files/llm-course/{lesson}/links.json", "w").write(json.dumps(o, indent=1) + "\n")
+PY
+  ;;
   record) python3 "$tools/record.py" "$@" ;;
 esac
