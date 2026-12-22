@@ -43,7 +43,11 @@ npx hyperframes@0.10.59 tts "Hello" -o /tmp/hello.wav   # first time only: downl
 5. `node shots.mjs <lesson> sheet.jpg` and look at every frame. Fix, repeat.
 6. `npx hyperframes@0.10.59 check` in each lesson folder: no errors.
 7. Add thumbnails to `thumbnails.mjs`.
-8. `./finish.sh <folder> <lessons>` renders at 1080p, 30 frames a second.
+8. `./finish.sh <folder> <lessons>` renders at 1080p, 30 frames a second. The
+   Drive connector refuses files over about 7 MB, so a bigger video also gets a
+   smaller copy in `<folder>/<lesson>/drive/`. Check that its thin lines and
+   small text look clean, upload that copy, and add `"drive_copy": "reduced"` to
+   the lesson's `links.json`. The full-quality file stays in `<folder>/<lesson>/`.
 
 `render.mjs` gives the same picture as `hyperframes render` (SSIM above 0.99 on
 every frame compared) about four times faster, because it reuses frames in

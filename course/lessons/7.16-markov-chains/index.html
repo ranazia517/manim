@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>7.16 Markov chains</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>.mat { display: inline-grid; grid-template-columns: 170px 170px; text-align: center; border-left: 7px solid; border-right: 7px solid; border-radius: 26px; padding: 6px 10px; }</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="walk-0.3">7.16</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="walk-0.3">Markov chains</div>
+    <div class="say" style="top: 330px;" data-in="prop:only" data-out="matrix-0.3">tomorrow depends only on today</div>
+    <div class="eq" style="top: 330px;" data-in="matrix:numbers" data-out="long-0.3"><span class='mat'><span>0.9</span><span>0.1</span><span>0.5</span><span>0.5</span></span></div>
+    <div class="say" style="top: 590px;" data-in="matrix:transition" data-out="step-0.2">transition matrix: each row adds up to 1</div>
+    <div class="eq" style="top: 590px;" data-in="step:fifty" data-out="long-0.3">sun: <span id='pr'>50%</span></div>
+    <div class="eq" style="top: 330px;" data-in="long:five" data-out="ml-0.3"><span class='op'><span style='border-bottom:5px solid;padding:0 14px'>5</span><span>6</span></span> ≈ <span class='red'>83%</span></div>
+    <div class="say" style="top: 520px;" data-in="other:same" data-out="ml-0.3">from any start</div>
+    <div class="say" style="top: 660px;" data-in="stat:stationary" data-out="ml-0.3"><span class='shade'>stationary distribution</span></div>
+    <div class="say" style="top: 400px;" data-in="ml:share" data-out="quiz-0.4">time spent on a page = its rank</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 385px;" data-in="quiz+0.3" data-out="end-0.4">both stay the same 8 times out of 10. How often sunny?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="eq" style="top: 640px;" data-in="answer" data-out="end-0.4"><span class='red'>50%</span></div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Only today matters. In the long run, not even today</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: 7.17 Random processes</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="1" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+
+const town = (a, c, p) => { const e = grp(p); const L1 = [330, 540], L2 = [790, 540], arc = (d) => ln(d, INK, 8, e), tip = (x, y, ang) => add("path", { d: "M0 0L-34 -17V17Z", transform: `translate(${x} ${y}) rotate(${ang})`, fill: INK }, e); arc("M395 440Q560 330 720 432"); tip(738, 444, 36); arc("M725 640Q560 750 400 648"); tip(382, 636, 216); arc("M262 440C170 260 420 220 385 405"); tip(380, 424, 100); arc("M735 655C700 850 950 830 860 655"); tip(850, 634, 245);
+  add("circle", { cx: L1[0], cy: L1[1], r: 120, fill: GOLD }, e); add("circle", { cx: L2[0], cy: L2[1], r: 120, fill: BLUE }, e); T(...[L1[0], L1[1] + 20], "sun", "lg bare", e); T(L2[0], L2[1] + 20, "rain", "lg on", e); T(560, 345, c[0], "", e); T(560, 768, c[1], "", e); T(320, 215, a[0], "", e); T(800, 885, a[1], "", e); return e; };
+const G = grp(), tn = town(["0.9", "0.5"], ["0.1", "0.5"], G), who = add("circle", { r: 26, fill: RED, stroke: "#f4efe4", "stroke-width": 7 }, G), days = Array.from({ length: 5 }, (_, i) => { const s = "rsssr"[i], e = grp(G); add("circle", { cx: 330 + i * 115, cy: 985, r: 40, fill: s === "s" ? GOLD : BLUE }, e); return e; });
+const S = grp(), P = plane({ x: [0, 8], y: [0, 1], step: [1, 0.25], box: [170, 110, 830, 750], parent: S }), lim = ln(`M170 ${P.Y(5 / 6)}H1000`, INK, 6, S, { "stroke-dasharray": "3 14" }), seq = [0, 1].map((s0) => { let p = s0; const v = [p]; for (let i = 0; i < 8; i++) v.push((p = 0.9 * p + 0.5 * (1 - p))); return { v, l: ln("", s0 ? BLUE : RED, 9, S), d: v.map((y, i) => add("circle", { cx: P.X(i), cy: P.Y(y), fill: s0 ? BLUE : RED }, S)) }; }); for (const [v, s] of [[0, "0"], [0.5, "50%"], [1, "100%"]]) T(150, P.Y(v) + 16, s, "sm q", S, "end"); for (let i = 0; i <= 8; i++) T(P.X(i), P.Y(0) + 62, i, "sm q", S); T(585, P.Y(0) + 140, "days from now", "q", S); T(190, 90, "chance of sun", "q", S, "start"); const l56 = T(1000, P.Y(5 / 6) + 62, "5/6", "", S, "end");
+const N = grp(), at2 = [[560, 220], [230, 430], [890, 430], [330, 800], [790, 800]], links = [[1, 0], [2, 0], [0, 3], [3, 0], [3, 1], [4, 0], [4, 2], [0, 4], [1, 3], [2, 4]], rank = (() => { let v = Array(5).fill(0.2); for (let k = 0; k < 200; k++) { const w = Array(5).fill(0.03); links.forEach(([a, c]) => (w[c] += (0.85 * v[a]) / links.filter((q) => q[0] === a).length)); v = w; } return v; })(); links.forEach(([a, c]) => { const [x1, y1] = at2[a], [x2, y2] = at2[c], L0 = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L0, uy = (y2 - y1) / L0, ox = -uy * 14, oy = ux * 14; add("path", { d: arrow(x1 + ux * 60 + ox, y1 + uy * 60 + oy, x2 - ux * 118 + ox, y2 - uy * 118 + oy, 8), fill: "#8b887f" }, N); }); const page = at2.map(([x, y], i) => [add("circle", { cx: x, cy: y, fill: i ? BLUE : RED }, N), T(x, y + 17, "", "on sm", N)]), hop = add("circle", { r: 20, fill: GOLD, stroke: INK, "stroke-width": 6 }, N); const uu = rng(9), trip = [3]; for (let i = 0; i < 12; i++) { const o = links.filter((q) => q[0] === trip[i]); trip.push(o[Math.floor(uu() * o.length)][1]); }
+const H = grp(); town(["0.8", "0.8"], ["0.2", "0.2"], H); const hs = [T(330, 985, "50%", "lg", H), T(790, 985, "50%", "lg", H)];
+const spot = { s: [330, 640], r: [790, 640] };
+lesson((t) => {
+  set(G, { o: show(0.1, "step-0.3") }); const m = ["walk:rain", "walk:sun", "walk:sun#2", "walk:sun#3", "walk:rain#2"], route = "rsssr"; let x = 790, y = 600; for (let i = 1; i < 5; i++) { const k = go(`${m[i]}-0.2`, 0.5), a = spot[route[i - 1]], c = spot[route[i]]; if (k > 0) { x = mix(a[0], c[0], k); y = 600 - (a === c ? 210 : 170) * Math.sin(Math.PI * k) * (route[i] === "r" ? -0.9 : 1); } } set(who, { cx: x, cy: y, o: show("walk:rainy", "matrix-0.3") }); days.forEach((e, i) => set(e, { o: show(m[i], "matrix-0.3") }));
+  set(S, { o: show("step", "ml-0.3") }); const stage = [go("step", 0.4), go("step:fifty", 0.5), go("step:seventy", 0.5), go("step:seventy#2", 0.5), ...[0, 1, 2, 3, 4].map((i) => go(`long:climbs+${i * 0.35}`, 0.4))]; seq.forEach((q, s) => { const ks = s ? q.v.map((_, i) => go(`other:sunny+${i * 0.3}`, 0.4)) : stage; let path = ""; q.v.forEach((v, i) => { if (ks[i] > 0) { const k = ks[i], a = q.v[Math.max(0, i - 1)]; path += `${i ? "L" : "M"}${P.X(i - (i ? 1 - k : 0))} ${P.Y(mix(a, v, k))}`; } set(q.d[i], { r: 17 * ks[i] }); }); set(q.l, { d: path }); });
+  $("pr").textContent = t < at("step:seventy") ? "50%" : t < at("step:seventy#2") ? "70%" : "78%"; set(lim, { o: go("long:stops") }); set(l56, { o: go("long:five") });
+  set(N, { o: show("ml", "quiz-0.4") }); const g1 = go("ml:share", 1.2); page.forEach(([e, l], i) => { set(e, { r: mix(62, 36 + 190 * rank[i], g1) }); set(l, { text: Math.round(100 * rank[i]) + "%", o: g1 }); }); const w = Math.max(0, Math.min(11.99, (t - at("ml:clicks")) / 0.55)), i0 = Math.floor(w), k1 = Math.min(1, (w - i0) * 1.6), [ax, ay] = at2[trip[i0]], [bx, by] = at2[trip[i0 + 1]]; set(hop, { cx: mix(ax, bx, k1), cy: mix(ay, by, k1) - 78, o: go("ml:clicks") });
+  set(H, { o: go("quiz", 0.4) }); hs.forEach((e) => set(e, { o: go("answer") }));
+});
+</script>
+</body>
+</html>
