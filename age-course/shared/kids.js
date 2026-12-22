@@ -133,7 +133,7 @@
   const film = (name, draw) => {
     const card = G(), pane = box(0, 0, 1920, 1080, BOOK ? "#e9d3a6" : "#ffd88a", card, 0), spots = Array.from({ length: 26 }, (_, i) => dot((i * 397) % 1920, (i * 251) % 1080, 26 + ((i * 13) % 30), (BOOK ? ["#e2c68f", "#f1e0bb"] : ["#ffcb66", "#ffe3a8"])[i % 2], card));
     if (BOOK) { box(70, 60, 1780, 960, C.cream, card, 36, { stroke: C.dark, "stroke-width": 10 }); box(100, 90, 1720, 900, "none", card, 22, { stroke: C.gold, "stroke-width": 7 }); for (const [x, y] of [[100, 90], [1820, 90], [100, 990], [1820, 990]]) { dot(x, y, 34, C.gold, card); dot(x, y, 18, C.cream, card); } wash(card, [[960, 860, 760, 130, "#94c973", 0.7]]); }
-    const t1 = say(960, 330, name, name.length > 22 ? 128 : 150, C.ink, card), a = kid("noor", card), b = kid("sami", card), c = pip(card), last = () => window.TOTAL;
+    const t1 = say(960, 330, name, name.length > 30 ? 92 : name.length > 25 ? 108 : name.length > 22 ? 128 : 150, C.ink, card), a = kid("noor", card), b = kid("sami", card), c = pip(card), last = () => window.TOTAL;
     window.L.lesson((t) => {
       T = t; bursts.forEach((g) => op(g, 0)); draw(t);
       const out = go(2.0, 0.55), back = 0; op(card, out < 1 ? 1 : 0); put(card, 0, -1130 * out);
