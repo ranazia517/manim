@@ -78,7 +78,9 @@
       }
       return d;
     };
-    return { X, Y, path, g };
+    // An arrow between two points of the plane.
+    const vec = (xa, ya, xb, yb, w) => arrow(X(xa), Y(ya), X(xb), Y(yb), w);
+    return { X, Y, path, g, vec };
   };
 
   // A horizontal number line from x0 to x1 at height y.
