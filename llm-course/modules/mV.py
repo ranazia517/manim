@@ -1,6 +1,8 @@
 """Module V: teaching a model your job (fine-tuning)"""
 from buildkit import *
 
+DAY = "Checked on 22 December 2026."
+
 script("V1-prompt-search-or-fine-tune", title="Prompt, search or fine-tune?", yt="Prompt, RAG or Fine-Tuning? How to Choose | ABC of LLMs V1",
  about="A model does not do what you need. You can write a better prompt, let it search your documents, or train it further, which is called fine-tuning. This lesson gives a simple order to try them in, and one question that settles most cases: is it missing a fact, or a habit?",
  learn=["Three ways to fix a model that does not do your job", "Why to try the cheap fix first", "Facts go in a document, habits can be trained", "Why training is a poor way to teach fresh facts"],
@@ -38,6 +40,27 @@ script("V2-lora", title="LoRA: a small add-on", yt="LoRA Explained: Train 0.2% o
  ("quiz", "Your turn. Three jobs, one model. With LoRA, how many full models do you store?", 4.5, "Your turn"),
  ("answer", "One. And three small add-ons beside it.", 1),
  ("end", "Keep the big model. Train the small add-on.", 1)])
+
+script("V4-run-a-fine-tune", title="Run a fine-tune", yt="Fine-Tuning Step by Step: When to Stop | ABC of LLMs V4",
+ about="A fine-tune is a loop: read a few examples, change the add-on a little, repeat. The hard part is knowing when to stop. This lesson follows a real run of ours on a small open model, where the gains were almost over after 4 of 12 epochs, and shows the warning sign that a model has started to learn its examples by heart. " + DAY,
+ learn=["Why some examples are kept hidden from the model", "What the loss is, and why lower is better", "Epochs and step size in plain words", "How to spot learning by heart, and where to stop", "Free tools for the job"],
+ refs=["Our run, 22 December 2026: Qwen3-0.6B with a LoRA add-on, 100 customer messages for training and 100 kept hidden, 12 epochs, 10 messages a step, learning rate 0.0005. Loss on hidden messages: 5.17 before training, 0.045 after 4 epochs, between 0.038 and 0.079 after that. The finished model sorted 189 of 200 new messages correctly. Messages from Banking77 (PolyAI, CC BY 4.0): https://huggingface.co/datasets/PolyAI/banking77", "TRL (Hugging Face): https://huggingface.co/docs/trl", "Unsloth: https://unsloth.ai/docs", "Axolotl: https://docs.axolotl.ai", "OpenAI's list of closed services, with its self-serve fine-tuning (15 December 2026): https://platform.openai.com/docs/deprecations"],
+ tags=["fine-tuning tutorial", "overfitting", "training loss", "TRL", "Unsloth", "Axolotl"],
+ lines=[
+ ("open", "Your examples are ready. You press start, and the model begins to learn. But how do you know when to stop?", .8, "When do you stop?"),
+ ("aside", "First, hide some examples. The model never trains on them. They are your test along the way.", 1.1, "Hide some examples"),
+ ("loop", "Now the loop. Read ten examples. Change the add-on a little. Read ten more. Once through the whole pile is called an epoch.", 1.1),
+ ("loss", "While it runs, watch one number, the loss. It says how wrong the model is. Lower is better.", 1, "Watch the loss"),
+ ("run", "Here is a real run of ours. A hundred examples, twelve epochs. At first, both lines fall fast. It is learning.", 1.3, "Our own run"),
+ ("turn", "After epoch four, the line for its own examples still creeps down. But the hidden line only jumps around. More training adds almost nothing.", 1.3),
+ ("heart", "And if you go on for too long, this can happen. The hidden line climbs. The model now learns its examples by heart.", 1.2, "Learning by heart"),
+ ("stop", "So stop when the hidden line no longer falls. And keep the copy from its lowest point.", 1.1),
+ ("knobs", "Two settings matter most. How many epochs, and how big each change is. Too big, and it jumps around. Too small, and it takes forever.", 1.1, "Two settings"),
+ ("tools", "The tools are free and open. Three well-known ones are T R L, Unsloth, and Axolotl.", 1.1, "Free tools"),
+ ("rent", "Some companies train for you. But a service can close. OpenAI ended its own self-serve training this month. With open tools, the add-on is yours.", 1.1),
+ ("quiz", "Your turn. The training line still falls. The hidden line goes up. Should you train longer?", 4.5, "Your turn"),
+ ("answer", "No. Go back to the lowest point of the hidden line.", 1),
+ ("end", "Watch the hidden examples. They tell you when to stop.", 1)])
 
 # ---------------------------------------------------------------- V1
 page("V1-prompt-search-or-fine-tune", "Prompt, search or fine-tune?", "three-0.3",
@@ -81,3 +104,31 @@ const S = sc("swap-0.1", "qlora-0.3"); put(cells(S, 9, 9, 54, BLUE), 340, 430); 
 const Z = sc("qlora-0.1", "quiz-0.4"); [["frozen, 16 bits", 640, BLUE, 260, "qlora-0.1"], ["frozen, 4 bits", 160, BLUE, 640, "qlora:squeezes-0.2"], ["add-on", 26, RED, 940, "qlora-0.1"]].forEach(([s, h, c, x, m]) => { const g = G(Z); box(x - 110, 800 - h, 220, h, c, g, { rx: 8 }); T(x, 870, s, "sm", g); ap(g, m); }); ln("M110 803H1050", INK, 7, Z); ap(arr(400, 480, 520, 580, GOLD, Z, 18), "qlora:squeezes-0.2");
 const Q = sc("quiz-0.1", "end-0.4"); const qm = put(cells(Q, 8, 8, 52, BLUE), 330, 380); [RED, GREEN, "#744a61"].forEach((c, i) => { const g = put(cells(Q, 8, 1, 52, c, i), 690 + i * 130, 380); T(0, 270, "job " + (i + 1), "sm", g); }); ap(T(330, 720, "1", "xl blue", Q), "answer:one-0.2"); ap(T(820, 760, "3 add-ons", "red", Q), "answer:three-0.2");
 run((t) => { big.cells.forEach((e, i) => op(e, 0.35 + 0.6 * Math.abs(Math.sin(t * 0.8 + i * 1.7)))); ad.forEach((g, i) => { const seat = i === 0 ? 1 - go("swap:shop-0.4", 0.6) : i === 1 ? go("swap:shop-0.4", 0.6) - go("swap:swap-0.1", 0.6) : go("swap:swap-0.1", 0.6); put(g, 640 + (1 - seat) * [180, 345, 0][i], 430, 1); }); });""")
+
+# ---------------------------------------------------------------- V4
+page("V4-run-a-fine-tune", "Run a fine-tune", "aside-0.3",
+ d(330,"say","train on some, hide some","aside","loop-0.3") + d(330,"say","read, change, repeat","loop","loss-0.3") + d(470,"mid q","all examples once = one epoch","loop:epoch-0.4","loss-0.3")
+ + d(330,"say","loss: how wrong it is. Lower is better.","loss","run-0.3")
+ + d(270,"say","both fall: learning","run:both-0.2","turn-0.3") + d(270,"say","after epoch 4: almost no gain","turn","heart-0.3") + d(270,"say red","too long: learning by heart","heart","stop-0.3") + d(270,"say","stop here, keep this copy","stop","knobs-0.3") + d(620,"mid q","our own run, Qwen 3 (0.6B), December 2026","run","heart-0.3") + d(620,"mid q","a sketch, not our run","heart","knobs-0.3")
+ + d(330,"say","epochs, and the size of each change","knobs","tools-0.3") + d(330,"say","free and open tools","tools","rent-0.3") + d(330,"say","open tools: the add-on is yours","rent","quiz-0.4") + d(520,"mid q","22 December 2026","rent","quiz-0.4"),
+ [(400,"say","Hidden line goes up. Train longer?")], [(640,"say red","No. Go back to its lowest point.","answer")],
+ "Watch the hidden examples. They tell you when to stop.", "V5 Did it help?", BUILD + r"""
+const LOG = [[10, 0.1942, 0.2095], [20, 0.0365, 0.0721], [30, 0.0349, 0.067], [40, 0.0191, 0.0445], [50, 0.0135, 0.0457], [60, 0.0099, 0.0428], [70, 0.0107, 0.0462], [80, 0.0071, 0.0476], [90, 0.0151, 0.0786], [100, 0.0052, 0.0611], [110, 0.01, 0.062], [120, 0.0072, 0.0383]];
+const n = LOG.length, X = (i) => 170 + (i - 1) * 820 / (n - 1), Y = (v) => 800 - 640 * v / 0.22;
+const path = (k, u) => { const w = Math.max(1, u), f = Math.floor(w); let s = `M${X(1)} ${Y(LOG[0][k])}`; for (let i = 2; i <= f; i++) s += `L${X(i)} ${Y(LOG[i - 1][k])}`; if (f < n) { const q = w - f; s += `L${X(w)} ${Y(LOG[f - 1][k] + (LOG[f][k] - LOG[f - 1][k]) * q)}`; } return s; };
+const axes = (p, ticks = true) => { ln("M170 130V803H1010", INK, 7, p); T(130, 110, "loss", "sm", p); T(590, 960, "epochs", "sm", p); if (ticks) for (let i = 1; i <= n; i++) T(X(i), 860, i + "", "sm q", p); };
+// The sketch: the training line falls, the hidden line turns up again.
+const fT = (u) => 60 + 520 * Math.exp(-4 * u), fH = (u) => 90 + 520 * Math.exp(-5 * u) + 420 * Math.max(0, u - 0.25) ** 1.5;
+const sk = (f, u) => { let s = `M190 ${800 - f(0)}`; for (let i = 1; i <= 80 * u; i++) s += `L${190 + i * 10} ${(800 - f(i / 80)).toFixed(1)}`; return s; };
+const low = Array.from({ length: 81 }, (_, i) => i / 80).reduce((b, u) => fH(u) < fH(b) ? u : b, 0);
+const A = sc(0.1, "aside-0.3"); face(put(bot(A), 330, 420, 1.35), 0.8); const pile = Array.from({ length: 6 }, (_, i) => { const e = sheet(690, 560 - i * 60, 300, 150, A); return ap(e, `open:ready+${(i * 0.08).toFixed(2)}`); }); const st = pop(chip("start", GREEN, A, "lg on", 130, 330), 560, 850, "open:start-0.3");
+const B = sc("aside-0.1", "loop-0.3"); const cards = Array.from({ length: 20 }, (_, i) => { const g = G(B); sheet(-60, -45, 120, 90, g); ln("M-38 -14H38M-38 14H14", GREY, 7, g); const x0 = 170 + (i % 5) * 195, y0 = 170 + Math.floor(i / 5) * 125, hid = i % 5 === 4; if (hid) mv(g, [x0, y0, 1], ["aside:hide-0.1", 0.9, [830, 640 + Math.floor(i / 5) * 62, 1]]); else mv(g, [x0, y0, 1], ["aside:hide-0.1", 0.9, [130 + (i % 5) * 140, y0 + 40, 1]]); return g; }); T(345, 800, "to train on", "blue lg", B); const hb = G(B); box(690, 560, 300, 350, "none", hb, { rx: 24, stroke: RED, "stroke-width": 8 }); T(840, 985, "hidden", "red lg", hb); ap(hb, "aside:hide+0.5");
+const C = sc("loop-0.1", "loss-0.3"); [["read 10", BLUE, 560, 190, "loop:read-0.2"], ["change a little", RED, 850, 600, "loop:change-0.2"], ["read 10 more", BLUE, 270, 600, "loop:more-0.4"]].forEach(([s, c, x, y, m], i) => { const g = put(chip(s, c, C, "on", 130, 400), x, y); if (i) ap(g, m); }); ap(arr(700, 285, 830, 510, GOLD, C, 18), "loop:change-0.2"); ap(arr(630, 600, 490, 600, GOLD, C, 18), "loop:more-0.4"); ap(arr(290, 510, 420, 285, GOLD, C, 18), "loop:once-0.4"); box(110, 830, 900, 70, SOFT, C, { rx: 12 }); const eb = box(110, 830, 0, 70, GREEN, C, { rx: 12 }); T(560, 960, "the whole pile", "sm q", C);
+const D = sc("loss-0.1", "run-0.3"); ln("M170 200V780H1010", INK, 7, D); T(130, 170, "loss", "sm", D); const de = ln("", RED, 14, D), dd = dot(0, 0, 22, RED, D); ap(T(860, 290, "very wrong", "", D), "loss:wrong-0.4", "loss:lower-0.3"); ap(T(800, 560, "better", "lg", D), "loss:better-0.3");
+const E = sc("run-0.1", "heart-0.3", true); axes(E); const l1 = ln("", BLUE, 12, E), l2 = ln("", RED, 12, E); ap(T(1010, 722, "its own examples", "blue", E, "end"), "turn:own-0.3"); ap(T(1010, 515, "hidden examples", "red", E, "end"), "turn:hidden-0.3"); const g4 = ln(`M${X(4)} 200V800`, GOLD, 8, E); g4.setAttribute("stroke-dasharray", "18 16"); ap(g4, "turn:four-0.3"); ap(T(X(4), 170, "epoch 4", "bare", E), "turn:four-0.3");
+const N1 = sc("heart-0.1", "knobs-0.3"); axes(N1, false); const h1 = ln("", BLUE, 12, N1), h2 = ln("", RED, 12, N1); ap(T(1000, 770, "its own examples", "blue", N1, "end"), "heart:climbs-0.4"); ap(T(1000, 800 - fH(1) - 50, "hidden", "red", N1, "end"), "heart:climbs-0.4"); const sp = G(N1); ln(`M${190 + 800 * low} 190V800`, GOLD, 8, sp).setAttribute("stroke-dasharray", "18 16"); dot(190 + 800 * low, 800 - fH(low), 24, "none", sp, { stroke: INK, "stroke-width": 9 }); T(190 + 800 * low, 160, "stop here", "bare", sp); ap(sp, "stop:lowest-0.6");
+const F = sc("knobs-0.1", "tools-0.3"); [["too big", RED, 260, (u) => 90 * Math.sin(u * 14) * (1 - 0.2 * u) - 20, "knobs:big#2-0.2"], ["about right", GREEN, 540, (u) => -110 + 200 * (1 - Math.exp(-4 * u)), "knobs-0.1"], ["too small", BLUE, 820, (u) => -110 + 40 * u, "knobs:small-0.2"]].forEach(([s, c, y, f, m]) => { const g = G(F); T(110, y, s, "", g, "start"); ln(`M420 ${y - 125}V${y + 105}H1010`, INK, 5, g); const p = ln("", c, 11, g); ANIM.push(() => { const k = go(m, 1.6); let z = ""; for (let i = 0; i <= 80 * k; i++) z += `${i ? "L" : "M"}${430 + i * 7} ${y + f(i / 80)}`; set(p, { d: z || "M0 0" }); }); ap(g, m); });
+const H = sc("tools-0.1", "rent-0.3"); [["TRL", "from Hugging Face", BLUE, "tools-0.1"], ["Unsloth", "fast, needs less memory", GREEN, "tools:unsloth-0.2"], ["Axolotl", "one settings file", RED, "tools:axolotl-0.2"]].forEach(([a, b, c, m], i) => { const g = G(H), y = 120 + i * 285; box(100, y, 920, 235, CREAM, g, { rx: 24, stroke: c, "stroke-width": 7 }); T(150, y + 105, a, "xl bare", g, "start"); T(150, y + 185, b, "q bare", g, "start"); ap(g, m); });
+const J = sc("rent-0.1", "quiz-0.4"); const rs = put(server(J), 290, 340, 1.2); T(290, 590, "a rented service", "", J); ap(T(290, 670, "closed", "red lg", J), "rent:ended-0.2"); ap(cross(290, 340, J, RED, 3), "rent:ended-0.2"); const mine = G(J); put(laptop(mine), 0, 0, 1.15); box(-50, -85, 100, 100, RED, mine, { rx: 12 }); put(mine, 800, 340); T(800, 590, "open tools", "", J); ap(T(800, 670, "yours to keep", "lg", J), "rent:yours-0.3");
+const Q = sc("quiz-0.1", "end-0.4"); axes(Q, false); ln(sk(fT, 1), BLUE, 12, Q); ln(sk(fH, 1), RED, 12, Q); T(1000, 770, "its own examples", "blue", Q, "end"); T(1000, 800 - fH(1) - 50, "hidden", "red", Q, "end"); ap(dot(190 + 800 * low, 800 - fH(low), 28, "none", Q, { stroke: GREEN, "stroke-width": 11 }), "answer:lowest-0.3");
+run((t) => { set(eb, { width: 900 * line("loop:read-0.2", 6) }); const u = line("loss-0.1", 5), yy = (v) => 230 + 460 * (1 - Math.exp(-3 * v)); let z = "M190 230"; for (let i = 1; i <= 60 * u; i++) z += `L${190 + i * 13} ${yy(i / 60)}`; set(de, { d: z }); set(dd, { cx: 190 + 780 * u, cy: yy(u) }); const k = t > at("end-0.3") ? n : 1 + 3 * line("run:both-0.3", 2.6) + (n - 4) * line("turn:line-0.2", 6); set(l1, { d: path(1, k) }); set(l2, { d: path(2, k) }); const w = line("heart:this-0.2", 4); set(h1, { d: sk(fT, w) }); set(h2, { d: sk(fH, w) }); });""")

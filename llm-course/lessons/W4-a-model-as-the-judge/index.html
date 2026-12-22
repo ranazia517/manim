@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>W4 A model as the judge</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="100.25" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <div class="side">
+    <div class="mid q" style="top: 380px;" data-in="0.1" data-out="how-0.3">W4</div>
+    <div class="title" style="top: 450px;" data-in="0.1" data-out="how-0.3">A model as the judge</div>
+    <div class="say" style="top: 330px;" data-in="how" data-out="good-0.3">question + two answers: which is better?</div>
+    <div class="say" style="top: 330px;" data-in="good" data-out="test-0.3">good judges agree with people: over 80%</div>
+    <div class="mid q" style="top: 530px;" data-in="good" data-out="test-0.3">Zheng and others, 2023</div>
+    <div class="say" style="top: 330px;" data-in="test" data-out="order-0.3">the same answers, swapped</div>
+    <div class="say" style="top: 270px;" data-in="order" data-out="long-0.3">does it keep its choice?</div>
+    <div class="mid q" style="top: 620px;" data-in="order" data-out="fix-0.3">our own test, small open models, December 2026</div>
+    <div class="say" style="top: 270px;" data-in="long" data-out="fix-0.3">one answer with empty words added</div>
+    <div class="say red" style="top: 330px;" data-in="fix" data-out="list-0.3">ask twice, swapped</div>
+    <div class="say" style="top: 330px;" data-in="list" data-out="check-0.3">give it a checklist</div>
+    <div class="say" style="top: 330px;" data-in="check" data-out="quiz-0.4">and check the judge</div>
+    <div class="mid q" style="top: 300px;" data-in="quiz" data-out="end-0.4">Your turn</div>
+    <div class="say" style="top: 400px;" data-in="quiz+0.3" data-out="end-0.4">First place wins, both times. Who is better?</div>
+    <div id="wait" style="top: 600px; width: 640px; height: 10px; background: var(--ink); transform-origin: 0 50%"></div>
+    <div class="say red" style="top: 640px;" data-in="answer" data-out="end-0.4">Nobody. It likes first place.</div>
+    <div class="eq" style="top: 350px; white-space: normal; width: 660px; line-height: 1.1" data-in="end">Use the judge. But judge it too.</div>
+    <div class="mid q" style="top: 780px;" data-in="end+0.8">Next: W5 After launch</div>
+  </div>
+  <audio id="voice" class="clip" data-start="0" data-duration="98.75" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+const { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R } = L;
+const RED = "#c8381a", BLUE = "#1f5fa8", GOLD = "#e2a413", INK = "#22252b", PALE = "#d9d1c0";
+const T = (x, y, s, cls = "", p = "art", a = "middle") => add("text", { x, y, "text-anchor": a, class: cls, text: s }, p);
+const box = (x, y, w, h, fill, p, more = {}) => add("rect", { x, y, width: w, height: h, fill, ...more }, p);
+const grp = (p = "art") => add("g", {}, p), ln = (d, stroke, w, p, more = {}) => add("path", { d, fill: "none", stroke, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", ...more }, p);
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let v = Math.imul(s ^ (s >>> 15), 1 | s); v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v; return ((v ^ (v >>> 14)) >>> 0) / 4294967296; };
+const gauss = (u) => () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+const bell = (x, m = 0, s = 1) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+const mix = (a, c, k) => a + (c - a) * k, lerp = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+// The region under f between a and c, drawn on plane P.
+const under = (P, f, a, c, n = 120) => { if (c - a < 1e-6) return ""; let d = `M${P.X(a).toFixed(1)} ${P.Y(0).toFixed(1)}`; for (let i = 0; i <= n; i++) { const x = a + ((c - a) * i) / n; d += `L${P.X(x).toFixed(1)} ${P.Y(f(x)).toFixed(1)}`; } return d + `L${P.X(c).toFixed(1)} ${P.Y(0).toFixed(1)}Z`; };
+// Bars standing on y = base: x of the first, step, width.
+const bars = (n, x0, dx, w, base, fill, p) => { const e = Array.from({ length: n }, (_, i) => box(x0 + i * dx, base, w, 0, fill, p)); return (i, h) => set(e[i], { y: base - h, height: Math.max(0, h) }); };
+const base = (x1, x2, y, p) => ln(`M${x1} ${y}H${x2}`, INK, 5, p);
+const SOFT = "#e6ddca", CREAM = "#fffdf7", GREY = "#7d8a99", GREEN = "#3f7d4e";
+const G = (p = "art") => add("g", {}, p);
+// Move, size and turn a drawing; fade it.
+const put = (e, x, y, s = 1, a = 0) => { e.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a}) scale(${s})`); return e; };
+const op = (e, v) => { e.style.opacity = v; return e; };
+const dot = (x, y, r, c, p, more = {}) => add("circle", { cx: x, cy: y, r, fill: c, ...more }, p);
+// Several lines of text; returns them.
+const para = (x, y, lines, cls = "", p = "art", a = "start", lh = 66) => lines.map((s, i) => T(x, y + i * lh, s, cls, p, a));
+// The first n words of a list of lines, for text that appears word by word.
+const typed = (els, lines, n) => els.forEach((e, i) => { const w = lines[i].split(" "); set(e, { text: w.slice(0, Math.max(0, Math.floor(n))).join(" ") }); n -= w.length; });
+const count = (lines) => lines.join(" ").split(" ").length;
+// A word on a coloured tile, centred on its own origin.
+const tile = (w, h, s, fill, p, cls = "on", more = {}) => { const g = G(p); g.box = box(-w / 2, -h / 2, w, h, fill, g, { rx: 16, ...more }); g.say = T(0, 17, s, cls, g); return g; };
+// The robot that stands for the model, about 220 wide, centred on its origin.
+const bot = (p = "art", c = INK) => {
+  const g = G(p); ln("M0 -92V-128", c, 10, g); dot(0, -136, 15, GOLD, g);
+  box(-110, -92, 220, 196, c, g, { rx: 46 }); box(-84, -66, 168, 104, CREAM, g, { rx: 30 });
+  const e = [-36, 36].map((x) => add("ellipse", { cx: x, cy: -22, rx: 12, ry: 15, fill: INK }, g)); ln("M-20 10Q0 26 20 10", INK, 7, g); g.slot = box(-52, 62, 104, 14, GOLD, g, { rx: 7 });
+  g.look = (dx, dy = 0, t = 0) => { const shut = (t % 4.3) > 4.15 ? 0.15 : 1; e.forEach((q, i) => set(q, { cx: [-36, 36][i] + dx * 14, cy: -22 + dy * 10, ry: 15 * shut })); };
+  return g;
+};
+// A person, about 150 wide and 220 high, centred.
+const man = (c, p = "art") => { const g = G(p); dot(0, -58, 48, c, g); add("path", { d: "M-78 110V60A78 70 0 0 1 78 60V110Z", fill: c }, g); return g; };
+// A speech bubble with its tail at the bottom left ("l") or right ("r"), or none.
+const bubble = (x, y, w, h, p, side = "l", fill = CREAM, edge = INK) => { const g = G(p), r = 34, t = side === "l" ? `H${x + 110}L${x + 40} ${y + h + 46}L${x + 54} ${y + h}` : side === "r" ? `H${x + w - 54}L${x + w - 40} ${y + h + 46}L${x + w - 110} ${y + h}` : "";
+  add("path", { d: `M${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h - r}Q${x + w} ${y + h} ${x + w - r} ${y + h}${t}H${x + r}Q${x} ${y + h} ${x} ${y + h - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`, fill, stroke: edge, "stroke-width": 6, "stroke-linejoin": "round" }, g); return g; };
+// A closed book standing up, its foot on the origin.
+const book = (w, h, c, p) => { const g = G(p); box(-w / 2, -h, w, h, c, g, { rx: 6 }); box(-w / 2, -h + 22, w, 9, CREAM, g, { opacity: 0.7 }); box(-w / 2, -34, w, 9, CREAM, g, { opacity: 0.7 }); return g; };
+// The cat Biscuit, about 220 wide, centred.
+const cat = (p, c = "#d9822b") => { const g = G(p); add("path", { d: "M-88 -20L-84 -112L-28 -78A100 88 0 0 1 28 -78L84 -112L88 -20A92 84 0 1 1 -88 -20Z", fill: c }, g);
+  for (const x of [-36, 36]) { add("ellipse", { cx: x, cy: -8, rx: 15, ry: 19, fill: CREAM }, g); add("ellipse", { cx: x, cy: -8, rx: 5, ry: 15, fill: INK }, g); }
+  add("path", { d: "M-10 24H10L0 36Z", fill: INK }, g); ln("M0 36V46M0 46Q-14 60 -28 48M0 46Q14 60 28 48M-52 28L-118 16M-52 38L-118 44M52 28L118 16M52 38L118 44", INK, 5, g); return g; };
+const tick = (x, y, p, c = GREEN, s = 1) => ln(`M${x - 24 * s} ${y}L${x - 6 * s} ${y + 20 * s}L${x + 28 * s} ${y - 24 * s}`, c, 13 * s, p);
+const cross = (x, y, p, c = RED, s = 1) => ln(`M${x - 22 * s} ${y - 22 * s}L${x + 22 * s} ${y + 22 * s}M${x + 22 * s} ${y - 22 * s}L${x - 22 * s} ${y + 22 * s}`, c, 13 * s, p);
+// A car seen from the side, 620 wide, its wheels on the origin, nose to the left. g.nose holds the engine, g.seat the driver.
+const car = (c, p) => { const g = G(p); add("path", { d: "M-310 -52V-130Q-302 -172 -230 -182L-150 -188L-82 -292Q-72 -306 -46 -306H118Q146 -306 160 -290L226 -188L280 -178Q310 -170 310 -130V-52Z", fill: c }, g);
+  add("path", { d: "M-112 -190L-58 -280H34V-190Z", fill: CREAM }, g); add("path", { d: "M54 -190V-280H112Q124 -280 132 -270L184 -190Z", fill: CREAM }, g); g.seat = put(G(g), -30, -190); g.nose = put(G(g), -222, -112);
+  g.wheels = [-182, 190].map((x) => { const w = put(G(g), x, -56); dot(0, 0, 58, INK, w); dot(0, 0, 24, SOFT, w); ln("M0 -20V20M-20 0H20", INK, 5, w); return w; });
+  g.roll = (d) => g.wheels.forEach((w, i) => put(w, i ? 190 : -182, -56, 1, (d / 58) * 57.3)); return g; };
+// An engine, about 130 wide, centred.
+const engine = (p, c = GOLD) => { const g = G(p); for (const x of [-42, 0, 42]) box(x - 13, -58, 26, 26, INK, g, { rx: 4 }); box(-64, -38, 128, 84, c, g, { rx: 12, stroke: INK, "stroke-width": 6 }); g.gear = put(G(g), 0, 4); dot(0, 0, 24, INK, g.gear); ln("M0 -30V30M-30 0H30M-21 -21L21 21M21 -21L-21 21", INK, 9, g.gear); dot(0, 0, 10, c, g.gear); g.turn = (a) => put(g.gear, 0, 4, 1, a); return g; };
+// A sheet of paper with a border.
+const sheet = (x, y, w, h, p, fill = CREAM, edge = INK) => box(x, y, w, h, fill, p, { rx: 14, stroke: edge, "stroke-width": 6 });
+
+const ANIM = [], END = "end-0.2";
+// A scene: shown from moment a to moment b, and again at the end if `last` is set.
+const sc = (a, b, last = false) => { const g = G(); ANIM.push(() => op(g, Math.max(show(a, b), last ? go(END) : 0))); return g; };
+// Fade a thing in at moment a, and out at b if there is one.
+const ap = (e, a, b, d = 0.4) => { ANIM.push(() => op(e, show(a, b, d))); return e; };
+// Let a thing go pale at moment a (and come back at b).
+const pale = (e, a, b, to = 0.25) => { ANIM.push(() => op(e, 1 - (1 - to) * show(a, b))); return e; };
+// Move a thing from one place [x, y, size] to others: at(moment), seconds, place.
+const mv = (e, from, ...keys) => { const f = [from[0], from[1], from[2] ?? 1]; ANIM.push(() => { const p = f.map((v, i) => track(v, ...keys.map(([m, d, q]) => [m, d, q[i] ?? f[i]]))); put(e, p[0], p[1], p[2]); }); return e; };
+// Pop a thing up at its place at moment a.
+const pop = (e, x, y, a, s = 1, b) => { ANIM.push(() => { const k = go(a, 0.45); put(e, x, y, s * (0.6 + 0.4 * k)); op(e, b ? show(a, b, 0.45) : k); }); return e; };
+// Lines of text that appear word by word from moment a, in d seconds.
+const talk = (els, lines, a, d) => { ANIM.push((t) => typed(els, lines, t > at("end-0.2") ? 999 : count(lines) * line(a, d))); return els; };
+// Text on a chip that fits it, centred on its origin.
+const chip = (s, fill, p, cls = "on", h = 92, w) => tile(w || s.length * 24 + 64, h, s, fill, p, cls, cls.includes("on") ? {} : { stroke: INK, "stroke-width": 5 });
+// A window with a title bar.
+const win = (x, y, w, h, title, p, fill = CREAM, bar = INK) => { const g = G(p); box(x, y, w, h, fill, g, { rx: 18, stroke: bar, "stroke-width": 6 }); box(x, y, w, 72, bar, g, { rx: 16 }); box(x, y + 40, w, 32, bar, g); [RED, GOLD, GREEN].forEach((c, i) => dot(x + 38 + i * 34, y + 36, 11, c, g)); T(x + w - 30, y + 52, title, "sm on", g, "end"); return g; };
+// Lines of code; each is a string, or [string, colour].
+const code = (x, y, rows, p, size = 34, lh = 56) => rows.map((r, i) => { const [s, c] = Array.isArray(r) ? r : [r, INK]; const e = add("text", { x, y: y + i * lh, class: "mono", "xml:space": "preserve", text: s }, p); e.setAttribute("style", `font-size:${size}px;fill:${c}`); e.full = s; return e; });
+// Type code from moment a, in d seconds.
+const keys = (els, a, d) => { const n = els.reduce((v, e) => v + e.full.length, 0); ANIM.push((t) => { let k = t > at("end-0.2") ? 1e6 : n * line(a, d); els.forEach((e) => { set(e, { text: e.full.slice(0, Math.max(0, Math.floor(k))) }); k -= e.full.length; }); }); return els; };
+const arr = (x1, y1, x2, y2, c, p, w = 14) => add("path", { d: arrow(x1, y1, x2, y2, w), fill: c }, p);
+// A bar that grows to the right from moment a, with its value after it.
+const hbar = (x, y, w, h, c, p, a, label = "", d = 0.8, cls = "sm") => { const g = G(p), r = box(x, y - h / 2, 0, h, c, g, { rx: 8 }), n = T(x, y + 16, label, cls, g, "start"); ANIM.push(() => { const k = go(a, d); set(r, { width: w * k }); set(n, { x: x + w * k + 20, o: k }); }); return g; };
+const face = (e, dx = 0, dy = 0) => { ANIM.push((t) => e.look(typeof dx === "function" ? dx(t) : dx + 0.35 * Math.sin(t * 1.1), dy, t)); return e; };
+// A small sway, so that a picture that stays on screen keeps living.
+const sway = (e, x, y, s = 1, a = 3) => { ANIM.push((t) => put(e, x, y, s, a * Math.sin(t * 1.6))); return e; };
+// A server: a box with three slots.
+const server = (p, c = INK) => { const g = G(p); box(-110, -140, 220, 280, c, g, { rx: 20 }); for (let i = 0; i < 3; i++) { box(-86, -114 + i * 82, 172, 60, CREAM, g, { rx: 8 }); dot(-58, -84 + i * 82, 10, [GREEN, GOLD, RED][i], g); ln(`M-30 ${-84 + i * 82}H64`, GREY, 8, g); } return g; };
+// A laptop, about 340 wide, centred.
+const laptop = (p, c = INK) => { const g = G(p); box(-150, -120, 300, 190, c, g, { rx: 16 }); g.screen = box(-132, -102, 264, 154, CREAM, g, { rx: 6 }); add("path", { d: "M-185 78H185L165 108H-165Z", fill: c }, g); return g; };
+const lock = (p, c = GOLD) => { const g = G(p); ln("M-34 -8V-44A34 34 0 0 1 34 -44V-8", INK, 14, g); box(-58, -10, 116, 90, c, g, { rx: 14, stroke: INK, "stroke-width": 6 }); dot(0, 28, 11, INK, g); ln("M0 30V52", INK, 9, g); return g; };
+const run = (f = () => {}) => lesson((t) => { ANIM.forEach((h) => h(t)); f(t); });
+
+const ORD = [[0,1,0,0,0,0,0,0,1,0,0,0,0,1,1,0,1,1,0,1],[0,1,0,1,1,0,0,0,1,0,0,1,0,0,1,0,0,0,0,0],[0,1,0,1,1,0,1,1,0,1,0,0,0,1,1,1,0,0,1,0]], OM = ["order:seven", "order:six", "order:ten"], PAD = [1, 16, 13];
+const ans = (p, n, c, w = 340, h = 300, k = 4) => { const g = G(p); box(-w / 2, -h / 2, w, h, CREAM, g, { rx: 20, stroke: c, "stroke-width": 8 }); for (let i = 0; i < k; i++) ln(`M${-w / 2 + 40} ${-h / 2 + 60 + i * 55}H${w / 2 - [40, 80, 110, 130, 60, 40, 90][i]}`, GREY, 10, g); T(w / 2 - 40, h / 2 - 28, n, "bare", g).setAttribute("style", `fill:${c}`); return g; };
+const judge = (p, x, y, s) => { const g = G(p); face(put(bot(g), 0, 0, 1)); add("path", { d: "M-95 -42Q-108 -96 -58 -92Q0 -122 58 -92Q108 -96 95 -42Q102 40 78 74Q92 0 74 -52Q0 -74 -74 -52Q-92 0 -78 74Q-102 40 -95 -42Z", fill: "#fffdf7", stroke: INK, "stroke-width": 5 }, g); put(g, x, y, s); return g; };
+const A = sc(0.1, "how-0.3"); const rr = rng(4), pg = Array.from({ length: 30 }, (_, i) => { const g = G(A); sheet(-55, -70, 110, 140, g); for (let k = 0; k < 4; k++) ln(`M-35 ${-40 + k * 26}H${[35, 20, 35, 10][k]}`, GREY, 6, g); put(g, 200 + rr() * 720, 240 + rr() * 480, 1, -20 + rr() * 40); return ap(g, `open+${(i * 0.06).toFixed(2)}`); }); ap(T(560, 900, "1,000 answers", "lg", A), "open:thousand-0.2");
+const H = sc("how-0.1", "good-0.3"); put(ans(H, "A", BLUE), 290, 240); ap(put(ans(H, "B", RED), 830, 240), "how:two-0.2"); judge(H, 560, 640, 1.2); ap(T(560, 900, "“A is better.”", "lg blue", H), "how:better-0.2");
+const G1 = sc("good-0.1", "test-0.3"); for (let i = 0; i < 100; i++) { const x = 130 + (i % 10) * 88, y = 120 + Math.floor(i / 10) * 76; box(x, y, 70, 58, SOFT, G1, { rx: 8 }); const e = box(x, y, 70, 58, GREEN, G1, { rx: 8 }); ANIM.push(() => op(e, i < 80 ? go(`good:eighty+${(i * 0.008).toFixed(2)}`, 0.2) : 0)); } T(560, 950, "same choice as a person", "", G1);
+const S = sc("test-0.1", "order-0.3"); T(290, 110, "first", "", S); T(830, 110, "second", "", S); const s1 = mv(ans(S, "A", BLUE), [290, 310, 1], ["test:swapped-0.3", 1.2, [830, 310, 1]]), s2 = mv(ans(S, "B", RED), [830, 310, 1], ["test:swapped-0.3", 1.2, [290, 310, 1]]); judge(S, 560, 700, 1.2); ap(T(560, 950, "20 questions", "", S), "test:questions-0.2");
+const names = ["Qwen 3.5 (4B)", "Gemma 3 (4B)", "Llama 3.2 (3B)"];
+const O = sc("order-0.1", "long-0.3", true); names.forEach((s, i) => { const y = 130 + i * 260, g = G(O); T(110, y, s, "", g, "start"); [...ORD[i]].sort().forEach((v, j) => { const x = 110 + (j % 20) * 45; box(x, y + 35, 38, 80, SOFT, g, { rx: 6 }); const e = box(x, y + 35, 38, 80, v ? RED : GREEN, g, { rx: 6 }); ANIM.push((t) => op(e, t > at("end-0.3") ? 1 : go(`${OM[i]}+${(j * 0.03).toFixed(2)}`, 0.2))); }); }); ap(T(110, 920, "green: the same answer wins twice", "sm", O, "start"), "order-0.1"); ap(T(110, 975, "red: only the place decides", "sm", O, "start"), "order-0.1");
+const N2 = sc("long-0.1", "fix-0.3"); put(ans(N2, "A", BLUE, 300, 250, 3), 290, 200, 0.95); const lg = G(N2); put(ans(lg, "A+", RED, 300, 370, 5), 0, 0); T(0, 165, "", "", lg); put(lg, 830, 230, 0.95); names.forEach((s, i) => { const y = 530 + i * 150; T(110, y, s, "", N2, "start"); hbar(110, y + 50, 780, 56, SOFT, N2, "long-0.1", "", 0.1); hbar(110, y + 50, 780 * PAD[i] / 40, 56, RED, N2, `long:picked+${i * 0.3}`, "", 0.8); ap(T(920, y + 68, PAD[i] + "", "lg", N2, "start"), `long:picked+${0.5 + i * 0.3}`); }); T(560, 985, "times the padded one won, of 40", "sm q", N2);
+const F = sc("fix-0.1", "list-0.3"); [["A", "B", 200, "fix:twice-0.2"], ["B", "A", 520, "fix:swapped-0.3"]].forEach(([a, b, y, m]) => { const g = G(F), c = { A: BLUE, B: RED }; put(ans(g, a, c[a], 260, 230, 3), 260, y); put(ans(g, b, c[b], 260, 230, 3), 580, y); T(790, y + 20, "→  A", "lg blue", g, "start"); ap(g, m); }); ap(tick(230, 800, F, GREEN, 2), "fix:both-0.2"); ap(T(330, 820, "A wins both: count it", "", F, "start"), "fix:both-0.2"); ap(T(330, 910, "different? a tie", "q", F, "start"), "fix:tie-0.2");
+const L4 = sc("list-0.1", "check-0.3"); sheet(150, 100, 820, 760, L4); T(560, 200, "What is good?", "lg bare", L4); [["Is it true?", "list:true-0.2"], ["Does it answer the question?", "list:answer-0.2"], ["Is it short?", "list:short-0.2"]].forEach(([s, m], i) => { const g = G(L4), y = 350 + i * 170; box(210, y - 40, 70, 70, "none", g, { rx: 10, stroke: INK, "stroke-width": 7 }); tick(245, y - 5, g, GREEN, 1.1); T(320, y + 16, s, "bare", g, "start"); ap(g, m); });
+const C = sc("check-0.1", "quiz-0.4"); T(300, 110, "you", "blue", C); T(660, 110, "the judge", "red", C); const mine = "ABAABB", his = "ABABBB"; [...mine].forEach((v, i) => { const y = 200 + i * 125; ap(T(300, y, v, "lg", C), `check:mark+${i * 0.15}`); ap(T(660, y, his[i], "lg", C), `check:compare+${i * 0.15}`); ap(mine[i] === his[i] ? tick(880, y - 14, C, GREEN, 1.3) : cross(880, y - 14, C, RED, 1.1), `check:compare+${0.4 + i * 0.15}`); });
+const Q = sc("quiz-0.1", "end-0.4"); [["A", "B", 230], ["B", "A", 600]].forEach(([a, b, y], i) => { const c = { A: BLUE, B: RED }; put(ans(Q, a, c[a], 300, 250, 3), 280, y); put(ans(Q, b, c[b], 300, 250, 3), 700, y); ap(box(110, y - 145, 340, 290, "none", Q, { rx: 26, stroke: GOLD, "stroke-width": 16 }), i ? "quiz:again-0.2" : "quiz:first-0.2"); }); ap(T(490, 860, "a tie", "lg red", Q), "answer:tie-0.2");
+run();
+</script>
+</body>
+</html>
