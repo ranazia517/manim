@@ -172,7 +172,7 @@ script("7.14-tenths", "Tenths", "Between 0 and 1: Meet the Tenths | Age 7 Math",
   ("pip", "Pip: After zero point nine comes zero point ten!", 1.8), ("wrg", "Hmm. What comes after nine tenths?", 2.8), ("fix", "Ten tenths. And that is one! So we write one point zero.", 2.3),
   ("cmp", "Who jumped further? Sami, one point three metres. Noor, one point five metres.", 3), ("c1", "Noor! Five tenths is more than three tenths.", 2.1),
   ("you", "Now you. Which number is in the middle, between zero point two and zero point four?", 4), ("yes", "Zero point three! Bye-bye!", .9)],
- [("yes1:cut", "slide", .4), ("ten", "tick"), ("cnt:one#3", "ding"), ("wr:zero", "ding"), ("sev", "ding"), ("h1", "ding"), ("rul", "tick"), ("more:one#3", "ding", .7), ("wrg", "oops", .5), ("fix", "ding"), ("c1", "ding"), ("yes", "yay")], ["tenths", "decimals for kids"] + T)
+ [("yes1:cut", "slide", .4), ("ten", "tick"), ("cnt:one#2", "ding"), ("wr:zero", "ding"), ("sev", "ding"), ("h1", "ding"), ("rul", "tick"), ("more:one#3", "ding", .7), ("wrg", "oops", .5), ("fix", "ding"), ("c1", "ding"), ("yes", "yay")], ["tenths", "decimals for kids"] + T)
 
 script("7.15-magnets-two-ends", "Magnets: two ends", "Why Do Magnets Push Apart? | Age 7 Physics",
  "Every magnet has a north end and a south end. North and south pull together with a click. Two norths push each other away.",
