@@ -1,8 +1,7 @@
 # Visual math for machine learning
 
-Source for the course videos. The full topic list is in the
-[course plan](https://claude.ai/artifact/UzYyqfNVAh4FbyKeq3BKMP) and, for the
-tools, in `plan.json`. The videos do not use manim.
+Source for the course videos: 28 modules, 278 lessons. The full topic list is in
+`plan.json`. The videos do not use manim.
 
 Each lesson is a folder in `lessons/`, named by its number in the plan, and is a
 [HyperFrames](https://github.com/heygen-com/hyperframes) project: a web page
@@ -13,7 +12,8 @@ by hand.)
 
 | File | What it does |
 | --- | --- |
-| `modules/m01.py` | Words, pictures and YouTube text of module 1's lessons |
+| `modules/m01.py` to `m28.py` | Words, pictures and YouTube text of each module's lessons |
+| `modules/drawing.py`, `modules/matrixkit.py`, `modules/data/` | Drawing helpers and data that some modules share |
 | `build.py` | `script()` and `page()`, which the module files call |
 | `build_voice.py` | Narration, word timings, captions and YouTube details |
 | `shared/lesson.js`, `shared/lesson.css` | Drawing and timing functions, and the look |
