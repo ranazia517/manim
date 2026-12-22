@@ -347,8 +347,8 @@ lesson((t) => {
   bars.forEach(([x, r, n], i) => { const v = (i ? 3 - city : city) * go(i ? 0.1 : "city:three", 0.9), h = v * H; set(r, { y: 880 - h, height: h }); set(n, { y: 856 - h, text: `${Math.round(v * 100)},000`.replace(/^0,000/, "0") }); });
   set(W.g, { o: show("eig", "formula-0.3") });
   const demo = t < at("split-0.2"), n = track(0, ["each:shrinks", 0.6, 1], ["each:factor", 0.6, 2], ["each:time", 0.6, 3], ["each.end+0.4", 0.6, 4], ["each.end+1.2", 0.6, 5], ["power", 2, 10], ["settle", 1.6, 25]), k = demo ? track(1, ["eig:multiplied", 1.2, 0.7]) : 0.7 ** n;
-  red([2, 1], demo ? go("eig:two") : go("split:much"));
-  demo ? blue([k, -k], go("eig:minus")) : blue([2 + k, 1 - k], go("split:plus") * (k > 0.015 ? 1 : 0), [2, 1]);
+  red([2, 1], demo ? go("eig:eigenvectors") : go("split:much"));
+  demo ? blue([k, -k], go("eig:are")) : blue([2 + k, 1 - k], go("split:plus") * (k > 0.015 ? 1 : 0), [2, 1]);
   sum([2 + k, 1 - k], demo ? 0 : show("split:start", "settle-0.2")); set(dot, { cx: W.X(2 + k), cy: W.Y(1 - k), o: demo ? 0 : go("split:start") });
   $("yn").textContent = Math.round(n); $("pw").textContent = fix(0.7 ** Math.round(n), n > 3.5 ? 3 : 2);
   set(F.g, { o: show("formula", "cancel-0.3") });
