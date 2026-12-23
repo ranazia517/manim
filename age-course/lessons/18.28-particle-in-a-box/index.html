@@ -1,1 +1,54 @@
-<div id="root" data-duration="1"></div><audio data-duration="1">
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.28 Particle in a box</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 18; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="266.98" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="265.58" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6, "stroke-linejoin": "round" }, PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v)), R = (i) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, ph = (z) => Math.exp(-z * z / 2), mixv = (a, b, k) => a + (b - a) * k, sm = (k) => k * k * (3 - 2 * k), N = { grid: false, bg: "#10131c" }, W = "#fffdf6", since = (ref) => Math.max(0, t0 - at(ref));
+let t0 = 0;
+const rgb = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), p = h(a), q = h(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * cl(k, 0, 1))).join(",")})`; };
+const heat = (k) => (k < 0.33 ? rgb("#2f5fa8", "#6db59a", k * 3) : k < 0.66 ? rgb("#6db59a", "#f0c25a", k * 3 - 1) : rgb("#f0c25a", "#d8432a", k * 3 - 2));
+const path = (q) => q.map((v, i) => `${i ? "L" : "M"}${v[0].toFixed(1)} ${v[1].toFixed(1)}`).join("");
+const eye = (az, el, cx, cy, s) => (x, y, z = 0) => { const a = x * Math.cos(az) - y * Math.sin(az), b = x * Math.sin(az) + y * Math.cos(az); return [cx + s * a, cy + s * b * Math.sin(el) - s * z * Math.cos(el), b]; };
+// a surface over the square [-r, r] squared, as coloured tiles, the far ones first
+const mesh = (p, n, o = {}) => { const g = G(p), q = Array.from({ length: n * n }, () => shape("", "#fff", g, { stroke: "#1d2433", "stroke-width": 1.5, "stroke-linejoin": "round", ...o })); g.go = (f, e, r, lo, hi, k = 1, keep = () => true) => { op(g, k > 0 ? 1 : 0); if (k <= 0) return g; const L = [], h = 2 * r / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -r + i * h, y = -r + j * h; if (keep(x + h / 2, y + h / 2)) L.push([x, y, e(x + h / 2, y + h / 2)[2]]); } L.sort((a, b) => a[2] - b[2]); q.forEach((s, i) => { const c = L[i]; if (!c) return set(s, { d: "" }); const [x, y] = c, m = f(x + h / 2, y + h / 2); set(s, { d: path([[x, y], [x + h, y], [x + h, y + h], [x, y + h]].map(([u, v]) => e(u, v, f(u, v) * k))) + "Z", fill: heat((m - lo) / (hi - lo)) }); }); return g; }; return g; };
+const arrow = (p, c, w = 9) => { const l = ln("", c, w, p), h = shape("", c, p); return { go(x, y, X, Y, k = 1) { const L = Math.hypot(X - x, Y - y); if (k < 0.01 || L < 2) { op(l, 0); op(h, 0); return this; } op(l, 1); op(h, 1); const a = Math.atan2(Y - y, X - x), s = Math.min(w * 3.2, L * 0.6), ex = x + (X - x) * k, ey = y + (Y - y) * k; set(l, { d: `M${x} ${y}L${ex - s * 0.8 * Math.cos(a)} ${ey - s * 0.8 * Math.sin(a)}` }); set(h, { d: `M${ex} ${ey}L${ex - s * Math.cos(a - 0.45)} ${ey - s * Math.sin(a - 0.45)}L${ex - s * Math.cos(a + 0.45)} ${ey - s * Math.sin(a + 0.45)}Z` }); return this; }, op(k) { op(l, k); op(h, k); } }; };
+
+const wbox = (p, x0, x1, y0, y1) => { box(x0 - 40, y0, 40, y1 - y0, "#8d97a3", p, 0, O); box(x1, y0, 40, y1 - y0, "#8d97a3", p, 0, O); ln(`M${x0} ${y1}H${x1}`, C.ink, 7, p); };
+const A = P.paper(); wbox(A, 200, 1080, 130, 920); const w3 = [1, 2, 3].map((n) => { const e = P.fn(A, [C.red, C.blue, C.leaf][n - 1], 10); e.n = n; return e; }), bf = P.fn(A, "#b9c2cc", 8), wA = P.lines(A, [[1540, 240, 76, C.ink, "steps, no ramp", "ask:steps"], [1540, 400, 76, C.ink, "ψ = 0 at both walls", "box:zero"], [1540, 580, 76, C.red, "1 half wave", "str:one"], [1540, 680, 76, C.blue, "2", "str:two"], [1540, 780, 76, C.leaf, "3", "str:three"], [1540, 910, 68, C.ink, "nothing in between", "str:nothing"]]);
+const B = P.paper(), wB = P.lines(B, [[960, 180, 100, C.ink, "ψ″ = −k² ψ", "equ:minus"], [960, 330, 100, C.blue, "ψ = sin (k x)", "equ:sine"], [960, 480, 100, C.red, "k L = n π", "wal:pi"], [960, 640, 72, C.ink, "p = ħ k,     E = p² ÷ 2m", "ene:over"], [960, 840, 130, C.leaf, "E = n² h² ÷ (8 m L²)", "ene:n"]]);
+const D = P.paper(); wbox(D, 200, 1080, 60, 960); const Z = 50, lv = [1, 2, 3, 4].map((n) => { const y = 960 - Z * n * n, l = ln(`M200 ${y}H1080`, "#8d97a3", 5, D), c = P.fn(D, [C.red, C.blue, C.leaf, "#a9781a"][n - 1], 9), s = say(110, y + 18, String(n * n), 60, C.ink, D); c.n = n; c.y = y; return [l, c, s]; }), wD = P.lines(D, [[1540, 230, 84, C.ink, "1, 4, 9, 16", "lad:sixteen"], [1540, 390, 72, C.red, "never 0:", "low:zero"], [1540, 490, 72, C.red, "zero-point energy", "low:zero-point"], [1540, 660, 72, C.blue, "n = 2: never in the middle", "pro:never"], [1540, 780, 72, C.ink, "a wave: both halves", "nod:halves"]].map((q) => (q[4].length > 21 ? [...q.slice(0, 2), 62, ...q.slice(3)] : q)));
+const E = P.paper(N), bx = [0, 1].map(() => { const g = G(E), a = ln("", "#c2c9d1", 14, g), l1 = ln("", "#f0a58f", 6, g), l2 = ln("", "#8fd0ef", 6, g), e = dot(0, 0, 17, "#ffd98a", g), ph = ln("", "#fff", 8, g); return { g, a, l1, l2, e, ph }; }), gw = [dot(340, 850, 70, "#4b8fff", E), dot(920, 850, 70, "#ff5a3c", E)], wE = P.lines(E, [[1540, 200, 72, W, "large n: like a ball", "hig:ball"], [1540, 340, 72, "#ffd98a", "a step down: a photon", "col:photon"], [1540, 480, 72, "#8fd0ef", "small box: blue", "siz:blue"], [1540, 580, 72, "#f0a58f", "larger box: red", "siz:red"], [1540, 730, 72, W, "quantum dots, 2023", "dot:quantum"], [1540, 840, 72, "#f0922a", "carrots", "mol:carrots"], [1540, 960, 64, W, "the curve is no path", "trap:path"]]);
+const Y = P.ask(), wY = P.lines(Y, [[960, 370, 120, C.ink, "n = 1:  1 eV", "you:one"], [960, 570, 110, C.red, "3²", "yes:squared"], [960, 810, 140, C.leaf, "9 eV", "yes:nine"]]), st = stars(18);
+film("A particle in a box", (t) => { t0 = t;
+  const s = scenes([[A], [B, "equ-0.2"], [D, "lad-0.2"], [E, "hig-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { w3.forEach((e, i) => { const r = ["str:one", "str:two", "str:three"][i], k = go(r, 0.7), y = 330 + i * 215; e.go((x) => y - 80 * Math.sin((e.n * PI * (x - 200)) / 880) * Math.cos(3 * t), 200, 1080, k); }); const n = 1.5 + 0.3 * Math.sin(t), kb = t > at("str:nothing") ? 0 : 0; bf.go((x) => 500, 200, 1080, kb); wA.go(); }
+  if (s === 1) wB.go();
+  if (s === 2) { lv.forEach(([l, c, z], i) => { const k = go("lad", 0.5, i * 0.45), sq = t > at("pro") - 0.1; op(l, k); op(z, k); c.go((x) => { const v = Math.sin((c.n * PI * (x - 200)) / 880); return c.y - (sq ? 44 * (i === 0 ? 0.95 : 1.6) * v * v : 40 * v * Math.cos((1 + i * 0.7) * 1.5 * t)); }, 200, 1080, k); }); wD.go(); }
+  if (s === 3) { const L = [mixv(500, 230, sm(go("siz:smaller", 1))), 500], cx = [340, 920]; bx.forEach((b, i) => { const l = L[i], x0 = cx[i] - l / 2, x1 = cx[i] + l / 2, z = 42 * (500 / l) ** 1.35, y1 = 700 - z, y2 = 700 - 4 * z * 0.98; set(b.a, { d: `M${x0} 130V700H${x1}V130` }); set(b.l1, { d: `M${x0} ${y1}H${x1}` }); set(b.l2, { d: `M${x0} ${y2}H${x1}` }); const u = (since("col") % 3) / 3, d = sm(cl(u * 4, 0, 1)); set(b.e, { cx: cx[i], cy: mixv(y2, y1, t < at("col") ? 0 : d) }); const q = [], f = i ? 15 : L[0] < 400 ? 8 : 15; for (let j = 0; j <= 60; j++) q.push([cx[i] + 40 + j * 2.4 + 0, (y1 + y2) / 2 - 170 * Math.max(0, u - 0.25) + 18 * Math.sin(j / (f / 4)) * Math.sin((PI * j) / 60)]); set(b.ph, { d: path(q), stroke: i ? "#ff5a3c" : L[0] < 400 ? "#4b8fff" : "#ff5a3c" }); op(b.ph, t > at("col") && u > 0.25 ? 1 - u : 0); }); gw.forEach((e, i) => { op(e, go(i ? "siz:red" : "siz:blue", 0.5)); }); wE.go(); }
+  if (s === 4) { Y.go(); wY.go(); }
+  st.burst(s === 1 ? "ene:n" : "yes:nine", 960, s === 1 ? 810 : 780, 360);
+});
+}
+</script>
+</body>
+</html>

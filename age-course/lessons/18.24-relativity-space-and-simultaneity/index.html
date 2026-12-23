@@ -1,1 +1,55 @@
-<div id="root" data-duration="1"></div><audio data-duration="1">
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.24 Relativity: space and simultaneity</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 18; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="278.43" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="277.03" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6, "stroke-linejoin": "round" }, PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v)), R = (i) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, ph = (z) => Math.exp(-z * z / 2), mixv = (a, b, k) => a + (b - a) * k, sm = (k) => k * k * (3 - 2 * k), N = { grid: false, bg: "#10131c" }, W = "#fffdf6", since = (ref) => Math.max(0, t0 - at(ref));
+let t0 = 0;
+const rgb = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), p = h(a), q = h(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * cl(k, 0, 1))).join(",")})`; };
+const heat = (k) => (k < 0.33 ? rgb("#2f5fa8", "#6db59a", k * 3) : k < 0.66 ? rgb("#6db59a", "#f0c25a", k * 3 - 1) : rgb("#f0c25a", "#d8432a", k * 3 - 2));
+const path = (q) => q.map((v, i) => `${i ? "L" : "M"}${v[0].toFixed(1)} ${v[1].toFixed(1)}`).join("");
+const eye = (az, el, cx, cy, s) => (x, y, z = 0) => { const a = x * Math.cos(az) - y * Math.sin(az), b = x * Math.sin(az) + y * Math.cos(az); return [cx + s * a, cy + s * b * Math.sin(el) - s * z * Math.cos(el), b]; };
+// a surface over the square [-r, r] squared, as coloured tiles, the far ones first
+const mesh = (p, n, o = {}) => { const g = G(p), q = Array.from({ length: n * n }, () => shape("", "#fff", g, { stroke: "#1d2433", "stroke-width": 1.5, "stroke-linejoin": "round", ...o })); g.go = (f, e, r, lo, hi, k = 1, keep = () => true) => { op(g, k > 0 ? 1 : 0); if (k <= 0) return g; const L = [], h = 2 * r / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -r + i * h, y = -r + j * h; if (keep(x + h / 2, y + h / 2)) L.push([x, y, e(x + h / 2, y + h / 2)[2]]); } L.sort((a, b) => a[2] - b[2]); q.forEach((s, i) => { const c = L[i]; if (!c) return set(s, { d: "" }); const [x, y] = c, m = f(x + h / 2, y + h / 2); set(s, { d: path([[x, y], [x + h, y], [x + h, y + h], [x, y + h]].map(([u, v]) => e(u, v, f(u, v) * k))) + "Z", fill: heat((m - lo) / (hi - lo)) }); }); return g; }; return g; };
+const arrow = (p, c, w = 9) => { const l = ln("", c, w, p), h = shape("", c, p); return { go(x, y, X, Y, k = 1) { const L = Math.hypot(X - x, Y - y); if (k < 0.01 || L < 2) { op(l, 0); op(h, 0); return this; } op(l, 1); op(h, 1); const a = Math.atan2(Y - y, X - x), s = Math.min(w * 3.2, L * 0.6), ex = x + (X - x) * k, ey = y + (Y - y) * k; set(l, { d: `M${x} ${y}L${ex - s * 0.8 * Math.cos(a)} ${ey - s * 0.8 * Math.sin(a)}` }); set(h, { d: `M${ex} ${ey}L${ex - s * Math.cos(a - 0.45)} ${ey - s * Math.sin(a - 0.45)}L${ex - s * Math.cos(a + 0.45)} ${ey - s * Math.sin(a + 0.45)}Z` }); return this; }, op(k) { op(l, k); op(h, k); } }; };
+
+const barn = (p) => { const g = G(p), roof = shape("", "#a8472f", g, O), wall = box(0, 0, 10, 10, "#e8d3a4", g, 0, O), dl = box(0, 0, 14, 200, C.ink, g, 3), dr = box(0, 0, 14, 200, C.ink, g, 3); g.go = (cx, y, w, l, r) => { set(roof, { d: `M${cx - w / 2 - 30} ${y - 200}L${cx} ${y - 330}L${cx + w / 2 + 30} ${y - 200}Z` }); set(wall, { x: cx - w / 2, y: y - 200, width: w, height: 200 }); set(dl, { x: cx - w / 2 - 7, y: y - 200 * l, height: 200 * l }); set(dr, { x: cx + w / 2 - 7, y: y - 200 * r, height: 200 * r }); }; return g; };
+const lad = (p) => { const g = G(p), e = ln("", "#8a5a2b", 9, g); g.go = (cx, y, w) => { let d = `M${cx - w / 2} ${y - 24}H${cx + w / 2}M${cx - w / 2} ${y + 24}H${cx + w / 2}`; for (let i = 0; i <= 10; i++) { const x = cx - w / 2 + (w * i) / 10; d += `M${x} ${y - 24}V${y + 24}`; } set(e, { d }); }; return g; };
+const Z = 66, A = P.paper(), ba = barn(A), la = lad(A), wA = P.lines(A, [[1540, 260, 80, "#8a5a2b", "ladder: 10 m", "ask:ten"], [1540, 380, 80, C.red, "barn: 8 m", "ask:eight"], [1540, 600, 76, C.ink, "both doors shut?", "ask:shut"], [1540, 820, 72, C.blue, "“at the same time”?", "fla:time"]]); ln("M0 722H1240", C.ink, 7, A);
+const B = P.paper(), cr = [0, 1].map((i) => { const g = G(B); box(-420, -130, 840, 230, "#cfe0f0", g, 24, O); const a = dot(0, 0, 0, "none", g); const lamp = dot(0, -90, 17, C.gold, g, O), L = dot(0, 0, 17, C.red, g), Rr = dot(0, 0, 17, C.red, g), fl = dot(-405, 0, 34, C.gold, g), fr = dot(405, 0, 34, C.gold, g); return { g, L, Rr, fl, fr }; }), lab = [say(620, 150, "seen from inside", 64, C.blue, B), say(620, 590, "seen from the platform", 64, C.red, B)], wc = box(1240, 0, 680, 1080, "#f4ede0", B, 0), wB = P.lines(B, [[1575, 260, 72, C.blue, "both ends at once", "tra:same"], [1575, 520, 72, C.red, "first the back", "pla:back#2"], [1575, 720, 76, C.ink, "no common now", "sim:now"], [1575, 880, 68, C.leaf, "nobody is wrong", "sim:wrong"]]);
+const D = P.paper(), bd = barn(D), ld = lad(D), gd = ln("M0 722H1240", C.ink, 7, D), wc2 = box(1240, 0, 680, 1080, "#f4ede0", D, 0), wD = P.lines(D, [[1575, 200, 72, C.ink, "both ends at once!", "len:ends"], [1575, 340, 90, C.red, "L = L₀ ÷ γ", "con:gamma"], [1575, 500, 68, C.leaf, "farmer: ladder 8 m", "far:eight"], [1575, 590, 68, C.leaf, "it fits!", "far:fits"], [1575, 730, 68, C.blue, "runner: barn 6.4 m", "run:six"], [1575, 850, 68, C.blue, "doors: one after another", "who:doors"], [1575, 960, 72, C.red, "both are right", "who:both"]].map((q) => (q[4].length > 21 ? [...q.slice(0, 2), 62, ...q.slice(3)] : q)));
+const E = P.paper(), ax = ln("M200 900H1160M200 900V110", C.ink, 7, E), lt = ln("M200 900L980 120", C.gold, 9, E), tx = ln("", C.red, 8, E), nl = [0, 1, 2, 3].map(() => ln("", "#eba898", 5, E, { "stroke-dasharray": "14 12" })), hy = ln("", C.blue, 7, E), ev = dot(0, 0, 20, C.blue, E, O); say(1120, 980, "x", 72, C.ink, E); say(130, 180, "c t", 72, C.ink, E); say(1040, 160, "light", 60, "#a9781a", E); const wE = P.lines(E, [[1540, 210, 72, C.red, "in motion: tilted axes", "dia:tilted"], [1540, 380, 84, C.blue, "(c t)² − x²", "int:squared"], [1540, 490, 72, C.ink, "the same for all", "int:same"], [1540, 660, 84, C.leaf, "spacetime", "geo:spacetime"], [1540, 830, 72, C.ink, "the cause comes first", "cau:first"], [1540, 960, 64, C.red, "nothing is squeezed", "trap:squeezed"]]);
+const Y = P.ask(), yr = [box(460, 330, 1000, 70, "#cfe0f0", Y, 34, O), box(710, 560, 500, 70, "#f2b7a5", Y, 34, O)], wY = P.lines(Y, [[960, 500, 84, C.blue, "at rest: 100 m,  γ = 2", "you:hundred"], [960, 780, 130, C.leaf, "50 m", "yes:fifty"]]), st = stars(18);
+film("Relativity: space", (t) => { t0 = t;
+  const s = scenes([[A], [B, "tra-0.2"], [D, "len-0.2"], [E, "dia-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const x = mixv(330, 640, sm(cl((t - at("ask:barn")) / 3, 0, 1))); ba.go(780, 720, 8 * Z, 0, 0); la.go(t < at("ask:barn") ? 380 : mixv(380, 780, sm(go("ask:barn", 2.5))), 610, 10 * Z); wA.go(); }
+  if (s === 1) { const run1 = (c, t1, v, y) => { const T = Math.max(0, t1) , cc = 210, x = 520 + v * T, g = c.g; put(g, x, y); const lx = -cc * T - v * T, rx = cc * T - v * T, hl = lx < -400, hr = rx > 400; set(c.L, { cx: Math.max(lx, -400), cy: 0 }); set(c.Rr, { cx: Math.min(rx, 400), cy: 0 }); op(c.L, T > 0 && !hl ? 1 : 0); op(c.Rr, T > 0 && !hr ? 1 : 0); op(c.fl, hl ? 1 : 0); op(c.fr, hr ? 1 : 0); }, p = 6.2, tA = since("tra:flashes") % p, tB = since("pla:light") % p; run1(cr[0], t > at("tra:flashes") ? tA : 0, 0, 320); run1(cr[1], t > at("pla:light") ? tB : 0, 75, 770); op(cr[1].g, go("pla", 0.4)); op(lab[1], go("pla", 0.4)); wB.go(); }
+  if (s === 2) { let L = 10 * Z, Bw = 8 * Z, x = -400, bx = 640, l = 0, r = 0; if (t < at("con")) { L = 10 * Z; x = 640; bx = -900; } else if (t < at("far")) { L = mixv(10, 8, sm(go("con:shorter", 1))) * Z; x = 640; bx = -900; } else if (t < at("run") - 0.2) { L = 8 * Z; const T = since("far:sixty") % 7; x = -300 + 235 * T; const k = Math.abs(x - 640); l = r = k < 60 ? 1 - k / 60 : 0; } else { Bw = 6.4 * Z; L = 10 * Z; const T = since("run") % 7; x = 640; bx = 1700 - 305 * T; const fr = bx + Bw / 2 - (x + L / 2), bk = bx - Bw / 2 - (x - L / 2); r = Math.max(0, 1 - Math.abs(fr - 50) / 55); l = Math.max(0, 1 - Math.abs(bk + 50) / 55); } bd.go(bx, 720, Bw, l, r); ld.go(x, 610, L); wD.go(); }
+  if (s === 3) { const b = 0.42 * go("dia:tilted", 1.2), z = 800; op(lt, go("dia:light", 0.5)); set(tx, { d: `M200 900L${200 + z * b * 0.95} ${900 - z * 0.95}M200 900L${200 + z * 0.95} ${900 - z * b * 0.95}` }); op(tx, go("dia:tilted", 0.4)); nl.forEach((e, i) => { const h = 180 + i * 180; set(e, { d: `M200 ${900 - h}L1000 ${900 - h - 800 * b}` }); op(e, go("dia:now", 0.5)); }); const q = [], S2 = 330; for (let i = 0; i <= 50; i++) { const w = i * 0.03; q.push([200 + S2 * Math.sinh(w), 900 - S2 * Math.cosh(w)]); } set(hy, { d: path(q) }); const k = go("int", 0.5), w = 0.75 + 0.7 * Math.sin(since("int") * 0.8); op(hy, k); op(ev, k); set(ev, { cx: 200 + S2 * Math.sinh(w), cy: 900 - S2 * Math.cosh(w) }); wE.go(); }
+  if (s === 4) { Y.go(); op(yr[0], go("you:hundred", 0.4)); op(yr[1], go("yes", 0.4)); wY.go(); }
+  st.burst(s === 2 ? "far:fits" : s === 3 ? "geo:spacetime" : "yes:fifty", s < 4 ? 1550 : 960, s === 2 ? 570 : s === 3 ? 640 : 750, 320);
+});
+}
+</script>
+</body>
+</html>
