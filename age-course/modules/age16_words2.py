@@ -279,7 +279,7 @@ script("16.42-correlation-and-regression", "Correlation and regression", "The Li
   ("cau", "Now the most important thing. In towns with more storks, more babies are born. That is true! But storks do not bring them. Villages have more storks, and larger families.", 2.8),
   ("trap", "r of nought does not mean that there is no pattern. A perfect circle, or a parabola, can have r of nought. It only looks for straight lines.", 2.7),
   ("you", "Now you. The more it is used, the thinner the tread of a tyre. Is r near plus one, near nought, or near minus one?", 5), ("yes", "One goes up, the other goes down. Near minus one.", 2.4), ("end", "The line tells you what goes together. Not why.", 1)],
- [("squ:best", "ding"), ("pre:seven", "tick"), ("trap", "oops", .3), ("yes:minus", "ding")], ["correlation", "regression", "least squares", "statistics"])
+ [("squ:best", "ding"), ("pre:seventy-seven", "tick"), ("trap", "oops", .3), ("yes:minus", "ding")], ["correlation", "regression", "least squares", "statistics"])
 
 script("16.43-discrete-random-variables", "Discrete random variables", "What a Game Pays in the Long Run | Age 16 Math",
  "Somebody offers you a game with dice. Should you play? One number tells you before the first throw: the expected value.",
