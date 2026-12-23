@@ -75,6 +75,10 @@ def word_times(text, audio, rate):
 def youtube(script, cues, total):
     """Write out the video's title, description and tags."""
     info = script["youtube"]
+    hashtags, extra = COURSE.get("hashtags"), COURSE.get("tags")
+    if "ages" in COURSE:  # a course by age: lesson 12.2 is for age 12
+        age = int(script["title"].split(".")[0])
+        hashtags, extra = next((h, [t.format(age=age) for t in ts]) for top, h, ts in COURSE["ages"] if age <= top)
     marks = [(0 if i == 0 else cues[line["id"]][0], line["chapter"])
              for i, line in enumerate(script["lines"]) if "chapter" in line]
     chapters = []
@@ -89,10 +93,10 @@ def youtube(script, cues, total):
         f"Next lesson: {info['next']}",
         COURSE["about"],
         COURSE.get("made", "Animated with HyperFrames. The narration is a computer-generated voice."),
-        COURSE["hashtags"],
+        hashtags,
     ]
     description = "\n\n".join(parts)
-    tags = info.get("tags", []) + COURSE["tags"]
+    tags = info.get("tags", []) + [t for t in extra if t not in info.get("tags", [])]
     assert len(info["title"]) <= 100 and len(description) <= 5000 and len(",".join(tags)) <= 450
     assert "<" not in description and ">" not in description  # YouTube refuses these.
     return {"title": info["title"], "description": description, "tags": tags,
