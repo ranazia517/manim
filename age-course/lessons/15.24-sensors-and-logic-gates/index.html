@@ -1,1 +1,48 @@
-<div id="root" data-duration="1"></div><audio data-duration="1">
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>15.24 Sensors and logic gates</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 15; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="207.74" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="206.34" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 10 }, SH = { AND: "M-90 -80H0A80 80 0 0 1 0 80H-90Z", OR: "M-96 -80H-30Q60 -76 96 0Q60 76 -30 80H-96Q-50 0 -96 -80Z", NOT: "M-80 -76L66 0L-80 76Z" };
+// A gate with its wires; go(a, b, k) lights the wires that carry a one.
+const gate = (p, kind, x, y, s = 1) => { const g = put(G(p), x, y, s), one = kind === "NOT", w = [ln(one ? "M-260 0H-80" : "M-260 -40H-80", C.grey, 14, g), ln(one ? "" : "M-260 40H-80", C.grey, 14, g), ln("M90 0H260", C.grey, 14, g)], b = shape(SH[kind], C.white, g, O); if (one) dot(84, 0, 18, C.white, g, O); say(-14, 20, kind, one ? 44 : 54, C.ink, g); const f = kind === "AND" ? (a, c) => a && c : kind === "OR" ? (a, c) => a || c : (a) => !a, n = [P.word(g, 0, 0, 80), P.word(g, 0, 0, 80), P.word(g, 0, 0, 96)]; g.go = (a, c, k = 1, num = true) => { const o = f(a, c) ? 1 : 0; [a, c, o].forEach((v, i) => set(w[i], { stroke: v ? C.red : C.grey })); set(b, { fill: o ? "#ffe9a0" : C.white }); if (num) { n[0].show(a ? 1 : 0, 1, a ? C.red : C.ink, -310, one ? 0 : -44); n[1].show(one ? "" : c ? 1 : 0, 1, c ? C.red : C.ink, -310, 48); n[2].show(o, 1, o ? C.red : C.ink, 320, 0); } op(g, k); return o; }; return g; };
+const A = P.paper({ grid: false, bg: "#2a3048" }), lA = put(P.bulb(A), 960, 700, 1.7), wA = P.lines(A, [[960, 160, 96, C.white, "dark?  and someone there?", "ask:dark"], [960, 930, 96, "#ffe9a0", "then: on", "ask:there"]]);
+const B = P.paper(); ln("M560 170V920M560 545H900", "#c9763f", 14, B); say(560, 130, "5 V", 80, C.red, B); say(560, 1000, "0 V", 80, C.ink, B); const r1 = P.part(B, 560, 350, "R", "", 90), r2 = P.part(B, 560, 740, "L", "", 90), dkr = box(0, 0, 1920, 1080, "#1a2140", B, 0, { opacity: 0 }), rB = P.rects(B, 2), wB = P.lines(B, [[240, 350, 76, C.ink, "9,000 Ω", "dar:nine"], [240, 740, 76, C.ink, "1,000 Ω", "dar:thousand", "dar:night"], [240, 740, 76, C.red, "91,000 Ω", "dar:ninety-one"], [1500, 200, 84, C.ink, "light: small resistance", "sen:small", "div"], [1500, 330, 84, C.ink, "dark: very large", "sen:large", "div"], [1500, 200, 84, C.ink, "bigger resistance,", "div:bigger", "dar"], [1500, 310, 84, C.ink, "bigger share", "div:share", "dar"], [1500, 200, 84, C.ink, "day: 0.5 V, low", "dar:half", "bit"], [1500, 330, 84, C.red, "night: 4.5 V, high", "dar:four", "bit"], [1500, 240, 96, C.ink, "low = 0", "bit:low"], [1500, 380, 96, C.red, "high = 1", "bit:high"]]);
+const D = P.paper(), gn = gate(D, "NOT", 420, 220, 0.95), ga = gate(D, "AND", 420, 520, 0.95), go2 = gate(D, "OR", 420, 830, 0.95), CS = [[0, 0], [0, 1], [1, 0], [1, 1]], hdr = P.lines(D, [[1080, 150, 80, C.ink, "A   B", "tab:table"], [1390, 150, 80, C.ink, "AND", "tab:table"], [1690, 150, 80, C.ink, "OR", "tab:table"], ...CS.flatMap(([a, b], i) => { const r = ["tab:nought", "tab:nought#3", "tab:one", "tab:one#3"][i]; return [[1080, 320 + i * 160, 96, C.ink, a + "   " + b, r], [1390, 320 + i * 160, 96, a && b ? C.red : C.ink, a & b, r], [1690, 320 + i * 160, 96, a || b ? C.red : C.ink, a | b, r]]; })]);
+const E = P.paper(), e1 = gate(E, "AND", 720, 400, 1), e2 = gate(E, "OR", 1230, 440, 1), sw = ln("M390 760H970V480", C.grey, 14, E), lE = put(P.bulb(E), 1650, 500, 1.2), nE = P.lines(E, [[250, 355, 80, C.ink, "dark", "bui:dark"], [250, 455, 80, C.ink, "moving", "bui:moving"], [250, 760, 80, C.ink, "switch", "bui:switch"], [960, 130, 96, C.ink, "day, a person: off", "run:day", "run:night"], [960, 130, 96, C.ink, "night, nobody: off", "run:night", "run:night#2"], [960, 130, 96, C.red, "night, a person: on!", "run:night#2", "the"], [960, 960, 84, C.leaf, "thermistor: fire alarm, fan", "the:thermistor"], [960, 960, 84, C.blue, "", "mil"]]);
+const F = P.paper(), wF = P.lines(F, [[960, 220, 90, C.ink, "tea or coffee?", "trap:tea"], [960, 370, 90, C.red, "OR also says 1 to both", "trap:both"]]), gF = gate(F, "OR", 960, 680, 1.5);
+const Y = P.ask(), y1 = gate(Y, "AND", 680, 560, 1), y2 = gate(Y, "NOT", 1200, 560, 1), wY = P.lines(Y, [[370, 518, 90, C.red, "1", "you:one"], [370, 610, 90, C.red, "1", "you:one"], [1530, 560, 150, C.leaf, "0", "yes:nought"], [960, 850, 90, C.ink, "1 and 1: 1,  turned round: 0", "yes:turns"]]), st = stars(18);
+film("Sensors and logic gates", (t) => {
+  const s = scenes([[A], [B, "sen-0.2"], [D, "not-0.2"], [E, "bui-0.2"], [F, "trap-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { lA.go(go("ask:there", 0.3)); wA.go(); }
+  if (s === 1) { const n = go("dar:night", 0.6), h = 0.1 + 0.81 * n, k = go("div:share", 0.5), H = 700; set(dkr, { opacity: 0.22 * Math.max(n, go("sen:dark", 0.5) * (1 - go("div", 0.4))) }); rB.go([[1000, 200, 150, H * (1 - h), C.blue, "", k], [1000, 200 + H * (1 - h), 150, H * h, C.red, "", k]]); wB.go(); }
+  if (s === 2) { const q = Math.floor(t * 1.1) % 4, [a, b] = CS[q]; gn.go(t > at("not:nought#2") ? 0 : 1, 0, 1); ga.go(a, b, go("and", 0.4)); go2.go(a, b, go("or", 0.4)); hdr.go(); }
+  if (s === 3) { const T = (r) => t > at(r); const dk = T("run") ? (T("run:night") ? 1 : 0) : T("bui:dark") ? 1 : 0, mv = T("run") ? (T("run:night#2") ? 1 : T("run:night") ? 0 : 1) : T("bui:moving") ? 1 : 0, w = 0, o = e1.go(dk, mv, 1, false); const k = go("bui:or", 0.4); e2.go(o, w, k, false); op(sw, go("bui:switch", 0.4)); lE.go(o && T("bui:both") ? 1 : 0); nE.go(); }
+  if (s === 4) { gF.go(1, 1); wF.go(); }
+  if (s === 5) { y1.go(1, 1, 1, false); y2.go(1, 0, 1, false); Y.go(); wY.go(); }
+  st.burst(s === 3 ? "run:on" : "yes:nought", s === 3 ? 1650 : 1530, s === 3 ? 400 : 560, 320);
+});
+}
+</script>
+</body>
+</html>
