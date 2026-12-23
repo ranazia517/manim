@@ -1,1 +1,55 @@
-<div id="root" data-duration="1"></div><audio data-duration="1">
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.34 Statistical mechanics</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 18; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="293.27" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="291.87" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6, "stroke-linejoin": "round" }, PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v)), R = (i) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, ph = (z) => Math.exp(-z * z / 2), mixv = (a, b, k) => a + (b - a) * k, sm = (k) => k * k * (3 - 2 * k), N = { grid: false, bg: "#10131c" }, W = "#fffdf6", since = (ref) => Math.max(0, t0 - at(ref));
+let t0 = 0;
+const rgb = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), p = h(a), q = h(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * cl(k, 0, 1))).join(",")})`; };
+const heat = (k) => (k < 0.33 ? rgb("#2f5fa8", "#6db59a", k * 3) : k < 0.66 ? rgb("#6db59a", "#f0c25a", k * 3 - 1) : rgb("#f0c25a", "#d8432a", k * 3 - 2));
+const path = (q) => q.map((v, i) => `${i ? "L" : "M"}${v[0].toFixed(1)} ${v[1].toFixed(1)}`).join("");
+const eye = (az, el, cx, cy, s) => (x, y, z = 0) => { const a = x * Math.cos(az) - y * Math.sin(az), b = x * Math.sin(az) + y * Math.cos(az); return [cx + s * a, cy + s * b * Math.sin(el) - s * z * Math.cos(el), b]; };
+// a surface over the square [-r, r] squared, as coloured tiles, the far ones first
+const mesh = (p, n, o = {}) => { const g = G(p), q = Array.from({ length: n * n }, () => shape("", "#fff", g, { stroke: "#1d2433", "stroke-width": 1.5, "stroke-linejoin": "round", ...o })); g.go = (f, e, r, lo, hi, k = 1, keep = () => true) => { op(g, k > 0 ? 1 : 0); if (k <= 0) return g; const L = [], h = 2 * r / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -r + i * h, y = -r + j * h; if (keep(x + h / 2, y + h / 2)) L.push([x, y, e(x + h / 2, y + h / 2)[2]]); } L.sort((a, b) => a[2] - b[2]); q.forEach((s, i) => { const c = L[i]; if (!c) return set(s, { d: "" }); const [x, y] = c, m = f(x + h / 2, y + h / 2); set(s, { d: path([[x, y], [x + h, y], [x + h, y + h], [x, y + h]].map(([u, v]) => e(u, v, f(u, v) * k))) + "Z", fill: heat((m - lo) / (hi - lo)) }); }); return g; }; return g; };
+const arrow = (p, c, w = 9) => { const l = ln("", c, w, p), h = shape("", c, p); return { go(x, y, X, Y, k = 1) { const L = Math.hypot(X - x, Y - y); if (k < 0.01 || L < 2) { op(l, 0); op(h, 0); return this; } op(l, 1); op(h, 1); const a = Math.atan2(Y - y, X - x), s = Math.min(w * 3.2, L * 0.6), ex = x + (X - x) * k, ey = y + (Y - y) * k; set(l, { d: `M${x} ${y}L${ex - s * 0.8 * Math.cos(a)} ${ey - s * 0.8 * Math.sin(a)}` }); set(h, { d: `M${ex} ${ey}L${ex - s * Math.cos(a - 0.45)} ${ey - s * Math.sin(a - 0.45)}L${ex - s * Math.cos(a + 0.45)} ${ey - s * Math.sin(a + 0.45)}Z` }); return this; }, op(k) { op(l, k); op(h, k); } }; };
+
+const coin = (p, r = 46) => { const g = G(p), a = dot(0, 0, r, C.gold, g, O), s = say(0, r * 0.32, "H", r * 1.05, C.ink, g); g.go = (h) => { set(a, { fill: h ? C.gold : "#c2c9d1" }); s.textContent = h ? "H" : "T"; }; return g; };
+const A = P.paper(), cup = G(A), stm = P.steam(cup), c4 = Array.from({ length: 24 }, () => coin(A, 42)), one = Array.from({ length: 4 }, () => coin(A, 42)), wA = P.lines(A, [[1540, 200, 76, C.ink, "all heads: 1 way", "coi:one"], [1540, 420, 76, C.red, "2 and 2: 6 ways", "coi:six"], [1540, 620, 72, C.ink, "100 coins:", "hun:hundred"], [1540, 730, 90, C.red, "10²⁹ ways", "hun:twenty-nine"]]), cu = [ln("M150 -60C260 -80 260 90 140 70", C.ink, 14, cup), shape("M-170 -120H170L130 150H-130Z", W, cup, O), oval(0, -120, 170, 26, "#b5702f", cup, O)], six = [[1, 1, 0, 0], [1, 0, 1, 0], [1, 0, 0, 1], [0, 1, 1, 0], [0, 1, 0, 1], [0, 0, 1, 1]];
+const B = P.paper(N); box(120, 180, 1040, 700, "#1a2136", B, 10, { stroke: "#c2c9d1", "stroke-width": 9 }); const at1 = Array.from({ length: 90 }, () => dot(0, 0, 13, "#8fd0ef", B)), md = ln("M640 180V880", "#565d70", 5, B, { "stroke-dasharray": "16 14" }), wB = P.lines(B, [[1540, 200, 72, W, "all on the left:", "gas:left"], [1540, 300, 80, "#f0a58f", "(½)ᴺ", "gas:power"], [1540, 480, 110, "#ffd98a", "S = k log W", "ent:s"], [1540, 600, 72, W, "Boltzmann", "ent:grave"], [1540, 760, 72, "#9fe8b8", "more messy states", "law:messy"], [1540, 880, 66, W, "log: ways ×, entropy +", "log:add"]].map((q) => (q[2] === 110 ? [q[0], q[1], 100, ...q.slice(3)] : q)));
+const D = P.paper(), bx = [[380, C.red], [900, C.blue]].map(([x, c]) => { box(x - 230, 300, 460, 420, "#fffdf6", D, 20, { stroke: c, "stroke-width": 12 }); return [x, c]; }), ba = Array.from({ length: 28 }, (_, i) => dot(0, 0, 15, "#fff", D, O)), fl = Array.from({ length: 5 }, () => dot(0, 0, 13, C.gold, D, O)), wD = P.lines(D, [[1540, 240, 72, C.ink, "energy to and fro", "tou:energy"], [1540, 420, 100, C.red, "1/T = dS/dE", "tem:slope"], [1540, 580, 72, C.blue, "cold: many new ways", "tem:cold"], [1540, 690, 72, C.red, "hot: hardly any", "tem:hot"], [1540, 860, 72, C.leaf, "so: hot to cold", "tem:heat"]].map((q) => (q[2] === 100 ? [q[0], q[1], 84, q[3], "1 / T  =  dS / dE", q[5]] : q)));
+const E = P.paper(), sky = box(110, 110, 420, 850, "#d4e8f5", E, 0, { stroke: C.ink, "stroke-width": 6 }), am = Array.from({ length: 130 }, () => dot(0, 0, 9, C.blue, E)), ex = P.fn(E, C.red, 11); ln("M660 860H1190M660 860V200", C.ink, 6, E); say(1140, 940, "E", 64, C.ink, E); say(320, 1030, "the air", 60, C.ink, E); const wE = P.lines(E, [[1540, 200, 100, C.red, "exp(−E / kT)", "bol:minus"], [1540, 310, 72, C.ink, "the Boltzmann factor", "fac:factor"], [1540, 470, 72, C.blue, "high up: thin air", "air:thinner"], [1540, 580, 72, C.ink, "+10 °C: 2 × as fast", "rea:twice"], [1540, 740, 90, C.leaf, "Z = Σ exp(−E / kT)", "par:z"], [1540, 860, 68, C.ink, "1 bit costs heat", "inf:bit"], [1540, 970, 64, C.red, "tidy here, messy there", "trap:somewhere"]].map((q) => (q[2] === 90 ? [q[0], q[1], 68, ...q.slice(3)] : q[2] === 100 ? [q[0], q[1], 92, ...q.slice(3)] : q)));
+const Y = P.ask(), y8 = Array.from({ length: 24 }, () => coin(Y, 38)), yb = Array.from({ length: 8 }, () => box(0, 0, 270, 110, "none", Y, 20, { stroke: C.leaf, "stroke-width": 8 })), wY = P.lines(Y, [[960, 250, 90, C.ink, "3 coins", "you:three"], [960, 960, 110, C.leaf, "8,  and 3 with one head", "yes:eight"]]), st = stars(18);
+film("Entropy", (t) => { t0 = t;
+  const s = scenes([[A], [B, "gas-0.2"], [D, "tou-0.2"], [E, "bol-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { put(cup, 620, 560, t < at("coi") - 0.2 ? 1.5 : 0.001); put(stm, 0, -150, 1.2); stm.go(t, Math.max(0, 1 - 0.12 * t)); one.forEach((c, i) => { c.go(1); put(c, 400 + i * 110, 200, 1); op(c, go("coi:four", 0.4, i * 0.1)); }); c4.forEach((c, i) => { const r = Math.floor(i / 4), j = i % 4; c.go(six[r][j]); put(c, 180 + (r % 2) * 520 + j * 105, 440 + Math.floor(r / 2) * 180, 1); op(c, go("coi:two", 0.4, r * 0.25)); }); wA.go(); }
+  if (s === 1) { const spr = sm(go("gas:possible", 0.1)) , k = sm(cl(since("law") / 6, 0, 1)); at1.forEach((e, i) => { const w = mixv(490, 1000, t < at("law") ? (t < at("gas:left") ? 1 : 1 - sm(go("gas:left", 1.2))) : k), z = (v) => { const q = ((v % 2) + 2) % 2; return q < 1 ? q : 2 - q; }; set(e, { cx: 140 + w * z(R(i) * 2 + t * (0.12 + 0.16 * R(i + 50))), cy: 200 + 660 * z(R(i + 99) * 2 + t * (0.13 + 0.16 * R(i + 150))) }); }); wB.go(); }
+  if (s === 2) { const q = sm(cl(since("tem:heat") / 5, 0, 1)), sp = [mixv(2.2, 1.3, q), mixv(0.4, 1.3, q)]; ba.forEach((e, i) => { const b = i % 2, x = bx[b][0]; set(e, { fill: b ? mix2(q, 1) : mix2(q, 0), cx: x - 190 + 380 * (0.5 + 0.5 * Math.sin(6 * R(i) + (b ? 0.4 : 2.2) * t * (0.6 + R(i + 9)))), cy: 340 + 340 * (0.5 + 0.5 * Math.sin(6 * R(i + 30) + (b ? 0.5 : 2.4) * t * (0.6 + R(i + 19)))) }); }); fl.forEach((e, i) => { const u = (t * 0.6 + i / 5) % 1; set(e, { cx: 560 + 160 * u, cy: 510 + 30 * Math.sin(i * 3) }); op(e, t > at("tou") ? 1 : 0); }); wD.go(); }
+  if (s === 3) { am.forEach((e, i) => { const h = -Math.log(1 - R(i) * 0.97) * 230; set(e, { cx: 125 + 390 * (0.5 + 0.5 * Math.sin(6 * R(i + 9) + t * (0.4 + R(i + 5)))), cy: 945 - Math.min(820, h * (1 + 0.05 * Math.sin(t * 2 + i))) }); op(e, go("bol", 0.5)); }); ex.go((x) => 860 - 620 * Math.exp(-(x - 660) / 150), 660, 1190, go("bol:falls", 1.5)); wE.go(); }
+  if (s === 4) { Y.go(); y8.forEach((c, i) => { const r = Math.floor(i / 3), j = i % 3; c.go((r >> j) & 1 ? 1 : 0); put(c, 510 + (r % 4) * 300 - 86 + j * 86, 470 + Math.floor(r / 4) * 220, 1); op(c, go("yes", 0.4)); }); yb.forEach((e, r) => { set(e, { x: 510 + (r % 4) * 300 - 135, y: 415 + Math.floor(r / 4) * 220 }); op(e, [1, 2, 4].includes(r) ? go("yes:three", 0.5) : 0); }); wY.go(); }
+  st.burst(s === 1 ? "ent:entropy" : "yes:eight", s === 1 ? 1540 : 960, s === 1 ? 460 : 930, 340);
+});
+function mix2(q, b) { const a = b ? [70, 130, 200] : [216, 67, 42], m = [165, 95, 125]; return `rgb(${a.map((v, i) => Math.round(v + (m[i] - v) * q)).join(",")})`; }
+}
+</script>
+</body>
+</html>
