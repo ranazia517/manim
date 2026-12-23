@@ -214,7 +214,7 @@ script("15.15-electrical-power-and-mains-safety", "Electrical power and mains sa
   ("dou", "Devices with a plastic case need no earth. Look for this sign. A square in a square. Double insulated.", 2.3), ("cos", "And what does it cost? Energy is power times time. The kettle runs a quarter of an hour a day. Two point three kilowatts, times a quarter. About nought point six kilowatt hours.", 3),
   ("trap", "Never put in a bigger fuse because the old one keeps melting. The fuse is not the fault. It is the witness.", 2.5),
   ("you", "Now you. An iron has one thousand one hundred and fifty watts, at two hundred and thirty volts. Three, five or thirteen amperes. Which fuse?", 5.6), ("yes", "The current is five amperes. A fuse of five would be at its limit. So take thirteen.", 2.5), ("end", "Water and mains never mix. The rest is done by three quiet guards.", 1)],
- [("pow:watts", "ding", .4), ("fus:melts", "clunk", .5), ("bre:switches", "clunk", .5), ("trap", "oops", .3), ("yes:thirteen", "ding")], ["electrical power", "fuse", "earth wire", "mains electricity"])
+ [("pow:watts", "ding", .4), ("fus:melts", "click", .5), ("bre:switches", "click", .5), ("trap", "oops", .3), ("yes:thirteen", "ding")], ["electrical power", "fuse", "earth wire", "mains electricity"])
 
 script("15.16-electric-fields", "Electric fields", "The Invisible Push Around Every Charge | Age 15 Physics",
  "Charges push and pull without touching. Put a tiny test charge in many places, draw its arrow each time, and the invisible field becomes visible. Between two plates it is perfectly even.",
