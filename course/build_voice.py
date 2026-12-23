@@ -88,7 +88,9 @@ def youtube(script, cues, total):
     parts = [
         info["about"],
         "In this lesson:\n" + "\n".join(f"• {x}" for x in info["learn"]),
-        "Chapters:\n" + "\n".join(f"{int(t) // 60}:{int(t) % 60:02} {name}" for t, name in chapters),
+        # YouTube shows no chapters for a video with fewer than three.
+        *(["Chapters:\n" + "\n".join(f"{int(t) // 60}:{int(t) % 60:02} {name}" for t, name in chapters)]
+          if len(chapters) > 2 else []),
         "References and further reading:\n" + "\n".join(f"• {x}" for x in info["references"]),
         f"Next lesson: {info['next']}",
         COURSE["about"],
