@@ -127,7 +127,11 @@
   // Hops from place to place: starts at [x, y], then [[moment, seconds, x, y], ...]; h is how high each hop goes.
   const trip = ([x, y], list, h = 200) => { let u = 0; for (const [r, d, X, Y] of list) { const k = go(r, d); x += (X - x) * k; y += (Y - y) * k; u += 4 * k * (1 - k); } return [x, y - h * u]; };
   // Shows one scene at a time: [[drawing, moment it starts], ...], the first from the beginning. Gives the number of the scene.
-  const scenes = (list) => { const i = Math.max(0, list.findLastIndex(([, r]) => T >= (r === undefined ? -1 : at(r)))); list.forEach(([g]) => op(g, g === list[i][0] ? 1 : 0)); return i; };
+  // A new page stays empty until its first word or picture. Until then the last page is held, so that the viewer never looks at empty paper.
+  let page = 0;
+  const seen = (e) => { const s = e.style, a = (k) => e.getAttribute(k); if (s.display === "none" || (s.opacity !== "" && s.opacity < 0.03) || /scale\((0|0\.0[01]\d*)[ )]/.test(a("transform"))) return false; const g = e.tagName; return g === "g" ? [...e.children].some(seen) : g === "text" ? !!e.textContent.trim() : g === "path" ? !!a("d") && !(a("pathLength") && a("stroke-dashoffset") > 0.99) : g === "rect" ? a("width") > 1 && a("height") > 1 : g === "circle" ? a("r") > 1 : true; };
+  const empty = () => page && page[0].base && ![...page[0].children].slice(page[0].base).some(seen);
+  const scenes = (list) => { const i = Math.max(0, list.findLastIndex(([, r]) => T >= (r === undefined ? -1 : at(r)))); page = i ? [list[i][0], at(list[i][1])] : 0; list.forEach(([g]) => op(g, g === list[i][0] ? 1 : 0)); return i; };
 
   // The opening card and the goodbye, the same in every lesson.
   // Ages 9 and up: cream squared paper, and a title page in book type. Noor and Sami only open and close the lesson.
@@ -136,7 +140,7 @@
     const card = G(); box(0, 0, 1920, 1080, "#f4efe4", card, 0); squares(card); const w = name.length, z = /^HCF/.test(name) ? 124 : w > 34 ? 66 : w > 26 ? 80 : w > 23 ? 92 : w > 19 ? 112 : w > 15 ? 128 : w > 11 ? 150 : 190;
     const t0 = say(150, 330, `Age ${AGE}  ·  ${window.SUBJECT || "Math"}`, 62, "#6b6860", card, { "text-anchor": "start" }), t1 = say(146, 500, name, z, C.ink, card, { "text-anchor": "start" }), rule = ln("M150 580H1050", C.red, 9, card, { pathLength: 1, "stroke-dasharray": 1 }), kids = AGE < 15, a = kids && kid("noor", card), b = kids && kid("sami", card), wv = ln("", C.blue, 12, card), pt = dot(0, 0, 20, C.gold, card, { stroke: C.ink, "stroke-width": 6 }), ax = ln(kids ? "" : "M150 830H1800", C.ink, 6, card); if (kids) ln("M0 1010H1920", "#d9d1c0", 6, card); else op(pt, 0);
     const wave15 = () => { const k = go(0.1, 1.9), X = 150 + 1600 * k, Y = (x) => 830 - 120 * Math.sin((x - 150) / 85) * Math.exp(-(x - 150) / 1500); let d = "M150 830"; for (let x = 156; x <= X; x += 6) d += `L${x} ${Y(x).toFixed(1)}`; set(wv, { d }); set(pt, { cx: X, cy: Y(X) }); op(pt, 1); };
-    op(pt, kids ? 0 : 1); window.L.lesson((t) => { T = t; bursts.forEach((g) => op(g, 0)); draw(t); const out = go(2.0, 0.55); op(card, out < 1 ? 1 : 0); put(card, 0, -1130 * out);
+    op(pt, kids ? 0 : 1); window.L.lesson((t) => { T = t; bursts.forEach((g) => op(g, 0)); draw(t); if (t > 3 && window.L.hold && empty()) { window.HELD = (window.HELD || 0) + 1; T = page[1] - 0.02; window.L.hold(T); draw(T); bursts.forEach((g) => op(g, 0)); return; } const out = go(2.0, 0.55); op(card, out < 1 ? 1 : 0); put(card, 0, -1130 * out);
       if (out < 1) { set(rule, { "stroke-dashoffset": 1 - go(0.4, 0.9) }); if (!kids) return wave15(); a.pose({ x: 1400, y: 960, s: 1.45, lh: wave(-1), mood: "open" }); b.pose({ x: 1700, y: 960, s: 1.45, rh: wave(1), mood: "open" }); } });
   };
   const film = (name, draw) => {
