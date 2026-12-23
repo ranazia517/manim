@@ -14,6 +14,8 @@ WHO = "World Health Organization, screen time under 5: https://www.who.int/news/
 
 NC = "Department for Education, National curriculum in England, {0} programmes of study: https://www.gov.uk/government/publications/national-curriculum-in-england-{1}-programmes-of-study"
 
+SPOKEN = {"Schrödinger": "Schrodinger", "Gödel": "Girdle", "ångström": "angstrom"}  # words that the voice does not know
+
 
 def script(slug, title, yt, about, home, learn, lines, sounds=(), tags=(), refs=(), speed=0.76, slower=1.45):
     """lines: (id, words, pause after); pauses are stretched by `slower`, to give small children time. Words that start with "Pip:" are spoken by Pip.
@@ -30,6 +32,9 @@ def script(slug, title, yt, about, home, learn, lines, sounds=(), tags=(), refs=
             o |= {"say": text[4:].strip(), "voice": "af_bella", "speed": 0.78, "pitch": 1.28}
         if "Brr" in text:  # the voice would spell it out, letter by letter; it does that with "Shh" too
             o["say"] = text.replace("Brr", "Burr")
+        for w, spoken in SPOKEN.items():
+            if w in o.get("say", text):
+                o["say"] = o.get("say", text).replace(w, spoken)
         out.append(o)
     out[0]["chapter"] = title
     o = {"title": f"{num} {title}", "voice": "af_heart", "speed": speed, "lead_in": 2.75, "tail": 1.4,

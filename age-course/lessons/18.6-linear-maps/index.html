@@ -1,1 +1,55 @@
-<div id="root" data-duration="1"></div><audio data-duration="1">
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.6 Linear maps</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 18; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="273.58" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="272.18" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6, "stroke-linejoin": "round" }, PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v)), R = (i) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, ph = (z) => Math.exp(-z * z / 2), mixv = (a, b, k) => a + (b - a) * k, sm = (k) => k * k * (3 - 2 * k), N = { grid: false, bg: "#10131c" }, W = "#fffdf6", since = (ref) => Math.max(0, t0 - at(ref));
+let t0 = 0;
+const rgb = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), p = h(a), q = h(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * cl(k, 0, 1))).join(",")})`; };
+const heat = (k) => (k < 0.33 ? rgb("#2f5fa8", "#6db59a", k * 3) : k < 0.66 ? rgb("#6db59a", "#f0c25a", k * 3 - 1) : rgb("#f0c25a", "#d8432a", k * 3 - 2));
+const path = (q) => q.map((v, i) => `${i ? "L" : "M"}${v[0].toFixed(1)} ${v[1].toFixed(1)}`).join("");
+const eye = (az, el, cx, cy, s) => (x, y, z = 0) => { const a = x * Math.cos(az) - y * Math.sin(az), b = x * Math.sin(az) + y * Math.cos(az); return [cx + s * a, cy + s * b * Math.sin(el) - s * z * Math.cos(el), b]; };
+// a surface over the square [-r, r] squared, as coloured tiles, the far ones first
+const mesh = (p, n, o = {}) => { const g = G(p), q = Array.from({ length: n * n }, () => shape("", "#fff", g, { stroke: "#1d2433", "stroke-width": 1.5, "stroke-linejoin": "round", ...o })); g.go = (f, e, r, lo, hi, k = 1, keep = () => true) => { op(g, k > 0 ? 1 : 0); if (k <= 0) return g; const L = [], h = 2 * r / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -r + i * h, y = -r + j * h; if (keep(x + h / 2, y + h / 2)) L.push([x, y, e(x + h / 2, y + h / 2)[2]]); } L.sort((a, b) => a[2] - b[2]); q.forEach((s, i) => { const c = L[i]; if (!c) return set(s, { d: "" }); const [x, y] = c, m = f(x + h / 2, y + h / 2); set(s, { d: path([[x, y], [x + h, y], [x + h, y + h], [x, y + h]].map(([u, v]) => e(u, v, f(u, v) * k))) + "Z", fill: heat((m - lo) / (hi - lo)) }); }); return g; }; return g; };
+const arrow = (p, c, w = 9) => { const l = ln("", c, w, p), h = shape("", c, p); return { go(x, y, X, Y, k = 1) { const L = Math.hypot(X - x, Y - y); if (k < 0.01 || L < 2) { op(l, 0); op(h, 0); return this; } op(l, 1); op(h, 1); const a = Math.atan2(Y - y, X - x), s = Math.min(w * 3.2, L * 0.6), ex = x + (X - x) * k, ey = y + (Y - y) * k; set(l, { d: `M${x} ${y}L${ex - s * 0.8 * Math.cos(a)} ${ey - s * 0.8 * Math.sin(a)}` }); set(h, { d: `M${ex} ${ey}L${ex - s * Math.cos(a - 0.45)} ${ey - s * Math.sin(a - 0.45)}L${ex - s * Math.cos(a + 0.45)} ${ey - s * Math.sin(a + 0.45)}Z` }); return this; }, op(k) { op(l, k); op(h, k); } }; };
+
+const gridm = (p, cx, cy, z) => { const g = G(p), q = shape("", "#f5dcae", g, { opacity: 0.9 }), l1 = ln("", "#8fb0d6", 5, g), l2 = ln("", "#e2a99a", 5, g), e = arrow(g, C.red, 13), n = arrow(g, C.blue, 13); g.go = (M, k = 1, un = 0) => { const T = (x, y) => [cx + z * (M[0] * x + M[1] * y), cy - z * (M[2] * x + M[3] * y)], ok = ([x, y]) => [cl(x, -900, 2700), cl(y, -900, 2000)]; let a = "", b = ""; for (let i = -7; i <= 7; i++) { a += path([ok(T(-7, i)), ok(T(7, i))]); b += path([ok(T(i, -7)), ok(T(i, 7))]); } set(l1, { d: a }); set(l2, { d: b }); set(q, { d: path([T(0, 0), T(1, 0), T(1, 1), T(0, 1)]) + "Z" }); op(q, un); e.go(cx, cy, ...T(1, 0)); n.go(cx, cy, ...T(0, 1)); return op(g, k); }; return g; };
+const lerp = (A, B, k) => A.map((v, i) => v + (B[i] - v) * k);
+const A = P.paper({ grid: false }), gA = gridm(A, 600, 560, 120), cv = box(1180, 0, 740, 1080, "#f4ede0", A, 0), pt = dot(0, 0, 20, C.gold, A, O), mA = P.matrix(A, 1550, 870, 95), wA = P.lines(A, [[1550, 170, 84, C.ink, "a movement", "ask:movement"], [1550, 270, 72, C.ink, "lines stay straight", "gri:straight"], [1550, 390, 68, C.blue, "A(u + v) = A u + A v", "rul:sum"], [1550, 480, 68, C.blue, "A(c u) = c A u", "rul:stretched"], [1550, 610, 72, C.red, "only two arrows!", "two:two"], [1550, 700, 64, C.ink, "their ends: the columns", "col:column"]]);
+const B = P.paper({ grid: false }), gB = gridm(B, 600, 600, 130), cB = box(1180, 0, 740, 1080, "#f4ede0", B, 0), mB = P.matrix(B, 1550, 400, 95), wB = P.lines(B, [[1550, 190, 84, C.ink, "a quarter turn", "rot:turn", "she"], [1550, 190, 84, C.ink, "a shear", "she:shear", "det"], [1550, 190, 84, C.ink, "det: how areas grow", "det:determinant", "com"], [1550, 610, 72, C.ink, "det = a d − b c", "det:minus", "com"], [1550, 720, 84, C.leaf, "3 × 2 = 6", "exa:six", "neg"], [1550, 720, 76, C.red, "negative: turned over", "neg:over", "zer"], [1550, 720, 84, C.red, "0: squashed flat", "zer:flat", "com"], [1550, 830, 72, C.red, "no way back", "zer:back", "com"], [1550, 950, 60, C.blue, "dim kernel + dim image = n", "ker:law", "com"]].map((q) => (q[4].startsWith("det:") || q[4].startsWith("neg") ? [...q.slice(0, 2), 68, ...q.slice(3)] : q)));
+const D = P.paper({ grid: false }), g1 = gridm(D, 480, 470, 90), g2 = gridm(D, 1440, 470, 90), bar = box(945, 0, 30, 1080, "#f4ede0", D, 0), bt = box(0, 800, 1920, 280, "#f4ede0", D, 0), wD = P.lines(D, [[480, 890, 76, C.ink, "turn, then shear", "ord:shear"], [1440, 890, 76, C.ink, "shear, then turn", "ord:turn#2"], [960, 1000, 72, C.red, "read from right to left", "com:right"]]);
+const E = P.paper(), wE = P.lines(E, [[960, 230, 110, C.ink, "(f + g)′ = f′ + g′", "der:sum"], [960, 380, 84, C.leaf, "the derivative is a linear map!", "der:linear"], [960, 560, 72, C.ink, "video games: millions of points", "use:millions"], [960, 760, 90, C.red, "2x + 1:  not a linear map", "trap:plus"], [960, 880, 72, C.red, "the middle moves away", "trap:middle"]]);
+const Y = P.ask(), gY = P.rects(Y, 2), wY = P.lines(Y, [[1380, 380, 90, C.ink, "(2, 0)  and  (0, 5)", "you:two"], [1380, 560, 100, C.red, "2 × 5", "yes:two"], [1380, 760, 140, C.leaf, "10 ×", "yes:ten"]]), st = stars(18);
+film("Linear maps", (t) => { t0 = t;
+  const s = scenes([[A], [B, "rot-0.2"], [D, "com-0.2"], [E, "der-0.2"], [Y, "you-0.2"]]), I = [1, 0, 0, 1], X = [1, 0.5, -0.3, 1.1], Q = [0, -1, 1, 0], H = [1, 1, 0, 1];
+  if (s === 0) { const w = 0.5 - 0.5 * Math.cos(Math.min(since("gri:pulls"), 30) * 1.1), k = t < at("why") ? w * (t > at("gri:pulls") ? 1 : 0) : sm(go("why:movement", 1.4)), M = lerp(I, X, k); gA.go(M); const p = [3 * M[0] + 2 * M[1], 3 * M[2] + 2 * M[3]]; set(pt, { cx: 600 + 120 * p[0], cy: 560 - 120 * p[1] }); op(pt, go("why:three", 0.4)); op(mA, go("col:matrix", 0.4)); mA.go(["a", "b", "c", "d"], go("col:matrix", 0.4), [C.red, C.blue, C.red, C.blue]); wA.go(); }
+  if (s === 1) { const L = [["rot", I, Q, "rot"], ["she", I, H, "she:cards"], ["det", I, [3, 1, 0, 2], "exa"], ["neg", I, [-1, 0, 0, 1], "neg:over"], ["zer", I, [1, 0.5, 0.6, 0.3], "zer:flat"]]; let c = L[0]; L.forEach((q) => { if (t > at(q[0]) - 0.2) c = q; }); const k = sm(go(c[3], 1.4)); let M = lerp(c[1], c[2], k); if (c[0] === "rot") { const a = k * PI / 2; M = [Math.cos(a), -Math.sin(a), Math.sin(a), Math.cos(a)]; } gB.go(M, 1, go("det", 0.4)); const T = { rot: [["0", "−1", "1", "0"], "rot:one"], she: [["1", "1", "0", "1"], "she:one"], det: [["3", "1", "0", "2"], "exa:columns"], neg: [["−1", "0", "0", "1"], "neg"], zer: [["2", "1", "2", "1"], "zer"] }[c[0]]; mB.go(T[0], t < at("com") ? go(T[1], 0.4) : 0, [C.red, C.blue, C.red, C.blue]); wB.go(); }
+  if (s === 2) { const a = go("com:turn", 1), b = go("com:shear", 1), rt = (k) => [Math.cos(k * PI / 2), -Math.sin(k * PI / 2), Math.sin(k * PI / 2), Math.cos(k * PI / 2)], m = (p, q) => [p[0] * q[0] + p[1] * q[2], p[0] * q[1] + p[1] * q[3], p[2] * q[0] + p[3] * q[2], p[2] * q[1] + p[3] * q[3]]; g1.go(m(lerp(I, H, b), rt(a))); g2.go(m(rt(go("ord:turn#2", 1)), lerp(I, H, go("ord:shear#2", 1))), go("ord", 0.4)); wD.go(); }
+  if (s === 3) wE.go();
+  if (s === 4) { Y.go(); const k = go("yes", 0.8); gY.go([[260, 850 - 130 - 520 * k, 130 + 130 * k, 130 + 520 * k, C.gold, "", 1, 0], [260, 720, 130, 130, C.red, "1", 1, 1, 70]]); wY.go(); }
+  st.burst(s === 0 ? "col:matrix" : "yes:ten", s === 0 ? 1540 : 1380, s === 0 ? 850 : 740, 320);
+});
+}
+</script>
+</body>
+</html>
