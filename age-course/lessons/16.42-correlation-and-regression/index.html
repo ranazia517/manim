@@ -1,1 +1,49 @@
-<div id="root" data-duration="1"></div><audio data-duration="1">
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>16.42 Correlation and regression</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 16; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="216.38" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="214.98" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 5 };
+const D0 = [[22, 157], [22.7, 163], [23.2, 160], [23.8, 170], [24.4, 163], [24.8, 171], [25.3, 166], [25.7, 176], [26.2, 171], [26.6, 178], [27.1, 173], [27.6, 183], [28.1, 178], [28.7, 187], [29.2, 180]], N = D0.length, mx = D0.reduce((a, q) => a + q[0], 0) / N, my = D0.reduce((a, q) => a + q[1], 0) / N, sl = D0.reduce((a, q) => a + (q[0] - mx) * (q[1] - my), 0) / D0.reduce((a, q) => a + (q[0] - mx) ** 2, 0);
+const X = (x) => 200 + (x - 21) * 98, Y0 = (y) => 880 - (y - 150) * 17;
+const mk = (p) => { P.axes(p, 200, 880, 960, 740, 0, "shoe, cm", "height, cm", 56); return D0.map(([x, y]) => dot(X(x), Y0(y), 17, C.blue, p, O)); };
+const A = P.paper(), qd = [[X(mx), 160, 1150 - X(mx), Y0(my) - 160, C.leaf], [200, Y0(my), X(mx) - 200, 880 - Y0(my), C.leaf], [200, 160, X(mx) - 200, Y0(my) - 160, C.red], [X(mx), Y0(my), 1150 - X(mx), 880 - Y0(my), C.red]].map(([x, y, w, h, c]) => box(x, y, w, h, c, A, 0, { opacity: 0 })), pA = mk(A), wA = P.lines(A, [[1520, 170, 84, C.ink, "how strong is it?", "clo:strong"], [1520, 340, 84, C.leaf, "+1: rising line", "rrr:rising"], [1520, 460, 84, C.red, "−1: falling line", "rrr:falling"], [1520, 580, 84, C.ink, "0: no line", "rrr:nought"], [1520, 780, 110, C.blue, "here r = 0.9", "how:add"]]);
+const B = P.paper(), sqs = D0.map(() => shape("", "#f0b9a8", B, { opacity: 0.55, stroke: C.red, "stroke-width": 3 })), rs = D0.map(() => ln("", C.red, 7, B)), pB = mk(B), li = ln("", C.ink, 12, B), mp = dot(X(mx), Y0(my), 24, C.gold, B, O), pv = ln("", C.leaf, 9, B, { "stroke-dasharray": "20 14" }), wB = P.lines(B, [[1530, 170, 84, C.ink, "the gap: residual", "lin:residual"], [1530, 310, 90, C.red, "least squares", "squ:least"], [1530, 480, 76, C.ink, "+1 cm shoe:", "mea:gradient"], [1530, 580, 84, C.blue, "+3.5 cm height", "mea:height"], [1530, 760, 84, C.leaf, "27 cm: about 177", "pre:seventy-seven"], [1530, 870, 84, C.leaf, "± 6", "pre:six"]]);
+const D = P.paper({ grid: false, bg: "#141a30" }), sts = P.night ? null : null, orb = oval(600, 540, 400, 250, "none", D, { stroke: "#5a6a92", "stroke-width": 6, "stroke-dasharray": "18 16" }), sn = dot(600, 540, 60, "#ffd257", D), ce = dot(0, 0, 20, "#d8dde8", D), ob = [0.2, 0.32, 0.44].map((a) => dot(600 + 400 * Math.cos(a), 540 - 250 * Math.sin(a), 13, "#ffc2b0", D)), wD = P.lines(D, [[1480, 330, 90, "#fffdf6", "Gauss, 1801", "gau:gauss"], [1480, 470, 80, "#fffdf6", "a few points in the sky", "gau:few"], [1480, 610, 84, "#ffd98a", "Ceres, found again", "gau:there"]]);
+const E = P.paper(), eX = (x) => 200 + (x - 5) * 38, eY = (y) => 900 - (y - 40) * 4.6; P.axes(E, 200, 900, 1000, 760, 0, "shoe, cm", "height, cm", 56); D0.forEach(([x, y]) => dot(eX(x), eY(y), 11, C.blue, E)); const el = P.fn(E, C.ink, 9), nb = dot(eX(9), eY(114), 22, C.red, E, O), wl = dot(eX(28), eY(60), 24, C.gold, E, O), wE = P.lines(E, [[760, 660, 76, C.red, "114 cm tall? A baby!", "ins:fourteen"], [1530, 260, 80, C.ink, "stay where", "ins:only"], [1530, 360, 80, C.ink, "you have data", "ins:only"], [1530, 600, 80, C.red, "one wild point", "out:wild"], [1530, 700, 80, C.red, "turns the line", "out:turn"]]);
+const F = P.paper(), stk = [0, 1, 2].map((i) => { const g = put(G(F), 330 + i * 230, 560); oval(0, 0, 66, 40, "#fffdf6", g, O); shape("M-66 0L-110 14L-60 24Z", C.ink, g); ln("M52 -22Q84 -70 70 -120", "#fffdf6", 20, g); ln("M62 -22Q96 -70 80 -120", C.ink, 5, g); dot(76, -130, 24, "#fffdf6", g, O); shape("M96 -136L176 -120L96 -118Z", C.red, g); ln("M-10 40V150M16 40V150", C.red, 8, g); return g; }), ci = Array.from({ length: 24 }, (_, i) => dot(700 + 230 * Math.cos((i * Math.PI) / 12), 560 - 230 * Math.sin((i * Math.PI) / 12), 14, C.blue, F, O)), wF = P.lines(F, [[640, 860, 84, C.ink, "more storks, more babies", "cau:storks", "trap"], [1480, 300, 90, C.red, "together", "cau:true", "trap"], [1480, 420, 90, C.red, "is not because", "cau:bring", "trap"], [1480, 620, 76, C.ink, "villages have both", "cau:villages", "trap"], [1480, 420, 120, C.red, "r = 0", "trap:nought"], [1480, 580, 80, C.ink, "and still a pattern", "trap:circle"]]);
+const Y = P.ask(), wY = P.lines(Y, [[960, 360, 96, C.ink, "more use, thinner tread", "you:thinner"], [960, 580, 90, C.red, "one goes up, the other down", "yes:down"], [960, 810, 140, C.leaf, "r is near −1", "yes:minus"]]), st = stars(18);
+film("Correlation, regression", (t) => {
+  const s = scenes([[A], [B, "lin-0.2"], [D, "gau-0.2"], [E, "ins-0.2"], [F, "cau-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { pA.forEach((e, i) => op(e, go("ask+" + (0.3 + i * 0.2).toFixed(1), 0.3))); qd.forEach((e, i) => op(e, 0.2 * go(i < 2 ? "how:plus" : "how:minus", 0.4))); wA.go(); }
+  if (s === 1) { const k = go("squ:move", 2.6), m = sl * (0.25 + 0.75 * k), h = 5 * (1 - k), f = (x) => my + h + m * (x - mx); set(li, { d: `M${X(21.3)} ${Y0(f(21.3))}L${X(30)} ${Y0(f(30))}` }); const r = go("lin:gap", 0.5), q = go("squ:square", 0.5); D0.forEach(([x, y], i) => { const a = Y0(y), b = Y0(f(x)), w = Math.abs(a - b); set(rs[i], { d: `M${X(x)} ${a}V${b}` }); op(rs[i], r * (1 - go("pre", 0.4))); set(sqs[i], { d: `M${X(x)} ${a}h${w}V${b}h${-w}Z` }); op(sqs[i], 0.55 * q * (1 - go("mea", 0.5))); }); op(mp, go("mea:mean", 0.3)); const v = go("pre:twenty-seven", 0.8); set(pv, { d: v ? `M${X(27)} 880V${Y0(f(27))}H200` : "" }); op(pv, v); wB.go(); }
+  if (s === 2) { const a = 0.44 + 2.2 * go("gau:calculated", 3.4); set(ce, { cx: 600 + 400 * Math.cos(a), cy: 540 - 250 * Math.sin(a) }); wD.go(); }
+  if (s === 3) { const k = go("out:turn", 0.9), ww = go("out:wild", 0.4); el.go((x) => { const u = (x - 200) / 38 + 5; return eY(my + (sl - 2.6 * k) * (u - mx) - 6 * k); }, eX(8), eX(30)); op(nb, go("ins:baby", 0.3)); op(wl, ww); wE.go(); }
+  if (s === 4) { const c = go("trap", 0.4); stk.forEach((g, i) => { op(g, 1 - c); put(g, 330 + i * 230, 560 + 5 * Math.sin(t * 2 + i)); }); ci.forEach((e) => op(e, c)); wF.go(); }
+  if (s === 5) { Y.go(); wY.go(); }
+  st.burst("yes:minus", 960, 810, 380);
+});
+}
+</script>
+</body>
+</html>

@@ -1,1 +1,48 @@
-<div id="root" data-duration="1"></div><audio data-duration="1">
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>16.44 The binomial distribution</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 16; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="213.65" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="212.25" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 5 };
+const rnd = (i, s = 1) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+const cb = (n, r) => { let c = 1; for (let i = 1; i <= r; i++) c = (c * (n - i + 1)) / i; return c; }, bn = (n, p, r) => { let l = 0; for (let i = 1; i <= r; i++) l += Math.log((n - i + 1) / i); return Math.exp(l + r * Math.log(p) + (n - r) * Math.log(1 - p)); };
+const A = P.paper(), R = 10, px = (r, c) => 640 + (c - r / 2) * 92, py = (r) => 130 + r * 52; for (let r = 0; r < R; r++) for (let c = 0; c <= r; c++) dot(px(r, c), py(r), 10, C.ink, A); for (let c = 0; c <= R + 1; c++) ln(`M${px(R, c) - 46} 680V1000`, C.ink, 6, A); ln(`M${px(R, 0) - 46} 1000H${px(R, R) + 46}`, C.ink, 9, A); const NB = 420, col = Array.from({ length: NB }, (_, i) => Array.from({ length: R }, (_, r) => (rnd(i * 13 + r, 5) < 0.5 ? 0 : 1))), fin = col.map((q) => q.reduce((a, b) => a + b, 0)), cnt = Array(R + 1).fill(0), idx = fin.map((f) => cnt[f]++), bl = col.map(() => dot(0, 0, 9, C.red, A)), wA = P.lines(A, [[1520, 250, 90, C.ink, "one ball: chance", "ask:chance"], [1520, 420, 90, C.red, "a thousand: a hill", "hil"]]);
+const B = P.paper(), Tq = (r, c) => [620 + (c - r / 2) * 210, 170 + r * 165], tr = [0, 1, 2, 3, 4].map((r) => Array.from({ length: r + 1 }, (_, c) => { const [x, y] = Tq(r, c); if (r) [c - 1, c].forEach((k) => { if (k >= 0 && k < r) { const q = Tq(r - 1, k); ln(`M${q[0]} ${q[1] + 34}L${x} ${y - 50}`, "#b8ad92", 6, B); } }); return P.word(B, x, y, 100, r === 4 ? C.red : C.ink); })), wB = P.lines(B, [[1520, 300, 90, C.ink, "Pascal's triangle", "pat:many+1"], [1520, 500, 90, C.red, "16 paths", "fou:sixteen"], [1520, 680, 90, C.leaf, "the middle: 6 of 16", "fou:sixteenths"]]);
+const D = P.paper(), wD = P.lines(D, [[960, 170, 84, C.ink, "1.  a fixed number of tries", "con:fixed"], [960, 300, 84, C.ink, "2.  yes or no", "con:yes"], [960, 430, 84, C.ink, "3.  always the same chance", "con:same"], [960, 560, 84, C.ink, "4.  the tries do not care", "con:cares"], [450, 800, 90, C.blue, "paths: n choose r", "for:choose"], [1020, 800, 90, C.leaf, "p ʳ", "for:hits"], [1430, 800, 90, C.red, "(1 − p)ⁿ⁻ʳ", "for:misses"]]);
+const E = P.paper(), be = P.rects(E, 6), nE = [0, 1, 2, 3, 4, 5].map((r) => say(225 + r * 130, 955, String(r), 56, C.ink, E)), wE = P.lines(E, [[1430, 180, 84, C.ink, "10 · 0.09 · 0.343", "exa:ten"], [1430, 340, 110, C.red, "exactly 2:  0.31", "exa:one"], [1430, 560, 84, C.ink, "none: 0.7⁵ = 0.17", "atl:seven#2"], [1430, 720, 110, C.leaf, "at least 1:  0.83", "atl:eight"], [560, 1010, 72, C.ink, "hits out of 5", "exa"]]);
+const F = P.paper(), bf = P.rects(F, 101), wF = P.lines(F, [[430, 210, 90, C.red, "top: n p", "mea:n"], [430, 360, 84, C.blue, "width: √(n p (1 − p))", "spr:root"], [1560, 210, 84, C.ink, "100 coins", "mea:hundred", "mor"], [1560, 330, 84, C.blue, "50 ± 10", "spr:sixty", "mor"], [1560, 210, 84, C.ink, "400 coins", "mor"], [1560, 330, 84, C.blue, "200 ± 20", "mor:ten"], [1560, 450, 70, C.leaf, "narrower, in %", "mor:narrower"]]), bc = P.fn(F, C.red, 13); bf.querySelectorAll("rect").forEach((e) => set(e, { stroke: "none" }));
+const Y = P.ask(), wY = P.lines(Y, [[960, 330, 96, C.ink, "three coins, exactly two heads", "you:two"], [960, 560, 100, C.red, "HHT   HTH   THH", "yes:paths"], [960, 830, 150, C.leaf, "3 of 8", "yes:eighths"]]), st = stars(18);
+film("Binomial distribution", (t) => {
+  const s = scenes([[A], [B, "pat-0.2"], [D, "con-0.2"], [E, "exa-0.2"], [F, "mea-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const h0 = at("ask:thousand"); bl.forEach((e, i) => { const t0 = i === 0 ? at("ask:ball") : h0 + i * 0.024, q = (t - t0) / 0.17; if (q < 0) return op(e, 0); op(e, 1); const j = Math.floor(q), u = q - j; if (j < R) { const c = col[i].slice(0, j).reduce((a, b) => a + b, 0), x0 = px(j, c), x1 = px(j + 1, c + col[i][j]); set(e, { cx: x0 + (x1 - x0) * u, cy: py(j) - 18 + 52 * u - 26 * Math.sin(Math.PI * u) }); } else { const k = idx[i], w = 4, x = px(R, fin[i]) - 30 + (k % w) * 20, yy = 988 - Math.floor(k / w) * 14; set(e, { cx: x, cy: Math.min(yy, py(R) + (q - R) * 150) }); } }); wA.go(); }
+  if (s === 1) { tr.forEach((r, i) => r.forEach((w, c) => w.show(String(cb(i, c)), go(i === 4 ? "fou:" + ["one", "four#2", "six", "four#3", "one#2"][c] : "pat+" + (0.3 + i * 0.6).toFixed(1), 0.3)))); wB.go(); }
+  if (s === 2) wD.go();
+  if (s === 3) { be.go([0, 1, 2, 3, 4, 5].map((r) => { const h = bn(5, 0.3, r) * 1900; return [170 + r * 130, 900 - h, 110, h, (t > at("atl:none") ? r === 0 : r === 2 && t > at("exa:two")) ? C.red : t > at("atl:nought") && r > 0 ? C.leaf : "#9db7d8", "", 1]; })); wE.go(); }
+  if (s === 4) { const m = go("mor", 0.9), n = m > 0.5 ? 400 : 100, dx = m > 0.5 ? 4 : 1; bf.go(Array.from({ length: 101 }, (_, i) => { const r = i * dx, v = r === 0 || r >= n ? 0 : bn(n, 0.5, r), h = v * (m > 0.5 ? 12000 : 6000); return [200 + i * 15, 940 - h, 13, h, "#7fa6d6", "", 1 - 0.6 * go("bel", 0.6)]; })); const k = go("bel:curve", 1.2); bc.go((x) => 940 - 477 * Math.exp(-(((x - 957) / (m > 0.5 ? 37.5 : 75)) ** 2) / 2), 300, 1620, k, 500); wF.go(); }
+  if (s === 5) { Y.go(); wY.go(); }
+  st.burst("yes:eighths", 960, 830, 380);
+});
+}
+</script>
+</body>
+</html>
