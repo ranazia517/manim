@@ -34,7 +34,7 @@ def script(slug, title, yt, about, home, learn, lines, sounds=(), tags=(), refs=
     out[0]["chapter"] = title
     o = {"title": f"{num} {title}", "voice": "af_heart", "speed": speed, "lead_in": 2.75, "tail": 1.4,
          "youtube": {"title": yt, "about": f"{about}\n\nFor grown-ups, away from the screen: {home}", "learn": learn,
-                     "references": [*refs, *sources], "tags": list(tags), "next": f'{PLAN[k + 1]["lesson"]} {PLAN[k + 1]["title"]}'},
+                     "references": [*refs, *sources], "tags": list(tags), "next": f'{PLAN[(k + 1) % len(PLAN)]["lesson"]} {PLAN[(k + 1) % len(PLAN)]["title"]}'},
          "sounds": [["0.35", "jingle", 0.5], ["2.0", "whoosh", 0.5], *map(list, sounds)], "lines": out}
     (here / "script.json").write_text(json.dumps(o, indent=1, ensure_ascii=False) + "\n")
     if not (here / "index.html").exists():
