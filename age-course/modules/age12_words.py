@@ -495,7 +495,7 @@ script("12.39-reading-charts-that-mislead", "Reading charts that mislead", "How 
   ("per", "Trick five. Percentages without numbers. Fifty per cent more accidents! From two to three.", 2), ("who", "Or, nine out of ten people love it. Who was asked? Ten people, in our own shop.", 2),
   ("che", "So ask five questions. Where does the axis start? Are the steps even? How many were asked? What is left out? And who made it?", 2.6), ("goo", "Not everyone wants to trick you. But a good chart has nothing to hide.", 1.7),
   ("you", "Now you. The bars show fifty and fifty-five. The axis starts at forty-five. How many times higher does the second bar look? And how much bigger is it really?", 5.2), ("yes", "Five steps high, and ten steps high. It looks twice as big. Really, it is only ten per cent more.", 2.2), ("end", "Read the numbers first. Then look at the picture.", 1)],
- [("axi:starts#2", "oops", .3), ("zer:same", "ding", .4), ("pic:four", "ding", .3), ("per:three", "boing", .3), ("yes:twice", "ding")], ["misleading graphs", "statistics", "critical thinking"])
+ [("axi:starts", "oops", .3), ("zer:same", "ding", .4), ("pic:four", "ding", .3), ("per:three", "boing", .3), ("yes:twice", "ding")], ["misleading graphs", "statistics", "critical thinking"])
 
 script("12.40-energy-bills", "Energy bills", "What Does One Cup of Tea Cost? | Age 12 Physics",
  "A kettle, a fan and a lamp race a meter. Power times time decides who eats the most, and a small thing that runs all day can beat a big one that runs for minutes.",
