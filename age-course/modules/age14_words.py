@@ -324,7 +324,7 @@ script("14.26-a-line-and-a-curve", "Simultaneous: a line and a curve", "Two Meet
  [("sol:two#2", "ding", .4), ("sli:touches", "tick"), ("trap", "oops", .3), ("yes:nine", "ding")], ["simultaneous equations", "quadratic and linear", "tangent"])
 
 script("14.27-quadratic-inequalities", "Quadratic inequalities", "Which Part of the Curve Is Under Water? | Age 14 Math",
- "x² − x − 6 < 0 asks one simple question: where does the curve dip below the axis? Find the two shores, look at the picture, and write down the answer.",
+ "“x² − x − 6 is less than nought” asks one simple question: where does the curve dip below the axis? Find the two shores, look at the picture, and write down the answer.",
  "draw a parabola and colour the x-axis blue where the curve is below it and red where it is above. Write both parts as inequalities.",
  ["Finding the critical values", "Below or above the axis", "Writing the answer correctly"],
  [("ask", "x squared minus x minus six is less than nought. Which numbers make this true? Not one or two. Endlessly many!", 2.3), ("wat", "Think of the x-axis as the surface of a lake. The curve is a valley. Which part of it lies under water?", 2.4), ("sho", "First find the shores. Where is it exactly nought? x minus three, times x plus two. So at three, and at minus two.", 2.7), ("und", "Between them, the curve is under water. So x is greater than minus two, and less than three. Written in one line.", 2.6),
