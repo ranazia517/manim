@@ -1,1 +1,44 @@
-<div id="root" data-duration="1"></div><audio data-duration="1">
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>16.6 The binomial expansion</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 16; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="232.09" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="230.69" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const TR = [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1], [1, 5, 10, 10, 5, 1]];
+const A = P.paper(), wA = P.lines(A, [[960, 190, 110, C.ink, "(a + b)² = a² + 2ab + b²", "ask:squared#2"], [960, 390, 110, C.blue, "(a + b)³ = a³ + 3a²b + 3ab² + b³", "cub:plus#3"], [560, 640, 100, C.ink, "(a + b)", "why:bracket"], [960, 640, 100, C.ink, "(a + b)", "why:bracket"], [1360, 640, 100, C.ink, "(a + b)", "why:bracket"], [960, 940, 100, C.red, "a²b:  3 ways", "why:three#2"]]), rg = [0, 1, 2].map((i) => dot(640 + i * 400, 640, 56, "none", A, { stroke: C.red, "stroke-width": 11 }));
+const B = P.paper(), cel = TR.flatMap((r, i) => r.map((v, j) => [P.word(B, 0, 0, 92), i, j, v])), pth = Array.from({ length: 10 }, () => ln("", C.gold, 14, B)), pos = (i, j) => [640 + (j - i / 2) * 190, 170 + i * 150]; const wB = P.lines(B, [[1500, 250, 84, C.ink, "each: the sum of", "tri:sum"], [1500, 350, 84, C.ink, "the two above", "tri:above"], [1500, 530, 84, C.gold, "paths add up", "pat:add"], [1500, 720, 76, C.leaf, "Al-Karaji, Omar Khayyam,", "his:khayyam"], [1500, 820, 76, C.leaf, "Yang Hui, Pascal", "his:hui"]]);
+const D = P.paper(), wD = P.lines(D, [[960, 170, 84, C.ink, "a⁴ + 4a³b + 6a²b² + 4ab³ + b⁴", "row:together"], [960, 400, 120, C.red, "ⁿCᵣ = n! ÷ (r! (n − r)!)", "cho:factorial"], [960, 640, 90, C.ink, "¹⁰C₃ = 10 × 9 × 8 ÷ (3 × 2 × 1)", "exa:eight"], [960, 800, 120, C.leaf, "= 120", "exa:hundred"]]);
+const E = P.paper(), wE = P.lines(E, [[960, 160, 90, C.ink, "(2 + x)⁴", "use:four"], [960, 310, 76, C.ink, "1 × 16 + 4 × 8x + 6 × 4x² + 4 × 2x³ + x⁴", "use:four#5"], [960, 460, 90, C.red, "16 + 32x + 24x² + 8x³ + x⁴", "us2:four"], [960, 700, 96, C.blue, "1.01¹⁰ ≈ 1 + 10 × 0.01 = 1.1", "app:one#6"], [960, 850, 84, C.ink, "exactly: 1.105", "app:five"], [960, 990, 76, C.red, "(1 + 2x)²:  (2x)² = 4x²", "trap:four"]]);
+const Y = P.ask(), wY = P.lines(Y, [[960, 330, 110, C.ink, "(1 + x)⁵:   ? x²", "you:five"], [960, 570, 110, C.blue, "1   5   10   10   5   1", "yes:one#2"], [960, 820, 150, C.leaf, "10", "yes:ten#3"]]), st = stars(18);
+film("The binomial expansion", (t) => {
+  const s = scenes([[A], [B, "tri-0.2"], [D, "row-0.2"], [E, "use-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const n = t > at("why:third") ? 2 : t > at("why:second") ? 1 : t > at("why:first") ? 0 : -1; rg.forEach((e, i) => op(e, n < 0 ? 0 : t > at("why:three#2") + 0.4 ? 0.9 : i === n ? 1 : 0)); wA.go(); }
+  if (s === 1) { const RR = ["tri:one", "tri:one#2", "tri:one#4", "tri:one#6", "pat", "pat+0.6"]; cel.forEach(([w, i, j, v]) => w.show(String(v), go(RR[i], 0.4), t > at("pat") && i === 4 && j === 2 ? C.red : C.ink, ...pos(i, j))); const PP = [[0, 0, 1, 2], [0, 1, 1, 2], [0, 1, 2, 2], [0, 0, 0, 1]]; const T = t - at("pat:reach"), on = T > 0 && t < at("his"), R = [[0, 0, 1, 2, 2], [0, 0, 0, 1, 2], [0, 1, 1, 1, 2], [0, 1, 2, 2, 2], [0, 0, 1, 1, 2], [0, 1, 1, 2, 2]][Math.floor(Math.max(0, T) / 0.8) % 6]; pth.forEach((e, i) => { if (!on || i > 3) return op(e, 0); const [a, b] = pos(i, R[i]), [c, d] = pos(i + 1, R[i + 1]); set(e, { d: `M${a + (c - a) * 0.3} ${b + (d - b) * 0.3}L${a + (c - a) * 0.7} ${b + (d - b) * 0.7}` }); op(e, 1); }); wB.go(); }
+  if (s === 2) wD.go();
+  if (s === 3) wE.go();
+  if (s === 4) { Y.go(); wY.go(); }
+  st.burst(s === 2 ? "exa:hundred" : "yes:ten#3", 960, s === 2 ? 800 : 820, 340);
+});
+}
+</script>
+</body>
+</html>
