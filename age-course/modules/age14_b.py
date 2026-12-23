@@ -128,7 +128,7 @@ film("Completing the square", (t) => {
 """)
 
 page("14.18-the-quadratic-formula", r"""
-const FM = (p, x, y, z, c = C.ink) => { const g = put(G(p), x, y), l = ln(`M${-z * 1.5} 0H${z * 3.3}`, c, z * 0.08, g), a = P.word(g, z * 0.9, -z * 0.62, z, c), b = P.word(g, z * 0.9, z * 0.62, z, c), e = P.word(g, -z * 2.4, 0, z, c); g.go = (k) => { op(l, k); a.show("−b ± √(b² − 4ac)", k); b.show("2a", k); e.show("x =", k); }; return g; };
+const FM = (p, x, y, z, c = C.ink) => { const g = put(G(p), x, y), l = ln(`M${-z * 2} 0H${z * 3.8}`, c, z * 0.08, g), a = P.word(g, z * 0.9, -z * 0.62, z, c), b = P.word(g, z * 0.9, z * 0.62, z, c), e = P.word(g, -z * 2.95, 0, z, c); g.go = (k) => { op(l, k); a.show("−b ± √(b² − 4ac)", k); b.show("2a", k); e.show("x =", k); }; return g; };
 const A = P.paper(), wA = P.lines(A, [[960, 300, 140, C.ink, "ax² + bx + c = 0", "ask"], [960, 620, 110, C.red, "once, for all", "ask:once"]]);
 const B = P.paper(), wB = P.lines(B, [[960, 180, 110, C.ink, "ax² + bx + c = 0", "let"], [960, 390, 110, C.ink, "x² + b/a x + c/a = 0", "let:divide"], [960, 600, 110, C.blue, "corner: b/2a squared", "squ:side"], [960, 800, 110, C.blue, "(x + b/2a)² = …", "squ:fill"], [960, 970, 90, C.leaf, "take the root", "roo"]]);
 const D = P.paper(), fD = FM(D, 780, 260, 120, C.red), wD = P.lines(D, [[960, 540, 100, C.ink, "2x² − 3x − 1 = 0", "use:two"], [960, 680, 90, C.blue, "a = 2,  b = −3,  c = −1", "use:so"], [960, 820, 90, C.ink, "b² − 4ac = 9 + 8 = 17", "put:nine"], [960, 970, 96, C.leaf, "x = 1.78  or  x = −0.28", "ans:one"]]);
