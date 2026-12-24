@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P25.9 Gratings</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P25.9"; window.MARKS = {"0":{"a":"s0l1:yellow#1","b":"s0l2:nanometres#1","c":"s0l3:yellows#1"},"1":{"a":"s1l1:step#1","b":"s1l2:between#1","c":"s1l3:pairs#1","d":"s1l4:line#1"},"2":{"a":"s2l1:degrees#1","b":"s2l2:this#1","c":"s2l3:n#2","d":"s2l4:enough#1"},"3":{"a":"s3l1:colours#1","b":"s3l2:lambda#1","c":"s3l3:side#1","d":"s3l4:flies#1"},"4":{"a":"s4l1:two#1","b":"s4l2:angle#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="263.626" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P25.9", title: "Gratings" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "1 mm : 500 = 2000 nm", hintY: 0, draw: (s) => { s.prop(400, 520, "candle", 1.5).in(0.3); s.dot(400, 350, 130, "gold").in("a-0.4").fn((v, t) => { v.o *= 0.35 + 0.1 * Math.sin(9 * t); }); s.box(1250, 330, 760, 170, "#14161c", { r: 6 }).in("2"); s.box(1235, 330, 9, 170, "#ffd23c", { r: 0 }).in("b-3"); s.box(1262, 330, 9, 170, "#ffb52e", { r: 0 }).in("b-1"); s.t(1070, 470, "589.0 nm", 56, { c: "o" }).in("b-3"); s.t(1430, 470, "589.6 nm", 56, { c: "o" }).in("b-1"); s.t(1250, 640, "500 lines per mm", 72, { c: "b" }).in("c-6"); s.t(1250, 760, "how many lines?", 76, { c: "p" }).in("c-2"); } },
+{ k: "idea", n: 4, name: "Many waves in step", draw: (s) => { const p = s.plot(180, 220, 1000, 520, { x: [-1.5, 1.5, 0.5], y: [0, 1, 0.5], xl: "", yl: "", size: 1 }); p.in(0.3); const I = (N) => (x) => { const a = Math.sin(Math.PI * x); return Math.abs(a) < 1e-4 ? 1 : (Math.sin(N * Math.PI * x) / (N * a)) ** 2; }; const Ns = [2, 4, 10, 30], W = ["0.5", "b+2", "c-4", "d-3"]; Ns.forEach((N, i) => { const g = s.g(0, 0, (g) => { const P = []; for (let k = 0; k <= 900; k++) { const x = -1.5 + k / 300; P.push([p.X(x), p.Y(I(N)(x))]); } g.ln(P, ["blue", "green", "orange", "red"][i], 7); }).in(i ? W[i] : 0.5); if (i < 3) g.out(W[i + 1]); const h = s.t(1500, 330, N + " slits", 100, { c: ["b", "e", "o", "r"][i] }).in(i ? W[i] : 0.5); if (i < 3) h.out(W[i + 1]); }); [-1, 0, 1].forEach((m) => s.t(p.X(m), p.Y(0) + 50, "m = " + m, 50, { c: "q" }).in(0.6)); s.t(1500, 560, "d sin θ = m λ", 84, { c: "p" }).in("a-2"); } },
+{ k: "solve", n: 4, name: "", tag: "The two yellows", draw: (s) => { s.t(470, 240, "sin θ = {f:589|2000} = 0.2945", 74, { c: "b" }).in("1+3"); s.t(470, 390, "θ = 17.1°,   Δθ = 0.018°", 70, { c: "r" }).in("2+1"); s.t(470, 580, "{f:λ|Δλ} = m N", 100, { c: "p" }).in("c-1"); s.t(470, 770, "N = {f:589.3|0.6} = 982", 80, { c: "e" }).in("d-4"); const p = s.plot(1030, 240, 700, 450, { x: [588.2, 590.4, 0.6], y: [0, 1, 0.5], xl: "", yl: "", size: 1 }); p.in("3"); const f = (c) => (x) => { const u = (Math.PI * (x - c)) / 0.6; return Math.abs(u) < 1e-6 ? 1 : (Math.sin(u) / u) ** 2; }; p.curve(f(589), 588.2, 590.4, "gold", 10).in("3+1", "draw"); p.curve(f(589.6), 588.2, 590.4, "orange", 10).in("3+3", "draw"); s.t(p.X(589), p.Y(0) + 50, "589.0", 48, { c: "q" }).in("3+1"); s.t(p.X(589.6), p.Y(0) + 50, "589.6", 48, { c: "q" }).in("3+3"); s.t(1380, 830, "just apart", 62, { c: "p" }).in("c"); } },
+{ k: "more", n: 4, name: "", tag: "A grating at home", draw: (s) => { s.dot(420, 470, 250, "#cfd3da", { st: "ink" }).in(0.3); ["#c94f8a", "#d9762f", "#d9c13a", "#4fa66b", "#4a86d1", "#7a4fc0"].forEach((c, i) => { s.g(420, 470, (g) => { g.poly([[0, 0], ...Array.from({ length: 5 }, (_, k) => [245 * Math.cos(-1.1 + i * 0.12 + k * 0.03), 245 * Math.sin(-1.1 + i * 0.12 + k * 0.03)])], c, { o: 0.75 }); }).in("a-" + (2 - i * 0.2)).fn((v, t) => { v.a = 12 * Math.sin(t); }); }); s.dot(420, 470, 60, "#f4efe4", { st: "ink" }).in(0.3); s.t(420, 790, "d = 1.6 µm", 66, { c: "b" }).in("1+4"); s.t(1350, 280, "grating: red goes far", 70, { c: "r" }).in("b-3"); s.t(1350, 400, "prism: blue bends more", 70, { c: "b" }).in("b+1.5"); s.t(1350, 590, "{f:1.6|0.64} = 2.5   →   2 orders", 76, { c: "p" }).in("c-3"); s.t(1350, 760, "star light → what it is made of", 58, { c: "e" }).in("d-3"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 300, "d → angle       N → sharpness", 110, { c: "b" }).in("a-3"); s.t(960, 680, "3 · 400 = 2 · 600", 120, { c: "r" }).in("b-3"); } },
+{ k: "turn", n: 6, name: "", turn: [["1000 lines per mm, λ = 500 nm. Find the angle of the first order.","A thousand lines per millimetre, and five hundred nanometres. Find the angle of the first order.","sin θ = 0.5: 30°"],["The same grating: how many bright lines are there in all?","With the same grating: how many bright lines are there in all?","m = −2 … 2, but m = ±2 at 90°: 3 to be seen"],["Which N splits 500.0 and 500.1 nm in the second order?","How many lines split five hundred, and five hundred point one nanometres, in the second order?","5000 : 2 = 2500"]], size: 48, next: "What a telescope cannot see" }
+]);
+</script>
+</body>
+</html>
