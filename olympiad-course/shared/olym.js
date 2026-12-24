@@ -6,7 +6,7 @@
 (() => {
   const { at: when, go, add, set, clamp } = window.L, K = window.K, { C, G, put, op } = K;
   const COL = { r: "#c8381a", a: "#9a6700", b: "#1f5fa8", g: "#9a6700", e: "#2f7a3b", q: "#6b6860", w: "#ffffff", k: "#22252b", o: "#d9702b", p: "#7a4a9c" };
-  Object.assign(C, { orange: "#d9702b", purple: "#7a4a9c", paper: "#f4efe4", rule: "#d9d1c0", quiet: "#6b6860" });
+  Object.assign(C, { water: "#5aa9d6", orange: "#d9702b", purple: "#7a4a9c", paper: "#f4efe4", rule: "#d9d1c0", quiet: "#6b6860" });
   const col = (c) => COL[c] || C[c] || c;
   const TAGS = { puzzle: ["The puzzle", "#c8381a"], try: ["Try it", "#9a6700"], idea: ["The idea", "#1f5fa8"], solve: ["The solution", "#2f7a3b"], trap: ["The trap", "#7a4a9c"], more: ["One more", "#b4561d"], turn: ["Your turn", "#1f5fa8"] };
 
