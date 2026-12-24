@@ -27,6 +27,11 @@ for l in "$@"; do
       ffmpeg -v error -y -i "$v" -c:v libx264 -preset medium -crf $crf -tune animation -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 96k "/tmp/$l.mp4"
       test "$(stat -c %s "/tmp/$l.mp4")" -gt 6500000 || break
     done
+    if [ "$(stat -c %s "/tmp/$l.mp4")" -gt 7000000 ]; then # very busy pictures: smaller size, fixed total
+      rate=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$v" | awk '{print int(6200000*8/$1/1000-100)}')
+      ffmpeg -v error -y -i "$v" -vf scale=1280:-2 -c:v libx264 -preset medium -b:v ${rate}k -maxrate $((rate*2))k -bufsize $((rate*4))k -tune animation -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 96k "/tmp/$l.mp4"
+      crf="720p"
+    fi
     mv "/tmp/$l.mp4" "$out/$l/drive/$l.mp4"
     echo "$l: Drive copy at quality $crf, $(stat -c %s "$out/$l/drive/$l.mp4") bytes"
   fi
