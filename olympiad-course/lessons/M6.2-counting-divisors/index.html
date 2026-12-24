@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M6.2 Counting divisors</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M6.2"; window.MARKS = {"0":{"a":"s0l1:six#2","b":"s0l2:two#1","c":"s0l2:below#1"},"1":{"a":"s1l1:three#1","b":"s1l2:three#1","c":"s1l2:two#2","d":"s1l3:twelve#1","e":"s1l4:one#1","f":"s1l5:none#1"},"2":{"a":"s2l1:best#1","b":"s2l2:eight#1","c":"s2l3:nine#1","d":"s2l4:eight#1","e":"s2l4:eight#2","f":"s2l5:ten#1"},"3":{"a":"s3l1:second#2","b":"s3l2:divisors#1","c":"s3l3:partner#1","d":"s3l4:ten#1"},"4":{"a":"s4l1:one#1","b":"s4l2:primes#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M6.2", title: "Counting divisors" }, [
+{ k: "puzzle", n: 4, name: "", tryAt: "3", hintAt: "4", wait: 12, hint: "look at the primes inside", hintY: 0, draw: (s) => { s.t(330, 190, "6", 130).in(0.3); ["1", "2", "3", "6"].forEach((v, i) => s.dot(560 + i * 140, 190, 52, "blue", { t: v, size: 66 }).in("a-" + (2.4 - i * 0.7).toFixed(1))); s.t(330, 340, "7", 130).in("2"); ["1", "7"].forEach((v, i) => s.dot(560 + i * 140, 340, 52, "red", { t: v, size: 66 }).in("b+" + i * 0.3)); s.grid(960, 650, 12, 4, 108, "#fffdf7", { gap: 10 }).in("c", "fill", 1.2); for (let i = 1; i < 49; i++) s.t(960 + (((i - 1) % 12) - 5.5) * 108, 650 + (Math.floor((i - 1) / 12) - 1.5) * 108, String(i), 54).in("c+" + (0.3 + i * 0.02).toFixed(2)); } },
+{ k: "idea", n: 5, name: "Build every divisor", draw: (s) => { s.t(480, 200, "12 = 2 × 2 × 3 = {b:2^2} × {r:3^1}", 88).in("a-1.5"); s.t(480, 380, "how many 2s?  0, 1, 2", 78, { c: "b" }).in("b"); s.t(480, 500, "how many 3s?  0, 1", 78, { c: "r" }).in("c"); const v = [["1", "2", "4"], ["3", "6", "12"]]; ["2^0", "2^1", "2^2"].forEach((w, i) => s.t(1250 + i * 200, 190, w, 76, { c: "b" }).in("3+" + (0.5 + i * 0.3))); ["3^0", "3^1"].forEach((w, j) => s.t(1080, 330 + j * 180, w, 76, { c: "r" }).in("3+" + (1.4 + j * 0.3))); v.forEach((r, j) => r.forEach((w, i) => s.box(1250 + i * 200, 330 + j * 180, 180, 160, "#fffdf7", { st: "gold", sw: 7, t: w, tc: "k", size: 96 }).in("3+" + (3 + (j * 3 + i) * 0.7).toFixed(1)))); s.t(960, 720, "(2 + 1) × (1 + 1) = {r:6 divisors}", 110).in("e+1"); s.t(960, 880, "add 1 to every power, then multiply", 80, { c: "p" }).in("e"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { const row = (y, n, f, c, r, m, win) => { if (win) s.box(960, y, 1500, 128, "gold", { o: 0.35, r: 20 }).in("f", "fade"); s.t(400, y, n, 100, { c: win ? "r" : "k" }).in(m); s.t(780, y, f, 88, { c: "b" }).in(m + "+0.8"); s.t(1200, y, c, 88).in(m + "+1.8"); s.t(1560, y, r, 104, { c: win ? "r" : "e" }).in(win ? "f" : m + "+2.6"); }; s.t(1560, 150, "divisors", 64, { c: "q" }).in("a"); row(260, "24", "2^3 × 3", "4 × 2", "8", "2"); row(395, "36", "2^2 × 3^2", "3 × 3", "9", "3"); row(530, "40", "2^3 × 5", "4 × 2", "8", "4"); row(665, "42", "2 × 3 × 7", "2 × 2 × 2", "8", "d+0.6"); row(800, "48", "2^4 × 3", "5 × 2", "10", "5", true); s.t(960, 950, "1, 2, 3, 4, 6, 8, 12, 16, 24, 48", 80, { c: "q" }).in("f+2"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { for (let i = 1; i <= 16; i++) { const x = 170 + ((i - 1) % 16) * 105, q = Math.sqrt(i) % 1 === 0; s.box(x, 300, 92, 190, "blue", { r: 8, t: String(i), size: 54 }).in("1+" + (0.4 + i * 0.05).toFixed(2)); if (q) { s.box(x, 300, 92, 190, "gold", { r: 8 }).in("d-0.4", "fade"); s.t(x, 300, String(i), 54).in("d-0.4"); } } s.t(500, 560, "12 = 1 × 12", 88).in("3+3"); s.t(500, 670, "12 = 2 × 6", 88).in("3+4.4"); s.t(500, 780, "12 = 3 × 4", 88).in("3+5.8"); s.t(1400, 560, "9 = 1 × 9", 88).in("c-0.5"); s.t(1400, 670, "9 = {r:3 × 3}", 88).in("c"); s.t(960, 930, "open: 1, 4, 9, 16, ..., 100", 92, { c: "p" }).in("d"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 270, "48 = 2^4 × 3^1", 130).in("1+1"); s.t(620, 480, "4 × 1 = 4", 110, { c: "q" }).in("a"); s.no(620, 640, 1.2).in("a+0.6"); s.t(1300, 480, "5 × 2 = 10", 110, { c: "e" }).in("a+2.5"); s.yes(1300, 640, 1.2).in("a+3"); s.t(960, 850, "powers of primes only", 92, { c: "p" }).in("b"); } },
+{ k: "turn", n: 6, name: "", turn: [["How many divisors does 100 have?","How many divisors does one hundred have?","9, because 100 = 2^2 × 5^2 and 3 × 3 = 9"],["Find the smallest number with exactly 6 divisors.","Which is the smallest number with exactly six divisors?","12 (2^2 × 3); the next are 18 and 20"],["A number has exactly 3 divisors. What kind of number is it? How many are there below 100?","Some numbers have exactly three divisors. What kind of numbers are they, and how many are there below one hundred?","Squares of primes: 4, 9, 25, 49. Four of them"]], size: 44, next: "HCF and LCM together" }
+]);
+</script>
+</body>
+</html>

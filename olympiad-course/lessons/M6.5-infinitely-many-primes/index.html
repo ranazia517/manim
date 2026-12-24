@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M6.5 Infinitely many primes</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M6.5"; window.MARKS = {"0":{"a":"s0l1:everywhere#1","b":"s0l2:six#1","c":"s0l3:last#1"},"1":{"a":"s1l1:seven#1","b":"s1l2:thirty-one#1","c":"s1l3:none#1","d":"s1l4:not#1"},"2":{"a":"s2l1:all#1","b":"s2l2:all#1","c":"s2l3:q#1","d":"s2l3:one#2","e":"s2l4:not#1","f":"s2l5:infinitely#1"},"3":{"a":"s3l1:among#1","b":"s3l2:divides#1","c":"s3l2:prime#1","d":"s3l3:exclamation#1","e":"s3l4:no#1"},"4":{"a":"s4l1:not#1","b":"s4l2:new#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M6.5", title: "Infinitely many primes" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "pretend you have the complete list", hintY: 0, draw: (s) => { const pr = (n) => { for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return n > 1; }; const g = s.grid(470, 480, 10, 10, 66, (i, j) => (pr(j * 10 + i + 1) ? "red" : "#e2dbc9"), { gap: 6 }).in(0.3, "fill", 2); s.t(470, 860, "1 to 100", 70, { c: "q" }).in("a"); const bars = [["1 to 100", 25, "a+2"], ["1000 to 1100", 16, "2+3"], ["1 000 000 to 1 000 100", 6, "b"]]; bars.forEach(([w, n, m], i) => { s.t(1000, 210 + i * 190, w, 62, { a: "left", w: 800, c: "q" }).in(m); s.box(1000 + n * 13, 290 + i * 190, n * 26, 74, "red", { r: 8 }).in(m); s.t(1040 + n * 26, 290 + i * 190, String(n), 74, { a: "left", w: 200 }).in(m); }); s.t(1330, 810, "the last prime = ?", 104, { c: "p" }).in("c"); } },
+{ k: "idea", n: 4, name: "One more than a product", draw: (s) => { s.t(700, 230, "2 × 3 + 1 = {r:7}", 116).in("a"); s.t(700, 430, "2 × 3 × 5 + 1 = {r:31}", 116).in("b"); s.grid(1520, 330, 7, 1, 74, (i) => (i < 6 ? "blue" : "red")).in("a+0.5"); [["31 = 2 × 15 + {r:1}", "2+7"], ["31 = 3 × 10 + {r:1}", "2+9"], ["31 = 5 × 6 + {r:1}", "2+11"]].forEach(([w, m], i) => s.t(400 + i * 560, 600, w, 70, { w: 560, c: "k" }).in(m)); s.t(960, 740, "always 1 left over", 92, { c: "e" }).in("c"); s.t(960, 890, "so a new prime must be inside!", 104, { c: "p" }).in("d"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { s.box(960, 200, 1300, 170, "#fffdf7", { st: "ink", sw: 7, r: 16 }).in(0.3); s.t(960, 200, "all primes:  2, 3, 5, 7, ..., p", 100).in("a"); s.t(960, 400, "N = 2 × 3 × 5 × ... × p + 1", 106, { c: "b" }).in("b"); s.t(960, 550, "N has a prime divisor {r:q}", 88).in("c"); s.t(960, 690, "q on the list?  then q divides {r:1}", 88).in("d-2"); s.no(1700, 690, 1.1).in("4+1"); s.t(960, 890, "no list is complete:  {p:infinitely many primes}", 92).in("f"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.t(960, 180, "5! = 1 × 2 × 3 × 4 × 5 = 120", 96).in("2+3"); [["122", "120 + 2", "2"], ["123", "120 + 3", "3"], ["124", "120 + 4", "4"], ["125", "120 + 5", "5"]].forEach(([n, w, d], i) => { const x = 360 + i * 400, m = ["2+7.5", "b+1", "b+4", "b+4.8"][i]; s.box(x, 420, 350, 270, "#fffdf7", { st: "blue", sw: 8, r: 22 }).in(m); s.t(x, 355, n, 100).in(m); s.t(x, 480, `${d} divides it`, 58, { c: "b", w: 340 }).in(m + "+0.4"); }); s.t(960, 700, "101! + 2,  101! + 3,  ...,  101! + 101", 96).in("d+3"); s.t(960, 870, "100 numbers in a row, no prime", 96, { c: "r" }).in("e"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 290, "2 × 3 × 5 × 7 × 11 × 13 + 1 = 30031", 98).in("a+1"); s.t(960, 480, "= {r:59 × 509}", 130).in("a+9"); s.t(960, 730, "N is not always prime,\nbut it always hides a new one", 96, { c: "p" }).in("b"); } },
+{ k: "turn", n: 6, name: "", turn: [["Which new prime do you find with the list 2, 7?","Somebody says the only primes are two and seven. Use Euclid's trick. Which new primes do you find?","2 × 7 + 1 = 15 = 3 × 5, so 3 and 5"],["Find 6 numbers in a row that are not prime, and explain why.","Find six numbers in a row that are not prime, and explain why.","7! + 2 to 7! + 7 works; the first are 90 to 95"],["Show that there are infinitely many primes of the form 4k + 3.","Three, seven, eleven, nineteen. These primes leave the rest three when you divide by four. Show that they never end.","Take 4 × (their product) − 1. It leaves rest 3, so not all its primes leave rest 1, and none on the list divides it"]], size: 44, next: "Remainders as a clock" }
+]);
+</script>
+</body>
+</html>

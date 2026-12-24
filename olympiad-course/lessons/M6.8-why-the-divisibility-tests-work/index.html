@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M6.8 Why the divisibility tests work</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M6.8"; window.MARKS = {"0":{"a":"s0l1:eighteen#1","b":"s0l2:why#1","c":"s0l3:eleven#1"},"1":{"a":"s1l1:single#1","b":"s1l2:left#1","c":"s1l2:one#4","d":"s1l3:eight#2","e":"s1l4:digits#1","f":"s1l5:three#2"},"2":{"a":"s2l1:minus#2","b":"s2l1:plus#2","c":"s2l2:changing#1","d":"s2l3:minus#2","e":"s2l4:zero#2","f":"s2l5:six#1"},"3":{"a":"s3l1:away#1","b":"s3l2:other#1","c":"s3l3:nine#1","d":"s3l4:four#1"},"4":{"a":"s4l1:useless#1","b":"s4l2:reason#2"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M6.8", title: "Why the divisibility tests work" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "1000 = 999 + 1 and 10 = 11 − 1", hintY: 0, draw: (s) => { s.cards(600, 240, ["5", "2", "8", "3"], 170, { st: "blue" }).forEach((n, i) => n.in(0.4 + i * 0.2)); s.t(1380, 240, "5 + 2 + 8 + 3 = {r:18}", 86).in("a-2"); s.t(960, 470, "why?", 150, { c: "p" }).in("b"); s.cards(700, 720, ["3", "", "5", "2"], 170, { st: "red" }).forEach((n, i) => n.in("c-4")); s.dot(602, 720, 74, "ink").in("c-3"); s.dot(655, 765, 26, "ink").in("c-3"); s.t(1420, 720, "divisible by 11", 90, { c: "r" }).in("c"); } },
+{ k: "idea", n: 5, name: "Sweets in bags of nine", draw: (s) => { const it = [["5", "1000 = 999 + {r:1}", "red", "c"], ["2", "100 = 99 + {r:1}", "blue", "b+3"], ["8", "10 = 9 + {r:1}", "green", "b"], ["3", "1", "gold", "a"]]; it.forEach(([d, w, c, m], i) => { const y = 190 + i * 145; s.box(330, y, 130, 118, c, { t: d, size: 88, r: 16 }).in("1+" + (0.5 + i)); s.t(480, y, "×", 80, { c: "q" }).in(m); s.t(830, y, w, 86).in(m); s.arr(1160, y, 1290, y, "q", 11).in("3+" + (3.5 + i * 1.4).toFixed(1)); s.t(1440, y, i === 3 ? "3 left" : `${d} left`, 86, { c: "r" }).in("3+" + (3.7 + i * 1.4).toFixed(1)); }); s.t(960, 810, "rest of 5283 = rest of 5 + 2 + 8 + 3", 96, { c: "p" }).in("e"); s.t(960, 930, "for 9, and also for 3", 76, { c: "q" }).in("f"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { s.table(960, 130, [["1000", "100", "10", "1"], ["1001 − 1", "99 + 1", "11 − 1", "1"], ["{r:−}", "{b:+}", "{r:−}", "{b:+}"]], { cw: 380, rh: 105, size: 74, ins: [0.3, ["b+4.5", "b-2", "a-1.5", 0.5], ["c-1.5", "c-1.9", "c-2.3", "c-2.7"]] }).in(0.2); s.t(960, 560, "{b:+2} {r:− 5} {b:+ ■} {r:− 3} = ■ − 6", 112).in("3+2"); s.t(960, 710, "■ − 6 is between −6 and 3, so it is 0", 80, { c: "q" }).in("e-2"); s.t(960, 860, "■ = {p:6}        3652 = 11 × 332", 110).in("f"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.kid(230, 900, 1.35, "noor", { mood: "smile", look: [0.7, -0.4], rh: [120, -160] }).in(0.2); s.kid(1690, 900, 1.35, "sami", { mood: "open", look: [-0.7, -0.4], lh: [-120, -160] }).in(0.2); s.steps(520, 200, [["1+3", "74 825"], ["1+6.5", "7 + 4 + 8 + 2 + 5 = 26"], ["a", "74 825 − 26 = 74 799"], ["2+1.5", "7 {x:4} 7 9 9"], ["2+6", "7 + 7 + 9 + 9 = 32"]], { size: 88, gap: 130, w: 950 }); s.t(960, 850, "36 − 32 = {r:4}", 110).in("c+3"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 280, "25:  2 + 5 = 7", 120).in("a"); s.t(960, 430, "but 7 does not divide 25", 90, { c: "q" }).in("a+2.5"); s.no(1530, 280, 1.2).in("a+3"); s.t(960, 650, "9 and 3: because 10 = 9 + 1", 86, { c: "b" }).in("2+0.5"); s.t(960, 770, "11: because 10 = 11 − 1", 86, { c: "r" }).in("2+1.3"); s.t(960, 890, "4: because 100 = 25 × 4", 86, { c: "e" }).in("2+3.5"); } },
+{ k: "turn", n: 6, name: "", turn: [["Which digit makes 47■2 divisible by 9?","Four, seven, a blot, two. Which digit makes this number divisible by nine?","5, because 4 + 7 + 2 = 13 and 18 − 13 = 5"],["Is 918 082 divisible by 11?","Can nine hundred and eighteen thousand and eighty-two be divided by eleven?","2 − 8 + 0 − 8 + 1 − 9 = −22, so yes"],["A palindrome like 7447 has an even number of digits. Show that 11 always divides it.","A palindrome reads the same from both sides, like seven, four, four, seven. If it has an even number of digits, eleven always divides it. Show why.","Equal digits stand on places with opposite signs, so they cancel to 0"]], size: 46, next: "Squares and their remainders" }
+]);
+</script>
+</body>
+</html>

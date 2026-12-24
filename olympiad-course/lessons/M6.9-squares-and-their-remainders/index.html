@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M6.9 Squares and their remainders</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M6.9"; window.MARKS = {"0":{"b":"s0l2:fifty-four#1","c":"s0l2:zeros#1","d":"s0l3:few#1"},"1":{"a":"s1l1:digits#1","b":"s1l2:one#3","c":"s1l3:eight#1","d":"s1l4:zero#1","e":"s1l4:one#3","f":"s1l5:three#1"},"2":{"a":"s2l1:done#1","b":"s2l2:two#2","c":"s2l3:perhaps#1","d":"s2l4:odd#1","e":"s2l5:another#1"},"3":{"a":"s3l1:square#1","b":"s3l2:two#2","c":"s3l2:never#1","d":"s3l3:both#1","e":"s3l4:one#1"},"4":{"a":"s4l1:fourteen#1","b":"s4l2:prove#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M6.9", title: "Squares and their remainders" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "which last digits never appear?", hintY: 0, draw: (s) => { [1, 2, 3, 4, 5, 6].forEach((v, i) => { s.grid(230 + i * 290, 210, v, v, 200 / Math.max(v, 3), "blue", { gap: 4 }).in(0.3 + i * 0.4, "fill", 0.5); s.t(230 + i * 290, 370, String(v * v), 72).in(0.5 + i * 0.4); }); s.t(960, 530, "1 234 567", 120, { c: "r" }).in("a"); s.t(960, 670, "987 654", 120, { c: "r" }).in("b"); s.t(960, 810, "1 000 ... 000     (101 zeros)", 100, { c: "r" }).in("c"); } },
+{ k: "idea", n: 5, name: "The fingerprints of squares", draw: (s) => { const X = (i) => 400 + i * 145; s.t(190, 180, "digit", 66, { c: "q", w: 300 }).in("a-0.5"); s.t(190, 310, "square", 66, { c: "q", w: 300 }).in("a"); [0, 1, 4, 9, 6, 5, 6, 9, 4, 1].forEach((v, i) => { const m = "2+" + (i * 1.45).toFixed(2); s.t(X(i), 180, String(i), 92).in("a-0.3"); s.box(X(i), 310, 120, 120, ["#fffdf7", "blue", "", "", "green", "gold", "red", "", "", "purple"][v], { t: String(v), size: 84, r: 16, tc: v === 0 ? "k" : "w", st: "ink", sw: 5 }).in(m); }); s.t(620, 480, "yes:  0  1  4  5  6  9", 92, { c: "e" }).in("3"); s.t(1420, 480, "never:  2  3  7  8", 92, { c: "r" }).in("c-1.5"); s.t(960, 650, "(2k)^2 = 4k^2   →   rest {b:0}", 92).in("d-1.5"); s.t(960, 780, "(2k + 1)^2 = 4(k^2 + k) + 1   →   rest {b:1}", 92).in("e-2.5"); s.t(960, 920, "a square leaves 0 or 1 when divided by 4", 88, { c: "p" }).in("f-1"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { const r = (y, n, w, m, m2) => { s.t(420, y, n, 92).in(m); s.t(1200, y, w, 82, { c: "q", w: 1000 }).in(m2); s.no(1730, y, 1).in(m2 + "+0.6"); }; r(230, "1 234 56{r:7}", "ends in 7", "1", "a-1"); r(420, "987 6{r:54}", "54 = 4 × 13 + 2", "2", "b"); r(610, "10^{101}", "2^{101} × 5^{101}: odd powers", "3", "d-1"); s.t(960, 850, "a test can only say NO", 110, { c: "p" }).in("e-3"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.grid(300, 330, 3, 3, 82, "blue").in("1+1.5"); s.t(480, 330, "+", 110).in("1+2"); s.grid(700, 330, 5, 5, 66, "red").in("1+2.4"); s.t(500, 560, "9 + 25 = 34", 92).in("a+1"); s.t(1400, 260, "1 + 1 = {r:2}   (mod 4)", 110).in("b"); s.t(1400, 420, "never a square", 100, { c: "e" }).in("c"); const T = [[1130, 830], [1130, 640], [1390, 830]]; s.poly([[1130, 850], [1380, 850], [1380, 662]], "gold", { st: "ink" }).in("3+2"); s.t(1255, 905, "4", 66).in("3+2.4"); s.t(1420, 760, "3", 66).in("3+2.4"); s.t(1220, 720, "5", 66).in("3+2.4"); s.t(1660, 760, "never both odd", 74, { c: "p", w: 480 }).in("d"); s.t(500, 800, "mod 3:  rest 0 or 1", 92, { c: "b" }).in("e"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 270, "214 ends in 4", 116).in("a-1"); s.t(960, 430, "45 = 4 × 11 + 1", 116).in("a+1.5"); s.no(1550, 270, 1.2).in("a+4"); s.no(1550, 430, 1.2).in("a+4.4"); s.t(960, 640, "14^2 = 196     15^2 = 225", 90, { c: "q" }).in("a+4.4"); s.t(960, 840, "square → test passed, not the other way", 90, { c: "p" }).in("b"); } },
+{ k: "turn", n: 6, name: "", turn: [["Which of 8649, 5778, 2023 could be squares? Check them.","Which of these could be squares? Eight thousand six hundred and forty-nine, five thousand seven hundred and seventy-eight, two thousand and twenty-three. Check them.","Only 8649 = 93^2. The others end in 8 and 3"],["Can 11, 111, 1111, ... ever be a square?","Eleven, one hundred and eleven, one thousand one hundred and eleven, and so on. Is one of them a square?","No. They all end in 11, so they leave 3 when divided by 4"],["Show that x^2 = 3y^2 + 2 has no whole-number solution.","Show that x squared equals three y squared plus two has no solution in whole numbers.","The right side leaves 2 when divided by 3, but squares leave only 0 or 1"]], size: 46, next: "Factor to solve" }
+]);
+</script>
+</body>
+</html>

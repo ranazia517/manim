@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M6.6 Remainders as a clock</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M6.6"; window.MARKS = {"0":{"a":"s0l1:thursday#1","b":"s0l2:thousand#1","c":"s0l3:ten#1"},"1":{"a":"s1l1:again#1","b":"s1l2:back#2","c":"s1l3:three#1","d":"s1l4:seven#1","e":"s1l5:at#1"},"2":{"a":"s2l1:left#1","b":"s2l2:six#1","c":"s2l3:wednesday#1","d":"s2l4:back#1","e":"s2l5:twenty-seven#1","f":"s2l5:at#1"},"3":{"a":"s3l1:seven#1","b":"s3l2:one#1","c":"s3l3:one#4","d":"s3l3:two#4","e":"s3l4:dance#1"},"4":{"a":"s4l1:one#2","b":"s4l2:power#1","c":"s4l2:seven#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M6.6", title: "Remainders as a clock" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "throw away the full weeks", hintY: 0, draw: (s) => { s.box(560, 460, 520, 560, "#fffdf7", { st: "ink", sw: 9, r: 26 }).in(0.3); s.box(560, 240, 520, 120, "red", { r: 20, t: "today", size: 80 }).in(0.4); s.t(560, 520, "Thursday", 116).in("a"); s.arr(870, 460, 1090, 460, "blue", 20).in("b"); s.t(980, 370, "1000 days", 62, { c: "b" }).in("b"); s.box(1380, 460, 520, 560, "#fffdf7", { st: "ink", sw: 9, r: 26 }).in("b"); s.box(1380, 240, 520, 120, "purple", { r: 20, t: "then", size: 80 }).in("b"); s.t(1380, 520, "?", 220, { c: "p" }).in("b+0.4"); } },
+{ k: "idea", n: 5, name: "A clock with seven hours", draw: (s) => { const X = 520, Y = 520, r = 300, D = ["Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed"], P = (k, q = r) => [X + q * Math.sin((2 * Math.PI * k) / 7), Y - q * Math.cos((2 * Math.PI * k) / 7)]; s.ring(X, Y, r, r, "ink", 9).in(0.3, "draw", 1.2); D.forEach((d, i) => { s.dot(...P(i), 50, i ? "blue" : "red", { t: String(i), size: 60 }).in("a+" + (0.8 + i * 0.25).toFixed(2)); const q = P(i, 415); s.t(q[0], q[1], d, 60, { c: "q", w: 200 }).in("1+" + (0.5 + i * 0.2).toFixed(1)); }); const b = s.dot(...P(0), 28, "gold", { st: "ink" }).in("2"); b.fn((v, t) => { const k = 7 * s.go("2+0.5", 1.6) + 10 * s.go("3+1.8", 3.2), q = P(k, 210); v.x = q[0]; v.y = q[1]; }); s.steps(1080, 260, [["b", "7, 14, 21 → 0"], ["c", "17 = 2 × 7 + {r:3}"], ["d", "17 ≡ 3   (mod 7)"], ["e", "throw away 7s at any time"]], { size: 88, gap: 165, w: 820 }); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { s.steps(170, 220, [["1+5", "1000 − {b:700} = 300"], ["a+3.5", "300 − {b:280} = 20"], ["2+1", "20 − {b:14} = {r:6}"]], { size: 92, gap: 130, w: 800 }); s.t(560, 640, "1000 = 142 × 7 + {r:6}", 96).in("b+2"); ["Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed"].forEach((d, i) => { s.box(200 + i * 253, 850, 225, 130, i === 6 ? "red" : i ? "blue" : "#3a3f47", { t: d, size: 72, r: 16 }).in("3+" + (i * 0.75).toFixed(2)); }); s.steps(1090, 220, [["d", "+6 is the same as {r:−1}"], ["5+2", "10 ≡ 3"], ["e", "1000 ≡ 3 × 3 × 3 = 27"], ["f-2", "27 ≡ {r:6}"]], { size: 88, gap: 130, w: 800 }); } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.t(960, 190, "2^{100} ÷ 7:  rest = ?", 120).in("a-1.5"); s.table(960, 330, [["power", "2^1", "2^2", "2^3", "2^4", "2^5", "2^6"], ["rest", "2", "4", "{r:1}", "2", "4", "{r:1}"]], { cw: [260, 190, 190, 190, 190, 190, 190], rh: 120, size: 78, head: true, ins: ["2", ["2", "2+2.4", "2+3.6", "b", "3+0.4", "3+0.9", "3+1.4"]] }).in("2"); s.t(960, 690, "100 = 33 × 3 + {b:1}", 100).in("c"); s.t(960, 850, "2^{100} ≡ 1^{33} × 2^{b:1} = {r:2}", 110).in("d"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { ["Thu", "Fri", "Sat"].forEach((d, i) => { s.box(560 + i * 400, 270, 320, 150, i ? "blue" : "red", { t: d, size: 90, r: 18 }).in(0.3 + i * 0.2); s.t(560 + i * 400, 410, String(i), 110, { c: i ? "b" : "r" }).in("a+" + (1 + i * 0.6)); }); s.t(960, 640, "2^{100} is not 2^{2}, though 100 ≡ 2 (mod 7)", 88).in("b"); s.no(960, 760, 1).in("b+1.5"); s.t(960, 900, "the pattern 2, 4, 1 has length 3", 88, { c: "e" }).in("c"); } },
+{ k: "turn", n: 6, name: "", turn: [["It is 9 o'clock. What time does the clock show in 100 hours?","It is nine o'clock. What time does the clock show in one hundred hours?","1 o'clock (100 = 8 × 12 + 4)"],["What is the rest of 1234 × 5678 divided by 9?","What is the rest when one thousand two hundred and thirty-four times five thousand six hundred and seventy-eight is divided by nine?","1234 ≡ 1 and 5678 ≡ 8, so 8"],["Show that 3^{105} + 4^{105} can be divided by 7.","Show that three to the power one hundred and five, plus four to the power one hundred and five, can be divided by seven.","4 ≡ −3, and the power is odd, so the two parts cancel"]], size: 46, next: "Last digits" }
+]);
+</script>
+</body>
+</html>
