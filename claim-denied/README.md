@@ -2,13 +2,26 @@
 
 Vertical paper cut-out Shorts. A deadpan insurance adjuster looks into a real plan that went absurdly wrong.
 Each episode is a page whose picture depends only on the time, like the lessons in `course/`.
+`001-whale` is self-contained. Later episodes share `kit/` (drawing, captions, closing form, sound); `002-bats` is the example to copy.
 
-1. `lines.json`: the script, one spoken line per row (`A` adjuster, `O` owner).
-2. `node voice.mjs 001-whale`: record the voices (Kokoro, free). Convert to 16-bit WAV, then check them against the script.
-3. `python3 001-whale/build_audio.py`: timing, sound effects, music, word times and `captions.srt`.
-4. `scenes.js`: the pictures. Open `index.html` and click to play.
-5. `node shots.mjs 001-whale sheet.jpg 0.5 3 25`: look at chosen moments.
-6. `node render.mjs 001-whale`: the MP4.
+## Make an episode
 
-Rules: verify every fact with two sources; do not name or draw real people; change the claimant, structure and verdict every time.
-Font: Lilita One (SIL Open Font License).
+1. Take the next story from `backlog.md`. Open at least two good sources and check every fact in the script. Write them in `sources.md`.
+2. `NNN-name/lines.json` (one spoken line per row, `A` is the adjuster), `voices.json`, and `index.html` copied from `kit/page.html`. Aim for 30 to 50 seconds, 90 to 130 words.
+3. `node voice.mjs NNN-name [line ids]`, then `node check_voice.mjs NNN-name`. Reword and re-record any line that is misheard. Harmless differences are fine (firebombs, hangar).
+4. `build_audio.py`: pauses, events (`e.EV`, always with `stamp`), effects and a tune of its own. Run it.
+5. `scenes.js`: characters, props and scenes, then `episode({ no, quiet, chipOff, scenes })`. Draw crowds with `lite()`, or frames become very slow.
+6. `node shots.mjs NNN-name sheet.jpg a1+.3 g3:14 stamp+1.6 ...`: look at every scene. Text must fit its sign, captions must not hide the joke, nothing may be cut off.
+7. `node render.mjs NNN-name` (about four minutes, in the background), then check the MP4: length, decoding, about -15 LUFS, one frame a second.
+8. Publish `meta.json`: Zapier "Make API Mutating Request", POST to `https://www.googleapis.com/upload/youtube/v3/videos` (`uploadType=resumable`, `part=snippet,status`, `notifySubscribers=false`), then `curl -X PUT` the file to the returned address. Add it to playlist `PLU1DA4Qr3EJc` (`playlistItems`), send `captions.srt` the same way (`captions`), and confirm it is processed and public. Mark the story done in `backlog.md` with its video id.
+
+## Rules
+
+- Do not name or draw real people. The dialogue is invented; the events must be true. The description says so.
+- Joke about the decision, never about victims. Skip stories where people died, unless the deaths are not part of the joke and it can be told kindly.
+- Change the claimant, the way the story unfolds, the look, the music and the verdict every time. YouTube does not pay for interchangeable videos.
+- No wolves, animals in suits, noir, or marketing exposés.
+- Publish as public, not made for kids. The channel's daily upload limit is shared; keep space for these Shorts first.
+- Keep keys, tokens and upload addresses out of this repository.
+
+Font: Lilita One (SIL Open Font License). Voices: Kokoro. Sounds and music are synthesised by the scripts.
