@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P6.3 Chain and product rules</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P6.3"; window.MARKS = {"0":{"a":"s0l1:one#1","b":"s0l2:four#1","c":"s0l3:slower#1"},"1":{"a":"s1l1:first#2","b":"s1l2:t#3","c":"s1l3:top#1","d":"s1l4:v#3"},"2":{"a":"s2l1:moment#1","b":"s2l2:zero#1","c":"s2l3:x#4","d":"s2l4:v#4","e":"s2l5:second#2"},"3":{"a":"s3l1:enormous#1","b":"s3l2:leaves#1","c":"s3l3:ten#1","d":"s3l4:surface#1","e":"s3l4:millimetre#1"},"4":{"a":"s4l1:five#3","b":"s4l2:steep#1","c":"s4l2:too#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="288.288" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="286.89" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P6.3", title: "Chain and product rules" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "x² + y² = 25, all the time", hintY: 0, draw: (s) => { const X0 = 420, Y0 = 860, z = 125; s.box(X0 - 30, 520, 60, 700, "#cfc6b3", { r: 0, st: "ink", sw: 4 }).in(0.1, "fade"); s.ln([[X0 - 60, Y0], [1300, Y0]], "ink", 10).in(0.1, "fade"); const l = s.ln("M0 0", "wood", 22).in(0.2, "fade"); const g = (t) => 1.4 + 1.6 * Math.min(1, Math.max(0, (t - s.at("a-1.5")) / (s.at("b-1.5") - s.at("a-1.5")))); s.each((t) => { const x = g(t), y = Math.sqrt(25 - x * x); l.d(`M${X0 + x * z} ${Y0}L${X0} ${Y0 - y * z}`); }); s.arr(850, 815, 1030, 815, "red", 16).in("a"); s.t(1130, 760, "1 m/s", 84, { c: "r" }).in("a"); s.arr(490, 380, 490, 550, "blue", 16).in("c-1"); s.t(580, 380, "?", 130, { c: "b" }).in("c-1"); s.t(1300, 330, "x = 3 m\ny = 4 m", 100).in("b"); s.t(690, 530, "5 m", 76, { c: "q" }).in(1); } },
+{ k: "idea", n: 4, name: "Gears and rectangles", draw: (s) => { const gear = (x, y, r, n, c, w, m) => { const g = s.g(x, y, (q) => { for (let i = 0; i < n; i++) { const a = (i * 2 * Math.PI) / n; q.ln([[0.86 * r * Math.cos(a), 0.86 * r * Math.sin(a)], [1.13 * r * Math.cos(a), 1.13 * r * Math.sin(a)]], c, 22); } q.dot(0, 0, r, c, { st: "ink" }); q.dot(0, -r * 0.6, r * 0.13, "white"); }).in(m); g.fn((v, t) => { v.a = t * w; }); }; gear(250, 330, 170, 24, "blue", 12, 0.2); gear(500, 330, 60, 8, "red", -36, "1+1.5"); gear(622, 330, 40, 6, "gold", 72, "1+4"); s.t(450, 580, "× 3        × 2", 80).in("a-1"); s.t(450, 700, "{f:dy|dt} = {f:dy|du} × {f:du|dt}", 116, { c: "b" }).in("b-3"); s.ln([[900, 170], [900, 880]], "rule", 6).in("3", "fade"); s.box(1300, 400, 460, 300, "blue", { o: 0.35, st: "ink", r: 0 }).in("3+1"); s.box(1550, 400, 40, 300, "red", { r: 0 }).in("c-1.5"); s.box(1300, 230, 460, 40, "green", { r: 0 }).in("c"); s.t(1300, 400, "u × v", 92).in("3+1.4"); s.t(1300, 610, "u", 76).in("3+1.4"); s.t(1025, 400, "v", 76).in("3+1.4"); s.t(1390, 760, "(uv)′ = {r:u′v} + {e:uv′}", 104).in("d-3"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { s.steps(180, 260, [["a", "x^2 + y^2 = 25"], ["c", "2x {f:dx|dt} + 2y {f:dy|dt} = {b:0}"], ["d", "v{s:y} = −{f:x|y} v{s:x}"], ["5+2", "v{s:y} = −{f:3|4} × 1 m/s"], ["e", "= {r:−0.75 m/s}"]], { size: 84, gap: 150, w: 1000 }); const X0 = 1330, Y0 = 820, z = 105; s.ln([[X0, 230], [X0, Y0], [1800, Y0]], "ink", 9).in(0.2, "fade"); const l = s.ln("M0 0", "wood", 18).in(0.2, "fade"); s.each((t) => { const x = 3 + 1.2 * Math.sin(Math.max(0, t) * 0.4), y = Math.sqrt(25 - x * x); l.d(`M${X0 + x * z} ${Y0}L${X0} ${Y0 - y * z}`); }); s.t(1500, 880, "x", 80).in(0.6); s.t(1265, 560, "y", 80).in(0.6); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const p = s.plot(230, 200, 700, 480, { x: [0, 5, 1], y: [0, 8, 2], xl: "x in m", yl: "speed of the top, m/s" }).in(0.3); p.curve((x) => x / Math.sqrt(25 - x * x), 0, 4.96, "red", 12).in("1+2", "draw", 2.5); s.t(580, 850, "infinite? The top leaves the wall!", 66, { c: "p", w: 900 }).in("b"); const b = s.g(1450, 370, (q) => q.dot(0, 0, 100, "red", { st: "ink", o: 0.8 })).in("3"); b.fn((v, t) => { v.s = 0.8 + 0.5 * Math.min(1, Math.max(0, t - s.at("3")) / 8); }); s.t(1450, 370, "r = 10 cm", 56, { c: "w" }).in("c"); s.t(1450, 600, "V = {f:4|3}π r^3", 84).in("4"); s.t(1450, 730, "{f:dV|dt} = 4π r^2 {f:dr|dt}", 84, { c: "b" }).in("d-3"); s.t(1450, 870, "{f:100|1257} ≈ {r:0.08 cm/s}", 84).in("e-2"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(860, 230, "(sin 5t)′ = cos 5t", 116, { c: "r" }).in(3); s.no(1500, 230, 1.3).in("a-1"); s.t(860, 400, "(sin 5t)′ = {r:5} cos 5t", 116, { c: "e" }).in("a"); s.yes(1500, 400, 1.3).in("a"); const p = s.plot(330, 540, 1260, 300, { x: [0, 6.3, 100], y: [-1.1, 1.1, 100], xl: "t", yl: "", grid: false }).in("2"); p.curve((x) => Math.sin(x), 0, 6.28, "blue", 9).in("2+0.3", "draw"); p.curve((x) => Math.sin(5 * x), 0, 6.28, "red", 9).in("b-1", "draw", 1.5); } },
+{ k: "turn", n: 6, name: "", turn: [["Differentiate sin 3t and e^{−2t}.","Differentiate sine of three t. And e to the power of minus two t.","3 cos 3t and −2e^{−2t}"],["The side of a square is 10 cm and grows by 2 cm/s. How fast does the area grow?","The side of a square is ten centimetres, and it grows by two centimetres per second. How fast does the area grow?","2 × 10 × 2 = 40 cm²/s"],["A lamp hangs 5 m high. Noor is 1.5 m tall and walks away with 1.4 m/s. How fast does the tip of her shadow move?","A lamp hangs five metres high. Noor is one point five metres tall, and walks away from it with one point four metres per second. How fast does the tip of her shadow move?","Similar triangles: tip = x × 5 ÷ 3.5, so 2 m/s"]], size: 48, next: "The quickest path" }
+]);
+</script>
+</body>
+</html>

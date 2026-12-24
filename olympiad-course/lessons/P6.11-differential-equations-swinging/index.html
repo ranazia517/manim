@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P6.11 Differential equations: swinging</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P6.11"; window.MARKS = {"0":{"a":"s0l1:down#2","b":"s0l2:take#1","c":"s0l3:far#1"},"1":{"a":"s1l1:back#1","b":"s1l2:sine#2","c":"s1l3:x#2","d":"s1l4:omega#2"},"2":{"a":"s2l1:x#2","b":"s2l2:twenty#1","c":"s2l3:seconds#1","d":"s2l4:same#1","e":"s2l5:time#1"},"3":{"a":"s3l1:l#1","b":"s3l1:seconds#1","c":"s3l2:back#1","d":"s3l3:same#1","e":"s3l4:squared#1"},"4":{"a":"s4l1:x#1","b":"s4l2:tip#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="270.554" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="269.15" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P6.11", title: "The equation of every swing" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "m a = −k x", hintY: 0, draw: (s) => { s.box(560, 130, 420, 30, "grey", { r: 0 }).in(0.2); const sp = s.ln("M0 0", "ink", 11).in(0.2, "fade"), L = (t) => 500 + 120 * Math.cos(Math.max(0, t - s.at("a")) * 3) * (t > s.at("a") ? 1 : Math.min(1, Math.max(0, (t - s.at("a") + 2.5) / 2))); s.each((t) => { const y1 = L(t), n = 16, w = (y1 - 165) / n; let d = "M560 145L560 165"; for (let i = 0; i < n; i++) d += `L${i % 2 ? 610 : 510} ${165 + w * (i + 0.5)}`; sp.d(d + `L560 ${y1}`); }); const b = s.g(560, 0, (q) => q.box(0, 60, 170, 120, "red", { t: "0.5 kg", size: 48, st: "ink" })).in(0.2); b.fn((v, t) => { v.y = L(t); }); s.ln([[330, 560], [440, 560]], "grey", 7, { dash: "16 12" }).in("1"); s.t(1300, 330, "k = 200 N/m", 96, { c: "b" }).in("1+3"); s.t(1300, 510, "one swing: T = ?", 108, { c: "r" }).in("b"); s.t(1300, 690, "pull 2 × as far: ?", 88, { c: "p" }).in("c-2"); } },
+{ k: "idea", n: 4, name: "Always back home", draw: (s) => { s.t(500, 260, "a = −ω^2 x", 140, { c: "r" }).in("a+1"); s.steps(200, 440, [["3", "x = A cos ωt"], ["3+3", "v = −ω A sin ωt"], ["c-1", "a = −ω^2 A cos ωt"]], { size: 88, gap: 125, w: 700 }); s.t(500, 810, "T = {f:2π|ω}", 120, { c: "p" }).in("d-1"); const p = s.plot(1060, 210, 720, 560, { x: [0, 13, 100], y: [-1.3, 1.3, 100], xl: "t", yl: "x", grid: false }).in("2"); p.curve((t) => Math.cos(t), 0, 12.9, "blue", 12).in("3", "draw", 2); s.arr(p.X(0), p.Y(1.18), p.X(2 * Math.PI), p.Y(1.18), "purple", 9).in("d-1"); s.t(p.X(Math.PI), p.Y(1.18) + 60, "T", 84, { c: "p" }).in("d-1"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { s.steps(180, 240, [["1", "m a = −k x"], ["a", "a = −(k / m) x"], ["b-3", "ω^2 = {f:k|m} = {f:200|0.5} = 400"], ["b", "ω = 20 per second"], ["c", "T = {f:2π|20} = {r:0.31 s}"]], { size: 92, gap: 145, w: 900 }); const p = s.plot(1080, 210, 700, 520, { x: [0, 0.65, 100], y: [-2.3, 2.3, 100], xl: "t", yl: "x", grid: false }).in("3"); p.curve((t) => Math.cos(20 * t), 0, 0.63, "blue", 11).in("3+1", "draw"); p.curve((t) => 2 * Math.cos(20 * t), 0, 0.63, "red", 11).in("4+3", "draw"); s.t(1430, 830, "same T for both", 88, { c: "p" }).in("d"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const g = s.g(330, 190, (q) => { q.ln([[0, 0], [0, 400]], "ink", 11); q.dot(0, 430, 50, "gold", { st: "ink" }); }).in(0.3); g.fn((v, t) => { v.a = 13 * Math.sin(t * 2.4); }); s.t(330, 780, "ω^2 = {f:g|L}", 100, { c: "r" }).in("a+1"); const w = s.g(0, 0, (q) => { q.ln("M760 250L760 560Q760 680 880 680Q1000 680 1000 560L1000 250", "#b9c4cc", 92, { cap: "butt" }); }).in("2", "fade"); const wt = s.ln("M0 0", "blue", 70, { cap: "butt" }).in("2", "fade"); s.each((t) => { const d = 55 * Math.sin(2.6 * Math.max(0, t - s.at("2"))); wt.d(`M760 ${400 + d}L760 560Q760 680 880 680Q1000 680 1000 560L1000 ${400 - d}`); }); s.t(880, 830, "ω^2 = {f:2g|L}", 100, { c: "r" }).in("d-2"); s.steps(1200, 300, [["4+2", "1. move it by x"], ["4+4.5", "2. force back = −(…) x"], ["4+7", "3. divide by the mass"], ["e", "4. read off {r:ω^2}"]], { size: 72, gap: 130, w: 640 }); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(530, 270, "a = {e:−} ω^2 x", 130).in("1"); s.t(530, 780, "swing", 90, { c: "e" }).in("1+1"); s.t(1400, 270, "a = {r:+} ω^2 x", 130).in("2"); s.t(1400, 780, "falls over", 90, { c: "r" }).in("b+1"); const pts = []; for (let i = 0; i <= 60; i++) pts.push([230 + i * 10, 540 + 110 * Math.cos(i / 6)]); s.ln(pts, "green", 11).in("1+1", "draw"); const q = s.g(1400, 690, (k) => { k.box(0, -170, 40, 240, "gold", { r: 0, st: "ink" }); k.poly([[-20, -50], [20, -50], [0, 0]], "wood", { st: "ink" }); }).in("2"); q.fn((v, t) => { v.a = Math.min(82, Math.exp(Math.max(0, t - s.at("b")) * 1.8) - 1); }); s.ln([[1150, 692], [1700, 692]], "ink", 9).in("2"); } },
+{ k: "turn", n: 6, name: "", turn: [["A thing moves with a = −9x (SI units). How long does one swing take?","A thing moves with a equal to minus nine x. How long does one swing take?","ω = 3, T = 2π/3 ≈ 2.1 s"],["The mass on a spring gets 4 times bigger. What happens to T?","The mass on a spring gets four times bigger. What happens to the time of a swing?","T becomes twice as long"],["A wooden block floats 10 cm deep in water. Push it down a little. How long is one swing? (g = 10)","A wooden block floats in water, ten centimetres deep. Push it down a little, and let go. How long is one swing? Take g equal to ten.","ω² = g/h = 100, T = 0.63 s"]], size: 48, next: "Vectors: dot and cross" }
+]);
+</script>
+</body>
+</html>

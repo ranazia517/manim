@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P6.5 Adding up tiny pieces</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P6.5"; window.MARKS = {"0":{"a":"s0l1:time#1","b":"s0l2:seconds#1","c":"s0l3:middle#1"},"1":{"a":"s1l1:twelve#1","b":"s1l2:slices#1","c":"s1l3:fits#1","d":"s1l3:curve#1","e":"s1l4:height#1"},"2":{"a":"s2l1:five#1","b":"s2l1:fourteen#1","c":"s2l2:five#6","d":"s2l3:t#1","e":"s2l4:nine#1"},"3":{"a":"s3l1:back#1","b":"s3l2:squared#1","c":"s3l3:answer#1","d":"s3l4:squared#1"},"4":{"a":"s4l1:negative#1","b":"s4l2:whole#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="293.686" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="292.29" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P6.5", title: "Adding up tiny pieces" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "too little < distance < too much", hintY: 0, draw: (s) => { const p = s.plot(260, 200, 900, 560, { x: [0, 3, 1], y: [0, 9, 3], xl: "t in s", yl: "speed in m/s" }).in(0.2); p.curve((t) => t * t, 0, 3, "red", 13).in("a", "draw", 3); s.t(1500, 420, "v = t^2", 120, { c: "r" }).in("a"); s.t(1500, 640, "distance = ?", 104, { c: "b" }).in("b"); } },
+{ k: "idea", n: 4, name: "Area is distance", draw: (s) => { const q = s.plot(170, 230, 460, 460, { x: [0, 4, 1], y: [0, 6, 2], xl: "t", yl: "v" }).in(0.2); s.box((q.X(0) + q.X(3)) / 2, (q.Y(0) + q.Y(4)) / 2, q.X(3) - q.X(0), q.Y(0) - q.Y(4), "blue", { o: 0.5, r: 0, st: "blue" }).in("1+3"); s.t((q.X(0) + q.X(3)) / 2, q.Y(2), "12 m", 84).in("a"); const p = s.plot(850, 230, 900, 460, { x: [0, 3, 1], y: [0, 9, 3], xl: "t", yl: "v" }).in("2"); const S = (n, a, z) => { const g = s.g(0, 0, (k) => { for (let i = 0; i < n; i++) { const t0 = (3 * i) / n, t1 = (3 * (i + 1)) / n, m = (t0 + t1) / 2, h = m * m; k.box((p.X(t0) + p.X(t1)) / 2, (p.Y(0) + p.Y(h)) / 2, p.X(t1) - p.X(t0) - (n > 20 ? 0 : 3), p.Y(0) - p.Y(h), "green", { r: 0, o: 0.6 }); } }).in(a, "fade"); if (z) g.out(z); }; S(6, "b-0.5", "3"); S(15, "3", "c"); S(60, "c"); p.curve((t) => t * t, 0, 3, "red", 12).in("2+0.5", "draw"); s.t(960, 880, "distance = ∫ v dt", 124, { c: "r" }).in("4+2"); } },
+{ k: "solve", n: 4, name: "", draw: (s) => { const p = s.plot(180, 200, 640, 560, { x: [0, 3, 1], y: [0, 9, 3], xl: "t", yl: "v" }).in(0.2); [0, 1, 2].forEach((i) => { const h = (k) => k * k; const w = p.X(1) - p.X(0) - 4, cx = (p.X(i) + p.X(i + 1)) / 2; s.box(cx, (p.Y(0) + p.Y(h(i + 1))) / 2, w, p.Y(0) - p.Y(h(i + 1)), "gold", { o: 0.45, r: 0, st: "gold" }).in("b-" + (2.4 - i * 0.7).toFixed(1)); if (i) s.box(cx, (p.Y(0) + p.Y(h(i))) / 2, w, p.Y(0) - p.Y(h(i)), "blue", { o: 0.6, r: 0, st: "blue" }).in("a-" + (2 - i * 0.6).toFixed(1)); }); p.curve((t) => t * t, 0, 3, "red", 12).in(0.4, "draw"); s.table(1370, 190, [["slices", "too little", "too much"], ["3", "{@a:5}", "{@b:14}"], ["30", "{@2+3:8.555}", "{@2+5:9.455}"], ["300", "{@c-3:8.955}", "{@c:9.045}"]], { cw: 290, rh: 100, size: 66, head: 1 }).in(0.5); s.steps(980, 680, [["d", "({f:t^3|3})′ = t^2"], ["e-2", "{f:3^3|3} = {r:9 m}"]], { size: 96, gap: 160, w: 800 }); } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.box(420, 270, 480, 160, "blue", { t: "place", size: 88, r: 28 }).in(0.4); s.box(1500, 270, 480, 160, "red", { t: "speed", size: 88, r: 28 }).in(0.4); s.arr(680, 235, 1240, 235, "ink", 14).in("1"); s.t(960, 190, "derivative", 64).in("1"); s.arr(1240, 310, 680, 310, "green", 14).in("a"); s.t(960, 370, "integral", 64, { c: "e" }).in("a"); const p = s.plot(200, 510, 560, 330, { x: [0, 4, 100], y: [0, 4, 100], xl: "t", yl: "v", grid: false }).in("2"); s.poly([[p.X(0), p.Y(0)], [p.X(3.4), p.Y(0)], [p.X(3.4), p.Y(3)]], "red", { o: 0.35, st: "red" }).in("2+1"); s.t(p.X(2.5), p.Y(0.9), "{f:1|2} g t^2", 66).in("b"); const q = s.plot(1080, 510, 560, 330, { x: [0, 4, 100], y: [0, 4, 100], xl: "t", yl: "v", grid: false }).in("4"); s.poly([[q.X(0), q.Y(0)], [q.X(3.4), q.Y(0)], [q.X(3.4), q.Y(1.5)], [q.X(0), q.Y(1.5)]], "blue", { o: 0.35, st: "blue" }).in("4+2.5"); s.poly([[q.X(0), q.Y(1.5)], [q.X(3.4), q.Y(1.5)], [q.X(3.4), q.Y(3.6)]], "red", { o: 0.35, st: "red" }).in("4+3.5"); s.t(q.X(1.8), q.Y(0.7), "v{s:0} t", 66).in("4+4.5"); s.t(q.X(2.55), q.Y(2.25), "{f:1|2} a t^2", 56).in("d"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { const p = s.plot(260, 200, 900, 560, { x: [0, 4, 1], y: [-2, 2, 1], xl: "t", yl: "v" }).in(0.3); p.curve((t) => 1.5 * Math.sin(t * Math.PI / 2) * 1.05, 0, 4, "blue", 12).in(1, "draw", 1.5); s.t(p.X(1), p.Y(0.6), "+3 m", 84, { c: "e" }).in("a+2"); s.t(p.X(3), p.Y(-0.85), "−3 m", 84, { c: "r" }).in("a+3.5"); s.t(1530, 330, "place: 0 m", 92, { c: "b" }).in("a+5.5"); s.t(1530, 520, "way: 6 m", 92, { c: "r" }).in("2+1"); } },
+{ k: "turn", n: 6, name: "", turn: [["A bike speeds up evenly from 0 to 8 m/s in 10 s. How far does it go?","A bike speeds up evenly, from zero to eight metres per second, in ten seconds. How far does it go?","Triangle: 10 × 8 ÷ 2 = 40 m"],["v = 6t − 3t². When does the thing stop, and how far has it gone?","The speed is six t minus three t squared. When does the thing stop, and how far has it gone until then?","t = 2 s. 3t² − t³ = 12 − 8 = 4 m"],["The acceleration is a = 6t, and it starts with v = 2 m/s. How far does it go in 2 s?","The acceleration is six t, and it starts with two metres per second. How far does it go in two seconds?","v = 2 + 3t², x = 2t + t³ = 12 m"]], size: 50, next: "Integrals you need" }
+]);
+</script>
+</body>
+</html>
