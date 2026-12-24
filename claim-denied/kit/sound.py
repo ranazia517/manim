@@ -96,3 +96,9 @@ def marimba(f, d=.4): s = T(d); return (np.sin(2 * np.pi * f * s) * np.exp(-s * 
 def sizzle(d): s = T(d); x = noise(d); return (x - lp(x, 2)) * .22 * (.6 + .4 * (rng.random(len(s)) > .5)) * np.minimum(1, s * 6) * np.minimum(1, (d - s) * 6)
 def shimmer(d=1.0): s = T(d); return sum(np.sin(2 * np.pi * f * s + i) for i, f in enumerate((1760, 2217, 2637, 3520))) * np.sin(np.pi * s / d) ** 2 * .14
 def drip(): s = T(.14); return np.sin(2 * np.pi * np.cumsum(500 + 900 * (s / .14) ** 2) / SR) * np.exp(-s * 22) * .8
+def pizz(f, d=.2): s = T(d); return sum(np.sin(2 * np.pi * f * k * s) / k ** 1.3 for k in range(1, 6)) * np.exp(-s * 20) * np.minimum(1, s * 700) * .6
+def snip(): s = T(.12); return (noise(.12) - lp(noise(.12), 3)) * (np.exp(-s * 90) + .8 * np.exp(-np.abs(s - .06) * 160)) * .8
+def patter(d, n=14):  # tiny feet
+    x = np.zeros(int(d * SR))
+    for i in range(int(d * n)): w = int((i / n + rng.random() * .03) * SR); y = tick() * .5; x[w:w + len(y)] += y[: max(0, len(x) - w)]
+    return x

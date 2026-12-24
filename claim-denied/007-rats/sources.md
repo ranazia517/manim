@@ -1,0 +1,3 @@
+- https://en.wikipedia.org/wiki/Great_Hanoi_Rat_Massacre (1 cent per rat, tails handed in, living rats without tails, farms outside Hanoi, bounty cancelled; citing historian Michael G. Vann)
+- https://www.freakonomics.com/podcast/the-cobra-effect-a-new-freakonomics-radio-podcast/ (Vann in his own words: thousands of tails at city hall, a health official finds a rat farm)
+- Plague deaths are the background, so the jokes stay on the scheme and the officials. The farmer is the clever one.
