@@ -7,8 +7,10 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 002 Bat bombs, 1943. Denied. `f4Ubi7hT1Xk`
 - 003 Ten-cent beer night, 1974. Verdict "See you in July". `eqEArp0PC-g`
 
+## Finished, waiting to be published (do these first)
+- 004 Vasa, 1628. Verdict "Nobody did it". YouTube refused it on 24 Dec 2026 at 16:43 UTC (upload limit). Checked and ready: `004-vasa/004-vasa.mp4`, or render it again.
+
 ## Next
-- 004 Vasa, 1628: tell it as an inquest in which everyone blames the next person. People died, so keep the jokes on the design.
 - 005 Emu War, 1932: a farmer claims, the emus are the other party. The birds win.
 - 006 Hoover free flights, 1992: a man with too many vacuum cleaners.
 - 007 Car-melting skyscraper, 2013: the claim is against the sun.

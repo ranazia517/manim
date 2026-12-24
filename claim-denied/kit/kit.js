@@ -57,6 +57,7 @@ const HATS = {
   bun: (c) => el(0, -835, 56, 50, c) + p("M-122 -640Q-135 -800 0 -805Q135 -800 122 -640Q90 -720 0 -725Q-90 -720 -122 -640Z", c),
   short: (c) => p("M-120 -640Q-140 -790 -20 -800Q130 -800 122 -640L100 -700Q20 -690 -60 -735Q-90 -710 -120 -640Z", c),
   long: (c) => p("M-120 -480Q-165 -800 0 -805Q165 -800 120 -480L98 -640Q80 -720 0 -735Q-80 -720 -98 -640Z", c),
+  brim: (c) => p("M-95 -700Q-100 -850 0 -855Q100 -850 95 -700Z", c) + p("M-215 -690Q0 -760 215 -690Q190 -655 0 -665Q-190 -655 -215 -690Z", c) + p("M-97 -735H97V-705H-97Z", MUST) + p("M80 -720Q190 -900 260 -820Q230 -740 110 -705Z", CREAM),
   sailor: (c) => p("M-105 -690Q-150 -800 0 -800Q150 -800 105 -690Z", c) + p("M-112 -720H112V-678H-112Z", "#2a4a8a"),
 };
 function person({ who = "O", skin = "#c98a62", shirt = TEAL, trousers = "#3f5fa8", shoes = "#5a3422", hat = "none", hatColor = "#f26a2e", deco = "", beard = "", moustache = "", glasses = false, brows = "#4b2a18", wide = 1, look = 0, armL = 18, armR = 18, holdR = "", holdL = "", mood = 0, blink = false, cape = "", legs = true } = {}) {
@@ -116,7 +117,7 @@ const blinkAt = (...ts) => ts.some((b) => T >= b && T < b + .17);
 const sway = (n = 1) => Math.sin(Math.floor(T * 6) / 6 * 2.4 * n) * 1.2;
 // The closing form. rows: [[label, value], ...]; the stamp lands at EV.stamp.
 function claimForm(t, { no, rows, verdict, ok, foot, bg = ["#1fa39a", "#28b3a9"] }) {
-  const S = EV.stamp, c = ok ? "#1f9e58" : "#d2322d", hit = t >= S, k = clamp((t - S + .2) / .2), sh = hit ? 16 * Math.exp(-(t - S) * 8) * (Math.floor(t * 12) % 2 ? 1 : -1) : 0, tag = go(t, S + .75, .35, back);
+  const S = EV.stamp, c = ok ? "#1f9e58" : "#d2322d", hit = t >= S, k = clamp((t - S + .2) / .2), sh = hit ? 16 * Math.exp(-(t - S) * 8) * (Math.floor(t * 12) % 2 ? 1 : -1) : 0, tag = go(t, Math.max(S + .75, CAP[CAP.length - 1].to), .35, back);
   const row = ([a, b], i) => { const y = -250 + i * 100; return txt(a, -350, y, 40, "#8d86a0", 'style="text-anchor:start"') + txt(b, -90, y, Math.min(52, 900 / b.length), INK, 'style="text-anchor:start"') + line(`M-350 ${y + 24}H350`, 4, "#d9cfe0"); };
   return plain(...bg) + g(540 + sh, 790, 1, -2, cut(box(-420, -500, 840, 1000, CREAM, 8) + txt(`CLAIM No. ${no}`, 0, -385, 88, INK) + line("M-350 -345H350", 8) + rows.map(row).join(""), "big"))
     + (hit || k > .3 ? g(540, 1040, hit ? 1 : mix(2.4, 1, k), -9, `<g opacity="${hit ? 1 : .5}">` + cut(p("M-370 -110H370V110H-370Z", c) + p("M-350 -90H350V90H-350Z", "#fffaf0") + txt(verdict, 0, 50, Math.min(150, 1080 / verdict.length), c), "big") + "</g>") : "")

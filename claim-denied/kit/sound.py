@@ -81,3 +81,9 @@ def organ(f, d=.24): s = T(d); return sum(np.sin(2 * np.pi * f * k * s + .15 * n
 def crowd(d, g=1.0): s = T(d); x = noise(d); return (lp(x, 12) - lp(x, 60)) * (.7 + .3 * np.sin(2 * np.pi * .7 * s)) * np.minimum(1, s * 3) * np.minimum(1, (d - s) * 3) * 2.2 * g
 def pour(d): s = T(d); x = noise(d); return (x - lp(x, 3)) * .25 * (.7 + .3 * np.sin(2 * np.pi * (9 + 5 * s) * s)) * np.minimum(1, s * 12) * np.minimum(1, (d - s) * 12)
 def slide(d=.6): s = T(d); return lp(noise(d), 4) * np.exp(-s * 4) * np.minimum(1, s * 40) * 1.4
+def harpsi(f, d=.5): s = T(d); return sum(np.sin(2 * np.pi * f * k * s) / k ** .7 for k in range(1, 12)) * np.exp(-s * 7) * np.minimum(1, s * 900) * .22
+def splash(d=.9): s = T(d); return lp(noise(d), 6) * np.exp(-s * 4) * np.minimum(1, s * 30) * 1.5
+def feet(d, n=9):  # many small running steps
+    x = np.zeros(int(d * SR))
+    for i in range(int(d * n)): w = int((i / n + rng.random() * .05) * SR); y = thump(130 + 60 * rng.random(), .1) * .5; x[w:w + len(y)] += y[: max(0, len(x) - w)]
+    return x
