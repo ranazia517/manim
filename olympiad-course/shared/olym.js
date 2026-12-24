@@ -120,6 +120,19 @@
     s.wave = (f, x0, x1, when = 0.2, c = "blue", w = 9, N = 160) => { const l = s.ln([[0, 0], [1, 1]], c, w).in(when, "fade"); s.each((t) => { let d = ""; for (let i = 0; i <= N; i++) { const x = x0 + ((x1 - x0) * i) / N; d += `${i ? "L" : "M"}${x.toFixed(1)} ${f(x, t).toFixed(1)}`; } l.d(d); }); return l; };
     // A charge: "+" is red, "−" is blue, anything else is grey; it can be moved with fn.
     s.charge = (x, y, sign = "+", r = 38) => s.g(x, y, (q) => { q.dot(0, 0, r, sign.startsWith("+") ? "red" : sign.startsWith("−") ? "blue" : "q", { st: "ink" }); q.t(0, -r * 0.05, sign, r * (sign.length > 1 ? 1.05 : 1.7), { c: "w" }); });
+    // Circuits. A part sits in the middle of the wire from p to q; its label stands above (or right of) it, off < 0 puts it on the other side.
+    const part = (p, q, str, gap, { c = "ink", off, size = 54, tc, w = 8 } = {}, f) => { const L = s.dist(p, q), u = [(q[0] - p[0]) / L, (q[1] - p[1]) / L], m = s.mid(p, q), at = (k, z) => [u[0] * k - u[1] * z, u[1] * k + u[0] * z], flat = Math.abs(u[0]) > 0.5, o = off ?? (flat ? 66 : 96), k = flat ? (u[0] > 0 ? -1 : 1) : u[1] > 0 ? -1 : 1;
+      return s.g(m[0], m[1], (g) => { g.ln([at(-L / 2, 0), at(-gap, 0)], c, w); g.ln([at(gap, 0), at(L / 2, 0)], c, w); f(g, at); if (str) g.t(...at(0, k * o), str, size, { c: tc || "k", w: 600 }); }); };
+    s.res = (p, q, str = "", o = {}) => part(p, q, str, 62, o, (g, at) => g.poly([at(-62, -25), at(62, -25), at(62, 25), at(-62, 25)], o.fill || "#fffdf7", { o: 1, st: o.c || "ink", sw: 8 }));
+    // A battery: the long line, plus, is on the side of q.
+    s.cell = (p, q, str = "", o = {}) => part(p, q, str, 13, o, (g, at) => { g.ln([at(13, -48), at(13, 48)], o.c || "ink", 8); g.ln([at(-13, -24), at(-13, 24)], o.c || "ink", 17); });
+    s.cap = (p, q, str = "", o = {}) => part(p, q, str, 15, o, (g, at) => { g.ln([at(15, -48), at(15, 48)], o.c || "ink", 11); g.ln([at(-15, -48), at(-15, 48)], o.c || "ink", 11); });
+    s.lampr = (p, q, str = "", o = {}) => part(p, q, str, 40, { off: 82, ...o }, (g, at) => { g.dot(...at(0, 0), 40, o.fill || "#fffdf7", { st: "ink", sw: 8 }); g.ln([at(-28, -28), at(28, 28)], "ink", 7); g.ln([at(-28, 28), at(28, -28)], "ink", 7); });
+    s.diode = (p, q, str = "", o = {}) => part(p, q, str, 32, o, (g, at) => { g.poly([at(-32, -36), at(32, 0), at(-32, 36)], o.fill || "ink", { o: 1, st: "ink", sw: 5 }); g.ln([at(32, -38), at(32, 38)], "ink", 9); });
+    s.wire = (when, ...pts) => s.ln(pts, "ink", 8).in(when, "fade");
+    s.meter = (x, y, str = "V", c = "purple") => s.g(x, y, (g) => { g.dot(0, 0, 48, "#fffdf7", { st: c, sw: 9 }); g.t(0, -2, str, 58, { c }); });
+    // Charges running along a path of points, v in units per second (a number or a function of t); they come in at when.
+    s.flow = (pts, when = 0.3, v = 90, { n, c = "gold", r = 13, out } = {}) => { const L = pts.slice(1).map((q, i) => s.dist(pts[i], q)), T = L.reduce((x, y) => x + y, 0), N = n || Math.max(1, Math.round(T / 130)), D = []; let d = 0; for (let i = 0; i < N; i++) { const e = s.dot(pts[0][0], pts[0][1], r, c, { st: "ink", sw: 4 }).in(when); if (out) e.out(out); e.fn((q) => { let k = ((((i * T) / N + d) % T) + T) % T, j = 0; while (j < L.length - 1 && k > L[j]) k -= L[j++]; [q.x, q.y] = s.along(pts[j], pts[j + 1], k / L[j]); }); D.push(e); } update.push((t) => { if (typeof v === "function") { d = 0; const S = 60; for (let i = 0; i < S; i++) d += (v((t * (i + 0.5)) / S) * t) / S; } else d = v * t; }); return D; };
     s.mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
     s.along = (p, q, k) => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k];
     s.foot = (p, a, b) => { const d = [b[0] - a[0], b[1] - a[1]]; return s.along(a, b, ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2)); };
