@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M18.8 Differentiation and integration, first look</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M18.8"; window.MARKS = {"0":{"a":"s0l1:squared#1","b":"s0l2:line#2","c":"s0l3:three#1"},"1":{"a":"s1l1:h#2","b":"s1l2:h#5","c":"s1l3:six#1","d":"s1l4:x#3"},"2":{"a":"s2l1:nine#2","b":"s2l2:wide#1","c":"s2l3:height#1","d":"s2l4:three#1","e":"s2l5:box#2"},"3":{"a":"s3l1:it#3","b":"s3l2:x#2","c":"s3l3:zero#1","d":"s3l3:metres#1"},"4":{"a":"s4l1:climb#1","b":"s4l2:zero#2"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="231.170" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M18.8", title: "Slopes and areas" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "slope from 3 to 3 + h, h very small", hintY: 0, draw: (s) => { const p = s.plot(420, 170, 720, 610, { x: [0, 5, 1], y: [0, 16, 3], xl: "x", yl: "y", size: 44, grid: true }); p.in(0.2); const pts = [[p.X(0), p.Y(0)]]; for (let i = 0; i <= 30; i++) pts.push([p.X(i / 10), p.Y(i * i / 100)]); pts.push([p.X(3), p.Y(0)]); s.poly(pts, "green", { o: 0.45 }).in("c-1"); p.curve((x) => x * x, 0, 4, "blue", 10).in(0.8, "draw"); p.pt(3, 9, "red", 17).in("b-3"); p.curve((x) => 6 * x - 9, 1.6, 4, "red", 8).in("b-1.5", "draw"); s.t(1480, 400, "slope = ?", 92, { c: "r" }).in("b"); s.t(1480, 560, "area = ?", 92, { c: "e" }).in("c"); } },
+{ k: "idea", n: 4, name: "Zoom in", draw: (s) => { const p = s.plot(170, 190, 720, 660, { x: [2, 5, 1], y: [0, 24, 6], xl: "x", size: 44, grid: true }); p.in(0.2); p.curve((x) => x * x, 2, 4.8, "blue", 9).in(0.4); p.pt(3, 9, "red", 16).in(0.6); const L = s.ln([[0, 0], [1, 1]], "orange", 8).in(1.5), D = s.g(0, 0, (q) => q.dot(0, 0, 15, "orange", { st: "ink" })).in(1.2).fn((v, t) => { const h = H(t); v.x = p.X(3 + h); v.y = p.Y((3 + h) ** 2); }); const H = (t) => { const z = Math.min(1, Math.max(0, (t - s.at("3") - 0.6) / 3)); return 1.6 * (1 - z) + 0.02 * z; }; s.each((t) => { const m = 6 + H(t), f = (x) => 9 + m * (x - 3); L.d(`M${p.X(2)} ${p.Y(f(2))}L${p.X(4.8)} ${p.Y(f(4.8))}`); }); s.t(1400, 250, "slope = {f:(3 + h)² − 9|h}", 80).in("a"); s.t(1400, 430, "= {f:6h + h²|h} = 6 + h", 80).in("b-2"); s.t(1400, 590, "h → 0:   {r:6}", 96).in("c-0.5"); s.t(1400, 760, "(x²)′ = {b:2x}", 100).in("d-0.5"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { const p = s.plot(190, 190, 680, 660, { x: [0, 4, 1], y: [0, 16, 3], xl: "x", size: 44, grid: true }); p.in(0.2); const e = (t) => { const z = Math.min(1, Math.max(0, (t - s.at("2") - 1.5) / 6)); return 0.4 + 2.6 * z; }; const A = s.poly([[0, 0], [1, 1], [1, 0]], "green", { o: 0.45 }).in("2"), B = s.poly([[0, 0], [1, 1], [1, 0]], "red", { o: 0.8 }).in("b-2").out("4"); s.each((t) => { const m = e(t), q = [[p.X(0), p.Y(0)]]; for (let i = 0; i <= 30; i++) { const x = m * i / 30; q.push([p.X(x), p.Y(x * x)]); } q.push([p.X(m), p.Y(0)]); A.pts(q); B.pts([[p.X(m), p.Y(0)], [p.X(m), p.Y(m * m)], [p.X(m + 0.14), p.Y((m + 0.14) ** 2)], [p.X(m + 0.14), p.Y(0)]]); }); p.curve((x) => x * x, 0, 4, "blue", 9).in(0.4); p.curve((x) => 6 * x - 9, 1.6, 4, "red", 7).in(1.5, "draw").out("2"); s.poly([[p.X(0), p.Y(0)], [p.X(3), p.Y(0)], [p.X(3), p.Y(9)], [p.X(0), p.Y(9)]], "none", { st: "ink" }).in("e-3"); s.t(1390, 250, "tangent: y = 6x − 9", 80, { c: "r" }).in("a-1"); s.t(1390, 420, "slope of the area = height", 72).in("c-1.5"); s.t(1390, 590, "({f:x³|3})′ = x²", 92, { c: "b" }).in("d-1"); s.t(1390, 780, "area = {f:27|3} = {r:9}", 96).in("e-5"); } },
+{ k: "more", n: 3, name: "", tag: "Two more", draw: (s) => { s.t(500, 230, "x^{5}  →  5x^{4}", 100, { c: "b" }).in(2.5); s.t(500, 370, "x^{4}  →  {f:x^{5}|5}", 100, { c: "e" }).in("a-1.5"); s.box(500, 660, 380, 260, "green", { o: 0.35, st: "ink", r: 0 }).in("2+1"); s.t(500, 830, "10 − x", 66).in("b-1"); s.t(260, 660, "x", 72).in("b-2"); const p = s.plot(1080, 210, 640, 480, { x: [0, 10, 5], y: [0, 30, 10], xl: "x", yl: "area", size: 46, grid: true }); p.in("3"); p.curve((x) => 10 * x - x * x, 0, 10, "blue", 9).in("3+0.8", "draw"); p.seg([[2.5, 25], [7.5, 25]], "red", 8).in("c-0.6"); p.pt(5, 25, "red", 17).in("c"); s.t(1400, 840, "10 − 2x = 0:  {r:x = 5}", 80).in("c+0.8"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(560, 280, "(7)′ = 0", 120).in("a-1"); const p = s.plot(980, 200, 700, 560, { x: [-1, 1, 1], y: [-1, 1, 1], size: 44 }); p.in("2"); const q = (a, b) => { const z = [[p.X(a), p.Y(0)]]; for (let i = 0; i <= 20; i++) { const x = a + (b - a) * i / 20; z.push([p.X(x), p.Y(x ** 3)]); } z.push([p.X(b), p.Y(0)]); return z; }; s.poly(q(0, 1), "green", { o: 0.5 }).in("2+1.5"); s.poly(q(-1, 0), "red", { o: 0.5 }).in("2+1.5"); p.curve((x) => x ** 3, -1, 1, "blue", 9).in("2+0.6", "draw"); s.t(1540, 420, "+", 100, { c: "e" }).in("2+3"); s.t(1130, 560, "−", 100, { c: "r" }).in("2+3"); s.t(560, 600, "integral = 0\narea ≠ 0", 96, { c: "p" }).in("b-0.5"); } },
+{ k: "turn", n: 6, name: "", turn: [["Find the slope of y = x³ − 3x at x = 2.","Find the slope of y equals x cubed minus three x, at x equals two.","3 · 4 − 3 = 9"],["Find the area under y = 3x² + 1 from 0 to 2.","Find the area under y equals three x squared plus one, from zero to two.","x³ + x: 8 + 2 = 10"],["Find the tangent to y = x³ at x = 1.","Find the tangent to y equals x cubed, at x equals one.","slope 3: y = 3x − 2"]], size: 52, next: "When to guess" }
+]);
+</script>
+</body>
+</html>
