@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P11.5 Kepler's laws</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P11.5"; window.MARKS = {"0":{"a":"s0l1:tail#1","b":"s0l2:earth#1","c":"s0l3:pencil#1"},"1":{"a":"s1l1:focus#1","b":"s1l2:fast#1","c":"s1l3:cubed#1","d":"s1l4:cubed#1"},"2":{"a":"s2l1:cubed#1","b":"s2l2:nine#2","c":"s2l3:farthest#1","d":"s2l4:distances#1"},"3":{"a":"s3l1:slow#1","b":"s3l2:second#2","c":"s3l3:suns#1","d":"s3l4:same#1"},"4":{"a":"s4l1:farthest#1","b":"s4l2:momentum#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="290.918" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P11.5", title: "Kepler's laws" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "T² = a³ (years, Earth distances)", hintY: 0, draw: (s) => { const A = 440, e = 0.86, B = A * Math.sqrt(1 - e * e), C = [620, 500], S = [C[0] - A * e, C[1]]; s.ring(...C, A, B, "grey", 5).in(0.2); s.dot(...S, 34, "gold", { st: "ink" }).in(0.2); s.ring(...S, 100, 100, "blue", 4).in("2"); s.t(S[0] - 20, 370, "Earth", 50, { c: "b" }).in("2"); const pos = (t) => { let M = (t * 0.85) % (2 * Math.PI), E = M; for (let i = 0; i < 12; i++) E = E - (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); return [C[0] - A * Math.cos(E), C[1] + B * Math.sin(E)]; }; const tail = s.ln("M0 0", "#8fb7dc", 9).in(0.4, "fade"); s.each((t) => { const [x, y] = pos(t); const dx = x - S[0], dy = y - S[1], d = Math.hypot(dx, dy), l = Math.min(150, 14000 / d); tail.d(`M${x} ${y}L${x + dx / d * l} ${y + dy / d * l}`); }); s.dot(0, 0, 15, "white", { st: "ink" }).in(0.4).fn((v, t) => { const p = pos(t); v.x = p[0]; v.y = p[1]; }); s.t(1450, 320, "T = 76 years", 92).in("1+5"); s.t(1450, 460, "nearest: 0.6", 92, { c: "b" }).in("b"); s.t(1450, 640, "farthest: ?", 116, { c: "r" }).in("c-1"); } },
+{ k: "idea", n: 4, name: "Three laws", draw: (s) => { const A = 390, e = 0.6, B = A * 0.8, C = [510, 520], S = [C[0] - A * e, C[1]]; s.ring(...C, A, B, "ink", 7).in(0.3); s.dot(...S, 34, "gold", { st: "ink" }).in(0.5); const pt = (M0) => { let E = M0; for (let i = 0; i < 15; i++) E = E - (E - e * Math.sin(E) - M0) / (1 - e * Math.cos(E)); return [C[0] - A * Math.cos(E), C[1] - B * Math.sin(E)]; }; const sec = (m0, m1, c, at) => { const P = [S]; for (let i = 0; i <= 24; i++) P.push(pt(m0 + (m1 - m0) * i / 24)); s.poly(P, c, { o: 0.45 }).in(at); }; sec(-0.3, 0.3, "red", "2+1.5"); sec(Math.PI - 0.3, Math.PI + 0.3, "blue", "2+2.5"); s.ln([C, [C[0] + A, C[1]]], "green", 8).in("a+1"); s.t(C[0] + 60, C[1] + 48, "a", 70, { c: "e" }).in("a+1"); s.dot(0, 0, 18, "ink").in(0.6).fn((v, t) => { const p = pt((t * 0.8) % (2 * Math.PI)); v.x = p[0]; v.y = p[1]; }); s.steps(1010, 300, [["a", "1: an ellipse, Sun in\u00a0a\u00a0focus"], ["b", "2: same time, same area"], ["c", "3: T^2 ∼ a^3"], ["d", "{r:T^2 = a^3}"]], { size: 72, gap: 135, w: 860 }); s.t(1300, 850, "years, Earth distances", 58, { c: "q" }).in("d+0.6"); } },
+{ k: "solve", n: 4, name: "", draw: (s) => { s.steps(180, 290, [["a-1.5", "a^3 = 76^2 = 5776"], ["b-0.5", "a = 17.9"], ["c", "2a = 35.9 = near + far"], ["d-1", "far = 35.9 − 0.6 = {r:35.3}"]], { size: 90, gap: 145, w: 960 }); s.ln([[1200, 420], [1780, 420]], "grey", 6).in("3"); s.dot(1200 + 9, 420, 26, "gold", { st: "ink" }).in("3"); [["Earth", 1, "blue"], ["Saturn", 9.5, "gold"], ["Neptune", 30, "blue"]].forEach(([n, d, c], i) => { if (i === 0) return; const x = 1209 + d * 15; s.dot(x, 420, 15, c, { st: "ink" }).in("3+" + (1 + i * 0.5)); s.t(x, 350, n, 50).in("3+" + (1 + i * 0.5)); }); s.dot(1209 + 35.3 * 15, 420, 17, "red", { st: "ink" }).in("d"); s.t(1700, 490, "comet: 35.3", 56, { c: "r" }).in("d"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.steps(140, 290, [["a", "r{s:1} v{s:1} = r{s:2} v{s:2}"], ["2", "0.6 × 54 = 35.3 × v{s:2}"], ["b-1", "v{s:2} = {r:0.9 km/s}"]], { size: 88, gap: 145, w: 830 }); s.box(1400, 300, 640, 190, "#efe3f7", { st: "purple" }).in("3"); s.t(1400, 300, "M = {f:a^3|T^2}  Suns", 88, { c: "p" }).in("3"); s.t(1400, 500, "{f:2^3|2^2} = 2 Suns", 84).in("c+4"); s.t(1400, 740, "same centre only!", 88, { c: "r" }).in("d-1"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 290, "a = {f:near + far|2}", 116, { c: "r" }).in(0.8); s.t(960, 620, "v^2 = {f:G M|r}: circle only", 100, { c: "b" }).in("2"); } },
+{ k: "turn", n: 6, name: "", turn: [["A small planet is 4 times as far from the Sun as the Earth. How long is its year?","A small planet is four times as far from the Sun as the Earth. How long is its year?","√(4³) = √64 = 8 years"],["A comet comes every 1000 years. Its nearest point is at 1. Where is its farthest point?","A comet comes back every one thousand years. Its nearest point is at the distance one. Where is its farthest point?","a = 100, so 200 − 1 = 199"],["Another comet: nearest 1, farthest 8. Near the Sun it has 40 km/s. How fast is it far away, and how long is its year?","Another comet has its nearest point at one, and its farthest at eight. Near the Sun, it has forty kilometres per second. How fast is it far away, and how long is its year?","5 km/s; a = 4.5, T = 9.5 years"]], size: 42, next: "Energy of an orbit" }
+]);
+</script>
+</body>
+</html>
