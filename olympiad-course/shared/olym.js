@@ -23,7 +23,7 @@
           i += m[0].length; const k = m[1], a = run(k === "f" ? "|}" : "}"); let b = "";
           if (k === "f") { i++; b = run("}"); }
           i++;
-          out += k[0] === "@" ? `<span data-at="${k.slice(1)}">${a}</span>` : k === "f" ? `<span class="fr"><span>${a}</span><span>${b}</span></span>` : k === "s" ? `<sup>${a}</sup>` : k === "u" ? `<sub>${a}</sub>` : k === "i" ? `<i>${a}</i>` : k === "rt" ? `√<span class="rt">${a}</span>` : k === "x" ? `<s>${a}</s>` : `<span style="color:${COL[k]}">${a}</span>`;
+          out += k[0] === "@" ? `<span data-at="${k.slice(1)}">${a}</span>` : k === "f" ? `<span class="fr"><span>${a}</span><span>${b}</span></span>` : k === "s" ? `<sup>${a}</sup>` : k === "u" ? `<sub>${a}</sub>` : k === "i" ? `<i>${a}</i>` : k === "rt" ? `<span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><path d="M.4 12.4L2.6 11L5.6 19L9.7 .5"/></svg>${a}</span>` : k === "x" ? `<s>${a}</s>` : `<span style="color:${COL[k]}">${a}</span>`;
         } else if (c === "^" && str[i + 1] === "{") { i += 2; out += `<sup>${run("}")}</sup>`; i++; }
         else if (c === "^") { const e = /^\^([−-]?[A-Za-z0-9]+)/.exec(str.slice(i)); out += `<sup>${e[1]}</sup>`; i += e[0].length; }
         else if (c === "~") { out += `<i>${str[i + 1]}</i>`; i += 2; }
@@ -91,9 +91,9 @@
     s.num = (x, y, f, size = 64, o = {}) => { const n = s.t(x, y, "", size, o); n.draws.push((t) => n.text(f(t))); return n; };
     // Lines of working, each [moment, words], one below the other.
     s.steps = (x, y, list, { size = 60, gap = 92, w = 900, a = "left", c } = {}) => list.map(([r, str, sz], i) => s.t(x, y + i * gap, str, sz || size, { w, a, c }).in(r));
-    const label = (g, str, size, c) => { if (str === undefined || str === "") return; const q = builder(R, g, update).t(0, 0, str, size, { c, w: 900 }); return q; };
+    const label = (g, str, size, c, w = 900) => { if (str === undefined || str === "") return; const q = builder(R, g, update).t(0, 0, str, size, { c, w: Math.max(900, w) }); return q; };
     // A box centred on x, y.
-    s.box = (x, y, w, h, c = "blue", o = {}) => { const g = G(parent), n = node(g, x, y), b = K.box(-w / 2, -h / 2, w, h, col(c), g, o.r ?? 14, { stroke: col(o.st || "none"), "stroke-width": o.sw || 6, "fill-opacity": o.o ?? 1 }); n.b = b; n.l = label(g, o.t, o.size || h * 0.5, o.tc || "w"); n.paint = (q) => set(b, { fill: q || col(c) }); return n; };
+    s.box = (x, y, w, h, c = "blue", o = {}) => { const g = G(parent), n = node(g, x, y), b = K.box(-w / 2, -h / 2, w, h, col(c), g, o.r ?? 14, { stroke: col(o.st || "none"), "stroke-width": o.sw || 6, "fill-opacity": o.o ?? 1 }); n.b = b; n.l = label(g, o.t, o.size || h * 0.5, o.tc || "w", w); n.paint = (q) => set(b, { fill: q || col(c) }); return n; };
     s.dot = (x, y, r = 20, c = "red", o = {}) => { const g = G(parent), n = node(g, x, y), b = K.dot(0, 0, r, col(c), g, { stroke: col(o.st || "none"), "stroke-width": o.sw || 6, "fill-opacity": o.o ?? 1 }); n.b = b; n.l = label(g, o.t, o.size || r, o.tc || "w"); n.paint = (q) => set(b, { fill: q || col(c) }); return n; };
     // A line through points, or an SVG path, drawn when it comes in.
     s.ln = (pts, c = "ink", w = 8, o = {}) => {
