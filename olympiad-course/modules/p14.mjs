@@ -172,5 +172,5 @@ lesson({
       draw: (s) => { s.t(960, 300, "thick → thin:  {f:2 · 2|2 + 1} = {f:4|3}", 110, { c: "r" }).in(2); s.t(960, 580, "energy: 1 · ({f:4|3})^2 = {f:16|9}  of  2 · 1^2 = {f:18|9}", 84, { c: "e" }).in("2+1.5"); s.t(960, 760, "8 of 9 parts go on", 84).in("b"); } },
   ],
   turn: [["The second rope is 9 times as heavy per metre. What part of the height comes back?", "The second rope is nine times as heavy per metre. What part of the height comes back?", "Z: 1 and 3, so −1/2"], ["And what part of the energy goes on?", "And what part of the energy goes on, in the same two ropes?", "1 − 1/4 = 3/4"], ["Which rope between Z = 1 and Z = 4, for a middle piece, gives two equal reflections (as shares)?", "Between two ropes with Z equal to one and to four, you put a middle piece. Which Z gives equal shares of reflection at both knots?", "Z = 2: both −1/3"]], turnSize: 44,
-  next: ["Light at olympiad level", "Next time, we start with light."],
+  next: ["Coulomb's law", "Next time, electric charges: two balls push each other away."],
 });
