@@ -21,7 +21,7 @@ Each episode is a page whose picture depends only on the time, like the lessons 
 - Joke about the decision, never about victims. Skip stories where people died, unless the deaths are not part of the joke and it can be told kindly.
 - Change the claimant, the way the story unfolds, the look, the music and the verdict every time. YouTube does not pay for interchangeable videos.
 - No wolves, animals in suits, noir, or marketing exposés.
-- Publish as public, not made for kids. The channel's daily upload limit is shared; keep space for these Shorts first.
+- Publish as public, not made for kids. If YouTube refuses one for the daily limit, tell the user and publish it on a later run.
 - Keep keys, tokens and upload addresses out of this repository.
 
 Font: Lilita One (SIL Open Font License). Voices: Kokoro. Sounds and music are synthesised by the scripts.
