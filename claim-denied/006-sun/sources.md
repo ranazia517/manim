@@ -1,0 +1,4 @@
+- https://www.bbc.com/news/uk-england-london-23930675 (car parked for two hours, mirror, panels and badge melted, £946)
+- https://www.bbc.co.uk/news/magazine-23944679 (curved mirror effect, "current elevation of the sun in the sky", 91.3C)
+- https://www.theguardian.com/artanddesign/2013/sep/06/walkie-talkie-architect-predicted-reflection-sun-rays (fried egg, netting over the street)
+- https://en.wikipedia.org/wiki/20_Fenchurch_Street (fried egg by a reporter, permanent awning in 2014)

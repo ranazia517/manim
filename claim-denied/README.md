@@ -21,7 +21,7 @@ Each episode is a page whose picture depends only on the time, like the lessons 
 - Joke about the decision, never about victims. Skip stories where people died, unless the deaths are not part of the joke and it can be told kindly.
 - Change the claimant, the way the story unfolds, the look, the music and the verdict every time. YouTube does not pay for interchangeable videos.
 - No wolves, animals in suits, noir, or marketing exposés.
-- Publish as public, not made for kids. Shorts count toward the channel's upload limit; Math & Physics leaves room for about 24 a day. If YouTube refuses one, list it as waiting in `backlog.md`, try once per hourly run, and keep making the next ones.
+- Publish as public, not made for kids. Shorts count toward the channel's upload limit; Math & Physics leaves room for about 24 a day. If YouTube refuses one, list it as waiting in `backlog.md`, try once per hourly run, and keep making the next ones. Stay one finished episode ahead: publish the waiting one at the start of a run, then make the next.
 - Keep keys, tokens and upload addresses out of this repository.
 
 Font: Lilita One (SIL Open Font License). Voices: Kokoro. Sounds and music are synthesised by the scripts.

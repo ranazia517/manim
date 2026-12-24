@@ -92,3 +92,7 @@ def munch(): s = T(.16); return lp(noise(.16), 3) * np.exp(-s * 26) * 1.6 + np.s
 def emu_boom(): s = T(.32); return np.sin(2 * np.pi * 95 * s) * np.sin(np.pi * s / .32) ** 2 * 1.6 + np.sin(2 * np.pi * 190 * s) * np.sin(np.pi * s / .32) ** 2 * .7
 def motor(d): s = T(d); return np.sign(np.sin(2 * np.pi * 46 * s + 2 * np.sin(2 * np.pi * 3 * s))) * .12 * np.minimum(1, s * 6) * np.minimum(1, (d - s) * 6) + lp(noise(d), 20) * .3
 def click(): s = T(.05); return np.sin(2 * np.pi * 900 * s) * np.exp(-s * 110) + noise(.05) * np.exp(-s * 200) * .5
+def marimba(f, d=.4): s = T(d); return (np.sin(2 * np.pi * f * s) * np.exp(-s * 9) + .35 * np.sin(2 * np.pi * f * 3.93 * s) * np.exp(-s * 26)) * np.minimum(1, s * 900) * .9
+def sizzle(d): s = T(d); x = noise(d); return (x - lp(x, 2)) * .22 * (.6 + .4 * (rng.random(len(s)) > .5)) * np.minimum(1, s * 6) * np.minimum(1, (d - s) * 6)
+def shimmer(d=1.0): s = T(d); return sum(np.sin(2 * np.pi * f * s + i) for i, f in enumerate((1760, 2217, 2637, 3520))) * np.sin(np.pi * s / d) ** 2 * .14
+def drip(): s = T(.14); return np.sin(2 * np.pi * np.cumsum(500 + 900 * (s / .14) ** 2) / SR) * np.exp(-s * 22) * .8
