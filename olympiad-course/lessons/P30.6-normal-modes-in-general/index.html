@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P30.6 Normal modes in general</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P30.6"; window.MARKS = {"0":{"a":"s0l1:ring#2","b":"s0l2:mess#1","c":"s0l3:looking#1"},"1":{"a":"s1l1:number#1","b":"s1l2:zero#1","c":"s1l3:rests#2","d":"s1l4:equations#1"},"2":{"a":"s2l1:x#4","b":"s2l2:m#1","c":"s2l3:x#4","d":"s2l4:omega#1"},"3":{"a":"s3l1:middle#1","b":"s3l2:oxygen#1","c":"s3l3:twelfths#2","d":"s3l4:earth#1"},"4":{"a":"s4l1:right#1","b":"s4l2:zero#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="278.730" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P30.6", title: "Normal modes" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "one rests, two go opposite ways", hintY: 0, draw: (s) => { const C = [600, 480], R = 230, T = (t) => Math.max(0, t - s.at("2+1.5")); const th = (i, t) => { const u = 18 * Math.cos(2.6 * T(t)); return [-90 + 12 + 1 * u - 0 - 12, 30 - 0.5 * u, 150 - 0.5 * u][i] + (t > s.at("2+1.5") ? 3 * T(t) * 0.4 : 0); }; s.circ(C, R, "#b9c2cc", 12).in(0.3); [0, 1, 2].forEach((i) => s.spring((t) => { const a = th(i, t), b = th((i + 1) % 3, t) + (i === 2 ? 360 : 0), p = (d) => [C[0] + (R + 0) * Math.cos((d * Math.PI) / 180), C[1] + R * Math.sin((d * Math.PI) / 180)], P = p(a + 9), Q = p(b - 9); return [P[0], P[1], Q[0], Q[1]]; }, "a-1", ["red", "blue", "green"][i], { n: 11, amp: 13, w: 6 })); [0, 1, 2].forEach((i) => s.dot(0, 0, 38, ["gold", "purple", "orange"][i], { st: "ink" }).in(0.5).fn((v, t) => { const a = (th(i, t) * Math.PI) / 180; v.x = C[0] + R * Math.cos(a); v.y = C[1] + R * Math.sin(a); })); s.t(1330, 380, "3 beads, 3 springs", 70, { c: "b" }).in("a"); s.t(1330, 530, "simple swings = ?", 76, { c: "r" }).in("c-2"); } },
+{ k: "idea", n: 4, name: "Look for patterns", draw: (s) => { const D = [[1, 1, 1], [0, 1, -1], [2, -1, -1]]; D.forEach((d, k) => { const x = 360 + k * 580, m = ["2+2", "3", "4"][k]; s.circ([x, 430], 160, "#b9c2cc", 9).in(m); [0, 1, 2].forEach((i) => { const A = (-90 + 120 * i); s.dot(0, 0, 30, ["gold", "purple", "orange"][i], { st: "ink" }).in(m).fn((v, t) => { const u = k ? 9 * d[i] * Math.cos(3 * (t - s.at(m))) : 25 * (t - s.at(m)); const a = ((A + u) * Math.PI) / 180; v.x = x + 160 * Math.cos(a); v.y = 430 + 160 * Math.sin(a); }); }); s.t(x, 690, ["(1, 1, 1)", "(0, 1, −1)", "(2, −1, −1)"][k], 64, { c: ["q", "b", "r"][k] }).in(m); }); s.t(360, 790, "ω = 0", 60, { c: "q" }).in("b"); s.t(1230, 810, "force = −(same number) · shift", 60, { c: "p" }).in("d-2"); } },
+{ k: "solve", n: 4, name: "", tag: "The frequencies", draw: (s) => { s.steps(150, 270, [["1+1", "(0, 1, −1):   F{s:2} = −(2k + k) x"], ["b-2", "ω² = {f:3k|m}"], ["3+2", "(2, −1, −1):   F{s:1} = −2 · 3 k x"], ["4", "ω² = {f:6 k x|2 x · m} = {f:3k|m}"]], { size: 80, gap: 155, w: 1200 }); s.t(1510, 380, "ω = 0, √(3k/m), √(3k/m)", 48, { c: "r" }).in("d"); } },
+{ k: "more", n: 4, name: "", tag: "A shaking molecule", draw: (s) => { const M = (y, a, c, m, txt, k) => { const f = (b) => (t) => b + 0; const X = [[330, a[0]], [600, a[1]], [870, a[2]]], q = (i, t) => X[i][0] + X[i][1] * Math.cos(c * t); s.spring((t) => [q(0, t) + 50, y, q(1, t) - 40, y], m, "ink", { n: 8, amp: 14, w: 6 }); s.spring((t) => [q(1, t) + 40, y, q(2, t) - 50, y], m, "ink", { n: 8, amp: 14, w: 6 }); [0, 1, 2].forEach((i) => { s.dot(0, 0, i === 1 ? 40 : 52, i === 1 ? "#6d737c" : "red", { st: "ink" }).in(m).fn((v, t) => { v.x = q(i, t); v.y = y; }); s.t(0, 0, i === 1 ? "C" : "O", 48, { c: "w" }).in(m).fn((v, t) => { v.x = q(i, t); v.y = y; }); }); s.t(1380, y, txt, 66, { c: k }).in(m); }; M(330, [-26, 0, 26], 3, "b-4", "ω² = {f:k|m{s:O}}", "b"); M(570, [20, -53, 20], 5.7, "3", "ω² = {f:k|m{s:O}} (1 + {f:32|12})", "r"); s.t(960, 780, "ratio: √3.67 = 1.9   (measured: about 1.7)", 64, { c: "e" }).in("4+1"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 310, "(0, 1, −1) + (2, −1, −1) = (2, 0, −2)", 100, { c: "b" }).in("a-5"); s.t(960, 680, "3 beads → 3 modes", 124, { c: "r" }).in("b-3"); } },
+{ k: "turn", n: 6, name: "", turn: [["Two masses m, three springs k: wall–m–m–wall. Find both ω².","Two equal masses and three equal springs stand between two walls. Find both values of omega squared.","k/m and 3k/m"],["Four beads on a ring, pattern (1, −1, 1, −1). Find ω².","Four beads are on a ring, and the neighbours always go opposite ways. Find omega squared.","4k/m"],["Two equal pendulums (g/L) are joined by a weak spring k. Find both ω².","Two equal pendulums are joined by a weak spring. Find both values of omega squared.","g/L and g/L + 2k/m"]], size: 48, next: "Move it in your mind" }
+]);
+</script>
+</body>
+</html>

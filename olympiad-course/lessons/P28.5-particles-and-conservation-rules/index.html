@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P28.5 Particles and conservation rules</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P28.5"; window.MARKS = {"0":{"a":"s0l1:ones#2","b":"s0l2:antiproton#1","c":"s0l3:world#1"},"1":{"a":"s1l1:after#1","b":"s1l2:change#1","c":"s1l3:antineutrino#1","d":"s1l4:fine#1"},"2":{"a":"s2l1:have#1","b":"s2l2:it#1","c":"s2l3:four#3","d":"s2l4:giga#1"},"3":{"a":"s3l1:third#1","b":"s3l2:neutron#1","c":"s3l3:zero#1","d":"s3l4:all#1"},"4":{"a":"s4l1:there#1","b":"s4l2:back#2"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="278.842" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P28.5", title: "Particle rules" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "baryons: p, n = +1,  p̄ = −1", hintY: 0, draw: (s) => { ["n → p + e⁻ + ν̄", "p → e⁺ + γ", "p + p → p + p + p", "p + p → p + p + p + p̄"].forEach((x, i) => { s.box(850, 215 + i * 155, 1150, 120, "#ffffff", { r: 14, st: "ink" }).in("1+" + (2 + i * 0.3)); s.dot(350, 215 + i * 155, 36, ["blue", "green", "gold", "purple"][i]).in("2+" + (0.3 + i * 5)); s.t(350, 217 + i * 155, "" + (i + 1), 46, { c: "w" }).in("2+" + (0.3 + i * 5)); s.t(890, 217 + i * 155, x, 78).in("2+" + (0.3 + i * 5)); }); } },
+{ k: "idea", n: 4, name: "Three counts", draw: (s) => { s.table(900, 220, [["", "charge", "baryon", "lepton"], ["p", "{@a-1:+1}", "{@b-3:1}", "{@c-3:0}"], ["n", "{@a-0.7:0}", "{@b-2.7:1}", "{@c-2.7:0}"], ["p̄", "{@a-0.4:−1}", "{@b-1.5:−1}", "{@c-2.4:0}"], ["e⁻", "{@a-0.1:−1}", "{@b-0.9:0}", "{@c-2.1:1}"], ["ν̄", "{@a:0}", "{@b-0.6:0}", "{@c-1:−1}"]], { cw: 270, rh: 88, size: 56 }); [["1", 1], ["2", 0], ["3", 0], ["4", 1]].forEach(([n, ok], i) => { const x = 420 + i * 320; const m = ok ? "d" : i === 1 ? "4+7" : "4+11"; s.t(x, 840, n, 76).in(m); ok ? s.yes(x + 90, 840, 0.8).in(m) : s.no(x + 90, 840, 0.8).in(m); }); } },
+{ k: "solve", n: 4, name: "", tag: "The price", draw: (s) => { s.dot(0, 0, 38, "red", { st: "ink" }).in(0.5).fn((v, t) => { v.x = 200 + ((160 * t) % 420); v.y = 240; }); s.dot(760, 240, 38, "red", { st: "ink" }).in(0.5); s.t(1000, 240, "→", 80).in("b-1"); [0, 1, 2, 3].forEach((i) => s.dot(1150 + i * 78, 240, 38, i === 3 ? "blue" : "red", { st: "ink" }).in("b-1")); s.arr(1470, 240, 1640, 240, "green", 12).in("b-0.5"); s.steps(200, 400, [["c-5", "(E + mc²)² − (pc)² = (4 mc²)²"], ["4+0.5", "E² − (pc)² = (mc²)²"], ["d-7", "2 E mc² + 2 (mc²)² = 16 (mc²)²"], ["d-4", "E = 7 mc²,  kinetic: 6 mc² = 5.6 GeV"]], { size: 74, gap: 118, w: 1400 }); } },
+{ k: "more", n: 4, name: "", tag: "What are they made of?", draw: (s) => { const Q = (x, y, L, n, m) => { s.dot(x, y, 170, "#f7e3b0", { st: "ink" }).in(m); [[-70, -40], [70, -40], [0, 75]].forEach(([a, b], i) => { s.dot(x + a, y + b, 52, L[i] === "u" ? "red" : "blue", { st: "ink" }).in(m); s.t(x + a, y + b, L[i], 56, { c: "w" }).in(m); }); s.t(x, y + 240, n, 66).in(m); }; Q(360, 400, "uud", "proton", "a-6"); Q(860, 400, "udd", "neutron", "b-4"); s.t(1420, 270, "u: +{f:2|3}      d: −{f:1|3}", 74, { c: "p" }).in("a-2"); s.t(1420, 440, "p: {f:2|3} + {f:2|3} − {f:1|3} = 1", 68, { c: "r" }).in("2+2"); s.t(1420, 600, "n: {f:2|3} − {f:1|3} − {f:1|3} = 0", 68, { c: "b" }).in("b-1"); s.t(960, 800, "beta decay: d → u + e⁻ + ν̄", 72, { c: "e" }).in("d-4"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 290, "photons: no fixed number", 116, { c: "r" }).in("a-4"); s.t(960, 640, "e⁺ + e⁻ → γ + γ", 116, { c: "b" }).in("b-3"); s.arr(900, 800, 500, 800, "gold", 14).in("b"); s.arr(1020, 800, 1420, 800, "gold", 14).in("b"); } },
+{ k: "turn", n: 6, name: "", turn: [["Which rule forbids n → p + e⁻?","Which rule forbids that a neutron becomes only a proton and an electron?","Lepton number: 0 → 1"],["e⁺ and e⁻ at rest make two photons. Find the wavelength (hc = 1240 eV nm).","A positron and an electron at rest make two photons. Find the wavelength.","1240 : 511 000 = 0.0024 nm"],["Two protons fly at each other. How much kinetic energy each for p + p → p + p + p + p̄?","Two equal protons fly at each other. How much kinetic energy does each need to make an antiproton?","1 mc² = 0.94 GeV"]], size: 46, next: "Copper and silicon" }
+]);
+</script>
+</body>
+</html>

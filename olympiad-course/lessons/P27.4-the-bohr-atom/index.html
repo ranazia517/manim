@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P27.4 The Bohr atom</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P27.4"; window.MARKS = {"0":{"a":"s0l1:sun#1","b":"s0l2:second#1","c":"s0l3:up#1"},"1":{"a":"s1l1:rounds#1","b":"s1l2:lambda#1","c":"s1l3:pi#2","d":"s1l4:deeper#1"},"2":{"a":"s2l1:r#3","b":"s2l2:nanometres#1","c":"s2l3:r#3","d":"s2l4:squared#1"},"3":{"a":"s3l1:bigger#1","b":"s3l2:thirty-seven#1","c":"s3l3:smaller#1","d":"s3l4:yellow#1"},"4":{"a":"s4l1:electron#1","b":"s4l2:enough#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="272.756" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P27.4", title: "Bohr's atom" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "2πr = 1, 2, 3 … waves", hintY: 0, draw: (s) => { s.dot(620, 480, 30, "red", { st: "ink" }).in(0.3); s.t(620, 480, "+", 50, { c: "w" }).in(0.3); s.ring(620, 480, 260, 260, "q", 5).in(0.4); const r = (t) => { const T = s.at("2+3"), E = s.at("b"); return t < T ? 260 : 260 * Math.sqrt(Math.max(0.012, 1 - (t - T) / (E - T))); }; const a = (t) => { const T = s.at("2+3"); return t < T ? 2 * t : 2 * T + 2 * (t - T) + 1.1 * (t - T) ** 2; }; const P = s.ln([[0, 0], [1, 1]], "blue", 4).in("2+3"); s.each((t) => { const T = s.at("2+3"); let d = ""; for (let q = T; q <= Math.min(t, s.at("b")); q += 0.03) d += (d ? "L" : "M") + (620 + r(q) * Math.cos(a(q))) + " " + (480 + r(q) * Math.sin(a(q))); if (d) P.d(d); }); s.dot(0, 0, 22, "blue", { st: "ink" }).in(0.5).fn((v, t) => { v.x = 620 + r(t) * Math.cos(a(t)); v.y = 480 + r(t) * Math.sin(a(t)); }); s.t(1400, 330, "should crash in 10^{−11} s", 66, { c: "r" }).in("b-2"); s.t(1400, 480, "but atoms live for ever", 66, { c: "e" }).in("3+1"); s.t(1400, 650, "why?", 100, { c: "p" }).in("c-1"); } },
+{ k: "idea", n: 4, name: "A wave in a ring", draw: (s) => { const w = s.ln([[0, 0], [1, 1]], "blue", 9).in(0.4), O = [480, 480], R = 210; s.ring(O[0], O[1], R, R, "q", 4).in(0.3); s.dot(O[0], O[1], 24, "red", { st: "ink" }).in(0.3); s.each((t) => { const n = t < s.at("2") + 1 ? 4.4 : t < s.at("4") ? 4 : 1; let d = ""; const wob = Math.cos(4 * t); for (let i = 0; i <= 260; i++) { const a = (i / 260) * 2 * Math.PI; const rr = R + 42 * Math.sin(n * a) * wob; d += (i ? "L" : "M") + (O[0] + rr * Math.cos(a)) + " " + (O[1] + rr * Math.sin(a)); } w.d(d); }); s.t(480, 830, "does not fit", 62, { c: "r" }).in("a-1").out("2+1"); s.t(480, 830, "4 waves: fits", 62, { c: "e" }).in("2+1.2").out("4"); s.t(480, 830, "1 wave: the smallest", 62, { c: "e" }).in("4+0.2"); s.t(1380, 300, "2π r = n λ", 100, { c: "b" }).in("b-1.5"); s.t(1380, 460, "λ = {f:h|m v}", 84, { c: "q" }).in("3+1"); s.t(1380, 660, "m v r = n ħ", 116, { c: "p" }).in("c-2"); } },
+{ k: "solve", n: 4, name: "", tag: "Size and energy", draw: (s) => { s.t(500, 240, "{f:k e²|r²} = {f:m v²|r}", 78, { c: "b" }).in("a-3"); s.t(500, 440, "r = n² {f:ħ²|m k e²}", 88, { c: "p" }).in("b-5"); s.t(500, 590, "= n² · 0.053 nm", 78, { c: "p" }).in("b-1"); s.t(500, 760, "E = −{f:k e²|2 r} = −{f:13.6 eV|n²}", 78, { c: "r" }).in("d-3"); [[1, 34], [2, 136], [3, 306]].forEach(([n, r], i) => { s.ring(1400, 500, r, r, "blue", 6).in("2+" + (4 + i * 1.5)); s.dot(0, 0, 14, "blue", { st: "ink" }).in("2+" + (4 + i * 1.5)).fn((v, t) => { const a = (3 * t) / n ** 1.5 + n; v.x = 1400 + r * Math.cos(a); v.y = 500 + r * Math.sin(a); }); }); s.dot(1400, 500, 14, "red").in(0.5); } },
+{ k: "more", n: 4, name: "", tag: "Other atoms", draw: (s) => { s.table(960, 210, [["", "size", "energy"], ["H", "0.053 nm", "−13.6 eV"], ["He⁺ (Z = 2)", "{@a-3:0.026 nm}", "{@a-0.5:{r:−54.4 eV}}"], ["muon + p", "{@c-1:{p:0.0003 nm}}", "{@c+1:−2.5 keV}"]], { cw: 460, rh: 105, size: 64 }).in(0.4); s.t(960, 720, "v = {f:k e²|ħ} = {f:c|137}", 84, { c: "b" }).in("b-3"); s.t(960, 870, "uranium: 92 · {f:c|137} = 0.67 c", 66, { c: "o" }).in("d-5"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 280, "E < 0: bound", 130, { c: "r" }).in("a-4"); for (let i = 0; i < 160; i++) { const a = i * 2.4, r = 150 * Math.sqrt(-Math.log(1 - (i + 0.5) / 161)) * 0.8; s.dot(960 + r * Math.cos(a), 640 + r * Math.sin(a) * 0.8, 6, "blue").in("b-4"); } s.dot(960, 640, 13, "red").in("b-4"); s.t(1420, 640, "a cloud, not a ring", 66, { c: "b" }).in("b-3"); } },
+{ k: "turn", n: 6, name: "", turn: [["Find size and energy of hydrogen with n = 3.","Find the size and the energy of hydrogen in the third state.","0.48 nm, −1.51 eV"],["Electron and positron circle each other (positronium). Find the energy.","An electron and a positron circle each other. Find the energy of the lowest state.","mass m/2: −6.8 eV"],["A bead on a spring: F = −Kr, with m v r = nħ. Show that E is n · ħω.","A thing circles, held by a spring. Use Bohr's rule, and show that the energy is n h bar omega.","r² = nħ/(mω), E = mω²r²"]], size: 46, next: "The colours of hydrogen" }
+]);
+</script>
+</body>
+</html>
