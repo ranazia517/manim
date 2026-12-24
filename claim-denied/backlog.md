@@ -9,7 +9,9 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 004 Vasa, 1628. Verdict "Nobody did it". `Ot-8G3WdC8s`
 - 005 Emu War, 1932. Verdict "Emus win". `YZ0Weh0oo0Q`
 
-## Finished, waiting to be published (do these first)
+## Scheduled on YouTube (public at the hour given, UTC)
+
+## Finished, waiting to be uploaded (do these first, one public hour each)
 - 006 Car-melting skyscraper, 2013. Verdict "Sun: innocent". Checked and ready: `006-sun/006-sun.mp4`. Refused for the upload limit at 18:30 UTC on 24 Dec; refused again at 19:30 UTC; next try 20:30 UTC.
 - 007 Hanoi rat bounty, 1902. Verdict "Well played". `007-rats/007-rats.mp4`, after 006.
 - 008 Lake Peigneur, 1980. Verdict "Returned". `008-lake/008-lake.mp4`, after 007.

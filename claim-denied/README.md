@@ -13,7 +13,7 @@ Each episode is a page whose picture depends only on the time, like the lessons 
 5. `scenes.js`: characters, props and scenes, then `episode({ no, quiet, chipOff, scenes })`. Draw crowds with `lite()`, or frames become very slow.
 6. `node shots.mjs NNN-name sheet.jpg a1+.3 g3:14 stamp+1.6 ...`: look at every scene. Text must fit its sign, captions must not hide the joke, nothing may be cut off.
 7. `node render.mjs NNN-name` (about four minutes, in the background), then check the MP4: length, decoding, about -15 LUFS, one frame a second.
-8. Publish `meta.json`: Zapier "Make API Mutating Request", POST to `https://www.googleapis.com/upload/youtube/v3/videos` (`uploadType=resumable`, `part=snippet,status`, `notifySubscribers=false`), then `curl -X PUT` the file to the returned address. Add it to playlist `PLU1DA4Qr3EJc` (`playlistItems`), send `captions.srt` the same way (`captions`), and confirm it is processed and public. Mark the story done in `backlog.md` with its video id.
+8. Publish `meta.json`: Zapier "Make API Mutating Request", POST to `https://www.googleapis.com/upload/youtube/v3/videos` (`uploadType=resumable`, `part=snippet,status`, `notifySubscribers=false`), then `curl -X PUT` the file to the returned address. Add it to playlist `PLU1DA4Qr3EJc` (`playlistItems`), send `captions.srt` the same way (`captions`), and confirm it is processed and scheduled for its own hour (see Rules). List the story in `backlog.md` with its video id.
 
 ## Rules
 
@@ -21,7 +21,8 @@ Each episode is a page whose picture depends only on the time, like the lessons 
 - Joke about the decision, never about victims. Skip stories where people died, unless the deaths are not part of the joke and it can be told kindly.
 - Change the claimant, the way the story unfolds, the look, the music and the verdict every time. YouTube does not pay for interchangeable videos.
 - No wolves, animals in suits, noir, or marketing exposés.
-- Publish as public, not made for kids. Shorts count toward the channel's upload limit; Math & Physics leaves room for about 24 a day. If YouTube refuses one, list it as waiting in `backlog.md`, try once per hourly run, and keep making the next ones. Stay one finished episode ahead: publish the waiting one at the start of a run, then make the next.
+- One Short goes public each hour, on the hour, never several at once (user, 24 Dec 2026). Upload every finished Short as soon as YouTube accepts it, with `"privacyStatus": "private"` and `"publishAt"` set to the next free hour in UTC (at least 15 minutes ahead); YouTube makes it public then. Give each its playlist, captions and a check that `publishAt` was stored, and list it with its hour under "Scheduled" in `backlog.md`. The next run moves it to "Done" once it is public.
+- Not made for kids. Shorts count toward the channel's upload limit; Math & Physics leaves room for about 24 a day. If YouTube refuses one, stop uploading for that run, leave it under "waiting", and keep making the next ones.
 - Keep keys, tokens and upload addresses out of this repository.
 
 Font: Lilita One (SIL Open Font License). Voices: Kokoro. Sounds and music are synthesised by the scripts.
