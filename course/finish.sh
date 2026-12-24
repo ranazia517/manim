@@ -8,7 +8,7 @@ set -e
 out=$1; shift
 cd "$(dirname "$0")"
 home=${COURSE:-.} # another course: an absolute path
-node thumbnails.mjs "$@" > /dev/null
+node "${THUMBS:-thumbnails.mjs}" "$@" > /dev/null
 for l in "$@"; do
   test -n "$SKIP_RENDER" || node render.mjs "$l"
   v=$home/lessons/$l/$l.mp4
@@ -23,8 +23,8 @@ for l in "$@"; do
   rm -f "$out/$l/drive/$l.mp4"
   if [ "$(stat -c %s "$v")" -gt 6500000 ]; then
     mkdir -p "$out/$l/drive"
-    for crf in 23 26 29 32; do
-      ffmpeg -v error -y -i "$v" -c:v libx264 -preset slow -crf $crf -tune animation -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 96k "/tmp/$l.mp4"
+    for crf in ${CRFS:-24 27 30 33}; do
+      ffmpeg -v error -y -i "$v" -c:v libx264 -preset medium -crf $crf -tune animation -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 96k "/tmp/$l.mp4"
       test "$(stat -c %s "/tmp/$l.mp4")" -gt 6500000 || break
     done
     mv "/tmp/$l.mp4" "$out/$l/drive/$l.mp4"

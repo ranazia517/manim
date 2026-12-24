@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M4.7 Areas by cutting and adding</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M4.7"; window.MARKS = {"0":{"a":"s0l1:middle#1","b":"s0l2:tip#1","c":"s0l3:inside#1"},"1":{"a":"s1l1:move#1","b":"s1l1:sum#1","c":"s1l2:two#2","d":"s1l3:corner#1","e":"s1l4:box#1","f":"s1l5:put#1"},"2":{"a":"s2l1:middle#1","b":"s2l2:and#1","c":"s2l3:one#1","d":"s2l4:eight#1","e":"s2l5:one#1"},"3":{"a":"s3l1:side#1","b":"s3l2:four#3","c":"s3l3:around#1","d":"s3l4:five#1","e":"s3l4:one#1"},"4":{"a":"s4l1:eyes#1","b":"s4l2:reason#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { border-top: 0.06em solid currentColor; padding: 0 0.08em; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M4.7", title: "Cutting and adding" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "fold the four corners to the middle", hintY: 0, draw: (s) => { const x = 380, y = 170, L = 640; s.poly([[x, y], [x + L, y], [x + L, y + L], [x, y + L]], "white", { st: "ink", o: 0.8 }).in(0.2); const M = [[x + L / 2, y], [x + L, y + L / 2], [x + L / 2, y + L], [x, y + L / 2]]; M.forEach((p, i) => s.dot(...p, 18, "red").in("a+" + i * 0.25)); s.poly(M, "gold", { st: "red", o: 0.6 }).in("b-1.5"); s.t(1450, 480, "inside = ?", 120, { c: "r" }).in("c"); } },
+{ k: "idea", n: 5, name: "Cut, move, add", draw: (s) => { s.t(960, 170, "cut and move: same area", 84, { c: "b" }).in("a"); s.poly([[180, 330], [330, 330], [330, 560], [520, 560], [520, 720], [180, 720]], "blue", { st: "ink" }).in("2"); s.ln([[180, 560], [330, 560]], "red", 9, { dash: "16 10" }).in("c", "fade"); s.t(350, 800, "add", 76).in("c"); s.poly([[740, 330], [890, 330], [890, 560], [1080, 560], [1080, 720], [740, 720]], "green", { st: "ink" }).in("3"); s.poly([[890, 330], [1080, 330], [1080, 560], [890, 560]], "red", { o: 0.25, sw: 5 }).in("d"); s.t(910, 800, "take away", 76).in("d"); s.poly([[1400, 720], [1300, 430], [1700, 330]], "gold", { st: "ink" }).in("4"); s.poly([[1300, 330], [1700, 330], [1700, 720], [1300, 720]], "white", { st: "red", o: 0 }).in("e"); s.t(1500, 800, "box around", 76).in("e"); s.t(960, 920, "cut?   move?   box?", 92, { c: "p" }).in("f"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { const x = 230, y = 190, L = 640, c = [x + L / 2, y + L / 2]; s.poly([[x, y], [x + L, y], [x + L, y + L], [x, y + L]], "white", { st: "ink", o: 0.8 }).in(0.1); const M = [[x + L / 2, y], [x + L, y + L / 2], [x + L / 2, y + L], [x, y + L / 2]], K = [[x, y], [x + L, y], [x + L, y + L], [x, y + L]]; s.poly(M, "gold", { st: "red", o: 0.6 }).in(0.1); K.forEach((k, i) => { const p = s.poly([k, M[(i + 3) % 4], M[i]], "blue", { o: 0.5, sw: 5 }).in(0.3); p.fn(() => { const u = s.go("a-0.5+" + i * 1.1, 0.9) - s.go("4-0.5", 0.8); p.pts([[k[0] + (c[0] - k[0]) * u, k[1] + (c[1] - k[1]) * u], M[(i + 3) % 4], M[i]]); }); }); s.ln([M[0], M[2]], "ink", 7).in("d-1"); s.ln([M[1], M[3]], "ink", 7).in("d-1"); s.steps(1080, 300, [["b", "outside = inside"], ["c", "inside = {r:{f:1|2}}"], ["d", "4 of 8 triangles"], ["e", "next: {f:1|4}, then {f:1|8}"]], { size: 92, gap: 160, w: 800 }); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const L = 520, x = 340, y = 260, P = (a, b) => [x + a * L, y + b * L], R = (p, i) => { let [a, b] = p; for (let k = 0; k < i; k++) [a, b] = [1 - b, a]; return P(a, b); }; const I = [[0.4, 0.2], [0.8, 0.4], [0.6, 0.8], [0.2, 0.6]]; s.poly([[0, 0], [1, 0], [1, 1], [0, 1]].map((p) => P(...p)), "white", { st: "ink", o: 0.8 }).in(0.1); for (let i = 0; i < 4; i++) { s.poly([[0.5, 0], [1, 0], [0.8, 0.4], [0.4, 0.2]].map((p) => R(p, i)), ["blue", "green", "gold", "purple"][i], { o: 0.4, sw: 4, st: "ink" }).in("b-0.5+" + i * 0.2); const m = R([0.5, 0], i), T = [[0, 0], [0.5, 0], [0.4, 0.2]].map((p) => { const q = R(p, i); return [q[0] - m[0], q[1] - m[1]]; }); s.g(...m, (q) => q.poly(T, ["blue", "green", "gold", "purple"][i], { o: 0.7, sw: 4, st: "ink" })).in("b-1.5+" + i * 0.2).rot(i ? "4+" + (i * 0.6).toFixed(1) : "c-0.5", 180, 1.2); } s.poly(I.map((p) => P(...p)), "red", { st: "ink", o: 0.75 }).in("a+2"); [0, 1, 2, 3].forEach((i) => s.ln([R([0, 0], i), R([1, 0.5], i)], "ink", 6).in("a-1+" + i * 0.3)); s.steps(1200, 340, [["c+3", "triangle + piece\n= one square"], ["d", "5 equal squares"], ["e", "inside = {r:{f:1|5}}"]], { size: 84, gap: 200, w: 680 }); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 300, "looks like {f:1|4}", 130).in("1+0.5"); s.no(1420, 300, 1.6).in("a+0.5"); s.t(960, 560, "it is {e:{f:1|5}}", 140).in("a+2.5"); s.t(960, 830, "picture → idea → reason", 96, { c: "p" }).in("b-1"); } },
+{ k: "turn", n: 6, name: "", turn: [["Join the midpoints of a rectangle 6 × 10. What is the area inside?","Join the midpoints of a rectangle of six by ten. What is the area inside?","30, again one half"],["A square has a circle inside, and the circle has a square inside, standing on its tip. Compare the two squares.","A square has a circle inside that touches its sides. In the circle there is another square, as big as possible. Compare the two squares.","The small one is half of the big one. Turn it by 45° and you see it."],["Join each corner of a square of side 10 to a point one third along the next side, as in the video. How big is the square in the middle?","Take a square of side ten. Join each corner to a point on the next side, one third of the way along, always turning the same way. How big is the square in the middle?","40, two fifths of the square: side² = 100 × (2/3)² ÷ (1 + 1/9)"]], size: 40, next: "Pythagoras" }
+]);
+</script>
+</body>
+</html>

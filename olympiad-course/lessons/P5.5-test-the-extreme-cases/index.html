@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P5.5 Test the extreme cases</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P5.5"; window.MARKS = {"0":{"a":"s0l1:pulley#1","b":"s0l1:acceleration#1","c":"s0l2:without#1"},"1":{"a":"s1l1:know#1","b":"s1l2:zero#1","c":"s1l2:equal#1","d":"s1l3:feeling#1","e":"s1l3:wrong#1","f":"s1l4:flat#1","g":"s1l4:sine#3"},"2":{"a":"s2l1:equal#1","b":"s2l1:infinite#1","c":"s2l1:out#2","d":"s2l2:zero#1","e":"s2l3:minus#1","f":"s2l3:out#1","g":"s2l4:difference#1","h":"s2l4:one#1"},"3":{"a":"s3l1:product#2","b":"s3l2:zero#1","c":"s3l2:product#2","d":"s3l3:infinite#1","e":"s3l3:cancels#1","f":"s3l4:never#1","g":"s3l5:sure#1"},"4":{"a":"s4l1:proved#1","b":"s4l2:enough#1","c":"s4l2:to#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { border-top: 0.06em solid currentColor; padding: 0 0.08em; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P5.5", title: "Limiting cases" }, [
+{ k: "puzzle", n: 4, name: "", tryAt: "3", hintAt: "4", wait: 12, hint: "both equal? one of them zero?", hintY: 0, draw: (s) => { s.ln([[480, 130], [480, 250]], "ink", 10).in(0.1); s.dot(480, 270, 100, "grey", { st: "ink", o: 0.6 }).in(0.1); s.dot(480, 270, 14, "ink").in(0.1); const d = (t) => 40 * Math.sin(t * 0.8); const L = s.ln("M0 0", "wood", 9).in(0.2); L.fn((v, t) => L.d(`M380 ${620 + d(t)}L380 270A100 100 0 0 1 580 270L580 ${620 - d(t)}`)); s.g(380, 690, (q) => { q.box(0, 0, 170, 150, "red", { r: 8 }); q.t(0, 0, "3 kg", 60, { c: "w" }); }).in(0.3).fn((v, t) => { v.y = 690 + d(t); }); s.g(580, 680, (q) => { q.box(0, 0, 140, 125, "blue", { r: 8 }); q.t(0, 0, "2 kg", 54, { c: "w" }); }).in(0.3).fn((v, t) => { v.y = 680 - d(t); }); [["A", "g {f:M + m|M − m}"], ["B", "g {f:M − m|M + m}"], ["C", "g {f:M − m|M}"], ["D", "g {f:M m|M + m}"]].forEach(([l, f], i) => { const x = 1080 + (i % 2) * 460, y = 330 + Math.floor(i / 2) * 300, m = "2+" + i * 0.6; s.box(x, y, 420, 240, "#fffdf7", { st: "ink", r: 26 }).in(m); s.t(x - 160, y - 75, l, 56, { c: "r" }).in(m); s.t(x + 20, y + 10, f, 80).in(m); }); } },
+{ k: "idea", n: 4, name: "Go to the edge", draw: (s) => { [["= 0", "b", "red"], ["= huge", "b+1.2", "blue"], ["= equal", "c", "green"], ["= flat, = upright", "c+1.8", "gold"]].forEach(([w, m, c], i) => { const x = [250, 610, 990, 1520][i], W = i === 3 ? 620 : 320; s.box(x, 240, W, 120, c, { r: 26, o: 0.9 }).in(m); s.t(x, 240, w, 70, { c: i === 3 ? "k" : "w" }).in(m); }); const sl = s.poly([[260, 800], [860, 800], [860, 450]], "#d9c9a8", { o: 1, st: "ink" }).in("4"); sl.fn(() => { const h = 350 * (1 - s.go("f-0.5", 1.5)); sl.pts([[260, 800], [860, 800], [860, 799 - h]]); }); const b = s.box(560, 560, 110, 80, "blue", { r: 6 }).in("4"); b.fn((v) => { const h = 350 * (1 - s.go("f-0.5", 1.5)), a = Math.atan(h / 600); v.a = -a * 180 / Math.PI; v.x = 560 - 42 * Math.sin(a); v.y = 800 - h / 2 - 42 * Math.cos(a); }); s.t(1400, 500, "sin 0° = 0 {@g:{e:✓}}", 100).in("f+1.5"); s.t(1400, 660, "cos 0° = 1 {@g:{r:no}}", 100).in("f+3"); s.t(1400, 830, "a = g sin α", 110, { c: "r" }).in("g+0.5"); } },
+{ k: "solve", n: 4, name: "", draw: (s) => { s.table(960, 190, [["", "M = m", "m = 0", "exchange M, m"], ["should be", "{@a:0}", "{@d:g}", "{@3+3:just −a}"], ["A:  g {f:M + m|M − m}", "{@b:{r:infinite}}", "", ""], ["B:  g {f:M − m|M + m}", "{@c+1.5:{e:0 ✓}}", "{@d+3:{e:g ✓}}", "{@e:{e:✓}}"], ["C:  g {f:M − m|M}", "{@c+1.8:{e:0 ✓}}", "{@d+4.5:{e:g ✓}}", "{@f:{r:no}}"], ["D:  g {f:M m|M + m}", "{@c:{r:not 0}}", "", ""]], { cw: 430, rh: 118, size: 56, head: 1 }).in(0.3); s.t(960, 920, "a = g × {f:3 − 2|3 + 2} = {r:2 m/s^2}", 88).in("h"); } },
+{ k: "more", n: 5, name: "", draw: (s) => { s.t(520, 230, "{f:R{s:1} + R{s:2}|R{s:1} R{s:2}}", 110).in("a-2.5"); s.t(1400, 230, "{f:R{s:1} R{s:2}|R{s:1} + R{s:2}}", 110).in("a"); s.table(960, 390, [["test", "sum ÷ product", "product ÷ sum"], ["R{s:2} = 0 → 0", "{@c-1:{r:infinite}}", "{@c:{e:0 ✓}}"], ["{@d:R{s:2} huge → R{s:1}}", "{@e+2:{r:1 ÷ R{s:1}}}", "{@e:{e:R{s:1} ✓}}"], ["{@f-3:unit: Ω}", "{@f:{r:1 ÷ Ω}}", "{@f+1:{e:Ω ✓}}"]], { cw: 520, rh: 120, size: 66, head: 1 }).in("b-1"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 300, "test failed → {r:surely wrong}", 112).in("a+3"); s.t(960, 480, "test passed → {e:probably right}", 112).in("a+0.5"); s.t(960, 770, "test every result, at the edge", 100, { c: "p" }).in("c"); } },
+{ k: "turn", n: 6, name: "", turn: [["A ball is thrown up with v. Is the height v²/(2g) or 2g/v²? Test it.","A ball is thrown up with the speed v. Is the height v squared over two g, or two g over v squared? Test it with v equals zero.","v²/(2g): for v = 0 it is 0, and its unit is m"],["M = 3 kg lies on a smooth table. m = 2 kg hangs over the edge on a rope. Is a = g m/(M + m) sensible? How big is it?","Three kilograms lie on a smooth table. A rope runs over the edge, and two kilograms hang on it. Is the acceleration g times m over M plus m sensible? How big is it?","Yes: m = 0 gives 0, M = 0 gives g. It is 4 m/s²."],["In the pulley problem the pull of the rope is 2 M m g/(M + m). Test it for M = m, and for m = 0.","In our pulley problem, the pull of the rope is two M m g over M plus m. Test it for equal masses, and for m equals zero.","M = m: mg, right, as at rest. m = 0: 0, right, free fall."]], size: 38, next: "Symmetry" }
+]);
+</script>
+</body>
+</html>

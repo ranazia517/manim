@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P1.9 Angles, sine and cosine</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P1.9"; window.MARKS = {"0":{"a":"s0l1:a#1","b":"s0l2:thirty#1","c":"s0l3:high#1"},"1":{"a":"s1l1:higher#1","b":"s1l1:three#2","c":"s1l2:always#1","d":"s1l3:sine#1","e":"s1l4:cosine#1","f":"s1l5:along#1"},"2":{"a":"s2l1:three#1","b":"s2l2:thirty#1","c":"s2l2:half#1","d":"s2l3:one#1","e":"s2l4:twenty-five#1","f":"s2l6:about#2","g":"s2l7:fifty#1"},"3":{"a":"s3l1:six#1","b":"s3l2:next#1","c":"s3l3:three#1","d":"s3l4:the#3"},"4":{"a":"s4l1:wall#1","b":"s4l2:opposite#1","c":"s4l2:next#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { border-top: 0.06em solid currentColor; padding: 0 0.08em; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P1.9", title: "Sine and cosine" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "cut a triangle with equal sides in half", hintY: 0, draw: (s) => { const A = [420, 780], B = [1380, 780 - 960 * Math.tan(Math.PI / 6)]; s.ln([[150, 880], [1770, 880]], "green", 10).in(0.1, "fade"); s.kid(330, 875, 0.9, "noor", { mood: "smile", rh: [170, -210], look: [0.8, -0.6] }).in(0.1); s.ln([A, B], "ink", 6).in("a", "draw", 1.2); s.g(B[0], B[1], (q) => { q.poly([[0, -80], [60, 0], [0, 110], [-60, 0]], "red", { o: 1, st: "white" }); q.ln([[0, -80], [0, 110]], "white", 5); q.ln([[-60, 0], [60, 0]], "white", 5); q.ln("M0 110Q40 150 0 190T10 260", "gold", 8); }).in("a+0.8").fn((v, t) => { v.a += 6 * Math.sin(t * 1.6); }); s.t(840, 470, "50 m", 84, { c: "b" }).in("a+2.5"); s.ln([A, [1380, 780]], "quiet", 5, { dash: "16 12" }).in("b", "fade"); s.ang(A[0], A[1], 190, 0, 30, "red", "30°", 60, 1.45).in("b"); s.arr(1540, 780, 1540, B[1], "gold", 9).in("c"); s.t(1650, 500, "?", 150, { c: "r" }).in("c"); } },
+{ k: "idea", n: 5, name: "Same shape, same ratio", draw: (s) => { const Q = (k) => [160 + 800 * k, 640 - 800 * k * 0.577]; s.ln([[160, 640], [980, 640]], "ink", 7).in(0.1, "fade"); s.ln([[160, 640], Q(1)], "ink", 9).in(0.1, "fade"); s.ang(160, 640, 120, 0, 30, "red", "30°", 48, 1.6).in(0.2); [[1 / 3, "a", "blue"], [2 / 3, "a+3", "green"], [1, "b", "red"]].forEach(([k, m, c], i) => { const q = Q(k); s.ln([[q[0], 640], q], c, 9).in(m); s.dot(q[0], q[1], 14, c).in(m); s.t(q[0] + 44, (640 + q[1]) / 2 + 20, String(i + 1), 56, { c }).in(m); s.t((160 + q[0]) / 2 - 40 + i * 30, (640 + q[1]) / 2 - 70 - i * 8, String((i + 1) * 2), 50, { c: "q" }).in(m); }); s.t(560, 790, "{f:1|2} = {f:2|4} = {f:3|6}", 100).in("c-1"); const T = [[1150, 560], [1720, 560], [1720, 230]]; s.ln(T, "ink", 9, { close: true }).in("d", "draw", 0.8); s.ang(1150, 560, 100, 0, 30, "red", "").in("d"); s.t(1780, 395, "opposite", 48, { c: "r", w: 260 }).in("d+2").e.dataset.x = 1; s.t(1400, 340, "longest", 48, { c: "b" }).in("d+4"); s.t(1435, 615, "next to it", 48, { c: "e" }).in("e+1"); s.t(1435, 745, "sin = {f:{r:opposite}|{b:longest}}", 72, { w: 900 }).in("d+3"); s.t(1435, 905, "cos = {f:{e:next to it}|{b:longest}}", 72, { w: 900 }).in("e+1"); } },
+{ k: "solve", n: 7, name: "", draw: (s) => { const A = [200, 620], B = [720, 620], C = [460, 170]; s.poly([A, B, C], "blue", { o: 0.15 }).in("a-0.5"); s.ang(A[0], A[1], 80, 0, 60, "gold", "60°", 46, 1.7).in("a+1.5"); s.ln([C, [460, 620]], "red", 8, { dash: "18 12" }).in("2", "fade"); s.ang(C[0], C[1], 130, 270, 300, "red", "30°", 46, 1.5).in("b"); s.ln([[460, 620], B], "red", 14).in("c-1"); s.t(590, 670, "half", 56, { c: "r" }).in("c"); s.t(660, 370, "1", 64, { c: "b" }).in("c-1"); s.t(460, 830, "sin 30° = {f:1|2}", 120, { c: "r" }).in("d-1"); s.steps(980, 230, [["4", "{f:height|50 m} = sin 30° = {f:1|2}"], ["e-1", "height = {r:25 m}"], ["5", "height = length × sin"], ["f-4", "cos 30° ≈ 0.87"], ["f-1", "50 × 0.866 ≈ {b:43 m}"], ["7+1", "25^2 + 43.3^2 ≈ 50^2"]], { size: 72, gap: 132, w: 900 }); } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.box(980, 480, 60, 700, "#c98a5a", { r: 0 }).in(0.2, "fade"); s.ln([[250, 830], [1050, 830]], "ink", 9).in(0.2, "fade"); const F = [560, 830], T = [950, 830 - 390 * 1.732]; s.ln([F, T], "wood", 20).in("a-0.5", "draw", 0.5); s.ang(F[0], F[1], 100, 0, 60, "red", "60°", 54, 1.7).in("a+3"); s.t(670, 440, "6 m", 80, { c: "b" }).in("a+0.5"); s.ln([[560, 850], [950, 850]], "green", 12).in("b"); s.t(755, 915, "?", 80, { c: "e" }).in("b").out("c"); s.t(755, 915, "3 m", 80, { c: "e" }).in("c"); s.t(1480, 300, "cos 60° = {f:next to it|longest} = {f:1|2}", 72, { w: 860 }).in("2+4"); s.t(1480, 500, "6 × {f:1|2} = {e:3 m}", 100, { w: 860 }).in("c-1"); s.t(1480, 740, "sin 30° = cos 60°", 88, { c: "p", w: 860 }).in("d-3"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.ln([[300, 760], [300, 200], [900, 760]], "ink", 9, { close: true }).in(0.4); s.ang(300, 200, 120, 270, 317, "red", "").in("a-1"); s.t(430, 330, "from here?", 46, { c: "r", a: "left", w: 400 }).in("a"); s.ang(900, 760, 130, 137, 180, "blue", "").in("1+2"); s.t(1390, 350, "opposite → {r:sine}", 92, { w: 900 }).in("b"); s.t(1390, 560, "next to it → {b:cosine}", 92, { w: 900 }).in("c"); } },
+{ k: "turn", n: 6, name: "", turn: [["A road rises at 30°. You walk 800 m along it. How much higher are you?","A road rises at thirty degrees. You walk eight hundred metres along it. How much higher are you?","400 m"],["Use half a square to find the sine of 45°.","Use half of a square to find the sine of forty-five degrees.","1/√2, about 0.71 (the diagonal is √2 times the side)"],["You see the top of a tower at 30°. You walk 100 m closer, and now see it at 60°. How high is the tower?","You see the top of a tower at thirty degrees. You walk one hundred metres closer, and now you see it at sixty degrees. How high is the tower?","About 87 m. The triangle between you and the top has two equal sides of 100 m, so the height is 100 × sin 60°."]], size: 46, next: "Arrows" }
+]);
+</script>
+</body>
+</html>

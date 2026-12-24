@@ -1,0 +1,221 @@
+/* Scene kit of the olympiad courses, on top of lesson.js, kids.js and props.js.
+   A lesson is a list of scenes; each scene has spoken lines and a draw(s) that places things once.
+   Things then move by themselves at moments of the scene:
+     "3" when its third line starts, "3.end" when it ends, "a" at the word marked [a] in the lines,
+     each with + or - seconds; a number is seconds from the start of the scene. */
+(() => {
+  const { at: when, go, add, set, clamp } = window.L, K = window.K, { C, G, put, op } = K;
+  const COL = { r: "#c8381a", b: "#1f5fa8", g: "#9a6700", e: "#2f7a3b", q: "#6b6860", w: "#ffffff", k: "#22252b", o: "#d9702b", p: "#7a4a9c" };
+  Object.assign(C, { orange: "#d9702b", purple: "#7a4a9c", paper: "#f4efe4", rule: "#d9d1c0", quiet: "#6b6860" });
+  const col = (c) => COL[c] || C[c] || c;
+  const TAGS = { puzzle: ["The puzzle", "#c8381a"], try: ["Try it", "#9a6700"], idea: ["The idea", "#1f5fa8"], solve: ["The solution", "#2f7a3b"], trap: ["The trap", "#7a4a9c"], more: ["One more", "#b4561d"], turn: ["Your turn", "#1f5fa8"] };
+
+  /* Text: {r:red} {b:} {g:} {e:green} {q:grey} {i:italic} {f:a|b} fraction, {s:up} {u:down} {rt:root} {x:crossed out}
+     {@a:shown at a}, x^2, x^{10}, ~x for an italic letter, \n for a new line. */
+  const esc = (c) => (c === "<" ? "&lt;" : c === "&" ? "&amp;" : c === "\n" ? "<br>" : c);
+  const parse = (str) => {
+    let i = 0;
+    const run = (stop) => {
+      let out = "";
+      while (i < str.length && !stop.includes(str[i])) {
+        const c = str[i], m = c === "{" && /^\{(@[^:{}]+|[a-z]{1,2}):/.exec(str.slice(i));
+        if (m) {
+          i += m[0].length; const k = m[1], a = run(k === "f" ? "|}" : "}"); let b = "";
+          if (k === "f") { i++; b = run("}"); }
+          i++;
+          out += k[0] === "@" ? `<span data-at="${k.slice(1)}">${a}</span>` : k === "f" ? `<span class="fr"><span>${a}</span><span>${b}</span></span>` : k === "s" ? `<sup>${a}</sup>` : k === "u" ? `<sub>${a}</sub>` : k === "i" ? `<i>${a}</i>` : k === "rt" ? `√<span class="rt">${a}</span>` : k === "x" ? `<s>${a}</s>` : `<span style="color:${COL[k]}">${a}</span>`;
+        } else if (c === "^" && str[i + 1] === "{") { i += 2; out += `<sup>${run("}")}</sup>`; i++; }
+        else if (c === "^") { const e = /^\^([−-]?[A-Za-z0-9]+)/.exec(str.slice(i)); out += `<sup>${e[1]}</sup>`; i += e[0].length; }
+        else if (c === "~") { out += `<i>${str[i + 1]}</i>`; i += 2; }
+        else { out += esc(c); i++; }
+      }
+      return out;
+    };
+    return run("");
+  };
+
+  const builder = (R, parent, update) => {
+    const s = { C, P: window.P, K, R };
+    // A thing on the page: its place, and what happens to it when.
+    const node = (e, x = 0, y = 0, kind = "pop") => {
+      const n = { e, x, y, s: 1, a: 0, o: 1, keys: [], fns: [], draws: [] };
+      if (parent.dataset.top && !e.dataset.fix) { n.group = parent.dataset.top === "g"; (R.first ||= []).push(n); }
+      n.in = (ref, k = kind, d = 0.45) => { n.i = [R(ref), k, d]; return n; };
+      n.out = (ref, d = 0.35) => { n.u = [R(ref), d]; return n; };
+      const key = (p) => (ref, v, d = 0.7) => { n.keys.push([R(ref), d, { [p]: v }]); return n; };
+      n.mv = (ref, X, Y, d = 0.8) => { n.keys.push([R(ref), d, { x: X, y: Y }]); return n; };
+      n.sc = key("s"); n.rot = key("a"); n.fd = key("o");
+      n.at = (S, a = 0) => { n.s = S; n.a = a; return n; };
+      n.hop = (ref, h = 50, d = 0.5) => { const r = R(ref); n.fns.push((v) => { v.y += K.hop(r, h, d); }); return n; };
+      n.shk = (ref, a = 14) => { const r = R(ref); n.fns.push((v) => { v.x += K.shake(r, a); }); return n; };
+      n.pulse = (ref, k = 0.25) => { const r = R(ref); n.fns.push((v, t) => { const u = clamp((t - r) / 0.6); v.s *= 1 + k * Math.sin(Math.PI * u); }); return n; };
+      n.fn = (f) => { n.fns.push(f); return n; };
+      n.col = (ref, c, d = 0.4) => { (n.cols ||= []).push([R(ref), col(c), d]); return n; };
+      update.push((t) => {
+        const v = { x: n.x, y: n.y, s: n.s, a: n.a, o: n.o };
+        for (const [r, d, to] of n.keys) { const k = go(r, d); if (k) for (const p in to) v[p] += (to[p] - v[p]) * k; }
+        for (const f of n.fns) f(v, t);
+        let k = 1;
+        if (n.i) {
+          const [r, kind, d] = n.i;
+          if (kind === "pop") { k = t > r ? 1 : 0; v.s *= Math.max(0.001, K.pop(r, d)); }
+          else if (kind === "up") { k = go(r, d); v.y += 26 * (1 - k); }
+          else if (kind === "draw") { k = t > r ? 1 : 0; }
+          else k = go(r, d);
+        }
+        if (n.u) k *= 1 - go(...n.u);
+        k *= v.o;
+        op(e, k);
+        if (k <= 0.001) return;
+        if (n.i?.[1] === "draw" || n.pen) { const q = n.i ? go(n.i[0], n.i[2]) : 1; n.pen?.(q); }
+        put(e, v.x, v.y, v.s, v.a);
+        if (n.cols && n.paint) { let c = null; for (const [r, to] of n.cols) if (t >= r) c = to; if (c !== n.now) { n.now = c; n.paint(c); } }
+        n.draws.forEach((f) => f(t));
+      });
+      return n;
+    };
+    s.node = node; s.at = (ref) => R(ref); s.go = (ref, d) => go(R(ref), d); s.pop = (ref, d) => K.pop(R(ref), d); s.each = (f) => update.push(f);
+    // Text, centred on x, y (or starting at x with a: "left"); w is where it wraps.
+    s.t = (x, y, str, size = 64, o = {}) => {
+      const g = G(parent), n = node(g, x, y, o.kind || "up"), w = o.w || 1700, H = 1000, a = o.a || "center";
+      const f = add("foreignObject", { x: a === "left" ? 0 : a === "right" ? -w : -w / 2, y: -H / 2, width: w, height: H }, g);
+      const d = document.createElement("div"); d.className = "tx"; d.style.cssText = `width:${w}px;height:${H}px;justify-content:${a === "left" ? "flex-start" : a === "right" ? "flex-end" : "center"};font-size:${size}px;color:${col(o.c || "k")};text-align:${a};line-height:${o.lh || 1.22}`;
+      d.innerHTML = `<div${o.bg ? ` style="background:${col(o.bg)};border-radius:0.25em;padding:0 0.28em 0.04em"` : ""}>${parse(String(str))}</div>`; f.appendChild(d);
+      const spans = [...d.querySelectorAll("[data-at]")].map((e) => [e, R(e.dataset.at)]);
+      if (spans.length) n.draws.push(() => spans.forEach(([e, r]) => { e.style.opacity = go(r, 0.35).toFixed(3); }));
+      n.paint = (c) => { d.style.color = c || col(o.c || "k"); };
+      n.text = (v) => { const h = parse(String(v)); if (h !== n.h) { n.h = h; d.firstChild.innerHTML = h; } };
+      return n;
+    };
+    // Text that changes: f(t) gives the words.
+    s.num = (x, y, f, size = 64, o = {}) => { const n = s.t(x, y, "", size, o); n.draws.push((t) => n.text(f(t))); return n; };
+    // Lines of working, each [moment, words], one below the other.
+    s.steps = (x, y, list, { size = 60, gap = 92, w = 900, a = "left", c } = {}) => list.map(([r, str, sz], i) => s.t(x, y + i * gap, str, sz || size, { w, a, c }).in(r));
+    const label = (g, str, size, c) => { if (str === undefined || str === "") return; const q = builder(R, g, update).t(0, 0, str, size, { c, w: 900 }); return q; };
+    // A box centred on x, y.
+    s.box = (x, y, w, h, c = "blue", o = {}) => { const g = G(parent), n = node(g, x, y), b = K.box(-w / 2, -h / 2, w, h, col(c), g, o.r ?? 14, { stroke: col(o.st || "none"), "stroke-width": o.sw || 6, "fill-opacity": o.o ?? 1 }); n.b = b; n.l = label(g, o.t, o.size || h * 0.5, o.tc || "w"); n.paint = (q) => set(b, { fill: q || col(c) }); return n; };
+    s.dot = (x, y, r = 20, c = "red", o = {}) => { const g = G(parent), n = node(g, x, y), b = K.dot(0, 0, r, col(c), g, { stroke: col(o.st || "none"), "stroke-width": o.sw || 6, "fill-opacity": o.o ?? 1 }); n.b = b; n.l = label(g, o.t, o.size || r, o.tc || "w"); n.paint = (q) => set(b, { fill: q || col(c) }); return n; };
+    // A line through points, or an SVG path, drawn when it comes in.
+    s.ln = (pts, c = "ink", w = 8, o = {}) => {
+      const g = G(parent), n = node(g, 0, 0, "draw"), d = typeof pts === "string" ? pts : "M" + pts.map((p) => p.join(" ")).join("L") + (o.close ? "Z" : "");
+      const e = K.ln(d, col(c), w, g, o.dash ? { "stroke-dasharray": o.dash } : { pathLength: 1, "stroke-dasharray": "1 2" });
+      if (o.fill) set(e, { fill: col(o.fill), "fill-opacity": o.o ?? 0.25 });
+      n.pen = (k) => (o.dash ? (e.style.opacity = k) : set(e, { "stroke-dashoffset": 1 - k })); n.l = e; n.paint = (q) => set(e, { stroke: q || col(c) }); n.d = (v) => set(e, { d: v });
+      return n;
+    };
+    s.arr = (x1, y1, x2, y2, c = "red", w = 12) => { const g = G(parent), n = node(g, 0, 0, "draw"), e = K.shape("", col(c), g); n.to = [x1, y1, x2, y2]; n.pen = (k) => { const [a, b, p, q] = n.to; set(e, { d: K.arrow(a, b, a + (p - a) * k, b + (q - b) * k, w) }); }; n.paint = (q) => set(e, { fill: q || col(c) }); return n; };
+    s.poly = (pts, c = "gold", o = {}) => { const g = G(parent), n = node(g, 0, 0, "fade"), e = K.shape("M" + pts.map((p) => p.join(" ")).join("L") + "Z", col(c), g, { "fill-opacity": o.o ?? 0.35, stroke: col(o.st || c), "stroke-width": o.sw ?? 7 }); n.b = e; n.paint = (q) => set(e, { fill: q || col(c) }); n.pts = (p) => set(e, { d: "M" + p.map((z) => z.map((v) => v.toFixed(1)).join(" ")).join("L") + "Z" }); return n; };
+    // The mark of an angle at x, y from a0 to a1 degrees, anticlockwise from east; 90 gives a square corner.
+    s.ang = (x, y, r, a0, a1, c = "red", str = "", size = 48, far = 1.6) => {
+      const g = G(parent), n = node(g, 0, 0, "fade"), q = (a, k = r) => [x + k * Math.cos((a * Math.PI) / 180), y - k * Math.sin((a * Math.PI) / 180)], f = (v) => v.map((z) => z.toFixed(1)).join(" ");
+      if (Math.abs(a1 - a0 - 90) < 0.01 && !str) { const m = [q(a0)[0] + q(a1)[0] - x, q(a0)[1] + q(a1)[1] - y]; K.ln(`M${f(q(a0))}L${f(m)}L${f(q(a1))}`, col(c), 6, g); }
+      else K.shape(`M${x} ${y}L${f(q(a0))}A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 0 ${f(q(a1))}Z`, col(c), g, { "fill-opacity": 0.3, stroke: col(c), "stroke-width": 5 });
+      if (str) { const [X, Y] = q((a0 + a1) / 2, r * far); builder(R, g, update).t(X, Y, str, size, { w: 500, c: "k" }); }
+      return n;
+    };
+    // Rows and columns of dots or squares, centred; color: a name or (i, j) => name; they come in one after another over `d` seconds.
+    s.grid = (x, y, cols, rows, z = 60, c = "blue", o = {}) => {
+      const g = G(parent), n = node(g, x, y, "fill"), e = [], gap = o.gap ?? 6, colour = (f, i, j) => col(typeof f === "function" ? f(i, j) : f), layers = [];
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const X = (i - (cols - 1) / 2) * z, Y = (j - (rows - 1) / 2) * z, q = G(g), b = o.dots ? K.dot(0, 0, z * 0.36, colour(c, i, j), q) : K.box(-(z - gap) / 2, -(z - gap) / 2, z - gap, z - gap, colour(c, i, j), q, z * 0.1); put(q, X, Y); e.push({ q, b, X, Y, i, j }); }
+      n.cells = e; n.color = (ref, f) => { layers.push([R(ref), f]); return n; };
+      n.move = (ref, f, d = 0.8) => { const r = R(ref); (n.moves ||= []).push([r, f, d]); return n; };
+      n.draws.push((t) => { const k = n.i ? (t - n.i[0]) / Math.max(0.3, n.i[2]) : 2; e.forEach((q, m) => { const u = clamp((k - (0.85 * (o.by === "col" ? q.i * rows + q.j : m)) / e.length) / 0.15); let X = q.X, Y = q.Y; (n.moves || []).forEach(([r, f, d]) => { const [a, b] = f(q.i, q.j) || [0, 0], w = go(r, d); X += a * w; Y += b * w; }); put(q.q, X, Y, Math.max(0.001, u)); op(q.q, u > 0.01 ? 1 : 0); let f = c; for (const [r, h] of layers) if (t >= r) f = h; if (f !== q.f) { q.f = f; const v = colour(f, q.i, q.j); set(q.b, { fill: v }); q.b.style.opacity = v === "none" ? 0 : 1; } }); });
+      return n;
+    };
+    // Cards with a digit or word each, centred on x, y.
+    s.cards = (x, y, list, z = 150, o = {}) => list.map((v, i) => s.box(x + (i - (list.length - 1) / 2) * z * (o.gap || 1.15), y, z * (o.w || 1), z * (o.h || 1.15), (o.cs && o.cs[i]) || o.c || "#fffdf7", { st: o.st || "gold", sw: 8, t: v, size: o.size || z * 0.75, tc: o.tc || "k", r: 20 }));
+    // A number line; X(v) is where v stands. jump(ref, a, b, words, colour, height).
+    s.nl = (x0, x1, y, a, b, o = {}) => {
+      const g = G(parent), n = node(g, 0, 0, "fade"), X = (v) => x0 + ((v - a) / (b - a)) * (x1 - x0), step = o.step || 1, q = builder(R, g, update);
+      K.ln(`M${x0 - 30} ${y}H${x1 + 30}`, C.ink, 7, g);
+      for (let v = a, i = 0; v <= b + 1e-9; v += step, i++) { K.ln(`M${X(v)} ${y - 14}V${y + 14}`, C.ink, 6, g); if (o.labels !== false && i % (o.every || 1) === 0) q.t(X(v), y + 56, o.f ? o.f(v) : String(+v.toFixed(3)).replace("-", "−"), o.size || 46, { w: 300 }); }
+      n.X = X; n.jump = (ref, p, r, str = "", c = "red", h = 90) => { const u = X(p), v = X(r), m = s.ln(`M${u} ${y - 10}Q${(u + v) / 2} ${y - 2 * h} ${v} ${y - 10}`, c, 9).in(ref, "draw", 0.6); if (str) s.t((u + v) / 2, y - h - 42, str, o.js || 46, { w: 400, c }).in(ref + (/[+-][\d.]+$/.test(ref) ? "" : "+0.3")); return m; };
+      return n;
+    };
+    // A table: rows of cells, centred on x. in: what comes in when, by row ["a", "b"] or by cell [["a", "b"], ...].
+    s.table = (x, y, rows, { cw = 200, rh = 100, size = 56, ins = [], head = true } = {}) => {
+      const cws = Array.isArray(cw) ? cw : rows[0].map(() => cw), W = cws.reduce((a, b) => a + b, 0), g = G(parent), n = node(g, 0, 0, "fade"), q = builder(R, g, update); n.t = [];
+      rows.forEach((r, j) => { let X = x - W / 2; n.t.push(r.map((v, i) => { K.box(X, y + j * rh, cws[i], rh, head && !j ? "#eadfc8" : "#fbf7ee", g, 0, { stroke: C.rule, "stroke-width": 4 }); const e = q.t(X + cws[i] / 2, y + (j + 0.5) * rh, v, size, { w: cws[i] }); const m = Array.isArray(ins[j]) ? ins[j][i] : ins[j]; if (m) e.in(m); X += cws[i]; return e; })); });
+      return n;
+    };
+    // A curly brace from x1 to x2 with words; up: it stands above the thing.
+    s.brace = (x1, x2, y, str = "", { up = false, c = "q", size = 50, h = 28 } = {}) => { const k = up ? -1 : 1, m = (x1 + x2) / 2, n = s.ln(`M${x1} ${y}Q${x1} ${y + k * h} ${x1 + h} ${y + k * h}H${m - h}Q${m} ${y + k * h} ${m} ${y + 2 * k * h}Q${m} ${y + k * h} ${m + h} ${y + k * h}H${x2 - h}Q${x2} ${y + k * h} ${x2} ${y}`, c, 6); if (str) { const q = builder(R, n.e, update).t(m, y + k * (2 * h + size * 0.72), str, size, { w: 900, c }); n.l = q; } return n; };
+    // A bar in pieces: [width, words, colour] each, from the left end x, centred on y.
+    s.bar = (x, y, parts, h = 110, size = 54) => { let X = x; return parts.map(([w, str, c = "blue", tc]) => { const b = s.box(X + w / 2, y, w - 6, h, c, { t: str, size, r: 8, tc }); X += w; return b; }); };
+    // A bar cut into n equal parts, k of them coloured, from the left end x, centred on y.
+    s.fbar = (x, y, w, h, n, k, c = "blue", o = {}) => { const g = G(parent), m = node(g, x, y, "fade"); m.cells = []; for (let i = 0; i < n; i++) m.cells.push(K.box((i * w) / n, -h / 2, w / n, h, i < k ? col(c) : "#fffdf7", g, 0, { stroke: C.ink, "stroke-width": o.sw || 4 })); return m; };
+    // A pie of pieces [size, colour] (sizes add up to 1), clockwise from the top; ins: when each piece comes.
+    s.pie = (x, y, r, list, ins = [], o = {}) => { let a = 0; if (o.rim !== false) s.dot(x, y, r, "#fffdf7", { st: "rule", sw: 6 }).in(o.in ?? 0, "fade"); return list.map(([v, c, str], i) => { const q = (u, k = r) => [x + k * Math.sin(2 * Math.PI * u), y - k * Math.cos(2 * Math.PI * u)], [A, B] = [q(a), q(a + v)], g = G(parent), n = node(g, 0, 0, "fade"), m = q(a + v / 2, r * 0.62); K.shape(v > 0.999 ? `M${x} ${y - r}A${r} ${r} 0 1 1 ${x - 0.1} ${y - r}Z` : `M${x} ${y}L${A}A${r} ${r} 0 ${v > 0.5 ? 1 : 0} 1 ${B}Z`, col(c), g, { stroke: C.ink, "stroke-width": 4 }); if (str) builder(R, g, update).t(m[0], m[1], str, o.size || r * 0.28, { c: "w", w: 400 }); a += v; if (ins[i]) n.in(ins[i]); return n; }); };
+    // Axes with a grid: x and y are [from, to, step]; curve(f, a, b, colour), X(v), Y(v).
+    s.plot = (x, y, w, h, { x: [xa, xb, xs], y: [ya, yb, ys], xl = "", yl = "", size = 40, grid = true }) => {
+      const g = G(parent), n = node(g, 0, 0, "fade"), q = builder(R, g, update), X = (v) => x + ((v - xa) / (xb - xa)) * w, Y = (v) => y + h - ((v - ya) / (yb - ya)) * h, f = (v) => String(+v.toFixed(3)).replace("-", "−"), y0 = Y(Math.max(ya, Math.min(0, yb))), x0 = X(Math.max(xa, Math.min(0, xb)));
+      for (let v = xa; v <= xb + 1e-9; v += xs) { if (grid) K.ln(`M${X(v)} ${y}V${y + h}`, C.rule, 3, g); if (Math.abs(v) > 1e-9 || !(ya < 0)) q.t(X(v), y0 + 38, f(v), size, { w: 200, c: "q" }); }
+      for (let v = ya; v <= yb + 1e-9; v += ys) { if (grid) K.ln(`M${x} ${Y(v)}H${x + w}`, C.rule, 3, g); if (Math.abs(v) > 1e-9) q.t(x0 - 18, Y(v), f(v), size, { w: 200, a: "right", c: "q" }); }
+      K.shape(K.arrow(x, y0, x + w + 50, y0, 7), C.ink, g); K.shape(K.arrow(x0, y + h, x0, y - 50, 7), C.ink, g);
+      if (xl) q.t(x + w + 40, y0 + (ya < 0 ? -48 : 92), xl, size + 6, { w: 700, a: "right" }); if (yl) q.t(x0 + 26, y - 44, yl, size + 6, { w: 700, a: "left" });
+      const path = (u, a, b, N = 90) => { let d = ""; for (let i = 0; i <= N; i++) { const v = a + ((b - a) * i) / N; d += `${i ? "L" : "M"}${X(v).toFixed(1)} ${Y(u(v)).toFixed(1)}`; } return d; };
+      Object.assign(n, { X, Y, path, curve: (u, a, b, c = "red", wd = 10) => s.ln(path(u, a, b), c, wd), pt: (a, b, c = "red", r = 16) => s.dot(X(a), Y(b), r, c), seg: (p, c = "red", wd = 10, o) => s.ln(p.map(([a, b]) => [X(a), Y(b)]), c, wd, o) });
+      return n;
+    };
+    s.yes = (x, y, z = 1, c = "e") => s.ln(`M${x - 34 * z} ${y}L${x - 8 * z} ${y + 28 * z}L${x + 38 * z} ${y - 34 * z}`, c, 16 * z);
+    s.no = (x, y, z = 1, c = "r") => s.ln(`M${x - 32 * z} ${y - 32 * z}L${x + 32 * z} ${y + 32 * z}M${x + 32 * z} ${y - 32 * z}L${x - 32 * z} ${y + 32 * z}`, c, 15 * z);
+    s.ring = (x, y, rx, ry = rx, c = "red", w = 10) => s.ln(`M${x + rx} ${y}A${rx} ${ry} 0 1 0 ${x - rx} ${y}A${rx} ${ry} 0 1 0 ${x + rx} ${y}`, c, w);
+    // A drawing from props.js (P) at x, y; n.p is the drawing itself.
+    s.prop = (x, y, name, z = 1, ...args) => { const g = G(parent), n = node(g, x, y); n.s = z; n.p = window.P[name](g, ...args); return n; };
+    // Noor, Sami or Pip; more: what they do, an object or t => object.
+    s.kid = (x, y, z = 1.2, who = "noor", more = {}) => { const g = G(parent), n = node(g, 0, 0, "fade"), e = who === "pip" ? K.pip(g) : K.kid(who, g); n.draws.push((t) => e.pose({ x, y, s: z, ...(typeof more === "function" ? more(t) : more) })); return n; };
+    s.g = (x, y, f) => { const g = G(parent), n = node(g, x, y); n.group = true; g.dataset.top = "g"; n.r = f(builder(R, g, update), n); return n; };
+    s.stars = (ref, x, y, r = 260) => { const e = K.stars(14, parent), u = R(ref); update.push(() => e.burst(u, x, y, r)); };
+    return s;
+  };
+
+  window.O = {
+    parse,
+    film: (meta, list) => {
+      K.film(meta.title, (t) => {
+        if (!list.made) { list.made = true; make(meta, list); }
+        const i = Math.max(0, list.findLastIndex((z) => t >= z.start));
+        list.forEach((z, j) => { op(z.g, j === i ? (i ? go(z.start, 0.3) : 1) : 0); });
+        list[i].update.forEach((f) => f(t));
+      });
+    },
+  };
+  const make = (meta, list) => {
+    const front = document.getElementById("art").firstChild; // the title card stays on top
+    const back = G(); K.box(0, 0, 1920, 1080, "#f4efe4", back, 0); K.squares(back); front.parentNode.insertBefore(back, front);
+    list.forEach((z, i) => {
+      z.start = i ? when(`s${i}l1`) - 0.4 : 0; z.g = G(); z.g.dataset.scene = i; z.g.dataset.top = 1; front.parentNode.insertBefore(z.g, front); z.update = [];
+      const marks = (window.MARKS || {})[i] || {};
+      const R = (ref) => {
+        if (typeof ref === "number") return z.start + ref;
+        const m = /^(\w+?)(\.end)?((?:[+-][\d.]+)*)$/.exec(ref); if (!m) throw new Error(`Bad moment ${ref} in scene ${i}`);
+        const base = /^\d+$/.test(m[1]) ? `s${i}l${m[1]}` : marks[m[1]]; if (!base) throw new Error(`Unknown moment ${ref} in scene ${i}`);
+        return when(base + (m[2] || "")) + (m[3].match(/[+-][\d.]+/g) || []).reduce((q, v) => q + Number(v), 0);
+      };
+      const s = builder(R, z.g, z.update);
+      const flag = (kind, a, b) => { const g = G(z.g), [w, c] = TAGS[kind], wd = 92 + w.length * 20; g.dataset.fix = 1; K.shape(`M0 -38H${wd}L${wd - 24} 0L${wd} 38H0Z`, c, g); builder(R, g, z.update).t(wd / 2 - 10, -2, w, 46, { c: "w", w: 500 }); const n = s.node(g, 0, 70, "fade"); if (a !== undefined) n.in(a, "fade", 0.3); if (b !== undefined) n.out(b, 0.3); };
+      flag(z.k, undefined, z.tryAt); if (z.tryAt) flag("try", z.tryAt);
+      const id = s.t(1850, 1040, meta.id, 38, { a: "right", c: "q", w: 300 }); id.o = 0.7; id.e.dataset.fix = 1; 
+      R.first = [];
+      if (z.k === "turn") turn(s, z, meta); else z.draw(s);
+      const first = Math.min(...R.first.filter((n) => n.i || !n.group).map((n) => (n.i ? n.i[0] : 0))); // a page that begins empty shows its name first
+      if (first > z.start + 1.3) s.t(960, 480, z.name || { puzzle: meta.title, idea: "The idea", solve: "Let us solve it", more: "One more problem", trap: "Watch out!" }[z.k], 120, { c: TAGS[z.k][1] }).in(0.2, "fade").out(first - z.start - 0.35);
+      if (z.tryAt) {
+        if (z.hint) { const n = s.g(960, z.hintY || 968, (q) => { q.box(0, 0, Math.min(1660, 120 + z.hint.replace(/\{\w+:|[{}~^]/g, "").length * 24), 92, "#fbf1d3", { st: "gold", r: 46, sw: 5 }); q.t(0, -2, `{g:Hint:} ${z.hint}`, 50); }); n.in(z.hintAt, "up"); }
+        const g = G(z.g), c = s.node(g, 1750, 160, "pop"), a = R(`${z.n}.end`), b = a + z.wait; K.dot(0, 0, 84, "#fffdf7", g, { stroke: C.rule, "stroke-width": 16 });
+        const arc = K.ln("M0 -84A84 84 0 1 1 -0.01 -84", C.gold, 16, g, { pathLength: 1, "stroke-dasharray": "1 2" }), n = builder(R, g, z.update).num(0, 0, (t) => String(Math.max(0, Math.ceil(Math.min(z.wait, b - t)))), 84);
+        c.in(`${z.n}.end-0.4`); c.draws.push((t) => set(arc, { "stroke-dashoffset": clamp((t - a) / (b - a)) }));
+      }
+    });
+  };
+  // Three problems on three cards; Noor and Sami wave at the end.
+  const turn = (s, z, meta) => {
+    const names = [["Easy", "green"], ["Medium", "blue"], ["Contest", "red"]];
+    z.turn.forEach(([str], i) => { const y = 250 + i * 220, [w, c] = names[i]; s.g(960, y, (q) => { q.box(0, 0, 1360, 196, "#fffdf7", { st: c, r: 24, sw: 7 }); q.box(-575, 0, 200, 196, c, { t: w, size: 50, r: 24 }); q.t(-440, 0, str, z.size || 50, { a: "left", w: 1090, lh: 1.15 }); }).in(String(i + 2), "up"); });
+    s.t(960, 420, "Three problems for you", 100, { c: "b" }).in(0.2, "fade").out("2-0.3");
+    s.t(960, 900, "Answers in the description", 48, { c: "q" }).in("5");
+    const bye = s.at(String(z.n));
+    s.kid(150, 1010, 1.15, "noor", (t) => (t > bye ? { mood: "open", rh: K.wave(1) } : { mood: "hmm", look: [0.7, -0.2] })); s.kid(1770, 1000, 1.15, "sami", (t) => (t > bye ? { mood: "open", lh: K.wave(-1) } : { mood: "smile", look: [-0.7, -0.2] }));
+    if (z.next) s.t(960, 990, `Next: ${z.next}`, 56, { c: "b" }).in(String(z.n));
+  };
+})();
