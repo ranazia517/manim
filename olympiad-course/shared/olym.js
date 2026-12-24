@@ -68,7 +68,7 @@
         op(e, k);
         if (k <= 0.001) return;
         if (n.i?.[1] === "draw" || n.pen) { const q = n.i ? go(n.i[0], n.i[2]) : 1; n.pen?.(q); }
-        put(e, v.x, v.y, v.s, v.a);
+        put(e, v.x, v.y, v.s * (v.sx ?? 1), v.a, v.s * (v.sy ?? 1));
         if (n.cols && n.paint) { let c = null; for (const [r, to] of n.cols) if (t >= r) c = to; if (c !== n.now) { n.now = c; n.paint(c); } }
         n.draws.forEach((f) => f(t));
       });
@@ -177,7 +177,7 @@
     s.no = (x, y, z = 1, c = "r") => s.ln(`M${x - 32 * z} ${y - 32 * z}L${x + 32 * z} ${y + 32 * z}M${x + 32 * z} ${y - 32 * z}L${x - 32 * z} ${y + 32 * z}`, c, 15 * z);
     s.ring = (x, y, rx, ry = rx, c = "red", w = 10) => s.ln(`M${x + rx} ${y}A${rx} ${ry} 0 1 0 ${x - rx} ${y}A${rx} ${ry} 0 1 0 ${x + rx} ${y}`, c, w);
     // A drawing from props.js (P) at x, y; n.p is the drawing itself.
-    s.prop = (x, y, name, z = 1, ...args) => { const g = G(parent), n = node(g, x, y); n.s = z; n.p = window.P[name](g, ...args); return n; };
+    s.prop = (x, y, name, z = 1, ...args) => { const g = G(parent), n = node(g, x, y); n.s = z; n.p = window.P[name](g, ...args); if (name === "candle") update.push(() => n.p.go()); return n; };
     // Noor, Sami or Pip; more: what they do, an object or t => object.
     s.kid = (x, y, z = 1.2, who = "noor", more = {}) => { const g = G(parent), n = node(g, 0, 0, "fade"), e = who === "pip" ? K.pip(g) : K.kid(who, g); n.draws.push((t) => e.pose({ x, y, s: z, ...(typeof more === "function" ? more(t) : more) })); return n; };
     s.g = (x, y, f) => { const g = G(parent), n = node(g, x, y); n.group = true; g.dataset.top = "g"; n.r = f(builder(R, g, update), n); return n; };

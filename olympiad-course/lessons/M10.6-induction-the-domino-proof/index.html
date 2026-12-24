@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M10.6 Induction: the domino proof</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M10.6"; window.MARKS = {"0":{"a":"s0l1:two#3","b":"s0l2:ends#1","c":"s0l3:every#1"},"1":{"a":"s1l1:first#2","b":"s1l1:next#1","c":"s1l2:stops#1","d":"s1l3:one#1","e":"s1l4:suppose#1","f":"s1l5:all#1"},"2":{"a":"s2l1:one#4","b":"s2l2:n#1","c":"s2l3:out#1","d":"s2l4:two#2","e":"s2l5:every#1"},"3":{"a":"s3l1:missing#1","b":"s3l2:tile#1","c":"s3l3:four#1","d":"s3l4:three#1","e":"s3l5:well#1"},"4":{"a":"s4l1:works#1","b":"s4l2:two#1","c":"s4l2:falls#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="296.492" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="295.09" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M10.6", title: "Induction" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "the first one, and every neighbour", hintY: 0, draw: (s) => { s.t(870, 200, "1 + 2 + ... + n = {f:n (n + 1)|2}", 104, { c: "b" }).in("a-3"); s.ln([[100, 800], [1820, 800]], "ink", 8).in(0.2, "fade"); for (let i = 0; i < 14; i++) { const n = s.g(200 + i * 115, 800, (q) => { q.box(0, -120, 40, 240, ["red", "blue", "gold", "green"][i % 4], { r: 6 }); }).in("b-2.5+" + (i * 0.12).toFixed(2)); n.fn((v) => { v.a = 0; }); } s.t(1810, 700, "...", 110).in("b"); s.t(870, 400, "do all of them fall?", 96, { c: "r" }).in("c"); } },
+{ k: "idea", n: 5, name: "First, and next", draw: (s) => { s.ln([[80, 480], [1840, 480]], "ink", 8).in(0.2, "fade"); for (let i = 0; i < 13; i++) { const n = s.g(220 + i * 115, 480, (q) => q.box(0, -110, 38, 220, ["red", "blue", "gold", "green"][i % 4], { r: 6 })).in(0.2); n.fn((v, t) => { const k = Math.max(0, Math.min(1, (t - s.at("2+1.2") - i * 0.42) / 0.5)); v.a = (i === 12 ? 80 : 59) * k * k; }); } s.arr(60, 300, 175, 300, "red", 18).in("a-0.4"); s.box(500, 640, 760, 150, "blue", { t: "base: true for n = 1", size: 78, r: 26 }).in("d"); s.box(1400, 640, 860, 150, "green", { t: "step: n  →  n + 1", size: 78, r: 26 }).in("e+2"); s.t(960, 850, "base + step = true for all n", 104, { c: "r" }).in("f"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { s.box(130, 200, 200, 90, "blue", { t: "base", size: 66, r: 18 }).in(0.5); s.t(960, 200, "n = 1:   1 = {f:1 × 2|2} ✓", 88).in("a-2.5"); s.box(130, 350, 200, 90, "green", { t: "step", size: 66, r: 18 }).in("2"); s.t(960, 350, "{e:suppose}  1 + ... + n = {f:n (n + 1)|2}", 82).in("b"); s.t(960, 500, "1 + ... + n + {r:(n + 1)} = {f:n (n + 1)|2} + {r:(n + 1)}", 82, { w: 1500 }).in("2+6"); s.t(1060, 650, "= (n + 1) ({f:n|2} + 1)", 88).in("c"); s.t(1060, 800, "= {f:(n + 1)(n + 2)|2}", 92, { c: "r" }).in("d"); s.t(960, 930, "true for every n ■", 78, { c: "e" }).in("e"); } },
+{ k: "more", n: 5, name: "", draw: (s) => { const Z = 88, X = 250, Y = 200, H = [6, 1], cell = (c, r, col, o = 1) => s.box(X + c * Z + Z / 2, Y + r * Z + Z / 2, Z - 4, Z - 4, col, { r: 6, o }); for (let i = 0; i < 64; i++) s.box(X + (i % 8) * Z + Z / 2, Y + Math.floor(i / 8) * Z + Z / 2, Z - 4, Z - 4, "#fffdf7", { st: "rule", sw: 4, r: 6 }).in(0.2, "fade"); const L = (x, y, qx, qy, col) => { const x0 = X + x * Z + 5, y0 = Y + y * Z + 5, w = 2 * Z - 10, m = [x0 + w / 2, y0 + w / 2], C = [[x0, y0], [x0 + w, y0], [x0 + w, y0 + w], [x0, y0 + w]], k = qy ? (qx ? 2 : 3) : (qx ? 1 : 0), g = 5, sx = qx ? -g : g, sy = qy ? -g : g, a = [m[0] - sx * -1 * 0, y0 + (qy ? w : 0)], b = [x0 + (qx ? w : 0), m[1]], c = m; return s.poly(C.flatMap((p, i) => i !== k ? [p] : (k % 2 ? [a, c, b] : [b, c, a])), col, { o: 0.85, st: "ink", sw: 6 }); }; cell(...H, "ink").in("a-0.3"); s.ln([[X, Y + 4 * Z], [X + 8 * Z, Y + 4 * Z]], "red", 11).in("c", "draw"); s.ln([[X + 4 * Z, Y], [X + 4 * Z, Y + 8 * Z]], "red", 11).in("c", "draw"); L(3, 3, 1, 0, "gold").in("d-0.3");
+        const put = (x, y, n, hx, hy, at) => { if (n === 1) return; const h = n / 2, qx = hx < x + h ? 0 : 1, qy = hy < y + h ? 0 : 1, col = ["blue", "green", "purple", "blue"][(x / 2 % 2) + (y / 2 % 2) * 2]; L(x + h - 1, y + h - 1, qx, qy, n === 4 ? "red" : col).in("5+" + (0.4 + at + (n === 4 ? 0 : 0.5)).toFixed(1)); for (const a of [0, 1]) for (const b of [0, 1]) { const own = a === qx && b === qy; put(x + a * h, y + b * h, h, own ? hx : x + h - 1 + a, own ? hy : y + h - 1 + b, at); } };
+        [[0, 0, 3, 3], [4, 0, ...H], [0, 4, 3, 4], [4, 4, 4, 4]].forEach(([x, y, hx, hy], i) => put(x, y, 4, hx, hy, i * 0.4));
+        const T = (x, y, z) => [[0, 0], [0, 1], [1, 1]].map(([a, b]) => s.box(x + a * z, y + b * z, z - 4, z - 4, "gold", { r: 6 })); s.t(1450, 230, "base: 2 × 2", 78, { c: "b" }).in("2"); T(1405, 330, 90).forEach((q) => q.in("b")); s.box(1495, 330, 86, 86, "ink", { r: 6 }).in("b-1.5"); s.t(1450, 560, "step: 4 quarters,\neach with 1 hole", 78, { c: "e" }).in("d+0.5"); s.t(1450, 780, "done!", 120, { c: "r" }).in("e"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 230, "n = n + 1", 130, { c: "r" }).in(3.5); s.t(960, 400, "→  n + 1 = n + 2   (step ✓)", 92).in("a-1.5"); s.t(860, 570, "base:  1 = 2 ?", 104, { c: "b" }).in("b-1"); s.no(1370, 570, 1.4).in("b"); for (let i = 0; i < 9; i++) s.box(480 + i * 120, 800, 36, 200, ["red", "blue", "gold", "green"][i % 4], { r: 6 }).in("2+0.5"); s.ln([[380, 904], [1540, 904]], "ink", 8).in("2+0.5", "fade"); } },
+{ k: "turn", n: 6, name: "", turn: [["Prove by induction: 1 + 3 + 5 + ... + (2n − 1) = n²","Prove by induction that the sum of the first n odd numbers is n squared.","Base: 1 = 1². Step: n² + (2n + 1) = (n + 1)²"],["Prove: 2ⁿ > n for all n = 1, 2, 3, ...","Prove that two to the power of n is always bigger than n.","Base: 2 > 1. Step: 2ⁿ⁺¹ = 2 × 2ⁿ > 2n ≥ n + 1"],["Prove: 1² + 2² + ... + n² = n(n + 1)(2n + 1) ÷ 6","Prove the formula for the sum of the first n squares. n, times n plus one, times two n plus one, divided by six.","Step: (n + 1) [n(2n + 1) + 6(n + 1)] ÷ 6 = (n + 1)(n + 2)(2n + 3) ÷ 6"]], size: 46, next: "Strong induction" }
+]);
+</script>
+</body>
+</html>
