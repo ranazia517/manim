@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P8.11 Spinning frames</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P8.11"; window.MARKS = {"0":{"a":"s0l1:dip#1","b":"s0l2:middle#1","c":"s0l3:parabola#1"},"1":{"a":"s1l1:r#1","b":"s1l2:go#1","c":"s1l3:g#1","d":"s1l4:parabola#1"},"2":{"a":"s2l1:centimetres#1","b":"s2l2:half#3","c":"s2l3:up#1","d":"s2l4:perfect#1"},"3":{"a":"s3l1:ball#1","b":"s3l2:curve#1","c":"s3l3:south#1","d":"s3l4:small#1"},"4":{"a":"s4l1:balances#1","b":"s4l2:both#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="308.304" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="306.90" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P8.11", title: "Spinning frames" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "right angle to the new gravity", hintY: 0, draw: (s) => { const C = [560, 480], w = 300; const wv = s.poly([[260, 480], [860, 480], [860, 755], [260, 755]], "blue", { o: 0.55, st: "blue" }).in(0.2); s.ln([[C[0] - w, 230], [C[0] - w, 760], [C[0] + w, 760], [C[0] + w, 230]], "ink", 14).in(0.2); s.box(C[0], 800, 700, 40, "grey", { st: "ink" }).in(0.2); s.ln([[C[0], 210], [C[0], 780]], "grey", 5, { dash: "16 14" }).in(0.2); s.each((t) => { const k = Math.min(1, Math.max(0, (t - 4) / 5)) * 190; const pp = [[C[0] - w, 755]]; for (let i = -20; i <= 20; i++) { const u = i / 20; pp.push([C[0] + w * u, C[1] + k / 2 - k * u * u]); } pp.push([C[0] + w, 755]); wv.pts(pp); }); s.ln("M360 850A220 34 0 0 0 760 850", "green", 11).in(0.8); s.poly([[745, 830], [790, 838], [757, 868]], "green", { st: "green", o: 1 }).in(0.8); s.t(1400, 330, "r = 10 cm,  ω = 10 per s", 80).in("1+4"); s.t(1400, 520, "height = ?", 116, { c: "b" }).in("b"); s.t(1400, 700, "circle? parabola?", 88, { c: "p" }).in("c"); } },
+{ k: "idea", n: 4, name: "Turn with it", draw: (s) => { const C = [520, 640], W = 380, f = (u) => C[1] - 300 * u * u, P = []; for (let i = -20; i <= 20; i++) P.push([C[0] + W * i / 20, f(i / 20)]); s.ln(P, "blue", 13).in("c-1", "draw"); s.ln([[C[0], 190], [C[0], 860]], "grey", 5, { dash: "16 14" }).in(0.2); [0.33, 0.62, 0.9].forEach((u, i) => { const x = C[0] + W * u, y = f(u), k = 130, h = k * 2 * 300 * u / W; s.arr(x, y, x, y + k, "ink", 9).in("2+1"); s.arr(x, y, x + h, y, "red", 9).in("a"); s.arr(x, y, x + h, y + k, "purple", 11).in("b-" + (1.4 - i * 0.4).toFixed(1)); }); s.steps(1140, 260, [["a", "pull out: {r:m ω^2 r}"], ["c-1", "slope: {f:dh|dr} = {f:ω^2 r|g}"], ["4+3", "h = {f:ω^2 r^2|2 g}"]], { size: 92, gap: 180, w: 750 }); s.t(1450, 800, "a parabola!", 104, { c: "p" }).in("d"); } },
+{ k: "solve", n: 4, name: "", draw: (s) => { s.steps(180, 270, [["1", "h = {f:ω^2 r^2|2 g} = {f:100 × 0.01|20}"], ["a", "h = {r:5 cm}"], ["b-2", "middle −2.5,  edge +2.5"], ["c-1.5", "h = {f:v^2|2 g}"]], { size: 88, gap: 155, w: 900 }); const C = [1450, 470], w = 270; const P = [[C[0] - w, 780]]; for (let i = -20; i <= 20; i++) P.push([C[0] + w * i / 20, C[1] + 80 - 160 * (i / 20) ** 2]); P.push([C[0] + w, 780]); s.poly(P, "blue", { o: 0.5, st: "blue" }).in(0.3); s.ln([[C[0] - w, 230], [C[0] - w, 780], [C[0] + w, 780], [C[0] + w, 230]], "ink", 12).in(0.3); s.ln([[C[0] - w, C[1]], [C[0] + w, C[1]]], "red", 7, { dash: "18 14" }).in("2"); s.t(C[0], C[1] - 60, "old level", 62, { c: "r" }).in("2"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const D = (cx, turn, m) => { s.ring(cx, 470, 240, 240, "ink", 10).in(m); const T = (t) => { const u = Math.max(0, t - s.at("a")) % 5; return Math.min(1, u / 2.6); }; const w = 1.1; [0, Math.PI].forEach((p, i) => s.dot(0, 0, 32, ["red", "blue"][i], { st: "ink" }).in(m).fn((v, t) => { const a = p + (turn ? 0 : w * T(t)); v.x = cx + 240 * Math.cos(a); v.y = 470 - 240 * Math.sin(a); })); const path = s.ln("M0 0", "gold", 8).in(m, "fade"), pos = (u) => { const x = 240 - 480 * u, a = turn ? -w * u : 0; return [cx + x * Math.cos(a), 470 - x * Math.sin(a)]; }; s.each((t) => { const u = T(t); let d = ""; for (let i = 0; i <= 30; i++) { const [x, y] = pos(u * i / 30); d += `${i ? "L" : "M"}${x} ${y}`; } path.d(d); }); s.dot(0, 0, 20, "gold", { st: "ink" }).in(m).fn((v, t) => { [v.x, v.y] = pos(T(t)); }); }; D(430, false, 0.3); s.t(430, 790, "seen from above", 72).in(0.6); D(1080, true, "2"); s.t(1080, 790, "seen by the children", 72, { c: "p" }).in("2"); s.t(1600, 390, "Coriolis:\n2 m ω v", 92, { c: "p" }).in("b+2"); s.t(1600, 640, "north: right\nsouth: left", 72, { c: "b" }).in("c-1"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(520, 260, "from outside", 92, { c: "e" }).in("1+1.5"); s.t(520, 440, "force in = m ω^2 r", 80).in("1+3"); s.t(1400, 260, "in the turning seat", 92, { c: "p" }).in("a-4"); s.t(1400, 440, "force in − m ω^2 r = 0", 80).in("a-1"); s.ln([[950, 200], [950, 540]], "rule", 6).in("a-4"); s.t(960, 730, "once, not twice!", 116, { c: "r" }).in("b-1"); } },
+{ k: "turn", n: 6, name: "", turn: [["A bucket (r = 20 cm) turns with ω = 5 per s. How much higher is the water at the wall? (g = 10)","A bucket with a radius of twenty centimetres turns with five radians per second. How much higher is the water at the wall? Take g equal to ten.","25 × 0.04 ÷ 20 = 5 cm"],["A wheel of a space station feels like 10 m/s² at 100 m. How strong is it at 40 m from the axis?","In a turning space station, it feels like ten metres per second squared, at one hundred metres from the axis. How strong is it at forty metres?","It goes with r: 4 m/s²"],["A bead slides on a smooth hoop (R = 0.4 m) that turns round its upright diameter with ω = 10 per s. At which angle from the bottom can it rest?","A bead slides on a smooth hoop, with a radius of forty centimetres. The hoop turns round its upright diameter, with ten radians per second. At which angle from the bottom can the bead rest?","cos θ = g/(ω²R) = 0.25, θ ≈ 75.5° (the lowest point is unstable)"]], size: 42, next: "Torque balance" }
+]);
+</script>
+</body>
+</html>

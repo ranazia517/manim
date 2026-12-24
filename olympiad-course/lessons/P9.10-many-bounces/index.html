@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P9.10 Many bounces</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P9.10"; window.MARKS = {"0":{"a":"s0l1:h#1","b":"s0l2:started#1","c":"s0l3:fly#1"},"1":{"a":"s1l1:v#1","b":"s1l2:down#1","c":"s1l3:v#1","d":"s1l4:v#4"},"2":{"a":"s2l1:high#1","b":"s2l2:little#1","c":"s2l3:dead#1"},"3":{"a":"s3l1:height#1","b":"s3l2:one#2","c":"s3l3:h#3","d":"s3l4:still#1"},"4":{"a":"s4l1:other#1","b":"s4l2:room#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="296.722" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P9.10", title: "Many bounces" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "sit on the big ball", hintY: 0, draw: (s) => { s.ln([[180, 840], [900, 840]], "ink", 11).in(0.2); const H = 210; const st = (t) => { const T = s.at("2"); if (t < T) return [0, 0]; const u = ((t - T) % 6.2), tf = 0.75; if (u < tf) return [H * (u / tf) ** 2, H * (u / tf) ** 2]; const w = u - tf, v = 2 * H / tf, g = v / tf; const big = Math.max(H - (v * 0.86 * w - g * w * w / 2), 0); return [Math.min(H, big), Math.max(-900, H - (1.62 * v * w - g * w * w / 2))]; }; s.dot(0, 0, 100, "gold", { st: "ink" }).in(0.2).fn((v, t) => { v.x = 540; v.y = 520 + st(t)[0] + 10; }); s.dot(0, 0, 32, "green", { st: "ink" }).in(0.2).fn((v, t) => { v.x = 540; v.y = Math.min(840 - 232, 398 + st(t)[1]); }); s.ln([[820, 630], [820, 840]], "grey", 7).in("a"); s.t(870, 735, "h", 76).in("a"); s.t(1460, 420, "small ball: ? × h", 100, { c: "e" }).in("c"); } },
+{ k: "idea", n: 4, name: "Two hits", draw: (s) => { const col = (x, a, b, m, w) => { s.ln([[x - 190, 720], [x + 190, 720]], "ink", 9).in(m); s.dot(x, 610, 100, "gold", { st: "ink" }).in(m); s.dot(x, 440, 32, "green", { st: "ink" }).in(m); if (a) s.arr(x, a > 0 ? 580 : 640, x, a > 0 ? 670 : 540, "ink", 12).in(m); const L = Math.abs(b) * 75; s.arr(x + 80, b > 0 ? 430 - L / 2 : 470, x + 80, b > 0 ? 430 + L / 2 : 470 - L, b > 0 ? "blue" : "red", 13).in(m); s.t(x, 800, w, 62, { c: "q" }).in(m); }; col(330, 1, 1, "1+2", "both fall: v"); col(800, -1, 1, "2+2", "big one turns"); col(1270, -1, -3, "d-1.5", "small one: 3v"); s.t(1690, 470, "2v + v\n= {r:3v}", 100).in("d-0.5"); s.t(1690, 700, "seen from\nthe big ball: 2v", 58, { c: "p" }).in("c"); } },
+{ k: "solve", n: 4, name: "", draw: (s) => { s.steps(180, 280, [["1+1", "height goes with v^2"], ["a-0.5", "3v → {r:9 h}"], ["3+2", "M = 3 m:"], ["3+5", "V = {f:3v − v|4} = ½ v"], ["3+9", "small: ½ v + 1½ v = {r:2v}"], ["c-1", "big: ½ v − ½ v = {b:0}"]], { size: 82, gap: 118, w: 920 }); s.ln([[1180, 850], [1800, 850]], "ink", 9).in(0.3); [[1330, 1, "h", "gold"], [1650, 9, "9 h", "red"]].forEach(([x, k, w, c], i) => { const n = s.box(x, 850 - k * 34, 130, k * 68, c, { r: 4, st: "ink" }).in(i ? "a" : 0.6); s.t(x, 850 - k * 68 - 45, w, 66).in(i ? "a" : 0.6); }); } },
+{ k: "more", n: 4, name: "", draw: (s) => { [[250, 90, "gold", "v"], [250, 50, "red", "3v"], [250, 26, "green", "7v"]].reduce((y, [x, r, c, w], i) => { s.dot(x, y - r, r, c, { st: "ink" }).in(["0.5", 1.5, "1+5"][i] === "0.5" ? 0.5 : i === 1 ? 1.5 : "1+5"); s.t(x + 175, y - r, w, 70, { c: i === 2 ? "e" : i ? "r" : "g" }).in(i === 2 ? "a-2" : i ? 2.5 : 0.8); return y - 2 * r; }, 560); s.t(330, 700, "49 h", 104, { c: "e" }).in("a"); s.ln([[640, 560], [1830, 560]], "ink", 9).in("2"); const P = (() => { const L = []; let x = 700, w = 250, h = 320; for (let i = 0; i <= 10; i++) L.push([x + 125 * i / 10, 545 - h * (1 - (i / 10) ** 2)]); x += 125; for (let k = 0; k < 6; k++) { w /= 2; h /= 4; const W = w * 2; for (let i = 0; i <= 12; i++) { const u = i / 12; L.push([x + W * u, 545 - h * 4 * u * (1 - u)]); } x += W; } return L; })(); s.ln(P, "blue", 10).in("2+1", "draw", 4); s.t(1500, 330, "½ speed,\n¼ height", 72, { c: "b" }).in("b"); s.t(1240, 690, "way: h + 2h (¼ + {f:1|16} + ...) = {f:5|3} h", 76).in("c-3"); s.t(1240, 840, "time: T (1 + 1 + ½ + ¼ + ...) = {r:3 T}", 76).in("d-6"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 290, "1. floor, big ball", 104, { c: "g" }).in(1.5); s.t(960, 440, "2. big ball, small ball", 104, { c: "e" }).in("a"); s.t(960, 700, "9 h is the limit", 110, { c: "r" }).in("2"); } },
+{ k: "turn", n: 6, name: "", turn: [["You drop a big ball with a very light one on top from 1.5 m. How high can the small one fly at most?","You drop a big ball with a very light one on top, from one and a half metres. How high can the small one fly at most?","9 × 1.5 = 13.5 m"],["A ball falls from 5 m. After each bounce it has 80% of its speed. How high is it after two bounces?","A ball falls from five metres. After each bounce it has eighty percent of its speed. How high does it get after two bounces?","5 × 0.64² ≈ 2.05 m"],["A ball flies to and fro between a fixed wall and a wall that comes slowly closer. The gap halves. What happens to the ball's speed?","A ball flies to and fro between a fixed wall, and a wall that comes slowly closer. All hits are elastic. The gap becomes half as big. What happens to the speed of the ball?","speed × gap stays the same, so it doubles"]], size: 42, next: "Rockets" }
+]);
+</script>
+</body>
+</html>
