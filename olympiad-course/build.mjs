@@ -3,6 +3,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+const wide = (s) => s.replace(/</g, "＜").replace(/>/g, "＞");
 const HOME = dirname(fileURLToPath(import.meta.url)), PLAN = JSON.parse(readFileSync(join(HOME, "plan.json")));
 const [mod, ...only] = process.argv.slice(2), clean = (w) => w.replace(/[^\p{L}\p{N}_'-]/gu, "").toLowerCase();
 const REFS = {
@@ -43,7 +44,8 @@ globalThis.lesson = (o) => {
   const n = lines.reduce((a, l) => a + l.text.split(" ").length, 0);
   const answers = `Your turn, the three problems:\n${o.turn.map(([t], i) => `${i + 1}. ${plainText(t)}`).join("\n")}\n\nAnswers:\n${o.turn.map(([, , a], i) => `${i + 1}. ${a}`).join("\n")}`;
   const script = { title: `${o.id} ${title}`, voice: "af_heart", speed: 0.8, lead_in: 2.75, tail: 1.4,
-    youtube: { title: `${o.yt} | ${plan.subject} Olympiad ${o.id}`, about: `${o.about}\n\n${answers}`, learn: o.learn, references: [...(o.refs || []), ...REFS[plan.subject]], tags: [...(o.tags || []), `${plan.subject.toLowerCase()} olympiad`], next: next ? `${next.lesson} ${next.title}` : "" }, sounds, lines };
+    // YouTube refuses the signs < and > in a text, so the wide signs stand in for them.
+    youtube: { title: wide(`${o.yt} | ${plan.subject} Olympiad ${o.id}`), about: wide(`${o.about}\n\n${answers}`), learn: o.learn.map(wide), references: [...(o.refs || []), ...REFS[plan.subject]], tags: [...(o.tags || []), `${plan.subject.toLowerCase()} olympiad`], next: next ? `${next.lesson} ${next.title}` : "" }, sounds, lines };
   writeFileSync(join(dir, "script.json"), JSON.stringify(script, null, 1) + "\n");
   for (const f of ["age-course/shared/kids.js", "age-course/shared/props.js", "olympiad-course/shared/olym.js", "course/shared/lesson.js", "course/shared/lesson.css"]) copyFileSync(join(HOME, "..", f), join(dir, "assets", f.split("/").pop()));
   const cues = join(dir, "assets/cues.js"), total = existsSync(cues) ? +/TOTAL = ([\d.]+)/.exec(readFileSync(cues, "utf8"))[1] : 1;
