@@ -29,6 +29,16 @@ for (const slug of process.argv.slice(2)) {
     }, t);
     for (const b of bad) if (!said.has(b)) { said.add(b); console.log(slug.split("-")[0], k, b); }
   }
+  // Lines that do not fit and break by themselves (a problem of "Your turn" may).
+  const wraps = await page.evaluate(() => {
+    for (const g of document.querySelectorAll("[data-scene]")) g.style.display = "";
+    return [...document.querySelectorAll(".tx > div")].filter((d) => {
+      if (d.closest("foreignObject").getAttribute("width") === "1090" || !d.textContent.trim()) return false;
+      const h = d.getBoundingClientRect().height, was = d.style.whiteSpace; d.style.whiteSpace = d.textContent.includes("\n") ? "pre" : "nowrap";
+      const k = d.getBoundingClientRect().height; d.style.whiteSpace = was; return h > k + 12;
+    }).map((d) => `breaks: "${d.textContent.slice(0, 50)}"`);
+  });
+  for (const b of new Set(wraps)) { said.add(b); console.log(slug.split("-")[0], b); }
   // Pages that stay empty for longer than a second and a half.
   const empty = await page.evaluate(() => {
     const out = []; let since = null;

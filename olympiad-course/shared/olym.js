@@ -10,7 +10,7 @@
   const col = (c) => COL[c] || C[c] || c;
   const TAGS = { puzzle: ["The puzzle", "#c8381a"], try: ["Try it", "#9a6700"], idea: ["The idea", "#1f5fa8"], solve: ["The solution", "#2f7a3b"], trap: ["The trap", "#7a4a9c"], more: ["One more", "#b4561d"], turn: ["Your turn", "#1f5fa8"] };
 
-  /* Text: {r:red} {b:} {g:} {e:green} {q:grey} {i:italic} {f:a|b} fraction, {s:up} {u:down} {rt:root} {x:crossed out}
+  /* Text: {r:red} {b:} {g:} {e:green} {q:grey} {i:italic} {f:a|b} fraction, {s:lower index} {u:the same} {rt:root} {x:crossed out}
      {@a:shown at a}, x^2, x^{10}, ~x for an italic letter, \n for a new line. */
   const esc = (c) => (c === "<" ? "&lt;" : c === "&" ? "&amp;" : c === "\n" ? "<br>" : c);
   const parse = (str) => {
@@ -23,7 +23,7 @@
           i += m[0].length; const k = m[1], a = run(k === "f" ? "|}" : "}"); let b = "";
           if (k === "f") { i++; b = run("}"); }
           i++;
-          out += k[0] === "@" ? `<span data-at="${k.slice(1)}">${a}</span>` : k === "f" ? `<span class="fr"><span>${a}</span><span>${b}</span></span>` : k === "s" ? `<sup>${a}</sup>` : k === "u" ? `<sub>${a}</sub>` : k === "i" ? `<i>${a}</i>` : k === "rt" ? `<span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><path d="M.4 12.4L2.6 11L5.6 19L9.7 .5"/></svg>${a}</span>` : k === "x" ? `<s>${a}</s>` : `<span style="color:${COL[k]}">${a}</span>`;
+          out += k[0] === "@" ? `<span data-at="${k.slice(1)}">${a}</span>` : k === "f" ? `<span class="fr"><span>${a}</span><span>${b}</span></span>` : k === "s" || k === "u" ? `<sub>${a}</sub>` : k === "i" ? `<i>${a}</i>` : k === "rt" ? `<span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none"><path d="M.4 12.4L2.6 11L5.6 19L9.7 .5"/></svg>${a}</span>` : k === "x" ? `<s>${a}</s>` : `<span style="color:${COL[k]}">${a}</span>`;
         } else if (c === "^" && str[i + 1] === "{") { i += 2; out += `<sup>${run("}")}</sup>`; i++; }
         else if (c === "^") { const e = /^\^([−-]?[A-Za-z0-9]+)/.exec(str.slice(i)); out += `<sup>${e[1]}</sup>`; i += e[0].length; }
         else if (c === "~") { out += `<i>${str[i + 1]}</i>`; i += 2; }
