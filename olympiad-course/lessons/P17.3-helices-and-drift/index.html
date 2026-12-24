@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P17.3 Helices and drift</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P17.3"; window.MARKS = {"0":{"a":"s0l1:back#1","b":"s0l2:years#1","c":"s0l3:lights#1"},"1":{"a":"s1l1:across#1","b":"s1l2:spiral#1","c":"s1l3:b#1","d":"s1l4:grow#1"},"2":{"a":"s2l1:shrink#1","b":"s2l2:back#1","c":"s2l3:mirror#1","d":"s2l4:through#1"},"3":{"a":"s3l1:t#1","b":"s3l2:nanoseconds#1","c":"s3l3:centimetres#2","d":"s3l4:picture#1"},"4":{"a":"s4l1:faster#1","b":"s4l2:wrong#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="276.336" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="274.94" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P17.3", title: "The magnetic bottle" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "the speed stays, but it can go into the circle", hintY: 0, draw: (s) => { s.prop(480, 500, "globe", 0.45).in(0.2); const F = (L, th) => { const r = L * Math.sin(th) ** 2; return [480 + r * Math.sin(th), 500 - r * Math.cos(th)]; }; [300, 420].forEach((L) => [1, -1].forEach((g) => { const P = []; for (let i = 0; i <= 50; i++) { const th = 0.55 + ((Math.PI - 1.1) * i) / 50, [x, y] = F(L, th); if (Math.hypot(x - 480, y - 500) > 135) P.push([480 + g * (x - 480), y]); } s.ln(P, "purple", 5).in(0.4, "fade"); })); const W = s.ln([[0, 0], [1, 1]], "red", 5).in("a-4", "fade"), A = 0.86, th = (t) => Math.PI / 2 - (Math.PI / 2 - A) * Math.cos(1.1 * t), H = (t) => { const q = th(t), [x, y] = F(420, q), r = 26 * Math.sin(q) ** 4 + 5; return [x + r * Math.cos(26 * t), y + r * 0.7 * Math.sin(26 * t)]; }; s.each((t) => { let d = ""; for (let i = 0; i <= 160; i++) { const [x, y] = H(t - 1.4 * (1 - i / 160)); d += `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`; } W.d(d); }); s.dot(0, 0, 15, "blue", { st: "ink", sw: 4 }).in("a-4").fn((v, t) => { [v.x, v.y] = H(t); }); s.t(1430, 330, "there and back:\n1 second", 72, { c: "b" }).in("b-2"); s.t(1430, 580, "who turns\nthem round?", 88, { c: "r" }).in("c-7"); } },
+{ k: "idea", n: 4, name: "Split the speed", draw: (s) => { s.arr(120, 330, 900, 330, "purple", 9).in(0.3); s.arr(120, 640, 900, 640, "purple", 9).in(0.3); s.t(850, 270, "B", 66, { c: "p" }).in(0.3); s.wave((x, t) => 485 + 95 * Math.sin(x / 45 - 3 * t), 130, 880, "b-1", "red", 7); s.dot(505, 485, 18, "blue", { st: "ink" }).in("b-1").fn((v, t) => { v.x = 505; v.y = 485 + 95 * Math.sin(505 / 45 - 3 * t); }); const P = [230, 560]; s.arr(P[0], P[1], P[0] + 210, P[1], "green", 13).in("a-2.5").out("b-1.4"); s.arr(P[0], P[1], P[0], P[1] - 170, "orange", 13).in("a-1").out("b-1.4"); s.arr(P[0], P[1], P[0] + 210, P[1] - 170, "ink", 9).in(0.6).out("b-1.4"); s.steps(1020, 300, [["1+2", "v{s:∥}: {e:along}, stays"], ["1+4", "v{s:⊥}: {o:across}, a circle"], ["c-1.5", "π r^2 B  stays the same"], ["d-3", "{r:v{s:⊥}^2 / B  stays the same}"]], { size: 84, gap: 145, w: 850 }); } },
+{ k: "solve", n: 4, name: "", draw: (s) => { const cx = 480, w = (x) => 60 + 130 * Math.exp(-(((x - cx) / 210) ** 2)); [1, -1, 0.5, -0.5].forEach((k) => { const P = []; for (let x = 100; x <= 860; x += 20) P.push([x, 470 + k * w(x)]); s.ln(P, "purple", 6).in(0.3, "fade"); }); const W = s.ln([[0, 0], [1, 1]], "red", 6).in(0.6, "fade"), H = (t) => { const x = cx + 270 * Math.sin(1.1 * t); return [x, 470 + 0.36 * w(x) * Math.sin(17 * t)]; }; s.each((t) => { let d = ""; for (let i = 0; i <= 140; i++) { const [x, y] = H(t - 1.6 * (1 - i / 140)); d += `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`; } W.d(d); }); s.dot(0, 0, 15, "blue", { st: "ink", sw: 4 }).in(0.6).fn((v, t) => { [v.x, v.y] = H(t); }); s.t(150, 710, "strong", 56, { c: "p" }).in(1); s.t(480, 710, "weak", 56, { c: "p" }).in(1); s.t(810, 710, "strong", 56, { c: "p" }).in(1); s.steps(1010, 290, [["1+1", "v{s:∥}^2 + v{s:⊥}^2 = v^2  stays"], ["b-4", "mirror:  v{s:∥} = 0"], ["c-3", "{f:sin^2 α|B{s:0}} = {f:1|B{s:m}}"], ["d-6", "B{s:m} = 4 B{s:0}:  α = {r:30°}"]], { size: 78, gap: 155, w: 860 }); } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.steps(170, 280, [["a-2", "step = v cos α · {f:2π m|q B}"], ["b-1", "T = 36 ns"], ["3+3", "step = {f:1|2} · 1.9 · 10^7 · 36 · 10^{−9} = {r:0.34 m}"], ["c-1", "r = 0.11 m · sin 60° = 9 cm"]], { size: 78, gap: 130, w: 1200 }); [40, 65, 90].forEach((A, i) => s.wave((x) => 800 - A * Math.abs(Math.sin(((x - 1000) / 380) * Math.PI)), 1000, 1760, "4+1", ["red", "blue", "green"][i], 6)); [1000, 1380, 1760].forEach((x) => s.dot(x, 800, 15, "ink").in("4+3")); s.t(1380, 860, "one step", 50, { c: "q" }).in("4+4"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.bar(420, 270, [[270, "across", "orange"], [810, "along", "green"]], 130, 66).forEach((b) => b.in(0.5)); s.bar(420, 460, [[700, "across", "orange"], [380, "along", "green"]], 130, 66).forEach((b) => b.in("a-1")); s.t(230, 335, "weak B", 60, { c: "p" }).in(0.5); s.t(230, 525, "strong B", 60, { c: "p" }).in("a-1"); s.t(960, 760, "sum stays: ½ m v^2", 88, { c: "r" }).in("a+1"); } },
+{ k: "turn", n: 6, name: "", turn: [["The speed makes 45° with B. Compare the step of the spiral with the radius.","The speed makes forty-five degrees with the field. Compare the step of the spiral with the radius of the circle.","step = 2πr"],["In a bottle, the ends have 9 times the field of the middle. Which angles escape?","In a magnetic bottle, the ends have nine times the field of the middle. Which angles escape?","sin α < 1/3: under 19.5°"],["The field slowly grows to 4 times. What happens to v across and to r?","The field slowly grows to four times its strength. What happens to the speed across, and to the radius?","v⊥ × 2, r ÷ 2"]], size: 46, next: "Force on a wire" }
+]);
+</script>
+</body>
+</html>

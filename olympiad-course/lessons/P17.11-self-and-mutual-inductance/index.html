@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P17.11 Self and mutual inductance</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P17.11"; window.MARKS = {"0":{"a":"s0l1:resistance#1","b":"s0l2:slowly#1","c":"s0l3:moment#1"},"1":{"a":"s1l1:i#1","b":"s1l2:second#1","c":"s1l3:current#1","d":"s1l4:second#1"},"2":{"a":"s2l1:law#1","b":"s2l2:i#1","c":"s2l3:it#1","d":"s2l4:millihenry#1"},"3":{"a":"s3l1:same#1","b":"s3l2:dipole#1","c":"s3l3:squared#1","d":"s3l4:question#1"},"4":{"a":"s4l1:zero#1","b":"s4l2:all#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="276.092" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P17.11", title: "Inductance" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "its own flux goes through itself", hintY: 0, draw: (s) => { const x0 = 220, x1 = 1130, on = (t) => Math.max(0, t - s.at("b") + 2); [[330, 0], [620, 1]].forEach(([y, k]) => { s.wire(0.2, [x0, y], [380, y]); s.wire(0.2, [620, y], [840, y]); s.wire(0.2, [920, y], [x1, y]); if (k) { let d = `M380 ${y}`; for (let i = 0; i < 6; i++) d += `a20 34 0 0 1 40 0`; s.ln(d, "orange", 11).in(0.2, "fade"); } else s.box(500, y, 240, 54, "#fffdf7", { st: "ink", sw: 8, r: 3 }).in(0.2); const g = s.dot(880, y, 78, "gold", { o: 0.65 }).in(0.2); g.fn((v, t) => { const u = on(t); v.a = u <= 0 ? 0 : k ? 1 - Math.exp(-u / 1.6) : Math.min(1, 8 * u); }); s.dot(880, y, 42, "#fffdf7", { st: "ink", sw: 8 }).in(0.2); s.ln(`M${852} ${y - 28}L${908} ${y + 28}M${908} ${y - 28}L${852} ${y + 28}`, "ink", 7).in(0.2, "fade"); }); s.wire(0.2, [x0, 330], [x0, 800], [600, 800]); s.wire(0.2, [x1, 330], [x1, 800], [730, 800]); s.cell([740, 800], [590, 800], "").in(0.2); s.t(1500, 330, "at once", 80, { c: "e" }).in("b-3"); s.t(1500, 620, "slowly", 80, { c: "r" }).in("b"); } },
+{ k: "idea", n: 4, name: "One number for a coil", draw: (s) => { s.t(500, 300, "{r:Φ = L I}", 116).in("a-1.5"); s.t(500, 500, "V = − L {f:ΔI|Δt}", 104).in("b-2"); s.table(1370, 270, [["mechanics", "coil"], ["mass m", "L"], ["speed v", "I"], ["force m a", "L · ΔI/Δt"], ["½ m v^2", "½ L I^2"]], { cw: 400, rh: 105, size: 66, ins: ["3", "3+1.5", "c-1.5", "c", "c+1.5"] }).in("3"); } },
+{ k: "solve", n: 4, name: "", draw: (s) => { for (let i = 0; i < 12; i++) s.ring(170 + i * 50, 420, 22, 120, "orange", 9).in(0.2 + 0.05 * i); s.arr(110, 420, 850, 420, "purple", 10).in("a-1"); s.t(440, 620, "l = 20 cm", 60, { c: "q" }).in(1.5); s.steps(960, 290, [["a-1", "B = μ{s:0} n I"], ["b-4", "Φ = n l · B · A"], ["3", "{r:L = μ{s:0} n^2 A l}"], ["d-1.5", "= 4π·10^{−7} · 5000^2 · 0.0005 · 0.2"], ["d+0.5", "= {r:3.1 mH}"]], { size: 74, gap: 120, w: 950 }); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const C = [380, 500]; s.ring(...C, 270, 270, "blue", 13).in(0.2); s.ring(...C, 42, 42, "orange", 11).in(0.4); s.ln([C, [C[0] + 191, C[1] - 191]], "q", 5, { dash: "12 12" }).in("2"); s.t(C[0] + 60, C[1] - 130, "R", 58).in("2"); s.t(C[0] + 75, C[1] + 45, "r", 58, { c: "o" }).in("2"); s.steps(800, 300, [["a-1", "M{s:12} = M{s:21}"], ["3+1", "big loop:  B = {f:μ{s:0} I|2 R}"], ["c-1", "Φ in the tiny one = B · π r^2"], ["d-3", "{r:M = {f:μ{s:0} π r^2|2 R}}"]], { size: 82, gap: 155, w: 1050 }); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.table(960, 290, [["two equal coils, L each", "together"], ["far apart, in a row", "2 L"], ["one on the other, same way", "{e:4 L}"], ["one on the other, opposite", "{r:0}"]], { cw: [820, 340], rh: 120, size: 70, ins: [0.3, 2, "a-4", "a-0.5"] }); } },
+{ k: "turn", n: 6, name: "", turn: [["You wind twice as many turns on the same length. How does L change?","You wind twice as many turns on a coil of the same length. How does L change?","n²: 4 times"],["The current in a 0.5 H coil falls from 4 A to 0 in 0.01 s. Voltage?","The current in a coil of half a henry falls from four amperes to zero in one hundredth of a second. How big is the voltage?","200 V"],["A short coil with N₂ turns sits around a long coil (n₁, A). Find M.","A short coil with N two turns sits around a long coil, with n one turns for each metre and the area A. Find M.","M = μ₀ n₁ N₂ A"]], size: 46, next: "RL circuits and field energy" }
+]);
+</script>
+</body>
+</html>
