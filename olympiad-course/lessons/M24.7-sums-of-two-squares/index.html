@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M24.7 Sums of two squares</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M24.7"; window.MARKS = {"0":{"a":"s0l1:twenty-five#1","b":"s0l2:squares#1","c":"s0l3:digits#1"},"1":{"a":"s1l1:done#1","b":"s1l2:three#1","c":"s1l3:remainder#1","d":"s1l4:squared#2"},"2":{"a":"s2l1:p#1","b":"s2l2:itself#1","c":"s2l3:thirteen#2","d":"s2l4:more#1"},"3":{"a":"s3l1:one#1","b":"s3l2:zero#1","c":"s3l3:times#1","d":"s3l4:squared#2"},"4":{"a":"s4l1:no#1","b":"s4l2:enough#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="251.088" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M24.7", title: "Two squares" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "squares mod 4:  0 or 1", hintY: 0, draw: (s) => { [["5", "1 + 4"], ["13", "4 + 9"], ["17", "1 + 16"], ["29", "4 + 25"]].forEach(([a, b], i) => { s.box(400 + i * 340, 300, 300, 200, "green", { t: a + "\n" + b, size: 70, r: 24 }).in(0.4 + i * 2.2, "pop"); }); ["3", "7", "11", "19"].forEach((a, i) => { s.box(400 + i * 340, 560, 200, 130, "red", { t: a, size: 76, r: 24 }).in("2+" + (0.3 + i * 0.6), "pop"); }); s.t(960, 750, "4k + 1: always?", 84, { c: "p" }).in("c-5"); } },
+{ k: "idea", n: 4, name: "Small numbers by pigeonhole", draw: (s) => { s.t(960, 200, "0 + 0,   0 + 1,   1 + 1   →   never 3 mod 4", 72, { c: "e" }).in("1+1"); const v = (a, b) => (((a - 5 * b) % 13) + 13) % 13; s.table(560, 320, [["a − 5b", "a=0", "1", "2", "3"], ...[0, 1, 2, 3].map((b) => [(b ? "" : "b=") + b, ...[0, 1, 2, 3].map((a) => `{@b+${(0.2 + (b * 4 + a) * 0.15).toFixed(2)}:` + ((a === 0 && b === 0) || (a === 2 && b === 3) ? "{r:" + v(a, b) + "}" : v(a, b)) + "}")])], { cw: 160, rh: 95, size: 56 }).in("2+4"); s.t(1400, 400, "16 pairs", 76, { c: "b" }).in("3"); s.t(1400, 510, "13 remainders", 76, { c: "r" }).in("3+1.5"); s.t(1400, 680, "A ≡ 5·B", 80).in("4+4"); s.t(1400, 800, "A² ≡ −B²", 88, { c: "p" }).in("d-2"); } },
+{ k: "solve", n: 4, name: "", draw: (s) => { s.t(960, 220, "p  |  A² + B²", 96, { c: "b" }).in("a-2"); s.nl(420, 1500, 430, 0, 2, { step: 1, labels: false }).in("2"); [["0", 420], ["p", 960], ["2p", 1500]].forEach(([t, x]) => s.t(x, 510, t, 66).in("2")); s.box(960, 430, 1070, 40, "gold", { r: 20 }).in("2+4"); s.dot(960, 430, 28, "red", { st: "ink" }).in("b-0.7"); s.t(960, 660, "A² + B² = p", 104, { c: "r" }).in("3+0.5"); s.t(960, 820, "2² + 3² = 13", 92, { c: "e" }).in("c-2.5"); } },
+{ k: "more", n: 4, name: "", tag: "All numbers", draw: (s) => { s.t(960, 220, "(sum of 2 squares) · (sum of 2 squares) = sum of 2 squares", 62, { c: "b" }).in("a-5"); s.table(960, 330, [["n", "factors", "?"], ["45", "3² · 5", "{@c-3:{e:36 + 9}}"], ["21", "3 · 7", "{@c-2:{r:no}}"], ["2026", "2 · 1013", "{@d-0.5:{e:45² + 1²}}"]], { cw: 390, rh: 105, size: 66 }).in("3"); s.t(960, 850, "primes 4k + 3:  even exponents", 78, { c: "r" }).in("c-5"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 310, "21 = 4 · 5 + 1 = 3 · 7:   no", 112, { c: "r" }).in("a-5"); s.t(960, 680, "look at the primes of n", 112, { c: "b" }).in("b-5"); } },
+{ k: "turn", n: 6, name: "", turn: [["Write 37 and 41 as sums of two squares.","Write thirty-seven and forty-one as sums of two squares.","1 + 36 and 16 + 25"],["Is 2027 a sum of two squares?","Is two thousand and twenty-seven a sum of two squares?","2027 = 4 · 506 + 3: no"],["Is 585 a sum of two squares? Find them.","Is five hundred and eighty-five a sum of two squares? If yes, find them.","3² · 5 · 13: 24² + 3²"]], size: 48, next: "Vieta jumping" }
+]);
+</script>
+</body>
+</html>

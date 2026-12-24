@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M23.11 The trap of two solutions at once</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M23.11"; window.MARKS = {"0":{"a":"s0l1:x#7","b":"s0l2:away#1","c":"s0l3:there#1"},"1":{"a":"s1l1:differently#1","b":"s1l2:solution#1","c":"s1l3:infinitely#1","d":"s1l4:trap#1"},"2":{"a":"s2l1:prove#1","b":"s2l2:b#3","c":"s2l3:contradiction#1","d":"s2l4:meet#1"},"3":{"a":"s3l1:z#1","b":"s3l2:zero#1","c":"s3l3:b#4","d":"s3l4:x#4"},"4":{"a":"s4l1:mixing#1","b":"s4l2:n#2"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="262.432" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M23.11", title: "The pointwise trap" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "each x chooses its own sign", hintY: 0, draw: (s) => { const p = s.plot(330, 200, 640, 580, { x: [-2, 2, 1], y: [-2, 2, 1], size: 40 }); p.in(0.3); p.curve((x) => x, -2, 2, "blue", 9).in("a-3", "draw"); p.curve((x) => -x, -2, 2, "green", 9).in("a-0.5", "draw"); s.t(1360, 300, "f(x)² = x²", 100).in(1); s.t(1360, 480, "f(x) = x  or  f(x) = −x", 72, { c: "p" }).in("a-3"); s.ln([[1090, 480], [1630, 480]], "red", 12).in("b-1", "draw"); s.t(1360, 660, "a third one?", 80, { c: "r" }).in("c-4"); } },
+{ k: "idea", n: 4, name: "Every x decides", draw: (s) => { const G = (x0, m, f, name) => { const p = s.plot(x0, 230, 400, 400, { x: [-2, 2, 1], y: [-2, 2, 1], size: 30 }); p.in(m); return p; }; const a = G(290, 0.5), b = G(790, "3"), c = G(1290, "3+3"); a.curve((x) => Math.abs(x), -2, 2, "red", 9).in("b-3", "draw"); b.curve((x) => x, -2, 0.93, "blue", 9).in("3+0.6"); b.curve((x) => x, 1.07, 2, "blue", 9).in("3+0.6"); b.pt(1, -1, "red", 14).in("3+1.2"); let r = 5; for (let i = -20; i <= 20; i++) { r = (r * 16807) % 2147483647; const x = i / 10; c.pt(x, (r % 2 ? 1 : -1) * x, "purple", 8).in("3+3.5"); } s.t(490, 700, "|x|", 66, { c: "r" }).in("b-3"); s.t(990, 700, "one flips", 60, { c: "b" }).in("3+1"); s.t(1490, 700, "random", 60, { c: "p" }).in("3+3.5"); s.t(960, 840, "for each x: (A or B)   ≠   (all A) or (all B)", 72).in("d-8"); } },
+{ k: "solve", n: 4, name: "", tag: "The repair", draw: (s) => { s.t(960, 210, "f(x)² = x²,    f(x + y) = f(x) + f(y)", 82, { c: "b" }).in(1); s.box(560, 380, 480, 140, "blue", { t: "f(a) = a", size: 84, r: 24 }).in("b-3"); s.box(1360, 380, 480, 140, "green", { t: "f(b) = −b", size: 84, r: 24 }).in("b-1"); s.t(960, 560, "f(a + b) = {r:a − b}", 92).in("3"); s.t(960, 690, "= a + b   →   b = 0", 76).in("c-6"); s.t(960, 800, "= −a − b   →   a = 0", 76).in("c-3"); s.no(1500, 745, 1.4).in("c-0.6"); } },
+{ k: "more", n: 4, name: "", tag: "IMO 2008, Problem 4", draw: (s) => { s.t(960, 220, "{f:f(w)² + f(x)²|f(y²) + f(z²)} = {f:w² + x²|y² + z²}     wx = yz", 84, { c: "b" }).in(2); s.t(960, 400, "(t·f(t) − 1)(f(t) − t) = 0", 84).in("b-3"); s.t(960, 530, "f(a) = a,    f(b) = {f:1|b}", 80, { c: "r" }).in("3+4.5"); s.t(960, 680, "f(ab) = ab  →  b = 1        f(ab) = {f:1|ab}  →  a = 1", 66).in("4+1"); s.t(960, 840, "f(x) = x   or   f(x) = {f:1|x}", 88, { c: "e" }).in("d-5"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 310, "“or”   →   can they mix?", 120, { c: "r" }).in("a-5"); s.t(960, 680, "for each n: a or b", 110, { c: "b" }).in("b-5"); } },
+{ k: "turn", n: 6, name: "", turn: [["How many functions on {1, 2, 3} have f(x)² = x²?","How many functions on the three numbers one, two, three have f of x squared equal to x squared?","2³ = 8"],["How many continuous functions on the reals have f(x)² = x²?","How many continuous functions on the real numbers have f of x squared equal to x squared?","4: x, −x, |x|, −|x|"],["f(x)² = 1 and f(x + y) = f(x)·f(y) on the reals. Find all f.","f of x squared is one, and f of x plus y equals f of x times f of y. Find all f.","f(x) = f(x/2)² = 1"]], size: 48, next: "A full IMO equation" }
+]);
+</script>
+</body>
+</html>

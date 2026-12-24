@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M24.12 Arithmetic functions</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M24.12"; window.MARKS = {"0":{"a":"s0l1:twelve#2","b":"s0l2:twelve#3","c":"s0l3:understand#1"},"1":{"a":"s1l1:thirds#1","b":"s1l2:twelve#2","c":"s1l3:on#1","d":"s1l4:proof#1"},"2":{"a":"s2l1:twelve#2","b":"s2l2:times#1","c":"s2l3:forty#1","d":"s2l4:forty#1"},"3":{"a":"s3l1:multiplicative#1","b":"s3l2:too#2","c":"s3l3:p#6","d":"s3l4:pages#1"},"4":{"a":"s4l1:one#1","b":"s4l2:one#5"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="276.922" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M24.12", title: "Arithmetic functions" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "{f:8|12} = {f:2|3}", hintY: 0, draw: (s) => { s.table(960, 260, [["d", "1", "2", "3", "4", "6", "12"], ["φ(d)", "{@2+1.2:1}", "{@2+2.6:1}", "{@2+4:2}", "{@2+5.4:2}", "{@2+6.8:2}", "{@2+8.2:4}"]], { cw: 180, rh: 130, size: 76 }).in("1+4"); s.t(960, 660, "1 + 1 + 2 + 2 + 2 + 4 = {r:12}", 96).in("b-3"); s.t(960, 800, "always n ?", 84, { c: "p" }).in("c-7"); } },
+{ k: "idea", n: 4, name: "Twelve fractions", draw: (s) => { const g = (a, b) => (b ? g(b, a % b) : a), D = { 12: 0, 6: 1, 4: 2, 3: 3, 2: 4, 1: 5 }, cnt = {}, col = ["red", "blue", "green", "orange", "purple", "ink"]; for (let k = 1; k <= 12; k++) { const d = g(k, 12), q = 12 / d, row = D[q]; cnt[q] = (cnt[q] || 0) + 1; const x0 = 370 + (k - 1) * 107, a = s.t(x0, 260, "{f:" + k + "|12}", 56).in(0.5 + k * 0.12); if (d > 1) { a.out("1+" + (4 + k * 0.4).toFixed(1)); s.t(x0, 260, "{f:" + k / d + "|" + q + "}", 56, { c: ["r", "b", "e", "o", "p", "ink"][row] }).in("1+" + (4.3 + k * 0.4).toFixed(1)); } const x = 760 + cnt[q] * 150, y = 420 + row * 88; const m = q === 12 ? "2+" + (2 + cnt[q]) : q === 6 ? "3+" + (0.6 + cnt[q] * 0.6) : "c-" + (3 - row * 0.4).toFixed(1); s.t(x, y, k / d + "/" + q, 58, { c: ["r", "b", "e", "o", "p", "ink"][row] }).in(m); if (cnt[q] === 1) s.t(520, y, "φ(" + q + ") = " + [4, 2, 2, 2, 1, 1][row], 62, { c: ["r", "b", "e", "o", "p", "ink"][row] }).in(q === 12 ? "b-1.5" : q === 6 ? "3+3" : m); } s.t(1530, 640, "4 + 2 + 2 +\n2 + 1 + 1\n= 12", 66).in("d-7"); } },
+{ k: "solve", n: 4, name: "", tag: "All the gcds", draw: (s) => { const G = [1, 2, 3, 4, 1, 6, 1, 4, 3, 2, 1, 12]; G.forEach((v, i) => { const x = 330 + i * 115; s.t(x, 210, String(i + 1), 50, { c: "q" }).in(0.4); s.box(x, 300, 98, 100, { 1: "red", 2: "blue", 3: "green", 4: "orange", 6: "purple", 12: "ink" }[v], { t: String(v), size: 54, r: 14 }).in("a+" + (0.3 + i * 0.55).toFixed(1)); }); s.t(960, 450, "gcd = d   appears   φ({f:12|d})  times", 78).in("b-4"); s.t(960, 610, "1·4 + 2·2 + 3·2 + 4·2 + 6·1 + 12·1", 78, { c: "b" }).in("3+2"); s.t(960, 760, "= {r:40}", 100).in("c-0.7"); } },
+{ k: "more", n: 4, name: "", tag: "Multiplicative", draw: (s) => { s.t(960, 220, "gcd(a, b) = 1   →   f(ab) = f(a)·f(b)", 84, { c: "b" }).in("a-6"); s.t(960, 370, "φ,   number of divisors,   sum of divisors", 72).in("2+0.5"); s.t(960, 520, "check only   n = pᵏ", 84, { c: "r" }).in("3+2"); s.t(960, 670, "{x:1} + ({x:p} − {x:1}) + ({x:p²} − {x:p}) + (p³ − {x:p²}) = p³", 78).in("4+0.5"); s.t(960, 820, "φ(12) = φ(4)·φ(3) = 2 · 2 = 4", 76, { c: "e" }).in("d-3"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 310, "φ(4) = 2 ≠ φ(2)·φ(2) = 1", 116, { c: "r" }).in("a-6"); s.t(960, 680, "φ(1) = 1", 124, { c: "b" }).in("b-7"); } },
+{ k: "turn", n: 6, name: "", turn: [["Find φ(36).","Find phi of thirty-six.","φ(4)·φ(9) = 2 · 6 = 12"],["Find gcd(1,10) + gcd(2,10) + … + gcd(10,10).","Add the greatest common divisors of ten with one, with two, up to with ten.","4 + 2 · 4 + 5 + 10 = 27"],["For which n is the number of divisors odd?","For which n is the number of divisors odd? Use that it is multiplicative.","all exponents even: n is a square"]], size: 48, next: "Building numbers" }
+]);
+</script>
+</body>
+</html>
