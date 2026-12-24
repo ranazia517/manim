@@ -9,9 +9,9 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 
 ## Finished, waiting to be published (do these first)
 - 004 Vasa, 1628. Verdict "Nobody did it". YouTube refused it on 24 Dec 2026 at 16:43 UTC (upload limit). Checked and ready: `004-vasa/004-vasa.mp4`, or render it again.
+- 005 Emu War, 1932. Verdict "Emus win". Checked and ready: `005-emus/005-emus.mp4`.
 
 ## Next
-- 005 Emu War, 1932: a farmer claims, the emus are the other party. The birds win.
 - 006 Hoover free flights, 1992: a man with too many vacuum cleaners.
 - 007 Car-melting skyscraper, 2013: the claim is against the sun.
 - 008 Hanoi rat bounty, 1902: an accountant's story told in tails.

@@ -87,3 +87,8 @@ def feet(d, n=9):  # many small running steps
     x = np.zeros(int(d * SR))
     for i in range(int(d * n)): w = int((i / n + rng.random() * .05) * SR); y = thump(130 + 60 * rng.random(), .1) * .5; x[w:w + len(y)] += y[: max(0, len(x) - w)]
     return x
+def flute(f, d=.34): s = T(d); return (np.sin(2 * np.pi * f * s + .5 * np.sin(2 * np.pi * 5.5 * s)) + .25 * np.sin(4 * np.pi * f * s) + .03 * noise(d)) * np.minimum(1, s * 25) * np.minimum(1, (d - s) * 14) * .55
+def munch(): s = T(.16); return lp(noise(.16), 3) * np.exp(-s * 26) * 1.6 + np.sin(2 * np.pi * 180 * s) * np.exp(-s * 40) * .5
+def emu_boom(): s = T(.32); return np.sin(2 * np.pi * 95 * s) * np.sin(np.pi * s / .32) ** 2 * 1.6 + np.sin(2 * np.pi * 190 * s) * np.sin(np.pi * s / .32) ** 2 * .7
+def motor(d): s = T(d); return np.sign(np.sin(2 * np.pi * 46 * s + 2 * np.sin(2 * np.pi * 3 * s))) * .12 * np.minimum(1, s * 6) * np.minimum(1, (d - s) * 6) + lp(noise(d), 20) * .3
+def click(): s = T(.05); return np.sin(2 * np.pi * 900 * s) * np.exp(-s * 110) + noise(.05) * np.exp(-s * 200) * .5
