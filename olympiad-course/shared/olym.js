@@ -151,6 +151,15 @@
     s.hc = (a, b, c) => s.meet(a, s.foot(a, b, c), b, s.foot(b, c, a));
     // A named point: a dot, with its letter in the direction deg.
     s.pt = (p, name, deg = 90, when = 0.3, c = "ink", o = {}) => { const d = s.dot(p[0], p[1], o.r || 15, c).in(when), q = s.on(p, o.off || 52, deg); if (name) s.t(q[0], q[1], name, o.size || 66, { c: o.tc || "k" }).in(when); return d; };
+    // turn a point (degrees, counterclockwise as seen), mirror it at a line, invert it in a circle
+    s.rot = (p, c, deg, k = 1) => { const w = (-deg * Math.PI) / 180, x = p[0] - c[0], y = p[1] - c[1]; return [c[0] + k * (x * Math.cos(w) - y * Math.sin(w)), c[1] + k * (x * Math.sin(w) + y * Math.cos(w))]; };
+    s.refl = (p, a, b) => { const f = s.foot(p, a, b); return [2 * f[0] - p[0], 2 * f[1] - p[1]]; };
+    s.inv = (p, c, r) => { const d = s.dist(p, c); return s.along(c, p, (r / d) ** 2); };
+    // where a line meets a circle (first the one nearer to a), where two circles meet, the whole circle line
+    s.lc = (a, b, c, r) => { const f = s.foot(c, a, b), h = Math.sqrt(Math.max(0, r * r - s.dist(f, c) ** 2)), L = s.dist(a, b), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; return [[f[0] - u[0] * h, f[1] - u[1] * h], [f[0] + u[0] * h, f[1] + u[1] * h]]; };
+    s.c2 = (a, r, b, q) => { const d = s.dist(a, b), k = (d * d + r * r - q * q) / (2 * d), h = Math.sqrt(Math.max(0, r * r - k * k)), u = [(b[0] - a[0]) / d, (b[1] - a[1]) / d]; return [1, -1].map((e) => [a[0] + u[0] * k + e * u[1] * h, a[1] + u[1] * k - e * u[0] * h]); };
+    s.circ = (c, r, col, w = 7) => s.ring(c[0], c[1], r, r, col, w);
+    s.line = (a, b, k0 = 0, k1 = 1, col = "ink", w = 7, o) => s.ln([s.along(a, b, k0), s.along(a, b, k1)], col, w, o);
     s.dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
     // The angle at q between p and r (the smaller one); a right angle gets its square corner.
     s.angp = (p, q, r, z = 80, c = "red", str = "", size = 48, far = 1.6) => {

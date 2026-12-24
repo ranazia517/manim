@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M26.15 Barycentric coordinates</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M26.15"; window.MARKS = {"0":{"a":"s0l1:moves#1","b":"s0l2:weights#1","c":"s0l3:seconds#1"},"1":{"a":"s1l1:weight#2","b":"s1l2:c#1","c":"s1l3:c#4","d":"s1l4:centroid#1"},"2":{"a":"s2l1:zero#1","b":"s2l2:number#1","c":"s2l3:one#4","d":"s2l4:menelaus#1"},"3":{"a":"s3l1:p#3","b":"s3l2:zero#1","c":"s3l3:squares#1","d":"s3l4:short#1"},"4":{"a":"s4l1:matters#1","b":"s4l2:c#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="269.254" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M26.15", title: "Weights at the corners" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "I = a : b : c", hintY: 0, draw: (s) => { const A = [560, 210], B = [280, 640], C = [900, 640]; s.poly([A, B, C], "gold", { o: 0.3 }).in(0.4); s.ln([A, B, C, A], "ink", 8).in(0.4); const w = (p, n, m, c, x) => { s.ln([p, [p[0], p[1] + 60]], "ink", 4).in(m); s.box(p[0], p[1] + 92, 84, 64, c, { r: 10, t: n, size: 44, tc: "ink" }).in(m); }; w(B, "1", 1, "#9cc3ea"); const k1 = s.box(C[0], C[1] + 92, 84, 64, "#9cc3ea", { r: 10, t: "1", size: 44, tc: "ink" }); s.ln([C, [C[0], C[1] + 60]], "ink", 4).in(1.4); k1.in(1.4).out("a-2"); s.box(C[0], C[1] + 100, 110, 84, "#f0a58f", { r: 10, t: "2", size: 50, tc: "ink" }).in("a-2"); s.box(A[0] + 75, A[1] - 5, 84, 64, "#9cc3ea", { r: 10, t: "1", size: 44, tc: "ink" }).in(0.8); s.dot(0, 0, 24, "red", { st: "ink" }).in("1+4").fn((v, t) => { const q = 1 + s.go("a-2", 1.5), S = 2 + q; v.x = (A[0] + B[0] + q * C[0]) / S; v.y = (A[1] + B[1] + q * C[1]) / S; }); [[A, "A", -45, -5], [B, "B", -45, 0], [C, "C", 45, 0]].forEach(([p, n, x, y]) => s.t(p[0] + x, p[1] + y, n, 58).in(0.4)); s.t(1400, 330, "G = 1 : 1 : 1", 76).in("1+4"); s.t(1400, 440, "now  1 : 1 : 2", 76, { c: "r" }).in("a"); s.t(1400, 560, "I = ? : ? : ?", 76, { c: "e" }).in("3+2"); s.t(1400, 670, "N = ? : ? : ?", 76, { c: "p" }).in("3+4"); } },
+{ k: "idea", n: 4, name: "Finding the weights", draw: (s) => { const A = [470, 200], B = [250, 640], C = [900, 640], I = s.ic(A, B, C), a = s.dist(B, C), b = s.dist(C, A), c = s.dist(A, B), S = (a + b + c) / 2, W = (x, y, z) => { const t = x + y + z; return [(x * A[0] + y * B[0] + z * C[0]) / t, (x * A[1] + y * B[1] + z * C[1]) / t]; }, N = W(S - a, S - b, S - c), G = W(1, 1, 1), D = W(0, b, c), E = W(0, S - b, S - c); s.ln([A, B, C, A], "ink", 8).in(0.4); s.ln([A, D], "green", 7).in(0.8); s.ln([A, E], "purple", 6).in("3"); s.dot(I[0], I[1], 16, "green", { st: "ink" }).in("b-0.5"); s.dot(N[0], N[1], 16, "purple", { st: "ink" }).in("c-0.5"); s.dot(G[0], G[1], 16, "red", { st: "ink" }).in("d-0.5"); s.line(I, N, -0.6, 1.6, "gold", 7).in("d-0.3", "draw"); [[A, "A", 0, -42], [B, "B", -40, 20], [C, "C", 40, 20], [D, "D", -5, 44]].forEach(([p, n, x, y]) => { s.dot(p[0], p[1], 12, "ink").in(0.6); s.t(p[0] + x, p[1] + y, n, 54).in(0.6); }); s.t(I[0] - 32, I[1] - 22, "I", 50, { c: "e" }).in("b-0.5"); s.t(N[0] + 34, N[1] + 28, "N", 50, { c: "p" }).in("c-0.5"); s.t(G[0] + 20, G[1] - 36, "G", 50, { c: "r" }).in("d-0.5"); s.t(1420, 270, "BD : DC = c : b", 68).in("1+3"); s.t(1420, 390, "I = a : b : c", 80, { c: "e" }).in("b-1"); s.t(1420, 510, "N = s−a : s−b : s−c", 72, { c: "p" }).in("c-2"); s.t(1420, 650, "I + N = s : s : s", 80, { c: "r" }).in("d-3"); s.t(1420, 760, "= 1 : 1 : 1 = G", 80, { c: "r" }).in("d-0.5"); } },
+{ k: "solve", n: 4, name: "", tag: "On a line?", draw: (s) => { s.table(560, 210, [["", "A", "B", "C"], ["{@3+1.5:D}", "{@3+2:0}", "{@3+2:1}", "{@3+2.5:d}"], ["{@3+4:E}", "{@3+4.5:e}", "{@3+4.5:0}", "{@3+5:1}"], ["{@3+7:F}", "{@3+7.5:1}", "{@3+7.5:f}", "{@3+8:0}"]], { cw: 150, rh: 100, size: 64 }).in(0.5); s.t(1380, 270, "det = 0  ⇔  on a line", 72, { c: "b" }).in("a-1"); s.t(1380, 400, "BC:   x = 0", 68).in("2+4"); s.t(1380, 500, "through A:   y : z fixed", 64).in("b-1"); s.t(960, 700, "det = d · e · f + 1", 100, { c: "r" }).in("c-1.5"); s.t(960, 830, "def = −1:  Menelaus", 72, { c: "e" }).in("d-3"); } },
+{ k: "more", n: 4, name: "", tag: "Areas and circles", draw: (s) => { const A = [520, 220], B = [260, 680], C = [860, 680], P = [560, 520]; s.poly([P, B, C], "red").in("1+3"); s.poly([P, C, A], "blue").in("1+4"); s.poly([P, A, B], "green").in("1+5"); s.ln([A, B, C, A], "ink", 8).in(0.4); s.dot(P[0], P[1], 15, "ink").in(0.6); [[A, "A", 0, -42], [B, "B", -40, 20], [C, "C", 40, 20], [P, "P", 34, -28]].forEach(([p, n, x, y]) => s.t(p[0] + x, p[1] + y, n, 56).in(0.5)); s.t(1400, 280, "x : y : z = areas", 72).in("a-2"); s.t(1400, 430, "circumcircle:", 60, { c: "q" }).in("2+4"); s.t(1400, 520, "a²yz + b²zx + c²xy = 0", 68, { c: "b" }).in("2+6"); s.t(1400, 680, "K = a² : b² : c²", 80, { c: "r" }).in("3+2"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 310, "1 : 1 : 2  =  2 : 2 : 4", 124, { c: "r" }).in("a-7"); s.t(960, 680, "excentre:   −a : b : c", 112, { c: "b" }).in("b-3"); } },
+{ k: "turn", n: 6, name: "", turn: [["Give the weights of the midpoint of AB.","Give the weights of the midpoint of A B.","1 : 1 : 0"],["Are (1:2:3), (3:2:1) and G on a line?","Do the points one, two, three, and three, two, one, and the centroid lie on a line?","yes: their sum is 4 : 4 : 4"],["a = 7, b = 8, c = 9. How does I divide the bisector AD?","The sides are a seven, b eight, c nine. In which ratio does the incentre divide the bisector A D?","AI : ID = (8 + 9) : 7 = 17 : 7"]], size: 46, next: "Choosing the method" }
+]);
+</script>
+</body>
+</html>
