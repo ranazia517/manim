@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M12.6 Chinese remainder theorem</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M12.6"; window.MARKS = {"0":{"a":"s0l1:many#1","b":"s0l2:left#3","c":"s0l3:there#1"},"1":{"a":"s1l1:five#3","b":"s1l2:left#1","c":"s1l3:once#1","d":"s1l4:factor#1"},"2":{"a":"s2l1:twenty-one#1","b":"s2l2:five#1","c":"s2l3:yes#1","d":"s2l4:twenty-eight#1"},"3":{"a":"s3l1:five#1","b":"s3l2:sixty#1","c":"s3l3:forty-seven#1","d":"s3l4:one#2"},"4":{"a":"s4l1:like#1","b":"s4l2:impossible#1","c":"s4l3:fight#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="299.378" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="297.98" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M12.6", title: "Counting an army" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "same remainder for 3 and 7", hintY: 0, draw: (s) => { const rows = (x, n, w, m, c) => { [280, 334, 500].forEach((y, q) => { for (let i = 0; i < n; i++) s.dot(x + i * 46, y, 18, c, { st: "ink" }).in(m + "+" + (q * 0.3 + i * 0.04).toFixed(2)); }); s.t(x + (n - 1) * 23, 415, "...", 90, { c: "q" }).in(m); for (let i = 0; i < 23 % n; i++) s.dot(x + i * 46, 554, 18, "red", { st: "ink" }).in(m + "+1.2"); s.t(x + (n - 1) * 23, 680, w, 72, { w: 420 }).in(m); }; rows(330, 3, "÷ 3: {r:2} left", "2", "blue"); rows(760, 5, "÷ 5: {r:3} left", "2+4", "gold"); rows(1210, 7, "÷ 7: {r:2} left", "2+7.5", "green"); s.t(900, 820, "how many?", 100, { c: "p" }).in("c"); } },
+{ k: "idea", n: 4, name: "Every pair, exactly once", draw: (s) => { const x = 420, y = 330, a = 170; for (let j = 0; j < 5; j++) s.t(x + j * a, y - 120, String(j), 64, { c: "b" }).in(0.5); for (let i = 0; i < 3; i++) s.t(x - 140, y + i * a, String(i), 64, { c: "r" }).in(0.5); s.t(x - 140, y - 120, "÷3 \\ ÷5", 40, { c: "q" }).in(0.5); for (let n = 0; n < 15; n++) { const X = x + (n % 5) * a, Y = y + (n % 3) * a; s.box(X, Y, a - 12, a - 12, "#fffdf7", { st: "rule", r: 12 }).in(0.3); s.box(X, Y, a - 12, a - 12, "gold", { t: String(n), size: 84, r: 12, tc: "k" }).in("2+" + (0.3 + n * 0.75).toFixed(2)); } s.t(1500, 360, "15 fields,\n15 numbers", 88).in("c"); s.t(1500, 620, "each pair\nexactly once", 88, { c: "e" }).in("c+1.5"); s.t(960, 850, "works if the moduli have no common factor", 76, { c: "p" }).in("d-1.5"); } },
+{ k: "solve", n: 4, name: "", draw: (s) => { s.t(960, 230, "x − 2 is divisible by 3 and 7, so by {r:21}", 96).in("a-3"); ["2", "23", "44", "65", "86"].forEach((w, i) => { const g = i === 1; s.box(400 + i * 280, 430, 240, 170, "#e6dfd0", { t: w, size: 100, r: 24, tc: "k" }).in("2+" + (0.5 + i * 0.8).toFixed(1)); if (g) s.box(680, 430, 240, 170, "green", { t: w, size: 100, r: 24 }).in("c"); }); s.t(960, 620, "23 = 7·3 + {r:2} = 4·5 + {r:3} = 3·7 + {r:2}", 92, { c: "e" }).in("c+1"); s.t(960, 800, "all solutions: 23, 128, 233, ...  (+ 105)", 92, { c: "b" }).in("d-3"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.table(960, 200, [["", "÷ 3", "÷ 4", "÷ 5"], ["{@2+0.5:40}", "{@4+0.5:{r:1}}", "{@4+2.5:0}", "{@4+2.8:0}"], ["{@2+2:45}", "{@d+1:0}", "{@d+1:{r:1}}", "{@d+1:0}"], ["{@2+4:36}", "{@d+3:0}", "{@d+3:0}", "{@d+3:{r:1}}"]], { cw: 300, rh: 95, size: 68, head: 1 }).in("2"); s.t(960, 690, "2 · 40 + 3 · 45 + 2 · 36 = 287", 100, { c: "b" }).in("3+2"); s.t(960, 840, "287 − 240 = {r:47}", 116).in("c-1.5"); } },
+{ k: "trap", n: 3, name: "", draw: (s) => { s.t(960, 280, "x ≡ 1  (mod 4)   and   x ≡ 2  (mod 6)", 100, { c: "b" }).in(1.5); s.t(560, 480, "→ x is odd", 100, { c: "r" }).in("2+0.5"); s.t(1360, 480, "→ x is even", 100, { c: "r" }).in("2+3"); s.no(960, 480, 1.6).in("b"); s.t(960, 760, "4 and 6 share the factor 2", 96, { c: "p" }).in("3+1"); } },
+{ k: "turn", n: 6, name: "", turn: [["Find the smallest number that leaves 1 when divided by 4, and 2 when divided by 5.","Find the smallest number, that leaves one when divided by four, and two when divided by five.","Both plus 3 are 0: 20 − 3 = 17"],["Find the smallest number that leaves 1, 2, 3, 4, 5 on division by 2, 3, 4, 5, 6.","Find the smallest number, that leaves one, two, three, four, five, when you divide it by two, three, four, five, six.","One more is divisible by all: 60 − 1 = 59"],["Find three numbers in a row, each divisible by a square bigger than 1. Prove there are ten in a row, too.","Find three numbers in a row, each of them divisible by a square number bigger than one. Then prove, that there are also ten in a row.","48, 49, 50. For ten: n ≡ 0 (mod 2²), n + 1 ≡ 0 (mod 3²), n + 2 ≡ 0 (mod 5²), ... has a solution"]], size: 46, next: "Fermat's little theorem" }
+]);
+</script>
+</body>
+</html>
