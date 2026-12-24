@@ -119,6 +119,12 @@
     s.foot = (p, a, b) => { const d = [b[0] - a[0], b[1] - a[1]]; return s.along(a, b, ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2)); };
     s.meet = (a, b, c, d) => { const r = [b[0] - a[0], b[1] - a[1]], q = [d[0] - c[0], d[1] - c[1]]; return s.along(a, b, ((c[0] - a[0]) * q[1] - (c[1] - a[1]) * q[0]) / (r[0] * q[1] - r[1] * q[0])); };
     s.on = (c, r, deg) => [c[0] + r * Math.cos((deg * Math.PI) / 180), c[1] - r * Math.sin((deg * Math.PI) / 180)];
+    // Centres of a triangle: circumcentre, incentre, orthocentre.
+    s.cc = (a, b, c) => { const m = s.mid(a, b), n = s.mid(b, c); return s.meet(m, [m[0] - b[1] + a[1], m[1] + b[0] - a[0]], n, [n[0] - c[1] + b[1], n[1] + c[0] - b[0]]); };
+    s.ic = (a, b, c) => { const x = s.dist(b, c), y = s.dist(c, a), z = s.dist(a, b), S = x + y + z; return [0, 1].map((i) => (x * a[i] + y * b[i] + z * c[i]) / S); };
+    s.hc = (a, b, c) => s.meet(a, s.foot(a, b, c), b, s.foot(b, c, a));
+    // A named point: a dot, with its letter in the direction deg.
+    s.pt = (p, name, deg = 90, when = 0.3, c = "ink", o = {}) => { const d = s.dot(p[0], p[1], o.r || 15, c).in(when), q = s.on(p, o.off || 52, deg); if (name) s.t(q[0], q[1], name, o.size || 66, { c: o.tc || "k" }).in(when); return d; };
     s.dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
     // The angle at q between p and r (the smaller one); a right angle gets its square corner.
     s.angp = (p, q, r, z = 80, c = "red", str = "", size = 48, far = 1.6) => {
