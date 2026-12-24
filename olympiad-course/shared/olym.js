@@ -132,6 +132,8 @@
     s.cell = (p, q, str = "", o = {}) => part(p, q, str, 13, o, (g, at) => { g.ln([at(13, -48), at(13, 48)], o.c || "ink", 8); g.ln([at(-13, -24), at(-13, 24)], o.c || "ink", 17); });
     s.cap = (p, q, str = "", o = {}) => part(p, q, str, 15, o, (g, at) => { g.ln([at(15, -48), at(15, 48)], o.c || "ink", 11); g.ln([at(-15, -48), at(-15, 48)], o.c || "ink", 11); });
     s.lampr = (p, q, str = "", o = {}) => part(p, q, str, 40, { off: 82, ...o }, (g, at) => { g.dot(...at(0, 0), 40, o.fill || "#fffdf7", { st: "ink", sw: 8 }); g.ln([at(-28, -28), at(28, 28)], "ink", 7); g.ln([at(-28, 28), at(28, -28)], "ink", 7); });
+    s.coil = (p, q, str = "", o = {}) => part(p, q, str, 110, { off: 62, ...o }, (g, at) => { const P = []; for (let i = 0; i <= 100; i++) P.push(at(-110 + 2.2 * i, -36 * Math.abs(Math.sin((Math.PI * 5 * i) / 100)))); g.ln(P, o.c || "orange", 10); });
+    s.ac = (x, y, r = 48, c = "ink") => s.g(x, y, (g) => { g.dot(0, 0, r, "#fffdf7", { st: c, sw: 8 }); const P = []; for (let i = 0; i <= 30; i++) P.push([-r * 0.6 + (r * 1.2 * i) / 30, -r * 0.36 * Math.sin((Math.PI * 2 * i) / 30)]); g.ln(P, c, 7); });
     s.diode = (p, q, str = "", o = {}) => part(p, q, str, 32, o, (g, at) => { g.poly([at(-32, -36), at(32, 0), at(-32, 36)], o.fill || "ink", { o: 1, st: "ink", sw: 5 }); g.ln([at(32, -38), at(32, 38)], "ink", 9); });
     s.wire = (when, ...pts) => s.ln(pts, "ink", 8).in(when, "fade");
     s.meter = (x, y, str = "V", c = "purple") => s.g(x, y, (g) => { g.dot(0, 0, 48, "#fffdf7", { st: c, sw: 9 }); g.t(0, -2, str, 58, { c }); });

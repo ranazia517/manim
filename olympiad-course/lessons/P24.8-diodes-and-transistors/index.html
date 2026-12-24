@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P24.8 Diodes and transistors</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P24.8"; window.MARKS = {"0":{"a":"s0l1:direction#1","b":"s0l2:nothing#1","c":"s0l3:direction#1"},"1":{"a":"s1l1:diode#2","b":"s1l2:before#1","c":"s1l3:fifty#1","d":"s1l4:missing#1"},"2":{"a":"s2l1:tank#1","b":"s2l2:little#1","c":"s2l3:coulomb#1","d":"s2l4:half#1"},"3":{"a":"s3l1:bigger#1","b":"s3l2:lamp#2","c":"s3l3:recharged#1","d":"s3l4:part#1"},"4":{"a":"s4l1:tap#1","b":"s4l2:volts#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="260.852" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P24.8", title: "Diodes, transistors" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "a square of four diodes", hintY: 0, draw: (s) => { const p = s.plot(180, 180, 720, 240, { x: [0, 3, 0.5], y: [-1, 1, 1], size: 1 }), q = s.plot(180, 540, 720, 220, { x: [0, 3, 0.5], y: [-1, 1, 1], size: 1 }); p.in(0.3); p.curve((x) => Math.sin(2 * Math.PI * x), 0, 3, "blue", 9).in(0.5, "draw"); q.in("2"); q.curve((x) => Math.max(0, Math.sin(2 * Math.PI * x)), 0, 3, "red", 9).in("2+1", "draw"); s.prop(1550, 340, "phone", 0.95).in("a-3"); s.t(1200, 300, "AC", 90, { c: "b" }).in(1); s.t(1200, 650, "one diode", 72, { c: "r" }).in("2+1"); for (let i = 0; i < 4; i++) s.diode([1390 + (i % 2) * 180, 620 + Math.floor(i / 2) * 110], [1530 + (i % 2) * 180, 620 + Math.floor(i / 2) * 110], "", { fill: "gold" }).in("c-" + (3 - i * 0.4), "pop"); } },
+{ k: "idea", n: 4, name: "The bridge", draw: (s) => { const L = [250, 480], R = [790, 480], U = [520, 250], D = [520, 710]; s.diode(L, U, "", { fill: "red" }).in(0.4); s.diode(R, U, "", { fill: "blue" }).in(0.5); s.diode(D, L, "", { fill: "blue" }).in(0.6); s.diode(D, R, "", { fill: "red" }).in(0.7); s.lampr(U, D, "", { fill: "#fbe08a" }).in(0.9); s.t(190, 480, "∼", 90, { c: "p" }).in(1); s.t(850, 480, "∼", 90, { c: "p" }).in(1); s.t(190, 400, "+", 80, { c: "r" }).in("1+3").out("2"); s.t(850, 400, "+", 80, { c: "b" }).in("2+1").out("3"); s.flow([L, U, D, R], "1+4", 200, { c: "red", r: 14, out: "2" }); s.flow([R, U, D, L], "2+2", 200, { c: "blue", r: 14, out: "3+2" }); const p = s.plot(1080, 250, 640, 300, { x: [0, 3, 0.5], y: [0, 1.1, 1], size: 1 }); p.in("3-1"); p.curve((x) => Math.abs(Math.sin(2 * Math.PI * x)), 0, 3, "red", 10).in("3", "draw"); s.t(1400, 660, "100 hills per second", 66, { c: "r" }).in("c-1"); s.t(1400, 790, "peak − 2 · 0.7 V", 72, { c: "b" }).in("d-2"); } },
+{ k: "solve", n: 4, name: "", tag: "Fill the valleys", draw: (s) => { const p = s.plot(190, 210, 860, 500, { x: [0, 2.5, 0.5], y: [0, 1.1, 1], size: 1, xl: "t" }); p.in(0.3); p.curve((x) => Math.abs(Math.sin(2 * Math.PI * x)), 0, 2.5, "q", 6).in(0.4, "draw"); const Q = [[0, 0]]; for (let i = 1; i <= 100; i++) { const x = i / 40, a = Math.abs(Math.sin(2 * Math.PI * x)), k = Math.floor((x - 0.25) / 0.5), x0 = 0.25 + 0.5 * k; Q.push([x, x < 0.25 ? a : Math.max(a, 1 - 0.36 * (x - x0))]); } p.seg(Q, "red", 11).in("b-3", "draw"); s.arr(p.X(1.7), p.Y(0.6), p.X(1.7), p.Y(0.84), "blue", 8).in("c-3"); s.t(p.X(1.7), p.Y(0.52), "ripple", 58, { c: "b" }).in("c-3"); s.t(1450, 300, "Q = 0.1 A · 0.01 s", 74).in("c-1.5"); s.t(1450, 480, "ΔV = {f:I|2 f C}", 96, { c: "r" }).in("d-5"); s.t(1450, 660, "= {f:0.001 C|0.001 F} = 1 V", 72, { c: "p" }).in("4+4"); } },
+{ k: "more", n: 4, name: "", tag: "One small, one big", draw: (s) => { const c = s.dot(420, 500, 120, "#fffdf7", { st: "ink", sw: 8 }).in(0.3); s.ln([[380, 430], [380, 570]], "ink", 13).in(0.3); s.wire(0.3, [180, 500], [380, 500]); s.ln([[380, 475], [470, 410], [470, 230]], "ink", 9).in(0.3); s.arr(380, 525, 470, 590, "ink", 9).in(0.3); s.wire(0.3, [470, 590], [470, 770]); s.t(180, 560, "base", 52, { c: "b" }).in(0.6); s.t(600, 250, "collector", 52, { c: "r" }).in(0.6); s.t(590, 750, "emitter", 52, { c: "q" }).in(0.6); s.flow([[180, 500], [380, 500], [470, 590], [470, 770]], "1+3", 120, { n: 1, r: 11, c: "blue" }); s.flow([[470, 230], [470, 410], [380, 475], [380, 525], [470, 590], [470, 770]], "1+4", 220, { n: 9, r: 13, c: "red" }); s.t(1310, 250, "I{s:C} ≈ 100 · I{s:B}", 88, { c: "r" }).in("a-1.5"); s.t(1310, 390, "1 mA  →  100 mA", 80, { c: "b" }).in("2+3"); [1120, 1460].forEach((x, i) => { s.dot(x, 580, 70, "#fbe08a", { st: "ink" }).in("3").fn((v, t) => { const on = Math.floor(Math.max(0, t - s.at("3+1")) / 0.65) % 2 === i; v.o *= on ? 1 : 0.18; }); s.ring(x, 580, 70, 70, "ink", 7).in("3"); }); s.t(1310, 790, "T ≈ 1.4 R C = 0.66 s", 78, { c: "p" }).in("d-5"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 310, "the base is a tap, not a source", 108, { c: "b" }).in("a-2"); s.t(960, 680, "never open a charger!", 120, { c: "r" }).in("b-3"); } },
+{ k: "turn", n: 6, name: "", turn: [["β = 200, base current 0.05 mA. Find the collector current.","The transistor makes things two hundred times bigger. The base gets a twentieth of a milliampere. Find the collector current.","10 mA"],["Peak 17 V before a bridge. What is the peak after it?","The peak before a bridge is seventeen volts. What is the peak after it?","17 − 1.4 = 15.6 V"],["Load 0.5 A, 50 Hz, ripple at most 0.5 V, bridge. Find C.","The load takes half an ampere, at fifty hertz, and the ripple should be at most half a volt. Find the capacitor behind the bridge.","0.5/(100 · 0.5) = 0.01 F"]], size: 48, next: "Light takes the quickest way" }
+]);
+</script>
+</body>
+</html>
