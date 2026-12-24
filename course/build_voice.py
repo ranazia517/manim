@@ -93,6 +93,8 @@ def youtube(script, cues, total):
           if len(chapters) > 2 else []),
         "References and further reading:\n" + "\n".join(f"• {x}" for x in info["references"]),
         f"Next lesson: {info['next']}",
+        *([f"All the lessons of age {age}, in order: https://www.youtube.com/playlist?list={COURSE['playlists'][str(age)]}"]
+          if "playlists" in COURSE else []),
         COURSE["about"],
         COURSE.get("made", "Animated with HyperFrames. The narration is a computer-generated voice."),
         hashtags,
