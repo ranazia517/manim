@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M20.7 AIME style counting and probability</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M20.7"; window.MARKS = {"0":{"a":"s0l1:other#1","b":"s0l2:before#1","c":"s0l3:side#2"},"1":{"a":"s1l1:before#1","b":"s1l2:forty-four#1","c":"s1l3:forty-four#1","d":"s1l4:three#1"},"2":{"a":"s2l1:up#1","b":"s2l2:fifty-fourths#1","c":"s2l3:ninths#1","d":"s2l4:fifty-fourths#1"},"3":{"a":"s3l1:forty#1","b":"s3l2:forty#2","c":"s3l3:ways#2","d":"s3l4:forty#1"},"4":{"a":"s4l1:chance#1","b":"s4l2:marker#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="302.774" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M20.7", title: "AIME: counting" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "2: six orders, one goes up", hintY: 0, draw: (s) => { "HTTHTHTTTH".split("").forEach((c, i) => { s.dot(330 + i * 125, 240, 52, c === "H" ? "gold" : "#8a8f98", { st: "ink" }).in("1+" + (0.6 + i * 0.2).toFixed(1)); s.t(330 + i * 125, 240, c, 58, { c: c === "H" ? "ink" : "w" }).in("1+" + (0.6 + i * 0.2).toFixed(1)); }); [2, 3, 6].forEach((n, i) => { s.box(560 + i * 250, 470, 150, 150, "#fffdf7", { st: "ink", r: 24, o: 1, t: "" + n, size: 96, tc: "ink" }).in("2+" + (1 + i * 0.7)); if (i) s.t(435 + i * 250, 470, "<", 90, { c: "r" }).in("b"); }); ["red", "blue", "green", "red", "green", "blue"].forEach((c, i) => s.dot(440 + i * 170, 710, 58, c, { st: "ink" }).in("3+" + (0.8 + i * 0.3).toFixed(1))); } },
+{ k: "idea", n: 4, name: "Problem 1", draw: (s) => { [2, 3, 5, 8, 13, 21, 34, 55, 89, 144].forEach((v, i) => s.box(265 + i * 152, 240, 136, 110, i === 9 ? "red" : "blue", { t: "" + v, size: 64, r: 14 }).in(i < 2 ? "1+" + (3 + i * 2.5) : "2+" + ((i - 2) * 0.75).toFixed(2))); for (let i = 0; i < 7; i++) { s.dot(420 + i * 170, 450, 44, "#8a8f98").in("3+" + (2 + i * 0.1)); s.t(420 + i * 170, 450, "T", 50, { c: "w" }).in("3+" + (2 + i * 0.1)); } for (let i = 0; i < 8; i++) s.box(335 + i * 170, 450, 60, 90, [1, 4, 6].includes(i) ? "gold" : "none", { st: "gold", r: 10, sw: 5, t: [1, 4, 6].includes(i) ? "H" : "", size: 50, tc: "ink" }).in("3+" + (3.5 + i * 0.1).toFixed(1)); s.t(960, 640, "1 + 10 + 36 + {b:56} + 35 + 6 = {r:144}", 88).in("c-4"); s.t(960, 800, "{f:144|1024} = {f:9|64}   →   {r:073}", 88).in("d-3"); } },
+{ k: "solve", n: 4, name: "", tag: "Problem 2", draw: (s) => { s.box(500, 440, 680, 560, "#fffdf7", { st: "blue", r: 30, o: 1 }).in(0.5); s.box(1400, 440, 680, 560, "#fffdf7", { st: "green", r: 30, o: 1 }).in("3"); s.t(500, 220, "choose", 72, { c: "b" }).in(0.6); s.t(500, 370, "{f:6 · 5 · 4|3 · 2 · 1} = 20", 84).in("a-3"); s.t(500, 580, "{f:20|216} = {r:{f:5|54}}", 96).in("b-1.5"); s.t(1400, 220, "step by step", 72, { c: "e" }).in("3"); s.t(1400, 370, "{f:5|6} · {f:4|6} = {f:5|9}", 84).in("c-2"); s.t(1400, 580, "{f:5|9} · {f:1|6} = {r:{f:5|54}}", 96).in("d-2"); s.t(960, 830, "5 + 54 = {r:059}", 96).in("d+1"); } },
+{ k: "more", n: 4, name: "", tag: "Problem 3", draw: (s) => { s.t(960, 215, "720 − 3 · 240 + 3 · 96 − 48 = {r:240}", 92).in("b-7"); ["red", "red", "blue", "green", "blue", "green"].forEach((c, i) => s.dot(430 + i * 200, 380, 62, c, { st: "ink" }).in("1+" + (1 + i * 0.2)).out("3")); s.ring(530, 380, 190, 90, "ink", 8).in("a-3").out("3"); ["6", "4"].forEach((w, i) => { s.box(330 + i * 200, 480, 160, 160, "blue", { t: w, size: 96, r: 20 }).in("3+" + (2 + i * 1.6)); }); s.arr(620, 460, 740, 400, "ink", 9).in("3+6"); s.arr(620, 500, 740, 560, "ink", 9).in("c-3.5"); s.t(780, 390, "partner of the first:  1 · 2 = {b:2}", 72, { a: "left" }).in("3+6"); s.t(780, 570, "third couple:  2 · 4 = {b:8}", 72, { a: "left" }).in("c-3.5"); s.t(960, 780, "6 · 4 · (2 + 8) = {r:240}", 104).in("d-3"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 300, "up, down, equal: {f:1|3} each", 104, { c: "q" }).in(2); s.no(1560, 300, 1.2).in("a-1"); s.t(960, 660, "2 ways  →  same number  →  trust it", 96, { c: "e" }).in("b-3"); } },
+{ k: "turn", n: 6, name: "", turn: [["You throw a coin 5 times. What is the chance of no two heads in a row?","You throw a coin five times. What is the chance that there are no two heads in a row?","13/32"],["Three dice. What is the chance that they never go down (equal is allowed)?","Three dice, one after the other. What is the chance that they never go down? Equal is allowed.","56/216 = 7/27"],["Two couples in a row of four chairs, no couple side by side. How many ways?","Two couples sit in a row of four chairs, and no couple sits side by side. In how many ways?","24 − 24 + 8 = 8"]], size: 48, next: "AIME: geometry" }
+]);
+</script>
+</body>
+</html>
