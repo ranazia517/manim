@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P14.2 Wave speed on a string</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P14.2"; window.MARKS = {"0":{"a":"s0l1:away#1","b":"s0l2:hand#1","c":"s0l3:faster#1"},"1":{"a":"s1l1:bend#1","b":"s1l2:theta#1","c":"s1l3:squared#2","d":"s1l4:theta#1","e":"s1l5:mu#2"},"2":{"a":"s2l1:metre#1","b":"s2l2:forty#1","c":"s2l3:second#1","d":"s2l4:side#2"},"3":{"a":"s3l1:top#1","b":"s3l2:y#2","c":"s3l3:y#2","d":"s3l4:g#1","e":"s3l5:seconds#1"},"4":{"a":"s4l1:hard#2","b":"s4l2:speed#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="266.404" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P14.2", title: "Speed on a string" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "run beside the hump", hintY: 0, draw: (s) => { const x0 = 160, x1 = 1760, Y = 440; s.ln([[x1, 260], [x1, 800]], "wood", 26).in(0.2); s.ln([[x0, 260], [x0, 800]], "wood", 26).in(0.2); s.wave((x, t) => { const u = Math.max(0, t - s.at("a-0.5")) * 420, L = x1 - x0, m = Math.floor(u / L), p = u - m * L, X = m % 2 ? x1 - p : x0 + p, sg = m % 2 ? -1 : 1, e = Math.sin((Math.PI * (x - x0)) / L) > 0.001 ? 1 : 0; return Y - sg * e * 90 * Math.exp(-(((x - X) / 70) ** 2)); }, x0, x1, 0.2, "blue", 9, 400); s.t(960, 620, "10 m,  0.5 kg,  pulled with 80 N", 76).in(3); s.t(960, 750, "there and back = ?", 92, { c: "r" }).in("b"); } },
+{ k: "idea", n: 5, name: "The rope flows through", draw: (s) => { const C = [440, 760], R = 420; const arc = (a, b) => { const P = []; for (let i = 0; i <= 40; i++) { const g = ((a + ((b - a) * i) / 40) * Math.PI) / 180; P.push([C[0] + R * Math.cos(g), C[1] - R * Math.sin(g)]); } return P; }; s.ln(arc(130, 50), "blue", 12).in(0.3, "fade"); [0, 1, 2, 3, 4, 5].forEach((i) => s.dot(0, 0, 11, "ink").in(1).fn((v, t) => { const g = ((130 - ((t * 11 + i * 13.33) % 80)) * Math.PI) / 180; v.x = C[0] + R * Math.cos(g); v.y = C[1] - R * Math.sin(g); })); s.ln(arc(108, 72), "red", 18).in("2", "fade"); const P = s.on(C, R, 108), Q = s.on(C, R, 72); s.ln([C, P], "q", 5, { dash: "14 12" }).in("2+1"); s.ln([C, Q], "q", 5, { dash: "14 12" }).in("2+1"); s.t(440, 610, "θ", 64, { c: "p" }).in("b-0.5"); s.t(630, 610, "R", 64, { c: "q" }).in("2+1"); const d = Math.PI / 10; s.arr(P[0], P[1], P[0] - 170 * Math.cos(d), P[1] + 170 * Math.sin(d), "green", 13).in("4"); s.arr(Q[0], Q[1], Q[0] + 170 * Math.cos(d), Q[1] + 170 * Math.sin(d), "green", 13).in("4"); s.t(160, 320, "F", 70, { c: "e" }).in("4"); s.t(720, 320, "F", 70, { c: "e" }).in("4"); s.steps(900, 270, [["b+1.5", "m = μ R θ"], ["c-1.5", "needed: {f:m v^2|R} = μ θ v^2"], ["d-1", "given: F θ"], ["e-2.5", "{r:v = √{f:F|μ}}"]], { size: 80, gap: 155, w: 960 }); } },
+{ k: "solve", n: 4, name: "", draw: (s) => { s.steps(180, 280, [["1+0.5", "μ = {f:0.5 kg|10 m} = 0.05 kg/m"], ["2+0.5", "v = √{f:80|0.05} = √1600 = {r:40 m/s}"], ["3+0.5", "t = {f:20 m|40 m/s} = {r:0.5 s}"]], { size: 84, gap: 165, w: 1400 }); [[760, 70, "blue"], [860, 26, "green"]].forEach(([Y, A, c]) => s.wave((x, t) => { const X = 180 + ((Math.max(0, t - s.at("4")) * 330) % 1700); return Y - A * Math.exp(-(((x - X) / 60) ** 2)); }, 180, 1760, "4", c, 8, 300)); } },
+{ k: "more", n: 5, name: "", draw: (s) => { const X = 380, y0 = 800, y1 = 200, H = 600; s.ln([[200, 190], [560, 190]], "wood", 20).in(0.2); const l = s.ln([[0, 0], [1, 1]], "blue", 11).in(0.2, "fade"); s.each((t) => { const c = 5.5, u = Math.max(0, t - s.at("a-2")) % (c + 0.6), h = Math.min(H + 60, H * (u / c) ** 2); let d = ""; for (let i = 0; i <= 200; i++) { const y = (H * i) / 200, g = 12 + 34 * Math.sqrt(y / H) + 10; d += `${i ? "L" : "M"}${(X + 55 * Math.exp(-(((y - h) / g) ** 2))).toFixed(1)} ${(y0 - y).toFixed(1)}`; } l.d(d); }); s.ln([[250, 800], [250, 520]], "green", 7).in("2+3"); s.t(200, 660, "y", 70, { c: "e" }).in("2+3"); s.steps(820, 260, [["b-1.5", "F = μ g y"], ["c-3", "v^2 = {f:μ g y|μ} = g y"], ["4+2", "v^2 = 2 a y   →   a = ½ g"], ["5+1.5", "t = 2 √{f:L|g} = {r:2.0 s}"]], { size: 84, gap: 160, w: 1000 }); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.table(960, 290, [["pull", "speed"], ["2 F", "1.41 v"], ["4 F", "2 v"]], { cw: 480, rh: 130, size: 76, ins: [0.3, 1.5, "a-2"] }); s.t(960, 780, "μ = kg per metre", 88, { c: "b" }).in("2+0.5"); } },
+{ k: "turn", n: 6, name: "", turn: [["A string of 2 g/m is pulled with 80 N. How fast is a pulse?","A string has two grams per metre, and is pulled with eighty newtons. How fast is a pulse?","√(80/0.002) = 200 m/s"],["Check with units: is √(F/μ) a speed?","Check with the units. Is the root of F over mu really a speed?","(kg·m/s²)/(kg/m) = m²/s²: yes"],["A mass hangs under a light string of length L. The pulse needs t. The mass gets 9 times as big. New time?","A heavy mass hangs under a light string. A pulse needs the time t to run up. The mass gets nine times as big. What is the new time?","v is 3 times as big: t/3"]], size: 44, next: "Standing waves" }
+]);
+</script>
+</body>
+</html>
