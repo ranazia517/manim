@@ -10,13 +10,13 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 005 Emu War, 1932. Verdict "Emus win". `YZ0Weh0oo0Q`
 
 ## Finished, waiting to be published (do these first)
-- 006 Car-melting skyscraper, 2013. Verdict "Sun: innocent". Checked and ready: `006-sun/006-sun.mp4`. Refused for the upload limit at 18:30 UTC on 24 Dec; next try 19:30 UTC.
+- 006 Car-melting skyscraper, 2013. Verdict "Sun: innocent". Checked and ready: `006-sun/006-sun.mp4`. Refused for the upload limit at 18:30 UTC on 24 Dec; refused again at 19:30 UTC; next try 20:30 UTC.
 - 007 Hanoi rat bounty, 1902. Verdict "Well played". `007-rats/007-rats.mp4`, after 006.
+- 008 Lake Peigneur, 1980. Verdict "Returned". `008-lake/008-lake.mp4`, after 007.
 
 ## Next
 - 010 Project Habakkuk: a ship made of ice and sawdust.
 - 011 Boaty McBoatface, 2016: a claim for hurt dignity.
-- 012 Lake Peigneur, 1980: an oil rig drills into a salt mine and drains a lake. Nobody died.
 - 013 London's Millennium Bridge, 2000: it wobbles because people walk.
 - 014 Tacoma Narrows Bridge, 1940: the insurance agent had pocketed the premium.
 - 015 Mars Climate Orbiter, 1999: metric against imperial.

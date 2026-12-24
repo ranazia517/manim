@@ -20,7 +20,7 @@ const el = (x, y, a, b, fill, more = "") => `<ellipse cx="${x}" cy="${y}" rx="${
 const box = (x, y, w, h, fill, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
 const txt = (s, x, y, size, fill = INK, more = "") => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="middle" ${more}>${s}</text>`;
 const poly = (n, r, seed, sx = 1, sy = 1) => "M" + Array.from({ length: n }, (_, i) => { const a = i / n * 6.283, q = r * (.75 + .5 * rnd(seed + i)); return `${(Math.cos(a) * q * sx).toFixed(1)} ${(Math.sin(a) * q * sy).toFixed(1)}`; }).join("L") + "Z";
-const talk = (who) => ENV[who][Math.min(ENV[who].length - 1, Math.round(T * 12))] || 0;
+const talk = (who) => ENV[who]?.[Math.min((ENV[who]?.length ?? 1) - 1, Math.round(T * 12))] || 0;
 
 function defs() {
   const f = (id, scale, edge, dx, dy, blur, seed) => `<filter id="${id}" x="-15%" y="-15%" width="130%" height="135%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="${seed}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${scale}" xChannelSelector="R" yChannelSelector="G" result="d"/><feMorphology in="d" operator="dilate" radius="${edge}" result="m"/><feColorMatrix in="m" values="0 0 0 0 1  0 0 0 0 .985  0 0 0 0 .95  0 0 0 1 0" result="e"/><feGaussianBlur in="e" stdDeviation="${blur}"/><feOffset dx="${dx}" dy="${dy}"/><feColorMatrix values="0 0 0 0 .13  0 0 0 0 .07  0 0 0 0 .2  0 0 0 .42 0" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="e"/><feMergeNode in="d"/></feMerge></filter>`;
