@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M17.4 Shortest path on a box</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M17.4"; window.MARKS = {"0":{"a":"s0l1:high#1","b":"s0l1:top#1","c":"s0l2:shortest#1"},"1":{"a":"s1l1:flat#1","b":"s1l2:straight#1","c":"s1l3:seventy-four#1","d":"s1l4:edge#1"},"2":{"a":"s2l1:top#1","b":"s2l2:longer#1","c":"s2l3:eighty#1","d":"s2l4:six#1","e":"s2l5:smallest#1"},"3":{"a":"s3l1:side#1","b":"s3l2:twelve#1","c":"s3l3:six#1","d":"s3l4:straight#1"},"4":{"a":"s4l1:ghost#1","b":"s4l2:shortest#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="258.506" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="257.11" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M17.4", title: "The ant on the box" }, [
+{ k: "puzzle", n: 4, name: "", tryAt: "3", hintAt: "4", wait: 12, hint: "unfold two faces", hintY: 0, draw: (s) => { const q = (x, y, z) => [560 + x * 95 + y * 62, 760 - z * 88 - y * 40]; const v = [q(0, 0, 0), q(3, 0, 0), q(3, 4, 0), q(0, 4, 0), q(0, 0, 5), q(3, 0, 5), q(3, 4, 5), q(0, 4, 5)]; s.poly([v[0], v[1], v[5], v[4]], "gold", { o: 0.8, st: "ink" }).in(0.2); s.poly([v[1], v[2], v[6], v[5]], "orange", { o: 0.8, st: "ink" }).in(0.2); s.poly([v[4], v[5], v[6], v[7]], "#fffdf7", { o: 1, st: "ink" }).in(0.2); s.t(700, 815, "3", 76).in("a-2"); s.t(1010, 735, "4", 76).in("a-1"); s.t(510, 540, "5", 76).in("a"); s.prop(v[0][0] - 60, v[0][1] - 10, "ant", 1.5).in("a+0.5"); s.dot(...v[6], 22, "red", { st: "ink" }).in("b"); s.t(1450, 440, "way = ?", 116, { c: "r" }).in("c"); s.t(1450, 600, "along the edges: 12", 72, { c: "q" }).in("c+2"); } },
+{ k: "idea", n: 4, name: "Make it flat", draw: (s) => { const u = 92, x0 = 230, y0 = 800, k = (t) => { const a = s.at("a") - 1.6, d = s.at("d") - 1; const e = (z) => z * z * (3 - 2 * z), up = e(Math.min(1, Math.max(0, (t - a) / 1.8))), dn = e(Math.min(1, Math.max(0, (t - d) / 1.8))); return up - dn; }; const w = (t) => { const z = k(t); return { dx: (62 + (4 * u / 4 - 62) * z) / 1, dy: 40 * (1 - z) }; }; const P = (t, a, h) => a <= 3 ? [x0 + a * u, y0 - h * u] : [x0 + 3 * u + (a - 3) * w(t).dx, y0 - h * u - (a - 3) * w(t).dy]; const F = s.poly([[0, 0], [1, 0], [1, 1], [0, 1]], "gold", { o: 0.8, st: "ink" }).in(0.2), R = s.poly([[0, 0], [1, 0], [1, 1], [0, 1]], "orange", { o: 0.75, st: "ink" }).in(0.2), l = s.ln([[0, 0], [1, 1]], "red", 11).in("b-1", "fade"); s.each((t) => { F.pts([P(t, 0, 0), P(t, 3, 0), P(t, 3, 5), P(t, 0, 5)]); R.pts([P(t, 3, 0), P(t, 7, 0), P(t, 7, 5), P(t, 3, 5)]); l.d(`M${P(t, 0, 0).join(" ")}L${P(t, 3, 15 / 7).join(" ")}L${P(t, 7, 5).join(" ")}`); }); s.t(370, 855, "3", 72).in(0.4); s.t(690, 855, "4", 72).in(0.4); s.t(180, 570, "5", 72).in(0.4); s.dot(x0, y0, 20, "blue", { st: "ink" }).in(0.3); s.t(1440, 330, "7² + 5² = 74", 100).in("c-2"); s.t(1440, 480, "way = √74 ≈ {r:8.60}", 92).in("c"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { const f = (x, y, w, h1, h2, vert, c1, c2, str, m, col) => { const u = 50; if (vert) { s.box(x, y - h1 * u / 2, w * u, h1 * u, c1, { r: 0, o: 0.8, st: "ink" }).in(m); s.box(x, y - h1 * u - h2 * u / 2, w * u, h2 * u, c2, { r: 0, o: 0.8, st: "ink" }).in(m); s.ln([[x - w * u / 2, y], [x + w * u / 2, y - (h1 + h2) * u]], "red", 9).in(m + "+0.6", "draw"); } else { s.box(x - h2 * u / 2, y - w * u / 2, h1 * u, w * u, c1, { r: 0, o: 0.8, st: "ink" }).in(m); s.box(x + h1 * u / 2, y - w * u / 2, h2 * u, w * u, c2, { r: 0, o: 0.8, st: "ink" }).in(m); s.ln([[x - (h1 + h2) * u / 2, y], [x + (h1 + h2) * u / 2, y - w * u]], "red", 9).in(m + "+0.6", "draw"); } s.t(x, y + 62, str, 70, { c: col }).in(m + "+1"); }; f(360, 640, 5, 3, 4, false, "gold", "orange", "7² + 5² = 74", "1", "r"); f(960, 640, 3, 5, 4, true, "gold", "#fffdf7", "3² + 9² = 90", "a", "k"); f(1500, 640, 4, 5, 3, true, "orange", "#fffdf7", "4² + 8² = 80", "3", "k"); s.box(360, 702, 420, 100, "none", { st: "red", r: 20 }).in("d-1"); s.t(960, 830, "(a + b)² + c² = a² + b² + c² + 2ab   →   add the two smallest", 66, { c: "e", w: 1700 }).in("e-3"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.prop(330, 540, "can", 1.1).in(0.2); s.arr(520, 520, 680, 520, "ink", 10).in("b-1.5"); const u = 34, x = 760, y = 720; s.box(x + 12 * u, y - 5 * u, 24 * u, 10 * u, "gold", { r: 0, o: 0.8, st: "ink" }).in("b-0.8"); s.ln([[x + 12 * u, y - 10 * u], [x + 12 * u, y]], "#8a7f6a", 5, { dash: "14 10" }).in("b"); s.ln([[x, y], [x + 12 * u, y - 10 * u]], "red", 11).in("b+1", "draw"); s.t(x + 6 * u, y + 50, "12", 70).in("b"); s.t(x - 50, y - 5 * u, "10", 70).in("b"); s.t(1180, 260, "√(12² + 10²) = √244 ≈ {r:15.6}", 84).in("c-1"); s.t(1180, 860, "broken way  →  straight", 80, { c: "e" }).in("d-1"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 300, "through the air:  √(9 + 16 + 25) = √50 ≈ 7.1", 80).in(1); s.t(960, 460, "on the surface:  √74 ≈ 8.6", 80, { c: "r" }).in("a"); s.t(960, 700, "74,  80,  90   →   compare all three", 92, { c: "e" }).in("b-2"); } },
+{ k: "turn", n: 6, name: "", turn: [["A cube has the side 1. How long is the ant's shortest way to the opposite corner?","A cube has the side one. How long is the shortest way for the ant, to the opposite corner?","√(2² + 1²) = √5"],["A box is 1 × 2 × 6. Find the shortest way on the surface between opposite corners.","A box is one times two times six. Find the shortest way on the surface, between opposite corners.","(1 + 2)² + 6² = 45: 3√5 ≈ 6.7"],["A vine goes round a trunk 4 times on its way up. The trunk is 3 m around and 5 m high. How long is the vine?","A vine goes around a trunk four times on its way up. The trunk is three metres around and five metres high. How long is the vine?","flat: 12 and 5, so 13 m"]], size: 48, next: "Trig identities" }
+]);
+</script>
+</body>
+</html>

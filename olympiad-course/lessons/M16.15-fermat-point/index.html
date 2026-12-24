@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M16.15 Fermat point</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M16.15"; window.MARKS = {"0":{"a":"s0l1:town#1","b":"s0l2:possible#1","c":"s0l3:new#1"},"1":{"a":"s1l1:prime#2","b":"s1l2:prime#4","c":"s1l3:c#1","d":"s1l4:straight#1","e":"s1l5:on#1"},"2":{"a":"s2l1:twenty#1","b":"s2l2:twenty#2","c":"s2l3:too#1","d":"s2l4:in#1"},"3":{"a":"s3l1:degrees#1","b":"s3l2:three#1","c":"s3l3:three#3","d":"s3l4:computer#1"},"4":{"a":"s4l1:itself#1","b":"s4l2:circle#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="274.618" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="273.22" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M16.15", title: "The Fermat point" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "turn by 60°: one path", hintY: 0, draw: (s) => { const A = [560, 230], B = [370, 730], C = [1080, 720], F = [612, 545], P = (t) => { const k = t < s.at("2+2") ? 1 : 1; return [F[0] + 60 + 130 * Math.cos((t - 1) * 0.7) * k, F[1] + 110 * Math.sin((t - 1) * 0.95) * k]; }; const l = s.ln([A, B], "red", 10).in(0.8, "fade"); s.each((t) => { const p = P(t); l.d([A, B, C].map((q) => `M${p.join(" ")}L${q.join(" ")}`).join("")); }); [A, B, C].forEach((p, i) => s.prop(p[0], p[1] - 10, "house", 0.7).in(0.2 + i * 0.2)); s.g(0, 0, (q) => q.dot(0, 0, 20, "red", { st: "ink" })).in(0.8).fn((v, t) => { [v.x, v.y] = P(t); }); s.num(1500, 440, (t) => ([A, B, C].reduce((q, x) => q + s.dist(x, P(t)), 0) / 100).toFixed(2) + " km", 104, { c: "r" }).in("2"); s.t(1500, 590, "smallest = ?", 88).in("b"); } },
+{ k: "idea", n: 5, name: "Three roads in one path", draw: (s) => { const rot = (p, o, d) => { const a = d * Math.PI / 180, x = p[0] - o[0], y = p[1] - o[1]; return [o[0] + x * Math.cos(a) + y * Math.sin(a), o[1] - x * Math.sin(a) + y * Math.cos(a)]; }; const A = [540, 260], B = [420, 700], C = [970, 720], A1 = rot(A, B, 60); const al = (() => { const X = s.cc(A, B, A1), r = s.dist(X, A), d = [C[0] - A1[0], C[1] - A1[1]], n = Math.hypot(...d), u = [d[0] / n, d[1] / n], w = [A1[0] - X[0], A1[1] - X[1]], k = -2 * (w[0] * u[0] + w[1] * u[1]); return [A1[0] + k * u[0], A1[1] + k * u[1]]; })(); const P0 = [670, 470], P = (t) => s.along(P0, al, Math.min(1, Math.max(0, (t - s.at("d") + 0.8) / 1.6))); s.tri([A, B, C], "gold").in(0.2); const eq = s.poly([B, P0, P0], "blue", { o: 0.3 }).in("b-2"); s.poly([A, B, A1], "purple", { o: 0.12 }).in("a"); const m = s.poly([A, B, P0], "purple", { o: 0.3, st: "purple", sw: 6 }).in("a-2"); const roads = s.ln([A, B], "red", 9).in(0.4, "fade"), path = s.ln([A, B], "red", 13).in("c-1.5", "fade"); s.each((t) => { const p = P(t), e = Math.min(1, Math.max(0, (t - s.at("a") + 1.2) / 1.4)), q = rot(p, B, 60); m.pts([rot(A, B, 60 * e), B, rot(p, B, 60 * e)]); eq.pts([B, p, q]); roads.d([A, B, C].map((z) => `M${p.join(" ")}L${z.join(" ")}`).join("")); path.d(`M${A1.join(" ")}L${q.join(" ")}L${p.join(" ")}L${C.join(" ")}`); }); s.pt(A, "A", 60, 0.2); s.pt(B, "B", 250, 0.2); s.pt(C, "C", 320, 0.2); s.pt(A1, "A′", 100, "a", "purple"); [["P", 0, 40, 40], ["P′", 1, -40, 44]].forEach(([w, k, dx, dy]) => s.g(0, 0, (n) => { n.dot(0, 0, 16, k ? "purple" : "ink"); n.t(dx, dy, w, 60, { c: k ? "p" : "k" }); }).in(k ? "a" : 0.4).fn((v, t) => { [v.x, v.y] = k ? rot(P(t), B, 60) : P(t); })); s.steps(1100, 300, [["b-3", "PA = P′A′"], ["b", "PB = PP′"], ["c", "sum = A′ → P′ → P → C"], ["d", "{r:straight = shortest}"]], { size: 78, gap: 140, w: 800 }); } },
+{ k: "solve", n: 4, name: "", draw: (s) => { const rot = (p, o, d) => { const a = d * Math.PI / 180, x = p[0] - o[0], y = p[1] - o[1]; return [o[0] + x * Math.cos(a) + y * Math.sin(a), o[1] - x * Math.sin(a) + y * Math.cos(a)]; }; const A = [540, 330], B = [400, 700], C = [930, 720], D = rot(A, B, 60), E = rot(C, A, 60), P = s.meet(D, C, B, E); s.poly([A, B, D], "blue", { o: 0.25, st: "blue", sw: 6 }).in("4+1"); s.poly([A, C, E], "green", { o: 0.25, st: "green", sw: 6 }).in("4+1.8"); s.tri([A, B, C], "gold").in(0.2); [A, B, C].forEach((q) => s.ln([P, q], "red", 11).in(0.6, "draw")); s.angp(B, P, C, 60, "purple").in("a"); s.angp(A, P, B, 60, "blue").in("b"); s.angp(C, P, A, 60, "green").in("c"); s.ln([D, C], "purple", 6, { dash: "14 12" }).in("d-2", "draw"); s.ln([E, B], "purple", 6, { dash: "14 12" }).in("d-1", "draw"); s.pt(A, "A", 90, 0.2); s.pt(B, "B", 230, 0.2); s.pt(C, "C", 330, 0.2); s.dot(...P, 18, "ink").in(0.6); s.t(1450, 380, "120°, 120°, 120°", 100, { c: "r" }).in("c"); s.t(1450, 560, "the Fermat point", 88, { c: "p" }).in("c+2"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const q = (x, y, z) => [[x - z, y - z], [x + z, y - z], [x + z, y + z], [x - z, y + z]]; const p = q(480, 480, 220), r = q(1300, 480, 220), h = 220 / Math.sqrt(3); [p, r].forEach((l, i) => l.forEach((c) => s.dot(...c, 22, "blue", { st: "ink" }).in(i ? "3" : "2"))); s.ln([p[0], p[2]], "red", 10).in("2+2", "draw"); s.ln([p[1], p[3]], "red", 10).in("2+2.6", "draw"); s.t(480, 800, "2√2 ≈ 2.83", 92, { c: "r" }).in("b-1"); const J = [1300 - 220 + h, 480], K = [1300 + 220 - h, 480]; [[J, r[0]], [J, r[3]], [J, K], [K, r[1]], [K, r[2]]].forEach(([a, b], i) => s.ln([a, b], "green", 11).in("3+" + (1 + i * 0.4).toFixed(1), "draw")); [J, K].forEach((c) => s.dot(...c, 16, "gold", { st: "ink" }).in("3+3")); s.t(1300, 800, "1 + √3 ≈ {e:2.73}", 92).in("c-1"); s.t(890, 165, "soap film: 120°", 80, { c: "p" }).in("a"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { const A = [560, 380], B = [200, 600], C = [980, 600]; s.tri([A, B, C], "gold", "").in(0.2); s.angp(B, A, C, 60, "purple", "≥ 120°", 56, 2.1).in(1); s.ln([A, B], "red", 12).in("a-1", "draw"); s.ln([A, C], "red", 12).in("a-1", "draw"); s.dot(...A, 24, "red", { st: "ink" }).in("a"); s.t(560, 260, "P = A", 88, { c: "r" }).in("a"); s.t(1450, 400, "shortest sum:\n{r:Fermat point}", 80).in("2+2"); s.t(1450, 640, "equal distance:\n{b:circumcentre}", 80).in("b"); } },
+{ k: "turn", n: 6, name: "", turn: [["An equal-sided triangle has the side 6. How long is the shortest road net?","A triangle with equal sides has the side six. How long is the shortest road net?","3 · 2√3 = 6√3 ≈ 10.4"],["A triangle has AB = 3, BC = 4 and a right angle at B. Find the smallest value of PA + PB + PC.","A triangle has A B three, B C four, and a right angle at B. Find the smallest value of P A plus P B plus P C.","A'C with angle 90° + 60° = 150°: √(9 + 16 + 12√3) ≈ 6.77"],["Four points are the corners of a convex quadrilateral. Which point has the smallest sum of the four distances?","Four points are the corners of a quadrilateral without a dent. Which point has the smallest sum of the four distances? Prove it.","The crossing point of the diagonals: PA + PC ≥ AC and PB + PD ≥ BD"]], size: 44, next: "A clean solution" }
+]);
+</script>
+</body>
+</html>

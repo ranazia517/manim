@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M15.1 Summation notation</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M15.1"; window.MARKS = {"0":{"a":"s0l1:nine#1","b":"s0l2:layers#1","c":"s0l3:thousand#1"},"1":{"a":"s1l1:sigma#1","b":"s1l2:time#1","c":"s1l3:fourteen#1","d":"s1l4:front#1"},"2":{"a":"s2l1:square#1","b":"s2l2:right#1","c":"s2l3:nine#3","d":"s2l4:one#5","e":"s2l5:eighty-five#1"},"3":{"a":"s3l1:hundred#1","b":"s3l2:squares#1","c":"s3l3:sum#2","d":"s3l4:cubed#1"},"4":{"a":"s4l1:thirty-six#1","b":"s4l2:more#1","c":"s4l2:two#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="294.028" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M15.1", title: "Sums of squares" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "one 1, two 2s, three 3s, ...", hintY: 0, draw: (s) => { for (let k = 1; k <= 6; k++) { const y = 230 + k * 78; for (let i = 0; i < k; i++) s.dot(620 + (i - (k - 1) / 2) * 84, y, 41, "#f0932b", { st: "ink" }).in(0.6 + k * 0.7); s.t(1180, y, `${k}² = ${k * k}`, 70, { c: "b" }).in(1 + k * 0.7); } s.t(1530, 480, "10 layers:\nhow many?", 92, { c: "r" }).in("b"); } },
+{ k: "idea", n: 4, name: "A sign for long sums", draw: (s) => { s.t(560, 470, "Σ", 330, { c: "b" }).in("a-1"); s.t(560, 690, "k = 1", 84, { c: "r" }).in("2"); s.t(560, 250, "n", 92, { c: "r" }).in("2+2"); s.t(800, 480, "k²", 170).in("b-1"); s.t(1400, 300, "n = 3:  1² + 2² + 3² = 14", 72).in("3+1"); s.t(1400, 520, "Σ (a{s:k} + b{s:k}) = Σ a{s:k} + Σ b{s:k}", 72, { c: "e" }).in("4+1"); s.t(1400, 660, "Σ 5 · k² = 5 · Σ k²", 72, { c: "e" }).in("d-1"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { const n = 4, tri = (X, Y, f, col, m, sm) => { for (let r = 0; r < n; r++) for (let c = 0; c <= r; c++) { const x = X + (c - r / 2) * 96, y = Y + r * 84; s.dot(x, y, 39, col, { st: "ink" }).in(m); s.t(x, y, String(f(r, c)), 50, { c: col === "gold" ? "k" : "w" }).in(m); } }; tri(300, 270, (r) => r + 1, "blue", "a-2"); tri(780, 270, (r, c) => n - c, "red", "b-1"); tri(1260, 270, (r, c) => n - r + c, "green", "b"); s.t(540, 400, "+", 90).in("b-1"); s.t(1020, 400, "+", 90).in("b"); s.t(1460, 400, "=", 90).in("c-2"); tri(1690, 270, () => 2 * n + 1, "gold", "c"); s.t(960, 660, "each place: 2n + 1        places: {f:n(n + 1)|2}", 82).in("5"); s.t(960, 830, "1² + 2² + ... + n² = {r:{f:n(n + 1)(2n + 1)|6}}", 96).in("5+6"); s.t(1680, 830, "385", 100, { c: "e" }).in("e-1"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const u = 56, X = 180, Y = 800, S = [0, 1, 3, 6, 10], C = ["blue", "red", "green", "gold"]; for (let k = 4; k >= 1; k--) s.poly([[X, Y], [X + S[k] * u, Y], [X + S[k] * u, Y - S[k] * u], [X, Y - S[k] * u]], C[k - 1], { o: 1, st: "ink" }).in(k === 4 ? "4+2" : k * 0.9); [1, 2, 3, 4].forEach((k) => s.t(X + (S[k - 1] + k / 2) * u, Y - (S[k - 1] + k / 2) * u, `${k}³`, k === 1 ? 44 : 76, { c: k === 4 ? "k" : "w" }).in(k === 4 ? "4+2.4" : k * 0.9 + 0.3)); s.t(1330, 300, "1,  9,  36,  100", 96, { c: "b" }).in("a-2"); s.t(1330, 440, "1²,  3²,  6²,  10²", 96, { c: "r" }).in("b+1"); s.t(1330, 660, "1³ + 2³ + ... + n³\n= (1 + 2 + ... + n)²", 88, { c: "e" }).in("c-2"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(840, 290, "1² + 2² + 3² = (1 + 2 + 3)² ?", 100, { c: "r" }).in(1); s.no(1620, 290, 1.4).in("a"); s.t(960, 500, "k = 1 ... n:  n terms      k = 0 ... n:  n + 1 terms", 78).in("b-3"); s.t(960, 700, "test n = 1:  {f:1 · 2 · 3|6} = 1 ✓     n = 2:  {f:2 · 3 · 5|6} = 5 ✓", 78, { c: "e" }).in("c-2"); } },
+{ k: "turn", n: 6, name: "", turn: [["Find 1² + 2² + ... + 20².","Find one squared plus two squared, and so on, up to twenty squared.","20 · 21 · 41 / 6 = 2870"],["Find the sum of the first 50 odd numbers with Σ (2k − 1).","Find the sum of the first fifty odd numbers. The number at place k is two k minus one.","2 · 50 · 51/2 − 50 = 2500 = 50²"],["Find 1·2 + 2·3 + 3·4 + ... + 10·11.","Find one times two, plus two times three, plus three times four, and so on, up to ten times eleven.","Σ(k² + k) = 385 + 55 = 440"]], size: 60, next: "Telescoping" }
+]);
+</script>
+</body>
+</html>

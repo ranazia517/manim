@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M16.11 Euler line and nine-point circle</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M16.11"; window.MARKS = {"0":{"a":"s0l1:altitudes#1","b":"s0l2:straight#1","c":"s0l3:o#1"},"1":{"a":"s1l1:long#1","b":"s1l2:one#4","c":"s1l3:that#1","d":"s1l4:o#2","e":"s1l4:o#4"},"2":{"a":"s2l1:h#1","b":"s2l2:circle#1","c":"s2l3:more#1","d":"s2l4:too#1","e":"s2l5:euler#1"},"3":{"a":"s3l1:r#1","b":"s3l2:c#2","c":"s3l3:angle#2","d":"s3l4:trick#1"},"4":{"a":"s4l1:euler#1","b":"s4l2:equal#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="282.226" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="280.83" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M16.11", title: "The Euler line" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "the triangle of the midpoints", hintY: 0, draw: (s) => { const B = [360, 750], C = [1060, 750], A = (t) => [480 + 90 * Math.sin((t - 2) * 0.55), 260 + 40 * Math.cos((t - 2) * 0.8)], tri = s.poly([A(0), B, C], "gold", { o: 0.45, st: "ink", sw: 9 }).in(0.2); const l = s.ln([B, C], "red", 9).in("b-2", "fade"); const pts = [["O", "blue", (a) => s.cc(a, B, C)], ["G", "green", (a) => [0, 1].map((i) => (a[i] + B[i] + C[i]) / 3)], ["H", "purple", (a) => s.hc(a, B, C)]]; s.each((t) => { const a = A(t); tri.pts([a, B, C]); const o = pts[0][2](a), h = pts[2][2](a); l.d(`M${s.along(o, h, -0.35).join(" ")}L${s.along(o, h, 1.35).join(" ")}`); }); pts.forEach(([w, c, f], i) => { const m = [1.8, 4, 7][i]; s.g(0, 0, (q) => { q.dot(0, 0, 20, c); q.t(...[[50, 30], [8, -56], [-52, -14]][i], w, 66, { c: { blue: "b", green: "e", purple: "p" }[c] }); }).in(m).fn((v, t) => { [v.x, v.y] = f(A(t)); }); }); s.t(1480, 380, "one line", 100, { c: "r" }).in("b"); s.t(1480, 530, "HG = 2 · GO", 92).in("c"); } },
+{ k: "idea", n: 4, name: "Shrink and turn", draw: (s) => { const A = [380, 200], B = [170, 770], C = [950, 770], G = [0, 1].map((i) => (A[i] + B[i] + C[i]) / 3), H = s.hc(A, B, C), O = s.cc(A, B, C), m = [s.mid(B, C), s.mid(C, A), s.mid(A, B)]; s.tri([A, B, C], "gold", "ABC").in(0.2); const sm = s.poly([A, B, C], "blue", { o: 0.4, st: "blue", sw: 8 }).in("a-0.5"); s.each((t) => { const a = s.at("2+2"), b = s.at("b"), k = t < a ? -0.5 : t < b ? 1 - 1.5 * Math.min(1, (t - a) / Math.max(1, b - a - 0.5)) : -0.5; sm.pts([A, B, C].map((p) => [G[0] + k * (p[0] - G[0]), G[1] + k * (p[1] - G[1])])); }); [[m[0], B, C], [m[1], C, A], [m[2], A, B]].forEach(([q, p, r], i) => s.ln([q, s.along(q, O, 1.25)], "red", 7).in("c+" + (4 + i * 0.5), "draw")); s.ln([H, O], "red", 10).in("d+2", "draw"); s.pt(G, "G", 45, "2", "green"); s.pt(H, "H", 160, "3", "purple"); s.pt(O, "O", 20, "d", "blue"); s.steps(1080, 300, [["2+3", "move:  × (−½) from G"], ["c-2", "H  →  H of the small one"], ["d-1", "H  →  {b:O}"]], { size: 78, gap: 140, w: 780 }); s.box(1440, 760, 700, 160, "#fffdf7", { st: "red", r: 28, t: "HG = 2 · GO", size: 100, tc: "r" }).in("e-1.5"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { const O = [560, 500], R = 330, A = s.on(O, R, 108), B = s.on(O, R, 212), C = s.on(O, R, 328), H = s.hc(A, B, C); s.ring(...O, R, R, "ink", 7).in(0.2); s.tri([A, B, C], "gold").in(0.2); s.pt(A, "A", 108, 0.2); s.pt(B, "B", 205, 0.2); s.pt(C, "C", 335, 0.2); const N = s.mid(H, O), c = s.ln([O, H], "red", 10).in("a-1", "fade"); s.each((t) => { const k = 1 - 0.5 * Math.min(1, Math.max(0, (t - s.at("a")) / 1.4)), x = H[0] + k * (O[0] - H[0]), y = H[1] + k * (O[1] - H[1]), r = R * k; c.d(`M${x + r} ${y}A${r} ${r} 0 1 0 ${x - r} ${y}A${r} ${r} 0 1 0 ${x + r} ${y}`); }); [A, B, C].forEach((p, i) => { s.ln([p, H], "purple", 6).in("2+" + i * 0.3); s.dot(...s.mid(p, H), 18, "purple", { st: "ink" }).in("b-" + (1 - i * 0.4).toFixed(1)); }); [[A, B, C], [B, C, A], [C, A, B]].forEach(([p, q, r], i) => { const f = s.foot(p, q, r); s.ln([H, f], "purple", 6).in("3+3"); s.dot(...f, 18, "green", { st: "ink" }).in("c-" + (1 - i * 0.4).toFixed(1)); s.dot(...s.mid(q, r), 18, "blue", { st: "ink" }).in("d-" + (1 - i * 0.4).toFixed(1)); }); s.pt(H, "H", 200, 0.6); s.dot(...N, 16, "red").in("e"); s.dot(...O, 14, "ink").in("e-1"); s.t(1420, 300, "{p:3 middles to H}", 84).in("b"); s.t(1420, 420, "{e:3 feet of altitudes}", 84).in("c"); s.t(1420, 540, "{b:3 middles of sides}", 84).in("d"); s.t(1420, 690, "radius {f:R|2}", 84, { c: "r" }).in("5"); s.t(1420, 820, "centre: middle of HO", 72, { c: "r" }).in("e"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const O = [470, 520], R = 300, A = s.on(O, R, 105), B = s.on(O, R, 200), C = s.on(O, R, 320), H = [A[0] + B[0] + C[0] - 2 * O[0], A[1] + B[1] + C[1] - 2 * O[1]]; s.ring(...O, R, R, "ink", 6).in(0.2); s.tri([A, B, C], "gold", "").in(0.2); [A, B, C].forEach((p, i) => s.arr(...O, ...p, "blue", 9).in("a-" + (1.6 - i * 0.5).toFixed(1))); s.pt(O, "O", 290, 0.2); s.pt(A, "A", 105, 0.2); s.pt(B, "B", 200, 0.2); s.pt(C, "C", 320, 0.2); s.arr(...O, ...H, "red", 11).in("b-1"); s.pt(H, "H", 45, "b", "red"); s.steps(940, 270, [["b-6", "G = {f:A + B + C|3}"], ["b", "{r:H = A + B + C}"], ["3+2", "AH · BC = (B + C)(C − B)"], ["c-1", "= C² − B² = R² − R² = 0"], ["d-3", "{p:H = 3G ■}"]], { size: 78, gap: 130, w: 940 }); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { const O = [430, 520], R = 260; s.tri([90, 210, 330].map((d) => s.on(O, R, d)), "gold", "").in(0.2); s.dot(...O, 26, "red", { st: "ink" }).in(1); s.t(430, 760, "O = G = H = I", 84, { c: "r" }).in(1.5); const A = [1120, 200], B = [1050, 660], C = [1690, 660], o = s.cc(A, B, C), h = s.hc(A, B, C); s.tri([A, B, C], "gold", "").in("2"); s.ln([s.along(o, h, -0.3), s.along(o, h, 1.25)], "red", 9).in("2+0.6", "draw"); s.pt(s.ic(A, B, C), "I", 60, "2+2", "blue"); s.t(1370, 760, "I is not on the line", 84, { c: "b" }).in("b-1"); } },
+{ k: "turn", n: 6, name: "", turn: [["O = (0, 0) and G = (2, 1). Where is H?","O is the point zero, zero, and G is the point two, one. Where is H?","H = 3G = (6, 3)"],["A right triangle has the sides 6, 8, 10. Find the radius of its nine-point circle, and the length of OH.","A right-angled triangle has the sides six, eight and ten. Find the radius of its nine-point circle, and the length of O H.","R = 5: radius 2.5. H is the right-angle corner, O the middle of the long side: OH = 5"],["Prove: AH is twice the distance of O from BC.","Prove that A H is twice the distance from O to the side B C.","The move × (−½) from G takes A to the middle M of BC and H to O, so OM = AH/2"]], size: 46, next: "Simson line" }
+]);
+</script>
+</body>
+</html>

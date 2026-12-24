@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M17.11 Counting grid points</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M17.11"; window.MARKS = {"0":{"a":"s0l1:six#1","b":"s0l2:inside#2","c":"s0l3:outside#1"},"1":{"a":"s1l1:high#1","b":"s1l2:fifteen#1","c":"s1l3:half#1","d":"s1l4:one#1"},"2":{"a":"s2l1:half#1","b":"s2l2:between#1","c":"s2l3:between#2","d":"s2l4:five#1","e":"s2l5:eighteen#1"},"3":{"a":"s3l1:shoe#1","b":"s3l2:points#1","c":"s3l2:irrational#1","d":"s3l3:impossible#1"},"4":{"a":"s4l1:once#1","b":"s4l2:useless#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="280.456" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="-0.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M17.11", title: "Counting grid points" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "area + edge dots → inside dots", hintY: 0, draw: (s) => { const u = 92, X = 430, Y = 800, p = (x, y) => [X + x * u, Y - y * u]; for (let i = 0; i <= 8; i++) for (let j = 0; j <= 7; j++) s.dot(...p(i, j), 9, "#8a7f6a").in(0.2); s.poly([p(0, 0), p(7, 1), p(3, 6)], "blue", { o: 0.3, st: "blue" }).in(1.2); [[0, 0, -50, 45], [7, 1, 90, 0], [3, 6, 0, -48]].forEach(([x, y, dx, dy], i) => { s.dot(...p(x, y), 18, "red", { st: "ink" }).in(1.5 + i * 0.6); s.t(p(x, y)[0] + dx, p(x, y)[1] + dy, `(${x}, ${y})`, 56, { c: "r" }).in(1.5 + i * 0.6); }); s.t(1540, 420, "inside = ?", 104, { c: "p" }).in("b"); s.ring(...p(6, 2), 34, 34, "red", 7).in("c-0.5", "draw"); } },
+{ k: "idea", n: 4, name: "Pick's theorem", draw: (s) => { const u = 105, X = 230, Y = 640, p = (x, y) => [X + x * u, Y - y * u]; s.poly([p(0, 0), p(5, 0), p(5, 3), p(0, 3)], "blue", { o: 0.25, st: "blue" }).in(0.4); for (let i = 0; i <= 5; i++) for (let j = 0; j <= 3; j++) { const e = i % 5 === 0 || j % 3 === 0; const c = i % 5 === 0 && j % 3 === 0; const x0 = Math.max(0, i - 0.5), x1 = Math.min(5, i + 0.5), y0 = Math.max(0, j - 0.5), y1 = Math.min(3, j + 0.5); s.poly([p(x0, y0), p(x1, y0), p(x1, y1), p(x0, y1)], c ? "red" : e ? "gold" : "green", { o: 0.4, st: "#fffdf7", sw: 4 }).in(c ? "c+2" : e ? "c" : "3+2"); s.dot(...p(i, j), 15, e ? "gold" : "green", { st: "ink" }).in(e ? "a+5" : "a+2"); } s.t(1370, 300, "I = {e:8},   B = {o:16}", 88).in("a+5"); s.t(1370, 430, "8 + {f:16|2} − 1 = 15", 88).in("b-2"); s.box(1370, 700, 840, 190, "#fffdf7", { st: "red", r: 28, t: "A = I + {f:B|2} − 1", size: 100, tc: "r" }).in("d-1"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { const u = 96, X = 160, Y = 800, p = (x, y) => [X + x * u, Y - y * u]; const ins = (x, y) => { const c = (a, b) => a[0] * b[1] - a[1] * b[0], d = [[0, 0], [7, 1], [3, 6]]; return d.every((q, i) => { const r = d[(i + 1) % 3]; return c([r[0] - q[0], r[1] - q[1]], [x - q[0], y - q[1]]) > 0; }); }; s.poly([p(0, 0), p(7, 1), p(3, 6)], "blue", { o: 0.3, st: "blue" }).in(0.2); let n = 0; for (let j = 0; j <= 6; j++) for (let i = 0; i <= 7; i++) { if (ins(i, j)) { s.dot(...p(i, j), 9, "#8a7f6a").in(0.2); s.dot(...p(i, j), 16, "green", { st: "ink" }).in("e+" + (n++ * 0.08).toFixed(2)); } else s.dot(...p(i, j), 9, "#8a7f6a").in(0.2); } [[0, 0], [7, 1], [3, 6]].forEach((q) => s.dot(...p(...q), 17, "red", { st: "ink" }).in(0.4)); [[1, 2], [2, 4]].forEach((q) => s.dot(...p(...q), 17, "red", { st: "ink" }).in("c")); s.steps(980, 270, [["a-2", "A = {f:7 · 6 − 3 · 1|2} = 19.5"], ["b", "gcd(7, 1) = 1,  gcd(4, 5) = 1"], ["c", "gcd(3, 6) = 3  →  2 between"], ["d", "B = 3 + 2 = {r:5}"], ["5+2", "19.5 = I + 2.5 − 1"]], { size: 72, gap: 120, w: 880 }); s.t(1400, 860, "I = {e:18}", 110).in("e"); } },
+{ k: "more", n: 3, name: "", draw: (s) => { s.table(420, 230, [["x", "y"], ["0", "0"], ["7", "1"], ["3", "6"], ["0", "0"]], { cw: 220, rh: 110, size: 72 }).in(0.6); [[1, 2], [2, 3], [3, 4]].forEach(([a, b], i) => { const y = (k) => 230 + k * 110 + 55; s.ln([[350, y(a) + 14], [490, y(b) - 14]], "green", 7).in("a+" + (i * 0.5), "draw"); s.ln([[490, y(a) + 14], [350, y(b) - 14]], "red", 7).in("a+" + (1.8 + i * 0.5), "draw"); }); s.t(420, 860, "½ · (42 − 3) = 19.5", 72).in("a+5"); s.t(1330, 290, "equal sides on the grid?", 84, { c: "p" }).in("b"); s.t(1330, 450, "area = {f:√3|4} · a²   irrational", 78).in("c-2"); s.t(1330, 610, "Pick: whole or half", 78).in("3+1"); s.t(1330, 770, "→ impossible ■", 100, { c: "r" }).in("d-0.5"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 330, "B = gcd + gcd + gcd = 1 + 1 + 3 = 5", 88).in("a+3"); s.t(960, 600, "corners must be grid points!", 104, { c: "r" }).in("2+1"); } },
+{ k: "turn", n: 6, name: "", turn: [["A polygon on the grid has 10 inner points and 8 points on its edge. Find its area.","A shape on the grid has ten dots inside and eight dots on its edge. Find its area.","10 + 4 − 1 = 13"],["How many grid points lie on the segment from (2, 3) to (50, 39), ends included?","How many grid points lie on the segment from two three, to fifty, thirty-nine, with both ends?","gcd(48, 36) = 12: 13 points"],["A triangle with corners on grid points has no other grid points inside or on its edge. Prove that its area is 1/2.","A triangle with its corners on grid points has no other grid points, inside or on its edge. Prove that its area is one half.","I = 0, B = 3: 0 + 1.5 − 1 = 1/2"]], size: 48, next: "Contests in Pakistan" }
+]);
+</script>
+</body>
+</html>
