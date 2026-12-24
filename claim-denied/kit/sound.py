@@ -76,3 +76,8 @@ class Episode:
         f = lambda x: f"{int(x//3600):02}:{int(x%3600//60):02}:{int(x%60):02},{int(x%1*1000):03}"
         (self.H / "captions.srt").write_text("\n".join(f"{i+1}\n{f(c['at'])} --> {f(c['end'])}\n{c['text']}\n" for i, c in enumerate(self.cues)))
         print(self.TOTAL, {k: round(v, 2) for k, v in self.EV.items()}, {k: (self.at[k], self.end[k]) for k in self.at})
+# ---- more sounds, added by episodes
+def organ(f, d=.24): s = T(d); return sum(np.sin(2 * np.pi * f * k * s + .15 * np.sin(2 * np.pi * 6 * s)) * a for k, a in ((1, 1), (2, .6), (3, .35), (4, .3), (6, .15))) * np.minimum(1, s * 60) * np.minimum(1, (d - s) * 40) * .45
+def crowd(d, g=1.0): s = T(d); x = noise(d); return (lp(x, 12) - lp(x, 60)) * (.7 + .3 * np.sin(2 * np.pi * .7 * s)) * np.minimum(1, s * 3) * np.minimum(1, (d - s) * 3) * 2.2 * g
+def pour(d): s = T(d); x = noise(d); return (x - lp(x, 3)) * .25 * (.7 + .3 * np.sin(2 * np.pi * (9 + 5 * s) * s)) * np.minimum(1, s * 12) * np.minimum(1, (d - s) * 12)
+def slide(d=.6): s = T(d); return lp(noise(d), 4) * np.exp(-s * 4) * np.minimum(1, s * 40) * 1.4

@@ -5,9 +5,9 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 ## Done
 - 001 Exploding whale, 1970. Approved. `2j3iEgafg-U`
 - 002 Bat bombs, 1943. Denied. `f4Ubi7hT1Xk`
+- 003 Ten-cent beer night, 1974. Verdict "See you in July". `eqEArp0PC-g`
 
 ## Next
-- 003 Ten-cent beer night, 1974: the claim is for stolen property, "the bases". Sold straight from the truck. They held another on 18 July (not two weeks later; Wikipedia is wrong there).
 - 004 Vasa, 1628: tell it as an inquest in which everyone blames the next person. People died, so keep the jokes on the design.
 - 005 Emu War, 1932: a farmer claims, the emus are the other party. The birds win.
 - 006 Hoover free flights, 1992: a man with too many vacuum cleaners.

@@ -1,0 +1,3 @@
+- https://sabr.org/gamesproj/game/june-4-1974-10-cent-beer-riot-at-cleveland-stadium-leads-to-forfeit (naked man slid into second, crowd on the field in the ninth at 5-5, 9-0 forfeit to Texas)
+- https://en.wikipedia.org/wiki/Ten_Cent_Beer_Night (10 cents instead of 65, six per purchase, trucks, stolen bases; its June 18 date for the second night is wrong, its own source is dated 19 July 1974 and headed "Sanity reigns at Beer Night II")
+- https://mlb.com/news/anthony-castrovince-forty-years-ago-10-cent-beer-makes-memories-c78045480 (stolen bases, second night on 18 July)
