@@ -32,9 +32,11 @@ globalThis.lesson = (o) => {
       });
       const line = { id, text: out.join(" "), pause: last && z.try ? z.wait + 0.4 : pause(l, last ? 1.2 : 0.7) };
       if (o.say) for (const [a, b] of Object.entries(o.say)) if (line.text.includes(a)) line.say = (line.say || line.text).replaceAll(a, b);
-      if (!j) line.chapter = { puzzle: "The puzzle", idea: z.name || "The idea", solve: "The solution", trap: "The trap", more: "One more problem", turn: "Your turn" }[z.k];
+      if (!j) line.chapter = z.tag || { puzzle: "The puzzle", idea: z.name || "The idea", solve: "The solution", trap: "The trap", more: "One more problem", turn: "Your turn" }[z.k];
       lines.push(line);
     });
+    z.clocks = say.map((l, j) => [j + 1, Array.isArray(l) && l[2] === "clock" ? Math.floor(l[1]) : 0]).filter(([, n]) => n);
+    for (const [j, w] of z.clocks) for (let q = 1; q < w; q++) sounds.push([`s${i}l${j}.end+${q}`, "click", 0.25]);
     if (z.try) for (let q = 1; q < z.wait; q++) sounds.push([`s${i}l${say.length}.end+${q}`, "click", 0.25]);
     z.n = say.length;
   });
@@ -45,7 +47,7 @@ globalThis.lesson = (o) => {
   writeFileSync(join(dir, "script.json"), JSON.stringify(script, null, 1) + "\n");
   for (const f of ["age-course/shared/kids.js", "age-course/shared/props.js", "olympiad-course/shared/olym.js", "course/shared/lesson.js", "course/shared/lesson.css"]) copyFileSync(join(HOME, "..", f), join(dir, "assets", f.split("/").pop()));
   const cues = join(dir, "assets/cues.js"), total = existsSync(cues) ? +/TOTAL = ([\d.]+)/.exec(readFileSync(cues, "utf8"))[1] : 1;
-  const js = scenes.map((z) => `{ k: "${z.k}", n: ${z.n}, name: ${JSON.stringify(z.name || "")}, ${z.tryAt ? `tryAt: "${z.tryAt}", hintAt: "${z.hintAt}", wait: ${z.wait}, hint: ${JSON.stringify(z.hint || "")}, hintY: ${z.hintY || 0}, ` : ""}${z.k === "turn" ? `turn: ${JSON.stringify(z.turn)}, size: ${o.turnSize || 0}, next: ${JSON.stringify(z.next)}` : `draw: ${z.draw}`} }`).join(",\n");
+  const js = scenes.map((z) => `{ k: "${z.k}", n: ${z.n}, name: ${JSON.stringify(z.name || "")}, ${z.tag ? `tag: ${JSON.stringify(z.tag)}, ` : ""}${z.clocks.length ? `clocks: ${JSON.stringify(z.clocks)}, ` : ""}${z.tryAt ? `tryAt: "${z.tryAt}", hintAt: "${z.hintAt}", wait: ${z.wait}, hint: ${JSON.stringify(z.hint || "")}, hintY: ${z.hintY || 0}, ` : ""}${z.k === "turn" ? `turn: ${JSON.stringify(z.turn)}, size: ${o.turnSize || 0}, next: ${JSON.stringify(z.next)}` : `draw: ${z.draw}`} }`).join(",\n");
   writeFileSync(join(dir, "index.html"), `<!doctype html>
 <html lang="en" data-resolution="landscape">
 <head>

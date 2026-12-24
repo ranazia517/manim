@@ -209,18 +209,22 @@
         return when(base + (m[2] || "")) + (m[3].match(/[+-][\d.]+/g) || []).reduce((q, v) => q + Number(v), 0);
       };
       const s = builder(R, z.g, z.update);
-      const flag = (kind, a, b) => { const g = G(z.g), [w, c] = TAGS[kind], wd = 92 + w.length * 20; g.dataset.fix = 1; K.shape(`M0 -38H${wd}L${wd - 24} 0L${wd} 38H0Z`, c, g); builder(R, g, z.update).t(wd / 2 - 10, -2, w, 46, { c: "w", w: 500 }); const n = s.node(g, 0, 70, "fade"); if (a !== undefined) n.in(a, "fade", 0.3); if (b !== undefined) n.out(b, 0.3); };
+      const flag = (kind, a, b) => { const g = G(z.g), c = TAGS[kind][1], w = (kind === z.k && z.tag) || TAGS[kind][0], wd = 92 + w.length * 20; g.dataset.fix = 1; K.shape(`M0 -38H${wd}L${wd - 24} 0L${wd} 38H0Z`, c, g); builder(R, g, z.update).t(wd / 2 - 10, -2, w, 46, { c: "w", w: 500 }); const n = s.node(g, 0, 70, "fade"); if (a !== undefined) n.in(a, "fade", 0.3); if (b !== undefined) n.out(b, 0.3); };
       flag(z.k, undefined, z.tryAt); if (z.tryAt) flag("try", z.tryAt);
       const id = s.t(1850, 1040, meta.id, 38, { a: "right", c: "q", w: 300 }); id.o = 0.7; id.e.dataset.fix = 1; 
       R.first = [];
       if (z.k === "turn") turn(s, z, meta); else z.draw(s);
       const first = Math.min(...R.first.filter((n) => n.i || !n.group).map((n) => (n.i ? n.i[0] : 0))); // a page that begins empty shows its name first
-      if (first > z.start + 1.3) s.t(960, 480, z.name || { puzzle: meta.title, idea: "The idea", solve: "Let us solve it", more: "One more problem", trap: "Watch out!" }[z.k], 120, { c: TAGS[z.k][1] }).in(0.2, "fade").out(first - z.start - 0.35);
+      if (first > z.start + 1.3) s.t(960, 480, z.name || z.tag || { puzzle: meta.title, idea: "The idea", solve: "Let us solve it", more: "One more problem", trap: "Watch out!" }[z.k], 120, { c: TAGS[z.k][1] }).in(0.2, "fade").out(first - z.start - 0.35);
+      const clock = (a, wait) => {
+        const g = G(z.g), c = s.node(g, 1750, 160, "pop"), b = a + wait; K.dot(0, 0, 84, "#fffdf7", g, { stroke: C.rule, "stroke-width": 16 });
+        const arc = K.ln("M0 -84A84 84 0 1 1 -0.01 -84", C.gold, 16, g, { pathLength: 1, "stroke-dasharray": "1 2" }), n = builder(R, g, z.update).num(0, 0, (t) => String(Math.max(0, Math.ceil(Math.min(wait, b - t)))), 84);
+        c.draws.push((t) => set(arc, { "stroke-dashoffset": clamp((t - a) / (b - a)) })); return c;
+      };
+      for (const [j, w] of z.clocks || []) { const a = R(`${j}.end`); clock(a, w).in(`${j}.end-0.3`).out(a + w - z.start, 0.25); }
       if (z.tryAt) {
         if (z.hint) { const n = s.g(960, z.hintY || 968, (q) => { q.box(0, 0, Math.min(1660, 120 + z.hint.replace(/\{\w+:|[{}~^]/g, "").length * 24), 92, "#fbf1d3", { st: "gold", r: 46, sw: 5 }); q.t(0, -2, `{g:Hint:} ${z.hint}`, 50); }); n.in(z.hintAt, "up"); }
-        const g = G(z.g), c = s.node(g, 1750, 160, "pop"), a = R(`${z.n}.end`), b = a + z.wait; K.dot(0, 0, 84, "#fffdf7", g, { stroke: C.rule, "stroke-width": 16 });
-        const arc = K.ln("M0 -84A84 84 0 1 1 -0.01 -84", C.gold, 16, g, { pathLength: 1, "stroke-dasharray": "1 2" }), n = builder(R, g, z.update).num(0, 0, (t) => String(Math.max(0, Math.ceil(Math.min(z.wait, b - t)))), 84);
-        c.in(`${z.n}.end-0.4`); c.draws.push((t) => set(arc, { "stroke-dashoffset": clamp((t - a) / (b - a)) }));
+        clock(R(`${z.n}.end`), z.wait).in(`${z.n}.end-0.4`);
       }
     });
   };
