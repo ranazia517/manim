@@ -106,3 +106,6 @@ def horn(f=330, d=.22): s = T(d); return (np.sign(np.sin(2 * np.pi * f * s)) + n
 def vibes(f, d=.5): s = T(d); return (np.sin(2 * np.pi * f * s) + .25 * np.sin(2 * np.pi * f * 4 * s) * np.exp(-s * 14)) * np.exp(-s * 5) * (1 + .3 * np.sin(2 * np.pi * 6 * s)) * np.minimum(1, s * 500)
 def beep(f=880, d=.09): s = T(d); return np.sin(2 * np.pi * f * s) * np.minimum(1, s * 300) * np.minimum(1, (d - s) * 300) * .6
 def synth(f, d=.24): s = T(d); return lp(np.sign(np.sin(2 * np.pi * f * s)) + np.sign(np.sin(2 * np.pi * f * 1.006 * s)), 14) * np.exp(-s * 9) * np.minimum(1, s * 400) * .55
+def splat(): s = T(.2); return lp(noise(.2), 8) * np.exp(-s * 26) * 2 + np.sin(2 * np.pi * np.cumsum(260 - 700 * s) / SR) * np.exp(-s * 30) * .8
+def gulp(): s = T(.24); return np.sin(2 * np.pi * np.cumsum(170 + 260 * np.sin(np.pi * s / .24)) / SR) * np.sin(np.pi * s / .24) * .8
+def tuba(f, d=.28): s = T(d); return sum(np.sin(2 * np.pi * f * k * s) / k ** 1.4 for k in range(1, 6)) * np.minimum(1, s * 60) * np.exp(-s * 6) * .8
