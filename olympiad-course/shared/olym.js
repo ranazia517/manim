@@ -114,6 +114,8 @@
       return n;
     };
     // Geometry with points [x, y]: the middle, a point k of the way, the foot of a height, the meeting point of two lines, a point on a circle.
+    // A spring between two moving ends: f(t) gives [x1, y1, x2, y2].
+    s.spring = (f, when = 0.2, c = "q", { n = 9, amp = 28, w = 7 } = {}) => { const l = s.ln([[0, 0], [1, 1]], c, w).in(when, "fade"); s.each((t) => { const [x1, y1, x2, y2] = f(t), L = Math.hypot(x2 - x1, y2 - y1) || 1, u = [(x2 - x1) / L, (y2 - y1) / L], e = Math.min(26, L / 6), P = [[x1, y1], [x1 + u[0] * e, y1 + u[1] * e]]; for (let i = 0; i < 2 * n; i++) { const k = e + ((L - 2 * e) * (i + 0.5)) / (2 * n), z = i % 2 ? amp : -amp; P.push([x1 + u[0] * k - u[1] * z, y1 + u[1] * k + u[0] * z]); } P.push([x2 - u[0] * e, y2 - u[1] * e], [x2, y2]); l.d("M" + P.map((q) => q.map((v) => v.toFixed(1)).join(" ")).join("L")); }); return l; };
     s.mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
     s.along = (p, q, k) => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k];
     s.foot = (p, a, b) => { const d = [b[0] - a[0], b[1] - a[1]]; return s.along(a, b, ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2)); };

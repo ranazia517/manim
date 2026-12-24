@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P13.1 Simple harmonic motion</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P13.1"; window.MARKS = {"0":{"a":"s0l1:metre#1","b":"s0l2:fro#1","c":"s0l3:longer#1"},"1":{"a":"s1l1:change#1","b":"s1l2:squared#3","c":"s1l3:floor#1","d":"s1l4:shadow#2"},"2":{"a":"s2l1:second#1","b":"s2l2:seconds#1","c":"s2l3:all#1","d":"s2l4:together#1"},"3":{"a":"s3l1:k#1","b":"s3l2:g#2","c":"s3l3:second#1","d":"s3l4:rhythm#1"},"4":{"a":"s4l1:zero#1","b":"s4l2:moment#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="250.824" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="249.42" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P13.1", title: "Simple harmonic motion" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "energy gives the speed at each place", hintY: 0, draw: (s) => { const Y = 420, w = 4.2; s.ln([[120, 505], [1240, 505]], "sky", 12).in(0.2); s.ln([[120, 300], [120, 505]], "ink", 14).in(0.2); const x = (t) => { const a = s.at("b-1.6"), b = s.at("b"); return t < b ? 170 * Math.min(1, Math.max(0, (t - a) / (b - a))) : 170 * Math.cos(w * (t - b)); }; s.spring((t) => [127, Y, 640 + x(t), Y]); const g = s.box(0, Y, 150, 150, "gold", { st: "ink", t: "0.5 kg", size: 44 }).in(0.2); g.fn((v, t) => { v.x = 715 + x(t); }); s.ln([[715, 540], [715, 590]], "q", 6, { dash: "16 14" }).in("2"); s.arr(715, 625, 885, 625, "blue", 9).in("2+1"); s.t(800, 690, "10 cm", 58, { c: "b" }).in("2+1"); s.t(400, 250, "k = 50 N/m", 60, { c: "q" }).in("a-1"); s.t(1520, 400, "T = ?", 140, { c: "r" }).in("3"); s.t(1520, 590, "20 cm: longer?", 72, { c: "p" }).in("c-1.5"); } },
+{ k: "idea", n: 4, name: "The shadow of a wheel", draw: (s) => { const C = [430, 400], R = 230, w = 1.5, a = (t) => w * (t - s.at("3")); s.ring(C[0], C[1], R, R, "ink", 7).in("3"); s.ln([[C[0] - R - 60, 760], [C[0] + R + 60, 760]], "wood", 10).in("3"); const l = s.ln([[0, 0], [1, 1]], "q", 5, { dash: "16 14" }).in("c-1", "fade"), r = s.ln([[0, 0], [1, 1]], "blue", 7).in("3", "fade"), h = s.ln([[0, 0], [1, 1]], "red", 8).in("4+1", "fade"); s.each((t) => { const X = C[0] + R * Math.cos(a(t)), Y = C[1] - R * Math.sin(a(t)); l.d(`M${X} ${Y}L${X} 760`); r.d(`M${C[0]} ${C[1]}L${X} ${Y}`); h.d(`M${X} ${C[1]}L${X} ${Y}`); }); s.dot(0, 0, 22, "red").in("3").fn((v, t) => { v.x = C[0] + R * Math.cos(a(t)); v.y = C[1] - R * Math.sin(a(t)); }); s.box(0, 740, 60, 40, "gold", { st: "ink" }).in("c-1").fn((v, t) => { v.x = C[0] + R * Math.cos(a(t)); }); s.steps(840, 260, [["a-2", "½ m v^2 + ½ k x^2 = ½ k A^2"], ["b-1.5", "v^2 = {f:k|m} (A^2 − x^2)"], ["4+0.5", "shadow: v = ω √(A^2 − x^2)"], ["d", "{r:ω^2 = {f:k|m}}"]], { size: 74, gap: 155, w: 1000 }); } },
+{ k: "solve", n: 4, name: "", draw: (s) => { s.steps(130, 260, [["1+0.5", "ω = √{f:50|0.5} = 10 rad/s"], ["2+1", "T = {f:2π|10} = {r:0.63 s}"], ["3", "{p:T = 2π √{f:m|k}}"]], { size: 78, gap: 175, w: 800 }); const w = 3.4; [[300, 90, "gold"], [560, 180, "blue"]].forEach(([y, A, c]) => { const x = (t) => A * Math.cos(w * Math.max(0, t - s.at("4"))); s.ln([[960, y + 66], [1840, y + 66]], "sky", 10).in("4-1"); s.spring((t) => [960, y, 1440 + x(t), y], "4-1", "q", { amp: 22 }); s.box(0, y, 116, 116, c, { st: "ink" }).in("4-1").fn((v, t) => { v.x = 1498 + x(t); }); s.ln([[1498, y - 80], [1498, y + 90]], "red", 4, { dash: "16 14" }).in("4-1"); }); s.t(1400, 750, "same T", 88, { c: "e" }).in("d-1"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.ln([[120, 180], [780, 180]], "wood", 18).in(0.2); s.spring(() => [260, 188, 260, 420], 0.3); s.ln([[200, 420], [320, 420]], "ink", 7).in(0.3); const w = 4.4, y = (t) => 630 + 70 * Math.sin(w * Math.max(0, t - s.at("4"))); s.spring((t) => [580, 188, 580, y(t) - 50], 0.5); s.dot(580, 630, 52, "red", { st: "ink" }).in(0.5).fn((v, t) => { v.y = y(t); }); s.ln([[320, 420], [540, 420]], "q", 4, { dash: "16 14" }).in("a+1"); s.arr(430, 425, 430, 578, "blue", 9).in("a+1.5"); s.t(330, 505, "25 cm", 56, { c: "b" }).in("a+1.5"); s.steps(900, 290, [["b-2.5", "k d = m g"], ["b", "{f:m|k} = {f:d|g}"], ["3+1", "T = 2π √{f:d|g}"], ["c-1", "= {r:1.0 s}"]], { size: 84, gap: 155, w: 900 }); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.table(960, 270, [["", "middle", "end"], ["speed", "ω A", "0"], ["force", "0", "k A"]], { cw: 430, rh: 130, size: 72 }); s.t(960, 780, "{x:v = a t}", 96, { c: "r" }).in("2"); } },
+{ k: "turn", n: 6, name: "", turn: [["A mass of 1 kg hangs on a spring with k = 400 N/m. Find the period.","A mass of one kilogram hangs on a spring, with k equal to four hundred newtons per metre. Find the period.","2π/20 = 0.31 s"],["A swing has the size 5 cm and the period 1 s. How fast is it in the middle?","A swing has the size five centimetres and the period one second. How fast is it in the middle?","ωA = 2π × 0.05 = 0.31 m/s"],["At which x do motion and spring hold equal energy?","The size of the swing is A. At which x do the motion and the spring hold the same energy?","x² = A²/2, x = 0.71 A"]], size: 0, next: "Springs together" }
+]);
+</script>
+</body>
+</html>
