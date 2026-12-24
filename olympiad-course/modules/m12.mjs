@@ -304,5 +304,5 @@ lesson({
       draw: (s) => { s.t(900, 280, "n^2 < N < (n + 3)^2", 116, { c: "r" }).in(3); s.no(1600, 280, 1.4).in("a"); s.t(960, 430, "(n + 1)^2 and (n + 2)^2 are inside", 80, { c: "q" }).in("a+1"); s.t(960, 660, "N = border  →  solve it!", 108, { c: "e" }).in("2+3"); s.t(960, 810, "n − 1 = 0  →  n = 1", 96, { c: "b" }).in("b+1.5"); } },
   ],
   turn: [["Prove: for n ≥ 1, n² + n is never a square.", "Prove that for n from one on, n squared plus n is never a square.", "n² < n² + n < n² + 2n + 1 = (n + 1)²"], ["Find all positive n for which n² + 2n + 12 is a square.", "Find all positive n, for which n squared plus two n plus twelve is a square.", "m² − (n + 1)² = 11 = 1 · 11, so m = 6, n + 1 = 5: n = 4"], ["Find all positive whole x for which x⁴ + x³ + x² + x + 1 is a square.", "Find all positive whole x, for which x to the four, plus x cubed, plus x squared, plus x, plus one, is a square.", "Four times it lies between (2x² + x)² and (2x² + x + 2)². The square in the middle gives x² − 2x − 3 = 0: x = 3 and 121 = 11²"]], turnSize: 48,
-  next: ["Pigeonhole again", "Next time, pigeons, a much harder hole, and a new chapter: counting with ideas."],
+  next: ["The pigeonhole principle", "Next time, pigeons, a much harder hole, and a new chapter: counting with ideas."],
 });
