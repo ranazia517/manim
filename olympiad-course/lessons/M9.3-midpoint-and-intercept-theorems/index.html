@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M9.3 Midpoint and intercept theorems</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M9.3"; window.MARKS = {"0":{"a":"s0l1:like#1","b":"s0l2:another#1","c":"s0l3:a#1","d":"s0l3:always#1"},"1":{"a":"s1l1:join#1","b":"s1l2:one#3","c":"s1l3:parallel#1","d":"s1l3:half#1","e":"s1l4:doors#1","f":"s1l5:intercept#1"},"2":{"a":"s2l1:c#1","b":"s2l2:as#1","c":"s2l3:as#1","d":"s2l4:equally#1","e":"s2l5:theorem#1"},"3":{"a":"s3l1:rectangle#1","b":"s3l2:cross#1","c":"s3l3:equally#1","d":"s3l4:one#4"},"4":{"a":"s4l1:quarter#1","b":"s4l2:squared#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="275.482" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="274.08" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M9.3", title: "Midpoint and intercept theorems" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "draw one diagonal", hintY: 0, draw: (s) => { const P0 = [[420, 640], [1050, 800], [1500, 420], [760, 170]], P = (t) => { const k = Math.sin(Math.max(0, t - s.at("c") - 2.5) * 0.9); return [[P0[0][0] - 90 * k, P0[0][1] + 60 * k], P0[1], [P0[2][0] + 130 * k, P0[2][1] - 110 * k], [P0[3][0] - 60 * k, P0[3][1]]]; }; const d = (p) => "M" + p.map((q) => q.map((v) => v.toFixed(1)).join(" ")).join("L") + "Z", M = (p) => p.map((q, i) => s.mid(q, p[(i + 1) % 4])); const o = s.ln(d(P0), "ink", 11).in("1", "draw", 1.5), n = s.ln(d(M(P0)), "red", 10, { fill: "gold" }).in("b", "draw", 1.5); [0, 1, 2, 3].forEach((i) => s.dot(...M(P0)[i], 19, "red").in("2+" + (0.3 + i * 0.4)).fn((v, t) => { [v.x, v.y] = M(P(t))[i]; })); s.each((t) => { const p = P(t); o.d(d(p)); n.d(d(M(p))); }); } },
+{ k: "idea", n: 5, name: "The midpoint line", draw: (s) => { const A = [440, 190], B = [160, 700], C = [860, 700], P = s.mid(A, B), Q = s.mid(A, C); s.tri([B, C, A], "blue").in(0.3); s.poly([A, P, Q], "gold", { sw: 0 }).in("2+1"); s.ln([P, Q], "red", 12).in("a", "draw"); s.tick(A, P, 1).in("1+2"); s.tick(P, B, 1).in("1+2"); s.tick(A, Q, 2).in("1+2.6"); s.tick(Q, C, 2).in("1+2.6"); s.t(510, 770, "8", 84).in("d-1"); s.t((P[0] + Q[0]) / 2, P[1] - 50, "4", 84, { c: "r" }).in("d"); s.t(960, 890, "parallel, and half as long", 88, { c: "p" }).in("e-1.5"); const a = [1450, 190], b = [1130, 700], c = [1780, 700], p = s.along(a, b, 2 / 3), q = s.along(a, c, 2 / 3); s.tri([b, c, a], "green").in("5-0.3"); s.ln([p, q], "red", 12).in("5+1.5", "draw"); s.t(1245, 330, "2", 76).in("5+4"); s.t(1110, 590, "1", 76).in("5+4.6"); s.t(1665, 330, "2", 76).in("f-2"); s.t(1800, 590, "1", 76).in("f-1.4"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { const A = [170, 560], B = [680, 790], C = [1090, 430], D = [450, 170], P = s.mid(A, B), Q = s.mid(B, C), S = s.mid(C, D), T = s.mid(D, A); s.tri([A, B, C, D], "none", "ABCD").in(0.2); s.poly([A, B, C], "blue", { sw: 0, o: 0.25 }).in("2"); s.poly([A, C, D], "green", { sw: 0, o: 0.25 }).in("3"); s.ln([A, C], "purple", 11).in("a", "draw"); s.ln([P, Q], "red", 13).in("2+1", "draw"); s.ln([S, T], "red", 13).in("3+1", "draw"); s.ln([Q, S], "red", 7, { dash: "14 10" }).in("4+4", "fade"); s.ln([T, P], "red", 7, { dash: "14 10" }).in("4+4", "fade"); s.steps(1220, 290, [["b-1.5", "bottom: ∥ AC, {f:1|2} AC"], ["c-1.5", "top: ∥ AC, {f:1|2} AC"], ["d-1", "parallel and equal"], ["4+4.5", "{r:parallelogram}"]], { size: 72, gap: 140, w: 690 }); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const K = [[200, 430], [470, 700], [900, 430], [470, 160]], M = K.map((p, i) => s.mid(p, K[(i + 1) % 4])); s.tri(K, "blue").in("1"); s.ln([K[0], K[2]], "purple", 7, { dash: "14 10" }).in("2+1", "fade"); s.ln([K[1], K[3]], "purple", 7, { dash: "14 10" }).in("2+1", "fade"); s.poly(M, "red", { o: 0.35 }).in("a"); s.angp(K[2], [470, 430], K[3], 40, "purple").in("b"); s.t(520, 800, "diagonals ⊥  →  rectangle", 76, { w: 900 }).in("b+1"); s.t(1430, 210, "diagonals equal  →  rhombus", 72, { w: 940 }).in("c"); const A = [1170, 580], B = [1440, 810], C = [1670, 560], D = [1420, 310], Z = [A, B, C, D]; const N = Z.map((p, i) => s.mid(p, Z[(i + 1) % 4])); s.tri(Z, "gold").in("4-0.3"); s.poly(N, "red", { o: 0.45 }).in("4+1"); s.t(1430, 905, "area = {f:1|2} of the shape", 72, { w: 940, c: "r" }).in("d-1"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { const A = [500, 200], B = [160, 760], C = [860, 760], P = s.mid(A, B), Q = s.mid(A, C), R = s.mid(B, C); s.tri([B, C, A], "none").in(0.3); [[[A, P, Q], "red"], [[P, B, R], "blue"], [[Q, R, C], "green"], [[P, Q, R], "gold"]].forEach(([p, c], i) => s.poly(p, c, { st: "ink" }).in(i ? "a+" + (3 + i * 0.6) : "1+1")); s.t(1420, 330, "length × {f:1|2}", 110, { w: 900 }).in("a+1"); s.t(1420, 540, "area × {r:{f:1|4}}", 110, { w: 900 }).in("a+5"); s.t(1420, 760, "factor k: area × k^2", 92, { c: "p", w: 900 }).in("b-1.5"); } },
+{ k: "turn", n: 6, name: "", turn: [["A triangle has sides 6, 8 and 10. Join the midpoints. What is the perimeter of the small triangle?","A triangle has the sides six, eight and ten. Join the midpoints of its sides. What is the perimeter of the small triangle?","3 + 4 + 5 = 12"],["The diagonals of a quadrilateral are 10 and 14. Find the perimeter of the midpoint figure.","The diagonals of a four-sided shape are ten and fourteen. Find the perimeter of the figure made by the midpoints.","2 × 5 + 2 × 7 = 24"],["In a trapezium the parallel sides are 6 and 10. How long is the line joining the midpoints of the other two sides?","In a trapezium, the parallel sides are six and ten. How long is the line that joins the midpoints of the two other sides?","Draw a diagonal: 3 + 5 = 8"]], size: 44, next: "Area ratios" }
+]);
+</script>
+</body>
+</html>

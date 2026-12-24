@@ -113,6 +113,22 @@
       if (str) { const [X, Y] = q((a0 + a1) / 2, r * far); builder(R, g, update).t(X, Y, str, size, { w: 500, c: "k" }); }
       return n;
     };
+    // Geometry with points [x, y]: the middle, a point k of the way, the foot of a height, the meeting point of two lines, a point on a circle.
+    s.mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    s.along = (p, q, k) => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k];
+    s.foot = (p, a, b) => { const d = [b[0] - a[0], b[1] - a[1]]; return s.along(a, b, ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2)); };
+    s.meet = (a, b, c, d) => { const r = [b[0] - a[0], b[1] - a[1]], q = [d[0] - c[0], d[1] - c[1]]; return s.along(a, b, ((c[0] - a[0]) * q[1] - (c[1] - a[1]) * q[0]) / (r[0] * q[1] - r[1] * q[0])); };
+    s.on = (c, r, deg) => [c[0] + r * Math.cos((deg * Math.PI) / 180), c[1] - r * Math.sin((deg * Math.PI) / 180)];
+    s.dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+    // The angle at q between p and r (the smaller one); a right angle gets its square corner.
+    s.angp = (p, q, r, z = 80, c = "red", str = "", size = 48, far = 1.6) => {
+      const d = (v) => ((Math.atan2(q[1] - v[1], v[0] - q[0]) * 180) / Math.PI + 360) % 360, [u, v] = [d(p), d(r)].sort((a, b) => a - b);
+      return v - u > 180 ? s.ang(q[0], q[1], z, v, u + 360, c, str, size, far) : s.ang(q[0], q[1], z, u, v, c, str, size, far);
+    };
+    // n little strokes across the middle of p to q: equal lengths.
+    s.tick = (p, q, n = 1, c = "red", z = 20) => { const m = s.mid(p, q), l = s.dist(p, q), u = [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; let d = ""; for (let i = 0; i < n; i++) { const k = (i - (n - 1) / 2) * 18, x = m[0] + u[0] * k, y = m[1] + u[1] * k; d += `M${x - u[1] * z} ${y + u[0] * z}L${x + u[1] * z} ${y - u[0] * z}`; } return s.ln(d, c, 8); };
+    // A shape with letters at its corners, "ABC"; o.off: how far out the letters stand.
+    s.tri = (pts, c, names = "", o = {}) => { const g = G(parent), n = node(g, 0, 0, "fade"), q = builder(R, g, update), m = [0, 1].map((i) => pts.reduce((a, p) => a + p[i], 0) / pts.length); if (c === "none") q.ln(pts, "ink", o.sw || 9, { close: true }); else q.poly(pts, c, { st: "ink", o: 0.18, sw: 9, ...o }); [...names].forEach((w, i) => { if (w === " ") return; const l = s.dist(pts[i], m) || 1, f = o.off || 52; q.t(pts[i][0] + ((pts[i][0] - m[0]) / l) * f, pts[i][1] + ((pts[i][1] - m[1]) / l) * f, w, o.size || 72, { w: 200 }); }); return n; };
     // Rows and columns of dots or squares, centred; color: a name or (i, j) => name; they come in one after another over `d` seconds.
     s.grid = (x, y, cols, rows, z = 60, c = "blue", o = {}) => {
       const g = G(parent), n = node(g, x, y, "fill"), e = [], gap = o.gap ?? 6, colour = (f, i, j) => col(typeof f === "function" ? f(i, j) : f), layers = [];

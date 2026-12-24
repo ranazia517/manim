@@ -25,7 +25,7 @@ globalThis.lesson = (o) => {
     if (i) sounds.push([`s${i}l1-0.4`, "whoosh", 0.25]);
     MARKS[i] = {};
     say.forEach((l, j) => {
-      const id = `s${i}l${j + 1}`, count = {}, raw = words(l).trim().split(/\s+/), last = j === say.length - 1, out = raw.map((w) => {
+      const id = `s${i}l${j + 1}`, count = {}, raw = words(l).replace(/([^\s\[\]]+)((?:\[[^\]]*\])+)/g, "$2$1").trim().split(/\s+/), last = j === say.length - 1, out = raw.map((w) => {
         const m = /^((?:\[[^\]]*\])*)(.*)$/.exec(w), c = clean(m[2]); count[c] = (count[c] || 0) + 1;
         for (const [, tag] of m[1].matchAll(/\[([^\]]*)\]/g)) { const [name, sound] = tag.split("!"), ref = `${id}:${c}#${count[c]}`; if (name) { if (MARKS[i][name]) throw new Error(`${o.id} scene ${i}: mark ${name} twice`); MARKS[i][name] = ref; } if (sound) sounds.push([ref, ...sound.split("*").map((v, q) => (q ? +v : v))]); }
         return m[2];
