@@ -102,3 +102,5 @@ def patter(d, n=14):  # tiny feet
     x = np.zeros(int(d * SR))
     for i in range(int(d * n)): w = int((i / n + rng.random() * .03) * SR); y = tick() * .5; x[w:w + len(y)] += y[: max(0, len(x) - w)]
     return x
+def horn(f=330, d=.22): s = T(d); return (np.sign(np.sin(2 * np.pi * f * s)) + np.sign(np.sin(2 * np.pi * f * 1.26 * s))) * .16 * np.minimum(1, s * 90) * np.minimum(1, (d - s) * 60)
+def vibes(f, d=.5): s = T(d); return (np.sin(2 * np.pi * f * s) + .25 * np.sin(2 * np.pi * f * 4 * s) * np.exp(-s * 14)) * np.exp(-s * 5) * (1 + .3 * np.sin(2 * np.pi * 6 * s)) * np.minimum(1, s * 500)

@@ -12,9 +12,10 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 ## Scheduled on YouTube (public at the hour given, UTC)
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
-- 006 Car-melting skyscraper, 2013. Verdict "Sun: innocent". Checked and ready: `006-sun/006-sun.mp4`. Refused for the upload limit at 18:30 UTC on 24 Dec; refused again at 19:30 UTC; next try 20:30 UTC.
+- 006 Car-melting skyscraper, 2013. Verdict "Sun: innocent". Checked and ready: `006-sun/006-sun.mp4`. Refused for the upload limit at 18:30 UTC on 24 Dec; refused again at 19:30 UTC. At 20:30 UTC the call failed twice with "429 Too Many Requests" instead.
 - 007 Hanoi rat bounty, 1902. Verdict "Well played". `007-rats/007-rats.mp4`, after 006.
 - 008 Lake Peigneur, 1980. Verdict "Returned". `008-lake/008-lake.mp4`, after 007.
+- 009 Sweden changes sides of the road, 1967. Verdict "It worked". `009-switch/009-switch.mp4`, after 008.
 
 ## Next
 - 010 Project Habakkuk: a ship made of ice and sawdust.
@@ -23,7 +24,6 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 014 Tacoma Narrows Bridge, 1940: the insurance agent had pocketed the premium.
 - 015 Mars Climate Orbiter, 1999: metric against imperial.
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
-- 017 Sweden changes sides of the road, 1967: the plan that worked. Approved.
 - 018 The Kentucky "meat shower", 1876: cause unknown.
 - 019 Acoustic Kitty, 1960s: the spy cat. Check the taxi story, it is disputed.
 - 020 Australia's cane toads, 1935: hired for pest control, never clocked in.
