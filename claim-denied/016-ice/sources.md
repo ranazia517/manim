@@ -1,0 +1,4 @@
+- https://en.wikipedia.org/wiki/Project_Habakkuk (600 m, hull at least 40 ft thick; test ship on Patricia Lake; Mountbatten's shot grazing Admiral King's trouser leg, with Alan Brooke's diary: the bullet "buzzed round our legs like an angry bee"; metal parts still in the lake)
+- https://www.cabinetmagazine.org/issues/7/floatingisland.php (Churchill's bath, 2,000 ft, 40 ft walls, the ricochet, the test ship melting by the end of the next summer)
+- https://en.wikipedia.org/wiki/Pykrete (Mountbatten's own after-dinner account of the bath)
+- Sources disagree on how long the test ship took to melt (one summer or three) and on whether it was plain ice, so the film only says "slowly". The price is left out: one source.
