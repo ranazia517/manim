@@ -1,0 +1,4 @@
+- https://en.wikipedia.org/wiki/Project_Pigeon (steering by pecking at a screen, one to three birds, more than 10,000 pecks in 45 minutes, grain as the reward, cancelled in October 1944, revived 1948, cancelled 1953)
+- https://www.bfskinner.org/newtestsite/wp-content/uploads/2014/02/Pigeons-in-a-Pelican-pt1.pdf (Skinner's own account, 1960: the majority vote of three pigeons, the third bird "punished for his minority opinion")
+- https://freewords.substack.com/p/project-pigeon-wwiis-pigeon-guided (quotes Skinner's account of the live demonstration: the pigeon behaved perfectly, and seeing it had the opposite effect)
+- Not said in the film: that a pigeon ever flew one. No source we opened says so. The officials' lines are made up.
