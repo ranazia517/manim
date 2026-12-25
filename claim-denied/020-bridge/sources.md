@@ -1,0 +1,3 @@
+- https://en.wikipedia.org/wiki/Millennium_Bridge,_London (opened 10 June 2000, 90,000 people, closed 12 June, reopened February 2002, sway up to about 70 mm, people matching their steps to the sway)
+- https://www.sciencedaily.com/releases/2005/11/051103080801.htm (Cornell on the 2005 Nature paper: "walking like tentative ice skaters", which came first is "a chicken-and-egg problem", 91 dampers)
+- Sources differ on the opening-day crowd (80,000 or 90,000). The film uses the figure on the Wikipedia page, and the description says "about".

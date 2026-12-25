@@ -12,7 +12,7 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 ## Scheduled on YouTube (public at the hour given, UTC)
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
-- 006 Car-melting skyscraper, 2013. Verdict "Sun: innocent". Checked and ready: `006-sun/006-sun.mp4`. Refused for the upload limit at 18:30 UTC on 24 Dec; refused again at 19:30 UTC. At 20:30 UTC the call failed twice with "429 Too Many Requests" instead; upload limit again at 21:30 UTC; 429 twice at 22:30 UTC; 429 three times around 23:30 UTC; 429 twice at 00:30 01:30, 02:30, 03:30, 04:30, 05:30 and 06:30 UTC on 25 Dec (reading still works, only uploads are refused).
+- 006 Car-melting skyscraper, 2013. Verdict "Sun: innocent". Checked and ready: `006-sun/006-sun.mp4`. Refused for the upload limit at 18:30 UTC on 24 Dec; refused again at 19:30 UTC. At 20:30 UTC the call failed twice with "429 Too Many Requests" instead; upload limit again at 21:30 UTC; 429 twice at 22:30 UTC; 429 three times around 23:30 UTC; 429 twice at 00:30 01:30, 02:30, 03:30, 04:30, 05:30, 06:30 and 07:30 UTC on 25 Dec (reading still works, only uploads are refused).
 - 007 Hanoi rat bounty, 1902. Verdict "Well played". `007-rats/007-rats.mp4`, after 006.
 - 008 Lake Peigneur, 1980. Verdict "Returned". `008-lake/008-lake.mp4`, after 007.
 - 009 Sweden changes sides of the road, 1967. Verdict "It worked". `009-switch/009-switch.mp4`, after 008.
@@ -26,9 +26,9 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 017 Denver airport's baggage system, 1994. Verdict "Carry on". `017-bags/017-bags.mp4`, after 016.
 - 018 The license plate that said NULL, 2018. Verdict "Null and void". `018-null/018-null.mp4`, after 017.
 - 019 The pigeon-guided missile, 1944. Verdict "Overqualified". `019-pigeon/019-pigeon.mp4`, after 018.
+- 020 London's Millennium Bridge, 2000. Verdict "Needs support". `020-bridge/020-bridge.mp4`, after 019.
 
 ## Next
-- 013 London's Millennium Bridge, 2000: it wobbles because people walk.
 - 014 Tacoma Narrows Bridge, 1940: the insurance agent had pocketed the premium.
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
 - 019 Acoustic Kitty, 1960s: the spy cat. Check the taxi story, it is disputed.
