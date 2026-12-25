@@ -33,6 +33,7 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 026 The girl sent by parcel post, 1914. Verdict "Special delivery". `2EPF0GHp7HM`, 26 Dec 05:00
 - 027 The loneliest tree, hit by a truck, 1973. Verdict "How?". `NWXbKZRWs6U`, 26 Dec 06:00
 - 028 The two escaped pigs, 1998. Verdict "Free range". `TxMD7EstFak`, 26 Dec 07:00
+- 029 The spaghetti trees on television, 1957. Verdict "Add cheese". `v_ZtxX-FM8I`, 26 Dec 08:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
