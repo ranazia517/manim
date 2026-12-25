@@ -260,7 +260,7 @@
         return when(base + (m[2] || "")) + (m[3].match(/[+-][\d.]+/g) || []).reduce((q, v) => q + Number(v), 0);
       };
       const s = builder(R, z.g, z.update);
-      const flag = (kind, a, b) => { const g = G(z.g), c = TAGS[kind][1], w = (kind === z.k && z.tag) || TAGS[kind][0], wd = 92 + w.length * 20; g.dataset.fix = 1; K.shape(`M0 -38H${wd}L${wd - 24} 0L${wd} 38H0Z`, c, g); builder(R, g, z.update).t(wd / 2 - 10, -2, w, 46, { c: "w", w: 500 }); const n = s.node(g, 0, 70, "fade"); if (a !== undefined) n.in(a, "fade", 0.3); if (b !== undefined) n.out(b, 0.3); };
+      const flag = (kind, a, b) => { const g = G(z.g), c = TAGS[kind][1], w = (kind === z.k && z.tag) || TAGS[kind][0], wd = 92 + w.length * 20 + 10 * Math.max(0, (w.match(/[A-Z]/g) || []).length - 1); g.dataset.fix = 1; K.shape(`M0 -38H${wd}L${wd - 24} 0L${wd} 38H0Z`, c, g); builder(R, g, z.update).t(wd / 2 - 10, -2, w, 46, { c: "w", w: 500 }); const n = s.node(g, 0, 70, "fade"); if (a !== undefined) n.in(a, "fade", 0.3); if (b !== undefined) n.out(b, 0.3); };
       flag(z.k, undefined, z.tryAt); if (z.tryAt) flag("try", z.tryAt);
       const id = s.t(1850, 1040, meta.id, 38, { a: "right", c: "q", w: 300 }); id.o = 0.7; id.e.dataset.fix = 1; 
       R.first = [];
