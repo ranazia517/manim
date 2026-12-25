@@ -12,7 +12,7 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 ## Scheduled on YouTube (public at the hour given, UTC)
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
-- 006 Car-melting skyscraper, 2013. Verdict "Sun: innocent". Checked and ready: `006-sun/006-sun.mp4`. Refused for the upload limit at 18:30 UTC on 24 Dec; refused again at 19:30 UTC. At 20:30 UTC the call failed twice with "429 Too Many Requests" instead; upload limit again at 21:30 UTC; 429 twice at 22:30 UTC; 429 three times around 23:30 UTC; 429 twice at 00:30 01:30, 02:30 and 03:30 UTC on 25 Dec (reading still works, only uploads are refused).
+- 006 Car-melting skyscraper, 2013. Verdict "Sun: innocent". Checked and ready: `006-sun/006-sun.mp4`. Refused for the upload limit at 18:30 UTC on 24 Dec; refused again at 19:30 UTC. At 20:30 UTC the call failed twice with "429 Too Many Requests" instead; upload limit again at 21:30 UTC; 429 twice at 22:30 UTC; 429 three times around 23:30 UTC; 429 twice at 00:30 01:30, 02:30, 03:30 and 04:30 UTC on 25 Dec (reading still works, only uploads are refused).
 - 007 Hanoi rat bounty, 1902. Verdict "Well played". `007-rats/007-rats.mp4`, after 006.
 - 008 Lake Peigneur, 1980. Verdict "Returned". `008-lake/008-lake.mp4`, after 007.
 - 009 Sweden changes sides of the road, 1967. Verdict "It worked". `009-switch/009-switch.mp4`, after 008.
@@ -23,6 +23,7 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 014 The Chicago onion corner, 1955. Verdict "It's the onions". `014-onions/014-onions.mp4`, after 013.
 - 015 Australia's cane toads, 1935. Verdict "You're fired". `015-toads/015-toads.mp4`, after 014.
 - 016 Project Habakkuk, the ice ship, 1943. Verdict "Ice melts". `016-ice/016-ice.mp4`, after 015.
+- 017 Denver airport's baggage system, 1994. Verdict "Carry on". `017-bags/017-bags.mp4`, after 016.
 
 ## Next
 - 013 London's Millennium Bridge, 2000: it wobbles because people walk.
@@ -33,7 +34,6 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 025 Pigeon-guided missile, 1940s.
 - 026 Operation Cat Drop, Borneo: check carefully, partly legend.
 - 028 Sinclair C5, 1985: a launch in the snow.
-- 029 Denver airport's baggage robot, 1995: it eats the luggage.
 - 030 The Kansas City library book or Berkeley Pit geese: find something kinder.
 - 031 Cobra effect in Delhi: probably a legend, use only as "unproven".
 - 032 Null the number plate: a man is sent every unassigned parking ticket.
