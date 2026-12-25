@@ -34,6 +34,7 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 027 The loneliest tree, hit by a truck, 1973. Verdict "How?". `NWXbKZRWs6U`, 26 Dec 06:00
 - 028 The two escaped pigs, 1998. Verdict "Free range". `TxMD7EstFak`, 26 Dec 07:00
 - 029 The spaghetti trees on television, 1957. Verdict "Add cheese". `v_ZtxX-FM8I`, 26 Dec 08:00
+- 030 Inky the octopus escapes, 2016. Verdict "Legged it". `k0sx7MyWe6E`, 26 Dec 09:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
