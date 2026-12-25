@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>6.8 How far does it roll?</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 6;</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="122.68" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="121.28" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const FY = 800, FX = 560, cm = 13; // floor, foot of the ramp and pixels in a centimetre
+const book = (p, c, y) => { const g = G(p); box(-120, y - 52, 240, 52, c, g, 8); box(-108, y - 42, 222, 32, C.cream, g, 3); box(-120, y - 52, 26, 52, c, g, 8); return g; };
+const set1 = (g) => { const bk = [C.red, C.leaf, C.blue].map((c, i) => put(book(g, c, 0), 190, FY - i * 54)), rp = shape("", C.wood, g, { stroke: C.dark, "stroke-width": 7 }), tape = G(g); box(FX, FY + 34, 100 * cm, 56, "#ffe08a", tape, 6, { stroke: C.dark, "stroke-width": 5 }); for (let i = 0; i <= 100; i += 5) ln(`M${FX + i * cm} ${FY + 36}V${FY + (i % 10 ? 50 : 62)}`, C.ink, i % 10 ? 3 : 6, tape); for (let i = 10; i <= 100; i += 10) say(FX + i * cm - (i === 100 ? 24 : 0), FY + 86, i, 30, C.ink, tape); const flags = [40, 65, 85].map((d, i) => { const f = put(P.flag(g, [C.red, C.leaf, C.blue][i]), FX + d * cm, FY, 1); return f; }), rug = box(FX + 60, FY - 10, 1200, 24, "#a65f86", g, 8), car = P.car(g, C.red); return { rp, bk, tape, flags, rug, car }; };
+const A = G(), RA = room(A, "#dbe8ef"); op(RA.window, 0); box(0, 640, 1920, 440, "#d6a56c", A, 0); box(0, 632, 1920, 18, C.cream, A, 0); wash(A, [[1100, 960, 760, 70, "#b17f45", 0.4], [900, 720, 800, 60, "#e6c08c", 0.6]]); const ca = crew(A, { noor: [1500, 640, 1.0], sami: [1760, 640, 1.0] }), q = set1(A), hd = P.word(A, 1150, 170, 150, C.red), think = P.word(A, 1130, 330, 90, C.ink), pp = pip(A);
+const B = G(), RB = room(B, "#f6e3c5", "#7fb7a4"); op(RB.window, 0); P.panel(B, 330, 60, 1260, 830); const th = [P.word(B, 560, 150, 74, C.dark), P.word(B, 1080, 150, 74, C.dark)], rows = [["1 book", 40, C.red], ["2 books", 65, C.leaf], ["3 books", 85, C.blue]].map(([w, v, c], i) => { const y = 310 + i * 190, g = G(B); return { a: P.word(B, 560, y, 86, c), b: box(800, y - 60, 10, 120, c, B, 14), n: P.word(B, 0, 0, 86, c), v, c, y, w }; }), cb = crew(B, { noor: [180, 1040, 1.45], sami: [1740, 1040, 1.45] }), con = P.word(B, 960, 830, 70, C.leaf);
+const st = stars(16);
+film("How far does it roll?", (t) => {
+  const tab = t > at("tab") - 0.2 && t < at("why") - 0.2, s = tab ? 1 : 0; op(A, s ? 0 : 1); op(B, s ? 1 : 0);
+  if (s === 0) { RA.go(); const late = t > at("why") - 0.2, pq = t > at("pip") - 0.2 && t < at("rug") - 0.2, rg = t > at("rug") - 0.2, n = late ? (rg ? 3 : pq ? 1 : 3) : t < at("two") ? 1 : t < at("g3") ? 1 + go("two:two", 0.5) : 2 + go("g3:three", 0.5); const top = FY - 54 * n, x1 = 120, ang = Math.atan2(top - 8 - FY, x1 - FX), L = Math.hypot(FX - x1, FY - top); set(q.rp, { d: `M${x1} ${top - 14}L${FX} ${FY - 10}V${FY}H${FX - 24}L${x1} ${top}Z` }); q.bk.forEach((b, i) => op(b, n > i + 0.02 ? clamp(n - i) : 0));
+    const setK = go("set", 0.5); op(q.tape, late || t > at("set:tape") ? 1 : 0); op(q.rug, rg ? go("rug:rug", 0.5) : 0);
+    const run = (r, d, dur) => { const k = (t - at(r)) / dur; return k <= 0 ? [0, 0] : k < 0.22 ? [(k / 0.22) ** 2, 0] : [1, d * (1 - (1 - clamp((k - 0.22) / 0.78)) ** 2)]; };
+    let u, d; if (late) { [u, d] = rg ? run("rug.end-1.4", 34, 2.4) : pq ? run("pip:push", 96, 2) : run("why:car", 85, 3); } else if (t < at("two")) [u, d] = run("one:go", 40, 2.7); else if (t < at("g3")) [u, d] = run("two:go", 65, 2.8); else [u, d] = run("three:go", 85, 2.9); const back = !late && ((t > at("two") && t < at("two:go")) || (t > at("g3") && t < at("three:go")));
+    const cx = x1 + 100 + (FX - x1 - 100) * u, slope = (FY - top) / (FX - x1), cy = u < 1 ? FY - 8 - (FX - cx) * slope : FY, px = u < 1 ? cx : FX + d * cm; put(q.car, px + (u >= 1 ? 0 : 0), cy + (u >= 1 ? 0 : 0), 0.62, u < 1 ? (Math.atan(slope) * 180) / Math.PI : 0); q.car.go && q.car.go(u * 460 + d * cm);
+    q.flags.forEach((f, i) => op(f, late ? 0 : pop(["m1:forty", "m2:sixty", "m3:eighty"][i]) > 0 ? 1 : 0)); const v = late ? null : t < at("m1") ? null : t < at("two") ? ["40 cm", "m1:forty", C.red] : t < at("m2") ? null : t < at("g3") ? ["65 cm", "m2:sixty", C.leaf] : t < at("m3") ? null : ["85 cm", "m3:eighty", C.blue];
+    v ? hd.show(v[0], pop(v[1]), v[2]) : hd.show(late ? (pq ? "not fair!" : rg ? (t < at("slow") ? "" : "sooner!") : "faster!") : t < at("set") ? "?" : "", late ? (pq ? pop("no:fair") : rg ? pop("slow:sooner") : pop("why:faster")) * (t > at("next") ? 1 - go("next", 0.3) : 1) : t < at("set") ? pop("ask:does") : 0, C.red); think.show("", 0); ca.go({ noor: { y: 700, s: 1.15, x: 1450, mood: during("m3") || during("m2") ? "open" : during("no") ? "hmm" : "smile", look: [-0.7, 0.3] }, sami: { y: 700, s: 1.15, x: 1700, mood: during("guess") ? "hmm" : "smile", look: [-0.7, 0.3] } }); pp.pose({ x: 330, y: 708, s: 1.2, talk: during("pip"), flap: during("pip") }); op(pp, pq && t < at("pip:push") + 99 ? 1 : 0); }
+  else { RB.go(); th[0].show("ramp", go("tab", 0.3)); th[1].show("how far", go("tab", 0.3)); const nb = ["tab:one", "tab:two", "tab:three"], nm = ["tab:forty", "tab:sixty", "tab:eighty"]; rows.forEach((r, i) => { const k = pop(nb[i]), b = go(at("bars:bars") + i * 0.25, 0.8); r.a.show(r.w, k); set(r.b, { width: Math.max(1, r.v * 5.5 * b) }); op(r.b, b > 0 ? 1 : 0); r.n.show(`${r.v} cm`, pop(nm[i]) * (1 - 0.1 * b), r.c, 920 + r.v * 5.5 * b + (b > 0 ? 10 * b : 0), r.y); }); con.show("higher ramp, longer roll", pop("con:higher")); cb.go({ noor: { mood: during("con") ? "open" : "smile" } }); }
+  st.burst(s ? "con:higher" : t > at("why") ? "bye" : "m3:eighty", 1150, 300, 460);
+});
+}
+</script>
+</body>
+</html>

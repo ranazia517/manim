@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>17.8 Orbits and satellites</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 17; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="198.25" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="196.85" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6 }, PI = Math.PI, NG = "#141a30";
+const orbit = (v, n = 900, dt = 0.012) => { let x = 0, y = 1.12, vx = v, vy = 0; const o = [[x, y]]; for (let i = 0; i < n; i++) { const r = Math.hypot(x, y); vx -= (x / r ** 3) * dt; vy -= (y / r ** 3) * dt; x += vx * dt; y += vy * dt; o.push([x, y]); if (Math.hypot(x, y) < 1) break; } return o; };
+const A = P.paper({ grid: false, bg: NG }), R = 330, cx = 600, cyy = 580, eA = P.globe(A, R); put(eA, cx, cyy); shape(`M${cx - 60} ${cyy - R + 8}L${cx} ${cyy - R * 1.1}L${cx + 60} ${cyy - R + 8}Z`, "#8a7a5a", A); const sh = [0.4, 0.6, 0.76, 0.945].map((v) => orbit(v)), tr = sh.map((_, i) => ln("", ["#ffc2b0", "#ffd98a", "#a8d8b0", "#fffdf6"][i], 7, A)), bA = dot(0, 0, 17, C.red, A, { stroke: "#fffdf6", "stroke-width": 4 }), wA = P.lines(A, [[1480, 280, 84, "#fffdf6", "Newton's cannon", "can:cannon"], [1480, 480, 84, "#ffd98a", "it falls, and the", "cur:falls"], [1480, 580, 84, "#ffd98a", "ground curves away", "cur:ground#2"], [1480, 780, 110, "#fffdf6", "an orbit", "cur:orbit"]]);
+const B = P.paper(), wB = P.lines(B, [[960, 170, 110, C.ink, "G M m ÷ r² = m v² ÷ r", "eqn:equals"], [960, 360, 120, C.red, "v = √(G M ÷ r)", "spe:root"], [960, 520, 84, C.ink, "8 km/s,   90 minutes", "spe:eight"], [960, 740, 120, C.blue, "T² = (4 π² ÷ G M) r³", "kep:squared"], [960, 920, 84, C.leaf, "a moon weighs its planet", "use:weigh"]]);
+const D = P.paper({ grid: false, bg: NG }), eD = P.globe(D, 80); const ob = [[105, 1.9, "#ffc2b0"], [255, 0.52, "#a8d8b0"], [420, 0.26, "#ffd98a"]].map(([r, w, c]) => { dot(600, 540, r, "none", D, { stroke: "#46557c", "stroke-width": 4 }); const g = G(D); box(-16, -12, 32, 24, c, g, 4); box(-54, -8, 32, 16, "#7fb4e6", g, 0); box(22, -8, 32, 16, "#7fb4e6", g, 0); g.r = r; g.w = w; return g; }); put(eD, 600, 540); const ds = ln("", "#ffd98a", 5, D, { "stroke-dasharray": "12 12" }), wD = P.lines(D, [[1480, 200, 84, "#ffd98a", "42 000 km: one day", "geo:forty-two"], [1480, 310, 84, "#ffd98a", "it hangs still", "geo:still"], [1480, 520, 84, "#ffc2b0", "low: weather, fields", "low:weather"], [1480, 730, 84, "#a8d8b0", "navigation", "gps:navigation"]]);
+const E = P.paper(), be = P.rects(E, 3), zl = ln("M200 560H1200", C.ink, 7, E), wE = P.lines(E, [[1530, 200, 76, C.ink, "air brakes it:", "fas:slowed"], [1530, 300, 76, C.red, "lower, but faster!", "fas:faster"], [380, 1000, 64, C.leaf, "kinetic", "tot:kinetic"], [720, 1000, 64, C.blue, "potential", "tot:potential"], [1060, 1000, 64, C.red, "total", "tot:total"], [1570, 560, 74, C.red, "below 0: a prisoner", "tot:prisoner"], [1530, 820, 76, C.ink, "they and the station", "trap:they"], [1530, 920, 76, C.ink, "fall together", "trap:together"]]);
+const Y = P.ask(), wY = P.lines(Y, [[960, 370, 100, C.ink, "4 × as far out", "you:four"], [960, 580, 110, C.red, "4³ = 64,   √64 = 8", "yes:root"], [960, 810, 140, C.leaf, "8 × as long", "yes:eight#2"]]), st = stars(18);
+film("Orbits and satellites", (t) => {
+  const s = scenes([[A], [B, "eqn-0.2"], [D, "geo-0.2"], [E, "fas-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const t0 = [at("can:shoots"), at("can:faster"), at("can:further"), at("cur:fast")], Q = ([x, y]) => [cx + x * R, cyy - y * R]; let bp = [0, 1.12]; sh.forEach((o, i) => { const n = Math.floor(Math.max(0, t - t0[i]) * 95), m = i === 3 ? Math.min(n, 640) : Math.min(n, o.length); set(tr[i], { d: m > 1 ? "M" + o.slice(0, m).map((q) => Q(q).map((v) => v.toFixed(1)).join(" ")).join("L") : "" }); if (n > 0) bp = i === 3 ? o[n % 634] : o[Math.min(n, o.length - 1)]; }); const q = Q(bp); set(bA, { cx: q[0], cy: q[1] }); wA.go(); }
+  if (s === 1) wB.go();
+  if (s === 2) { ob.forEach((g, i) => { const a = -t * g.w + i; put(g, 600 + g.r * Math.cos(a), 540 + g.r * Math.sin(a), 1); op(g, go(["low", "gps", "geo"][i], 0.4)); }); eD.setAttribute("transform", `translate(600 540) rotate(${-t * 0.26 * 57.3})`); const a = -t * 0.26 + 2; set(ds, { d: `M${600 + 80 * Math.cos(a)} ${540 + 80 * Math.sin(a)}L${600 + 420 * Math.cos(a)} ${540 + 420 * Math.sin(a)}` }); wD.go(); }
+  if (s === 3) { const k = [go("tot:kinetic", 0.5), go("tot:potential", 0.5), go("tot:total", 0.5)]; be.go([[290, 560 - 190 * k[0], 180, 190 * k[0], C.leaf, "", k[0] ? 1 : 0], [630, 560, 180, 380 * k[1], C.blue, "", k[1] ? 1 : 0], [970, 560, 180, 190 * k[2], C.red, "", k[2] ? 1 : 0]]); wE.go(); }
+  if (s === 4) { Y.go(); wY.go(); }
+  st.burst(s === 0 ? "cur:orbit" : "yes:eight#2", s === 0 ? 1480 : 960, s === 0 ? 760 : 800, 330);
+});
+}
+</script>
+</body>
+</html>

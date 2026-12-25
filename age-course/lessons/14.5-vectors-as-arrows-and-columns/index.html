@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>14.5 Vectors as arrows and columns</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 14; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="131.48" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="130.08" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const colv = (p, x, y, z = 100, c = C.ink) => { const g = put(G(p), x, y), l = ln("", c, z * 0.08, g), a = P.word(g, 0, 0, z, c), b = P.word(g, 0, 0, z, c); set(l, { d: `M${-z * 0.62} ${-z * 1.05}Q${-z * 1.02} 0 ${-z * 0.62} ${z * 1.05}M${z * 0.62} ${-z * 1.05}Q${z * 1.02} 0 ${z * 0.62} ${z * 1.05}` }); g.go = (u, v, k = 1) => { op(l, k); a.show(String(u).replace("-", "−"), k, c, 0, -z * 0.5); b.show(String(v).replace("-", "−"), k, c, 0, z * 0.5); }; return g; };
+const arr = (p, pl, c, w = 18) => { const f = P.force(p, c, w); return (x, y, dx, dy, k = 1) => f.go(pl.X(x), pl.Y(y), (pl.X(dx) - pl.X(0)) * k, (pl.Y(dy) - pl.Y(0)) * k, k > 0.03 ? 1 : 0); };
+const A = P.paper(), g = P.plane(A, 130, 960, 100, [0, 11, 0, 9], 44), v = [arr(A, g, C.blue), arr(A, g, C.red), arr(A, g, C.leaf), arr(A, g, C.blue, 12), arr(A, g, C.red, 12)], c1 = colv(A, 1420, 300, 90, C.blue), c2 = colv(A, 1420, 560, 90, C.red), c3 = colv(A, 1420, 850, 90, C.leaf), wA = P.lines(A, [[1680, 300, 80, C.ink, "right, up", "col:column", "add"], [1590, 560, 100, C.ink, "+", "add:numbers"], [1690, 850, 84, C.leaf, "the sum", "add:sum"], [1560, 80, 80, C.ink, "either order", "ord:swap"]]);
+const B = P.paper(), gB = P.plane(B, 700, 560, 80, [-7, 7, -5, 5], 40), vb = [arr(B, gB, C.blue), arr(B, gB, C.red)], cB = colv(B, 1610, 420, 100, C.red), wB = P.lines(B, [[1600, 180, 100, C.ink, "× 3", "mul:three", "mul:minus"], [1600, 180, 100, C.ink, "× (−1)", "mul:minus", "sub"], [1600, 180, 84, C.ink, "a − b = a + (−b)", "sub:subtract", "par"], [1600, 180, 90, C.leaf, "parallel", "par", "len"], [1600, 700, 90, C.leaf, "3 × as long", "par:times", "len"], [1600, 330, 90, C.ink, "4² + 2² = 20", "len:squared"], [1600, 520, 90, C.leaf, "√20 = 4.47…", "len:root"]]);
+const D = P.paper(), tri = P.poly(D, 3), mid = P.force(D, C.red, 18), ab = [P.force(D, C.blue, 18), P.force(D, C.gold, 18)], wD = P.lines(D, [[330, 520, 96, C.blue, "a", "pro:a#3"], [1090, 520, 96, "#b3860f", "b", "pro:b"], [720, 960, 96, C.ink, "a + b", "pro:together"], [690, 625, 84, C.red, "½a + ½b", "pro:half"], [1560, 400, 96, C.leaf, "parallel", "pro:parallel"], [1560, 560, 96, C.leaf, "half as long", "pro:half#3"]]);
+const Y = P.ask(), y1 = colv(Y, 620, 420, 84, C.blue), y2 = colv(Y, 1060, 420, 84, C.red), y3 = colv(Y, 1060, 760, 100, C.leaf), wY = P.lines(Y, [[460, 420, 100, C.blue, "a =", "you:a"], [890, 420, 100, C.red, "b =", "you:b"], [1360, 420, 100, C.ink, "a + 2b ?", "you:plus"], [790, 760, 100, C.leaf, "a + 2b =", "yes"]]), st = stars(18);
+film("Vectors as arrows and columns", (t) => {
+  const s = scenes([[A], [B, "mul-0.2"], [D, "pro-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const mv = go("whe:starts", 1.2) * (t < at("add") - 0.2 ? 1 : 1 - go("add", 0.6)), a = Math.max(go("col:four", 0.8), 0), b = go("add:put", 0.6), q = go("add:end", 0.7), o = go("ord:swap", 0.6); v[0](1 + 5 * mv, 1 + 5 * mv, 4, 2, a); v[1](5, 3, 2, 4, b); v[2](1, 1, 6, 6, q); v[4](1, 1, 2, 4, o); v[3](3, 5, 4, 2, o); c1.go(4, 2, go("col:column", 0.4)); c2.go(2, 4, go("add:numbers", 0.4)); c3.go(6, 6, go("add:below", 0.4)); wA.go(); }
+  if (s === 1) { let a = [2, 1, 1], b = null, q = [6, 3]; if (t < at("sub") - 0.1) { const u = go("mul:three", 0.8), m = go("mul:turns", 0.7); b = m ? [-2, -1, m] : [6, 3, u]; q = m ? [-2, -1] : [6, 3]; vb[0](0, 0.0, 2, 1, 1); vb[1](0, m ? 0 : -1.4, b[0], b[1], b[2]); cB.go(q[0], q[1], Math.max(u, m) * 0 + (m ? m : u)); } else if (t < at("par") - 0.1) { vb[0](0, 0, 4, 2, 1); vb[1](4, 2, 1, -3, go("sub:add", 0.5)); cB.go(0, 0, 0); } else if (t < at("len") - 0.1) { vb[0](-6, -4, 2, 3, go("par:two", 0.4)); vb[1](-2, -4, 6, 9, go("par:six", 0.4)); cB.go(6, 9, go("par:six", 0.4)); } else { vb[0](0, 0, 4, 2, 1); vb[1](0, 0, 0, 0, 0); cB.go(0, 0, 0); } wB.go(); }
+  if (s === 2) { const P0 = [250, 880], Q0 = [660, 200], R0 = [1190, 880], M1 = [455, 540], M2 = [925, 540]; tri.go([P0, R0, Q0], { fill: "#fdf0cf" }); const k = go("pro:join", 0.7); mid.go(M1[0], M1[1], (M2[0] - M1[0]) * k, 0, k > 0.05 ? 1 : 0); ab[0].go(P0[0], P0[1], 410, -680, go("pro:a#3", 0.4)); ab[1].go(Q0[0], Q0[1], 530, 680, go("pro:b", 0.4)); wD.go(); }
+  if (s === 3) { y1.go(2, 5, go("you:two", 0.4)); y2.go(3, -1, go("you:three", 0.4)); y3.go(8, 3, go("yes:eight#2", 0.4)); Y.go(); wY.go(); }
+  st.burst(s === 2 ? "pro:half#3" : "yes:eight#2", s === 2 ? 1560 : 1060, s === 2 ? 500 : 760, 380);
+});
+}
+</script>
+</body>
+</html>

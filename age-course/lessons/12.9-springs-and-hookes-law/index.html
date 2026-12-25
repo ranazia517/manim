@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>12.9 Springs and Hooke's law</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 12; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="141.98" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="140.58" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+// A spring that hangs from (x, y), L long, with a weight of n newtons on its hook.
+const spring = (p, c = "#7f8994") => { const g = G(p); box(-110, -26, 220, 26, C.wood, g, 4, { stroke: C.ink, "stroke-width": 6 }); const l = ln("", c, 11, g), w = G(g), b = box(-60, 0, 120, 100, C.red, w, 10, { stroke: C.ink, "stroke-width": 7 }), tx = say(0, 68, "", 58, C.white, w); g.go = (L, n) => { let d = "M0 0V18"; const N = 12; for (let i = 0; i <= N * 16; i++) { const a = (i / 16) * 2 * Math.PI; d += `L${(46 * Math.sin(a)).toFixed(1)} ${(18 + ((L - 36) * i) / (N * 16) + 7 * (1 - Math.cos(a))).toFixed(1)}`; } set(l, { d: d + `V${L}` }); put(w, 0, L); op(w, n > 0 ? 1 : 0); set(tx, { text: n + " N" }); set(b, { height: 60 + 20 * Math.min(4, n) }); }; return g; };
+const Lt = (n) => 250 + 50 * n;
+const A = P.paper(), dsh = put(G(A), 960, 760), sA = spring(A), wA = P.lines(A, [[960, 960, 90, C.red, "only a spring inside?", "ask:spring"]]); box(-330, 0, 660, 100, C.blue, dsh, 26, { stroke: C.ink, "stroke-width": 9 }); const pan = G(dsh), flr = shape("M-190 -46Q0 -330 190 -46Z", "#fffaf0", pan, { stroke: C.ink, "stroke-width": 7 }); shape("M-260 -50H260L200 0H-200Z", "#cfd6dd", pan, { stroke: C.ink, "stroke-width": 8 });
+const B = P.paper(), rl = put(G(B), 640, 170), sB = put(spring(B), 420, 170), xB = ln("", C.red, 10, B), wB = P.lines(B, [[1300, 220, 90, C.ink, "0 N: 10 cm", "exp:ten"], [1300, 370, 90, C.blue, "1 N: 12 cm, + 2", "exp:twelve"], [1300, 520, 90, C.blue, "2 N: 14 cm, + 4", "e1:four"], [1300, 670, 90, C.blue, "3 N: 16 cm, + 6", "e1:six"], [1300, 890, 100, C.red, "extension", "ext:extension"], [1300, 1000, 76, C.ink, "how much longer, not how long", "ext:longer"]]); box(0, 0, 90, 500, "#f1d27a", rl, 6, { stroke: C.ink, "stroke-width": 6 }); for (let i = 0; i <= 19; i++) { ln(`M0 ${i * 25}h${i % 5 ? 26 : 44}`, C.ink, 5, rl); if (i && i % 5 === 0) say(66, i * 25 + 15, i, 40, C.ink, rl); }
+const D = P.paper(), gD = P.graph(D, 230, 840, 760, 640, 8, 5, { xs: 2, ys: 1, xw: "extension in cm", yw: "force in N" }), wD = P.lines(D, [[1480, 260, 100, C.leaf, "a straight line", "gra:straight"], [1480, 440, 190, C.red, "F = k × e", "law:f"], [1480, 600, 76, C.ink, "double the force,", "law:double"], [1480, 690, 76, C.ink, "double the extension", "law:extension"]]);
+const E = P.paper(), sE = [put(spring(E), 480, 170), put(spring(E, C.ink), 1440, 170)], gE = G(E), wE = P.lines(E, [[960, 230, 100, C.red, "k: how stiff", "k:stiff"], [960, 430, 90, C.ink, "1 N for 2 cm", "k:one"], [960, 570, 120, C.leaf, "k = 50 N/m", "k:fifty"], [480, 960, 84, C.ink, "soft", "k1:soft"], [1440, 960, 84, C.ink, "stiff", "k1:stiff"]]);
+const F = P.paper(), gF = P.graph(F, 700, 840, 1000, 640, 12, 9, { xs: 3, ys: 1, xw: "extension in cm", yw: "force in N" }), sF = put(spring(F), 330, 150), wF = P.lines(F, [[1180, 960, 0.1, C.red, "", 0], [1330, 700, 90, C.red, "past the limit", "l1:limit"], [330, 1010, 76, C.red, "it stays too long", "lim:stays"]]);
+const H = P.paper(), dl = put(G(H), 520, 520), nd = ln("", C.red, 14, H), bw = put(G(H), 1420, 540), bs = ln("", C.ink, 7, bw), ar = G(bw), wH = P.lines(H, [[520, 960, 84, C.ink, "a length becomes a weight", "sca:weight"], [1420, 960, 84, C.leaf, "a spring stores energy", "ene:energy"]]); dot(0, 0, 310, "#fffaf0", dl, { stroke: C.ink, "stroke-width": 14 }); for (let i = 0; i <= 10; i++) { const a = ((-130 + i * 26) * Math.PI) / 180; ln(`M${270 * Math.sin(a)} ${-270 * Math.cos(a)}L${235 * Math.sin(a)} ${-235 * Math.cos(a)}`, C.ink, 8, dl); say(190 * Math.sin(a), -190 * Math.cos(a) + 18, i, 52, C.ink, dl); } say(0, 170, "kg", 60, C.ink, dl); ln("M0 -330Q170 -200 120 0Q170 200 0 330", C.wood, 26, bw); ln("M-200 0H260", C.wood, 12, ar); shape("M300 0L240 -26V26Z", C.grey, ar);
+const Y = P.ask(), sY = put(spring(Y), 460, 200), wY = P.lines(Y, [[1100, 310, 110, C.ink, "k = 200 N/m, F = 10 N", "you:two"], [1100, 520, 120, C.blue, "10 ÷ 200 = 0.05 m", "yes:nought"], [1100, 760, 180, C.leaf, "5 cm", "yes:five#2"]]), st = stars(18);
+film("Springs and Hooke's law", (t) => {
+  const s = scenes([[A], [B, "exp-0.2"], [D, "gra-0.2"], [E, "k-0.2"], [F, "lim-0.2"], [H, "sca-0.2"], [Y, "you-0.2"]]), osc = (r) => { const q = t - at(r); return q < 0 ? 0 : 1 - Math.exp(-3.5 * q) * Math.cos(11 * q); };
+  if (s === 0) { const k = osc("ask:heavy"); put(pan, 0, 14 * k); op(flr, go("ask:flour", 0.3)); op(sA, go("ask:spring", 0.4)); put(sA, 960, 180, 0.9); sA.go(250 + 16 * Math.sin(t * 3), 0); wA.go(); }
+  if (s === 1) { const n = osc("exp:newton") + osc("e1:two") + osc("e1:three"), m = t > at("e1:three") ? 3 : t > at("e1:two") ? 2 : t > at("exp:newton") ? 1 : 0; sB.go(Lt(n), m); const x = go("ext:extension", 0.6); set(xB, { d: `M560 420V${420 + 150 * x}M535 420H620M535 ${420 + 150 * x}H620` }); op(xB, x > 0 ? 1 : 0); wB.go(); }
+  if (s === 2) { gD.go([[0, 0], [2, 1], [4, 2], [6, 3], [8, 4], [10, 5]], go("gra:straight", 1), Math.floor(1 + 5 * go("gra", 2))); wD.go(); }
+  if (s === 3) { const f = 1 + 0.5 * Math.sin(t * 3); op(sE[0], go("k", 0.4)); op(sE[1], go("k1:car", 0.4)); sE[0].go(300 + 130 * f, 1); sE[1].go(300 + 3 * f, 1); wE.go(); }
+  if (s === 4) { const T = [[0, 0], [2, 1], [4, 2], [6, 3], [8, 4], [10, 5], [12, 6], [15.5, 7], [23, 8]], k = 0.75 * (t > at("lim") ? 1 : 0) + (0.125 * go("lim:seven", 0.6)) + 0.125 * go("lim:eight", 0.8), i = k * 8, a = Math.floor(i), e = a >= 8 ? 23 : T[a][0] + (T[a + 1][0] - T[a][0]) * (i - a), off = go("lim:away", 0.7); gF.go(T, k, Math.floor(i) + 1); sF.go(200 + 24 * (e * (1 - off) + 9 * off), off > 0.02 ? 0 : Math.round(i)); wF.go(); }
+  if (s === 5) { const v = 3.4 * osc("sca:turns"), a = ((-130 + v * 26) * Math.PI) / 180; set(nd, { d: `M520 520L${520 + 215 * Math.sin(a)} ${520 - 215 * Math.cos(a)}` }); op(bw, go("ene", 0.4)); const q = go("ene:stretched", 1), f = t > at("ene:go") ? Math.max(0, 1 - (t - at("ene:go")) * 14) : 1, L = 150 * q * f; set(bs, { d: `M0 -330L${-L} 0L0 330` }); put(ar, t > at("ene:go") + 0.07 ? Math.min(900, (t - at("ene:go") - 0.07) * 1500) : 200 - 200 - L + 200, 0); wH.go(); }
+  if (s === 6) { sY.go(260 + 60 * osc("yes:five#2"), t > at("yes:five#2") ? 10 : 0); Y.go(); wY.go(); }
+  st.burst(s === 2 ? "law:f" : "yes:five#2", s === 2 ? 1480 : 1100, s === 2 ? 440 : 740, 420);
+});
+}
+</script>
+</body>
+</html>

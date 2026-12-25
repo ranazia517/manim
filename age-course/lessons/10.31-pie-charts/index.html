@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>10.31 Pie charts</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="146.46" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="145.06" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const V = [10, 5, 3, 2], N = ["walk", "bus", "bike", "car"], CC = [C.red, C.blue, C.gold, C.leaf], TAU = 2 * Math.PI;
+const A = P.paper(), ax = ln("M260 860H1100", C.ink, 9, A), bars = V.map((v, i) => shape("", CC[i], A, { stroke: C.ink, "stroke-width": 7, "stroke-linejoin": "round" })), nm = V.map((v, i) => P.word(A, 380 + i * 200, 920, 64, C.ink)), nv = V.map((v, i) => P.word(A, 0, 0, 72, C.ink)), lg = V.map((v, i) => { const g = G(A); box(1460, 300 + i * 130, 64, 64, CC[i], g, 10, { stroke: C.ink, "stroke-width": 5 }); say(1560, 354 + i * 130, N[i], 76, C.ink, g, { "text-anchor": "start" }); return g; }), wA = P.word(A, 960, 990, 96, C.leaf);
+// Segment i of the line of bars, bent by k: 0 is a flat strip, 1 a full pie of radius R.
+const R = 330, bend = (u0, u1, k, cx, cy) => { const L = TAU * R * 0.72, o = [], inn = []; for (let j = 0; j <= 24; j++) { const u = u0 + ((u1 - u0) * j) / 24; if (k < 0.002) { o.push([cx - L / 2 + L * u, cy - 80]); inn.push([cx - L / 2 + L * u, cy + 80]); } else { const total = TAU * k, th = (u - 0.5) * total, Rm = L / total, w = 80 + (R / 2 - 80) * k, mid = Rm + (R / 2 - Rm) * Math.max(0, (k - 0.6) / 0.4), c0 = [cx, cy + mid + 0 * k]; const a = th + Math.PI * k; const oy = mid; const yb = cy + mid * (1 - k); const q = (r) => [cx + r * Math.sin(th), yb + 0 - r * Math.cos(th)]; o.push(q(mid + w)); inn.push(q(Math.max(0, mid - w))); } } return "M" + o.concat(inn.reverse()).map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L") + "Z"; };
+const B = P.paper(), pB = put(P.pie(B, 330, 20), 560, 520), dg = V.map(() => P.word(B, 0, 0, 72, C.white)), wB = [P.word(B, 1400, 260, 100, C.ink), P.word(B, 1400, 420, 110, C.leaf), P.word(B, 1400, 640, 72, C.ink), P.word(B, 1400, 760, 100, C.leaf)];
+const D = P.paper(), pD = put(P.pie(D, 330), 560, 500), wD = [P.word(D, 1370, 300, 92, C.ink), P.word(D, 1370, 470, 92, C.blue), P.word(D, 1370, 680, 120, C.leaf)], sq = put(P.square(D, 70), 560, 500, 1, -90);
+const E = P.paper(), pE = [0, 1].map((i) => put(P.pie(E, [190, 330][i]), 500 + i * 900, 460)), wE = [P.word(E, 500, 850, 80), P.word(E, 1400, 850, 80), P.word(E, 500, 960, 100, C.red), P.word(E, 1400, 960, 100, C.red)], wE2 = P.word(E, 960, 460, 110, C.leaf);
+const Y = P.ask(), pY = put(P.pie(Y, 210), 780, 430), yw = [P.word(Y, 1260, 330, 84, C.ink), P.word(Y, 1260, 470, 84, C.ink), P.word(Y, 960, 850, 130, C.leaf)], st = stars(18);
+film("Pie charts", (t) => {
+  const s = scenes([[A], [B, "ang-0.2"], [D, "bac-0.2"], [E, "trap-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const g = ["ask:walk", "ask:bus", "ask:bike", "ask:car"].map((r) => go(r, 0.5)), lay = go("ben:lay", 1.2), bd = go("ben:bend", 1.8), cx = 680, cy = 500; let acc = 0; V.forEach((v, i) => { const u0 = acc / 20, u1 = (acc + v) / 20; acc += v; if (lay < 0.999) { const L = TAU * R * 0.72, x0 = 310 + i * 200, h = v * 66 * g[i], F0 = [[x0, 860 - h], [x0 + 140, 860 - h], [x0 + 140, 860], [x0, 860]], F1 = [[cx - L / 2 + L * u1, cy - 80], [cx - L / 2 + L * u1, cy + 80], [cx - L / 2 + L * u0, cy + 80], [cx - L / 2 + L * u0, cy - 80]]; set(bars[i], { d: "M" + F0.map((p, j) => p.map((q, m) => (q + (F1[j][m] - q) * lay).toFixed(1)).join(" ")).join("L") + "Z" }); } else set(bars[i], { d: bend(u0, u1, bd, cx, cy) }); op(bars[i], g[i] > 0.01 ? 1 : 0); nm[i].show(N[i], lay > 0 ? 0 : g[i]); nv[i].show(v, lay > 0 ? 0 : g[i], C.ink, 380 + i * 200, 815 - v * 66 * g[i]); op(lg[i], go("ben:line", 0.5)); }); op(ax, 1 - lay); wA.show(t > at("see:quarter") - 0.1 ? "a quarter take the bus" : "half of them walk", t > at("see:quarter") - 0.1 ? pop("see:quarter") : pop("see:half"), C.leaf); }
+  if (s === 1) { pB.go(20, 20, (i) => CC[i < 10 ? 0 : i < 15 ? 1 : i < 18 ? 2 : 3]); let a = 0; V.forEach((v, i) => { const m = ((a + v / 2) / 20) * TAU; a += v; dg[i].show(`${v * 18}°`, pop(["a2:eighty", "a2:ninety", "a2:fifty-four", "a2:thirty-six"][i]), i === 2 ? C.ink : C.white, 560 + 215 * Math.sin(m), 520 - 215 * Math.cos(m)); }); wB[0].show("360° ÷ 20 children", pop("ang:twenty")); wB[1].show("= 18° each", pop("a1:eighteen"), C.leaf); wB[2].show("180 + 90 + 54 + 36", pop("a3:check")); wB[3].show("= 360°", pop("a3:sixty"), C.leaf); }
+  if (s === 2) { pD.go(4, 1, C.blue); wD[0].show("40 children", pop("bac:forty")); wD[1].show("bus: 90° = a quarter", pop("bac:ninety"), C.blue); wD[2].show("10 children", pop("b1:ten"), C.leaf); op(sq, 0); }
+  if (s === 3) { const w = t > at("whe") - 0.1; pE.forEach((p, i) => { op(p, w ? 0 : go(["trap:small", "trap:big"][i], 0.4)); p.go(i ? 4 : 2, 1, C.red); }); wE[0].show("class: 20", w ? 0 : pop("trap:small")); wE[1].show("school: 400", w ? 0 : pop("trap:big")); wE[2].show("10 walk", w ? 0 : pop("t1:ten"), C.red); wE[3].show("100 walk", w ? 0 : pop("t1:hundred#2"), C.red); wE2.show(t > at("whe:compare") - 0.1 ? "exact sizes: use bars" : "parts of one whole: use a pie", w ? (t > at("whe:compare") - 0.1 ? pop("whe:compare") : pop("whe:parts")) : 0, t > at("whe:compare") - 0.1 ? C.blue : C.leaf); }
+  if (s === 4) { pY.go(36, 9 * go("yes:nine", 0.8), C.gold); yw[0].show("36 children", pop("you:thirty-six")); yw[1].show("9 want mango", pop("you:nine")); yw[2].show("9 × 10° = 90°", pop("yes:ninety"), C.leaf); Y.go(); }
+  st.burst(s === 0 ? "ben:pie" : s === 1 ? "a3:they" : "yes:ninety", s === 0 ? 680 : 960, 460, 500);
+});
+}
+</script>
+</body>
+</html>

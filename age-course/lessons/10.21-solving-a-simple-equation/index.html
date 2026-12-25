@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>10.21 Solving a simple equation</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="143.09" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="141.69" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const CC = [C.red, C.blue, C.gold, C.leaf], bagg = (p) => { const g = G(p); shape("M-26 -52Q-66 -14 -62 32Q-58 62 0 62Q58 62 62 32Q66 -14 26 -52Z", "#c9763f", g, { stroke: C.ink, "stroke-width": 6 }); shape("M-30 -76H30L22 -52H-22Z", "#c9763f", g, { stroke: C.ink, "stroke-width": 6 }); say(0, 30, "x", 74, C.white, g); return g; };
+// A balance with bags and marbles: go({ x bags, a marbles left, b marbles right, k tilt, open }).
+const bal = (p, y = 420, nb = 3) => { const sc = put(P.scales(p, 400), 960, y), bl = Array.from({ length: nb }, () => bagg(sc.L)), m = (q) => Array.from({ length: 16 }, (_, i) => dot(0, 0, 25, CC[i % 4], q, { stroke: C.ink, "stroke-width": 5 })), ml = m(sc.L), mr = m(sc.R); sc.set = ({ x = 1, a = 0, b = 0, tilt = 0, gone = [0, 0], fly = 0, group = 0 }) => { sc.go(tilt); const wB = x * 116, na = Math.ceil(a), tot = wB + Math.min(na, 4) * 52, x0 = -tot / 2; bl.forEach((e, i) => { op(e, i < x ? 1 : 0); put(e, x0 + 58 + i * 116, -64, 0.95); }); const dropL = (e, i, X, Yy, out) => { set(e, { cx: X, cy: Yy - 260 * out }); op(e, 1 - out); }; ml.forEach((e, i) => { if (i >= na) return op(e, 0); dropL(e, i, x0 + wB + 28 + (i % 4) * 52, -27 - Math.floor(i / 4) * 52, i >= na - gone[0] ? fly : 0); }); const cols = 6; mr.forEach((e, i) => { if (i >= b) return op(e, 0); const gx = group ? (i % group) : i % cols, gy = group ? Math.floor(i / group) : Math.floor(i / cols); let X = -2.5 * 54 + gx * 54, Yy = -27 - gy * 50; dropL(e, i, X, Yy, i >= b - gone[1] ? sc.f2 : 0); }); return sc; }; sc.f2 = 0; return sc; };
+const A = P.paper(), S1 = bal(A), wA = [P.word(A, 960, 130, 150, C.ink), P.word(A, 960, 900, 150, C.leaf)];
+const B = P.paper(), wB = [P.word(B, 960, 400, 130, C.ink), P.word(B, 960, 620, 130, C.leaf)];
+const D = P.paper(), S2 = bal(D), wD = [P.word(D, 960, 130, 150, C.ink), P.word(D, 960, 900, 140, C.leaf)];
+const E = P.paper(), wE = [0, 1, 2, 3].map((i) => P.word(E, 960, 220 + i * 210, 140)), aE = [P.word(E, 340, 430, 96, C.red), P.word(E, 1580, 430, 96, C.red)];
+const Y = P.ask(), S3 = put(bal(Y, 400), 960, 400, 0.85), yw = [P.word(Y, 960, 790, 110, C.ink), P.word(Y, 960, 930, 120, C.leaf)], st = stars(18);
+film("Solving a simple equation", (t) => {
+  const s = scenes([[A], [B, "rule-0.2"], [D, "two-0.2"], [E, "min-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const l = go("tak:left", 0.7), r = go("tak:right", 0.7), done = r > 0.99; S1.f2 = r; S1.set({ x: 1, a: done ? 0 : 3, b: done ? 5 : 8, gone: [3, 3], fly: l, tilt: 9 * go("tak:tips", 0.5) * (1 - r) }); wA[0].show(t > at("t1") - 0.1 ? "x = 5" : "x + 3 = 8", t > at("t1") - 0.1 ? pop("t1:five") : pop("eq:plus")); wA[1].show(t > at("chk") - 0.1 ? "5 + 3 = 8   right!" : "− 3 on both sides", t > at("chk") - 0.1 ? pop("chk:right") : t > at("t1") ? 0 : pop("tak:level"), C.leaf); }
+  if (s === 1) { wB[0].show("do what you like,", pop("rule:anything")); wB[1].show("but the same on both sides", pop("rule:same"), C.leaf); }
+  if (s === 2) { const l = go("w1:one", 0.7), h = go("w2:halve", 0.8), a1 = l > 0.99, h1 = h > 0.5; S2.f2 = h1 ? 0 : l; if (h1) S2.set({ x: 1, a: 0, b: 4 }); else S2.set({ x: 2, a: a1 ? 0 : 1, b: a1 ? 8 : 9, gone: [1, 1], fly: l, group: a1 ? 4 : 0 }); wD[0].show(t > at("w2:four") - 0.1 ? "x = 4" : t > at("w1:two") - 0.1 ? "2x = 8" : "2x + 1 = 9", t > at("w2:four") - 0.1 ? pop("w2:four") : t > at("w1:two") - 0.1 ? pop("w1:two") : pop("two:plus")); const y = t > at("why") - 0.1, c = t > at("w3") - 0.1; wD[1].show(y ? "loose marbles first, then share" : c ? "2 × 4 + 1 = 9" : t > at("w2") - 0.1 ? "÷ 2 on both sides" : "− 1 on both sides", y ? pop("why:share") : c ? pop("w3:nine") : t > at("w2") - 0.1 ? pop("w2:halve") : pop("w1:one"), C.leaf); }
+  if (s === 3) { const r = t > at("rid") - 0.1, L = r ? [["3 times my number is 21", "rid:three"], ["3x = 21", "rid:three#2"], ["÷ 3 on both sides", "rid:divide"], ["x = 7", "rid:seven"]] : [["x − 4 = 6", "min:minus"], ["+ 4 on both sides", "min:add"], ["x = 10", "min:ten"], ["", "min"]]; wE.forEach((w, i) => w.show(L[i][0], pop(L[i][1]), (r ? [C.ink, C.ink, C.red, C.leaf] : [C.ink, C.red, C.leaf, C.ink])[i])); aE.forEach((w) => op(w, 0)); }
+  if (s === 4) { const l = go("yes:take", 0.7), h = go("yes:share", 0.7) > 0.5, a1 = l > 0.99; S3.f2 = h ? 0 : l; const f = S3; if (h) f.set({ x: 1, a: 0, b: 4 }); else f.set({ x: 3, a: a1 ? 0 : 2, b: a1 ? 12 : 14, gone: [2, 2], fly: l, group: a1 ? 4 : 0 }); yw[0].show(t > at("yes:twelve") - 0.1 ? "3x = 12" : "3x + 2 = 14", t > at("yes:twelve") - 0.1 ? pop("yes:twelve") : pop("you:fourteen")); yw[1].show("x = 4", pop("yes:four"), C.leaf); Y.go(); }
+  st.burst(s === 0 ? "t1:five" : s === 2 ? "w2:four#2" : "yes:four", 960, 420, 500);
+});
+}
+</script>
+</body>
+</html>

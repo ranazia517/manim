@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>10.15 Splitting white light</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="139.08" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="137.68" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const COL = ["#d8432a", "#ef8a1d", "#f2c40f", "#3f9f4a", "#2467b3", "#7a3fa8"], NN = [1.44, 1.475, 1.51, 1.545, 1.58, 1.62];
+// Snell's law for a ray d (unit) meeting a face with normal n that points against the ray; m = n1 / n2.
+const refr = (d, n, m) => { const c = -(d[0] * n[0] + d[1] * n[1]), k = 1 - m * m * (1 - c * c); if (k < 0) return null; const q = m * c - Math.sqrt(k); return [m * d[0] + q * n[0], m * d[1] + q * n[1]]; };
+const meet = (p, d, a, b) => { const e = [b[0] - a[0], b[1] - a[1]], z = d[0] * e[1] - d[1] * e[0], u = ((a[0] - p[0]) * e[1] - (a[1] - p[1]) * e[0]) / z; return [p[0] + d[0] * u, p[1] + d[1] * u]; };
+const PR = (cx, cy, r) => [[cx, cy - r], [cx + r * 0.866, cy + r / 2], [cx - r * 0.866, cy + r / 2]], tri = (p, T, o = 0.8) => shape("M" + T.map((q) => q.join(" ")).join("L") + "Z", "#cfe9f5", p, { stroke: C.ink, "stroke-width": 9, opacity: o });
+const trace = (p, d, T, n) => { const nl = [-0.866, -0.5], nr = [-0.866, 0.5], a = meet(p, d, T[0], T[2]), d1 = refr(d, nl, 1 / n), b = meet(a, d1, T[0], T[1]), d2 = refr(d1, nr, n); return [a, b, d2]; };
+const d0 = [Math.cos(-0.42), Math.sin(-0.42)], NQ = (() => { const T = PR(520, 520, 260), h = [T[0][0] + (T[2][0] - T[0][0]) * 0.55, T[0][1] + (T[2][1] - T[0][1]) * 0.55], [a, q, d] = trace([h[0] - d0[0] * 500, h[1] - d0[1] * 500], d0, T, NN[0]), cy = q[1] + (d[1] / d[0]) * (1177 - q[0]) - 65, U = PR(1290, -cy, 260), z = trace([q[0], -q[1]], [d[0], -d[1]], U, NN[0]).map((v) => [v[0], -v[1]]); return { T: U.map((v) => [v[0], -v[1]]), z }; })(), unit = (a) => [Math.cos(a), Math.sin(a)], far = (b, d, x) => [x, b[1] + (d[1] * (x - b[0])) / d[0]];
+const A = P.paper({ bg: "#262a3d", grid: false }), T1 = PR(800, 560, 330), inA = P.ray(A, "#ffffff", 20), fa = COL.map((c) => P.ray(A, c, 17)); tri(A, T1, 0.35); const wA = [P.word(A, 960, 130, 100, C.white), P.word(A, 1500, 960, 96, "#ffe9a8")];
+const B = P.paper({ bg: "#262a3d", grid: false }), T2 = PR(520, 520, 260), T3 = NQ.T, inB = P.ray(B, "#ffffff", 18), fb = COL.map((c) => P.ray(B, c, 14)), rB = P.ray(B, COL[0], 16), wl = box(890, 0, 34, 1080, "#59616c", B, 0), hol = box(886, 0, 42, 40, "#262a3d", B, 0); tri(B, T2, 0.35); tri(B, T3, 0.35); const wB = [P.word(B, 1360, 170, 96, C.white), P.word(B, 1500, 1000, 96, "#ff9a86")];
+const D = P.paper(), ds = put(G(D), 640, 540), sc = G(ds); COL.forEach((c, i) => { const a = (i * Math.PI) / 3, b = ((i + 1) * Math.PI) / 3; shape(`M0 0L${340 * Math.sin(a)} ${-340 * Math.cos(a)}A340 340 0 0 1 ${340 * Math.sin(b)} ${-340 * Math.cos(b)}Z`, c, sc); }); const wh = dot(0, 0, 340, "#f1ece4", ds); dot(0, 0, 340, "none", ds, { stroke: C.ink, "stroke-width": 9 }); dot(0, 0, 18, C.ink, ds); const wD = [P.word(D, 1400, 420, 110, C.ink), P.word(D, 1400, 600, 90, C.leaf)];
+const E = G(); box(0, 0, 1920, 1080, "#a9c6d6", E, 0); const E2 = G(E), dr = dot(760, 540, 330, "#d6eef8", E2, { stroke: "#5fa0bd", "stroke-width": 10 }), re = COL.map((c) => P.ray(E2, c, 13)), inE = P.ray(E2, "#ffffff", 18), wE = [P.word(E2, 1500, 480, 92, C.ink), P.word(E2, 1500, 610, 92, C.ink)], E3 = G(E); box(0, 860, 1920, 220, "#8fbf6a", E3, 0); COL.forEach((c, i) => ln(`M${520 + i * 30} 860A${640 - i * 30} ${640 - i * 30} 0 0 1 ${1800 - i * 30} 860`, c, 30, E3, { opacity: 0.8 })); const dps = P.drops(E3, 60, 1300, 800, 11), sE = put(P.sun(E3, 80), 150, 330); put(dps, 1160, 440); const kE = kid("noor", E3), wE3 = [P.word(E3, 1160, 960, 96, C.ink), P.word(E3, 260, 960, 90, C.ink)];
+const F = P.paper(), sF = [[C.red, 0], ["#fbfbf8", 1], ["#2a2d33", 2]].map(([c, i]) => put(P.shirt(F, c), 1240, 380, 1.7)), rF = COL.map((c) => P.ray(F, c, 12)), bF = COL.map((c) => P.ray(F, c, 12)), wF = P.word(F, 700, 960, 100, C.ink), dk = box(0, 0, 1920, 1080, "#0d1a10", F, 0, { opacity: 0 }), sG = put(P.shirt(F, "#1d0f0c"), 1240, 380, 1.7), rG = P.ray(F, "#3fd05a", 16), wG = P.word(F, 700, 960, 100, C.white);
+const Y = P.ask(), lf = put(P.leaf(Y), 1160, 610, 3.4), yr = COL.map((c) => P.ray(Y, c, 11)), yo = P.ray(Y, COL[3], 15), yw = P.word(Y, 960, 880, 110, C.leaf), st = stars(18);
+film("Splitting white light", (t) => {
+  const s = scenes([[A], [B, "new-0.2"], [G(A), "bend-0.2"], [D, "disc-0.2"], [E, "bow-0.2"], [F, "shirt-0.2"], [Y, "you-0.2"]]); if (s === 2) op(A, 1);
+  if (s === 0 || s === 2) { const b = s === 2, hitA = [T1[0][0] - 330 * 0.866 * 0.52, 0]; const h = [T1[0][0] + (T1[2][0] - T1[0][0]) * 0.55, T1[0][1] + (T1[2][1] - T1[0][1]) * 0.55], p0 = [h[0] - d0[0] * 620, h[1] - d0[1] * 620]; inA.go([p0, h], b ? 1 : go("pri:goes", 0.9)); fa.forEach((r, i) => { const [a, q, d2] = trace(p0, d0, T1, NN[i]); r.go([a, q, far(q, d2, 1760)], b ? 1 : go(at("pri:look") + i * 0.05, 1.2)); }); wA[0].show(b ? (t > at("fan") - 0.1 ? "a spectrum" : "red bends least, violet most") : "", b ? (t > at("fan") - 0.1 ? pop("fan:spectrum") : pop("bend:least")) : 0, C.white); wA[1].show("", 0); }
+  if (s === 1) { const h = [T2[0][0] + (T2[2][0] - T2[0][0]) * 0.55, T2[0][1] + (T2[2][1] - T2[0][1]) * 0.55], p0 = [h[0] - d0[0] * 500, h[1] - d0[1] * 500]; inB.go([p0, h], 1, false); fb.forEach((r, i) => { const [a, q, d2] = trace(p0, d0, T2, NN[i]); r.go([a, q, far(q, d2, 885)], 1, false); }); const [a, q, d2] = trace(p0, d0, T2, NN[0]), w = far(q, d2, 907); set(hol, { y: w[1] - 16, height: 26 }); const z = NQ.z; rB.go([q, z[0], z[1], far(z[1], z[2], 1800)], go("n1:red", 1.6)); wB[0].show("Isaac Newton's test", pop("new:newton"), C.white); wB[1].show("still red", pop("n1:stayed"), "#ff9a86"); }
+  if (s === 3) { const q = Math.max(0, t - at("disc:spin")), w = Math.min(1, q / 2.5); put(sc, 0, 0, 1, q < 2.5 ? 90 * q * q * q * 0.6 : 843.75 + (q - 2.5) * 1012); op(wh, 0.88 * clamp((q - 1.2) / 1.6)); wD[0].show(q > 0 ? "spinning" : "painted colours", q > 0 ? 1 : pop("disc:paint")); wD[1].show("almost white", pop("disc:almost"), C.leaf); }
+  if (s === 4) { const b = t > at("bow:millions") - 0.2; op(E2, b ? 0 : 1); op(E3, b ? 1 : 0); if (!b) { const R = 330, c = [760, 540], y0 = c[1] - R * 0.861, pin = [c[0] - Math.sqrt(R * R - (y0 - c[1]) ** 2), y0]; inE.go([[60, y0], pin], go("bow:light", 0.9)); re.forEach((r, i) => { const n = 1.325 + i * 0.012, N = [(pin[0] - c[0]) / R, (pin[1] - c[1]) / R], d1 = refr([1, 0], N, 1 / n), chord = (p, d) => { const u = -2 * ((p[0] - c[0]) * d[0] + (p[1] - c[1]) * d[1]); return [p[0] + d[0] * u, p[1] + d[1] * u]; }, p2 = chord(pin, d1), N2 = [(p2[0] - c[0]) / R, (p2[1] - c[1]) / R], dd = d1[0] * N2[0] + d1[1] * N2[1], d3 = [d1[0] - 2 * dd * N2[0], d1[1] - 2 * dd * N2[1]], p3 = chord(p2, d3), N3 = [-(p3[0] - c[0]) / R, -(p3[1] - c[1]) / R], d4 = refr(d3, N3, n); r.go([pin, p2, p3, [p3[0] + d4[0] * 520, p3[1] + d4[1] * 520]], go("bow:goes", 3.2)); }); wE[0].show("one raindrop", pop("bow:raindrops")); wE[1].show("in, back, out", pop("bow:bounces")); } else { kE.pose({ x: 330, y: 900, s: 0.9, look: [1, -0.4], mood: "open" }); op(dps, 0.8); wE3[0].show("rain in front", pop("b1:rain"), C.ink); wE3[1].show("sun behind", pop("b1:sun"), C.ink); } }
+  if (s === 5) { const w = t > at("s1:black") - 0.1 ? 2 : t > at("s1") - 0.1 ? 1 : 0, g = t > at("dark") - 0.1, R0 = ["shirt:white", "s1:white", "s1:black"][w], t0 = at(R0); sF.forEach((e, i) => op(e, !g && i === w ? 1 : 0)); const k = go(t0, 0.9); rF.forEach((r, i) => r.go([[260, 260 + i * 34], [1140, 560 + i * 22]], g ? 0 : k)); bF.forEach((r, i) => r.go([[1120, 600 + i * 16], [500, 800 + i * 22]], g ? 0 : w === 1 ? go(t0 + 0.9, 0.9) : w === 0 && i === 0 ? go("shirt:bounces", 0.9) : 0)); wF.show(["red comes back", "all colours come back", "nearly nothing comes back"][w], g ? 0 : [pop("shirt:bounces"), pop("s1:all"), pop("s1:swallows")][w], [C.red, C.ink, C.ink][w], 700, 990); op(dk, g ? 0.93 : 0); op(sG, g ? 1 : 0); rG.go([[260, 300], [1130, 590]], g ? go("dark:green", 0.9) : 0); wG.show("no red light: it looks black", g ? pop("dark:black") : 0, C.white, 800, 960); }
+  if (s === 6) { yr.forEach((r, i) => r.go([[480, 260 + i * 26], [1020, 560 + i * 14]], go("you:sunlight", 0.9))); yo.go([[1040, 600], [560, 720]], go("yes:green", 0.9)); yw.show("green comes back", pop("yes:green"), C.leaf); Y.go(); }
+  st.burst(s === 0 ? "pri:out" : s === 1 ? "n1:stayed" : "yes:green", 960, 420, 500);
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>5.2 Counting to one hundred</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="111.38" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="109.98" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film } = K;
+{ // the lesson
+box(0, 0, 1920, 1080, "#d7e8f0", "art", 0); box(500, 48, 920, 920 + 60, C.cream, "art", 36, { stroke: C.blue, "stroke-width": 14 });
+const S = 88, X = (n) => 520 + ((n - 1) % 10) * S + S / 2, Y = (n) => 100 + Math.floor((n - 1) / 10) * S + S / 2, HUE = ["#f7c1bc", "#ffe0a0", "#cfe6a5", "#c4e0ef"], W0 = G(), cell = Array.from({ length: 101 }, (_, n) => { if (!n) return null; const g = put(G(W0), X(n), Y(n)); box(-40, -40, 80, 80, "#efe6d2", g, 14); g.f = G(g); g.b = box(-40, -40, 80, 80, HUE[Math.floor((n - 1) / 10) % 4], g.f, 14); g.t = say(0, 17, n, n > 99 ? 42 : 50, C.ink, g.f); return g; });
+const noor = kid("noor", W0), pp = pip(W0), big = badge(1670, 250, 160, W0), st = stars(14, W0);
+const W = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(" "), when = [0];
+for (let n = 1; n <= 100; n++) when.push(n <= 10 ? "r1:" + W[n] : n <= 20 ? "r2:" + W[n] : n <= 23 ? "t1:" + W[n - 20] + "-0.2" : null);
+film("Counting to one hundred", (t) => {
+  const f0 = at("fast") + 1, f1 = at("hun") - 0.1, tm = (n) => (when[n] ? at(when[n]) : f0 + ((n - 23) / 77) * (f1 - f0)), hot = (n, r, d = 1.2, c = C.red) => (t >= at(r) && t < at(r) + d ? [n, pop(r, 0.3), c] : null);
+  const L1 = []; for (let i = 1; i <= 10; i++) if (t >= at(`c${i}`) && t < at("wow.end") + 0.4) L1.push([i * 10, pop(`c${i}`, 0.3), C.blue]);
+  if (t > at("pat") && t < at("fast")) [1, 2, 3].forEach((i) => t > at(`pat:${W[i]}`) && [1, 11, 21].forEach((b) => L1.push([b + i - 1, pop(`pat:${W[i]}`, 0.3), C.red])));
+  if (t > at("pip:eight") && t < at("hide")) { L1.push([28, 1, C.gold]); if (t > at("pip:nine")) L1.push([29, 1, C.gold]); if (t > at("pip:ten")) L1.push([30, 1.15, C.red]); }
+  if (t > at("hide") && t < at("you")) { if (t > at("hide:four")) L1.push([44, 1, C.gold]); if (t > at("hide:five")) L1.push([45, 1, C.gold]); L1.push([46, 1.15, C.red]); }
+  if (t > at("you")) [[36, "you:six"], [37, "yes:seven"], [38, "yes:eight"], [39, "yes:nine"]].forEach(([n, r]) => t > at(r) && L1.push([n, pop(r, 0.3), n === 36 ? C.gold : C.red]));
+  let last = 0; for (let n = 1; n <= 100; n++) { const e = cell[n], k = clamp((t - tm(n)) / 0.22); if (k > 0) last = n; op(e.f, k); const h = L1.find((q) => q[0] === n); put(e, X(n), Y(n), 1 + (h ? 0.24 * h[1] : 0.25 * (k > 0 && k < 1 ? Math.sin(k * 3.14) : 0))); set(e.b, { fill: h ? h[2] : HUE[Math.floor((n - 1) / 10) % 4] }); const q = (n === 30 && t > at("pip:ten") && t < at("th")) || (n === 46 && t > at("hide") && t < at("fs")); set(e.t, { text: q ? "?" : n, style: `font-size:${n > 99 ? 42 : 50}px;fill:${h && h[2] !== C.gold ? C.white : C.ink}` }); }
+  L1.forEach(([n]) => cell[n].parentNode.appendChild(cell[n])); [noor, pp, big].forEach((e) => e.parentNode.appendChild(e)); st.parentNode.appendChild(st);
+  if (t < at("hun.end") + 0.8 && last && t > at("r1")) big.show(t > at("next:after") && t < at("t1") ? "?" : last, 1, C.red); else if (t > at("c1") && t < at("pip")) { const i = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].findLast((i) => t >= at(`c${i}`)); big.show(i * 10, pop(`c${i}`, 0.3), C.blue); } else if (t > at("th") && t < at("hide")) big.show(30, pop("th", 0.35)); else if (t > at("fs") && t < at("you")) big.show(46, pop("fs", 0.35)); else big.show("", 0); if (last === 100) set(big.t, { style: `font-size:${t < at("c1") || t > at("c10") ? 150 : 216}px;fill:#fff` });
+  noor.pose({ x: 250, y: 1010, s: 1.9, look: [0.8, clamp(last / 100) - 0.8], mood: ["hun", "th", "fs", "yes", "wow"].some((r) => during(r)) ? "open" : during("next") || during("oops") ? "hmm" : "smile", rh: t > at("yes:bye-bye") ? wave(1) : during("hun") ? [80, -245] : t > at("sq") && t < at("next") ? [100, -175] : undefined, up: hop("hun", 70) + hop("fs", 50) });
+  pp.pose({ x: 1670, y: 1010, s: 1.9, look: [-0.9, -0.4], talk: during("pip"), up: hop("hun", 90) + hop("pip", 50) + hop("yes", 60), tilt: during("oops") ? 10 : 0, flap: during("hun") }); st.burst("hun", 960, 500, 700);
+});
+}
+</script>
+</body>
+</html>

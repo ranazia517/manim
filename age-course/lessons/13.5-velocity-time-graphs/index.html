@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>13.5 Velocity-time graphs</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 13; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="142.11" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="140.71" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const A = P.paper(), gr = (p) => P.graph(p, 260, 860, 1100, 600, 9, 7, { xs: 4, ys: 2, size: 44, xw: "", yw: "m/s" });
+const PT = [[0, 0], [10, 12], [30, 12], [36, 0]], S = P.paper(); say(1420, 925, "s", 60, C.blue, S);
+const ar = [0, 1, 2].map((i) => shape("", ["#f0b4a4", "#a9cbea", "#b7dcae"][i], S)), g = gr(S), bus = put(P.bus(S), 0, 0), mk = dot(0, 0, 22, C.gold, S, { stroke: C.ink, "stroke-width": 7 }), sl = [ln("", C.blue, 11, S), ln("", C.red, 11, S)], strips = Array.from({ length: 15 }, () => box(0, 0, 10, 10, "#f0b4a4", S, 0, { stroke: C.red, "stroke-width": 4 })), fl = ln("", C.red, 30, S, { opacity: 0.35 });
+const L = P.lines(S, [[960, 150, 90, C.ink, "speeding up, steady, braking", "rea:speeds", "flat"], [960, 150, 90, C.red, "flat: the same velocity, not stopped", "flat:means", "slo"], [1640, 330, 80, C.ink, "12 ÷ 10", "slo:up", "are"], [1640, 460, 96, C.blue, "= 1.2 m/s²", "slo:acceleration", "are"], [1640, 640, 80, C.ink, "−12 ÷ 6", "dow:downhill", "are"], [1640, 770, 96, C.red, "= −2 m/s²", "dow:minus", "are"], [960, 150, 100, C.leaf, "area = distance", "al2:distance", "why"], [960, 150, 96, C.red, "many thin strips", "why:strips"]]);
+const N = P.lines(S, [[0, 0, 1, C.ink, "", 0]]), v1 = P.word(S, 0, 0, 84, C.blue), v2 = P.word(S, 0, 0, 76, C.red), v3 = P.word(S, 0, 0, 72, C.leaf), W2 = P.lines(S, [[1640, 380, 80, C.ink, "60 + 240 + 36", "sum:sixty", "why"], [1640, 540, 130, C.leaf, "336 m", "sum:three", "why"]]);
+const Y = P.ask(), yA = shape("", "#f0b4a4", Y), gY = P.graph(Y, 560, 740, 560, 420, 5, 4, { xs: 1, ys: 2, size: 40, xw: "s", yw: "m/s" }), wY = P.lines(Y, [[1420, 420, 90, C.red, "½ × 5 × 8", "yes:half"], [1420, 600, 130, C.leaf, "= 20 m", "yes:twenty"]]), st = stars(18);
+film("Velocity-time graphs", (t) => {
+  const s = scenes([[S], [Y, "you-0.2"]]);
+  if (s === 0) { const late = t > at("slo") - 0.1, u = t < at("rea") ? go("ask:line", 2.5) : clamp((t - at("rea")) / (at("rea.end") - at("rea"))); g.go(PT, u, u >= 1 ? 4 : 0);
+    const T0 = 36 * u, V = T0 < 10 ? 1.2 * T0 : T0 < 30 ? 12 : 12 - 2 * (T0 - 30), D = T0 < 10 ? 0.6 * T0 * T0 : T0 < 30 ? 60 + 12 * (T0 - 10) : 336 - (36 - T0) ** 2; put(bus, 230 + 1050 * D / 336, 1062, 0.32); op(bus, 1); set(mk, { cx: g.X(T0), cy: g.Y(V) }); op(mk, late ? 0 : 1);
+    set(fl, { d: `M${g.X(10)} ${g.Y(12)}H${g.X(30)}` }); op(fl, during("flat") ? 0.35 : 0);
+    const a = go("slo:up", 0.6), b = go("dow:downhill", 0.6), off = t > at("are") - 0.1; set(sl[0], { d: a && !off ? `M${g.X(0)} ${g.Y(0)}H${g.X(10 * Math.min(1, 2 * a))}${a > 0.5 ? `V${g.Y(24 * (a - 0.5))}` : ""}` : "" }); set(sl[1], { d: b && !off ? `M${g.X(30)} ${g.Y(12)}V${g.Y(12 - 12 * b)}H${g.X(36)}` : "" });
+    const poly = (q) => "M" + q.map(([x, y]) => `${g.X(x)} ${g.Y(y)}`).join("L") + "Z"; set(ar[0], { d: poly([[0, 0], [10, 12], [10, 0]]) }); set(ar[1], { d: poly([[10, 0], [10, 12], [30, 12], [30, 0]]) }); set(ar[2], { d: poly([[30, 0], [30, 12], [36, 0]]) });
+    const w = t > at("why") - 0.1; op(ar[1], go("are:twelve", 0.5)); op(ar[0], w && t > at("why:cut") ? 0 : go("tri:triangles", 0.5)); op(ar[2], go("tri:six", 0.5));
+    v1.show("12 × 20 = 240", go("are:hundred", 0.3), C.blue, g.X(20), g.Y(5.5)); v2.show("60", w ? 0 : go("tri:sixty", 0.3), C.red, g.X(7), g.Y(2.2)); v3.show("36", go("tri:thirty-six", 0.3), C.leaf, g.X(32.2), g.Y(2.2));
+    strips.forEach((e, i) => { const x = i * 10 / 15, h = 1.2 * (x + 1 / 3); set(e, { x: g.X(x), y: g.Y(h), width: g.X(10 / 15) - g.X(0), height: g.Y(0) - g.Y(h) }); op(e, t > at("why:cut") + i * 0.08 ? 1 : 0); }); L.go(); W2.go(); }
+  if (s === 1) { gY.go([[0, 0], [5, 8]], go("you:speeds", 1)); set(yA, { d: `M${gY.X(0)} ${gY.Y(0)}L${gY.X(5)} ${gY.Y(8)}V${gY.Y(0)}Z` }); op(yA, go("yes:triangle", 0.5)); Y.go(); wY.go(); }
+  st.burst(s === 0 ? "sum:three" : "yes:twenty", s ? 1420 : 1640, 560, 380);
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>8.13 Factor pairs</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 8;</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="136.86" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="135.46" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const who = { noor: [150, 1050, 1.35], sami: [1770, 1050, 1.35] }, PN = { panel: [280, 60, 1360, 860] };
+const A = P.stage({ ...who, pip: [1510, 1055, 1.4] }, PN), tl = Array.from({ length: 31 }, () => { const g = G(A), b = box(-24, -24, 48, 48, C.blue, g, 7, { stroke: C.white, "stroke-width": 4 }); g.b = b; return g; }), wA = P.word(A, 960, 170, 110), ls = [0, 1, 2, 3].map((i) => P.card(A, 280, 110, 76, C.leaf)), wA2 = P.word(A, 960, 720, 84, C.red);
+const B = P.stage(who, { ...PN, wall: "#dbe8ef", rug: "#7fa9d6" }), nB = P.word(B, 960, 190, 150), fL = Array.from({ length: 4 }, () => P.word(B, 0, 0, 86, C.blue)), fR = Array.from({ length: 4 }, () => P.word(B, 0, 0, 86, C.red)), jn = Array.from({ length: 4 }, () => shape("", "none", B, { stroke: C.gold, "stroke-width": 9, "stroke-linecap": "round" })), wB = P.word(B, 960, 840, 90, C.leaf);
+const D = P.stage(who, { ...PN, wall: "#e6efd9", rug: "#e98a72" }), kD = Array.from({ length: 24 }, (_, i) => kid(i % 2 ? "sami" : "noor", D)), wD = P.word(D, 960, 830, 100, C.leaf), st = stars(20);
+// [cue, tiles, rows, columns, colour, words]
+const R = [["til:tiles", 24, 3, 8, 0, "24 tiles"], ["one:row", 24, 1, 24, 1, "1 × 24"], ["two:rows", 24, 2, 12, 2, "2 × 12"], ["three:rows", 24, 3, 8, 3, "3 × 8"], ["four:four", 24, 4, 6, 4, "4 × 6"], ["five:rows", 24, 5, 4, 5, "5 × ?"], ["six:rows", 24, 6, 4, 6, "6 × 4"], ["name:pair", 24, 3, 8, 7, "factor pair"], ["sev:tiles", 7, 1, 7, 8, "7 tiles"], ["s1:seven", 7, 1, 7, 8, "1 × 7"], ["sq:four", 16, 4, 4, 9, "4 × 4 = 16"], ["pip:thirty", 31, 1, 31, 10, "31"], ["no:thirty", 31, 1, 31, 10, "1 × 31"], ["no:twelve", 12, 3, 4, 11, "12"]];
+film("Factor pairs", (t) => {
+  const s = scenes([[A], [B, "ord-0.2"], [G(A), "sev-0.2"], [D, "use-0.2"], [G(B), "you-0.2"]]); if (s === 2) op(A, 1); if (s === 4) op(B, 1);
+  if (s === 0 || s === 2) { let i = 0; R.forEach((r, j) => { if (t >= at(r[0]) - 0.2) i = j; }); const r = R[i], q = R[Math.max(0, i - 1)], k = i ? go(at(r[0]) - 0.2, 0.7) : 1, cell = (r2, n) => { const [, N, rows, cols] = r2, z = Math.min(108, 1180 / cols, 470 / rows), over = N - rows * cols; if (n >= N) return null; if (r2[0].startsWith("til")) return [440 + (n % 12) * 94 + 6 * Math.sin(n * 7), 400 + Math.floor(n / 12) * 130 + 26 * Math.sin(n * 3.1), 60, 9 * Math.sin(n * 5)]; const main = n < rows * cols, c = n % cols, w = Math.floor(n / cols); return main ? [960 + (c - (cols - 1) / 2) * z, 470 + (w - (rows - 1) / 2) * z, z, 0] : [960 + (n - rows * cols - (over - 1) / 2) * 90 + 420, 640, 66, 14 * (n % 2 ? 1 : -1)]; };
+    const col = [C.blue, C.red, C.leaf, C.gold, "#8a63b5"]; tl.forEach((g, n) => { const b = cell(r, n), a = i && Math.abs(R[i - 1][1] - r[1]) < 1 ? cell(q, n) : b; if (!b) { op(g, 0); return; } const f = i ? k : 1, x = a[0] + (b[0] - a[0]) * f, y = a[1] + (b[1] - a[1]) * f, z = a[2] + (b[2] - a[2]) * f, w = a[3] + (b[3] - a[3]) * f, en = i ? (q[1] === r[1] ? 1 : pop(at(r[0]) - 0.2 + n * 0.02)) : pop(at("til:tiles") + n * 0.03); put(g, x, y, Math.max(0.001, (z / 50) * en), w); op(g, 1); const lft = r[0] === "five:rows" && n >= 20 && t > at("f1"); set(g.b, { fill: lft ? C.red : r[0] === "five:rows" || r[0].startsWith("til") ? "#8fb6dc" : r[1] === 24 ? col[Math.min(4, r[2])] || C.blue : r[1] === 16 ? C.leaf : C.gold }); });
+    const w3 = r[0] === "no:twelve"; wA.show(r[0] === "s1:seven" ? (t > at("s1:prime") - 0.1 ? "7 is a prime number" : "1 × 7") : w3 ? "12:  1×12,  2×6,  3×4" : r[0] === "name:pair" ? "3 × 8 = 24" : r[5], pop(r[0] === "s1:seven" && t > at("s1:prime") - 0.1 ? "s1:prime" : r[0]) * (r[5].length > 12 || w3 || (r[0] === "s1:seven" && t > at("s1:prime")) ? 0.85 : 1), r[0] === "five:rows" && t > at("f1") ? C.red : i === 0 || r[0] === "sev:tiles" || r[0] === "pip:thirty" ? C.ink : C.leaf);
+    wA2.show(r[0] === "five:rows" ? "4 left over" : r[0] === "name:pair" ? "3 and 8 are factors of 24" : r[0] === "six:rows" ? "the same as 4 × 6" : "", r[0] === "five:rows" ? pop("f1:left") : r[0] === "name:pair" ? pop("name:factors") * 0.9 : r[0] === "six:rows" ? pop("six:had") : 0, r[0] === "name:pair" ? C.blue : C.red, 960, r[0] === "five:rows" ? 748 : 748);
+    ls.forEach((c, j) => c.show(470 + j * 327, 850, ["1 × 24", "2 × 12", "3 × 8", "4 × 6"][j], s ? 0 : pop(["one:twenty", "two:twelve", "three:eight", "four:six"][j]), C.leaf)); A.go({ pip: { hide: t < at("pip") - 0.1, up: hop("pip:lots", 60) }, noor: { mood: during("five") || during("sev") ? "hmm" : "smile" } }); }
+  if (s === 1 || s === 4) { const y = s === 4, th = !y && t > at("thirty") - 0.1, N = y ? 18 : th ? 30 : 24, Q = y ? [[1, 18, "yes:one"], [2, 9, "yes:two"], [3, 6, "yes:three"]] : th ? [[1, 30, "t1:one"], [2, 15, "t1:two"], [3, 10, "t1:three"], [5, 6, "t1:five"]] : [[1, 24, "ord:one"], [2, 12, "ord:two"], [3, 8, "ord:three"], [4, 6, "ord:four"]], m = Q.length; nB.show(N, pop(y ? "you:eighteen" : th ? "thirty:thirty" : "ord"), C.ink); [0, 1, 2, 3].forEach((i) => { const q = Q[i], k = q ? pop(q[2]) : 0, a = 900 - (m - 1 - i) * 145, b = 1020 + (m - 1 - i) * 145; fL[i].show(q ? q[0] : "", k, C.blue, a, 700); fR[i].show(q ? q[1] : "", k, C.red, b, 700); const h = 90 + (m - 1 - i) * 84; set(jn[i], { d: `M${a} 620C${a} ${620 - h} ${b} ${620 - h} ${b} 620` }); op(jn[i], k > 0.3 ? 1 : 0); }); wB.show(y ? "3 pairs" : th ? "4 pairs" : "here they meet", y ? pop("yes:six") : th ? pop("t1:four") : pop("ord:meet"), C.leaf); B.go({ noor: { mood: during("thirty") || during("you") ? "hmm" : "smile" } }); }
+  if (s === 3) { const g = go("use:teams", 0.9), g2 = go(at("use:teams") + 1.3, 0.9), L = (a, b, k) => a + (b - a) * k; kD.forEach((k, i) => { const z0 = [440 + (i % 12) * 94, 420 + Math.floor(i / 12) * 220], T = Math.floor(i / 6), z1 = [440 + T * 345 + (i % 3) * 80, 400 + Math.floor((i % 6) / 3) * 220], T2 = Math.floor(i / 8), z2 = [420 + T2 * 440 + (i % 4) * 78, 400 + Math.floor((i % 8) / 4) * 220]; const x = L(L(z0[0], z1[0], g), z2[0], g2), y = L(L(z0[1], z1[1], g), z2[1], g2); k.pose({ x, y, s: 0.62 }); op(k, pop(at("use:children") - 0.4 + i * 0.02) > 0.1 ? 1 : 0); }); wD.show(g2 > 0.3 ? "3 teams of 8" : "4 teams of 6", g2 > 0.3 ? pop(at("use:teams") + 1.6) : pop("use:teams"), C.leaf); D.go(); }
+  st.burst(s === 0 ? (t < at("name") ? "six:all" : "name:pair") : s === 1 ? (t < at("thirty") ? "ord:meet" : "t1:four") : s === 2 ? (t < at("sq") ? "s1:prime" : t < at("pip") ? "sq:square" : "no:three") : s === 3 ? "use:teams" : "yes:six", 960, 440, 520);
+});
+}
+</script>
+</body>
+</html>

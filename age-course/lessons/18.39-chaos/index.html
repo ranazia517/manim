@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.39 Chaos</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 18; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="238.7" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="237.30" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6, "stroke-linejoin": "round" }, PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v)), R = (i) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, ph = (z) => Math.exp(-z * z / 2), mixv = (a, b, k) => a + (b - a) * k, sm = (k) => k * k * (3 - 2 * k), N = { grid: false, bg: "#10131c" }, W = "#fffdf6", since = (ref) => Math.max(0, t0 - at(ref));
+let t0 = 0;
+const rgb = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), p = h(a), q = h(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * cl(k, 0, 1))).join(",")})`; };
+const heat = (k) => (k < 0.33 ? rgb("#2f5fa8", "#6db59a", k * 3) : k < 0.66 ? rgb("#6db59a", "#f0c25a", k * 3 - 1) : rgb("#f0c25a", "#d8432a", k * 3 - 2));
+const path = (q) => q.map((v, i) => `${i ? "L" : "M"}${v[0].toFixed(1)} ${v[1].toFixed(1)}`).join("");
+const eye = (az, el, cx, cy, s) => (x, y, z = 0) => { const a = x * Math.cos(az) - y * Math.sin(az), b = x * Math.sin(az) + y * Math.cos(az); return [cx + s * a, cy + s * b * Math.sin(el) - s * z * Math.cos(el), b]; };
+// a surface over the square [-r, r] squared, as coloured tiles, the far ones first
+const mesh = (p, n, o = {}) => { const g = G(p), q = Array.from({ length: n * n }, () => shape("", "#fff", g, { stroke: "#1d2433", "stroke-width": 1.5, "stroke-linejoin": "round", ...o })); g.go = (f, e, r, lo, hi, k = 1, keep = () => true) => { op(g, k > 0 ? 1 : 0); if (k <= 0) return g; const L = [], h = 2 * r / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -r + i * h, y = -r + j * h; if (keep(x + h / 2, y + h / 2)) L.push([x, y, e(x + h / 2, y + h / 2)[2]]); } L.sort((a, b) => a[2] - b[2]); q.forEach((s, i) => { const c = L[i]; if (!c) return set(s, { d: "" }); const [x, y] = c, m = f(x + h / 2, y + h / 2); set(s, { d: path([[x, y], [x + h, y], [x + h, y + h], [x, y + h]].map(([u, v]) => e(u, v, f(u, v) * k))) + "Z", fill: heat((m - lo) / (hi - lo)) }); }); return g; }; return g; };
+const arrow = (p, c, w = 9) => { const l = ln("", c, w, p), h = shape("", c, p); return { go(x, y, X, Y, k = 1) { const L = Math.hypot(X - x, Y - y); if (k < 0.01 || L < 2) { op(l, 0); op(h, 0); return this; } op(l, 1); op(h, 1); const a = Math.atan2(Y - y, X - x), s = Math.min(w * 3.2, L * 0.6), ex = x + (X - x) * k, ey = y + (Y - y) * k; set(l, { d: `M${x} ${y}L${ex - s * 0.8 * Math.cos(a)} ${ey - s * 0.8 * Math.sin(a)}` }); set(h, { d: `M${ex} ${ey}L${ex - s * Math.cos(a - 0.45)} ${ey - s * Math.sin(a - 0.45)}L${ex - s * Math.cos(a + 0.45)} ${ey - s * Math.sin(a + 0.45)}Z` }); return this; }, op(k) { op(l, k); op(h, k); } }; };
+
+const DP = (a, b, n) => { const g = 9.8, h = 0.004, L = [], F = (q) => { const [x, y, u, v] = q, d = x - y, D = 2 - Math.cos(d) ** 2; return [u, v, (-g * 2 * Math.sin(x) + g * Math.sin(y) * Math.cos(d) - Math.sin(d) * (v * v + u * u * Math.cos(d))) / D, (2 * g * Math.sin(x) * Math.cos(d) - 2 * g * Math.sin(y) + Math.sin(d) * (2 * u * u + v * v * Math.cos(d))) / D]; }; let q = [a, b, 0, 0]; const ad = (p, k, s) => p.map((z, j) => z + s * k[j]); for (let i = 0; i < n; i++) { if (i % 4 === 0) L.push([q[0], q[1]]); const k1 = F(q), k2 = F(ad(q, k1, h / 2)), k3 = F(ad(q, k2, h / 2)), k4 = F(ad(q, k3, h)); q = q.map((z, j) => z + (h / 6) * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j])); } return L; }, LA = DP(2.1, 2.3, 26000), LB = DP(2.1 + 0.0000175, 2.3, 26000);
+const LZ = (() => { const L = []; let [x, y, z] = [1, 1, 20]; for (let i = 0; i < 9000; i++) { const h = 0.005, a = 10 * (y - x), b = x * (28 - z) - y, c = x * y - (8 / 3) * z; x += h * a; y += h * b; z += h * c; if (i > 300 && i % 2 === 0) L.push([x, y, z]); } return L; })();
+const BIF = (() => { const L = []; for (let i = 0; i < 440; i++) { const r = 2.7 + (1.3 * i) / 440; let x = 0.4; for (let j = 0; j < 220; j++) x = r * x * (1 - x); for (let j = 0; j < 9; j++) { x = r * x * (1 - x); L.push([r, x]); } } return L; })();
+const A = P.paper(), rigs = [["#a9c4e2", C.blue], ["#e2a99a", C.red]].map(([tc, c]) => { const tr = ln("", tc, 5, A, { opacity: 0.8 }), r = ln("", c, 11, A), d = [dot(0, 0, 24, c, A, O), dot(0, 0, 24, c, A, O)]; return { tr, r, d }; }), wA = P.lines(A, [[1540, 240, 76, C.ink, "2 double pendulums", "two:pendulums"], [1540, 360, 76, C.ink, "0.001 degree apart", "two:thousandth"], [1540, 560, 76, C.blue, "like twins, then not", "twi:suddenly"], [1540, 760, 76, C.red, "no dice at all", "nob:dice"]]); dot(620, 470, 13, C.ink, A);
+const B = P.paper(), l1 = P.fn(B, C.blue, 9), l2 = P.fn(B, C.red, 9), er = P.fn(B, "#a9781a", 10), wB = P.lines(B, [[1540, 220, 84, C.blue, "0.506127", "lor:seven"], [1540, 330, 84, C.red, "0.506", "lor:six"], [1540, 510, 72, "#a9781a", "the error doubles", "exp:doubles"], [1540, 610, 72, C.ink, "every 2 days", "exp:days"], [1540, 780, 72, C.leaf, "the butterfly effect", "but:effect"]]), bf = G(B); [[-1], [1]].forEach(([q]) => { shape(`M0 0C${q * 60} -120 ${q * 170} -110 ${q * 150} -20C${q * 140} 20 ${q * 60} 20 0 0Z`, C.gold, bf, O); shape(`M0 0C${q * 60} 20 ${q * 130} 60 ${q * 90} 110C${q * 50} 130 ${q * 10} 60 0 0Z`, "#e0922a", bf, O); }); ln("M0 -50V80", C.ink, 14, bf); ln("M110 640H1190", "#b9c2cc", 4, B);
+const D = P.paper(), sr = Array.from({ length: 40 }, () => dot(0, 0, 10, C.red, D)), sl = ln("", "#e2a99a", 5, D), pbo = P.fn(D, C.blue, 11), pbd = dot(0, 0, 20, C.red, D, O), rl = P.word(D, 640, 200, 100, C.red), bi = BIF.map(([r, x]) => dot(150 + (r - 2.7) * 790, 900 - 760 * x, 2.6, C.ink, D)), ax = ln("M110 900H1190M110 900V130", C.ink, 6, D), wD = P.lines(D, [[1540, 200, 84, C.ink, "x → r x (1 − x)", "sim:times"], [1540, 370, 72, C.blue, "2.8: calm", "smo:settles"], [1540, 470, 72, C.blue, "3.2: two, 3.5: four", "smo:four"], [1540, 580, 76, C.red, "3.6: chaos", "cha:chaos"], [1540, 760, 90, C.leaf, "4.669", "fei:four"], [1540, 870, 72, C.leaf, "Feigenbaum", "fei:same"]].map((q) => (q[2] === 84 ? [q[0], q[1], 78, ...q.slice(3)] : q)));
+const E = P.paper(N), lz = ln("", "#8fd0ef", 3.5, E, { opacity: 0.8 }), lp = dot(0, 0, 15, "#ffd98a", E), wE = P.lines(E, [[1540, 240, 72, "#8fd0ef", "always the same shape", "att:shape"], [1540, 420, 72, W, "climate: the shape", "cli:climate"], [1540, 520, 72, W, "weather: the point", "cli:point"], [1540, 700, 72, "#ffd98a", "planets: a little, too", "sol:chaotic"], [1540, 880, 72, "#f0a58f", "chaos is not chance", "trap:chance"]]);
+const Y = P.ask(), wY = P.lines(Y, [[960, 370, 120, C.ink, "× 2 each day, 10 days", "you:ten"], [960, 570, 110, C.red, "2¹⁰", "yes:ten"], [960, 810, 140, C.leaf, "× 1000", "yes:thousand"]]), st = stars(18);
+film("Chaos", (t) => { t0 = t;
+  const s = scenes([[A], [B, "lor-0.2"], [D, "sim-0.2"], [E, "att-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const n = Math.max(0, Math.floor((t - at("two") - 0.5) * 58)), Z = 205; [[LA, rigs[0]], [LB, rigs[1]]].forEach(([L, r]) => { const P1 = (i) => { const [x, y] = L[cl(i, 0, L.length - 1)]; return [620 + Z * Math.sin(x), 470 + Z * Math.cos(x), 620 + Z * (Math.sin(x) + Math.sin(y)), 470 + Z * (Math.cos(x) + Math.cos(y))]; }, q = P1(n), T = []; for (let i = Math.max(0, n - 150); i <= n; i += 2) { const v = P1(i); T.push([v[2], v[3]]); } set(r.r, { d: `M620 470L${q[0]} ${q[1]}L${q[2]} ${q[3]}` }); set(r.d[0], { cx: q[0], cy: q[1] }); set(r.d[1], { cx: q[2], cy: q[3] }); set(r.tr, { d: path(T) }); }); wA.go(); }
+  if (s === 1) { const g = (x, e) => { const u = (x - 110) / 1080, d = e * 0.0016 * Math.exp(u * 8.4); return 640 - 190 * Math.sin(u * 21 + 1.3 * Math.sin(u * 13) + Math.tanh(d) * 3.5) * (0.6 + 0.35 * Math.sin(u * 7 + Math.tanh(d) * 3)); }, k = cl(since("lor:repeat") / 11, 0, 1), m = t > at("exp") - 0.2 && t < at("but") - 0.2, b = t >= at("but") - 0.2; l1.go((x) => g(x, 0), 110, 1190, m || b ? 0 : k, 500); l2.go((x) => g(x, 1), 110, 1190, m || b ? 0 : k, 500); er.go((x) => Math.max(120, 900 - 6 * Math.exp((x - 110) / 220)), 110, 1190, m ? go("exp", 3) : 0); const f = 0.35 + 0.65 * Math.abs(Math.cos(t * 7)); put(bf, 640, 560 + 20 * Math.sin(2 * t), b ? 2 : 0.001); set(bf, { transform: `translate(640 ${560 + 20 * Math.sin(2 * t)}) scale(${b ? 2 * f : 0.001} ${b ? 2 : 0.001})` }); wB.go(); }
+  if (s === 2) { const m = t > at("fei") - 0.2, r = t < at("smo:three") ? 2.8 : t < at("smo:three#2") ? 3.2 : t < at("cha") - 0.2 ? 3.5 : 3.7; op(rl, m ? 0 : 1); rl.show(t > at("smo") - 0.1 ? "r = " + r : "", m ? 0 : 1); let x = 0.15; const q = [], rf = [["smo", 2.8], ["smo:three", 3.2], ["smo:three#2", 3.5], ["cha", 3.7]].filter(([c]) => t > at(c) - 0.1).pop(), n = rf ? Math.floor(since(rf[0]) * 12) + 2 : 0; sr.forEach((e, i) => { set(e, { cx: 130 + i * 27, cy: 900 - 620 * x }); op(e, !m && i < n ? 1 : 0); if (i < n) q.push([130 + i * 27, 900 - 620 * x]); x = r * x * (1 - x); }); set(sl, { d: q.length > 1 ? path(q) : "" }); op(sl, m ? 0 : 1); const pk = t < at("smo") - 0.1; pbo.go((x) => 900 - 620 * 4 * ((x - 150) / 950) * (1 - (x - 150) / 950), 150, 1100, pk ? go("sim:line", 1.5) : 0); { const u = 0.5 + 0.48 * Math.sin(t * 0.9); set(pbd, { cx: 150 + 950 * u, cy: 900 - 2480 * u * (1 - u) }); op(pbd, pk && t > at("sim:line") + 1.5 ? 1 : 0); } const k = go("fei", 3) * 440; bi.forEach((e, i) => op(e, m && i / 9 < k ? 0.75 : 0)); wD.go(); }
+  if (s === 3) { const n = Math.min(LZ.length - 1, Math.floor(since("att") * 150) + 2), a = 0.75 + 0.15 * Math.sin(t * 0.3), q = LZ.slice(0, n).map(([x, y, z]) => [620 + 17 * (x * Math.cos(a) + y * Math.sin(a)), 1000 - 18.5 * z]); set(lz, { d: path(q) }); set(lp, { cx: q[n - 1][0], cy: q[n - 1][1] }); wE.go(); }
+  if (s === 4) { Y.go(); wY.go(); }
+  st.burst(s === 2 ? "fei:chaos" : "yes:thousand", s === 2 ? 1540 : 960, s === 2 ? 730 : 780, 340);
+});
+}
+</script>
+</body>
+</html>

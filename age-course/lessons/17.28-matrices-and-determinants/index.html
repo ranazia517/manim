@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>17.28 Matrices and determinants</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 17; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="191.58" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="190.18" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6, "stroke-linejoin": "round" }, PI = Math.PI;
+const grid = (p, ox, oy, z, n = 5, o = {}) => { const g = G(p), cl = P.cut(g, ox - 5 * z, oy - 5 * z, 10 * z, 10 * z), ls = Array.from({ length: 4 * n + 2 }, () => ln("", "#c9b98f", 4, cl)), bl = [[2, 1.5], [-2, 1], [-1.2, -1.8], [2.4, -1.6]].map(() => shape("", C.gold, cl, { opacity: 0 })), sq = shape("", "#f4b8a4", cl, { ...O, opacity: 0.85 }), F = ln("", C.ink, 9, cl), a = P.force(g, C.blue, 16), b = P.force(g, C.red, 16); g.go = ([A, B, D, E], { sqk = 1, bk = 0, arr = 1, f = 0 } = {}) => { const X = (x, y) => `${(ox + (A * x + B * y) * z).toFixed(1)} ${(oy - (D * x + E * y) * z).toFixed(1)}`; let i = 0; for (let k = -n; k <= n; k++) { set(ls[i++], { d: `M${X(k, -n)}L${X(k, n)}`, stroke: k ? "#c9b98f" : C.ink }); set(ls[i++], { d: `M${X(-n, k)}L${X(n, k)}`, stroke: k ? "#c9b98f" : C.ink }); } set(sq, { d: `M${X(0, 0)}L${X(1, 0)}L${X(1, 1)}L${X(0, 1)}Z` }); op(sq, 0.85 * sqk); set(F, { d: f ? `M${X(0.3, 0.15)}L${X(0.3, 0.85)}L${X(0.75, 0.85)}M${X(0.3, 0.5)}L${X(0.6, 0.5)}` : "" }); [[2, 1.5], [-2, 1], [-1.2, -1.8], [2.4, -1.6]].forEach(([x, y], j) => { let d = ""; for (let q = 0; q < 36; q++) d += `${q ? "L" : "M"}${X(x + 0.45 * Math.cos(q / 36 * 2 * PI), y + 0.45 * Math.sin(q / 36 * 2 * PI))}`; set(bl[j], { d: d + "Z" }); op(bl[j], 0.7 * bk); }); a.go(ox, oy, A * z, -D * z, arr); b.go(ox, oy, B * z, -E * z, arr); return g; }; return g; };
+const mix = (list) => { let m = [1, 0, 0, 1]; for (const [ref, q, d = 1.2] of list) { const k = go(ref, d); m = m.map((v, i) => v + (q[i] - v) * k); } return m; };
+const rot = (a) => [Math.cos(a), -Math.sin(a), Math.sin(a), Math.cos(a)];
+const A = P.paper(), cb = Array.from({ length: 3 }, () => ln("", C.blue, 9, A)), hs = ln("", C.red, 9, A), pA = [dot(0, 0, 22, C.blue, A, O), dot(0, 0, 22, C.red, A, O)], mA = P.matrix(A, 1000, 540, 120), wA = P.lines(A, [[960, 180, 84, C.ink, "2 rows, 2 columns", "mat:rows"], [560, 660, 84, C.blue, "(2, 1)", "mat:takes"], [1440, 660, 84, C.red, "(3, 5)", "mat:gives"]]), arw = P.force(A, C.ink, 12), arw2 = P.force(A, C.ink, 12);
+const B = P.paper({ grid: false }), gB = grid(B, 600, 560, 104), mB = P.matrix(B, 1530, 300, 130), wB = P.lines(B, [[1530, 560, 68, C.blue, "1st column: the right arrow", "how:column", "all"], [1530, 660, 68, C.red, "2nd column: the up arrow", "how:column#2", "all"], [1530, 580, 76, C.ink, "lines stay straight", "all:straight", "exa"], [1530, 690, 76, C.ink, "0 stays where it is", "all:nought", "exa"], [1530, 600, 84, C.ink, "a stretch", "exa:stretches", "exa:nought#3-0.4"], [1530, 600, 84, C.ink, "a quarter turn", "exa:quarter", "she"], [1530, 600, 84, C.ink, "a shear", "she:shear"]]);
+const D = P.paper({ grid: false }), g1 = grid(D, 400, 470, 72, 4), g2 = grid(D, 1520, 470, 72, 4); const wD = P.lines(D, [[400, 960, 72, C.ink, "turn, then shear", "pro:turn"], [1520, 960, 72, C.ink, "shear, then turn", "pro:first#2"], [960, 330, 72, C.ink, "row × column", "pro:row"], [960, 480, 100, C.red, "S T", "pro:order"], [960, 600, 100, C.red, "≠", "pro:else"], [960, 720, 100, C.red, "T S", "pro:else"], [960, 830, 54, C.ink, "the first: right", "rig:right"]]);
+const E = P.paper({ grid: false }), gE = grid(E, 600, 560, 104), mE = P.matrix(E, 1530, 220, 100), wE = P.lines(E, [[1530, 450, 100, C.red, "det = a d − b c", "det:d"], [1530, 580, 76, C.ink, "every area grows by it", "all2:areas", "neg"], [1530, 580, 76, C.ink, "negative: turned over", "neg:turned", "zer"], [1530, 580, 76, C.ink, "0: squashed onto a line", "zer:squashed", "inv"], [1530, 700, 76, C.red, "no way back", "zer:nobody", "inv"], [1530, 580, 76, C.leaf, "the inverse: back", "inv:inverse"], [1530, 760, 72, C.ink, "swap a, d;  −b, −c;", "inv:swap"], [1530, 860, 72, C.ink, "divide by the det", "inv:divide"]]);
+const F = P.paper(), wF = P.lines(F, [[560, 200, 96, C.ink, "2x + y = 5", "sol:two"], [560, 330, 96, C.ink, "x + y = 3", "sol:x#2"], [560, 520, 110, C.blue, "M x = b", "sol:matrix"], [560, 680, 110, C.blue, "x = M⁻¹ b", "sol:inverse"], [560, 860, 120, C.leaf, "x = 2,  y = 1", "sol:two#2"], [1450, 880, 80, C.red, "det = volume", "thr:volume"], [1450, 180, 72, C.ink, "socks, then shoes!", "trap:socks"]]), bx = ln("", C.ink, 9, F), bf = shape("", "#f4b8a4", F, { opacity: 0.5 }), bv = [P.force(F, C.blue, 14), P.force(F, C.red, 14), P.force(F, C.leaf, 14)];
+const Y = P.ask(), mY = P.matrix(Y, 520, 560, 150), wY = P.lines(Y, [[1250, 420, 110, C.red, "3 × 4 − 1 × 2", "yes:twelve"], [1250, 580, 110, C.red, "12 − 2", "yes:minus"], [1250, 800, 180, C.leaf, "10", "yes:ten"]]), st = stars(18);
+film("Matrices", (t) => {
+  const s = scenes([[A], [B, "how-0.2"], [D, "pro-0.2"], [E, "det-0.2"], [F, "sol-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const q = t > at("mat") - 0.2, a = t * 0.8, pr = (x, y, z) => { const X = x * Math.cos(a) - y * Math.sin(a), Yy = x * Math.sin(a) + y * Math.cos(a); return `${960 + 230 * X} ${590 - 230 * z * 0.94 - 230 * Yy * 0.34}`; }, V = [[-1, -1], [1, -1], [1, 1], [-1, 1]]; set(cb[0], { d: q ? "" : "M" + V.map(([x, y]) => pr(x, y, -1)).join("L") + "Z" }); set(cb[1], { d: q ? "" : "M" + V.map(([x, y]) => pr(x, y, 0.4)).join("L") + "Z" }); set(cb[2], { d: q ? "" : V.map(([x, y]) => `M${pr(x, y, -1)}L${pr(x, y, 0.4)}`).join("") }); set(hs, { d: q ? "" : V.map(([x, y]) => `M${pr(x, y, 0.4)}L${pr(0, 0, 1.5)}`).join("") }); mA.go([1, 1, 2, 1], q ? go("mat:matrix", 0.4) : 0); const u = go("mat:takes", 0.6), v = go("mat:gives", 0.6); op(pA[0], u); op(pA[1], v); set(pA[0], { cx: 560, cy: 540 }); set(pA[1], { cx: 1440, cy: 540 }); arw.go(610, 540, 190, 0, u); arw2.go(1200, 540, 190, 0, v); wA.go(); }
+  if (s === 1) { const m = mix([["how:first", [2, 0, 1, 1]], ["how:second", [2, -1, 1, 1]], ["exa", [1, 0, 0, 1], 0.5], ["exa:stretches", [2, 0, 0, 3]], ["exa:nought#3-0.4", [1, 0, 0, 1], 0.5]]), r = go("exa:quarter", 1.2), h = go("she", 0.5), sh = go("she:shear", 1.2); gB.go(sh > 0 || h > 0.99 ? [1, sh, 0, 1] : h > 0 ? rot(PI / 2 * (1 - h)) : r > 0 ? rot(r * PI / 2) : m); const f1 = (v) => String(Math.round(v * 10) / 10); mB.go(t > at("she") ? [1, 1, 0, 1] : t > at("exa:nought#3") - 0.4 ? [0, -1, 1, 0] : t > at("exa") ? [2, 0, 0, 3] : m.map(f1), 1); wB.go(); }
+  if (s === 2) { const T = go("pro:turn", 1), S = go("pro:shear", 1), S2 = go("pro:shear#2", 1), T2 = go("pro:turn#2", 1), mul = (P1, Q) => [P1[0] * Q[0] + P1[1] * Q[2], P1[0] * Q[1] + P1[1] * Q[3], P1[2] * Q[0] + P1[3] * Q[2], P1[2] * Q[1] + P1[3] * Q[3]], big = [2, 0, 0, 2]; g1.go(mul(mul([1, S, 0, 1], rot(T * PI / 2)), big), { f: 1, arr: 0 }); g2.go(mul(mul(rot(T2 * PI / 2), [1, S2, 0, 1]), big), { f: 1, arr: 0 }); wD.go(); }
+  if (s === 3) { const M1 = [2, 1, 0.5, 1.5], m = mix([["det:after", M1], ["neg", [1, 0, 0, 1], 0.5], ["neg:turned", [-1.2, 0.4, 0.2, 1.3], 1.8], ["zer", [1, 0, 0, 1], 0.4], ["zer:squashed", [1.4, 1.4, 0.7, 0.7], 1.6], ["inv", M1, 0.5], ["inv:way", [1, 0, 0, 1], 2]]); gE.go(m, { bk: go("all2:circle", 0.4) * (t > at("inv") ? 0 : 1) }); mE.go(["a", "b", "c", "d"], 1); wE.go(); }
+  if (s === 4) { const k = go("thr:three", 0.8), a = 0.5 + 0.35 * Math.sin((t - at("thr")) * 0.5), pr = ([x, y, z]) => { const X = x * Math.cos(a) - y * Math.sin(a), Yy = x * Math.sin(a) + y * Math.cos(a); return [1400 + 200 * X, 730 - 200 * z * 0.94 - 200 * Yy * 0.34]; }, e = [[1.5, 0, 0.1], [0.3, 1.4, 0], [0.2, 0.3, 1.5]], sm = (...q) => pr(q.reduce((u, i) => u.map((v, j) => v + e[i][j]), [0, 0, 0])), J = (...L) => "M" + L.map((q) => q.join(" ")).join("L"); op(bx, k); op(bf, 0.5 * k); set(bx, { d: J(sm(), sm(0), sm(0, 1), sm(1), sm()) + J(sm(2), sm(0, 2), sm(0, 1, 2), sm(1, 2), sm(2)) + J(sm(), sm(2)) + J(sm(0), sm(0, 2)) + J(sm(0, 1), sm(0, 1, 2)) + J(sm(1), sm(1, 2)) }); set(bf, { d: J(sm(), sm(0), sm(0, 2), sm(2)) + "Z" + J(sm(2), sm(0, 2), sm(0, 1, 2), sm(1, 2)) + "Z" }); const o = sm(); bv.forEach((f, i) => { const q = sm(i); f.go(o[0], o[1], q[0] - o[0], q[1] - o[1], k); }); wF.go(); }
+  if (s === 5) { Y.go(); mY.go([3, 1, 2, 4], go("you:three", 0.4)); wY.go(); }
+  st.burst(s === 4 ? "sol:two#2" : "yes:ten", s === 4 ? 560 : 1250, s === 4 ? 840 : 780, 330);
+});
+}
+</script>
+</body>
+</html>

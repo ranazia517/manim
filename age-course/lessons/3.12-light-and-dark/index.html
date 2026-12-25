@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>3.12 Light and dark</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="73.77" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="72.37" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, film } = K;
+{ // the lesson
+const D = add("defs", {}), gr = add("radialGradient", { id: "spot" }, D); for (const [o, c] of [["0", 1], ["0.72", 1], ["1", 0]]) add("stop", { offset: o, "stop-color": "#000", "stop-opacity": c }, gr);
+const mk = add("mask", { id: "beam", maskUnits: "userSpaceOnUse", x: -20, y: -20, width: 1960, height: 1120 }, D); box(-20, -20, 1960, 1120, "#fff", mk, 0); const hole = oval(0, 0, 210, 210, "url(#spot)", mk), cone = shape("", "#000", mk, { opacity: 0.55 });
+const A = G(), R = room(A, "#ffe1b0", "#7fb7d8"); box(1010, 330, 560, 26, C.wood, A, 8); box(1040, 356, 24, 40, C.dark, A, 0); box(1516, 356, 24, 40, C.dark, A, 0); op(R.window, 0);
+const ball = P.ball(A, C.red, 80), ted = P.teddy(A), pp = pip(A), sock = put(P.sock(A, C.green, "stripes"), 820, 960, 0.75, 70), books = [C.red, C.blue, C.gold, C.green].map((c, i) => box(1060 + i * 46, 190 + (i % 2) * 20, 40, 140 - (i % 2) * 20, c, A, 5)), lampG = G(A); ln("M330 0V130", C.dark, 10, lampG); const bulb = dot(330, 208, 34, "#fff3b0", lampG), shade = shape("M260 210L300 130H360L400 210Z", C.red, lampG), glow = shape("M262 214H398L620 700H40Z", "#fff3b0", lampG, { opacity: 0.35 }); lampG.setAttribute("transform", "translate(400 0)");
+const noor = kid("noor", A), torch = P.torch(A), dark = box(-20, -20, 1960, 1120, "#10142e", A, 0, { mask: "url(#beam)" }), lightCone = shape("", "#fff3b0", A), eyesG = G(A), ey = [-24, 24].map((x) => { const g = G(eyesG); g.x = x; oval(0, 0, 12, 14, C.white, g); oval(0, 0, 7, 9, C.ink, g); return g; });
+const E = G(), back = box(0, 0, 1920, 1080, "#ffd88a", E, 0), n2 = kid("noor", E), s2 = kid("sami", E), O = G(), M = meadow(O), sun = M.children[1], night = box(0, 0, 1920, 1080, "#141a44", O, 0), stl = Array.from({ length: 40 }, (_, i) => dot((i * 487) % 1920, (i * 173) % 560, 3 + (i % 3) * 1.6, "#fff6cf", O)), moon = G(O); shape("M20 -90A92 92 0 1 0 80 50A74 74 0 0 1 20 -90Z", "#fff0b5", moon); const nest = G(O), p3 = pip(O), nf = shape("M-150 -70Q0 -20 150 -70Q130 30 0 30Q-130 30 -150 -70Z", C.dark, G(O)), n3 = kid("noor", O), s3 = kid("sami", O), st = stars();
+film("Light and dark", (t) => {
+  const eyes = t > at("eyes") - 0.4 && t < at("off2") - 0.4, out = t > at("sun") - 0.4, a = !eyes && !out; op(A, a ? 1 : 0); op(E, eyes ? 1 : 0); op(O, out ? 1 : 0);
+  if (a) { R.go(); const off = (t > at("off") && t < at("on")) || t > at("off2"), tor = t > at("beam"), wig = during("room:colours") || during("on:there", 0, 0.6) ? 1 : 0;
+    put(ball, 1080 + 0, 880 - 0 + (wig ? -20 * Math.abs(Math.sin(t * 6)) : 0), 1); put(ted, 1530, 960, 1.15); ted.go({ up: wig || during("bear", 0, 0.8) ? 1 : 0 }); pp.pose({ x: 1400, y: 330, s: 1.15, look: [-0.5, 0.5], talk: during("pip"), up: hop("pip", 40), flap: during("pip", 0, 0.5) });
+    op(glow, off ? 0 : 0.35); set(bulb, { fill: off ? "#7a7a86" : "#fff3b0" });
+    const hx = 104, held = t > at("off2:torch") - 0.4, rh = held ? [96, -140] : during("room", 0, 0.5) ? [104, -190] : undefined; noor.pose({ x: 380, y: 985, s: 1.75, look: [0.8, off && !tor ? 0 : -0.2], rh, mood: off && !tor ? "oh" : during("bear", 0, 1) || during("ball", 0, 1) || during("pip", 0, 1) || during("on") ? "open" : "smile" });
+    // The torch points at the wall, then the teddy, the ball and Pip.
+    const K = [["beam", 0.01, [900, 520]], ["beam+0.9", 1.4, [1240, 620]], ["bear-0.7", 0.7, [1530, 800]], ["ball-0.8", 0.7, [1080, 880]], ["pip-0.8", 0.7, [1400, 260]]]; let [bx, by] = [900, 520]; for (const [m, d, [x, y]] of K) { const k = go(m, d); bx += (x - bx) * k; by += (y - by) * k; }
+    const [tx, ty] = noor.out([100, -142]), an = Math.atan2(by - ty, bx - tx); op(torch, held ? 1 : 0); put(torch, tx + 20 * Math.cos(an), ty + 20 * Math.sin(an), 0.95, (an * 180) / Math.PI); const cx = tx + 70 * Math.cos(an), cy = ty + 70 * Math.sin(an), RR = 215, nx = -Math.sin(an), ny = Math.cos(an), d = `M${cx + nx * 28} ${cy + ny * 28}L${bx + nx * RR * 0.92} ${by + ny * RR * 0.92}L${bx - nx * RR * 0.92} ${by - ny * RR * 0.92}L${cx - nx * 28} ${cy - ny * 28}Z`;
+    set(hole, { cx: bx, cy: by, rx: RR + 25, ry: RR + 25 }); op(hole, tor ? 1 : 0); set(cone, { d }); op(cone, tor ? 0.5 : 0); set(lightCone, { d }); op(lightCone, tor ? 0.16 : 0); op(dark, off ? (tor ? 0.9 : 0.93) : 0);
+    op(eyesG, off && !tor ? 1 : 0); const [ex, ey0] = noor.out([10, -216]); put(eyesG, ex, ey0, 1.75); ey.forEach((e) => put(e, e.x, 0, 1, 0, (t % 2.7) > 2.55 ? 0.1 : 1)); if (t > at("bear")) st.burst(t > at("pip") ? "pip" : t > at("ball") ? "ball" : "bear", bx, by, 300); else st.burst("on:there", 1200, 500, 500); }
+  if (eyes) { const c = go("eyes:cover-0.1", 0.4) * (1 - go("eyes2:open", 0.35)), H = (s) => [s * (68 - 42 * c), -86 - 128 * c]; for (const [k, x] of [[n2, 660], [s2, 1260]]) k.pose({ x, y: 1010, s: 2.4, lh: H(-1), rh: H(1), mood: c > 0.5 ? "smile" : "open", front: true }); set(back, { fill: c > 0.6 ? "#59608f" : "#ffd88a" }); st.burst("eyes2:light", 960, 420, 600); }
+  if (out) { M.go(); const n = go("night", 2.2); put(sun, 1700 - 740 * 0, 190 + 700 * n, 1 + 0.25 * show("sun:big", "sun.end+0.6", 0.5)); op(sun, 1 - go("night+1.4", 0.6)); op(night, 0.72 * n); stl.forEach((s, i) => op(s, n * (0.6 + 0.4 * Math.sin(t * 2 + i)))); put(moon, 420, 260 + 300 * (1 - go("night+1", 1.4)), 1.2); op(moon, go("night+1", 1)); const sl = t > at("moon") - 0.2;
+    put(nf.parentNode, 1450, 985, 1.25); p3.pose({ x: 1450, y: 945, s: 1.7, look: [-0.5, 0], mood: sl ? "shut" : "smile", tilt: sl ? 6 : 0 }); n3.pose({ x: 560, y: 985, s: 1.7, look: [0.7, n > 0.5 ? 0 : -0.5], rh: t > at("moon") ? wave(1) : during("sun", 0, 0.4) ? [80, -240] : undefined, mood: "smile" }); s3.pose({ x: 880, y: 985, s: 1.7, look: [0.7, n > 0.5 ? 0 : -0.5], rh: t > at("bye") ? wave(1) : undefined, mood: "smile" }); }
+});
+}
+</script>
+</body>
+</html>

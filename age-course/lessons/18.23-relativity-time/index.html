@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.23 Relativity: time</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 18; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="222.21" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="220.81" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6, "stroke-linejoin": "round" }, PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v)), R = (i) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, ph = (z) => Math.exp(-z * z / 2), mixv = (a, b, k) => a + (b - a) * k, sm = (k) => k * k * (3 - 2 * k), N = { grid: false, bg: "#10131c" }, W = "#fffdf6", since = (ref) => Math.max(0, t0 - at(ref));
+let t0 = 0;
+const rgb = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), p = h(a), q = h(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * cl(k, 0, 1))).join(",")})`; };
+const heat = (k) => (k < 0.33 ? rgb("#2f5fa8", "#6db59a", k * 3) : k < 0.66 ? rgb("#6db59a", "#f0c25a", k * 3 - 1) : rgb("#f0c25a", "#d8432a", k * 3 - 2));
+const path = (q) => q.map((v, i) => `${i ? "L" : "M"}${v[0].toFixed(1)} ${v[1].toFixed(1)}`).join("");
+const eye = (az, el, cx, cy, s) => (x, y, z = 0) => { const a = x * Math.cos(az) - y * Math.sin(az), b = x * Math.sin(az) + y * Math.cos(az); return [cx + s * a, cy + s * b * Math.sin(el) - s * z * Math.cos(el), b]; };
+// a surface over the square [-r, r] squared, as coloured tiles, the far ones first
+const mesh = (p, n, o = {}) => { const g = G(p), q = Array.from({ length: n * n }, () => shape("", "#fff", g, { stroke: "#1d2433", "stroke-width": 1.5, "stroke-linejoin": "round", ...o })); g.go = (f, e, r, lo, hi, k = 1, keep = () => true) => { op(g, k > 0 ? 1 : 0); if (k <= 0) return g; const L = [], h = 2 * r / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -r + i * h, y = -r + j * h; if (keep(x + h / 2, y + h / 2)) L.push([x, y, e(x + h / 2, y + h / 2)[2]]); } L.sort((a, b) => a[2] - b[2]); q.forEach((s, i) => { const c = L[i]; if (!c) return set(s, { d: "" }); const [x, y] = c, m = f(x + h / 2, y + h / 2); set(s, { d: path([[x, y], [x + h, y], [x + h, y + h], [x, y + h]].map(([u, v]) => e(u, v, f(u, v) * k))) + "Z", fill: heat((m - lo) / (hi - lo)) }); }); return g; }; return g; };
+const arrow = (p, c, w = 9) => { const l = ln("", c, w, p), h = shape("", c, p); return { go(x, y, X, Y, k = 1) { const L = Math.hypot(X - x, Y - y); if (k < 0.01 || L < 2) { op(l, 0); op(h, 0); return this; } op(l, 1); op(h, 1); const a = Math.atan2(Y - y, X - x), s = Math.min(w * 3.2, L * 0.6), ex = x + (X - x) * k, ey = y + (Y - y) * k; set(l, { d: `M${x} ${y}L${ex - s * 0.8 * Math.cos(a)} ${ey - s * 0.8 * Math.sin(a)}` }); set(h, { d: `M${ex} ${ey}L${ex - s * Math.cos(a - 0.45)} ${ey - s * Math.sin(a - 0.45)}L${ex - s * Math.cos(a + 0.45)} ${ey - s * Math.sin(a + 0.45)}Z` }); return this; }, op(k) { op(l, k); op(h, k); } }; };
+
+const mir = (p, x, y, w = 130) => box(x - w / 2, y - 9, w, 18, "#c2c9d1", p, 4, O), car = (p) => { const g = G(p); box(-190, -190, 380, 330, "#cfe0f0", g, 26, O); dot(-110, 150, 34, C.ink, g); dot(110, 150, 34, C.ink, g); mir(g, 0, -150); mir(g, 0, 110); return g; }, saw = (u) => { const q = ((u % 2) + 2) % 2; return q < 1 ? q : 2 - q; };
+const A = P.paper(N), wv = P.fn(A, "#8fd0ef", 10), lr = ln("M110 760H1190", "#ffd98a", 9, A), lp = dot(0, 760, 26, "#ffd98a", A), run = put(P.jet ? G(A) : G(A), 0, 0), wA = P.lines(A, [[1540, 240, 72, W, "after a wave: slower", "ask:slower"], [1540, 420, 72, "#ffd98a", "after light?", "ask:light"], [1540, 560, 90, C.red, "no: always c", "mea:c"], [1540, 760, 68, W, "1. same laws for all", "two:laws"], [1540, 870, 68, W, "2. same c for all", "two:speed"]]); say(200, 860, "light", 60, "#ffd98a", A); say(200, 470, "water", 60, "#8fd0ef", A); const boat = dot(0, 0, 24, C.gold, A, O);
+const B = P.paper(), rail = ln("M0 742H1240", C.ink, 7, B), tr = car(B), pth = ln("", C.red, 7, B), ph1 = dot(0, 0, 22, C.gold, B, O), bc = box(1240, 0, 680, 1080, "#f4ede0", B, 0), tk = P.word(B, 600, 900, 76, C.ink), wB = P.lines(B, [[1575, 230, 72, C.blue, "for her: straight up", "tra:straight"], [1575, 390, 72, C.red, "for you: slanted", "you2:slanted"], [1575, 550, 72, C.ink, "longer way, same c", "sam:same"], [1575, 690, 72, C.red, "so more time", "sam:more"], [1575, 850, 72, C.red, "the clock is slow", "sam:slower"]]);
+const D = P.paper(), tri = ln("M200 760H860V300Z", C.ink, 9, D), rt = ln("M810 760V710H860", C.ink, 6, D); const tl = [say(480, 470, "c t", 96, C.red, D), say(530, 860, "v t", 96, C.blue, D), say(990, 550, "c t₀", 96, C.leaf, D)], wD = P.lines(D, [[1530, 240, 72, C.ink, "(c t)² = (v t)² + (c t₀)²", "pyt:pythagoras"], [1530, 440, 110, C.red, "t = γ t₀", "gam:gamma"], [1530, 580, 72, C.ink, "γ = 1 ÷ √(1 − v²/c²)", "gam:root"], [1530, 760, 72, C.blue, "0.6 c:  γ = 1.25", "num:sixty"], [1530, 870, 72, C.blue, "0.99 c:  γ = 7", "num:ninety-nine"]]);
+const E = P.paper(), wE = P.lines(E, [[1530, 240, 76, C.ink, "every clock,", "all:clock"], [1530, 340, 76, C.ink, "the heart as well", "all:heart"], [1530, 480, 76, C.red, "time itself", "all:itself"], [1530, 660, 72, C.blue, "for her: yours is slow", "sym:slow"], [1530, 770, 72, C.leaf, "both are right!", "sym:right"]]), ck = [[380, C.red], [900, C.blue]].map(([x, c]) => { const g = put(G(E), x, 480), r = dot(0, 0, 190, "#fffdf6", g, { stroke: c, "stroke-width": 14 }); for (let i = 0; i < 12; i++) ln(`M${160 * Math.sin((i * PI) / 6)} ${160 * Math.cos((i * PI) / 6)}L${176 * Math.sin((i * PI) / 6)} ${176 * Math.cos((i * PI) / 6)}`, C.ink, 7, g); const h = ln("M0 20V-140", C.ink, 10, g); return h; }), eg = P.word(E, 640, 850, 72, C.ink);
+const F = P.paper(N), gr = box(0, 880, 1240, 200, "#3d6b3a", F, 0), mu = Array.from({ length: 9 }, () => dot(0, 0, 13, "#8fd0ef", F)), f1 = ln("M130 420H1150", "#565d70", 5, F, { "stroke-dasharray": "16 14" }), jt = P.globe(F, 210), jp = dot(0, 0, 18, "#ffd98a", F), sr = G(F), tw = [dot(0, 0, 22, C.red, sr), dot(150, 860, 22, C.blue, sr)], ws = ln("M150 860V200", C.blue, 8, sr), wr = ln("", C.red, 8, sr); dot(1050, 530, 30, "#ffd98a", sr); const wF = P.lines(F, [[1540, 200, 72, "#8fd0ef", "muons: 2 millionths of 1 s", "muo:muons"], [1540, 300, 72, W, "enough for 600 m", "muo:six"], [1540, 400, 72, "#9fe8b8", "yet they arrive", "muo:reach"], [1540, 560, 72, "#ffd98a", "1971: clocks in jets", "pla:clocks"], [1540, 720, 72, "#f0a58f", "the twin who flew", "twi:twin"], [1540, 820, 72, "#f0a58f", "is younger", "twi:younger"], [1540, 960, 68, W, "one second stays one second", "trap:second"]].map((q) => (q[4].length > 21 ? [...q.slice(0, 2), 60, ...q.slice(3)] : q)));
+const Y = P.ask(), wY = P.lines(Y, [[960, 400, 120, C.ink, "γ = 2,  on board 1 year", "you:gamma"], [960, 730, 150, C.leaf, "2 years", "yes:two"]]), st = stars(18);
+film("Relativity: time", (t) => { t0 = t;
+  const s = scenes([[A], [B, "clo-0.2"], [D, "pyt-0.2"], [E, "all-0.2"], [F, "muo-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { wv.go((x) => 340 - 60 * Math.sin((x - 200 * t) / 90), 110, 1190, 1); const bx = 200 + ((150 * t) % 900); set(boat, { cx: bx, cy: 340 - 60 * Math.sin((bx - 200 * t) / 90) - 20 }); set(lp, { cx: 110 + ((t * 620) % 1080) }); wA.go(); }
+  if (s === 1) { const mv = t > at("tra") - 0.1, T1 = 1.1, tt = mv ? since("tra") : since("clo"), vx = 260, per = 1500, x = mv ? -200 + ((tt * vx) % per) : 640, y = 590, u = tt / T1, yy = (k) => mixv(y + 95, y - 135, saw(k)); put(tr, x, y); op(rail, mv ? 1 : 0); set(ph1, { cx: x, cy: yy(u) }); const show = t > at("you2:slanted") ? 1 : 0, q = []; if (show) { const n = Math.min(4, u); for (let i = 0; i <= 60; i++) { const uu = u - n + (n * i) / 60, xx = x - (u - uu) * T1 * vx; if (xx < -200) continue; q.push([xx, yy(uu)]); } } set(pth, { d: q.length > 1 ? path(q) : "" }); tk.show(Math.floor(u) % 2 ? "tock" : "tick", t < at("tra") ? 1 : 0); wB.go(); }
+  if (s === 2) { ["pyt:slanted", "pyt:train", "pyt:height"].forEach((r, i) => op(tl[i], go(r, 0.4))); op(rt, go("pyt:right", 0.4)); wD.go(); }
+  if (s === 3) { const sw = t > at("sym:her") - 0.2, a = since("all") * 50; set(ck[0], { transform: `rotate(${sw ? a * 1 : a * 0.6})` }); set(ck[1], { transform: `rotate(${sw ? a * 0.6 : a})` }); eg.show(sw ? "seen from the train" : "seen from the platform", 1); wE.go(); }
+  if (s === 4) { const m = t < at("pla") - 0.2 ? 0 : t < at("twi") - 0.2 ? 1 : 2; op(gr, m === 0 ? 1 : 0); op(f1, m === 0 ? 1 : 0); mu.forEach((e, i) => { const u = (t * 0.5 + R(i)) % 1, lv = t < at("muo:reach") ? 0.42 : 1, x = 180 + i * 115; set(e, { cx: x + 30 * u, cy: 90 + 790 * u }); op(e, m === 0 ? (u < lv ? 1 : Math.max(0, 1 - (u - lv) * 8)) : 0); }); put(jt, 640, 530, m === 1 ? 1 : 0.001); const ja = t * 0.9; set(jp, { cx: 640 + 270 * Math.cos(ja), cy: 530 - 270 * Math.sin(ja) }); op(jp, m === 1 ? 1 : 0); op(sr, m === 2 ? 1 : 0); const k = cl(since("twi:flies") / 5, 0, 1), px = k < 0.5 ? 150 + 1800 * k : 1050 - 1800 * (k - 0.5), py = 860 - 660 * k; set(tw[0], { cx: px, cy: py }); set(tw[1], { cy: py }); set(wr, { d: k < 0.5 ? `M150 860L${px} ${py}` : `M150 860L1050 530L${px} ${py}` }); set(ws, { d: `M150 860V${py}` }); wF.go(); }
+  if (s === 5) { Y.go(); wY.go(); }
+  st.burst(s === 2 ? "gam:gamma" : "yes:two", s === 2 ? 1530 : 960, s === 2 ? 410 : 700, 320);
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>15.22 Electromagnetic induction</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 15; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="179.49" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="178.09" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 8 };
+// A coil seen from the side, in two halves so that a magnet can go through it.
+const coil = (p, x, y, n = 7, w = 420, r = 130) => { const b = G(p), g = { b, front: null }; const mk = (q, up) => { for (let i = 0; i < n; i++) { const X = x - w / 2 + (w * (i + 0.5)) / n; ln(up ? `M${X} ${y - r}A34 ${r} 0 0 0 ${X} ${y + r}` : `M${X} ${y - r}A34 ${r} 0 0 1 ${X + w / n * 0} ${y + r}`, "#c9763f", 17, q); } }; mk(b, true); g.fr = () => { const f = G(p); mk(f, false); return f; }; return g; };
+const meter = (p, x, y) => { const g = put(G(p), x, y); shape("M-170 60A170 170 0 0 1 170 60Z", C.white, g, O); say(0, 40, "V", 54, C.grey, g); for (const a of [-60, -30, 0, 30, 60]) ln("M0 -130V-150", C.ink, 6, put(G(g), 0, 60, 1, a)); const n = ln("M0 0V-140", C.red, 10, g); g.go = (v) => put(n, 0, 60, 1, 60 * Math.max(-1, Math.min(1, v))) && g; return g; };
+const A = P.paper(), bA = coil(A, 760, 420), mg = P.barmag(A, 400, 110, "N"), fA = bA.fr(), mt = meter(A, 760, 800), wr = ln("M570 550V840H590M950 550V840H930", "#c9763f", 13, A), wA = P.lines(A, [[1530, 180, 84, C.ink, "Faraday, 1831", "ask:faraday", "sti"], [1530, 180, 90, C.ink, "at rest: nothing", "sti:nothing", "lin"], [1530, 330, 90, C.red, "moving: a voltage!", "mov:needle", "lin"], [1530, 500, 90, C.leaf, "the change counts", "mov:change", "lin"], [1530, 180, 84, C.blue, "field lines through", "lin:lines", "big"], [1530, 290, 84, C.blue, "the coil change", "lin:changes", "big"], [1530, 460, 90, C.red, "induction", "lin:induction", "big"], [1530, 180, 84, C.ink, "faster", "big:faster", "len"], [1530, 300, 84, C.ink, "a stronger magnet", "big:stronger", "len"], [1530, 420, 84, C.ink, "more turns", "big:turns", "len"], [1530, 180, 90, C.red, "Lenz's law:", "len:law"], [1530, 300, 80, C.ink, "it fights the change", "len:fights"], [1530, 560, 80, C.leaf, "work in, energy out", "wor:work"]]), fl = [-2, -1, 1, 2].map(() => ln("", C.blue, 6, A)), lz = [P.word(A, 0, 0, 100), P.force(A, C.red, 20)];
+A.insertBefore(mt, bA.b); A.insertBefore(wr, bA.b);
+const D = P.paper(), pipes = [[560, "#cfd8de", "plastic"], [1160, "#d98a55", "copper"]].map(([x, c, n]) => { box(x - 80, 170, 160, 700, c, D, 0, { ...O, opacity: 0.55 }); say(x, 960, n, 84, C.ink, D); const m = G(D); box(-52, -60, 104, 60, C.red, m, 0, O); box(-52, 0, 104, 60, C.blue, m, 0, O); return m; }), ed = [0, 1].map(() => oval(1160, 0, 96, 22, "none", D, { stroke: C.gold, "stroke-width": 10 })), wD = P.lines(D, [[1580, 400, 84, C.red, "currents in the", "pip:currents"], [1580, 510, 84, C.red, "pipe slow it down", "pip:slow"]]);
+const E = P.paper(); box(110, 330, 180, 420, C.red, E, 8, O); say(200, 580, "N", 120, C.white, E); box(750, 330, 180, 420, C.blue, E, 8, O); say(840, 580, "S", 120, C.white, E); const co = G(E); ln("M-180 0H180", "#c9763f", 26, co); dot(-180, 0, 34, C.gold, co, O); dot(180, 0, 34, C.leaf, co, O); dot(0, 0, 40, C.ink, co); P.axes(E, 1060, 540, 700, 280, 260, "", "V"); const vg = P.fn(E, C.red, 13), wE = P.lines(E, [[520, 170, 90, C.ink, "a generator", "gen:generator"], [1410, 160, 84, C.red, "alternating current", "gen:alternating"], [960, 960, 84, C.blue, "steam, water or wind turns the wheel", "pla:steam"]]);
+const F = P.paper(), wF = P.lines(F, [[960, 190, 90, C.ink, "the induction hob", "mor:hob"], [960, 320, 90, C.ink, "the phone that charges without a cable", "mor:phone"], [960, 450, 90, C.ink, "microphone, bank card", "mor:microphone"], [960, 760, 110, C.red, "not the field: the change", "trap:change"]]);
+const Y = P.ask(), whl = put(G(Y), 440, 640); dot(0, 0, 220, "none", whl, { stroke: C.ink, "stroke-width": 24 }); const sk = G(whl); for (let i = 0; i < 8; i++) ln("M0 0V-210", C.grey, 6, put(G(sk), 0, 0, 1, i * 45)); dot(0, 0, 26, C.ink, whl); const lmp = put(P.bulb(Y), 760, 420, 0.8), wY = P.lines(Y, [[1370, 380, 90, C.ink, "lamp on: pedalling is ...", "you:pedalling"], [1370, 580, 120, C.leaf, "harder", "yes:harder"], [1370, 780, 84, C.red, "the current fights the turning", "yes:fights"]]), st = stars(18);
+film("Electromagnetic induction", (t) => {
+  const s = scenes([[A], [D, "pip-0.2"], [E, "gen-0.2"], [F, "mor-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const osc = (r, w) => 0.5 - 0.5 * Math.cos(Math.max(0, t - at(r)) * w); const pos = (T) => { const G2 = (r, d) => { const k = clamp((T - at(r)) / d); return k * k * (3 - 2 * k); }; if (T < at("mov") - 0.05) return G2("sti:put", 0.9) * (1 - G2("mov-0.9", 0.8)); if (T < at("lin")) return G2("mov:in", 0.5) - G2("mov:out", 0.5) + G2("mov:holding-0.8", 0.5); const w = T < at("big:faster") ? 1.6 : T < at("len") ? 5 : 1.6, r = T < at("big:faster") ? at("lin") : T < at("len") ? at("big:faster") : at("len"); return 0.5 + 0.5 * Math.cos((T - r) * w); }; const p = pos(t), v = (pos(t + 0.03) - pos(t - 0.03)) / 0.06; put(mg, 130 + 630 * p, 420); op(mg, go("sti", 0.3) || (t < at("sti") ? 0 : 1)); mt.go(t < at("mov") - 0.1 ? 0 : v * (t > at("big:faster") && t < at("len") ? 0.42 : 0.5)); const l = t > at("lin") - 0.1 && t < at("len") ? 1 : 0, mx = 130 + 630 * p; fl.forEach((e, i) => { const q = [-2, -1, 1, 2][i], h = q * 80; set(e, { d: `M${mx + 200} ${420 + q * 14}C${mx + 330} ${420 + h * 1.1} ${mx + 200} ${420 + h * 2.1} ${mx} ${420 + h * 2.1}S${mx - 330} ${420 + h * 1.1} ${mx - 200} ${420 + q * 14}` }); op(e, l * 0.8); }); const L = t > at("len") ? 1 : 0; lz[0].show(v >= 0 ? "N" : "S", L * go("len:becomes", 0.4), v >= 0 ? C.red : C.blue, 470, 200); lz[1].go(mx + 200, 150 + 190, v >= 0 ? -170 : 170, 0, L * go("len:pushes", 0.4)); wA.go(); }
+  if (s === 1) { const r = Math.max(0, t - at("pip:drop") - 0.4), c = 1.0; const y1 = Math.min(800, 90 + 900 * r * r), y2 = Math.min(800, 90 + 95 * r); put(pipes[0], 560, y1); put(pipes[1], 1160, y2); ed.forEach((e, i) => { set(e, { cy: y2 + (i ? 100 : -100) }); op(e, y2 > 200 && y2 < 790 ? go("pip:currents", 0.3) : 0); }); wD.go(); }
+  if (s === 2) { const u = Math.max(0, t - at("gen")) * 2; put(co, 520, 540, 1, (u * 180) / Math.PI); vg.go((x) => 540 - 220 * Math.sin(((x - 1060) / 640) * 12.566), 1060, 1700, Math.min(1, u / 12.566), 240); wE.go(); }
+  if (s === 3) wF.go();
+  if (s === 4) { put(sk, 0, 0, 1, t * 200); lmp.go(0.8 + 0.2 * Math.sin(t * 10)); Y.go(); wY.go(); }
+  st.burst(s === 0 ? "mov:change" : "yes:harder", s ? 1370 : 1530, s ? 580 : 500, 320);
+});
+}
+</script>
+</body>
+</html>

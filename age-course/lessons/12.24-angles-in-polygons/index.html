@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>12.24 Angles in polygons</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 12; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="156.22" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="154.82" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const reg = (n, x, y, r, a0 = -90) => Array.from({ length: n }, (_, i) => { const a = (a0 + (360 / n) * i) * Math.PI / 180; return [x + r * Math.cos(a), y + r * Math.sin(a)]; });
+const path = (q) => "M" + q.map((v) => v.map((z) => z.toFixed(1)).join(" ")).join("L") + "Z";
+const st0 = { stroke: C.ink, "stroke-width": 13, "stroke-linejoin": "round" };
+const A = P.paper(), sg = shape(path(reg(8, 960, 520, 340, -67.5)), C.red, A, { ...st0, "stroke-width": 20, stroke: C.white }), sg2 = shape(path(reg(8, 960, 520, 356, -67.5)), "none", A, st0), wA = P.lines(A, [[960, 575, 190, C.white, "STOP", 0], [960, 985, 110, C.red, "how big is a corner?", "ask:corner"]]);
+const pt = [[420, 760], [1000, 860], [1290, 560], [1010, 240], [520, 330]], B = P.paper(), pB = shape(path(pt), "#fdf0cf", B, st0), exB = pt.map(() => ln("", C.red, 9, B, { "stroke-dasharray": "20 14" })), wdB = pt.map(() => P.wedge(B, C.gold)), who = P.ant(B), wB = P.lines(B, [[1610, 420, 92, C.ink, "turned:", "wal:turn"], [1610, 860, 84, C.red, "exterior angles:", "ext:exterior"], [1610, 960, 84, C.red, "always 360°", "ext:always"]]), cnt = P.word(B, 1610, 580, 150, C.leaf);
+const D = P.paper(), oD = shape(path(reg(8, 520, 560, 330, -67.5)), "#fdf0cf", D, st0), wdD = [P.wedge(D, C.gold), P.wedge(D, C.red)], exD = ln("", C.red, 10, D, { "stroke-dasharray": "20 14" }), wD = P.lines(D, [[1390, 330, 110, C.ink, "360° ÷ 8 = 45°", "eig:forty-five"], [1390, 520, 110, C.ink, "180° − 45°", "eig:minus"], [1390, 730, 160, C.leaf, "= 135°", "eig:thirty-five"]]);
+const E = P.paper(), eP = [4, 5, 6].map((n, i) => { const q = reg(n, 370 + i * 590, 450, 220, n === 4 ? -135 : -90), g = G(E); shape(path(q), "#fdf0cf", g, st0); g.l = Array.from({ length: n - 3 }, (_, j) => ln(`M${q[0].join(" ")}L${q[j + 2].join(" ")}`, C.red, 10, g)); shape(path(q), "none", g, st0); return g; }), wE = P.lines(E, [[370, 790, 90, C.ink, "4 sides: 2", "tri:two"], [960, 790, 90, C.ink, "5 sides: 3", "tri:three"], [1550, 790, 90, C.ink, "6 sides: 4", "tri:four"], [960, 970, 130, C.leaf, "sum = (n − 2) × 180°", "for:hundred#2"]]);
+const F = P.paper(), qF = reg(5, 520, 560, 340), pF = shape(path(qF), "#fdf0cf", F, st0), dF = [2, 3].map((j) => ln(`M${qF[0].join(" ")}L${qF[j].join(" ")}`, C.red, 10, F, { "stroke-dasharray": "22 15" })), wF = P.lines(F, [[1390, 350, 120, C.ink, "3 × 180° = 540°", "pen:forty"], [1390, 600, 120, C.ink, "540° ÷ 5", "pen:regular"], [1390, 800, 160, C.leaf, "= 108°", "pen:eight"]]);
+// Tiles that meet in one point: n shapes with m sides.
+const meet = (p, m, n, x, y, R, c) => { const g = G(p), inn = 180 - 360 / m, r = R / (2 * Math.sin(Math.PI / m)); g.e = Array.from({ length: n }, (_, i) => { const a = i * inn, half = (a + inn / 2) * Math.PI / 180; return shape(path(reg(m, r * Math.cos(half), r * Math.sin(half), r, a + inn / 2 + 180)), c[i % c.length], g, { ...st0, "stroke-width": 8 }); }); put(g, x, y); g.go = (k) => g.e.forEach((e, i) => op(e, clamp(k * n - i))); return g; };
+const H = P.paper(), mt = [meet(H, 3, 6, 340, 470, 230, [C.red, "#f0a08c"]), meet(H, 4, 4, 960, 470, 210, [C.blue, "#9cc1e6"]), meet(H, 6, 3, 1570, 470, 145, [C.leaf, "#a8d08d", "#d5e8b8"])], wH = P.lines(H, [[340, 880, 100, C.ink, "6 × 60°", "til:sixty#2"], [960, 880, 100, C.ink, "4 × 90°", "til:ninety"], [1570, 880, 100, C.ink, "3 × 120°", "til:twenty"], [960, 1010, 96, C.leaf, "all 360°", "til:twenty"]]);
+const J = P.paper(), pn = meet(J, 5, 3, 620, 560, 240, [C.gold, "#f6d98a"]), gpJ = P.wedge(J, C.red), wJ = P.lines(J, [[1400, 420, 120, C.ink, "3 × 108° = 324°", "t1:twenty-four"], [1400, 640, 120, C.red, "a gap of 36°", "t1:gap"]]);
+const M = P.paper(), hx = [], wM = P.lines(M, [[1590, 420, 96, C.ink, "least wax", "bee:least"], [1590, 560, 96, C.leaf, "most honey", "bee:most"]]); for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) hx.push(shape(path(reg(6, 230 + c * 173 + (r % 2) * 86.5, 210 + r * 150, 100)), (r * 3 + c) % 4 ? "#f2b632" : "#fbe3a0", M, { stroke: "#a5630f", "stroke-width": 12, "stroke-linejoin": "round" }));
+const N = P.paper(), gn = shape("", "#fdf0cf", N, st0), wN = P.word(N, 1430, 480, 170, C.red), w2 = P.word(N, 1430, 680, 100, C.ink);
+const Y = P.ask(), yP = shape(path(reg(12, 960, 560, 230)), "#fdf0cf", Y, st0), wY = P.lines(Y, [[960, 595, 100, C.red, "turn 30°", "you:thirty", "yes"], [960, 585, 110, C.ink, "360 ÷ 30", "yes:divided", "yes:twelve"], [960, 595, 104, C.leaf, "12 sides", "yes:twelve"]]), st = stars(18);
+const D2 = (a, b) => Math.atan2(-(b[1] - a[1]), b[0] - a[0]) * 180 / Math.PI;
+film("Angles in polygons", (t) => {
+  const s = scenes([[A], [B, "wal-0.2"], [D, "eig-0.2"], [E, "tri-0.2"], [F, "pen-0.2"], [H, "til-0.2"], [J, "t1-0.2"], [M, "bee-0.2"], [N, "mor-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) wA.go();
+  if (s === 1) { const u = 5 * go("wal:around", at("wal:full") - at("wal:around")); let i = Math.min(4, Math.floor(u)), f = u - i; const a = pt[i], b = pt[(i + 1) % 5], c = pt[(i + 2) % 5], h1 = D2(a, b); let dl = D2(b, c) - h1; dl = ((dl % 360) + 540) % 360 - 180; const mv = clamp(f / 0.72), tn = clamp((f - 0.72) / 0.28); put(who, a[0] + (b[0] - a[0]) * mv, a[1] + (b[1] - a[1]) * mv, 2, -(h1 + dl * tn)); let tot = 0; pt.forEach((v, j) => { const w = pt[(j + 1) % 5], z = pt[(j + 2) % 5], g1 = D2(v, w); let d2 = D2(w, z) - g1; d2 = ((d2 % 360) + 540) % 360 - 180; const k = j < i ? 1 : j === i ? tn : 0; tot += Math.abs(d2) * k; const L = Math.hypot(w[0] - v[0], w[1] - v[1]); op(exB[j], k > 0 ? 1 : 0); set(exB[j], { d: `M${w.join(" ")}l${(150 * (w[0] - v[0])) / L} ${(150 * (w[1] - v[1])) / L}` }); wdB[j].go(w[0], w[1], g1, g1 + d2, 105, k); }); cnt.show(Math.round(tot) + "°", go("wal:turn", 0.3), C.leaf); wB.go(); }
+  if (s === 2) { const q = reg(8, 520, 560, 330, -67.5), v = q[6], w = q[7], z = q[0], a = D2(v, w), b = D2(w, z), k = go("eig:turning", 0.6); let d2 = ((b - a) % 360 + 540) % 360 - 180; set(exD, { d: `M${w.join(" ")}l${(w[0] - v[0]) * 0.8} ${(w[1] - v[1]) * 0.8}` }); op(exD, go("eig:divided", 0.4)); wdD[0].go(w[0], w[1], a, a + d2, 130, go("eig:divided", 0.6)); wdD[1].go(w[0], w[1], b, b - 135, 110, go("eig:inside", 0.6)); wD.go(); }
+  if (s === 3) { eP.forEach((g, i) => { op(g, go(["tri:square", "tri:pentagon", "tri:hexagon"][i], 0.3)); g.l.forEach((l) => op(l, go(["tri:two", "tri:three", "tri:four"][i], 0.4))); }); wE.go(); }
+  if (s === 4) { dF.forEach((l) => op(l, go("pen:three", 0.4))); wF.go(); }
+  if (s === 5) { mt.forEach((g, i) => g.go(go(["til:triangles", "til:squares", "til:hexagons"][i], 1))); wH.go(); }
+  if (s === 6) { pn.go(go("t1:three", 1)); gpJ.go(620, 560, 0, 36, 250, go("t1:gap", 0.5)); wJ.go(); }
+  if (s === 7) { hx.forEach((h, i) => op(h, clamp(go("bee:build", 1.6) * 34 - i))); wM.go(); }
+  if (s === 8) { const n = t < at("mor:twenty") ? 8 : t < at("mor:hundred") ? 20 : 100; set(gn, { d: path(reg(n, 640, 560, 370)) }); wN.show(n + " sides", 1, C.red); w2.show(`turn ${360 / n}°`, 1, C.ink); }
+  if (s === 9) { Y.go(); op(yP, go("yes:twelve", 0.5)); wY.go(); }
+  st.burst(s === 1 ? "wal:hundred" : "yes:twelve", s === 1 ? 1610 : 960, 560, 420);
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>3.14 Loud and quiet</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="77.58" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="76.18" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, film } = K;
+{ // the lesson
+const R = room(); op(R.window, 0); const A = G(), DX = 1080, DY = 600, drum = G(A); shape(`M${DX - 330} ${DY}V${DY + 260}A330 90 0 0 0 ${DX + 330} ${DY + 260}V${DY}Z`, C.red, drum); ln(Array.from({ length: 6 }, (_, i) => { const x = DX - 300 + i * 100; return `M${x} ${DY + 90 - 0.0004 * (x + 50 - DX) ** 2}L${x + 50} ${DY + 320 - 0.0009 * (x + 50 - DX) ** 2}L${x + 100} ${DY + 90 - 0.0004 * (x + 50 - DX) ** 2}`; }).join(""), C.gold, 9, drum); const skin = oval(DX, DY, 338, 92, C.cream, A, { stroke: C.gold, "stroke-width": 20 });
+const arcs = Array.from({ length: 4 }, () => [-1, 1].map(() => ln("", C.blue, 12, A))), rice = Array.from({ length: 34 }, (_, i) => { const a = i * 2.4, r = Math.sqrt((i + 0.5) / 34), e = G(A); oval(0, 0, 15, 7, C.white, e, { stroke: "#d8c9a4", "stroke-width": 3 }); e.x = DX + 60 + 215 * r * Math.cos(a); e.y = DY + 50 * r * Math.sin(a); e.r = (i * 47) % 180; e.h = 0.55 + 0.45 * ((i * 7) % 10) / 9; e.d = ((i * 13) % 11) / 11 - 0.5; return e; });
+const stick = G(A); ln("M0 0L210 -8", C.dark, 15, stick); dot(218, -8, 24, C.gold, stick); const sami = kid("sami", A), B = G(), bg = box(0, 0, 1920, 1080, "#ffd9a8", B, 0), n2 = kid("noor", B), s2 = kid("sami", B), bang = [660, 1260].map(() => ln("", C.red, 12, B));
+const Z = G(), Mz = meadow(Z), lion = P.lion(Z), mouse = P.mouse(Z), za = [0, 1, 2].map(() => ln("", C.red, 18, Z)), zm = [0, 1].map(() => ln("", C.blue, 7, Z)); const Q = G(), crib = G(Q), cub = P.bear(crib, "#c98f4e"); box(-200, -150, 400, 130, C.blue, crib, 20); for (let i = 0; i < 7; i++) box(-190 + i * 58, -210, 18, 190, C.cream, crib, 6); box(-214, -226, 428, 26, C.wood, crib, 10); shape("M-240 -10Q0 60 240 -10L228 14Q0 88 -228 14Z", C.wood, crib); const lids = [ln("M-44 -8Q-36 2 -28 -8M28 -8Q36 2 44 -8", C.ink, 7, cub.head)], zz = [0, 1, 2].map(() => say(0, 0, "z", 90, C.blue, Q)); const pp = pip(Q), pa = [0, 1, 2].map(() => ln("", C.red, 14, Q));
+const U = G(), n3 = kid("noor", U), ua = [0, 1, 2, 3].map(() => ln("", C.red, 16, U)), st = stars(); for (const e of cub.head.querySelectorAll("circle")) if (+e.getAttribute("r") < 9) op(e, 0); for (const e of cub.head.children) if (e.tagName === "g" && e !== cub.hat) op(e, 0);
+const arc = (x, y, r, w, side = 1) => `M${x + side * r * Math.cos(w)} ${y - r * Math.sin(w)}A${r} ${r} 0 0 ${side > 0 ? 1 : 0} ${x + side * r * Math.cos(w)} ${y + r * Math.sin(w)}`;
+film("Loud and quiet", (t) => {
+  R.go(); const c = t > at("clap") - 0.4 && t < at("lion") - 0.4, z = t >= at("lion") - 0.4 && t < at("pip") - 0.4, q = t >= at("pip") - 0.4 && t < at("you") - 0.4, u = t >= at("you") - 0.4; op(A, c || z || q || u ? 0 : 1); op(B, c ? 1 : 0); op(Z, z ? 1 : 0); op(Q, q ? 1 : 0); op(U, u ? 1 : 0);
+  if (t < at("clap") - 0.4) {
+    const H = [[at("soft.end") + 0.1, 0.09], [at("soft.end") + 0.75, 0.09], [at("hard.end") + 0.1, 1], [at("hard.end") + 0.85, 1], [at("l"), 1]], [ht, amp] = H.findLast(([x]) => t >= x) || [-9, 0], s = t - ht, why = show("why", "why.end+0.8", 0.3), w = amp * 34 * Math.exp(-4 * s) * Math.sin(s * 60) + why * 20 * Math.sin(t * 14);
+    set(skin, { ry: 92 + w * 0.35, cy: DY + w * 0.5 }); rice.forEach((e) => { const f = 0.62 * (0.4 + 0.6 * e.h) * (0.4 + 0.6 * amp), k = s / Math.max(0.12, f), h = k < 1 ? 4 * k * (1 - k) * amp * 400 * e.h : 0, y2 = why * 46 * e.h * Math.abs(Math.sin(t * 7 + e.d)); put(e, e.x + (k < 1 ? amp * 70 * e.d * 4 * k * (1 - k) : 0), e.y - h - y2 + w * 0.5, 1, e.r + (k < 1 ? k * 360 * amp : 0)); });
+    arcs.forEach((p, i) => { const v = s * 1.6 - i * 0.22, on = v > 0 && v < 1 && (amp > 0.5 || i < 1) && amp > 0; p.forEach((e, j) => { op(e, on ? (1 - v) * (amp > 0.5 ? 1 : 0.6) : 0); if (on) set(e, { d: arc(DX, DY - 40, (amp > 0.5 ? 380 : 360) + v * (amp > 0.5 ? 380 : 60), amp > 0.5 ? 0.5 : 0.22, j ? 1 : -1), "stroke-width": amp > 0.5 ? 18 : 7 }); }); });
+    const next = H.find(([x]) => t < x), lift = next && next[0] - t < 0.3 ? (next[1] > 0.5 ? 60 : 16) * Math.sin(((0.3 - (next[0] - t)) / 0.3) * 3.14) : 0; const rh = [100, -205 - lift * 0.5]; sami.pose({ x: 430, y: 1000, s: 1.95, look: [0.8, 0.1], rh, mood: amp > 0.5 && s < 1 ? "open" : during("q") ? "oh" : "smile", up: amp > 0.5 && s < 0.4 ? -14 : 0 }); const [hx, hy] = sami.out(rh); put(stick, hx, hy, 1, 2 - lift * 0.6); }
+  if (c) { const l = t > at("clap2") - 0.2, times = [0, 1, 2].map((i) => at((l ? "clap2" : "clap") + ".end") + 0.2 + 0.55 * i), h = claps(times, l ? 0.2 : 0.16); set(bg, { fill: l ? "#ffc38f" : "#cfe6ef" }); const cut = l ? 1 : 0.35, m = (p) => [Math.sign(p[0]) * (8 + (Math.abs(p[0]) - 8) * cut), p[1]]; for (const [k, x] of [[n2, 660], [s2, 1260]]) k.pose({ x, y: 1000, s: l ? 2.3 : 2, lh: m(h.lh), rh: m(h.rh), mood: l ? "open" : "oh", up: l && h.hit ? -24 : 0 }); bang.forEach((b, i) => { op(b, h.hit ? 1 : 0); const x = i ? 1260 : 660, y = l ? 655 : 700, r = l ? 130 : 60; set(b, { "stroke-width": l ? 18 : 7, stroke: l ? C.red : C.blue, d: [-0.35, 0.05, 0.45, 2.69, 3.09, 3.49].map((a) => `M${x + r * 1.3 * Math.cos(a)} ${y + 30 + r * 1.3 * Math.sin(a)}L${x + r * 1.9 * Math.cos(a)} ${y + 30 + r * 1.9 * Math.sin(a)}`).join("") }); }); }
+  if (z) { Mz.go(); const ro = show("roar", "roar+1.3", 0.2), sq = show("roar:mouse", "roar.end+1.2", 0.2); put(lion, 640, 960 + hop("roar", 40), 2.1); lion.go(ro); put(mouse, 1440, 960, 1.5 + 0.1 * sq); za.forEach((e, i) => { const v = (t * 1.3 + i / 3) % 1; op(e, ro * (1 - v)); set(e, { d: arc(720, 560, 190 + 420 * v, 0.5) }); }); zm.forEach((e, i) => { const v = (t + i / 2) % 1; op(e, sq * (1 - v)); set(e, { d: arc(1530, 935, 30 + 60 * v, 0.5) }); }); }
+  if (q) { put(crib, 560, 930, 1.35, 1.5 * Math.sin(t * 1.4)); cub.setAttribute("transform", "translate(0 -90) scale(0.8)"); cub.go(); put(cub.head, 0, -222, 1, 10); const wake = during("pip", -0.3, 0.6); zz.forEach((e, i) => { const v = (t * 0.35 + i / 3) % 1; op(e, wake ? 0 : Math.sin(v * 3.14)); put(e, 700 + 150 * v + 20 * Math.sin(v * 9), 500 - 260 * v, 0.5 + 0.7 * v); }); const small = t > at("sh"); pp.pose({ x: 1330, y: 960, s: 2.6 - 0.5 * go("sh", 0.4), talk: during("pip") || during("pip2"), look: [small ? -0.8 : 0, 0.1], up: hop("pip", 80), flap: during("pip:tweet", 0, 0.6), mood: "smile" }); const big = during("pip:tweet", 0, 0.8), lit = during("pip2:tweet", 0, 0.8); pa.forEach((e, i) => { const v = (t * 1.6 + i / 3) % 1; op(e, big ? 1 - v : lit && !i ? 0.7 * (1 - v) : 0); set(e, { "stroke-width": big ? 16 : 7, stroke: big ? C.red : C.blue, d: arc(1390, big ? 770 : 810, big ? 160 + 330 * v : 120 + 60 * v, 0.5) }); }); }
+  if (u) { const l = t > at("you2"), on = l ? t > at("you2.end") : t > at("you.end"), end = t > at("bye"); n3.pose({ x: 760, y: 1010, s: l ? 2.6 : 2, look: [0.5, 0], mood: on || end ? (l ? "open" : "oh") : "smile", rh: end ? wave(1) : l && on ? [40, -190] : l ? undefined : [22, -186], lh: l && on && !end ? [-40, -190] : undefined, up: l ? hop("you2.end", 40) : 0 }); ua.forEach((e, i) => { const v = (t * (l ? 1.4 : 0.8) + i / 4) % 1; op(e, on && !end && (l || i < 1) ? 1 - v : 0); set(e, { stroke: l ? C.red : C.blue, "stroke-width": l ? 22 : 8, d: arc(l ? 800 : 790, l ? 470 : 600, l ? 220 + 560 * v : 190 + 70 * v, 0.5) }); }); st.burst("bye", 1100, 420, 500); }
+});
+}
+</script>
+</body>
+</html>

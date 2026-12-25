@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>17.30 Proof by induction</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 17; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="190.17" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="188.77" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6, "stroke-linejoin": "round" }, PI = Math.PI, HC = [C.red, C.blue, C.leaf, C.gold, "#8a5aa8", "#d9772f", "#3f9aa0"];
+const doms = (p, x0, y, n, w, h, gap) => { const g = G(p), e = Array.from({ length: n }, (_, i) => { const f = G(g); box(0, -h, w, h, HC[i % 7], f, 6, O); return f; }), D = gap + w; const pose = (tau) => { const th = Array(n).fill(0); for (let i = n - 1; i >= 0; i--) { const free = Math.min(PI / 2, 0.02 * Math.exp(4.2 * Math.max(0, tau - i * 0.17)) - 0.02); let lim = PI / 2; if (i < n - 1) { lo: for (let a = 0; a < PI / 2; a += 0.01) { const c = Math.cos(th[i + 1]), sn = Math.sin(th[i + 1]), cx = h * Math.sin(a), cy = h * Math.cos(a), dx = cx - (D - w), dy = cy, u = (dx - w) * c - dy * sn, v = (dx - w) * sn + dy * c; if (u > -w && u < 0 && v > 0 && v < h) { lim = a; break lo; } } } th[i] = Math.min(free, lim); } return th; }; g.go = (tau) => { const th = pose(tau); e.forEach((f, i) => f.setAttribute("transform", `translate(${x0 + i * D + w} ${y}) rotate(${(th[i] * 180) / PI}) translate(${-w} 0)`)); return g; }; return g; };
+const dots = (p, x, y, z, n) => { const g = G(p), e = []; for (let k = 0; k < n; k++) for (let i = 0; i <= k; i++) { e.push([k, dot(x + i * z, y - k * z, z * 0.36, HC[k % 7], g, { stroke: C.ink, "stroke-width": 4 })]); if (i < k) e.push([k, dot(x + k * z, y - i * z, z * 0.36, HC[k % 7], g, { stroke: C.ink, "stroke-width": 4 })]); } g.go = (f) => { e.forEach(([k, d]) => op(d, f(k))); return g; }; return g; };
+const A = P.paper(), dA = dots(A, 330, 850, 150, 4), wA = P.lines(A, [[1460, 260, 90, C.red, "1 = 1", "ask:one"], [1460, 400, 90, C.blue, "1 + 3 = 4", "ask:four"], [1460, 540, 90, C.leaf, "1 + 3 + 5 = 9", "ask:nine"], [1460, 680, 90, "#a9781a", "1 + 3 + 5 + 7 = 16", "ask:sixteen"], [1460, 870, 96, C.red, "always?", "ask:always#2"]]);
+const B = P.paper(); ln("M0 800H1920", C.ink, 8, B); const dB = doms(B, 120, 796, 21, 34, 300, 52), fg = P.force(B, C.red, 18), wB = P.lines(B, [[960, 170, 90, C.ink, "1. the first one falls", "two:first"], [960, 300, 90, C.ink, "2. each one knocks over the next", "two:knocks"], [960, 940, 96, C.leaf, "then all of them fall", "two:all"]]);
+const D = P.paper(), wD = P.lines(D, [[960, 160, 84, C.red, "the base,  n = 1:   1 = 1²", "bas:one"], [960, 340, 84, C.blue, "suppose, for n = k:   1 + 3 + … + (2k − 1) = k²", "ass:first"], [960, 500, 84, C.ink, "add the next:   k² + 2k + 1", "nex:k"], [960, 650, 110, C.leaf, "= (k + 1)²", "nex:all"]]); ln("M0 1000H1920", C.ink, 7, D); const dD = doms(D, 130, 997, 30, 20, 170, 36);
+const E = P.paper(), dE = dots(E, 300, 890, 118, 7), wE = P.lines(E, [[1500, 280, 100, C.ink, "k² dots", "see:square"], [1500, 440, 100, C.red, "+ 2k + 1", "see:two"], [1500, 640, 120, C.leaf, "= (k + 1)²", "see:next"]]);
+const F = P.paper(), wF = P.lines(F, [[960, 170, 90, C.ink, "1 + 2 + … + n = n(n + 1) ÷ 2", "sum"], [960, 320, 90, C.blue, "n(n + 1) ÷ 2 + (n + 1)", "sum:add"], [960, 470, 90, C.leaf, "= (n + 1)(n + 2) ÷ 2", "sum:two"], [960, 670, 90, C.ink, "7ⁿ − 1:  divisible by 6", "div:seven"], [960, 830, 90, C.red, "7ⁿ⁺¹ − 1 = 7 (7ⁿ − 1) + 6", "di2:seven"], [960, 960, 72, C.leaf, "6 divides both parts", "di2:both"]]);
+const H = P.paper(), nb = [0, 1, 2, 3, 4].map((i) => { const g = G(H), w = 1240 - i * 230, h = 660 - i * 120; box(960 - w / 2, 560 - h / 2 + i * 14, w, h, ["#fbd9cf", "#cfe0f3", "#d5ead3", "#fbeabf", "#fffdf6"][i], g, 24, O); say(960 - w / 2 + 90, 560 - h / 2 + i * 14 + 66, i === 4 ? "" : `f(${4 - i})`, 56, C.ink, g); return g; }), fl = P.word(H, 960, 620, 76, C.red), wH = P.lines(H, [[960, 130, 84, C.ink, "recursion", "his:recursion"]]);
+const K1 = P.paper(); ln("M0 860H1920", C.ink, 8, K1); const dK = doms(K1, 200, 856, 18, 34, 280, 52), wK = P.lines(K1, [[960, 180, 110, C.ink, "n = n + 1", "trap:n"], [960, 330, 80, C.blue, "the step works…", "trap:step"], [960, 450, 80, C.red, "but nothing ever falls", "trap:never"]]);
+const Y = P.ask(), wY = P.lines(Y, [[960, 370, 100, C.ink, "1 + 2 + 4 + … + 2ⁿ⁻¹ = 2ⁿ − 1", "you:one"], [960, 590, 110, C.red, "+ 2ⁿ", "yes:power"], [960, 800, 120, C.leaf, "2 × 2ⁿ − 1 = 2ⁿ⁺¹ − 1", "yes:twice"]]), st = stars(18);
+film("Proof by induction", (t) => {
+  const s = scenes([[A], [B, "dom-0.2"], [D, "bas-0.2"], [E, "see-0.2"], [F, "sum-0.2"], [H, "mor-0.2"], [K1, "trap-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const c = ["ask:one", "ask:three", "ask:five", "ask:seven"]; dA.go((k) => go(c[k], 0.3)); wA.go(); }
+  if (s === 1) { const u = t - at("two:falls"); dB.go(u); fg.go(20, 540, 100, 0, u < 0.6 ? go("two:first", 0.4) : 0); wB.go(); }
+  if (s === 2) { dD.go((t - at("fal:falls")) * 1.2); wD.go(); }
+  if (s === 3) { dE.go((k) => (k < 5 ? 1 : k === 5 ? go("see:row", 0.5) : go("see:next", 0.6))); wE.go(); }
+  if (s === 4) wF.go();
+  if (s === 5) { nb.forEach((g, i) => op(g, i === 0 ? go("mor:matrices", 0.4) * 0 + go("his", 0.4) : clamp((t - at("his:calls") - i * 0.45) / 0.3))); fl.show("the floor", pop("his:floor"), C.red, 960, 620); wH.go(); if (t < at("his")) fl.show("matrices, slopes, De Moivre", pop("mor:matrices"), C.ink, 960, 540); }
+  if (s === 6) { dK.go(-1); wK.go(); }
+  if (s === 7) { Y.go(); wY.go(); }
+  st.burst(s === 2 ? "nex:all" : "yes:twice", 960, s === 2 ? 620 : 780, 400);
+});
+}
+</script>
+</body>
+</html>

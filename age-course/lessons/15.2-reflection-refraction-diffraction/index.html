@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>15.2 Reflection, refraction, diffraction</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 15; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="165.29" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="163.89" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const W = "#bfe0ee", O = { stroke: C.ink, "stroke-width": 8 }, ya = 210, yb = 890, L = 80;
+const tank = (p) => box(150, ya, 1620, yb - ya, W, p, 0, { stroke: C.ink, "stroke-width": 14 });
+const bar = (p) => box(170, ya + 20, 34, yb - ya - 40, C.wood, p, 4, O);
+const fronts = (p, n = 26) => Array.from({ length: n }, () => ln("", C.blue, 10, p));
+// Crest lines that meet the edge xw(y): afterwards they run along d at r times the speed.
+const run = (e, t, xw, d, r, k = 1) => e.forEach((l, i) => { const X = 204 + ((t * 90) % L) + i * L, at0 = (y) => { const a = X - xw(y); return a <= 0 ? [X, y] : [xw(y) + a * r * d[0], y + a * r * d[1]]; }; const s = (xw(yb) - xw(ya)) / (yb - ya), yc = s ? clamp((X - xw(ya)) / s / (yb - ya)) * (yb - ya) + ya : ya; const q = [at0(ya + 7), at0(Math.min(yb - 7, Math.max(ya + 7, yc))), at0(yb - 7)]; set(l, { d: "M" + q.map((v) => v.map((z) => z.toFixed(1)).join(" ")).join("L") }); op(l, k); });
+const clipd = (p) => { const id = `tk${document.querySelectorAll("clipPath").length}`, c = add("clipPath", { id }, p); box(157, ya + 7, 1606, yb - ya - 14, "#fff", c, 0); const g = G(p); g.setAttribute("clip-path", `url(#${id})`); return g; };
+const A = P.paper(); box(140, 520, 700, 50, "#8d8a94", A, 0); box(1080, 520, 700, 50, "#8d8a94", A, 0); const so = [0, 1, 2, 3, 4, 5, 6].map(() => ln("", C.red, 9, A)), so2 = [0, 1, 2, 3].map(() => ln("", C.red, 9, A)), lr = P.ray(A, C.gold, 12); dot(500, 820, 46, C.red, A, O); dot(1500, 260, 46, C.leaf, A, O); const wA = P.lines(A, [[500, 960, 76, C.ink, "speaks", 0], [1500, 170, 76, C.ink, "hears", 0], [420, 300, 76, C.gold, "light: straight", "ask:light"]]);
+const B = P.paper(); tank(B); const qB = clipd(B), fB = fronts(qB), refl = G(B), shal = G(qB); box(1000, ya, 800, yb - ya, C.white, shal, 0, { opacity: 0.55 }); ln(`M1000 ${ya}V${yb}`, C.ink, 7, shal, { "stroke-dasharray": "18 14" }); const barB = bar(B), wl = ln(`M940 ${ya}L1420 ${yb}`, C.ink, 26, refl), nm = ln("", C.ink, 6, B, { "stroke-dasharray": "16 14" }), r1 = P.ray(B, C.red, 15), r2 = P.ray(B, C.red, 15), wB = P.lines(B, [[960, 110, 90, C.ink, "a ripple tank, seen from above", "tan:ripple", "ref"], [960, 110, 90, C.red, "reflection: angle in = angle out", "ref:reflection", "shal"], [580, 110, 80, C.ink, "deep: fast", "shal:shallow", "bend"], [1360, 110, 80, C.ink, "shallow: slow", "shal:shallow", "bend"], [960, 990, 90, C.blue, "same f,  less v,  shorter λ", "why:wavelength", "bend"]]);
+const D = P.paper(); tank(D); const qD = clipd(D); shape(`M900 ${ya}L1340 ${yb}H1800V${ya}Z`, C.white, qD, { opacity: 0.55 }); const fD = fronts(qD); ln(`M900 ${ya}L1340 ${yb}`, C.ink, 7, D, { "stroke-dasharray": "18 14" }); bar(D); const wD = P.lines(D, [[960, 110, 90, C.red, "refraction", "bend:refraction"], [520, 990, 80, C.ink, "fast", "bend"], [1560, 990, 80, C.ink, "slow", "bend"]]), cD = P.car(D, C.red);
+const E = P.paper(); tank(E); const qE = clipd(E), fE = fronts(qE, 10), hf = Array.from({ length: 14 }, () => [ln("", C.blue, 10, qE), ln("", C.blue, 10, qE), ln("", C.blue, 10, qE)]), wu = box(840, ya, 40, 100, "#5c6570", E, 0), wd = box(840, 700, 40, 100, "#5c6570", E, 0); bar(E); const wE = P.lines(E, [[960, 110, 90, C.red, "diffraction", "dif:diffraction", "wid"], [960, 110, 90, C.ink, "wide gap: hardly any spreading", "wid:only", "wid:one"], [960, 110, 90, C.red, "gap ≈ λ: half circles", "wid:one"]]);
+const F = P.paper(), wF = P.lines(F, [[560, 200, 90, C.ink, "voice: λ ≈ 1 m", "cor:metre", "trap"], [560, 340, 90, C.ink, "door: about 1 m", "cor:door", "trap"], [1400, 200, 90, C.ink, "light: λ ≈ 0.0005 mm", "cor:light", "trap"], [1400, 340, 90, C.ink, "door: gigantic", "cor:gigantic", "trap"], [560, 580, 90, C.red, "spreads out", "cor:spreads", "trap"], [1400, 580, 90, C.blue, "goes straight on", "cor:gigantic", "trap"], [960, 230, 90, C.ink, "reflection: the direction", "trap:reflection"], [960, 430, 90, C.ink, "refraction: speed and wavelength", "trap:refraction"], [960, 700, 110, C.red, "the frequency never changes", "trap:frequency"]]);
+const Y = P.ask(); shape("M560 860Q960 260 1360 860Z", "#a9c48a", Y, O); const ry = [0, 1, 2, 3, 4].map(() => ln("", C.red, 12, Y)), rs = Array.from({ length: 12 }, () => ln("", C.blue, 5, Y)), wY = P.lines(Y, [[420, 300, 80, C.red, "long waves", "you:long"], [1500, 255, 80, C.blue, "short waves", "you:short"], [960, 960, 90, C.leaf, "as big as the hill: they bend", "yes:bend"]]), st = stars(18);
+film("Reflection, refraction, diffraction", (t) => {
+  const s = scenes([[A], [B, "tan-0.2"], [D, "bend-0.2"], [E, "dif-0.2"], [F, "cor-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { so.forEach((e, i) => { const r = ((t * 130 + i * 90) % 630) + 50; const a0 = r < 250 ? Math.PI : Math.asin(clamp(250 / r)); set(e, { d: r < 250 ? `M${500 - r} 820A${r} ${r} 0 0 1 ${500 + r} 820` : `M${500 - r * Math.cos(a0)} 570A${r} ${r} 0 0 0 ${500 - r} 820M${500 + r * Math.cos(a0)} 570A${r} ${r} 0 0 1 ${500 + r} 820` }); op(e, (1 - r / 720) * go("ask:hear", 0.4)); }); so2.forEach((e, i) => { const r = ((t * 130 + i * 160) % 640) + 60; set(e, { d: `M${960 - r} 520A${r} ${r} 0 0 1 ${960 + r} 520` }); op(e, 0.8 * (1 - r / 720) * go("ask:corner", 0.6)); }); lr.go([[500, 820], [700, 580]], go("ask:light", 0.5)); wA.go(); }
+  if (s === 1) { const a = t < at("ref") ? 0 : t < at("shal") - 0.1 ? 1 : 2; set(barB, { x: 164 + 8 * Math.sin(t * 90 / L * 6.28318) }); op(refl, a === 1 ? 1 : 0); op(shal, a === 2 ? 1 : 0); const u = [480, 680], n = Math.hypot(...u), c = [u[0] / n, u[1] / n], dr = [2 * c[0] * c[0] - 1, 2 * c[0] * c[1]]; if (a === 0) run(fB, t, () => 9999, [1, 0], 1); if (a === 1) run(fB, t, (y) => 940 + ((y - ya) * 480) / 680, dr, 1); if (a === 2) run(fB, t, () => 1000, [1, 0], 0.55); const P0 = [1180, 550], N = [-c[1], c[0]]; const k = a === 1 ? go("ref:normal", 0.4) : 0; set(nm, { d: k ? `M${P0}l${N[0] * 420 * k} ${N[1] * 420 * k}` : "" }); r1.go([[700, 550], P0], a === 1 ? go("ref:going", 0.5) : 0); r2.go([P0, [P0[0] + dr[0] * 330, P0[1] + dr[1] * 330]], a === 1 ? go("ref:coming", 0.5) : 0); wB.go(); }
+  if (s === 2) { const al = Math.atan(440 / 680), be = Math.asin(0.55 * Math.sin(al)), th = al - be; run(fD, t, (y) => 900 + ((y - ya) * 440) / 680, [Math.cos(th), -Math.sin(th) ], 0.55); const k = go("car", 0.3), u = clamp((t - at("car")) / 2.6); const xx = 420 + 1100 * u, on = clamp((xx - 1060) / 160); put(cD, xx, 610 - 170 * Math.max(0, u - 0.62), 0.9, -20 * on); op(cD, k); wD.go(); }
+  if (s === 3) { const nar = go("wid:about", 0.8), w0 = 200, w = w0 + 300 * go("wid", 0.6) * (1 - nar) - 100 * nar, u = 550 - w / 2, v = 550 + w / 2, wide = go("wid", 0.6) * (1 - nar); set(wu, { height: u - ya }); set(wd, { y: v, height: yb - v }); fE.forEach((l, i) => { const X = 204 + ((t * 90) % L) + i * L; set(l, { d: `M${X} ${ya + 7}V${yb - 7}` }); op(l, X < 838 ? 1 : 0); }); hf.forEach((h, i) => { const r = ((t * 90 + 46) % L) + i * L, o = i < 12 ? 1 - i / 14 : 0, e = nar > 0.5 ? 1 : 1 - 0.5 * wide; const q = (Math.PI / 2) * e, x = 860; set(h[0], { d: `M${x + r} ${u}V${v}` }); set(h[1], { d: `M${x + r} ${u}A${r} ${r} 0 0 0 ${x + r * Math.cos(q)} ${u - r * Math.sin(q)}` }); set(h[2], { d: `M${x + r} ${v}A${r} ${r} 0 0 1 ${x + r * Math.cos(q)} ${v + r * Math.sin(q)}` }); op(h[0], o); op(h[1], o * (1 - 0.6 * wide)); op(h[2], o * (1 - 0.6 * wide)); }); wE.go(); }
+  if (s === 4) wF.go();
+  if (s === 5) { ry.forEach((e, i) => { const u = ((t * 0.25 + i / 5) % 1), x = 150 + 1600 * u; set(e, { d: `M${x} 360Q${x + 90} 600 ${x + (x > 960 ? -60 : 40)} 840` }); op(e, go("you:long", 0.4) * Math.min(1, 6 * u, 6 * (1 - u)) * (x > 520 && x < 1300 ? 0.45 : 1)); }); rs.forEach((e, i) => { const x = 1000 + 0 + ((t * 120 + i * 60) % 720); set(e, { d: `M${x} 330V430` }); op(e, go("you:short", 0.4)); }); Y.go(); wY.go(); }
+  st.burst("yes:bend", 960, 960, 380);
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>7.26 Bar charts and scales</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 7;</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="130.84" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="129.44" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const who = { noor: [160, 1050, 1.4], sami: [1760, 1050, 1.4] }, PN = { panel: [310, 60, 1300, 860] };
+const BIRD = (p, c, d, belly = C.cream) => { const g = G(p); shape("M-50 -30L-110 -52L-100 -14Z", d, g); oval(0, -36, 62, 44, c, g); oval(12, -22, 40, 26, belly, g); dot(48, -74, 32, c, g); shape("M76 -80L108 -70L76 -62Z", C.gold, g); dot(56, -80, 6, C.ink, g); shape("M-34 -50Q0 -70 26 -34Q-10 -10 -34 -50Z", d, g); ln("M-8 6V24M14 6V24", C.dark, 6, g); return g; };
+const COL = ["#a5764a", "#3c3f4a", "#d8432a", "#8fa0b8"], DK = ["#7a5330", "#22242c", "#a5764a", "#6b7c95"], NM = ["sparrows", "blackbirds", "robins", "pigeons"], N = [40, 15, 10, 25];
+// A chart: bars at X, from the base line y0, u pixels to one count; .line(values, from) draws the rulers.
+const CH = (p, x0, x1, y0, names, cols) => { const g = G(p), gr = Array.from({ length: 21 }, () => { const e = ln("", "#d9c9a6", 5, g); e.w = P.word(g, 0, 0, 50); return e; }), n = names.length, w = (x1 - x0) / n, bs = names.map((_, i) => box(0, 0, 10, 10, cols[i], g, 6)); ln(`M${x0} 150V${y0}H${x1}`, C.ink, 10, g); names.forEach((m, i) => say(x0 + w * (i + 0.5), y0 + 62, m, 50, C.ink, g)); g.X = (i) => x0 + w * (i + 0.5); g.go = (vals, u, step, count, from = 0, lk = 1, lab = count) => { bs.forEach((b, i) => { const h = Math.max(0, (vals[i] - from) * u); set(b, { x: x0 + w * (i + 0.5) - w * 0.3, y: y0 - h, width: w * 0.6, height: h }); }); gr.forEach((e, i) => { const y = y0 - i * step * u, on = i <= count; set(e, { d: `M${x0} ${y}H${x1}` }); op(e, on && i ? lk : 0); e.w.show(String(from + i * step), on && i <= lab ? lk : 0, C.ink, x0 - 54, y); }); return g; }; return g; };
+const A = P.stage(who, PN), bA = [0, 1, 2, 3].map((i) => BIRD(A, COL[i], DK[i], i === 2 ? "#e98a72" : i === 1 ? "#3c3f4a" : C.cream)), wA = [0, 1, 2, 3].map(() => [P.word(A, 0, 0, 84), P.word(A, 0, 0, 120, C.blue)]);
+const B = P.stage({ sami: [1740, 1050, 1.4] }, { panel: [250, 60, 1290, 1080] }), cel = N.map((n, i) => Array.from({ length: n }, (_, j) => box(400 + i * 290, 940 - (j + 1) * 32, 170, 32, COL[i], B, 3, { stroke: C.white, "stroke-width": 4 }))), nB = NM.map((m, i) => say(485 + i * 290, 1000, m, 50, C.ink, B)), wB = P.card(B, 560, 130, 80, C.red);
+const D = P.stage(who, { ...PN, wall: "#e6efd9", rug: "#7fa9d6" }), cD = CH(D, 480, 1540, 810, NM, COL), hl = ln("", C.red, 9, D, { "stroke-dasharray": "22 16" }), rD = ring(D), bd = G(D), wD = P.word(D, 1180, 170, 96, C.leaf), big = P.word(D, 960, 440, 200, C.red);
+const E = P.stage(who, PN), cE = CH(E, 700, 1250, 810, ["ducks"], ["#e9b44c"]), hE = ln("", C.red, 9, E, { "stroke-dasharray": "22 16" }), wE = P.word(E, 1420, 500, 110, C.red);
+const F = P.stage({ ...who, pip: [1500, 1055, 1.6] }, { ...PN, wall: "#dbe8ef", rug: "#e98a72" }), cF = CH(F, 560, 1200, 810, ["sparrows", "pigeons"], [COL[0], COL[3]]), rF = ring(F), wF = P.word(F, 1400, 330, 80, C.red);
+const H = P.stage(who, PN), sL = G(H), sR = G(H); [[sL, 620, 100], [sR, 1200, 10]].forEach(([g, x, n]) => { box(x - 90, 190, 180, 600, C.white, g, 8, { stroke: C.ink, "stroke-width": 8 }); for (let i = 0; i <= n; i++) ln(`M${x - 86} ${790 - (600 / n) * i}H${x + 86}`, C.blue, n > 50 ? 2.6 : 7, g); if (n < 50) for (let i = 0; i <= 10; i += 1) say(x + 150, 806 - 60 * i, i * 10, 44, C.ink, g); else { say(x + 150, 806, 0, 44, C.ink, g); say(x + 150, 206, 100, 44, C.ink, g); } }); const wH = [P.word(H, 620, 860, 72), P.word(H, 1200, 860, 72)], rH = ring(H, C.leaf);
+const Y = P.stage(who, { ...PN, wall: "#e6efd9", rug: "#7fa9d6" }), cY = CH(Y, 640, 1100, 810, [""], [C.blue]), wY = P.word(Y, 1350, 480, 150), st = stars(18);
+film("Bar charts and scales", (t) => {
+  const s = scenes([[A], [B, "draw-0.2"], [D, "scale-0.2"], [E, "bet-0.2"], [G(D), "more-0.2"], [F, "pip-0.2"], [H, "pick-0.2"], [Y, "you-0.2"]]); if (s === 4) op(D, 1);
+  if (s === 0) { bA.forEach((b, i) => { const k = pop(`birds:${NM[i]}`), x = i % 2 ? 1130 : 480, y = i < 2 ? 330 : 700; put(b, x, y, Math.max(0.001, 1.25 * k)); op(b, k > 0.01 ? 1 : 0); wA[i][0].show(NM[i], k, C.ink, x + 40, y + 100); wA[i][1].show(String(N[i]), pop(["birds:forty", "birds:fifteen", "birds:ten", "birds:twenty"][i]), C.blue, x + 230, y - 40); }); A.go({ sami: { mood: "open" } }); }
+  if (s === 1) { const k = clamp((t - at("draw:box") + 0.3) / 2.4); cel.forEach((c, i) => c.forEach((e, j) => op(e, j < k * 40 ? 1 : 0))); wB.show(1180, 420, t < at("idea") ? "too tall!" : "what now?", t < at("idea") ? pop("draw:oh") : 1, C.red); B.go({ sami: { mood: during("draw:oh") || t > at("draw:oh") ? "oh" : "smile" } }); }
+  if (s === 2) { const g = go("scale:five", 1.2), u = 32 - 16.5 * g; cD.go(N, u, 5, 8, 0, go("scale:now", 0.5)); set(cD, { "clip-path": "none" }); big.show("1 step = 5", t < at("name") ? pop("scale:five") * 0.55 : 0, C.red, 1150, 230); const v = t > at("read") - 0.1; const y = 810 - 25 * u, x = cD.X(3), k = go("read:top", 1.2); set(hl, { d: `M${x} ${y}H${x + (480 - x) * k}` }); op(hl, v && k > 0.01 ? 1 : 0); rD.show(426, y, 52, 44, go("r1", 0.4)); wD.show("25 pigeons", pop("r1"), C.leaf); op(bd, 0); D.go({ noor: { mood: during("read") ? "hmm" : "smile" } }); }
+  if (s === 3) { cE.go([13], 30, 5, 4); set(hE, { d: `M970 ${810 - 390}H700` }); op(hE, go("bet:what", 0.5)); wE.show(t < at("b1") ? "?" : "about 13", t < at("b1") ? pop("bet:what") : pop("b1:about"), t < at("b1") ? C.red : C.leaf); E.go({ noor: { mood: during("bet") ? "hmm" : "smile" } }); }
+  if (s === 4) { cD.go(N, 15.5, 5, 8); op(rD, 0); const u = 15.5, y1 = 810 - 40 * u, y2 = 810 - 10 * u, x = cD.X(2), m = go("more:robins", 0.6), al = t > at("all") - 0.1; set(hl, { d: `M${cD.X(0)} ${y1}H${x}V${y2}` }); op(hl, al ? 0 : m); big.show(al ? "" : "", 0); wD.show(al ? (t < at("a1") ? "40 + 15 + 10 + 25 = ?" : "90 birds") : t < at("m1") ? "how many more?" : "40 − 10 = 30", al ? (t < at("a1") ? 0.78 * pop("all:how") : pop("a1")) : t < at("m1") ? 0.8 * pop("more") : pop("m1:thirty"), al ? (t < at("a1") ? C.ink : C.leaf) : t < at("m1") ? C.ink : C.leaf, 1220, 130); D.go({ noor: { mood: during("more") || during("all") ? "hmm" : "smile" } }); }
+  if (s === 5) { const g = go("rule:zero", 1), f = 20 * (1 - g); cF.go([30, 40], g < 0.5 ? 28 - 20 * g : 18 - 4 * (g - 0.5) / 0.5 + 0, g < 0.5 ? 5 : 10, 4, g < 0.5 ? 20 : 0); rF.show(500, 810, 56, 46, t < at("rule") ? go("tr:twenty", 0.4) : go("rule:zero", 0.4) * (t > at("rule:zero") + 0.6 ? 1 : 0)); wF.show(t < at("rule:zero") ? "double?" : "start at 0", t < at("rule:zero") ? pop("pip:twice") : pop("rule:zero"), t < at("rule:zero") ? C.red : C.leaf, 1390, 330); F.go({ pip: { up: hop("pip:twice", 60) }, noor: { mood: during("tr") ? "oh" : "smile" } }); }
+  if (s === 6) { op(sL, go(at("pick:one#2") - 0.2, 0.4)); op(sR, go(at("pick:ten") - 0.2, 0.4)); wH[0].show("steps of 1", pop("pick:one#2")); wH[1].show("steps of 10", pop("pick:ten")); rH.show(1230, 500, 250, 400, go("p1", 0.5)); H.go({ noor: { mood: during("pick") ? "hmm" : "smile" } }); }
+  if (s === 7) { cY.go([14 * go("you:seven", 0.9)], 40, 2, 7, 0, 1, t < at("yes") ? 1 : 7); wY.show(t < at("yes") ? "?" : "14", t < at("yes") ? pop("you:how") : pop("yes"), t < at("yes") ? C.ink : C.leaf); Y.go(); }
+  st.burst(s === 2 ? "r1" : s === 3 ? "b1:about" : s === 4 ? (t < at("all") ? "m1:thirty" : "a1") : s === 6 ? "p1" : "yes", s === 3 ? 1420 : 1100, 420, 420);
+});
+}
+</script>
+</body>
+</html>

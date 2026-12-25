@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>16.32 Superposition and standing waves</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 16; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="188.52" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="187.12" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6 }, PI = Math.PI;
+const A = P.paper(), ra = P.fn(A, C.red, 15), wA = P.lines(A, [[960, 170, 100, C.ink, "superposition: just add", "sup:add"]]);
+const B = P.paper(), rw = [0, 1].map((j) => [C.blue, C.gold, C.red].map((c, i) => P.fn(B, c, i === 2 ? 13 : 9))), wB = P.lines(B, [[480, 130, 84, C.ink, "constructive", "add:constructive"], [1440, 130, 84, C.ink, "destructive", "add:destructive"], [480, 480, 80, C.ink, "+", "add"], [1440, 480, 80, C.ink, "+", "add:trough"], [1440, 980, 84, C.red, "silence", "add:silence"]]);
+const D = P.paper(); box(1780, 200, 50, 760, "#a8998a", D, 0, O); const wv = [C.blue, C.gold].map((c) => P.fn(D, c, 8, { opacity: 0.75 })), sm = P.fn(D, C.red, 15), nd = Array.from({ length: 6 }, () => dot(0, 780, 20, C.ink, D)), sp = P.span(D, C.leaf, 9), wD = P.lines(D, [[900, 110, 84, C.ink, "there + back = standing wave", "sta:standing"], [500, 1010, 70, C.ink, "nodes: never move", "nod:nodes"], [1300, 1010, 70, C.leaf, "node to node: ½ λ", "dis:half"]]);
+const E = P.paper(), gt = [0, 1, 2].map((i) => { ln(`M160 ${230 + i * 270}v-70M160 ${230 + i * 270}v70M1060 ${230 + i * 270}v-70M1060 ${230 + i * 270}v70`, C.ink, 14, E); return [P.fn(E, C.grey, 5, { opacity: 0.7 }), P.fn(E, C.grey, 5, { opacity: 0.7 }), P.fn(E, [C.red, C.blue, C.leaf][i], 12)]; }), wE = P.lines(E, [[1450, 180, 84, C.red, "L = ½ λ: lowest note", "fun:lowest"], [1450, 480, 84, C.blue, "2 × the frequency", "fun:twice"], [1450, 680, 76, C.ink, "143 ÷ 1.3 = 110 Hz", "exa:ten"], [1450, 810, 76, C.ink, "tighter: higher", "tun:higher"], [1450, 910, 76, C.ink, "thicker: lower", "tun:lower"]]);
+const F = P.paper(); box(180, 250, 900, 620, "#d5dde3", F, 30, O); box(230, 310, 620, 500, "#3a4250", F, 16, O); [0, 1, 2].forEach((i) => box(900, 330 + i * 130, 130, 90, "#fffdf6", F, 12, O)); const mw = P.fn(F, C.gold, 10), mw2 = P.fn(F, C.gold, 5, { opacity: 0.5 }), pl = oval(540, 720, 230, 40, "#eaf4ff", F, O), ck = [0, 1, 2, 3, 4].map(() => oval(0, 0, 34, 20, "#c98a4a", F, O)), wF = P.lines(F, [[1500, 250, 80, C.ink, "nodes: cold spots", "mic:cold"], [1500, 370, 80, C.ink, "so the plate turns", "mic:turns"], [1500, 560, 76, C.blue, "progressive: carries energy", "dif:carries"], [1500, 670, 76, C.red, "standing: keeps it", "dif:keeps"], [1500, 880, 80, C.ink, "one belly = ½ λ", "trap:half"]]);
+const Y = P.ask(), yf = [P.fn(Y, C.grey, 5), P.fn(Y, C.grey, 5), P.fn(Y, C.red, 13)], wY = P.lines(Y, [[960, 620, 90, C.ink, "1.2 m,  three bellies", "you:three"], [960, 750, 90, C.red, "2 × 0.4", "yes:two"], [960, 910, 140, C.leaf, "λ = 0.8 m", "yes:metres"]]), st = stars(18);
+film("Standing waves", (t) => {
+  const s = scenes([[A], [B, "add-0.2"], [D, "ref-0.2"], [E, "fit-0.2"], [F, "mic-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const q = ((t + 1) % 6) - 3, a = 960 + q * 330, b = 960 - q * 330, g = (x, c, h) => h * Math.exp(-(((x - c) / 90) ** 2)); ra.go((x) => 700 - g(x, a, 190) - g(x, b, 260), 60, 1860); wA.go(); }
+  if (s === 1) { [0, 1].forEach((j) => { const x0 = 120 + j * 960, k = go(j ? "add:trough" : "add", 0.6), y = (h, ph) => (x) => h - 80 * Math.sin((x - x0) / 60 - t * 3 + ph); rw[j][0].go(y(300, 0), x0, x0 + 760, k); rw[j][1].go(y(600, j ? PI : 0), x0, x0 + 760, k); const z = go(j ? "add:cancel" : "add:bigger", 0.6); rw[j][2].go((x) => 850 - (j ? 0 : 150) * Math.sin((x - x0) / 60 - t * 3), x0, x0 + 760, z); }); wB.go(); }
+  if (s === 2) { const K = PI / 330, w = 2.4, X = 1780, f = (x) => 95 * Math.sin(K * (x - X) - w * t), g = (x) => 95 * Math.sin(K * (x - X) + w * t); const k2 = go("ref:back", 0.8); wv[0].go((x) => 400 - f(x), 60, X, 1); wv[1].go((x) => 400 - g(x), 60, X, k2); sm.go((x) => 780 - f(x) - g(x), 60, X, go("sta:add", 0.8)); nd.forEach((e, i) => { set(e, { cx: X - i * 330 }); op(e, go("nod:never", 0.4)); }); sp.go(1120, 930, 1450, 930, go("dis:node", 0.5)); wD.go(); }
+  if (s === 3) { gt.forEach((g, i) => { const n = i + 1, k = go(["fit:one", "fit:two", "fit:three"][i], 0.5), y0 = 230 + i * 270, h = (m) => (x) => y0 - 85 * m * Math.sin((n * PI * (x - 160)) / 900); g[0].go(h(1), 160, 1060, k); g[1].go(h(-1), 160, 1060, k); g[2].go(h(Math.cos(t * 5 * n * 0.8)), 160, 1060, k); }); wE.go(); }
+  if (s === 4) { const m = Math.cos(t * 7); mw.go((x) => 500 - 110 * m * Math.sin(((x - 230) * PI) / 155), 230, 850); mw2.go((x) => 500 + 110 * m * Math.sin(((x - 230) * PI) / 155), 230, 850); const a = go("mic:turns", 0.3) * (t - at("mic:turns")) * 1.2; ck.forEach((e, i) => { const r = i ? 150 : 0, q = a + (i * PI) / 2; set(e, { cx: 540 + r * Math.cos(q), cy: 706 + r * 0.17 * Math.sin(q) }); }); wF.go(); }
+  if (s === 5) { const h = (m) => (x) => 370 - 110 * m * Math.sin((3 * PI * (x - 360)) / 1200); yf[0].go(h(1), 360, 1560); yf[1].go(h(-1), 360, 1560); yf[2].go(h(Math.cos(t * 5)), 360, 1560); Y.go(); wY.go(); }
+  st.burst(s === 1 ? "add:silence" : "yes:metres", s === 1 ? 1440 : 960, s === 1 ? 980 : 910, 340);
+});
+}
+</script>
+</body>
+</html>

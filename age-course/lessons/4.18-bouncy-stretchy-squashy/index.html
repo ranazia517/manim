@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>4.18 Bouncy, stretchy, squashy</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="79.38" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="77.98" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film } = K;
+{ // the lesson
+const A = G(), R = room(A); op(R.window, 0); const noor = kid("noor", A), ball = P.ball(A, C.red, 100), band = ln("", C.gold, 34, A), sp = G(A), spg = box(-170, -230, 340, 230, "#ffd34d", sp, 30); for (const [x, y, r] of [[-110, -180, 17], [-40, -120, 22], [50, -180, 15], [110, -90, 20], [-90, -60, 15], [20, -50, 18], [90, -190, 11]]) dot(x, y, r, "#e0a81c", sp); const clay = shape("", "#9a7bc8", A), arm = P.arm(A);
+const B = G(), R2 = room(B, "#d7e8f0", "#6fa8d6"), pp = pip(B), n2 = kid("noor", B), hearts = [0, 1, 2].map(() => shape("M0 26Q-44 -4 -28 -26Q-12 -40 0 -18Q12 -40 28 -26Q44 -4 0 26Z", C.red, B));
+const D = G(), M = meadow(D), n3 = kid("noor", D), s3 = kid("sami", D), st = stars();
+const press = (r, up) => track(0, [r, 0.45, 1], [up, 0.18, 0]);
+film("Bouncy, stretchy, squashy", (t) => {
+  R.go(); R2.go(); M.go(); scenes([[A], [B, "pip-0.4"], [D, "me-0.4"], [A, "you-0.4"]]); const trio = t > at("back") - 0.4 && t < at("clay") - 0.4, one = (a, b) => t > at(a) - 0.4 && t < at(b) - 0.4, you = t > at("you") - 0.4, bally = one("ball", "band") || trio, FL = 985;
+  // The ball flattens for a moment each time it meets the floor.
+  const slow = t > at("sq:hits") - 0.3 && t < at("sq:jumps") + 0.3, ph = slow ? 0 : (t * 1.25) % 1; let h = 480 * 4 * ph * (1 - ph), sq = Math.max(0, 1 - Math.min(ph, 1 - ph) / 0.07) * 0.28; if (slow) { const u = clamp((t - at("sq:hits") + 0.3) / (at("sq:jumps") + 0.3 - at("sq:hits") + 0.3)); h = 480 * Math.max(0, Math.abs(u * 2 - 1) - 0.45) * 1.8; sq = clamp(1 - Math.abs(u * 2 - 1) / 0.45) * 0.42; } if (trio) h *= 0.55; const bs = trio ? 0.95 : 1.35; op(ball, bally ? 1 : 0); ball.setAttribute("transform", `translate(${trio ? 420 : 1200} ${FL - 100 * bs * (1 - sq) - h}) scale(${bs * (1 + sq * 0.75)} ${bs * (1 - sq)})`);
+  const pull_ = track(0, ["band:pulls-0.1", 0.8, 1], ["let-0.1", 0.12, 0]), wob = shake("let", 0.25, 0.9, 5), L0 = one("band", "spo"), len = trio ? 90 + 120 * (0.5 + 0.5 * Math.sin(t * 4)) : 110 + 330 * pull_ + 120 * wob, bx = 960, by = trio ? 800 : 620; op(band, L0 || trio ? 1 : 0); const th = 46 - 22 * (len - 90) / 350; set(band, { d: `M${bx - len} ${by}Q${bx - len} ${by - th} ${bx} ${by - th}T${bx + len} ${by}Q${bx + len} ${by + th} ${bx} ${by + th}T${bx - len} ${by}Z`, "stroke-width": 30 - 12 * (len / 440) });
+  const ks = trio ? 0.5 + 0.5 * Math.sin(t * 4 + 1) : press("spo:press-0.1", "up:up-0.1"), S1 = one("spo", "back") || trio || you, sy = 1 - 0.62 * ks + (trio ? 0 : shake("up:up", 0.12, 0.7, 4)); op(sp, S1 ? 1 : 0); put(sp, trio ? 1500 : 1180, FL, (trio ? 0.95 : 1.45) * (1 + 0.16 * ks), 0, (trio ? 0.95 : 1.45) * sy);
+  const kc = go("clay:squash-0.1", 0.5), C1 = one("clay", "pip"), ch = 300 * (1 - 0.72 * kc), cw = 150 + 170 * kc; op(clay, C1 ? 1 : 0); set(clay, { d: `M${1180 - cw} ${FL}Q${1180 - cw * 1.1} ${FL - ch} 1180 ${FL - ch}Q${1180 + cw * 1.1} ${FL - ch} ${1180 + cw} ${FL}Z` });
+  const pr = C1 ? kc * (1 - go("clay.end+0.6", 0.6)) : you ? 0 : ks, top = C1 ? FL - (300 - 216 * (t < at("clay.end+0.6") ? kc : 1)) : FL - 230 * 1.45 * sy, lift = C1 ? 250 * (1 - go("clay:squash-0.6", 0.5)) + 700 * go("clay.end+0.6", 0.7) : 250 * (1 - go("spo:press-0.7", 0.5)) + 700 * go("up:up-0.1", 0.4); op(arm, (one("spo", "back") || C1) ? 1 : 0); put(arm, 1180, top - lift, 1.25);
+  const hx = (len + 10) / 2.3; noor.pose({ x: L0 ? 960 : trio ? 960 : 420, y: L0 || !trio ? 1000 : 1400, s: L0 ? 2.3 : 1.9, look: L0 ? [0, 0.4] : [0.8, 0.1], lh: L0 ? [-hx, -165] : undefined, rh: L0 ? [hx, -165] : t > at("bye") ? wave(1) : you ? [104, -190] : undefined, mood: during("stay", 0, 1.6) ? "hmm" : during("ball") || pull_ > 0.3 || during("up") || during("no") || t > at("bye") ? "open" : "smile", up: during("bye") ? hops(["bye:boing", "bye:boing#2"], 60, 0.4) : 0 }); op(noor, trio ? 0 : 1);
+  const hg = show("hug:hug-0.8", "me-0.5", 0.5); pp.pose({ x: 1130, y: 1000, s: 2.4 * (1 - 0.0 * hg), look: [-0.7, 0], talk: during("pip"), up: hop("pip", 50), mood: hg > 0.6 ? "shut" : "smile" }); if (hg) { const g = pp; g.setAttribute("transform", g.getAttribute("transform").replace(/scale\(([\d.]+) ([\d.]+)\)/, (_, a, b) => `scale(${(a * (1 - 0.16 * hg)).toFixed(3)} ${(b * (1 + 0.1 * hg)).toFixed(3)})`)); }
+  n2.pose({ x: 640 + 215 * hg, y: 1000, s: 2.1, look: [0.8, 0.2], rh: hg > 0.05 ? [66 + 84 * hg, -84 - 40 * hg] : undefined, lh: undefined, mood: hg > 0.6 ? "shut" : "smile", front: true, lean: 5 * hg }); hearts.forEach((e, i) => { const k = (t * 0.5 + i / 3) % 1; op(e, hg * Math.sin(k * 3.14)); put(e, 930 + i * 90, 480 - 220 * k, 1.2); });
+  const jm = ["me:bounce", "me:bounce#2", "me:bounce#3"], up = hops(jm, 170, 0.5), sU = show("me2-0.1", "me3-0.1", 0.3), sD = go("me3:squash-0.2", 0.35); for (const [k, x, o] of [[n3, 620, 0], [s3, 1300, 1]]) { k.pose({ x, y: 990, s: 1.85, up, lh: sU > 0.1 ? [-66 + 20 * sU, -84 - 190 * sU] : undefined, rh: sU > 0.1 ? [66 - 20 * sU, -84 - 190 * sU] : undefined, look: [o ? -0.4 : 0.4, sU ? -0.5 : 0], mood: "open" }); const f = 1 + 0.14 * sU - 0.42 * sD; k.setAttribute("transform", `translate(${x} ${990 + up}) scale(${1.85 * (1 + 0.18 * sD - 0.05 * sU)} ${1.85 * f})`); }
+});
+}
+</script>
+</body>
+</html>

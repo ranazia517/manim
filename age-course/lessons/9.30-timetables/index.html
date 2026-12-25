@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>9.30 Timetables</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 9; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="144.39" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="142.99" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const RW = ["City", "River", "Hill town", "Old bridge", "Last village"], TT = [["13:15", "14:35", "15:35", "16:25"], ["13:32", "14:52", "–", "16:42"], ["13:42", "15:20", "16:15", "17:05"], ["13:56", "–", "16:32", "17:22"], ["14:10", "16:05", "16:50", "17:40"]], CX = (j) => 900 + j * 260, RY = (i) => 215 + i * 150;
+const A = P.paper(), tr = put(P.train(A, C.red, 3), 0, 0, 1.6), rl = ln("M0 700H1920", C.ink, 11, A), kA = kid("noor", A), gh = put(P.house(A, C.blue), 1680, 690, 2.6), wA = P.word(A, 960, 200, 120, C.red);
+const B = P.paper(), bg = RW.map((_, i) => box(120, RY(i) - 70, 1690, 140, i % 2 ? "#fbf7ee" : "#efe7d6", B, 0)), hc = box(0, 130, 240, 800, C.gold, B, 14, { opacity: 0.4 }), hr = box(120, 0, 1690, 140, C.gold, B, 14, { opacity: 0.4 }), nm = RW.map((n, i) => P.word(B, 420, RY(i), 76)), hd = P.word(B, 960, 90, 70, "#6b6860"), c = RW.map((_, i) => [0, 1, 2, 3].map((j) => P.word(B, CX(j), RY(i), 76))), rg = [ring(B, C.red), ring(B, C.leaf)], wB = P.word(B, 960, 1010, 84, C.leaf);
+const D = P.paper(), dl = P.openline(D, 260, 1660, 620, 3, 84), wD = [P.word(D, 960, 200, 110), P.word(D, 960, 880, 120, C.leaf)];
+const Y = P.ask(), yl = P.openline(Y, 420, 1500, 560, 3, 72), yb = P.word(Y, 960, 250, 110), yw = P.word(Y, 960, 860, 120, C.leaf), st = stars(18);
+const ck = [P.clock(D, 200), P.digital(D, 520)];
+film("Timetables", (t) => {
+  const s = scenes([[A], [B, "tab-0.2"], [D, "cl-0.2"], [G(B), "das-0.2"], [D && G(D), "wai-0.2"], [Y, "you-0.2"]]); if (s === 3) op(B, 1); if (s === 4) op(D, 1);
+  if (s === 0) { put(tr, -500 + 900 * go("goal", 4.5), 690, 1.6); kA.pose({ x: 1450, y: 1020, s: 1, look: [-0.8, -0.3], mood: "smile", lh: [-100, -190] }); wA.show("be there before 17:00", pop("goal:five"), C.red); }
+  if (s === 1 || s === 3) {
+    const i0 = t > at("tab:row") ? 1 : 0; nm.forEach((w, i) => w.show(RW[i], s === 3 ? 1 : go(at("tab") + 0.2 + i * 0.12, 0.25))); hd.show("", 0);
+    const v = t > at("vil") - 0.1, v1 = t > at("v1:sixteen") - 0.1, up = go("v2:up", 1.2), hot = s === 1 ? (t > at("col") - 0.1 ? 1 : -1) : v1 ? 2 : -1;
+    c.forEach((r, i) => r.forEach((w, j) => { const late = v1 || t > at("v1:before"), isH = j === hot; w.show(TT[i][j], s === 3 ? 1 : go(at("tab") + 0.4 + j * 0.12 + i * 0.05, 0.25), s === 1 && isH && t > at(["col:thirty-five", "col:fifty-two", "col:twenty", "col.end", "col.end"][i]) && i < 3 ? C.red : s === 3 && late && i === 4 && j === 3 ? "#b9b2a2" : s === 3 && isH && (i === 4 || (i === 0 && up > 0.9)) ? C.red : C.ink); }));
+    set(hc, { x: CX(Math.max(0, hot)) - 120 }); op(hc, s === 1 ? (hot > 0 ? 0.4 : t > at("tab:column") && t < at("col") ? 0.4 : 0) : up > 0 ? 0.4 : 0); if (s === 1 && hot < 0) set(hc, { x: CX(0) - 120 }); set(hr, { y: RY(s === 1 ? 0 : 4) - 70 }); op(hr, s === 1 ? (t > at("tab:row") && t < at("tab:column") ? 0.4 : 0) : v ? 0.4 : 0);
+    const ds = s === 3 && !v; rg[0].show(ds ? CX(1) : CX(2), ds ? RY(3) : RY(4) + (RY(0) - RY(4)) * up, 118, 62, ds ? go("das:dash", 0.4) : s === 3 ? go("v1:sixteen", 0.4) : 0); rg[1].show(CX(2), RY(1), 118, 62, ds ? go("das:dash", 0.4) : 0);
+    wB.show(s === 1 ? "" : ds ? "–  it does not stop here" : up > 0 ? "take the 15:35" : "before 17:00: the 16:50", s === 1 ? 0 : ds ? pop("das:stop") : up > 0 ? pop("v2:fifteen") : pop("v1:sixteen"), ds ? C.red : C.leaf);
+  }
+  if (s === 2 || s === 4) {
+    const w = s === 4, cl = !w && t < at("dur") - 0.1; put(ck[0], 560, 500, 1.25); ck.forEach((e) => op(e, cl ? 1 : 0)); ck[0].go(14 + 35 / 60); ck[1].show(1330, 500, "14:35"); op(ck[1], cl ? 1 : 0); op(dl, cl ? 0 : 1);
+    const X = (m) => (w ? 460 + (m / 20) * 1000 : 400 + (m / 45) * 1100);
+    if (w) { dl.mark(0, X(0), "15:15", pop("wai:quarter"), C.ink); dl.mark(1, X(20), "15:35", pop("w1:thirty-five"), C.ink); dl.mark(2, X(0), "", 0); dl.arc(0, X(0), X(20), go("w1:thirty-five", 0.8), "20 min", C.red, 190); dl.arc(1, 0, 0, 0, ""); dl.arc(2, 0, 0, 0, ""); wD[0].show("the 15:35 train", 1); wD[1].show("20 minutes to wait", pop("w1:twenty"), C.leaf); }
+    else if (cl) { dl.arc(0, 0, 0, 0, ""); wD[0].show("14 − 12 = 2", pop("cl:twelve")); wD[1].show("25 to 3 in the afternoon", pop("cl:twenty-five"), C.leaf); }
+    else { dl.mark(0, X(0), "14:35", pop("dur"), C.ink); dl.mark(1, X(25), "15:00", pop("j1:jump"), C.red); dl.mark(2, X(45), "15:20", pop("dur"), C.ink); dl.arc(0, X(0), X(25), go("j1:fourteen", 0.9), "25 min", C.red, 170); dl.arc(1, X(25), X(45), go("j2:twenty", 0.7), "20 min", C.blue, 150); dl.arc(2, 0, 0, 0, ""); wD[0].show("an hour has 60 minutes", pop("dur:sixty")); wD[1].show("25 + 20 = 45 minutes", pop("j2:forty-five"), C.leaf); }
+  }
+  if (s === 5) { const X = (m) => 520 + (m / 42) * 860; yb.show("bus: 9:48 to 10:30", pop("you:nine")); yl.mark(0, X(0), "9:48", pop("you:nine"), C.ink); yl.mark(1, X(12), "10:00", pop("yes:twelve"), C.red); yl.mark(2, X(42), "10:30", pop("you:ten"), C.ink); yl.arc(0, X(0), X(12), go("yes:twelve", 0.5), "12", C.red, 110); yl.arc(1, X(12), X(42), go("yes:thirty", 0.6), "30", C.blue, 140); yl.arc(2, 0, 0, 0, ""); yw.show("42 minutes", pop("yes:forty-two"), C.leaf); Y.go(); }
+  st.burst(s === 2 ? "j2:forty-five" : s === 3 ? "v1:sixteen" : "yes:forty-two", 960, 420, 500);
+});
+}
+</script>
+</body>
+</html>

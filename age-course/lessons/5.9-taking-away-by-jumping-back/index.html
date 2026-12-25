@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>5.9 Taking away by jumping back</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="99.45" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="98.05" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film } = K;
+{ // the lesson
+const A = G(), M = meadow(A); M.flowers.forEach((f) => op(f, 0)); const N = P.numline(A, 10, 164), X = (i) => 140 + N.X(i), Y = 840; put(N, 140, Y); const noor = kid("noor", A), sami = kid("sami", A), frog = P.frog(A), pp = pip(A), sum = P.sum(A, 960, 190, 5, 176, 180);
+const B = G(), R = room(B); op(R.window, 0); const n2 = kid("noor", B); box(260, 790, 1400, 46, C.wood, B, 16); box(330, 836, 46, 260, C.dark, B, 0); box(1544, 836, 46, 260, C.dark, B, 0); const plate = P.plate(B, 900), gr = Array.from({ length: 7 }, () => P.grape(B, 54)), sm2 = P.sum(B, 960, 190, 5, 176, 180), p2 = pip(B), st = stars();
+film("Taking away by jumping back", (t) => {
+  M.go(); R.go(); const s = scenes([[A], [B, "snack-0.3"], [A, "you-0.3"]]), q = (r, i, d = 0.5) => [r, d, X(i), Y - 4]; const [fx, fy] = trip([1980, Y - 4], [q("frog-0.4", 9, 0.6), q("j1", 8), q("j2", 7), q("j3", 6), q("rem:six+0.4", 7), q("rem:six+0.95", 8), q("rem:six+1.5", 9), q("undo:minus", 8), q("undo:minus+0.55", 7), q("undo:minus+1.1", 6), q("all-0.3", 4), q("zero-1.6", 3, 0.36), q("zero-1.2", 2, 0.36), q("zero-0.8", 1, 0.36), q("zero-0.4", 0, 0.36), q("you-0.4", 10), q("yes-0.4", 9)], 170);
+  const p0 = show("pip-0.5", "all-0.5", 0.5), [px, py] = trip([X(8), Y], [1, 2, 3, 4, 5].map((i) => [`k${i}`, 0.4, X(8 - i), Y]), 150); put(frog, fx + (-200 - fx) * p0, fy, 1.35, 0); frog.go(0.3); op(pp, p0); pp.pose({ x: px, y: py - 600 * (1 - p0), s: 1.25, look: [-0.7, 0.2], talk: during("pip"), flap: p0 < 1 || Math.abs(py - Y) > 8 });
+  const arcs = [], ad = (a, b, r, end, c) => { if (t < at(end) && t > at(r)) arcs.push([a, b, go(r, 0.5), c]); }; [["j1", 9], ["j2", 8], ["j3", 7]].forEach(([r, a]) => ad(a, a - 1, r, "rem-0.2", C.blue)); [["rem:six+0.4", 6], ["rem:six+0.95", 7], ["rem:six+1.5", 8]].forEach(([r, a]) => ad(a, a + 1, r, "pip-0.3", C.red)); [["undo:minus", 9], ["undo:minus+0.55", 8], ["undo:minus+1.1", 7]].forEach(([r, a]) => ad(a, a - 1, r, "pip-0.3", C.blue)); [1, 2, 3, 4, 5].forEach((i) => ad(9 - i, 8 - i, `k${i}`, "all-0.3", C.blue)); [["zero-1.6", 4], ["zero-1.2", 3], ["zero-0.8", 2], ["zero-0.4", 1]].forEach(([r, a]) => ad(a, a - 1, r, "snack", C.blue)); ad(10, 9, "yes-0.4", "yes.end+2", C.blue);
+  // Jumps back curve a little higher than jumps on, so that both can be seen.
+  for (let j = 0; j < 10; j++) arcs[j] ? N.arc(j, arcs[j][0], arcs[j][1], arcs[j][2], arcs[j][3], arcs[j][3] === C.blue ? 170 : 120) : N.arc(j, 0, 0, 0);
+  const L = [], glow = (i, a, b, c) => { if (t > at(a) && t < at(b) && !L.some((e) => e[0] === i)) L.push([i, pop(a, 0.3), c]); }; glow(6, "j3", "pip", C.red); glow(9, "frog:nine", "pip", C.blue); glow(8, "j1", "j2", C.gold); glow(7, "j2", "j3", C.gold); [1, 2, 3, 4].forEach((i) => glow(8 - i, `k${i}`, `k${i + 1}`, C.gold)); glow(3, "k5", "all", C.red); glow(8, "pip:eight", "all", C.blue); glow(0, "zero:zero", "snack", C.red); glow(4, "all:four", "snack", C.blue); glow(9, "yes", "yes.end+2", C.red); glow(10, "you:ten", "yes.end+2", C.blue); N.lit(...L);
+  const p = (r) => pop(r, 0.3), S = t < at("rem") - 0.1 ? [[9, p("sum:nine"), C.blue], ["−", p("sum:minus") * (1 + (during("min") ? 0.3 * Math.abs(Math.sin(t * 4)) : 0)), C.leaf], [3, p("sum:three")], ["=", p("sum:equals")], [6, p("sum:six"), C.red]] : t < at("undo") ? [[6, 1, C.red], ["+", 1, C.leaf], [3, 1], ["=", 1], [9, 1, C.blue]] : t < at("pip") - 0.2 ? [[9, 1, C.blue], ["−", 1, C.leaf], [3, 1], ["=", 1], [6, p("undo:six"), C.red]] : t < at("all") - 0.1 ? [[8, 1, C.blue], ["−", 1, C.leaf], [5, 1], ["=", 1], [t > at("th") ? 3 : "?", p(t > at("th") ? "th" : "pip:five+0.2"), C.red]] : t < at("you") - 0.3 ? [[4, 1, C.blue], ["−", 1, C.leaf], [4, 1], ["=", 1], [t > at("zero") ? 0 : "?", 1, C.red]] : [[10, 1, C.blue], ["−", 1, C.leaf], [1, 1], ["=", 1], [t > at("yes") ? 9 : "?", 1, C.red]];
+  sum.show(S, t < at("rem") - 0.1 ? p("sum:nine-0.2") : t < at("undo") ? p("rem-0.1") : t < at("pip") - 0.2 ? 1 : t < at("all") - 0.1 ? p("pip:five") : t < at("you") - 0.3 ? p("all:four#2") : p("you:one"));
+  const cheer = ["six", "undo", "th", "zero", "yes"].some((r) => during(r)), hm = ["all", "you", "rem"].some((r) => during(r, 0, 2)), lk = clamp((fx - 140) / 1640) * 1.6 - 0.8, bb = t > at("yes:bye-bye"); noor.pose({ x: 250, y: 725, s: 1.15, look: [p0 ? 0.6 : lk + 0.2, 0.5], mood: cheer ? "open" : hm ? "hmm" : "smile", rh: bb ? wave(1) : undefined, up: hop("six", 40) + hop("th", 40) }); sami.pose({ x: 1230, y: 700, s: 1.15, look: [p0 ? 0 : lk - 0.3, 0.5], mood: cheer ? "open" : hm ? "hmm" : "smile", rh: bb ? wave(1) : undefined, up: hop("zero", 40) + hop("undo:six", 40) });
+  put(plate, 960, 776); gr.forEach((g, i) => { const e = i > 4 ? go(`snack:eats+${(i - 5) * 0.55}`, 0.5) : 0, x0 = 960 + (i - 3) * 116, y0 = 712; put(g, x0 + (420 - x0) * e, y0 + (610 - y0) * e - 220 * e * (1 - e), Math.max(0.001, pop(`snack:seven+${(i * 0.08).toFixed(2)}`, 0.3) * (1 - 0.4 * e))); op(g, e > 0.97 ? 0 : 1); });
+  n2.pose({ x: 400, y: 1010, s: 1.9, look: [0.8, 0.2], mood: during("snack:eats", 0, 1) ? (Math.sin(t * 14) > 0 ? "oh" : "smile") : during("five") ? "open" : t > at("snack:how") ? "hmm" : "smile" }); p2.pose({ x: 1500, y: 794, s: 1.7, look: [-0.8, 0.2], up: hop("five", 60) }); sm2.show([[7, 1, C.blue], ["−", 1, C.leaf], [2, 1], ["=", 1], [t > at("five") ? 5 : "?", 1, C.red]], p("snack:how")); if (s === 1) st.burst("five", 960, 640, 520); else st.burst(t > at("you") ? "yes" : "undo:six", t > at("you") ? X(9) : X(6), 620, 420);
+});
+}
+</script>
+</body>
+</html>

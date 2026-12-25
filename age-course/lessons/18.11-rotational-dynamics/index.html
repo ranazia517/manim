@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.11 Rotational dynamics</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 18; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="221.13" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="219.73" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6, "stroke-linejoin": "round" }, PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v)), R = (i) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, ph = (z) => Math.exp(-z * z / 2), mixv = (a, b, k) => a + (b - a) * k, sm = (k) => k * k * (3 - 2 * k), N = { grid: false, bg: "#10131c" }, W = "#fffdf6", since = (ref) => Math.max(0, t0 - at(ref));
+let t0 = 0;
+const rgb = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), p = h(a), q = h(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * cl(k, 0, 1))).join(",")})`; };
+const heat = (k) => (k < 0.33 ? rgb("#2f5fa8", "#6db59a", k * 3) : k < 0.66 ? rgb("#6db59a", "#f0c25a", k * 3 - 1) : rgb("#f0c25a", "#d8432a", k * 3 - 2));
+const path = (q) => q.map((v, i) => `${i ? "L" : "M"}${v[0].toFixed(1)} ${v[1].toFixed(1)}`).join("");
+const eye = (az, el, cx, cy, s) => (x, y, z = 0) => { const a = x * Math.cos(az) - y * Math.sin(az), b = x * Math.sin(az) + y * Math.cos(az); return [cx + s * a, cy + s * b * Math.sin(el) - s * z * Math.cos(el), b]; };
+// a surface over the square [-r, r] squared, as coloured tiles, the far ones first
+const mesh = (p, n, o = {}) => { const g = G(p), q = Array.from({ length: n * n }, () => shape("", "#fff", g, { stroke: "#1d2433", "stroke-width": 1.5, "stroke-linejoin": "round", ...o })); g.go = (f, e, r, lo, hi, k = 1, keep = () => true) => { op(g, k > 0 ? 1 : 0); if (k <= 0) return g; const L = [], h = 2 * r / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -r + i * h, y = -r + j * h; if (keep(x + h / 2, y + h / 2)) L.push([x, y, e(x + h / 2, y + h / 2)[2]]); } L.sort((a, b) => a[2] - b[2]); q.forEach((s, i) => { const c = L[i]; if (!c) return set(s, { d: "" }); const [x, y] = c, m = f(x + h / 2, y + h / 2); set(s, { d: path([[x, y], [x + h, y], [x + h, y + h], [x, y + h]].map(([u, v]) => e(u, v, f(u, v) * k))) + "Z", fill: heat((m - lo) / (hi - lo)) }); }); return g; }; return g; };
+const arrow = (p, c, w = 9) => { const l = ln("", c, w, p), h = shape("", c, p); return { go(x, y, X, Y, k = 1) { const L = Math.hypot(X - x, Y - y); if (k < 0.01 || L < 2) { op(l, 0); op(h, 0); return this; } op(l, 1); op(h, 1); const a = Math.atan2(Y - y, X - x), s = Math.min(w * 3.2, L * 0.6), ex = x + (X - x) * k, ey = y + (Y - y) * k; set(l, { d: `M${x} ${y}L${ex - s * 0.8 * Math.cos(a)} ${ey - s * 0.8 * Math.sin(a)}` }); set(h, { d: `M${ex} ${ey}L${ex - s * Math.cos(a - 0.45)} ${ey - s * Math.sin(a - 0.45)}L${ex - s * Math.cos(a + 0.45)} ${ey - s * Math.sin(a + 0.45)}Z` }); return this; }, op(k) { op(l, k); op(h, k); } }; };
+
+const skater = (p) => { const g = G(p); oval(0, 250, 190, 26, "#cfe0ee", g); const al = ln("", "#c98f68", 26, g), ar = ln("", "#c98f68", 26, g), h1 = dot(0, 0, 22, "#c98f68", g, O), h2 = dot(0, 0, 22, "#c98f68", g, O); shape("M-46 -110Q0 -130 46 -110L34 20L96 120H-96L-34 20Z", C.red, g, O); ln("M-14 120L-8 240M20 120L10 240", "#c98f68", 24, g); dot(0, -170, 52, "#c98f68", g, O); shape("M-54 -176A54 54 0 0 1 54 -176Q0 -212 -54 -176Z", "#3a2a22", g); g.go = (r, a) => { const x = 40 + r * Math.abs(Math.cos(a)), y = -70 - 0; set(al, { d: `M-40 -92L${-x} ${y}` }); set(ar, { d: `M40 -92L${x} ${y}` }); set(h1, { cx: -x, cy: y }); set(h2, { cx: x, cy: y }); return g; }; return g; };
+const A = P.paper(), sA = skater(A), rgA = [0, 1, 2].map((i) => oval(0, 0, 200, 40, "none", A)), wA = P.lines(A, [[1500, 200, 72, C.ink, "place, speed, a", "dic:along"], [1500, 290, 72, C.blue, "angle, ω, α", "dic:alpha"], [1500, 440, 72, C.ink, "force", "tor:force"], [1500, 530, 72, C.blue, "torque = F × arm", "tor:times"], [1500, 680, 72, C.ink, "mass", "ine:mass"], [1500, 770, 80, C.blue, "I = Σ m r²", "ine:squared"], [1500, 930, 90, C.red, "τ = I α", "law:alpha"]]);
+const B = P.paper(), rows = [["a ring", "m r²", "val:ring"], ["a disc", "½ m r²", "val:disc"], ["a ball", "⅖ m r²", "val:ball"]], sh = [G(B), G(B), G(B)]; dot(0, 0, 105, "none", sh[0], { stroke: C.blue, "stroke-width": 26 }); dot(0, 0, 118, C.gold, sh[1], O); dot(0, 0, 118, C.red, sh[2], O); dot(-36, -40, 26, "#f0a58f", sh[2]); sh.forEach((g, i) => { ln("M0 0V-88", C.ink, 8, g); put(g, 420 + i * 540, 380); }); const wB = P.lines(B, rows.flatMap(([a, b, r], i) => [[420 + i * 540, 620, 80, C.ink, a, r], [420 + i * 540, 760, 110, [C.blue, "#a9781a", C.red][i], b, r]]));
+const D = P.paper(); shape("M100 330L1240 880H100Z", "#dfe6d8", D, O); const ri = G(D), ba = G(D); dot(0, 0, 58, "none", ri, { stroke: C.blue, "stroke-width": 18 }); ln("M0 0V-52", C.blue, 9, ri); dot(0, 0, 66, C.red, ba, O); ln("M0 0V-60", C.ink, 7, ba); const wD = P.lines(D, [[1570, 210, 72, C.ink, "both start with m g h", "ener:start"], [1570, 350, 72, C.blue, "ring: ½ into turning", "ener:half"], [1570, 460, 72, C.red, "ball: only 2 sevenths", "ener:sevenths"], [1570, 640, 90, C.red, "the ball wins", "win:faster"], [1570, 770, 68, C.ink, "any mass, any size", "win:cancel"]].map((q) => (q[4].length > 19 ? [...q.slice(0, 2), 64, ...q.slice(3)] : q)));
+const E = P.paper(), sE = skater(E), bE = P.rects(E, 3), wE = P.lines(E, [[1480, 190, 110, C.leaf, "L = I ω  stays", "ang:stays"], [1480, 330, 76, C.blue, "I: half", "ska:half"], [1480, 430, 76, C.red, "ω: double", "ska:double"], [1480, 580, 72, C.ink, "energy: double!", "wor:doubles"], [1480, 670, 68, C.ink, "from her muscles", "wor:muscles"]]);
+const F = P.paper(N), sF = Array.from({ length: 70 }, (_, i) => dot(R(i) * 1920, R(i + 99) * 1080, 1.5 + 2 * R(i + 7), W, F)), psr = G(F), bm = [shape("M0 0L-70 -520H70Z", "#8fd0ef", psr, { opacity: 0.35 }), shape("M0 0L-70 520H70Z", "#8fd0ef", psr, { opacity: 0.35 })], pb = dot(600, 540, 300, C.gold, F), wF = P.lines(F, [[1480, 230, 80, "#ffd98a", "a star collapses", "sta:collapses"], [1480, 340, 80, "#8fd0ef", "a pulsar", "sta:pulsar"], [1480, 520, 68, W, "the cat: L = 0, and yet", "cat:momentum"], [1480, 690, 68, W, "L: along the axis", "pro:axis"], [1480, 780, 68, W, "(right-hand rule)", "pro:right"], [1480, 930, 68, "#f0a58f", "I belongs to an axis", "trap:axis"]]), La = arrow(F, "#9fe8b8", 16);
+const Y = P.ask(), wY = P.lines(Y, [[960, 350, 100, C.ink, "1 turn per second,   I ÷ 3", "you:one"], [960, 570, 110, C.red, "ω × 3", "yes:three"], [960, 800, 130, C.leaf, "3 turns per second", "yes:three#2"]]), st = stars(18);
+film("Turning", (t) => { t0 = t;
+  const s = scenes([[A], [B, "val-0.2"], [D, "rac-0.2"], [E, "ang-0.2"], [F, "sta-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const k = go("ask:pulls", 0.8), T1 = at("ask:pulls"), a = t < T1 ? 3 * t : 3 * T1 + 9 * (t - T1); put(sA, 560, 580, 1.25); sA.go(mixv(190, 26, k), a); rgA.forEach((e, i) => { set(e, { cx: 560, cy: 500 + (i - 1) * 90, rx: mixv(270, 110, k) + i * 8, ry: 26, stroke: "#8d97a3", "stroke-width": 5 }); op(e, k * 0.6 * (0.5 + 0.5 * Math.sin(t * 18 + i * 2))); }); wA.go(); }
+  if (s === 1) { sh.forEach((g, i) => { op(g, go(rows[i][2], 0.4)); put(g, 420 + i * 540, 380, 1, t * 60); }); wB.go(); }
+  if (s === 2) { const u = t > at("win") ? since("win") : Math.max(0, t - at("rac:wins")), L = 1130, an = Math.atan2(550, 1140), f = (g) => Math.min(L, 0.5 * g * u * u), sr = Math.min(L - 170, f(170)), sb = f(170 * (2 / (7 / 5))); [[ri, sr, 58, 66], [ba, sb, 0, 66]].forEach(([g, d, o, r]) => put(g, 130 + d * Math.cos(an) + r * Math.sin(an), 345 + d * Math.sin(an) - r * Math.cos(an), 1, ((d / r) * 180) / PI)); wD.go(); }
+  if (s === 3) { const k = go("ska:pulls", 0.8), T1 = at("ska:pulls"), a = t < T1 ? 3 * t : 3 * T1 + 6 * (t - T1); put(sE, 420, 600, 1.2); sE.go(mixv(190, 26, k), a); const h = (v) => 160 * v; bE.go(t > at("ska") ? [[790, 900 - h(2 - k), 100, h(2 - k), C.blue, "I", 1, 1, 60], [930, 900 - h(1 + k), 100, h(1 + k), C.red, "ω", 1, 1, 60], [1070, 900 - h(2), 100, h(2), C.leaf, "L", 1, 1, 60]] : []); wE.go(); }
+  if (s === 4) { const k = go("sta:collapses", 1.2), g = t > at("pro") - 0.2; set(pb, { r: mixv(300, 34, k) }); put(psr, 600, 540, 1, 25 + 25 * Math.sin(t * 9)); op(psr, g ? 0 : k); La.go(600, 540, 600, 200, go("pro:axis", 0.6)); wF.go(); }
+  if (s === 5) { Y.go(); wY.go(); }
+  st.burst(s === 2 ? "win:ball" : "yes:three#2", s === 2 ? 1540 : 960, s === 2 ? 620 : 780, 340);
+});
+}
+</script>
+</body>
+</html>

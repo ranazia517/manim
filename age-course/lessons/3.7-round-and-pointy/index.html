@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>3.7 Round things, pointy things</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="80.15" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="78.75" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, film } = K;
+{ // the lesson
+const R = room(); op(R.window, 0); const sheet = box(520, 60, 980, 800, C.cream, "art", 26, { stroke: C.wood, "stroke-width": 16 });
+const CX = 1010, CY = 450, CIR = "M1010 240a210 210 0 1 1 -.1 0Z", SQ = "M815 255H1205V645H815Z", TR = "M1010 230L1250 640H770Z", cor = { s: [[815, 255], [1205, 255], [1205, 645], [815, 645]], t: [[1010, 230], [1250, 640], [770, 640]] };
+const fills = [["#f6b6a8", C.red, CIR], ["#a9c8ea", C.blue, SQ], ["#f9dc95", "#d9930f", TR]].map(([f, c, d]) => { const g = G(); g.f = shape(d, f, g); g.o = shape(d, "none", g, { stroke: c, "stroke-width": 16, pathLength: 1, "stroke-dasharray": "1.001" }); return g; });
+fills[2].after(fills[0]); const obj = [P.ball(undefined, C.blue, 200), G(), G()]; box(-186, -186, 372, 372, "#b9783a", obj[1], 16); box(-160, -160, 320, 320, "#f0cf96", obj[1], 14); for (let i = 0; i < 9; i++) dot(-110 + ((i * 97) % 230), -110 + ((i * 61) % 220), 7, "#ddb273", obj[1]);
+shape("M0 -208L226 184H-226Z", "#c4452f", obj[2]); for (let i = 1; i < 6; i++) { const y = -208 + i * 65, w = (i * 65) * 0.576; ln(`M${-w} ${y}H${w}`, "#9c3220", 7, obj[2]); for (let x = -Math.floor(w / 60) * 60 + (i % 2) * 30; x < w - 10; x += 60) ln(`M${x} ${y}V${Math.min(184, y + 65)}`, "#9c3220", 5, obj[2]); }
+const pen = G(); shape("M0 0L16 -40L46 -24Z", "#f3d3a5", pen); shape("M0 0L6 -15L17 -9Z", C.ink, pen); shape("M16 -40L46 -24L122 -166L92 -182Z", C.green, pen); shape("M92 -182L122 -166L132 -186L102 -202Z", C.pink, pen);
+const marks = Array.from({ length: 4 }, () => badge(0, 0, 40)), air = ln("", C.red, 18), plate = G(); dot(0, 0, 190, C.white, plate, { stroke: C.blue, "stroke-width": 16 }); dot(0, 0, 120, "none", plate, { stroke: "#cfd8e2", "stroke-width": 8 }); const q1 = dot(0, 0, 80, "#f6b6a8", "art", { stroke: C.red, "stroke-width": 12 }), q2 = shape("M0 -85L95 75H-95Z", "#f9dc95", "art", { stroke: "#d9930f", "stroke-width": 12 }), rg = ring(), noor = kid("noor"), pp = pip(), st = stars();
+film("Round things, pointy things", (t) => {
+  R.go(); const airing = during("air", 0.4, 1.9), poke = t > at("pip") - 0.5 && t < at("quiz") - 0.4, quiz = t >= at("quiz") - 0.4 && t < at("house") - 0.4, house = t >= at("house") - 0.4;
+  const ST = [["ball", "circle"], ["toast", "square"], ["roof", "tri"]], cur = t < at("toast") - 0.4 ? 0 : t < at("roof") - 0.4 ? 1 : 2, early = t < at("air") - 0.4; let pk = 0;
+  fills.forEach((g, i) => { const [o, w] = ST[i], on = early && cur === i, k = clamp((t - at(o + ".end") + 0.5) / 1.8), here = on || (poke && (i === 2 || (i === 0 && t > at("poke:circle") - 0.3))); let x = 0, y = 0, z = 1;
+    if (house) { const m = ["house:circle", "house:square", "house:triangle"][i], p = pop(m, 0.4); [x, y, z] = i === 1 ? [CX, 660, 0.85] : i === 2 ? [CX, 299, 0.95] : [CX, 660, 0.32]; op(g, p > 0 ? 1 : 0); z *= Math.max(p, 0.001); put(g, x - CX * z, y - (i === 2 ? 435 : 450) * z, z); set(g.o, { "stroke-dashoffset": 0 }); op(g.f, 1); return; }
+    if (poke) { const z2 = 0.8; put(g, (i === 2 ? 790 : 1260) - CX * z2, 500 - CY * z2, z2); set(g.o, { "stroke-dashoffset": 0 }); op(g.f, 1); op(g, here ? (i === 0 ? go("poke:circle-0.3", 0.3) : 1) : 0); return; }
+    op(g, here ? 1 : 0); put(g, 0, 0); if (!on) return; set(g.o, { "stroke-dashoffset": 1 - k }); op(g.f, go(w, 0.4)); pk = k; const pt = g.o.getPointAtLength(g.o.getTotalLength() * k); put(pen, pt.x, pt.y); });
+  op(pen, early && pk > 0 && pk < 1 ? 1 : 0); obj.forEach((o, i) => { const k = pop(ST[i][0] + "-0.1", 0.4), off = go(ST[i][1], 0.6); op(o, early && cur === i && off < 1 ? 1 : 0); put(o, CX, (i === 2 ? 440 : CY) - 800 * off, Math.max(0.001, k)); });
+  // Corners are counted one by one, and pointed out again when Pip has met one.
+  marks.forEach((m, i) => { const sq = cur === 1, ws = ["one", "two", "three", "four"][i], c = sq ? cor.s[i] : cor.t[i]; let k = 0, x = 0, y = 0; if (early && cur > 0 && c && t > at(sq ? "square" : "tri")) { k = pop((sq ? "square:" : "tri:") + ws, 0.35); [x, y] = c; } m.show(i + 1, k, sq ? C.blue : "#d9930f"); put(m, x, y, Math.max(0.001, k)); });
+  const u = clamp((t - at("air:round")) / 0.9) ; const ph = Math.max(0, t - at("air")) * 3.2 - 1.57, rh = [92 + 46 * Math.cos(ph), -262 + 46 * Math.sin(ph)];
+  if (airing) { noor.pose({ x: 930, y: 1010, s: 2.3, look: [0.6 + 0.3 * Math.cos(ph), -0.5 + 0.3 * Math.sin(ph)], rh, mood: "open" }); const n = 40, sw = Math.min(6.28, Math.max(0, t - at("air")) * 3.2), pts = Array.from({ length: n + 1 }, (_, i) => noor.out([92 + 46 * Math.cos(ph - sw * (i / n)), -262 + 46 * Math.sin(ph - sw * (i / n))])); set(air, { d: "M" + pts.map((p) => p.join(" ")).join("L") }); }
+  else noor.pose({ x: 270, y: 1000, s: 1.6, look: [0.8, -0.4], rh: t > at("bye") ? wave(1) : during("ball") || during("toast") || during("roof") ? [100, -190] : undefined, mood: during("circle") || during("square") || during("tri") || during("ans") || during("home") || t > at("bye") ? "open" : during("pip", 0, 0.5) ? "oh" : "smile", up: hop("home", 60) + hop("ans", 40) });
+  op(air, airing && t > at("air") ? 1 : 0);
+  if (poke) { const h = hop("pip", 170, 0.7) + hop("pip+0.8", 50); pp.pose({ x: 790, y: 330 + h, s: 1.6, talk: during("pip"), flap: during("pip", 0, 0.3), look: [0.2, 0.8] }); } else pp.pose({ x: 1690, y: 1000, s: 1.7, look: [-0.8, -0.4], up: hop("home", 90) + hop("circle", 50) + hop("ans", 60) });
+  op(plate, quiz ? pop("quiz-0.3", 0.4) : 0); put(plate, CX, 310, Math.max(0.001, pop("quiz-0.3", 0.4))); for (const [e, m, x] of [[q1, "quiz:circle", 800], [q2, "quiz:triangle", 1220]]) { op(e, quiz && t > at(m) ? 1 : 0); put(e, x, 700, Math.max(0.001, pop(m, 0.4)) * (e === q2 && t > at("ans") ? 0.85 : 1)); }
+  if (poke) { const k = show("poke", "poke:a", 0.2) * (0.5 + 0.5 * Math.sin(t * 9)); rg.show(790, 322, 46 + 14 * k, 46 + 14 * k, t > at("poke") && t < at("poke:a") ? 1 : 0); } else rg.show(800, 700, 118, 118, quiz ? go("ans", 0.6) : 0);
+  st.burst("home", CX, 460, 480); if (t < at("home") && t > at("ans")) st.burst("ans", 800, 700, 300);
+});
+}
+</script>
+</body>
+</html>

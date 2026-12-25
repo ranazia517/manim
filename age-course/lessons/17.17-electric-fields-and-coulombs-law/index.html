@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>17.17 Electric fields and Coulomb's law</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 17; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="199.33" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="197.93" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6 }, PI = Math.PI;
+const q = (p, x, y, s, r = 46) => { const g = put(G(p), x, y); dot(0, 0, r, s > 0 ? C.red : C.blue, g, O); ln(s > 0 ? `M${-r * 0.5} 0H${r * 0.5}M0 ${-r * 0.5}V${r * 0.5}` : `M${-r * 0.5} 0H${r * 0.5}`, "#fffdf6", 9, g); return g; };
+const lines = (p, Q, seeds) => seeds.map(([x, y, dir]) => { const o = [[x, y]]; for (let i = 0; i < 900; i++) { let a = 0, b = 0, hit = 0; for (const [X, Y, s] of Q) { const u = x - X, v = y - Y, r = Math.hypot(u, v); if (r < 40 && i > 12) hit = 1; a += (s * u) / r ** 3; b += (s * v) / r ** 3; } const m = Math.hypot(a, b); if (hit || m < 1e-7) break; x += (dir * a * 5) / m; y += (dir * b * 5) / m; if (x < 60 || x > 1190 || y < 60 || y > 1020) break; o.push([x, y]); } const e = ln("", C.leaf, 7, p), n = o.length, m = Math.floor(n * 0.45), h = shape("M-16 -14L18 0L-16 14Z", C.leaf, p); const [x0, y0] = o[m], [x1, y1] = o[Math.min(n - 1, m + 2)]; const an = (Math.atan2(y1 - y0, x1 - x0) * 180) / PI + (dir < 0 ? 180 : 0); return (k) => { const c = Math.max(1, Math.floor(n * k)); set(e, { d: "M" + o.slice(0, c).map((v) => `${v[0].toFixed(1)} ${v[1].toFixed(1)}`).join("L") }); op(e, k > 0.01 ? 1 : 0); put(h, x0, y0, 1, an); op(h, k > 0.6 ? 1 : 0); }; });
+const seed = (x, y, n, dir = 1, off = 0) => Array.from({ length: n }, (_, i) => { const a = off + (2 * PI * i) / n; return [x + 48 * Math.cos(a), y + 48 * Math.sin(a), dir]; });
+const A = P.paper(), bl = G(A); oval(0, 0, 170, 210, C.red, bl, O); shape("M-24 236H24L0 206Z", C.red, bl, O); for (let i = 0; i < 6; i++) ln(`M${-90 + i * 34} ${60 + (i % 2) * 40}h26`, "#fffdf6", 8, bl); dot(520, 830, 170, "#8a5a3c", A, O); const hr = Array.from({ length: 11 }, () => ln("", C.ink, 8, A)), wA = P.lines(A, [[1450, 220, 84, C.ink, "a balloon beats the Earth", "ask:wins"], [1450, 460, 130, C.red, "F = k Q q ÷ r²", "cou:squared"], [1450, 660, 84, C.ink, "it pulls, and pushes", "dif:push"], [1450, 820, 84, C.blue, "10³⁹ × gravity", "com:stronger"], [1450, 950, 76, C.leaf, "but + and − cancel", "com:cancel"]]);
+const B = P.paper(), Q1 = [[620, 540, 1]], Q2 = [[380, 540, 1], [860, 540, -1]], Q3 = [[380, 540, 1], [860, 540, 1]], gB = [G(B), G(B), G(B)], L1 = lines(gB[0], Q1, seed(620, 540, 14)), L2 = lines(gB[1], Q2, seed(380, 540, 14, 1, 0.2)), L3 = lines(gB[2], Q3, [...seed(380, 540, 12, 1, 0.26), ...seed(860, 540, 12, 1, 0.26)]); q(gB[0], 620, 540, 1); q(gB[1], 380, 540, 1); q(gB[1], 860, 540, -1); q(gB[2], 380, 540, 1); q(gB[2], 860, 540, 1); dot(620, 540, 18, C.gold, gB[2], O); const wB = P.lines(B, [[1530, 250, 130, C.ink, "E = F ÷ q", "fie:over"], [1530, 430, 80, C.ink, "out of +, into −", "lin:out"], [1530, 540, 80, C.ink, "close: strong", "lin:strong"], [1530, 700, 80, C.gold, "here: no field", "two:point"], [1530, 880, 110, C.red, "E = k Q ÷ r²", "rad:squared"]]);
+const D = P.paper(); box(150, 220, 1040, 44, C.red, D, 6, O); box(150, 860, 1040, 44, C.blue, D, 6, O); for (let i = 0; i < 7; i++) { say(230 + i * 147, 200, "+", 64, C.red, D); say(230 + i * 147, 975, "−", 64, C.blue, D); } const uf = Array.from({ length: 7 }, () => P.force(D, C.leaf, 8)), ep = ln("", C.blue, 9, D, { "stroke-dasharray": "4 18", "stroke-linecap": "round" }), el = q(D, 0, 0, -1, 26), wD = P.lines(D, [[1540, 240, 84, C.ink, "a uniform field", "pla:uniform"], [1540, 430, 120, C.red, "E = V ÷ d", "vol:voltage"], [1540, 580, 80, C.ink, "100 000 V per m", "vol:hundred"], [1540, 770, 84, C.blue, "a parabola", "ele:parabola"]]);
+const E = P.paper({ grid: false, bg: "#2a3350" }), cl = G(E); [[0, 0, 200, 90], [-160, 30, 130, 70], [170, 30, 140, 70]].forEach(([x, y, a, b]) => oval(x, y, a, b, "#6b7694", cl)); put(cl, 560, 190); box(0, 900, 1920, 180, "#4f5b4a", E); const bz = ln("M600 260L540 430L620 470L560 640L600 700", "#ffe27a", 12, E), cr = G(E); shape("M-190 60V0Q-180 -30 -120 -36L-70 -100H70L120 -36Q180 -30 190 0V60Z", C.red, cr, O); shape("M-60 -88H60L98 -38H-98Z", C.sky, cr); dot(-110, 64, 40, C.ink, cr); dot(110, 64, 40, C.ink, cr); dot(0, -50, 20, "#8a5a3c", cr); put(cr, 600, 840, 1.3); const wE = P.lines(E, [[1430, 260, 84, "#ffe27a", "3 million V per m:", "lig:three"], [1430, 370, 84, "#ffe27a", "the air breaks down", "lig:breaks"], [1430, 580, 84, "#fffdf6", "inside metal: no field", "cag:field"], [1430, 760, 76, "#fffdf6", "chimneys, printers", "use:chimneys"], [1430, 1000, 72, "#a9d0f5", "electrons go against the arrows", "trap:against"]]);
+const Y = P.ask(), wY = P.lines(Y, [[960, 370, 110, C.ink, "9 N,   3 × the distance", "you:nine"], [960, 580, 110, C.red, "9 ÷ 3² = 9 ÷ 9", "yes:ninth"], [960, 810, 150, C.leaf, "1 N", "yes:newton"]]), st = stars(18);
+film("Electric fields", (t) => {
+  const s = scenes([[A], [B, "fie-0.2"], [D, "pla-0.2"], [E, "lig-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const y = 260 + 14 * Math.sin(t * 1.4), k = go("ask:lifts", 1); put(bl, 520, y, 1); hr.forEach((e, i) => { const a = (-150 + i * 12) * PI / 180, x0 = 520 + 168 * Math.cos(a), y0 = 830 + 168 * Math.sin(a), dx = (520 - x0) * 0.45 * k; set(e, { d: `M${x0} ${y0}Q${x0 + (1 - k) * (x0 - 520) * 0.5} ${y0 - 60 * k} ${x0 + dx + (1 - k) * (x0 - 520) * 0.5} ${y0 - 130 * k + 60 * (1 - k) + 6 * Math.sin(t * 5 + i)}` }); }); wA.go(); }
+  if (s === 1) { const m = t < at("two") - 0.2 ? 0 : t < at("two:pluses") - 0.2 ? 1 : t < at("rad") - 0.2 ? 2 : 0; gB.forEach((g, i) => op(g, i === m ? 1 : 0)); const k = [t > at("rad") - 0.3 ? 1 : go("lin", 1.5), go("two:lines", 1.5), go("two:bend", 1.5)]; [L1, L2, L3].forEach((L, i) => L.forEach((f) => f(k[i]))); wB.go(); }
+  if (s === 2) { uf.forEach((f, i) => f.go(230 + i * 147, 285, 0, 550, go("pla:lines", 0.8))); const T = at("ele"), u = t < T ? -1 : ((t - T) % 4) / 3; const X = (v) => 90 + 1130 * v, Yy = (v) => 780 - 480 * v * v; let d = ""; for (let v = 0; v <= Math.min(1, u); v += 0.02) d += `${d ? "L" : "M"}${X(v)} ${Yy(v)}`; set(ep, { d }); const v = clamp(u); put(el, X(v), Yy(v)); op(el, u >= 0 ? 1 : 0); wD.go(); }
+  if (s === 3) { op(bz, (t * 0.7) % 1 < 0.25 || ((t * 0.7) % 1 > 0.32 && (t * 0.7) % 1 < 0.4) ? 1 : 0); wE.go(); }
+  if (s === 4) { Y.go(); wY.go(); }
+  st.burst(s === 2 ? "ele:parabola" : "yes:newton", s === 2 ? 1540 : 960, s === 2 ? 750 : 800, 330);
+});
+}
+</script>
+</body>
+</html>

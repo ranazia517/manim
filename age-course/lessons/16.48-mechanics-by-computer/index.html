@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>16.48 Mechanics by computer</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 16; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="207.13" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="205.73" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6 }, g = 9.8, DR = 0.007;
+const fly = (ang, dt, k) => { let x = 0, y = 0, vx = 30 * Math.cos(ang / 57.2958), vy = 30 * Math.sin(ang / 57.2958); const o = [[0, 0]]; for (let i = 0; i < 4000; i++) { const v = Math.hypot(vx, vy); vx -= k * v * vx * dt; vy -= (g + k * v * vy) * dt; x += vx * dt; y += vy * dt; o.push([x, y]); if (y < 0) break; } return o; };
+const X = (x) => 160 + x * 10.6, Y0 = (y) => 880 - y * 10.6, pth = (o, k = 1) => { const n = Math.max(1, Math.floor(o.length * k)); return "M" + o.slice(0, n).map(([x, y]) => `${X(x).toFixed(1)} ${Y0(y).toFixed(1)}`).join("L"); };
+const E40 = fly(40, 0.004, 0), D40 = fly(40, 0.004, DR);
+const A = P.paper(), q1 = ln("", C.blue, 12, A), q2 = ln("", C.red, 12, A), bA = dot(0, 0, 24, C.gold, A, O), wA = P.lines(A, [[960, 990, 80, C.ink, "with air: no neat formula", "ask:formula"]]); ln("M120 892H1800", C.ink, 9, A);
+const B = P.paper(), big = fly(60, 0.45, 0), fine = fly(60, 0.01, 0), cB = ln("", "#b8ad92", 8, B), sB = big.slice(1).map(() => P.force(B, C.blue, 11)), dB = big.map(() => dot(0, 0, 14, C.red, B)), wB = P.lines(B, [[1420, 200, 90, C.ink, "a tiny step,", "ide:tiny"], [1420, 320, 90, C.ink, "look again", "ide:again"], [1420, 520, 90, C.red, "a = F ÷ m", "ste:equals"], [1420, 640, 90, C.blue, "v = v + a · dt", "ste:v"], [1420, 760, 90, C.leaf, "x = x + v · dt", "ste:x"]]);
+const T = P.paper(), tw = P.lines(T, [[430, 170, 80, C.ink, "t", "han"], [860, 170, 80, C.blue, "v", "han"], [1350, 170, 80, C.leaf, "fallen", "han"], ...[[0, 0, 0, "han"], [0.1, 0.98, 0.098, "han:eight#2"], [0.2, 1.96, 0.294, "han:six"], [0.3, 2.94, 0.588, "han:places"], [0.4, 3.92, 0.98, "han:up"]].flatMap(([a, b, c, r], i) => [[430, 320 + i * 125, 84, C.ink, a + " s", r], [860, 320 + i * 125, 84, C.blue, b.toFixed(2), r], [1350, 320 + i * 125, 84, C.leaf, c.toFixed(3) + " m", r]])]);
+const CC = P.paper({ grid: false, bg: "#1b2030" }), code = [["x, y, vx, vy, dt = 0, 0, 23, 19.3, 0.01", "cod"], ["while y >= 0:", "cod:while"], ["    v = sqrt(vx*vx + vy*vy)", "cod:drag"], ["    ax = -k * v * vx", "cod:drag"], ["    ay = -9.8 - k * v * vy", "cod:acceleration"], ["    vx = vx + ax * dt", "cod:speed"], ["    vy = vy + ay * dt", "cod:speed"], ["    x = x + vx * dt", "cod:place"], ["    y = y + vy * dt", "cod:place"], ["print(x)", "cod:ten"]].map(([s, r], i) => { const e = say(230, 160 + i * 88, s.replace(/ /g, "\u00a0"), 56, ["#ffd98a", "#ffb199", "#dfe5ec"][Math.min(i, 2)], CC, { "text-anchor": "start" }); e.style.fontFamily = "monospace"; e.style.textAnchor = "start"; e.r = r; return e; });
+const D = P.paper(), g0 = ln("M120 892H1800", C.ink, 9, D), d1 = ln("", C.blue, 11, D), d2 = ln("", C.red, 11, D), fan = [20, 25, 30, 35, 42, 50, 55, 60, 65].map((a) => { const e = ln("", a === 42 ? C.leaf : "#c9b9a0", a === 42 ? 12 : 6, D); e.o = fly(a, 0.004, DR); return e; }), wD = P.lines(D, [[1480, 330, 84, C.blue, "no air: 90 m", "run:ninety"], [1480, 450, 84, C.red, "with air: 63 m", "dra:sixty"], [1480, 570, 84, C.leaf, "best: 42°", "bes:forty-two"]]);
+const E = P.paper(), oE = ln("", C.grey, 8, E, { "stroke-dasharray": "20 14" }), cE = ln("", C.red, 12, E), pE = Array.from({ length: 40 }, () => dot(0, 0, 13, C.red, E)), wE = P.lines(E, [[1430, 200, 84, C.ink, "halve dt", "siz:halve"], [1430, 320, 84, C.ink, "until nothing changes", "siz:hardly"], [1430, 560, 84, C.leaf, "test it where you", "tes:test"], [1430, 660, 84, C.leaf, "know the answer", "tes:answer"]]), dw = P.word(E, 1430, 860, 100, C.red);
+const F = P.paper({ grid: false, bg: "#141a30" }), ob = [[150, "#8fb8e8", 14, 1.6], [230, "#e8b36a", 20, 1], [330, "#5b8fe0", 22, 0.62], [440, "#e0563a", 18, 0.4]].map(([r, c, z, w]) => { oval(700, 540, r * 1.4, r, "none", F, { stroke: "#46557c", "stroke-width": 4 }); const e = dot(0, 0, z, c, F); e.r0 = r; e.w = w; return e; }), pb = ln("", "#fffdf6", 7, F, { "stroke-dasharray": "14 12" }), wF = P.lines(F, [[1560, 330, 84, "#fffdf6", "the same", "wor:three"], [1560, 440, 84, "#fffdf6", "three lines", "wor:three"], [1625, 680, 66, "#ffd98a", "Katherine Johnson,", "kat:katherine"], [1625, 780, 66, "#ffd98a", "1962", "kat:katherine"]]); dot(700, 540, 56, "#ffd257", F);
+const Y = P.ask(), wY = P.lines(Y, [[960, 360, 96, C.ink, "v = 4,   a = −2,   dt = 0.5", "you:five"], [960, 580, 110, C.red, "4 − 2 × 0.5", "yes:one"], [960, 810, 150, C.leaf, "3 m/s", "yes:metres"]]), st = stars(18);
+film("Mechanics by computer", (t) => {
+  const s = scenes([[A], [B, "ide-0.2"], [T, "han-0.2"], [CC, "cod-0.2"], [D, "run-0.2"], [E, "siz-0.2"], [F, "wor-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const w = t > at("ask:air#2") - 0.2, a = clamp((t - at("ask")) / 3.4), b = clamp((t - at("ask:air#2")) / 3.4); set(q1, { d: pth(E40, a) }); set(q2, { d: w ? pth(D40, b) : "" }); const o = w ? D40 : E40, p = o[Math.min(o.length - 1, Math.floor(o.length * (w ? b : a)))]; set(bA, { cx: X(p[0]), cy: Y0(p[1]) }); wA.go(); }
+  if (s === 1) { const Q = ([x, y]) => [150 + x * 9.6, 900 - y * 16]; set(cB, { d: "M" + fine.map((q) => Q(q).join(" ")).join("L") }); const n = (t - at("ide:tiny")) * 0.9; big.forEach((p, i) => { const q = Q(p); if (q[1] > 1060) q[1] = 1060; set(dB[i], { cx: q[0], cy: q[1] }); op(dB[i], i <= n || i === 0 ? 1 : 0); if (i) { const z = Q(big[i - 1]); sB[i - 1].go(z[0], z[1], q[0] - z[0], q[1] - z[1], clamp(n - i + 1)); } }); wB.go(); }
+  if (s === 2) tw.go();
+  if (s === 3) code.forEach((e) => op(e, go(e.r, 0.3)));
+  if (s === 4) { set(d1, { d: pth(E40, clamp((t - at("run:run")) / 2.6)) }); set(d2, { d: t > at("dra") ? pth(D40, clamp((t - at("dra:drag")) / 2.6)) : "" }); fan.forEach((e, i) => set(e, { d: t > at("bes") ? pth(e.o, clamp((t - at("bes:try") - i * 0.12) / 1.2)) : "" })); wD.go(); }
+  if (s === 5) { const n = Math.min(4, Math.max(0, Math.floor((t - at("siz:halve")) / 1.1) + 1)), dt = 0.8 / 2 ** (t < at("siz:halve") ? 0 : n), o = fly(40, dt, 0); set(oE, { d: pth(E40) }); const z = o.filter((q) => q[1] > -6); set(cE, { d: pth(z) }); pE.forEach((e, i) => { if (!z[i]) return op(e, 0); set(e, { cx: X(z[i][0]), cy: Y0(z[i][1]) }); op(e, 1); }); dw.show("dt = " + dt + " s", 1); wE.go(); }
+  if (s === 6) { ob.forEach((e, i) => { const a = t * e.w + i * 2; set(e, { cx: 700 + 1.4 * e.r0 * Math.cos(a), cy: 540 - e.r0 * Math.sin(a) }); }); const k = go("wor:mars", 2.4); let d = ""; for (let u = 0; u <= k; u += 0.02) { const a = 0.4 + 2.9 * u, r = 330 + 110 * u; d += `${d ? "L" : "M"}${700 + 1.4 * r * Math.cos(a)} ${540 - r * Math.sin(a)}`; } set(pb, { d }); wF.go(); }
+  if (s === 7) { Y.go(); wY.go(); }
+  st.burst("yes:metres", 960, 810, 380);
+});
+}
+</script>
+</body>
+</html>

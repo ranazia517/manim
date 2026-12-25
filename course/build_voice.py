@@ -75,6 +75,10 @@ def word_times(text, audio, rate):
 def youtube(script, cues, total):
     """Write out the video's title, description and tags."""
     info = script["youtube"]
+    hashtags, extra = COURSE.get("hashtags"), COURSE.get("tags")
+    if "ages" in COURSE:  # a course by age: lesson 12.2 is for age 12
+        age = int(script["title"].split(".")[0])
+        hashtags, extra = next((h, [t.format(age=age) for t in ts]) for top, h, ts in COURSE["ages"] if age <= top)
     marks = [(0 if i == 0 else cues[line["id"]][0], line["chapter"])
              for i, line in enumerate(script["lines"]) if "chapter" in line]
     chapters = []
@@ -84,15 +88,19 @@ def youtube(script, cues, total):
     parts = [
         info["about"],
         "In this lesson:\n" + "\n".join(f"• {x}" for x in info["learn"]),
-        "Chapters:\n" + "\n".join(f"{int(t) // 60}:{int(t) % 60:02} {name}" for t, name in chapters),
+        # YouTube shows no chapters for a video with fewer than three.
+        *(["Chapters:\n" + "\n".join(f"{int(t) // 60}:{int(t) % 60:02} {name}" for t, name in chapters)]
+          if len(chapters) > 2 else []),
         "References and further reading:\n" + "\n".join(f"• {x}" for x in info["references"]),
         f"Next lesson: {info['next']}",
+        *([f"All the lessons of age {age}, in order: https://www.youtube.com/playlist?list={COURSE['playlists'][str(age)]}"]
+          if "playlists" in COURSE else []),
         COURSE["about"],
-        "Animated with HyperFrames. The narration is a computer-generated voice.",
-        COURSE["hashtags"],
+        COURSE.get("made", "Animated with HyperFrames. The narration is a computer-generated voice."),
+        hashtags,
     ]
     description = "\n\n".join(parts)
-    tags = info.get("tags", []) + COURSE["tags"]
+    tags = info.get("tags", []) + [t for t in extra if t not in info.get("tags", [])]
     assert len(info["title"]) <= 100 and len(description) <= 5000 and len(",".join(tags)) <= 450
     assert "<" not in description and ">" not in description  # YouTube refuses these.
     return {"title": info["title"], "description": description, "tags": tags,
@@ -111,10 +119,13 @@ def main(lesson):
     for line in script["lines"]:
         audio, rate = kokoro.create(
             line.get("say", line["text"]),
-            voice=script.get("voice", "af_heart"),
-            speed=script.get("speed", 1.0),
+            voice=line.get("voice", script.get("voice", "af_heart")),
+            speed=line.get("speed", script.get("speed", 1.0)),
             lang="en-us",
         )
+        if "pitch" in line:  # a cartoon voice: 1.25 is a quarter higher and faster
+            old = np.arange(len(audio)) / line["pitch"]
+            audio = np.interp(np.arange(int(old[-1])), old, audio).astype(np.float32)
         start, t = t, t + len(audio) / rate
         words = word_times(line.get("say", line["text"]), audio, rate)
         cues[line["id"]] = [round(start, 3), round(t, 3), [[w, round(start + s, 2)] for w, s in words]]

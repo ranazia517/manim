@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>17.36 Heat engines and the second law</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 17; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="199.88" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="198.48" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6, "stroke-linejoin": "round" }, PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v));
+const cyl = (p, x, y, w, h, n = 30, r = 13) => { const g = G(p), bg = box(x, y, w, h, "#fffdf6", g, 0), gs = P.gas(g, n, r, C.blue), pn = G(g); ln(`M${x + w} ${y}H${x}V${y + h}H${x + w}`, C.ink, 14, g); box(0, y + 8, 34, h - 16, "#8d97a3", pn, 4, O); box(34, y + h / 2 - 18, 300, 36, "#c2c9d1", pn, 4, O); box(330, y + h / 2 - 60, 30, 120, "#8d97a3", pn, 6, O); g.go = (L, ph, c = C.blue) => { gs.go(ph, x + 7, y + 7, L - 7, h - 14, 1); gs.e.forEach((e) => set(e, { fill: c })); pn.setAttribute("transform", `translate(${x + L} 0)`); return g; }; return g; };
+
+const eng = (p, x, up) => { const g = put(G(p), x, 0); box(-260, 110, 520, 150, "#e2694a", g, 16, O); box(-260, 810, 520, 150, "#7fb4dc", g, 16, O); const q1 = shape("", "#e98a6e", g), q2 = shape("", "#9cc4e6", g), w = shape("", C.gold, g), ps = Array.from({ length: 16 }, () => dot(0, 0, 13, "#fffdf6", g, { stroke: C.ink, "stroke-width": 4 })); const c = dot(0, 535, 110, "#fffdf6", g, { stroke: C.ink, "stroke-width": 12 }), wh = G(g); for (let i = 0; i < 6; i++) ln(`M0 535L${100 * Math.cos(i * PI / 3)} ${535 + 100 * Math.sin(i * PI / 3)}`, C.ink, 8, wh); say(0, 210, "hot", 76, "#fffdf6", g); say(0, 908, "cold", 76, C.ink, g); g.go = (tt, k = 1, kw = 1, f = 0.4) => { const a = 90, b = a * (1 - f); set(q1, { d: up ? `M${-a} 260V535H${a}V260Z` : `M${-a} 260V535H${a}V260Z` }); set(q2, { d: `M${-b} 535V810H${b}V535Z` }); const h = a * f; set(w, { d: up ? `M100 ${535 - h}H400V${535 + h}H100Z` : `M100 ${535 - h}H360V${535 - h - 30}L430 535L360 ${535 + h + 30}V${535 + h}H100Z` }); op(w, kw); wh.setAttribute("transform", `rotate(${(up ? -1 : 1) * tt * 60} 0 535)`); ps.forEach((e, i) => { const u = (tt * 0.22 + i / 16) % 1, wk = i % 5 < 2, y = 270 + u * 530; let X = ((i * 37) % 90) - 45, Y = up ? 1070 - y : y; if (wk) { if (up) { if (Y > 535) { X = 400 - (u / 0.5) * 300; Y = 535; } } else if (Y > 535) { X = 100 + ((Y - 535) / 265) * 300; Y = 535; } } set(e, { cx: X, cy: Y }); op(e, k * (wk && X > 90 ? kw : 1)); }); return g; }; return g; };
+const A = P.paper(), ca = Array.from({ length: 5 }, (_, i) => { const g = put(G(A), 330 + i * 315, 500); const b = box(-100, -130, 200, 260, C.grey, g, 20, O); box(-60, -180, 80, 60, C.ink, g, 8); ln("M30 -130V-170H90V-130", C.ink, 14, g); say(0, 30, "1 L", 80, "#fffdf6", g); return [g, b]; }), wA = P.lines(A, [[490, 800, 84, C.leaf, "moves the car", "ask:moves"], [1270, 800, 84, C.red, "heats the air", "ask:heats"]]);
+const B = P.paper(), eB = eng(B, 420, 0), wB = P.lines(B, [[1040, 535, 84, "#a9781a", "work", "eng:work"], [1430, 230, 76, C.ink, "like a water wheel", "wat:water", "eff"], [1430, 340, 76, C.ink, "no cold side: no flow", "wat:without", "eff"], [1420, 230, 90, C.ink, "efficiency = W ÷ Q hot", "eff:work"], [1420, 370, 90, C.ink, "= 1 − Q cold ÷ Q hot", "eff:one"], [1420, 720, 80, C.red, "hot to cold, never back", "sec:never"], [1420, 840, 80, C.red, "never 100% into work", "sec:completely"]]);
+const D = P.paper(), wD = P.lines(D, [[960, 170, 120, C.red, "best = 1 − T cold ÷ T hot", "car:one"], [960, 330, 90, C.ink, "1 − 300 ÷ 800 = 62%", "num:one"], [300, 560, 72, C.ink, "Carnot", "num:sixty-two"], [300, 720, 72, C.ink, "real", "num:real"], [960, 900, 76, C.leaf, "hotter steam, a colder river", "how:hotter", "und"], [960, 900, 76, C.leaf, "use the lost heat too: over 80%", "und:eighty"]]), bD = P.rects(D, 3), wall = ln("M1118 480V800", C.red, 14, D, { "stroke-dasharray": "24 14" });
+const E = P.paper(), eE = eng(E, 420, 1), wE = P.lines(E, [[1040, 535, 84, "#a9781a", "work in", "rev:work"], [1450, 230, 84, C.ink, "a fridge", "rev:fridge"], [1450, 370, 84, C.ink, "a heat pump", "pum:pump"], [1550, 520, 66, C.leaf, "1 part in, 3 to 4 out", "pum:one"], [1450, 760, 76, C.ink, "carried, not made", "fre:carried"]]);
+const F = P.paper(), pm = put(G(F), 430, 480), pw = G(pm); dot(0, 0, 230, "none", pw, { stroke: C.ink, "stroke-width": 12 }); for (let i = 0; i < 8; i++) { const a = i * PI / 4; ln(`M0 0L${230 * Math.cos(a)} ${230 * Math.sin(a)}`, C.ink, 7, pw); dot(200 * Math.cos(a), 200 * Math.sin(a), 32, C.gold, pw, O); } const pc = ln("M190 240L670 720M670 240L190 720", C.red, 22, F), wF = P.lines(F, [[1300, 330, 84, C.ink, "1st law: you cannot win", "per:win"], [1300, 470, 84, C.ink, "2nd: nor break even", "per:even"]]);
+const H = P.paper(); box(130, 160, 1660, 780, "#fbe9d8", H, 0, { stroke: C.ink, "stroke-width": 14 }); const fr = put(G(H), 700, 560); box(-150, -300, 300, 660, "#eef2f5", fr, 14, O); box(-120, -270, 240, 600, "#bfe3f2", fr, 6); ln("M-120 -80H120M-120 110H120", C.grey, 8, fr); shape("M-150 -300L-330 -240V420L-150 360Z", "#dfe6eb", fr, O); const fo = [P.force(H, C.blue, 18), P.force(H, C.red, 30)], wH = P.lines(H, [[1360, 290, 80, C.blue, "in front: taken away", "trap:front"], [1360, 420, 80, C.red, "at the back: more", "trap:back"], [1360, 760, 90, C.red, "the room gets warmer", "trap:warmer"]]);
+const Y = P.ask(), wY = P.lines(Y, [[960, 370, 110, C.ink, "600 K  and  300 K", "you:six"], [960, 580, 110, C.red, "1 − 300 ÷ 600", "yes:one"], [960, 810, 160, C.leaf, "50%", "yes:fifty"]]), st = stars(18);
+film("Heat engines", (t) => {
+  const s = scenes([[A], [B, "eng-0.2"], [D, "car-0.2"], [E, "rev-0.2"], [F, "per-0.2"], [H, "trap-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { ca.forEach(([g, b], i) => { op(g, go("ask", 0.3 + i * 0.25)); set(b, { fill: t > at("ask:two") ? (i < 2 ? C.leaf : C.grey) : "#d9772f" }); }); wA.go(); }
+  if (s === 1) { eB.go(t, go("eng:heat", 0.5), go("eng:branch", 0.6)); wB.go(); }
+  if (s === 2) { const a = go("num:sixty-two", 1), b = go("num:real", 1); bD.go([[500, 500, 1000, 110, "#d9d1c0", "", go("num:one", 0.4)], [500, 500, 618 * a, 110, C.leaf, "62%", a > 0.02 ? 1 : 0], [500, 660, 420 * b, 110, C.blue, "42%", b > 0.02 ? 1 : 0]]); op(wall, go("imp:wall", 0.4)); wD.go(); }
+  if (s === 3) { eE.go(t, 1, 1); wE.go(); }
+  if (s === 4) { pw.setAttribute("transform", `rotate(${60 * (t - at("per")) * Math.exp(-(t - at("per")) / 6)})`); op(pc, go("per:win", 0.3)); wF.go(); }
+  if (s === 5) { fo[0].go(700, 1000, 0, -150, go("trap:front", 0.4)); fo[1].go(865, 420, 170, 0, go("trap:back", 0.4)); wH.go(); }
+  if (s === 6) { Y.go(); wY.go(); }
+  st.burst(s === 2 ? "car:one" : "yes:fifty", 960, s === 2 ? 160 : 790, 380);
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>5.4 Greater, less, equal</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="101.3" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="99.90" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film } = K;
+{ // the lesson
+const R = room(); op(R.window, 0); const cx = 960, py = 690; shape("M960 640L1060 960H860Z", C.blue); box(820, 950, 280, 36, C.blue, "art", 14); const beam = G(); box(-560, -16, 1120, 32, C.dark, beam, 16); const pan = [-1, 1].map(() => { const g = G(); ln("M0 40V0", C.dark, 18, g); box(-170, -14, 340, 26, C.gold, g, 13); return g; }); dot(cx, py, 28, C.gold);
+const bl = [C.red, C.blue].map((c, s) => Array.from({ length: 9 }, () => P.block(pan[s], c, 84))), nl = badge(560, 200, 115), nr = badge(1360, 200, 115), sg = G(), e1 = ln("", C.ink, 34, sg), q = say(960, 270, "?", 220, C.ink), noor = kid("noor"), pp = pip(), hw = ln("", C.gold, 14), st = stars();
+// How many blocks are on each side, from which moment on.
+const ST = [["bal", 0, 0], ["put:here", 3, 0], ["put:there", 3, 3], ["add:add", 5, 3], ["turn-0.3", 0, 0], ["turn:two", 2, 0], ["turn:six", 2, 6], ["q-0.3", 0, 0], ["q:four", 4, 0], ["q:four#2", 4, 4], ["q2-0.3", 0, 0], ["q2:nine", 9, 0], ["q2:seven", 9, 7]];
+film("Greater, less, equal", (t) => {
+  R.go(); let tilt = 0; const cur = ST.findLast(([r]) => t >= at(r)) || ST[0];
+  // The answer side goes down when the words say so; before that the beam is held level.
+  tilt = -9 * go("tip-0.1", 0.9) * (1 - go("turn-0.3", 0.4)) + 12 * go("less-0.2", 0.9) * (1 - go("q-0.3", 0.4)) - 24 * go("pip.end", 0.5) * (1 - go("no:off", 0.6)) - 8 * go("nine-0.2", 0.9); tilt += shake("tip+0.7", 2.5, 1.4, 3) + shake("less+0.6", 2.5, 1.4, 3) + shake("put:there+0.3", 2, 1.2, 3); put(beam, cx, py, 1, tilt);
+  const a = (tilt * Math.PI) / 180; pan.forEach((g, s) => { const d = (s ? 1 : -1) * 460; put(g, cx + d * Math.cos(a), py + d * Math.sin(a) - 44); });
+  bl.forEach((l, s) => l.forEach((b, i) => { const on = ST.findLast(([r, L, Rr], j) => t >= at(r) && i < [L, Rr][s] && !(j && i < [ST[j - 1][1], ST[j - 1][2]][s])), v = i < cur[s + 1], k = on ? clamp((t - at(on[0]) - (i % 3) * 0.1) / 0.4) : 0; op(b, v && k > 0 ? 1 : 0); const col = [0, -1, 1][i % 3], row = Math.floor(i / 3); put(b, col * 90, -14 - row * 86 - 420 * (1 - k * k)); }));
+  nl.show(cur[1], cur[1] ? 1 : 0, C.red); nr.show(cur[2], cur[2] ? 1 : 0, C.blue);
+  const S = [["lev:equal", "=", "add"], ["gr:greater", ">", "turn-0.2"], ["less:less", "<", "q-0.2"], ["e2", "=", "q2-0.2"], ["nine:next", ">", "bye.end+9"]].findLast(([r]) => t >= at(r)), ok = S && t < at(S[2]), k = ok ? pop(S[0], 0.4) * (1 + 0.15 * (during("eq") || during("sign") ? Math.sin(t * 5) : 0)) : 0;
+  op(sg, k > 0.01 ? 1 : 0); put(sg, 960, 200, Math.max(0.001, k)); if (ok) set(e1, { d: S[1] === "=" ? "M-80 -34H80M-80 34H80" : S[1] === ">" ? "M-80 -80L80 0L-80 80" : "M80 -80L-80 0L80 80", stroke: S[1] === "=" ? C.leaf : C.ink });
+  const ask = [["add:what", "tip"], ["turn:which", "less"], ["q:which", "e2"], ["q2:where", "nine"]].find(([a, b]) => t > at(a) && t < at(b)); op(q, ask ? 1 : 0); if (ask) put(q, 0, 8 * Math.sin(t * 5));
+  // Points at the wide side, then at the point.
+  const w = during("sign:wide", 0, 0.9) || during("wide:wide", 0, 2.6) || during("sg2", 0, 0.5) || during("nine", 0, 0.8), p1 = during("sign:point", 0, 0.8) || (t > at("wide:point") && t < at("turn-0.3")), side = S && S[1] === "<" ? 1 : -1; op(hw, w || p1 ? 1 : 0); const hx = 960 + (w ? side : -side) * 130; set(hw, { d: w ? `M${hx} 110V290` : `M${hx - 30} 200a30 30 0 1 0 60 0a30 30 0 1 0 -60 0`, stroke: w ? C.gold : C.red });
+  noor.pose({ x: 170, y: 1020, s: 1.6, look: [0.8, -0.3], mood: ["lev", "tip", "less", "e2", "nine", "bye"].some((r) => during(r)) ? "open" : ask ? "hmm" : during("no") ? "oh" : "smile", rh: t > at("bye") ? wave(1) : undefined, up: hop("e2", 40) + hop("nine", 40) });
+  const pa = go("pip.end-0.3", 0.5) * (1 - go("no:off", 0.6)), lx = cx - 460 * Math.cos(a), ly = py - 460 * Math.sin(a) - 60; pp.pose({ x: 1730 + (lx + 90 - 1730) * pa, y: 1020 + (ly - 1020) * pa - 500 * 4 * pa * (1 - pa) * 0.5, s: 1.5, look: [pa > 0.5 ? 0.7 : -0.8, -0.2], talk: during("pip"), flap: pa > 0.02 && pa < 0.98, up: hop("pip", 50) }); st.burst(t > at("q2") ? "nine" : "e2", 960, 200, 520);
+});
+}
+</script>
+</body>
+</html>

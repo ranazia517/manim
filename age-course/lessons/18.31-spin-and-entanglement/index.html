@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.31 Spin and entanglement</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 18; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="224.55" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="223.15" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6, "stroke-linejoin": "round" }, PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v)), R = (i) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, ph = (z) => Math.exp(-z * z / 2), mixv = (a, b, k) => a + (b - a) * k, sm = (k) => k * k * (3 - 2 * k), N = { grid: false, bg: "#10131c" }, W = "#fffdf6", since = (ref) => Math.max(0, t0 - at(ref));
+let t0 = 0;
+const rgb = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), p = h(a), q = h(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * cl(k, 0, 1))).join(",")})`; };
+const heat = (k) => (k < 0.33 ? rgb("#2f5fa8", "#6db59a", k * 3) : k < 0.66 ? rgb("#6db59a", "#f0c25a", k * 3 - 1) : rgb("#f0c25a", "#d8432a", k * 3 - 2));
+const path = (q) => q.map((v, i) => `${i ? "L" : "M"}${v[0].toFixed(1)} ${v[1].toFixed(1)}`).join("");
+const eye = (az, el, cx, cy, s) => (x, y, z = 0) => { const a = x * Math.cos(az) - y * Math.sin(az), b = x * Math.sin(az) + y * Math.cos(az); return [cx + s * a, cy + s * b * Math.sin(el) - s * z * Math.cos(el), b]; };
+// a surface over the square [-r, r] squared, as coloured tiles, the far ones first
+const mesh = (p, n, o = {}) => { const g = G(p), q = Array.from({ length: n * n }, () => shape("", "#fff", g, { stroke: "#1d2433", "stroke-width": 1.5, "stroke-linejoin": "round", ...o })); g.go = (f, e, r, lo, hi, k = 1, keep = () => true) => { op(g, k > 0 ? 1 : 0); if (k <= 0) return g; const L = [], h = 2 * r / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -r + i * h, y = -r + j * h; if (keep(x + h / 2, y + h / 2)) L.push([x, y, e(x + h / 2, y + h / 2)[2]]); } L.sort((a, b) => a[2] - b[2]); q.forEach((s, i) => { const c = L[i]; if (!c) return set(s, { d: "" }); const [x, y] = c, m = f(x + h / 2, y + h / 2); set(s, { d: path([[x, y], [x + h, y], [x + h, y + h], [x, y + h]].map(([u, v]) => e(u, v, f(u, v) * k))) + "Z", fill: heat((m - lo) / (hi - lo)) }); }); return g; }; return g; };
+const arrow = (p, c, w = 9) => { const l = ln("", c, w, p), h = shape("", c, p); return { go(x, y, X, Y, k = 1) { const L = Math.hypot(X - x, Y - y); if (k < 0.01 || L < 2) { op(l, 0); op(h, 0); return this; } op(l, 1); op(h, 1); const a = Math.atan2(Y - y, X - x), s = Math.min(w * 3.2, L * 0.6), ex = x + (X - x) * k, ey = y + (Y - y) * k; set(l, { d: `M${x} ${y}L${ex - s * 0.8 * Math.cos(a)} ${ey - s * 0.8 * Math.sin(a)}` }); set(h, { d: `M${ex} ${ey}L${ex - s * Math.cos(a - 0.45)} ${ey - s * Math.sin(a - 0.45)}L${ex - s * Math.cos(a + 0.45)} ${ey - s * Math.sin(a + 0.45)}Z` }); return this; }, op(k) { op(l, k); op(h, k); } }; };
+
+const A = P.paper(N); box(330, 270, 330, 170, C.red, A, 10); box(330, 640, 330, 170, C.blue, A, 10); say(495, 385, "N", 90, W, A); say(495, 755, "S", 90, W, A); shape("M330 440H660L495 500Z", C.red, A); box(60, 505, 130, 70, "#8d97a3", A, 10); box(1060, 160, 34, 760, "#c2c9d1", A, 6); const el = Array.from({ length: 6 }, () => dot(0, 0, 14, "#8fd0ef", A)), sm2 = box(1062, 330, 30, 420, "#9fe8b8", A, 10, { opacity: 0.35 }), sp = [dot(1077, 340, 34, "#9fe8b8", A), dot(1077, 740, 34, "#9fe8b8", A)], wA = P.lines(A, [[1540, 320, 72, W, "expected: a smear", "ask:smear"], [1540, 460, 76, "#9fe8b8", "found: 2 spots", "two:two"], [1540, 580, 76, "#9fe8b8", "up or down", "two:up"], [1540, 740, 90, "#ffd98a", "spin", "two:spin"]]);
+const B = P.paper(), dv = [230, 640, 1050].map((x, i) => { const g = put(G(B), x, 520); box(-125, -125, 250, 250, "#fffdf6", g, 26, { stroke: C.ink, "stroke-width": 9 }); const a = arrow(g, C.blue, 14), s = say(0, 220, "", 60, C.ink, g); return { g, a, s }; }), wB = P.lines(B, [[1540, 240, 72, C.ink, "up", "sid:up"], [1540, 360, 72, C.blue, "sideways: 50 : 50", "sid:half"], [1540, 480, 72, C.red, "up again? 50 : 50", "aga:half"], [1540, 600, 68, C.ink, "the first is wiped out", "aga:wiped"], [1540, 800, 84, C.leaf, "chance: cos² (θ/2)", "ang:cosine"]].map((q) => (q[2] === 84 ? [q[0], q[1], 70, ...q.slice(3)] : q)));
+const D = P.paper(N), al = [say(200, 300, "Alice", 76, W, D), say(1080, 300, "Bob", 76, W, D)], pr = [dot(0, 0, 24, "#ffd98a", D), dot(0, 0, 24, "#ffd98a", D)], pa = [arrow(D, "#8fd0ef", 14), arrow(D, "#f0a58f", 14)], gv = [0, 1].map((i) => { const g = G(D); box(-45, -20, 90, 100, "#c25b4a", g, 22, O); [-34, -11, 12, 35].forEach((x) => box(x - 10, -80, 20, 75, "#c25b4a", g, 10, O)); const th = box(0, 0, 60, 22, "#c25b4a", g, 10, O); set(th, { transform: i ? "translate(-90 15) rotate(-20)" : "translate(38 -5) rotate(20)" }); return g; }), lk = ln("M200 540H1080", "#565d70", 5, D, { "stroke-dasharray": "14 14" }), wD = P.lines(D, [[1560, 260, 72, W, "born together", "pai:together"], [1560, 380, 72, "#8fd0ef", "always opposite", "mea:always"], [1560, 560, 72, "#f0a58f", "like gloves?", "glo:gloves"], [1560, 660, 72, W, "Einstein: yes", "glo:einstein"], [1560, 820, 76, "#ffd98a", "Bell, 1964: a bet", "bel:bell"]]);
+const E = P.paper(), b1 = box(300, 860, 200, 1, "#c25b4a", E, 6), b2 = box(760, 860, 200, 1, C.leaf, E, 6), t1 = P.word(E, 400, 0, 90, "#c25b4a"), t2 = P.word(E, 860, 0, 90, C.leaf), lm = ln("M190 335H1090", C.ink, 5, E, { "stroke-dasharray": "16 12" }); ln("M190 860H1090", C.ink, 7, E); say(400, 950, "gloves", 72, C.ink, E); say(860, 950, "nature", 72, C.ink, E); const wE = P.lines(E, [[1540, 260, 76, "#c25b4a", "gloves: at most 75%", "gam:seventy-five"], [1540, 380, 76, C.leaf, "quantum: 85%", "qua:eighty-five"], [1540, 540, 76, C.leaf, "measured: 85%", "exp:eighty-five"], [1540, 650, 68, C.ink, "Nobel Prize, 2022", "exp:nobel"], [1540, 830, 72, C.red, "not fixed before", "mea2:before"], [1540, 930, 72, C.ink, "one single wave", "mea2:one"]]);
+const F = P.paper(N), f1 = [arrow(F, "#8fd0ef", 14), arrow(F, "#f0a58f", 14)], fd = [dot(260, 520, 30, "#ffd98a", F), dot(980, 520, 30, "#ffd98a", F)], fw = P.fn(F, "#9fb8ff", 7), ls = [0, 1].map((i) => Array.from({ length: 12 }, (_, j) => say(200 + (i ? 720 : 0) + (j % 6) * 32 - 20, 760 + Math.floor(j / 6) * 80, "", 56, W, F))), wF = P.lines(F, [[1560, 240, 72, W, "faster news? No.", "sig:no"], [1560, 420, 72, "#9fe8b8", "secret keys", "key:secret"], [1560, 540, 72, "#8fd0ef", "quantum computers", "com:quantum"], [1560, 720, 68, "#f0a58f", "nothing flies across", "trap:nothing"]]);
+const Y = P.ask(), wY = P.lines(Y, [[960, 400, 120, C.ink, "Alice: down", "you:down"], [960, 730, 140, C.leaf, "Bob: up", "yes:up"]]), st = stars(18);
+film("Spin and entanglement", (t) => { t0 = t;
+  const s = scenes([[A], [B, "sid-0.2"], [D, "pai-0.2"], [E, "gam-0.2"], [F, "sig-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { el.forEach((e, i) => { const v = t * 0.35 + i / 6, u = v % 1, up = R(Math.floor(v) * 7 + i) > 0.5 ? -1 : 1, x = 190 + 870 * u, d = x < 400 ? 0 : (x - 400) / 660; set(e, { cx: x, cy: 540 + up * 200 * d * Math.min(1, d + 0.25) }); }); op(sm2, 0.35 * go("ask:smear", 0.5) * (1 - go("two", 0.4))); sp.forEach((e) => op(e, go("two:only", 0.5))); wA.go(); }
+  if (s === 1) { const b = Math.floor(t * 0.9), dirs = [[0, -1], [R(b) > 0.5 ? 1 : -1, 0], [0, R(b + 77) > 0.5 ? 1 : -1]], nm = ["up", dirs[1][0] > 0 ? "right" : "left", dirs[2][1] > 0 ? "down" : "up"], rf = ["sid", "sid:sideways", "aga"], an = t > at("ang") - 0.1; dv.forEach((d, i) => { op(d.g, go(rf[i], 0.4)); let [x, y] = dirs[i]; d.s.textContent = nm[i]; if (an && i === 1) { const a = 0.9 * Math.sin(since("ang") * 0.8) + 1; x = Math.sin(a); y = -Math.cos(a); d.s.textContent = "θ"; } d.a.go(-85 * x, -85 * y, 85 * x, 85 * y, 1); }); wB.go(); }
+  if (s === 2) { const k = sm(go("pai:flies", 2)), x = [mixv(610, 200, k), mixv(670, 1080, k)], gk = t > at("glo") - 0.2 && t < at("bel") - 0.2 ? 1 : 0, b = Math.floor(since("mea") * 0.8), fl = R(b + 5) > 0.5 ? 1 : -1, m = t > at("mea:measures") ? 1 : 0; pr.forEach((e, i) => { set(e, { cx: x[i], cy: 540 }); op(e, gk ? 0 : 1); }); al.forEach((e) => op(e, go("pai:alice", 0.5))); pa.forEach((e, i) => { const d = (i ? -1 : 1) * fl, w = 5 * t; const ux = m ? 0 : Math.cos(w + i * PI), uy = m ? d : Math.sin(w + i * PI); e.go(x[i] - 95 * ux, 540 + 95 * uy, x[i] + 95 * ux, 540 - 95 * uy, gk ? 0 : 1); }); gv.forEach((g, i) => put(g, i ? 1080 : 200, 560, gk ? 1.5 : 0.001)); op(lk, k * 0.8); wD.go(); }
+  if (s === 3) { const h = (p) => 7 * p, k1 = sm(go("gam:seventy-five", 1)), k2 = sm(go("qua:eighty-five", 1)); set(b1, { y: 860 - h(75) * k1, height: h(75) * k1 + 1 }); set(b2, { y: 860 - h(85.4) * k2, height: h(85.4) * k2 + 1 }); t1.show("75%", k1, "#c25b4a", 400, 800 - 525 * k1); t2.show("85%", k2, C.leaf, 860, 800 - 598 * k2); op(lm, k1); wE.go(); }
+  if (s === 4) { const b = Math.floor(t * 1.1), fl = R(b + 9) > 0.5 ? 1 : -1; f1.forEach((e, i) => { const d = (i ? -1 : 1) * fl, x = i ? 980 : 260; e.go(x, 520 + 100 * d, x, 520 - 100 * d, 1); }); fw.go((x) => 520 - 50 * Math.sin((x - 260) / 38 - 0 * t) * Math.sin((PI * (x - 320)) / 600) * Math.cos(3 * t), 320, 920, 1); ls.forEach((L, i) => L.forEach((e, j) => { const v = R(j * 3 + 1) > 0.5; e.textContent = (v ? i : !i) ? "1" : "0"; op(e, go("sig:lists", 0.5, j * 0.05)); })); wF.go(); }
+  if (s === 5) { Y.go(); wY.go(); }
+  st.burst(s === 3 ? "exp:eighty-five" : "yes:up", s === 3 ? 1540 : 960, s === 3 ? 520 : 700, 320);
+});
+}
+</script>
+</body>
+</html>

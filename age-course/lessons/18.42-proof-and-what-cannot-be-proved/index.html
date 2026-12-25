@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.42 Proof and what cannot be proved</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 18; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="258.64" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="257.24" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6, "stroke-linejoin": "round" }, PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v)), R = (i) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, ph = (z) => Math.exp(-z * z / 2), mixv = (a, b, k) => a + (b - a) * k, sm = (k) => k * k * (3 - 2 * k), N = { grid: false, bg: "#10131c" }, W = "#fffdf6", since = (ref) => Math.max(0, t0 - at(ref));
+let t0 = 0;
+const rgb = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), p = h(a), q = h(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * cl(k, 0, 1))).join(",")})`; };
+const heat = (k) => (k < 0.33 ? rgb("#2f5fa8", "#6db59a", k * 3) : k < 0.66 ? rgb("#6db59a", "#f0c25a", k * 3 - 1) : rgb("#f0c25a", "#d8432a", k * 3 - 2));
+const path = (q) => q.map((v, i) => `${i ? "L" : "M"}${v[0].toFixed(1)} ${v[1].toFixed(1)}`).join("");
+const eye = (az, el, cx, cy, s) => (x, y, z = 0) => { const a = x * Math.cos(az) - y * Math.sin(az), b = x * Math.sin(az) + y * Math.cos(az); return [cx + s * a, cy + s * b * Math.sin(el) - s * z * Math.cos(el), b]; };
+// a surface over the square [-r, r] squared, as coloured tiles, the far ones first
+const mesh = (p, n, o = {}) => { const g = G(p), q = Array.from({ length: n * n }, () => shape("", "#fff", g, { stroke: "#1d2433", "stroke-width": 1.5, "stroke-linejoin": "round", ...o })); g.go = (f, e, r, lo, hi, k = 1, keep = () => true) => { op(g, k > 0 ? 1 : 0); if (k <= 0) return g; const L = [], h = 2 * r / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -r + i * h, y = -r + j * h; if (keep(x + h / 2, y + h / 2)) L.push([x, y, e(x + h / 2, y + h / 2)[2]]); } L.sort((a, b) => a[2] - b[2]); q.forEach((s, i) => { const c = L[i]; if (!c) return set(s, { d: "" }); const [x, y] = c, m = f(x + h / 2, y + h / 2); set(s, { d: path([[x, y], [x + h, y], [x + h, y + h], [x, y + h]].map(([u, v]) => e(u, v, f(u, v) * k))) + "Z", fill: heat((m - lo) / (hi - lo)) }); }); return g; }; return g; };
+const arrow = (p, c, w = 9) => { const l = ln("", c, w, p), h = shape("", c, p); return { go(x, y, X, Y, k = 1) { const L = Math.hypot(X - x, Y - y); if (k < 0.01 || L < 2) { op(l, 0); op(h, 0); return this; } op(l, 1); op(h, 1); const a = Math.atan2(Y - y, X - x), s = Math.min(w * 3.2, L * 0.6), ex = x + (X - x) * k, ey = y + (Y - y) * k; set(l, { d: `M${x} ${y}L${ex - s * 0.8 * Math.cos(a)} ${ey - s * 0.8 * Math.sin(a)}` }); set(h, { d: `M${ex} ${ey}L${ex - s * Math.cos(a - 0.45)} ${ey - s * Math.sin(a - 0.45)}L${ex - s * Math.cos(a + 0.45)} ${ey - s * Math.sin(a + 0.45)}Z` }); return this; }, op(k) { op(l, k); op(h, k); } }; };
+
+const A = P.paper(), w0 = [P.word(A, 960, 430, 110, C.blue), P.word(A, 960, 640, 110, C.red)], wA = P.lines(A, [[960, 170, 90, C.ink, "only finitely many primes?", "euc:finitely"], [960, 360, 120, C.blue, "2 × 3 × 5 × … × p  + 1", "euc:add"], [960, 540, 90, C.red, "remainder 1, each time", "rem:remainder"], [960, 700, 90, C.red, "a contradiction", "rem:contradiction"], [960, 870, 110, C.leaf, "infinitely many", "rem:infinitely"]]);
+const B = P.paper(), pr = Array.from({ length: 7 }, (_, i) => { const g = G(B), x = 190 + i * 150; dot(x, 300, 52, C.blue, g, O); say(x, 322, String(i + 1), 64, W, g); dot(x, 660, 52, C.red, g, O); say(x, 682, String(2 * i + 2), 64, W, g); ln(`M${x} 365V595`, C.ink, 7, g); return g; }), zg = G(B), zn = []; for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) zn.push([say(180 + i * 180, 220 + j * 145, `${j + 1}/${i + 1}`, 66, C.ink, zg), i, j]); const zl = ln("", C.red, 8, zg, { opacity: 0.6 }), wB = P.lines(B, [[1560, 230, 72, C.ink, "which is larger?", "inf:compare", "inf:here"], [1560, 230, 72, C.ink, "one here, one there", "inf:here"], [1560, 420, 72, C.red, "as many even numbers", "eve:even"], [1560, 520, 72, C.red, "as whole numbers!", "eve:whole"], [1560, 720, 72, C.blue, "fractions: a zigzag", "fra:zigzag"], [1560, 820, 72, C.blue, "equally many", "fra:equally"]]);
+const D = P.paper(), DG = Array.from({ length: 6 }, (_, i) => Array.from({ length: 8 }, (_, j) => Math.floor(10 * R(i * 8 + j + 3)))), dg = DG.map((r, i) => { const g = G(D); say(180, 210 + i * 100, "0.", 76, "#8d97a3", g); return [g, r.map((d, j) => say(270 + j * 105, 210 + i * 100, String(d), 76, C.ink, g))]; }), ri = DG.map((r, i) => dot(270 + i * 105, 186 + i * 100, 46, "none", D, { stroke: C.red, "stroke-width": 8 })), nw = [say(180, 880, "0.", 84, C.red, D), ...DG.map((r, i) => say(270 + i * 105, 880, String((r[i] + 1) % 10), 84, C.red, D))], wD = P.lines(D, [[1540, 230, 76, C.ink, "a list of all decimals?", "rea:list"], [960, 430, 90, C.grey, "Georg Cantor: is all infinity the same?", "rea:cantor", "rea:list"], [1540, 420, 76, C.red, "change the diagonal", "dia:diagonal"], [1540, 600, 72, C.red, "not on the list!", "new:nowhere"], [1540, 790, 76, C.leaf, "one infinity is larger", "big:larger"]].map((q) => (q[4].length > 20 ? [...q.slice(0, 2), 66, ...q.slice(3)] : q)));
+const E = P.paper(N), bx = put(G(E), 640, 560); box(-430, -170, 860, 340, "#fffdf6", bx, 30); say(0, -40, "“I cannot", 110, C.ink, bx); say(0, 90, "be proved.”", 110, C.ink, bx); const ql = [P.word(E, 640, 200, 72, "#9fe8b8"), P.word(E, 640, 900, 72, "#f0a58f")], wE = P.lines(E, [[1560, 200, 72, W, "David Hilbert, 1930", "hil:hilbert", "hil:know"], [1560, 200, 72, W, "Hilbert: we will know", "hil:know"], [1560, 320, 76, "#ffd98a", "Kurt Gödel, 1930", "god:hardly"], [1560, 500, 66, "#f0a58f", "true, but not provable", "two:cannot#2"], [1560, 640, 72, W, "always one left over", "alw:left"], [1560, 780, 72, "#8fd0ef", "Turing: will it stop?", "tur:stop"], [1560, 940, 64, "#9fe8b8", "what is proved, stays", "trap:proved"]]);
+const Y = P.ask(), wY = P.lines(Y, [[960, 380, 120, C.ink, "2 × 3 × 5 + 1", "you:add"], [960, 580, 130, C.red, "31", "yes:thirty-one"], [960, 800, 100, C.leaf, "no: always 1 left over", "yes:left"]]), st = stars(18);
+film("Proof and its limits", (t) => { t0 = t;
+  const s = scenes([[A], [B, "inf-0.2"], [D, "rea-0.2"], [E, "hil-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const k = 1 - go("euc", 0.4); w0[0].show("physics: an experiment", go("ask:experiment", 0.4) * k); w0[1].show("mathematics: a proof", go("ask:proof", 0.4) * k); wA.go(); }
+  if (s === 1) { const z = t > at("fra") - 0.2; pr.forEach((g, i) => op(g, z ? 0 : go("eve", 0.4, i * 0.4))); op(zg, z ? 1 : 0); const q = []; for (let d = 0; d < 11; d++) for (let j = 0; j <= d; j++) { const a = d % 2 ? j : d - j, b = d - a; if (a < 6 && b < 6) q.push([180 + a * 180, 198 + b * 145]); } const n = Math.max(1, Math.floor(since("fra:zigzag") * 4)); set(zl, { d: path(q.slice(0, Math.min(q.length, n))) }); wB.go(); }
+  if (s === 2) { dg.forEach(([g], i) => op(g, go("rea:list", 0.4, i * 0.25))); const rr = ["dia:first", "dia:second", "dia:third", "dia:so", "dia:so", "dia:so"]; ri.forEach((e, i) => { const d = i > 3 ? (i - 3) * 0.4 : 0; op(e, go(rr[i], 0.3, d)); op(nw[i + 1], go(rr[i], 0.3, d + 0.7)); }); op(nw[0], go("dia:first", 0.3)); wD.go(); }
+  if (s === 3) { op(bx, go("sen:cannot", 0.6)); put(bx, 640, 560, 0.9 + 0.1 * go("sen:cannot", 0.6)); ql[0].show("proved: then it is false", go("two:false", 0.4)); ql[1].show("not proved: then it is true", go("two:true", 0.4)); wE.go(); }
+  if (s === 4) { Y.go(); wY.go(); }
+  st.burst(s === 0 ? "rem:infinitely" : s === 2 ? "new:nowhere" : "yes:left", s === 2 ? 1540 : 960, s === 0 ? 840 : s === 2 ? 570 : 770, 340);
+});
+}
+</script>
+</body>
+</html>

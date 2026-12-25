@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.18 The wave equation</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 18; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="217.94" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="216.54" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6, "stroke-linejoin": "round" }, PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v)), R = (i) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, ph = (z) => Math.exp(-z * z / 2), mixv = (a, b, k) => a + (b - a) * k, sm = (k) => k * k * (3 - 2 * k), N = { grid: false, bg: "#10131c" }, W = "#fffdf6", since = (ref) => Math.max(0, t0 - at(ref));
+let t0 = 0;
+const rgb = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), p = h(a), q = h(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * cl(k, 0, 1))).join(",")})`; };
+const heat = (k) => (k < 0.33 ? rgb("#2f5fa8", "#6db59a", k * 3) : k < 0.66 ? rgb("#6db59a", "#f0c25a", k * 3 - 1) : rgb("#f0c25a", "#d8432a", k * 3 - 2));
+const path = (q) => q.map((v, i) => `${i ? "L" : "M"}${v[0].toFixed(1)} ${v[1].toFixed(1)}`).join("");
+const eye = (az, el, cx, cy, s) => (x, y, z = 0) => { const a = x * Math.cos(az) - y * Math.sin(az), b = x * Math.sin(az) + y * Math.cos(az); return [cx + s * a, cy + s * b * Math.sin(el) - s * z * Math.cos(el), b]; };
+// a surface over the square [-r, r] squared, as coloured tiles, the far ones first
+const mesh = (p, n, o = {}) => { const g = G(p), q = Array.from({ length: n * n }, () => shape("", "#fff", g, { stroke: "#1d2433", "stroke-width": 1.5, "stroke-linejoin": "round", ...o })); g.go = (f, e, r, lo, hi, k = 1, keep = () => true) => { op(g, k > 0 ? 1 : 0); if (k <= 0) return g; const L = [], h = 2 * r / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -r + i * h, y = -r + j * h; if (keep(x + h / 2, y + h / 2)) L.push([x, y, e(x + h / 2, y + h / 2)[2]]); } L.sort((a, b) => a[2] - b[2]); q.forEach((s, i) => { const c = L[i]; if (!c) return set(s, { d: "" }); const [x, y] = c, m = f(x + h / 2, y + h / 2); set(s, { d: path([[x, y], [x + h, y], [x + h, y + h], [x, y + h]].map(([u, v]) => e(u, v, f(u, v) * k))) + "Z", fill: heat((m - lo) / (hi - lo)) }); }); return g; }; return g; };
+const arrow = (p, c, w = 9) => { const l = ln("", c, w, p), h = shape("", c, p); return { go(x, y, X, Y, k = 1) { const L = Math.hypot(X - x, Y - y); if (k < 0.01 || L < 2) { op(l, 0); op(h, 0); return this; } op(l, 1); op(h, 1); const a = Math.atan2(Y - y, X - x), s = Math.min(w * 3.2, L * 0.6), ex = x + (X - x) * k, ey = y + (Y - y) * k; set(l, { d: `M${x} ${y}L${ex - s * 0.8 * Math.cos(a)} ${ey - s * 0.8 * Math.sin(a)}` }); set(h, { d: `M${ex} ${ey}L${ex - s * Math.cos(a - 0.45)} ${ey - s * Math.sin(a - 0.45)}L${ex - s * Math.cos(a + 0.45)} ${ey - s * Math.sin(a + 0.45)}Z` }); return this; }, op(k) { op(l, k); op(h, k); } }; };
+
+const A = P.paper(), be = Array.from({ length: 37 }, (_, i) => dot(120 + i * 29, 0, 13, i === 18 ? C.red : C.blue, A)), sl = ln("", C.ink, 5, A); ln("M120 300V780M1164 300V780", C.ink, 12, A); const wA = P.lines(A, [[1540, 260, 76, C.ink, "the bump runs along,", "ask:bump"], [1540, 360, 76, C.red, "the bead: up and down", "ask:point"], [1540, 560, 72, C.ink, "small beads,", "bea:beads"], [1540, 660, 72, C.ink, "only 2 neighbours", "bea:two"]].map((q) => (q[4].length > 20 ? [...q.slice(0, 2), 68, ...q.slice(3)] : q)));
+const B = P.paper(), bl = ln("", C.ink, 8, B), bb = [C.blue, C.red, C.blue].map((c) => dot(0, 0, 40, c, B, O)), f1 = arrow(B, "#a9781a", 12), f2 = arrow(B, "#a9781a", 12), fr = arrow(B, C.red, 15), wB = P.lines(B, [[1540, 210, 72, C.ink, "straight: nothing", "str:nothing"], [1540, 320, 72, C.red, "bent: a pull", "ben:pulled"], [1540, 470, 72, C.blue, "bending: ∂²y / ∂x²", "cur:bending"], [1540, 580, 72, C.red, "acceleration: ∂²y / ∂t²", "acc:acceleration"]].map((q) => (q[4].length > 21 ? [...q.slice(0, 2), 66, ...q.slice(3)] : q))), wB2 = P.lines(B, [[960, 850, 130, C.ink, "∂²y / ∂t²  =  c² ∂²y / ∂x²", "equ:equation"], [960, 980, 72, C.leaf, "bending makes acceleration", "equ:words"]]);
+const D = P.paper(), w1 = P.fn(D, C.red, 11), w2 = P.fn(D, C.blue, 11), w3 = P.fn(D, C.leaf, 13), nds = Array.from({ length: 4 }, (_, i) => dot(120 + i * 353, 0, 15, C.ink, D)), wD = P.lines(D, [[1540, 200, 90, C.red, "f(x − c t)", "who:minus"], [1540, 330, 90, C.blue, "g(x + c t)", "lef:left"], [1540, 460, 72, C.leaf, "and their sum", "lef:sum"], [1540, 630, 90, C.ink, "c = √(T ÷ μ)", "spe:root"], [1540, 760, 68, C.ink, "tight and light: fast", "spe:tight"], [1540, 910, 72, C.leaf, "a standing wave", "sta:standing"]]);
+const E = P.paper(), M = mesh(E, 22), wE = P.lines(E, [[1540, 220, 76, C.ink, "a drum", "dru:drum"], [1540, 350, 72, C.ink, "sound, earthquakes", "sou:earthquakes"], [1540, 450, 72, C.blue, "a tsunami: like a jet", "sou:tsunami"], [1540, 620, 84, C.red, "light, 1865", "lig:maxwell"], [1540, 790, 68, C.ink, "heat: a speed instead", "hea:speed"], [1500, 940, 64, C.red, "wave speed is not bead speed", "trap:not"]]);
+const Y = P.ask(), wY = P.lines(Y, [[960, 370, 120, C.ink, "4 × the tension", "you:four"], [960, 580, 110, C.red, "√4 = 2", "yes:root"], [960, 810, 130, C.leaf, "2 × as fast", "yes:twice"]]), st = stars(18);
+film("The wave equation", (t) => { t0 = t;
+  const s = scenes([[A], [B, "str-0.2"], [D, "who-0.2"], [E, "dru-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const L = 1044, c = 380, T = Math.max(0, t - 2.8) * c, bp = (u) => ph(u / 75), f = (x) => { let y = 0; for (let k = -8; k <= 8; k++) y += bp(x - 200 - T + 2 * k * L) - bp(-x - 200 - T + 2 * k * L); return 170 * y; }, q = be.map((e, i) => [120 + i * 29, 540 - f(i * 29)]); be.forEach((e, i) => set(e, { cy: q[i][1] })); set(sl, { d: path(q) }); wA.go(); }
+  if (s === 1) { const m = t < at("ben") ? 0 : t < at("ben:higher") ? 1 : -1, sl1 = t < at("ben") ? 90 * go("str:slope", 0.8) : 0, off = m === 0 ? 0 : m * 150 * go(m > 0 ? "ben" : "ben:higher", 0.6), y = [430 + sl1, 430 + off, 430 - sl1], x = [220, 640, 1060]; set(bl, { d: path(x.map((v, i) => [v, y[i]])) }); bb.forEach((e, i) => set(e, { cx: x[i], cy: y[i] })); const n = Math.hypot(420, y[0] - y[1]), k = go("str:pulls", 0.4); f1.go(x[1], y[1], x[1] - (420 / n) * 220, y[1] + ((y[0] - y[1]) / n) * 220, k); f2.go(x[1], y[1], x[1] + (420 / n) * 220, y[1] + ((y[2] - y[1]) / n) * 220, k); fr.go(x[1], y[1], x[1], y[1] - Math.sign(off || 1) * 190, Math.abs(off) > 60 ? 1 : 0); wB.go(); wB2.go(); }
+  if (s === 2) { const sta = t > at("sta") - 0.2, a = since("who") * 260, b = since("lef") * 260, bp = (u) => ph(u / 60), sine = go("sta", 0.8), k3 = (3 * PI) / 1059; const g1 = (x) => (sta ? Math.sin(k3 * (x - 120) - 2.4 * since("sta")) : bp(((x - 200 - a) % 1500 + 1500) % 1500) + bp(((x - 200 - a) % 1500 + 1500) % 1500 - 1500)), g2 = (x) => (t < at("lef") ? 0 : sta ? Math.sin(k3 * (x - 120) + 2.4 * since("sta")) : bp(((1100 - x - b) % 1500 + 1500) % 1500) + bp(((1100 - x - b) % 1500 + 1500) % 1500 - 1500)); w1.go((x) => 280 - 110 * g1(x), 120, 1180, 1); w2.go((x) => 530 - 110 * g2(x), 120, 1180, t > at("lef") ? 1 : 0); w3.go((x) => 830 - 95 * (g1(x) + g2(x)), 120, 1180, t > at("lef:sum") ? 1 : 0); nds.forEach((e) => { set(e, { cy: 830 }); op(e, sta ? go("not", 0.5) : 0); }); wD.go(); }
+  if (s === 3) { const e = eye(0.6, 0.6, 620, 560, 340), md = [[1, 1], [2, 1], [2, 2], [3, 2]][Math.floor(since("dru") / 4.5) % 4], a = Math.cos((since("dru") * 1.6) * Math.hypot(...md)), f = (x, y) => 0.32 * a * Math.sin((md[0] * PI * (x + 1)) / 2) * Math.sin((md[1] * PI * (y + 1)) / 2); M.go(f, e, 1, -0.32, 0.32, 1); wE.go(); }
+  if (s === 4) { Y.go(); wY.go(); }
+  st.burst(s === 1 ? "equ:acceleration" : "yes:twice", 960, s === 1 ? 830 : 790, 340);
+});
+}
+</script>
+</body>
+</html>

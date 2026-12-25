@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>5.6 Number bonds to ten</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="96.85" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="95.45" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film } = K;
+{ // the lesson
+const A = G(), R = room(A, "#f6e3ec", "#d98cab"); op(R.window, 0); box(150, 330, 22, 110, C.dark, A, 8); box(1748, 330, 22, 110, C.dark, A, 8); ln("M160 380H1760", C.dark, 16, A); const bd = Array.from({ length: 10 }, () => { const g = G(A); g.a = P.bead(g, C.red, 58); g.b = P.bead(g, C.blue, 58); return g; }), nl = badge(0, 0, 90, A), nr = badge(0, 0, 90, A), sum = P.sum(A, 960, 150, 5, 176, 150), hat = P.hat(A, C.leaf), noor = kid("noor", A), pp = pip(A), st = stars();
+const B = G(); box(0, 0, 1920, 1080, "#fff0cf", B, 0); const rows = Array.from({ length: 9 }, (_, r) => { const g = G(B); for (let i = 0; i < 10; i++) P.bead(put(G(g), 555 + i * 90, 0), i <= r ? C.red : C.blue, 40); say(400, 32, r + 1, 92, C.red, g); say(1520, 32, 9 - r, 92, C.blue, g); return g; }), stair = ln("", C.ink, 12, B);
+const D = G(); box(0, 0, 1920, 1080, "#ffd88a", D, 0); const h1 = palm(D), h2 = palm(D), q1 = badge(960, 250, 130, D), qa = badge(700, 480, 170, D), qb = badge(1220, 480, 170, D), n2 = kid("noor", D), p2 = pip(D);
+const SP = [["rod", 0], ["one:slide", 1], ["two", 2], ["three", 3], ["four", 4], ["five", 5], ["hide", 0], ["q1", 7], ["q2", 6]];
+film("Number bonds to ten", (t) => {
+  R.go(); scenes([[A], [B, "see-0.3"], [A, "hide-0.3"], [D, "fin-0.3"]]); const i0 = SP.findLastIndex(([r]) => t >= at(r)), i = Math.max(0, i0), k = go(SP[i][0], 0.6), n = SP[i][1], m = i ? SP[i - 1][1] : 0, game = t > at("hide") - 0.3;
+  const pos = (j, n) => (n === 0 ? 960 + (j - 4.5) * 116 : j < n ? 240 + j * 116 : 1680 - (9 - j) * 116); bd.forEach((g, j) => { const x = pos(j, m) + (pos(j, n) - pos(j, m)) * k; put(g, x, 380, 1); op(g.a, j < n ? 1 : 0); op(g.b, j < n ? 0 : 1); if (n === 0) { op(g.a, 1); op(g.b, 0); } });
+  const mid = (a, b) => (pos(a, n) + pos(b, n)) / 2, on = n ? pop(SP[i][0] + "+0.3", 0.35) : 0, ans = { 7: "a1", 6: "a2" }[n], kn = !game || (ans && t > at(ans)); nl.show(n, on, C.red); put(nl, n ? mid(0, n - 1) : 0, 585, Math.max(0.001, on)); nr.show(kn ? 10 - n : "?", on, C.blue); put(nr, n ? mid(n, 9) : 0, 585, Math.max(0.001, on * (kn && game ? 0.8 + 0.4 * pop(ans, 0.35) : 1)));
+  const tn = { 1: "ten1", 2: "two:make", 3: "three:make", 4: "four:make", 5: "five:make", 7: "a1:make", 6: "a2:make" }[n]; sum.show([[n, 1, C.red], ["+", 1], [10 - n, 1, C.blue], ["=", 1], [10, 1]], tn ? pop(tn, 0.35) : 0);
+  const lift = Math.max(show("a1-0.1", "q2-0.6", 0.4), go("a2-0.1", 0.4)), hx = n ? mid(n, 9) : 1400; op(hat, game && t > at("q1") + 0.45 ? 1 : 0); put(hat, hx, 452 - 330 * lift, n === 7 ? 2.9 : 3.7, lift * 14, 2.5);
+  const yes = ["ten1", "a1", "a2", "five"].some((r) => during(r)); noor.pose({ x: 960, y: 1035, s: 1.55, look: [game ? 0.5 : 0, -0.8], mood: yes ? "open" : during("q1", 0, 3) || during("q2", 0, 3) ? "hmm" : "smile", rh: during("one", 0, 0.3) ? [100, -200] : undefined, up: hop("a1", 50) + hop("a2", 50) }); pp.pose({ x: 1560, y: 1015, s: 1.8, look: [-0.6, -0.8], talk: during("pip"), up: hop("pip", 70) + hop("a1", 50) + hop("a2", 50) });
+  rows.forEach((g, r) => { const u = go(`see+${(r * 0.22).toFixed(2)}`, 0.4); op(g, u); put(g, 0, 120 + r * 102 + 60 * (1 - u)); }); const s = line("stair", 1.6); let d = "M600 69"; for (let r = 0; r < 9; r++) d += `V${171 + r * 102}` + (r < 8 ? "h90" : ""); set(stair, { d, pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1 - s }); op(stair, s > 0 ? 1 : 0);
+  const f = go("fin:hold", 0.6), dn = go("fin:fold", 0.6), yo = t > at("you") - 0.3; h1.show([f, f, f, f, f]); h2.show([f, f, f * (1 - dn), f * (1 - dn), f]); put(h1, 740, 620, 0.95); put(h2, 1200, 620, -0.95, 0, 0.95); op(h1, yo ? 0 : 1); op(h2, yo ? 0 : 1); if (t > at("eight") && !yo) q1.show(8, pop("eight", 0.35)); else if (t > at("up") && !yo) q1.show("?", pop("up", 0.35), C.blue); else q1.show("", 0);
+  qa.show(9, yo ? pop("you:nine", 0.4) : 0, C.red); qb.show(t > at("yes") ? 1 : "?", yo ? (t > at("yes") ? pop("yes", 0.35) : pop("you:what", 0.35)) : 0, C.blue); n2.pose({ x: 300, y: 1015, s: 1.75, look: [0.7, -0.4], mood: during("eight") || t > at("yes") ? "open" : during("up", 0, 2) || during("you", 0, 2) ? "hmm" : "smile", rh: t > at("yes:bye-bye") ? wave(1) : undefined }); p2.pose({ x: 1620, y: 1015, s: 1.8, look: [-0.7, -0.4], up: hop("eight", 60) + hop("yes", 70) });
+  if (t > at("you")) st.burst("yes", 960, 480, 560); else st.burst(t > at("q2") ? "a2" : "a1", 960, 330, 620);
+});
+}
+</script>
+</body>
+</html>

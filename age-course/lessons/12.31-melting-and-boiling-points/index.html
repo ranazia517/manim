@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>12.31 Melting and boiling points</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 12; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="166.4" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="165.00" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+// Energy for one gram, in joules: ice from -20 (42), melting (334), water to 100 (418), boiling (2257), steam.
+const EN = [[0, -20], [42, 0], [376, 0], [794, 100], [3051, 100], [3111, 130]], tempAt = (e) => { for (let i = 1; i < 6; i++) if (e <= EN[i][0]) { const [a, b] = EN[i - 1], [c, d] = EN[i]; return b + (d - b) * (e - a) / (c - a); } return 130; };
+const A = P.paper(), potA = put(G(A), 960, 760), bubA = Array.from({ length: 26 }, () => dot(0, 0, 12, "#eaf6fb", A, { stroke: "#7fb8d6", "stroke-width": 4 })), flA = [-180, -60, 60, 180].map((x) => { const g = put(G(A), 960 + x, 930); shape("M0 0Q-60 -50 0 -130Q60 -50 0 0Z", "#f7a02c", g); shape("M0 -6Q-28 -34 0 -76Q28 -34 0 -6Z", "#fff0b8", g); return g; }), stA = put(P.steam(A, 5), 960, 300), wA = P.lines(A, [[1640, 400, 110, C.red, "hotter?", "ask:hotter"], [1640, 540, 100, C.ink, "100 °C", "ask:boils"]]); shape("M-330 -420V0H330V-420", "#bfe0f0", potA, { stroke: C.ink, "stroke-width": 16 }); ln("M-330 -350H-430M330 -350H430", C.ink, 24, potA); bubA.forEach((e) => A.append(e));
+const X0 = 330, Y = (d) => 760 - d * 4.6, B = P.paper(), ax = G(B), cur = ln("", C.red, 15, B), hd = dot(0, 0, 22, C.gold, B, { stroke: C.ink, "stroke-width": 7 }), wB = P.lines(B, [[240, 80, 64, C.ink, "°C", 0], [1500, 1000, 70, C.ink, "energy →", 0]]), tB = P.word(B, 1700, 960, 120, C.red), lb = [["ice", 0, 21, -60, "#4f8fb8"], ["melting", 42, 209, 0, C.leaf], ["water", 376, 585, 0, C.blue], ["boiling", 794, 1922, 0, C.leaf], ["steam", 0, 3080, 0, C.grey]].map(([n, , , , c]) => P.word(B, 0, 0, 84, c)); ln(`M${X0} 90V900H1840`, C.ink, 11, ax); [-20, 0, 50, 100].forEach((d) => { say(X0 - 40, Y(d) + 20, String(d).replace("-", "−"), 62, C.ink, ax, { "text-anchor": "end" }); ln(`M${X0} ${Y(d)}H1840`, C.ink, 3, ax, { opacity: 0.18 }); });
+const D = P.paper(), wD = P.lines(D, [[960, 200, 120, C.red, "latent heat", "nam:latent"], [330, 440, 80, C.ink, "heat 0 to 100 °C", "nam:heating"], [330, 660, 80, C.ink, "boil it away", "nam:boil"], [960, 900, 110, C.leaf, "more than 5 times as much", "nam:five"]]), bD = [box(620, 370, 0, 110, C.blue, D, 0, { stroke: C.ink, "stroke-width": 7 }), box(620, 590, 0, 110, C.red, D, 0, { stroke: C.ink, "stroke-width": 7 })];
+const E = P.paper(), wE = P.lines(E, [[960, 220, 120, C.ink, "bigger flame: faster, not hotter", "ans:faster"], [960, 420, 110, C.leaf, "the pasta needs the same time", "ans:pasta"], [960, 680, 110, C.red, "steam burns badly:", "ste:burns"], [960, 830, 100, C.red, "it gives the energy back", "ste:gives"]]);
+const F = P.paper(), wF = P.lines(F, [[520, 330, 120, C.blue, "oxygen", "oth:oxygen"], [520, 500, 100, C.ink, "boils at −183 °C", "oth:oxygen+1"], [1400, 330, 120, C.red, "iron", "oth:iron"], [1400, 500, 100, C.ink, "melts at 1,538 °C", "oth:melts"], [960, 800, 110, C.leaf, "each pure substance has its own points", "oth:recognise"]]);
+const H = P.paper({ grid: false, bg: "#d6e8f4" }), wH = P.lines(H, [[960, 200, 110, C.ink, "salt lowers the melting point", "sal:lowers"], [960, 340, 90, C.red, "−5 °C, and it melts", "sal:below"]]), icH = shape("M0 700Q300 670 600 690T1200 680T1920 700V790H0Z", "#cfeaf6", H, { stroke: "#7fb8d6", "stroke-width": 7 }), slH = Array.from({ length: 44 }, () => box(-9, -9, 18, 18, C.white, H, 3, { stroke: C.grey, "stroke-width": 3 })); box(0, 780, 1920, 300, "#6d747c", H, 0); ln("M60 930H1860", C.white, 14, H, { "stroke-dasharray": "120 90" });
+const J = P.paper({ grid: false, bg: "#bcd9ee" }), gJ = G(J), wJ = P.lines(gJ, [[1500, 260, 100, C.ink, "Everest", "mou:everest"], [1500, 400, 110, C.red, "boils at 70 °C", "mou:seventy"], [400, 1045, 84, C.white, "sea level: 100 °C", "mou:water"]]); shape("M300 1080L960 180L1120 380L1240 330L1800 1080Z", "#7f8ea0", J, { stroke: C.ink, "stroke-width": 8, transform: "translate(-270 0)" }); shape("M812 384L960 180L1120 380L1240 330L1330 450L1210 520L1090 450L980 560L900 440Z", C.white, J, { stroke: C.ink, "stroke-width": 7, transform: "translate(-270 0)" }); box(0, 960, 1920, 120, "#7fa86a", J, 0); J.append(gJ); 
+const K1 = P.paper(), hdK = put(palm(K1), 620, 940, 1.5), drK = Array.from({ length: 12 }, (_, i) => shape("M0 -22Q20 6 0 18Q-20 6 0 -22Z", "#5fa8d8", K1)), wK = P.lines(K1, [[1380, 380, 120, C.blue, "evaporation", "swe:evaporates"], [1380, 560, 100, C.ink, "takes energy with it", "swe:takes"], [1380, 720, 100, C.leaf, "sweat cools you", "swe:cools"]]);
+const Q = P.ask(), gl = put(G(Q), 820, 900), icQ = [0, 1, 2].map(() => P.ice(Q, 110)), th = put(G(Q), 1090, 850), wQ = P.lines(Q, [[1330, 520, 110, C.red, "?", "you:show", "yes"], [1330, 520, 130, C.leaf, "0 °C", "yes:degrees"]]), st = stars(18); shape("M-190 -520H190L160 0H-160Z", "#e6f1f7", gl, { stroke: C.ink, "stroke-width": 9 }); shape("M-180 -400H180L156 -8H-156Z", "#9fd0ea", gl); box(-22, -560, 44, 570, C.white, th, 22, { stroke: C.ink, "stroke-width": 7 }); box(-8, -210, 16, 200, C.red, th, 0); dot(0, 10, 34, C.red, th, { stroke: C.ink, "stroke-width": 7 });
+film("Melting and boiling points", (t) => {
+  const s = scenes([[A], [B, "exp-0.2"], [D, "nam-0.2"], [E, "ans-0.2"], [F, "oth-0.2"], [H, "sal-0.2"], [J, "mou-0.2"], [K1, "swe-0.2"], [Q, "you-0.2"]]);
+  if (s === 0) { const v = 1 + 0.8 * go("ask:flame", 0.5); flA.forEach((g, i) => put(g, 780 + i * 120, 930, 0.7 * v * (1 + 0.05 * Math.sin(t * 14 + i)))); bubA.forEach((e, i) => { const u = (t * 0.5 * v + i * 0.618) % 1; set(e, { cx: 660 + ((Math.sin((i + 1) * 12.9) * 43758.5 % 1 + 1) % 1) * 600 + 10 * Math.sin(t * 5 + i), cy: 740 - 380 * u, r: 7 + 12 * u }); }); stA.go(t, 1); wA.go(); }
+  if (s === 1) { const seg = (a, b, e0, e1) => e0 + (e1 - e0) * clamp((t - at(a)) / (at(b) - at(a))); const e = t < at("ris:stops") ? seg("ris:rises", "ris:nought", 0, 42) : t < at("wat:rises") ? seg("ris:stops", "wat:rises", 42, 376) : t < at("boi:stops") ? seg("wat:rises", "wat:hundred", 376, 794) : t < at("boi:steam") ? seg("boi:stops", "boi:steam", 794, 3051) : 3051 + 60 * go("boi:steam", 1), z = clamp((e - 794) / 1500), sc = 1.75 + (0.47 - 1.75) * z * z * (3 - 2 * z), X = (q) => X0 + q * sc; let d = `M${X(0)} ${Y(-20)}`; EN.forEach(([a, b]) => { if (a > 0 && a < e) d += `L${X(a)} ${Y(b)}`; }); d += `L${X(e)} ${Y(tempAt(e))}`; set(cur, { d }); set(hd, { cx: X(e), cy: Y(tempAt(e)) }); tB.show(Math.round(tempAt(e)).toString().replace("-", "−") + " °C", 1, C.red, 580, 180); lb[1].show("melting", go("why:melting", 0.4) * (z > 0.2 ? 1 - clamp((z - 0.2) * 4) : 1), C.leaf, X(209), Y(0) - 75); lb[2].show("water", go("wat:gone", 0.4) * (z > 0.2 ? 1 - clamp((z - 0.2) * 4) : 1), C.blue, X(585) + 170, Y(40)); lb[3].show("boiling", go("boi:longer", 0.4), C.leaf, X(1900), Y(100) + 110); lb[4].show("steam", go("boi:steam", 0.4), C.grey, 1650, Y(130) - 10); wB.go(); }
+  if (s === 2) { const k = go("nam:heating", 0.5), q = go("nam:boil", 1.2); set(bD[0], { width: 204 * k }); set(bD[1], { width: 1102 * q }); bD.forEach((b, i) => op(b, i ? q : k)); wD.go(); }
+  if (s === 3) wE.go(); if (s === 4) wF.go();
+  if (s === 5) { const k = go("sal:salt", 0.9); slH.forEach((e, i) => { const x = 60 + ((i * 0.618) % 1) * 1800, u = clamp(k * 1.6 - (i % 7) * 0.09); put(e, x, 420 + (690 - 420) * u * u, 1, i * 40); op(e, u > 0 ? 1 - go("sal:melts", 2) : 0); }); op(icH, 1 - 0.85 * go("sal:melts", 3)); wH.go(); }
+  if (s === 6) wJ.go();
+  if (s === 7) { hdK.show([1, 1, 1, 1, 1]); drK.forEach((e, i) => { const u = (t * 0.28 + i / 12) % 1; put(e, 520 + ((i * 0.618) % 1) * 200 + 14 * Math.sin(t * 2 + i), 760 - 520 * u * go("swe:evaporates", 0.6), 1.3 * (1 - 0.6 * u)); op(e, go("swe:water", 0.4) * (1 - u * go("swe:evaporates", 0.3))); }); wK.go(); }
+  if (s === 8) { Q.go(); icQ.forEach((e, i) => put(e, 740 + i * 95, 560 + (i % 2) * 40 + 5 * Math.sin(t * 2 + i), 0.95, i * 14 - 12)); Q.append(th); wQ.go(); }
+  st.burst("yes:degrees", 1330, 480, 420);
+});
+}
+</script>
+</body>
+</html>

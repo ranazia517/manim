@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>9.9 The planets go round the sun</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 9; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="146.21" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="144.81" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const PL = [["Mercury", 0.24, "#a89c8e", 16, 130], ["Venus", 0.62, "#e4c07a", 26, 205], ["Earth", 1, "#4f9ac9", 28, 290], ["Mars", 1.88, "#cf5a36", 20, 370], ["Jupiter", 11.9, "#d9a878", 62, 510], ["Saturn", 29.5, "#e6cd8f", 52, 650], ["Uranus", 84, "#9fd5dd", 38, 780], ["Neptune", 165, "#4a6fc0", 37, 895]];
+const ball = (p, i, k = 1) => { const g = G(p), [n, , c, r] = PL[i]; if (i === 5) oval(0, 0, r * 1.9 * k, r * 0.5 * k, "none", g, { stroke: "#cbb27a", "stroke-width": 11 * k }); dot(0, 0, r * k, c, g); if (i === 2) shape(`M${-14 * k} ${-14 * k}q${14 * k} ${-8 * k} ${20 * k} ${4 * k}q${-4 * k} ${14 * k} ${-16 * k} ${10 * k}Z`, C.green, g); if (i === 4) { for (const y of [-26, 0, 24]) ln(`M${-54 * k} ${y * k}H${54 * k}`, "#b97f4e", 7 * k, g); oval(20 * k, 24 * k, 13 * k, 8 * k, C.red, g); } if (i === 5) { ln(`M${-r * 1.75 * k} ${8 * k}Q0 ${40 * k} ${r * 1.75 * k} ${8 * k}`, "#cbb27a", 11 * k, g); } return g; };
+const sys = (list, bg = 60) => { const g = G(); P.night(g, bg); const o = list.map((i) => oval(960, 560, PL[i][4], PL[i][4] * 0.5, "none", g, { stroke: "#6d7aa8", "stroke-width": 4 })); const sn = put(P.sun(g, 48), 960, 560), b = list.map((i) => ball(g, i, i > 3 ? 0.75 : 0.9)), n = list.map((i) => P.word(g, 0, 0, 46, "#ffffff")); g.go = (yr, names = 0, vis = () => 1) => { list.forEach((i, j) => { const a = -(yr / PL[i][1]) * 2 * Math.PI - i * 0.9, x = 960 + PL[i][4] * Math.cos(a), y = 560 + PL[i][4] * 0.5 * Math.sin(a); put(b[j], x, y); op(b[j], vis(i)); op(o[j], vis(i) * 0.9); n[j].show(PL[i][0], names, "#ffffff", x, y - PL[i][3] - 40); }); return g; }; return g; };
+const A = G(); P.night(A, 60); const a1 = put(ball(A, 0, 6), 560, 420), a2 = put(ball(A, 7, 5), 1360, 420), wA = [P.word(A, 560, 700, 96, "#ffffff"), P.word(A, 560, 820, 72, "#ffe9a8"), P.word(A, 1360, 700, 96, "#ffffff"), P.word(A, 1360, 820, 72, "#ffe9a8")];
+const B = G(); P.night(B, 60); const sB = put(P.sun(B, 240), 960, 440), eB = ball(B, 2, 0.12), wB = P.word(B, 960, 960, 92, "#ffe9a8");
+const D = G(); P.night(D, 50); const sD = dot(-520, 540, 640, C.gold, D), xs = [225, 345, 480, 605, 830, 1140, 1420, 1690], bD = PL.map((_, i) => ball(D, i, 1.45)), nD = PL.map((_, i) => P.word(D, xs[i], 0, i < 4 ? 50 : 66, "#ffffff"));
+const E = sys([0, 1, 2, 3, 4, 5, 6, 7]), E1 = sys([2]), wE1 = P.word(E1, 960, 160, 92, "#ffe9a8"), E2 = sys([0, 1, 2, 3, 4]);
+const F = P.paper(), bF = [0, 2, 4, 7].map((i, j) => [put(ball(F, i, 1.7), 330, 200 + j * 220), P.word(F, 640, 200 + j * 220, 92), P.word(F, 1250, 200 + j * 220, 110, C.red)]);
+const H = G(); P.night(H, 60); const sH = put(P.sun(H, 100), 760, 560), oH = dot(760, 560, 380, "none", H, { stroke: "#6d7aa8", "stroke-width": 5 }), fly = ln("", "#ffffff", 7, H, { "stroke-dasharray": "20 18" }), fH = P.force(H, C.red, 16), pH = ball(H, 2, 1.6), wH = P.word(H, 1540, 420, 80, "#ffffff"), wH2 = P.word(H, 1540, 540, 80, "#ffe9a8");
+const I = G(); P.night(I, 60); const jI = put(ball(I, 4, 2.6), 960, 540), mI = [260, 390, 540, 760].map((r) => dot(0, 540, 15, "#f3ecd2", I)), wI = P.word(I, 960, 870, 90, "#ffe9a8");
+const J = P.paper(), jb = G(J); put(jb, 330, 640); dot(0, 0, 110, "#fff", jb, { stroke: C.ink, "stroke-width": 8 }); shape("M0 -40L38 -12L24 32H-24L-38 -12Z", C.ink, jb); ln("M0 -40V-106M38 -12L100 -34M24 32L62 88M-24 32L-62 88M-38 -12L-100 -34", C.ink, 8, jb); const je = dot(1640, 640, 4, C.blue, J), jr = ring(J, C.red), jl = ln("M470 800H1640M470 780V820M1640 780V820", C.ink, 7, J), jw = [P.word(J, 330, 440, 80), P.word(J, 1640, 440, 80), P.word(J, 1055, 890, 100, C.red)];
+const Y = P.ask(), yg = G(Y); dot(960, 520, 320, "#141a33", yg); const yo = [150, 260].map((r) => dot(960, 520, r, "none", yg, { stroke: "#6d7aa8", "stroke-width": 4 })), ys = put(P.sun(yg, 40), 960, 520), yb = [ball(yg, 2, 0.9), ball(yg, 3, 1.1)], yw = P.word(Y, 960, 920, 92, C.leaf), st = stars(18);
+film("The planets go round the sun", (t) => {
+  const s = scenes([[A], [B, "sun-0.2"], [D, "ord-0.2"], [E, "orb-0.2"], [E1, "year-0.2"], [E2, "fast-0.2"], [F, "f1-0.2"], [H, "why-0.2"], [I, "old-0.2"], [J, "far-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { put(a1, 560, 420, Math.max(0.001, pop("bir:mercury"))); put(a2, 1360, 420, Math.max(0.001, pop("bir:neptune"))); wA[0].show("Mercury", pop("bir:mercury"), "#ffffff"); wA[1].show("every 88 days", pop("bir:eighty-eight"), "#ffe9a8"); wA[2].show("Neptune", pop("bir:neptune"), "#ffffff"); wA[3].show("never?", pop("bir:never"), "#ffe9a8"); }
+  if (s === 1) { sB.go(t * 8); put(sB, 960, 440); put(eB, 1560, 480, 1); op(eB, 0); wB.show("over 1,000,000 Earths fit inside", pop("sun:million"), "#ffe9a8"); }
+  if (s === 2) { const R1 = ["ord:mercury", "ord:venus", "ord:earth", "ord:mars", "big:jupiter", "big:saturn", "big:uranus", "big:neptune"]; bD.forEach((b, i) => { const k = pop(R1[i]); put(b, xs[i], 540, Math.max(0.001, k)); nD[i].show(PL[i][0], k, "#ffffff", xs[i], 540 + (i % 2 && i < 4 ? -1 : 1) * (i < 4 ? 130 : 180)); }); }
+  if (s === 3) E.go((t - at("orb")) * 0.32, 0);
+  if (s === 4) { const u = go("year:one", at("year:hundred") - at("year:one") + 0.6); E1.go(u, 0); wE1.show("1 year = 365¼ days", pop("year:sixty-five"), "#ffe9a8"); }
+  if (s === 5) E2.go((t - at("fast")) * 0.3, 0);
+  if (s === 6) { const R1 = ["f1:mercury", "f1:mercury", "f1:jupiter", "f1:neptune"], W = ["88 days", "365 days", "12 years", "165 years"]; bF.forEach(([b, n, w], i) => { const k = pop(at(R1[i]) + (i === 1 ? 1.2 : 0)); put(b, 330, 200 + i * 220, Math.max(0.001, k)); n.show(PL[[0, 2, 4, 7][i]][0], k); w.show(W[i], k, C.red); }); }
+  if (s === 7) { const a = -(t - at("why")) * 0.55 + 0.4, x = 760 + 380 * Math.cos(a), y = 560 + 380 * Math.sin(a); put(pH, x, y); fH.go(x, y, (760 - x) * 0.55, (560 - y) * 0.55, go("why:pulls", 0.5)); const f = go("w1:sideways", 0.5); set(fly, { d: `M${x} ${y}l${Math.sin(a) * 420 * f} ${-Math.cos(a) * 420 * f}` }); wH.show("the sun pulls", pop("why:pulls"), "#ffffff"); wH2.show("they always miss", pop("w1:miss"), "#ffe9a8"); }
+  if (s === 8) { const T4 = [1.77, 3.55, 7.15, 16.7]; mI.forEach((m, i) => { set(m, { cx: 960 + [260, 390, 540, 760][i] * Math.cos((t * 3) / T4[i] + i * 1.7) }); op(m, go(at("old:four") + i * 0.2, 0.3)); }); wI.show("four moons that circle Jupiter", pop("old:circled"), "#ffe9a8"); }
+  if (s === 9) { put(jb, 330, 640, Math.max(0.001, pop("far:football"))); op(je, go("far:pinhead", 0.3)); jr.show(1640, 640, 50, 50, go("far:pinhead", 0.5)); jw[0].show("the sun", pop("far:football")); jw[1].show("the Earth", pop("far:pinhead")); op(jl, go("far:twenty-four", 0.4)); jw[2].show("24 metres", pop("far:twenty-four"), C.red); }
+  if (s === 10) { const y = (t - at("you")) * 0.22; [[150, 1], [260, 1.88]].forEach(([r, T1], i) => { const a = -Math.PI / 2 - (y / T1) * 2 * Math.PI; put(yb[i], 960 + r * Math.cos(a), 520 + r * Math.sin(a)); }); yw.show("almost two of our years", pop("yes:longer"), C.leaf); Y.go(); }
+  st.burst(s === 1 ? "sun:million" : s === 4 ? "year:sixty-five" : "yes:longer", 960, 420, 500);
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>17.31 Maclaurin series</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 17; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="200.41" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="199.01" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6 }, PI = Math.PI, fa = (n) => (n < 2 ? 1 : n * fa(n - 1));
+const cosP = (x, n) => { let s = 0; for (let i = 0; i <= n; i++) s += ((-1) ** i * x ** (2 * i)) / fa(2 * i); return s; }, sinP = (x, n) => { let s = 0; for (let i = 0; i <= n; i++) s += ((-1) ** i * x ** (2 * i + 1)) / fa(2 * i + 1); return s; };
+const fig = (p, ox, oy, zx, zy, x0, x1, y0, y1) => { const g = G(p); ln(`M${ox + x0 * zx} ${oy}H${ox + x1 * zx}M${ox} ${oy - y0 * zy}V${oy - y1 * zy}`, C.ink, 7, g); const cl = P.cut(g, ox + x0 * zx, oy - y1 * zy, (x1 - x0) * zx, (y1 - y0) * zy); g.cv = (c, w = 12, o = {}) => { const l = ln("", c, w, cl, o); l.go = (f, k = 1, a = x0, b = x1) => { let d = ""; for (let i = 0; i <= 240 * k; i++) { const x = a + ((b - a) * i) / 240, y = Math.max(-1500, Math.min(2500, oy - f(x) * zy)); d += `${i ? "L" : "M"}${(ox + x * zx).toFixed(1)} ${y.toFixed(1)}`; } set(l, { d: k > 0.01 ? d : "" }); return l; }; return l; }; return g; };
+const A = P.paper(), ca = put(G(A), 500, 540); box(-230, -390, 460, 780, "#2a2f3d", ca, 40, O); box(-190, -340, 380, 150, "#cfe3cf", ca, 14, O); const ct = P.word(ca, 0, -265, 90, C.ink); [["sin", "7", "8", "9"], ["cos", "4", "5", "6"], ["eˣ", "1", "2", "3"], ["C", "0", "·", "="]].forEach((r, i) => r.forEach((q, j) => { box(-190 + j * 98, -150 + i * 128, 86, 104, j ? "#fffdf6" : "#f0b89f", ca, 16, O); say(-147 + j * 98, -82 + i * 128, q, 50, C.ink, ca); })); const wA = P.lines(A, [[1360, 300, 96, C.ink, "inside:  only + and ×", "ask:add"], [1360, 480, 84, C.red, "so how does it know?", "ask:how"], [1360, 700, 84, C.leaf, "a polynomial,", "ide:polynomial"], [1360, 810, 84, C.leaf, "that looks like the sine", "ide:looks"]]);
+const B = P.paper(), f1 = fig(B, 640, 540, 74, 210, -7.4, 7.4, -2, 2), b0 = f1.cv(C.grey, 10), b1 = f1.cv(C.red, 13), wB = P.lines(B, [[1550, 170, 84, C.ink, "cos x", 0], [1550, 330, 100, C.red, "1", "hei:one"], [1550, 460, 84, C.red, "− x² ÷ 2", "slo:minus"], [1550, 590, 84, C.red, "+ x⁴ ÷ 24", "mor:term"], [1550, 720, 84, C.red, "− x⁶ ÷ 720", "mor:term+0.9"], [1550, 850, 84, C.red, "+ …", "mor:term+1.8"]]);
+const D = P.paper(), wD = P.lines(D, [[960, 200, 84, C.ink, "f(x) = f(0) + f′(0) x + f″(0) x² ÷ 2! + …", "for:f"], [960, 340, 76, C.red, "the Maclaurin series", "for:maclaurin"], [330, 600, 120, C.ink, "x³", "fac:x"], [750, 600, 120, C.blue, "3x²", "fac:three"], [1170, 600, 120, C.blue, "6x", "fac:two"], [1570, 600, 120, C.red, "6", "fac:one"], [960, 850, 90, C.leaf, "3! = 3 × 2 × 1,  so ÷ 3!", "fac:divide"]]), ar = [0, 1, 2].map(() => P.force(D, C.gold, 14));
+const E = P.paper(), f2 = fig(E, 420, 880, 190, 80, -1.6, 4, -0.8, 9.3), e0 = f2.cv(C.grey, 10), e1 = f2.cv(C.red, 13), wE = P.lines(E, [[1530, 170, 62, C.ink, "1 + x + x² ÷ 2 + x³ ÷ 6 + …", "exx:one"], [1530, 330, 96, C.ink, "x = 1:", "eee"], [1540, 460, 76, C.ink, "1 + 1 + ½ + ⅙ + …", "eee:one#2"], [1530, 640, 130, C.red, "2.71…", "eee:point"], [1530, 800, 110, C.leaf, "= e", "eee:hello"]]);
+const F = P.paper(), f3 = fig(F, 640, 540, 74, 210, -7.4, 7.4, -2, 2), s0 = f3.cv(C.grey, 10), s1 = f3.cv(C.blue, 13), wF = P.lines(F, [[1550, 170, 84, C.ink, "sin x", 0], [1550, 330, 84, C.blue, "x", "sin:x"], [1550, 450, 84, C.blue, "− x³ ÷ 6", "sin:minus"], [1550, 570, 84, C.blue, "+ x⁵ ÷ 120", "sin:plus"], [1550, 690, 84, C.blue, "− …", "sin:look"], [1550, 870, 72, C.leaf, "small x: sin x ≈ x", "sma:almost"]]);
+const H = P.paper(), f4 = fig(H, 380, 600, 340, 200, -0.95, 2.4, -2, 2.2), h0 = f4.cv(C.grey, 10), h1 = f4.cv(C.red, 12), hl = ln("M720 180V1000", C.gold, 7, H, { "stroke-dasharray": "14 12" }), wE2 = P.lines(H, [[960, 330, 84, C.ink, "1 + ix − x² ÷ 2 − i x³ ÷ 6 + …", "eul:series", "con"], [960, 530, 84, C.red, "no i:  1 − x² ÷ 2 + …  = cos x", "eul:without", "con"], [960, 700, 84, C.blue, "with i:  x − x³ ÷ 6 + …  = sin x", "eul:with", "con"], [1540, 230, 90, C.ink, "ln (1 + x)", "con:one"], [1540, 380, 76, C.leaf, "fine up to x = 1", "con:up"], [1540, 510, 76, C.red, "beyond: it explodes", "con:explodes"]]);
+const M = P.paper(), wM = P.lines(M, [[960, 220, 84, C.ink, "Einstein, for slow things:", "use:slow"], [960, 420, 140, C.red, "E ≈ m c² + ½ m v²", "use:c"], [960, 600, 84, C.leaf, "Newton again!", "use:newton"], [960, 860, 90, C.red, "x in radians, never degrees", "trap:radians"]]);
+const Y = P.ask(), wY = P.lines(Y, [[960, 370, 120, C.ink, "cos 0.2", "you:cosine"], [960, 580, 110, C.red, "1 − 0.04 ÷ 2 = 1 − 0.02", "yes:one"], [960, 810, 160, C.leaf, "0.98", "yes:eight"]]), st = stars(18);
+film("Maclaurin series", (t) => {
+  const s = scenes([[A], [B, "hei-0.2"], [D, "for-0.2"], [E, "exx-0.2"], [F, "sin-0.2"], [H, "eul-0.2"], [M, "use-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { ct.show(t > at("ask:answer") - 0.3 ? "0.4794" : t > at("ask:sine") ? "sin 0.5" : "0", 1, C.ink, 0, -265); wA.go(); }
+  if (s === 1) { b0.go(Math.cos); const n = t > at("mor") - 0.1 ? 1 + Math.min(6, Math.max(0, (t - at("mor:term")) / 0.9)) : go("slo:minus", 0.8), a = Math.floor(n), m = n - a; b1.go((x) => cosP(x, a) + (m ? m * m * (3 - 2 * m) * (cosP(x, a + 1) - cosP(x, a)) : 0), go("hei:flat", 0.6)); wB.go(); }
+  if (s === 2) { ["fac:three", "fac:two", "fac:one"].forEach((c, i) => ar[i].go([420, 870, 1270][i], 590, [200, 190, 200][i], 0, go(c, 0.4))); wD.go(); }
+  if (s === 3) { e0.go(Math.exp); const n = Math.max(0, Math.min(6, (t - at("exx:one")) / 1)), a = Math.floor(n), m = n - a, S = (x, k) => { let q = 0; for (let i = 0; i <= k; i++) q += x ** i / fa(i); return q; }; e1.go((x) => S(x, a) + m * (S(x, a + 1) - S(x, a)), t > at("exx:one") ? 1 : 0); wE.go(); }
+  if (s === 4) { s0.go(Math.sin); const q = t > at("sma") - 0.2, n = q ? 0 : go("sin:minus", 0.8) + go("sin:plus", 0.8) + 5 * go("sin:look", 3), a = Math.floor(n), m = n - a; s1.go((x) => sinP(x, a) + m * (sinP(x, a + 1) - sinP(x, a)), go("sin:x", 0.5)); wF.go(); }
+  if (s === 5) { const c = t > at("con") - 0.2; op(f4, c ? 1 : 0); op(hl, go("con:up", 0.4)); h0.go((x) => Math.log(1 + x)); const n = Math.max(0, Math.min(14, (t - at("con:up")) / 0.35)), a = 1 + Math.floor(n), m = n % 1, S = (x, k) => { let q = 0; for (let i = 1; i <= k; i++) q -= (-x) ** i / i; return q; }; h1.go((x) => S(x, a) + m * (S(x, a + 1) - S(x, a)), go("con:works", 0.5)); wE2.go(); }
+  if (s === 6) wM.go();
+  if (s === 7) { Y.go(); wY.go(); }
+  st.burst(s === 3 ? "eee:hello" : "yes:eight", s === 3 ? 1530 : 960, 780, 330);
+});
+}
+</script>
+</body>
+</html>

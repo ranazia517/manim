@@ -116,5 +116,5 @@
     window.__timelines = window.__timelines || {};
     window.__timelines.main = tl;
   };
-  window.L = { $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R: Math.PI / 180 };
+  window.L = { hold: (t) => { now = t; }, $, at, go, line, show, track, set, add, fix, arrow, plane, numline, lesson, clamp, R: Math.PI / 180 };
 })();

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>3.13 Three, four, five</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="68.4" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="67.00" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, film } = K;
+{ // the lesson
+const R = room(undefined, "#fde3d3", "#8fb8dc"); op(R.window, 0); const flags = G(); ln("M-20 60Q480 190 960 90T1940 60", C.dark, 6, flags); for (let i = 0; i < 16; i++) { const x = 60 + i * 120, y = x < 960 ? 72 + 78 * Math.sin((x / 960) * 3.14) + 0.02 * x : 92 - 46 * Math.sin(((x - 960) / 960) * 3.14); shape("M-38 0H38L0 70Z", [C.red, C.gold, C.blue, C.green][i % 4], put(G(flags), x, y)); }
+const sami = kid("sami"), noor = kid("noor"), T = G(); box(500, 890, 920, 40, C.wood, T, 14); box(560, 930, 44, 200, C.dark, T, 0); box(1316, 930, 44, 200, C.dark, T, 0); const plate = put(P.plate(T, 780), 960, 878);
+const X = [0, 1, 2, 3, 4].map((i) => 750 + 105 * i), CY = 610, cand = X.map((x, i) => { const g = G(T); box(-13, -120, 26, 124, [C.red, C.blue, C.green, C.gold, C.pink][i], g, 6); ln("M-12 -30L12 -50M-12 -66L12 -86", C.white, 6, g); ln("M0 -120V-132", C.ink, 4, g); g.f = G(g); shape("M0 -34Q22 -6 0 8Q-22 -6 0 -34Z", "#ff9d2e", g.f); shape("M0 -18Q10 -2 0 6Q-10 -2 0 -18Z", "#ffe27a", g.f); g.s = [0, 1, 2].map(() => dot(0, 0, 10, "#cfcfd6", g)); return g; });
+box(640, CY, 640, 262, "#f7c6c0", T, 26); shape(`M640 ${CY + 26}Q640 ${CY} 666 ${CY}H1254Q1280 ${CY} 1280 ${CY + 26}V${CY + 70}Q1240 ${CY + 120} 1200 ${CY + 70}Q1160 ${CY + 130} 1120 ${CY + 70}Q1080 ${CY + 110} 1040 ${CY + 70}Q1000 ${CY + 140} 960 ${CY + 70}Q920 ${CY + 110} 880 ${CY + 70}Q840 ${CY + 130} 800 ${CY + 70}Q760 ${CY + 115} 720 ${CY + 70}Q680 ${CY + 125} 640 ${CY + 70}Z`, C.cream, T); for (let i = 0; i < 8; i++) dot(690 + i * 77, CY + 190, 15, [C.red, C.gold, C.blue, C.green][i % 4], T);
+const nums = X.map((x) => badge(x, 0, 50)), pp = pip(), hand = palm("art", "#b97f55", C.blue), st = stars(20);
+film("Three, four, five", (t) => {
+  R.go(); const hi = t > at("you") - 0.3, W = ["one", "two", "three", "five"]; const inPip = t > at("pip") - 0.2 && t < at("again") - 0.2, ag = t >= at("again") - 0.2, blown = at("blow.end");
+  cand.forEach((c, i) => { const k = pop("c" + (i + 1), 0.45); op(c, k > 0 ? 1 : 0); put(c, X[i], CY + 4 - 130 * (1 - k)); const outT = blown + 0.45 + 0.22 * i, lit = t > at("c" + (i + 1)) + 0.35 && t < outT, w = t > blown - 0.1 ? 1 : 0; op(c.f, lit ? 1 : 0); put(c.f, 0, -138, 1 + 0.08 * Math.sin(t * 13 + i), 5 * Math.sin(t * 9 + i * 2) + w * 28); c.s.forEach((s, j) => { const q = (t - outT - j * 0.25) / 1.2; op(s, q > 0 && q < 1 ? 0.8 * (1 - q) : 0); set(s, { cx: 10 * Math.sin(q * 6 + j), cy: -140 - 120 * q, r: 7 + 10 * q }); });
+    let n = i + 1, v; if (inPip) { v = i < 4 && t < at("oops:after") ? pop("pip:" + W[i], 0.35) : 0; if (i === 3 && t < at("oops:after")) n = 5; if (t >= at("oops:after")) { v = i < 3 ? 1 : i === 3 ? pop("oops:four", 0.4) : pop("oops:five", 0.4); } } else if (ag) v = pop("d" + n, 0.35) * (1 - go("blow-0.2", 0.3)); else v = pop("c" + n, 0.35) * (1 - go("pip-0.4", 0.2));
+    nums[i].show(n, v, inPip && i === 3 && n === 5 ? C.blue : C.red); put(nums[i], X[i] + (inPip && n === 5 && i === 3 ? shake("oops", 22, 1, 4) : 0), CY - 235, Math.max(0.001, v)); });
+  const F = [0, 1, 2, 3, 4].map((i) => (ag ? pop("d" + (i + 1), 0.3) : t > at("pip") - 0.4 ? 0 : pop("c" + (i + 1), 0.3))), hs = go("cand:hold-0.1", 0.5) * (1 - show("pip-0.4", "again", 0.4)) * (1 - show("blow-0.2", "you-0.3", 0.4)); op(hand, hs > 0.02 ? 1 : 0); const slap = hi ? show("you", "you+0.7", 0.2) : 0; put(hand, hi ? 960 : 1640, (hi ? 500 : 520) + 300 * (1 - hs), hi ? 1.7 + 0.25 * slap : 1.25); hand.show(hi ? [1, 1, 1, 1, 1] : F.map(clamp)); if (hi) hand.parentNode.appendChild(hand);
+  const puff = t > blown && t < blown + 1.4; sami.pose({ x: 420, y: 1000, s: 1.75, look: [0.8, -0.1], lean: puff ? 10 : 0, rh: t > at("bye") ? wave(1) : during("dark", 0, 0.8) ? [60, -262] : undefined, lh: during("dark", 0, 0.8) ? [-60, -262] : undefined, mood: puff ? "oh" : during("cake") || during("hand", 0, 0.6) || during("dark", 0, 0.8) || hi ? "open" : "smile", up: hop("hand", 50) + hop("dark", 60) }); noor.pose({ x: 170, y: 985, s: 1.5, look: [0.8, 0], lean: puff ? 8 : 0, mood: puff ? "oh" : during("dark", 0, 0.8) || hi ? "open" : "smile", up: hop("hand+0.1", 40) + hop("dark+0.1", 50) });
+  const pv = inPip || t > at("blow") - 0.3; op(pp, pv ? 1 : 0); pp.pose({ x: 1640, y: 1000, s: 2, look: [-0.8, -0.2], talk: during("pip"), up: hop("pip", 60) + hop("dark", 90), tilt: during("oops", 0, 0.5) ? 8 : 0, flap: during("dark", 0, 0.4) });
+  st.burst(hi ? "you" : t > at("dark") ? "dark:hooray" : "hand", hi ? 960 : 960, hi ? 420 : 480, 640);
+});
+}
+</script>
+</body>
+</html>

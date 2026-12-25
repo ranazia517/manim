@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>12.29 Prisms and cylinders</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 12; window.SUBJECT = "Math";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="146.0" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="144.60" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+// A flat shape swept along (dx, dy): go(k) draws it from flat to full length. Points are clockwise on the screen.
+const sweep = (p, pts, dx, dy, c, c2) => { const g = G(p), q = pts.map(() => shape("", c2, g, { stroke: C.ink, "stroke-width": 7, "stroke-linejoin": "round" })), b = shape("", c2, g, { stroke: C.ink, "stroke-width": 7, "stroke-linejoin": "round" }), f = shape("", c, g, { stroke: C.ink, "stroke-width": 10, "stroke-linejoin": "round" }), P0 = (a, k) => a.map((v) => `${v[0] + dx * k} ${v[1] + dy * k}`).join("L"); g.append(b, ...q, f); g.go = (k = 1) => { set(b, { d: "M" + P0(pts, k) + "Z" }); const n = pts.length, ord = pts.map((_, i) => i).sort((i, j) => (i, 0)); pts.forEach((v, i) => { const w = pts[(i + 1) % n], out = (w[1] - v[1]) * dx - (w[0] - v[0]) * dy; set(q[i], { d: out > 0 ? `M${v[0]} ${v[1]}L${w[0]} ${w[1]}L${w[0] + dx * k} ${w[1] + dy * k}L${v[0] + dx * k} ${v[1] + dy * k}Z` : "" }); }); set(f, { d: "M" + P0(pts, 0) + "Z" }); return g; }; return g; };
+const cyl = (p, r, ry, c, c2) => { const g = G(p), b = shape("", c, g, { stroke: C.ink, "stroke-width": 9 }), t = oval(0, 0, r, ry, c2, g, { stroke: C.ink, "stroke-width": 9 }); g.go = (h) => { set(b, { d: `M${-r} 0V${-h}H${r}V0A${r} ${ry} 0 0 1 ${-r} 0Z` }); set(t, { cy: -h }); return g; }; return g; };
+const hexa = Array.from({ length: 6 }, (_, i) => [150 * Math.cos(i * Math.PI / 3), 150 * Math.sin(i * Math.PI / 3)]);
+const A = P.paper(), tA = put(sweep(A, [[0, -330], [230, 0], [-230, 0]], 330, -110, C.red, "#e98a75"), 420, 740), cA = put(cyl(A, 140, 36, C.leaf, "#cfe3bd"), 1430, 740), wA = P.lines(A, [[540, 900, 110, C.ink, "how much air?", "ask:air"], [1430, 900, 110, C.ink, "how much juice?", "ask:juice"]]);
+const B = P.paper(), kB = put(P.cubes(B, 4, 3, 5, 110, C.blue), 330, 880), wB = P.lines(B, [[1450, 330, 92, C.ink, "one layer: 4 × 3 = 12", "box:twelve"], [1420, 500, 110, C.ink, "5 layers", "box:five"], [1420, 720, 170, C.leaf, "60 cubes", "box:sixty"]]);
+const D = P.paper(), bD = put(G(D), 620, 880), wD = P.lines(D, [[1430, 420, 130, C.ink, "area × height", "swe:height"]]); const bxD = shape("", "#9cc1e6", bD, { stroke: C.ink, "stroke-width": 9, "stroke-linejoin": "round" }), tpD = shape("", C.blue, bD, { stroke: C.ink, "stroke-width": 9, "stroke-linejoin": "round" });
+const E = P.paper(), eS = [put(sweep(E, [[0, -230], [170, 0], [-170, 0]], 420, -150, C.red, "#e98a75"), 300, 620), put(sweep(E, hexa, 420, -150, C.gold, "#f3d98f"), 1150, 520)], wE = P.lines(E, [[520, 780, 110, C.ink, "a tent", "any:tent"], [1360, 780, 110, C.ink, "a pencil", "any:pencil"], [960, 960, 110, C.red, "prism: the same shape at every cut", "any:prism"]]), cut = shape("", "none", E, { stroke: C.blue, "stroke-width": 16, "stroke-linejoin": "round" });
+const F = P.paper(), fS = put(sweep(F, [[0, -300], [200, 0], [-200, 0]], 460, -170, C.red, "#e98a75"), 360, 800), wF = P.lines(F, [[1340, 200, 88, C.red, "volume = area of end × length", "rul:volume"], [360, 910, 90, C.ink, "2 m", "ten:two"], [270, 580, 0.1, C.ink, "", 0], [760, 780, 90, C.ink, "3 m", "ten:length"], [1400, 420, 110, C.ink, "2 × 1.5 ÷ 2 = 1.5 m²", "ten:square"], [1400, 590, 110, C.ink, "1.5 × 3", "ten:times"], [1400, 790, 150, C.leaf, "= 4.5 m³", "ten:cubic"], [100, 680, 74, C.ink, "1.5 m", "ten:high"]]); ln("", C.ink, 5, F);
+const H = P.paper(), cH = put(cyl(H, 230, 62, "#9cc1e6", C.blue), 560, 860), wH = P.lines(H, [[1380, 480, 190, C.red, "V = π r² h", "cyl:squared"]]);
+const J = P.paper(), cJ = put(cyl(J, 150, 40, C.leaf, "#cfe3bd"), 420, 880), wJ = P.lines(J, [[420, 995, 80, C.ink, "r = 3 cm", "can:three"], [700, 580, 80, C.ink, "12 cm", "can:twelve"], [1360, 260, 120, C.ink, "3² × 12 = 108", "can:eight"], [1360, 430, 120, C.ink, "108 × π", "can:pi"], [1360, 620, 150, C.leaf, "≈ 340 cm³", "can:forty"], [1360, 810, 96, C.blue, "1 cm³ = 1 ml", "lit:millilitre"], [1360, 950, 96, C.blue, "1,000 cm³ = 1 litre", "lit:thousand"]]);
+const K1 = P.paper(), kc = [put(cyl(K1, 120, 32, "#9cc1e6", C.blue), 380, 800), put(cyl(K1, 120, 32, "#9cc1e6", C.blue), 860, 800), put(cyl(K1, 240, 64, "#e98a75", C.red), 1460, 800)], wK = P.lines(K1, [[720, 960, 88, C.ink, "twice as high: × 2", "dou:gives"], [1480, 960, 88, C.red, "twice as wide: × 4", "dou:four"]]);
+const L = P.paper(), glL = put(G(L), 620, 880), wtL = shape("", "#8cc6ea", glL), cnL = put(G(L), 1360, 560), cwL = shape("", "#8cc6ea", cnL), wL = P.lines(L, [[1360, 890, 110, C.ink, "cone = 1/3", "con:third"], [1360, 1010, 96, C.ink, "of the cylinder", "con:cylinder"]]), nL = P.word(L, 620, 260, 130, C.red); shape("M-200 -480V0A200 50 0 0 0 200 0V-480", "none", glL, { stroke: C.ink, "stroke-width": 11 }); oval(0, -480, 200, 50, "none", glL, { stroke: C.ink, "stroke-width": 9 }); shape("M-200 -240L0 240L200 -240", "none", cnL, { stroke: C.ink, "stroke-width": 11, "stroke-linejoin": "round" }); oval(0, -240, 200, 50, "none", cnL, { stroke: C.ink, "stroke-width": 9 });
+const Y = P.ask(), yS = put(sweep(Y, hexa.map(([a, b]) => [a * 0.75, b * 0.75]), 430, 0, C.gold, "#f3d98f"), 760, 460), wY = P.lines(Y, [[760, 480, 62, C.ink, "20 cm²", "you:twenty"], [1010, 660, 90, C.ink, "9 cm", "you:nine"], [960, 850, 140, C.leaf, "20 × 9 = 180 cm³", "yes:hundred"]]), st = stars(18);
+film("Prisms and cylinders", (t) => {
+  const s = scenes([[A], [B, "box-0.2"], [D, "swe-0.2"], [E, "any-0.2"], [F, "rul-0.2"], [H, "cyl-0.2"], [J, "can-0.2"], [K1, "dou-0.2"], [L, "con-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { tA.go(1); cA.go(420); op(cA, go("ask:can", 0.4)); wA.go(); }
+  if (s === 1) { const k = go("box:twelve", 0.8) + 4 * go("box:five", 1.4); kB.go((i, j, q) => { const f = go("box:floor", 0.8) * (q === 0 ? 1 : 0), u = q === 0 ? f : clamp(k - q); return [0, -160 * (1 - u), undefined, u]; }); wB.go(); }
+  if (s === 2) { const h = 540 * go("swe:sweep", 1.8), Z = (y) => `-360 ${y}L200 ${y}L400 ${y - 150}L-160 ${y - 150}Z`; set(bxD, { d: `M-360 0H200L400 -150V${-150 - h}H-160L-360 ${-h}Z` }); set(tpD, { d: "M" + Z(-h) }); wD.go(); }
+  if (s === 3) { eS[0].go(go("any:sweeps", 1.4)); eS[1].go(go("any:hexagon", 1.4)); op(eS[1], go("any:hexagon", 0.3)); const k = go("any:cut", 0.3), u = (Math.sin(t * 1.4) + 1) / 2, X = 1150 + 420 * u, Y1 = 520 - 150 * u, X0 = 300 + 420 * u, Y0 = 620 - 150 * u; set(cut, { d: "M" + hexa.map(([a, b]) => `${X + a} ${Y1 + b}`).join("L") + `ZM${X0} ${Y0 - 230}L${X0 + 170} ${Y0}H${X0 - 170}Z` }); op(cut, k); wE.go(); }
+  if (s === 4) { fS.go(1); wF.go(); }
+  if (s === 5) { cH.go(560 * go("cyl:sweeps", 1.8)); wH.go(); }
+  if (s === 6) { cJ.go(620); wJ.go(); }
+  if (s === 7) { kc[0].go(260); kc[1].go(260 + 260 * go("dou:gives-0.8", 0.8)); kc[2].go(260); op(kc[2], go("dou:wide#2", 0.4)); wK.go(); }
+  if (s === 8) { const T0 = Math.max(0, t - at("con:cones")), n = Math.min(3, T0 / 1.1), i = Math.min(3, Math.floor(n)), f = i < 3 ? n - i : 0, lv = clamp((f - 0.35) / 0.65), H0 = 460 * (i + lv) / 3; set(wtL, { d: H0 > 1 ? `M-194 ${-H0}V0A194 48 0 0 0 194 0V${-H0}A194 48 0 0 1 -194 ${-H0}Z` : "" }); const q = i >= 3 ? 0 : Math.cbrt(1 - lv), y = 240 - 470 * q; set(cwL, { d: q > 0.02 ? `M${-196 * q} ${y}L0 236L${196 * q} ${y}A${196 * q} ${48 * q} 0 0 1 ${-196 * q} ${y}Z` : "" }); nL.show(Math.max(1, Math.min(3, i + 1)), go("con:cones", 0.3), C.red); wL.go(); }
+  if (s === 9) { Y.go(); yS.go(1); wY.go(); }
+  st.burst(s === 8 ? "con:top" : "yes:hundred", s === 8 ? 620 : 960, s === 8 ? 400 : 800, 420);
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>17.18 Electric potential</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 17; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="195.3" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="193.90" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6 }, PI = Math.PI;
+const A = P.paper(), HX = (x) => 660 + x * 105, HY = (v) => 560 - v * 150; ln("M120 560H1200", C.grey, 5, A, { "stroke-dasharray": "16 12" }); const V1 = (x) => 2.6 / Math.max(0.85, Math.abs(x)), hl = P.fn(A, C.red, 12), vl = P.fn(A, C.blue, 12), b1 = dot(0, 0, 32, C.red, A, O), b2 = dot(0, 0, 32, C.red, A, O), wA = P.lines(A, [[660, 340, 100, C.ink, "1.5 V", "ask:one", "hil"], [660, 470, 100, C.red, "100 000 V", "ask:hundred", "hil"], [1500, 200, 84, C.ink, "a volt: a height", "hei:height"], [1500, 310, 84, C.ink, "1 V = 1 J per C", "hei:joule"], [1500, 500, 110, C.red, "V = k Q ÷ r", "hil:over"], [1500, 640, 80, C.red, "+ is a mountain", "hil:mountain"], [1500, 800, 80, C.blue, "− is a hole", "val:hole"]]);
+const B = P.paper(), cont = G(B), N = [0.35, 0.6, 1, 1.7, 3]; const F = (x, y) => 1 / Math.max(0.12, Math.hypot(x + 1, y)) - 1 / Math.max(0.12, Math.hypot(x - 1, y));
+const cp = N.map((v) => { const o = []; for (let i = 0; i <= 90; i++) { const a = (i * 2 * PI) / 90; let lo = 0.05, hi = 9; for (let j = 0; j < 40; j++) { const m = (lo + hi) / 2, x = -1 + m * Math.cos(a); if (x < 0 && F(x, m * Math.sin(a)) > v) lo = m; else hi = m; } o.push([-1 + lo * Math.cos(a), lo * Math.sin(a)]); } return o; });
+const gx = (x) => 590 + x * 215, gy = (y) => 540 + y * 215; cp.forEach((o, i) => { for (const s of [1, -1]) ln("M" + o.map(([x, y]) => `${gx(s * x).toFixed(1)} ${Math.max(110, Math.min(970, gy(y))).toFixed(1)}`).join("L") + "Z", s > 0 ? C.red : C.blue, 6, cont); }); ln("M590 110V970", C.grey, 6, cont);
+const q = (p, x, y, s, r = 40) => { const g = put(G(p), x, y); dot(0, 0, r, s > 0 ? C.red : C.blue, g, O); ln(s > 0 ? `M${-r * 0.5} 0H${r * 0.5}M0 ${-r * 0.5}V${r * 0.5}` : `M${-r * 0.5} 0H${r * 0.5}`, "#fffdf6", 9, g); return g; };
+q(B, gx(-1), gy(0), 1); q(B, gx(1), gy(0), -1); const fl = [-1.2, -0.6, 0.6, 1.2].map((a) => { let x = -1 + 0.17 * Math.cos(a), y = 0.17 * Math.sin(a); const o = [[x, y]]; for (let i = 0; i < 900; i++) { const r1 = Math.hypot(x + 1, y), r2 = Math.hypot(x - 1, y); if (r2 < 0.16) break; const u = (x + 1) / r1 ** 3 - (x - 1) / r2 ** 3, w = y / r1 ** 3 - y / r2 ** 3, m = Math.hypot(u, w); x += (0.012 * u) / m; y += (0.012 * w) / m; o.push([x, y]); } const e = ln("", C.leaf, 8, B); return (k) => { set(e, { d: "M" + o.slice(0, Math.max(1, Math.floor(o.length * k))).map(([x, y]) => `${gx(x).toFixed(1)} ${gy(y).toFixed(1)}`).join("L") }); op(e, k > 0.01 ? 1 : 0); }; });
+const wB = P.lines(B, [[1530, 200, 84, C.ink, "a map of heights", "map:height"], [1530, 370, 84, C.ink, "close: steep, strong", "ste:steep"], [1530, 540, 100, C.red, "E = −slope of V", "ste:minus"], [1530, 740, 84, C.leaf, "field lines: at 90°", "rig:right"], [1530, 860, 76, C.ink, "along a line: free", "rig:costs"]]);
+const D = P.paper(); box(180, 230, 40, 600, C.red, D, 6, O); box(1060, 230, 40, 600, C.blue, D, 6, O); const rm = ln("M220 260L1060 800", C.gold, 12, D), rb = dot(0, 0, 30, C.red, D, O); ln("M220 860H1060", C.ink, 6, D); [0, 1, 2, 3].forEach((i) => { ln(`M${220 + i * 280} 845v30`, C.ink, 6, D); say(220 + i * 280, 940, i + " cm", 60, C.ink, D); say(220 + i * 280 + (i ? (i === 3 ? 100 : 60) : -110), 240 + i * 180, 12 - 4 * i + " V", 64, C.red, D); }); const wD = P.lines(D, [[1520, 280, 84, C.ink, "an even ramp", "pla:ramp"], [1520, 430, 100, C.red, "4 V per cm", "pla:four"]]);
+const E = P.paper({ grid: false, bg: C.sky }); box(0, 900, 1920, 180, "#8fc27a", E); ln("M0 420Q960 520 1920 420", C.ink, 12, E); const bd = G(E); oval(0, -60, 62, 44, C.red, bd, O); dot(56, -100, 32, C.red, bd, O); shape("M84 -104L118 -94L84 -84Z", C.gold, bd); dot(64, -106, 6, C.ink, bd); ln("M-16 -18V2M16 -18V2", C.ink, 8, bd); shape("M-56 -64L-120 -84L-100 -40Z", C.red, bd, O); const wE = P.lines(E, [[1300, 200, 90, C.ink, "both feet: the same height", "bal:same"], [1300, 640, 90, C.red, "you, from the ground: never!", "bal:never"]]);
+const H = P.paper(), wH = P.lines(H, [[960, 170, 90, C.ink, "1 electron through 1000 V:", "ene:thousand"], [960, 300, 100, C.red, "1000 eV,   19 000 km/s", "ene:nineteen"], [960, 450, 84, C.blue, "potentials: just add numbers", "add:numbers"], [960, 850, 84, C.leaf, "gravity: only holes", "gra:holes"], [960, 980, 80, C.red, "field 0, potential not 0: a pass", "trap:pass"]]), eg = ln("", C.red, 10, H);
+const Y = P.ask(), wY = P.lines(Y, [[960, 370, 110, C.ink, "300 V,   6 cm", "you:three"], [960, 580, 110, C.red, "300 ÷ 0.06", "yes:three"], [960, 810, 140, C.leaf, "5000 V per m", "yes:five"]]), st = stars(18);
+film("Electric potential", (t) => {
+  const s = scenes([[A], [B, "lan-0.2"], [D, "pla-0.2"], [E, "bal-0.2"], [H, "ene-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const k = go("hil", 1), v = go("val", 0.8), sw = t > at("val") - 0.2; hl.go((x) => HY(V1((x - 660) / 105)), 120, 1200, k); vl.go((x) => HY(-V1((x - 660) / 105)), 120, 1200, v); op(hl, sw ? 0.25 : 1); const u = 4.6 - 3.1 * go("hil:push", 3); set(b1, { cx: HX(u), cy: HY(V1(u)) - 36 }); op(b1, sw ? 0 : go("hil:another", 0.3)); const w = 4.8 - 4 * Math.min(1, ((t - at("val")) / 3) ** 2); set(b2, { cx: HX(w), cy: HY(-V1(w)) - 36 }); op(b2, sw ? 1 : 0); wA.go(); }
+  if (s === 1) { op(cont, 0.35 + 0.65 * go("map", 0.6)); fl.forEach((f) => f(go("rig", 1.5))); wB.go(); }
+  if (s === 2) { const u = ((t - at("pla") + 0.2) % 3.2) / 2.6, v = Math.min(1, u * u); set(rb, { cx: 240 + 790 * v, cy: 240 + 790 * v * 0.643 }); wD.go(); }
+  if (s === 3) { put(bd, 500, 478 + 4 * Math.sin(t * 3), 1.2); wE.go(); }
+  if (s === 4) { let d = "M260 660"; for (let i = 0; i < 9; i++) { const x = 260 + i * 156; d += `h40q14 -30 28 0h16l10 16l14 -130l16 160l10 -46h10q16 -44 32 0h0`; } set(eg, { d, "stroke-dasharray": "3400", "stroke-dashoffset": 3400 * (1 - go("hea", 4)) }); op(eg, go("hea", 0.2)); wH.go(); }
+  if (s === 5) { Y.go(); wY.go(); }
+  st.burst(s === 2 ? "pla:four" : "yes:five", s === 2 ? 1520 : 960, s === 2 ? 410 : 800, 330);
+});
+}
+</script>
+</body>
+</html>

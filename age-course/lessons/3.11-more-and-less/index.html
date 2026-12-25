@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>3.11 More and less</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="77.65" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="76.25" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, film } = K;
+{ // the lesson
+const R = room(); op(R.window, 0); const A = G(), YA = 400, YB = 800, N = [5, 5]; const plates = [YA, YB].map((y) => put(P.plate(A, 1180), 1130, y + 58)), links = Array.from({ length: 5 }, () => ln("", C.blue, 12, A, { "stroke-dasharray": "2 24" })), rows = N.map((n) => Array.from({ length: n }, () => P.berry(A, 46))), glow = [3, 4].map(() => ring(A, C.blue));
+const noor = kid("noor", A), sami = kid("sami", A), pp = pip(A);
+const J = G(), glass = [620, 1300].map((x, i) => { const g = put(G(J), x, 860), h = i ? 120 : 400; shape(`M-${118 + h * 0.06} ${-h}H${118 + h * 0.06}L112 -10H-112Z`, "#f39a2d", g); g.top = oval(0, -h, 118 + h * 0.06, 20, "#f7b45f", g); ln("M-150 -480L-118 0H118L150 -480", C.white, 16, g); return g; }), jr = ring(J);
+const Q = G(), pl = [560, 1360].map((x, i) => { const g = put(G(Q), x, 520); oval(0, 0, 330, 230, C.white, g, { stroke: C.blue, "stroke-width": 12 }); oval(0, 0, 250, 165, "none", g, { stroke: "#cfd8e2", "stroke-width": 6 }); const at_ = i ? [[-130, -70], [0, -90], [130, -70], [-130, 50], [0, 70], [130, 50]] : [[-70, 0], [70, -40], [60, 70]]; g.b = at_.map(([bx, by]) => put(P.biscuit(g), bx, by, 1.45)); return g; }), qr = ring(Q);
+const U = G(), btn = [0, 1, 2, 3, 4].map((i) => { const g = put(G(U), 640 + i * 200, 330); dot(0, 0, 58, [C.red, C.blue, C.green, C.gold, C.pink][i], g); dot(0, 0, 42, "none", g, { stroke: C.white, "stroke-width": 5, opacity: 0.7 }); for (const [x, y] of [[-12, -12], [12, -12], [-12, 12], [12, 12]]) dot(x, y, 6, C.cream, g); return g; }), sp = [0, 1, 2].map((i) => put(P.spoon(U), 640 + i * 200, 610, 1.15)), n2 = kid("noor", U), p2 = pip(U), st = stars();
+const heap = [[-60, 0], [0, 4], [60, 0], [-30, -66], [32, -66]];
+film("More and less", (t) => {
+  R.go(); const j = t >= at("juice") - 0.4 && t < at("pip") - 0.4, q = t >= at("quiz") - 0.4 && t < at("you") - 0.4, u = t >= at("you") - 0.4, two = t >= at("pip") - 0.4 && !q && !u; op(A, j || q || u ? 0 : 1); op(J, j ? 1 : 0); op(Q, q ? 1 : 0); op(U, u ? 1 : 0);
+  if (!j && !q && !u) {
+    const X = (i) => 660 + 180 * i, lined = two ? 1 : go("who:line-0.1", 0.9), give = go("give:more-0.2", 0.7), spread = two ? go("pip.end-0.4", 1.2) * (1 - go("same-0.1", 1.2)) : 0;
+    rows.forEach((r, k) => r.forEach((b, i) => { let on = 1, x, y = [YA, YB][k]; if (two) { on = i < 4 ? 1 : 0; x = 700 + 150 * i; if (k) x += (640 + 325 * i - x) * spread; } else { const [hx, hy] = heap[i]; x = 1130 + hx * 1.5 + (X(i) - 1130 - hx * 1.5) * lined; y += hy * (1 - lined); if (k && i > 2) { on = give > 0 ? 1 : 0; y -= 330 * (1 - give); } if (!k && i > 2) y += hop("extra", 60) + hop("extra+0.6", 60); }
+      op(b, on); put(b, x, y, 1); b.x = x; }));
+    links.forEach((l, i) => { const w = ["one", "two", "three", "four"][i], k = !w ? 0 : two ? (t >= at("m") ? go("m:" + w, 0.35) : 0) : t < at("give") - 0.2 && i < 3 ? go("match:" + w, 0.35) : 0; op(l, k); const a = rows[0][i].x, b = rows[1][i].x; set(l, { d: `M${a} ${YA + 95}L${a + (b - a) * k} ${YA + 95 + (YB - YA - 160) * k}` }); });
+    glow.forEach((g, i) => g.show(X(3 + i), YA, 72, 72, two ? 0 : go("extra", 0.5) * (t < at("give") ? 1 : 0)));
+    noor.pose({ x: 260, y: 545, s: 1.4, look: [0.7, 0.4], mood: during("extra") || during("give:same", 0, 1) || during("same") ? "open" : "smile", up: hop("extra:noor", 40) + hop("give:same", 40) }); op(sami, two ? 0 : 1); op(pp, two ? 1 : 0);
+    if (!two) sami.pose({ x: 260, y: 1000, s: 1.4, look: [0.7, -0.4], mood: during("extra") ? "hmm" : during("give:same", 0, 1) ? "open" : "smile", up: hop("give:same", 40) }); else pp.pose({ x: 270, y: 980, s: 2, look: [0.7, -0.2], talk: during("pip") || during("pip2"), up: hop("pip2", 80) + hop("same", 60), flap: during("pip.end-0.4".slice(0, 3), -2, 1) || during("pip2", 0, 0.2) });
+    if (t > at("same")) st.burst("same+0.9", 1130, 600, 520); else st.burst("give:same", 1130, 600, 520);
+  }
+  if (j) { glass.forEach((g, i) => put(g, [620, 1300][i], 900, pop("juice-0.3", 0.4) * (1 + 0.05 * (i ? show("less:this", "less.end", 0.3) : show("juice:this", "juice.end", 0.3))))); const l = t > at("less") - 0.1, c = l ? go("less:this-0.1", 0.6) : go("juice:this-0.1", 0.6); jr.show(l ? 1300 : 620, l ? 830 : 690, l ? 200 : 215, l ? 125 : 290, c); }
+  if (q) { pl.forEach((g, i) => put(g, i ? 1360 : 560, 540, pop("quiz-0.3", 0.4) * (i ? 1 + 0.06 * go("ans", 0.4) : 1) + 0.001)); qr.show(1360, 540, 395, 295, go("ans", 0.7)); st.burst("ans", 1360, 540, 520); }
+  if (u) { btn.forEach((b, i) => put(b, 640 + i * 200, 330, pop("you:buttons-0.1", 0.4 + i * 0.1) + 0.001)); sp.forEach((s, i) => put(s, 640 + i * 200, 610, 1.1 * pop("you:spoons-0.1", 0.4 + i * 0.1) + 0.001, -90)); n2.pose({ x: 290, y: 1000, s: 1.8, look: [0.7, -0.4], rh: t > at("bye") ? wave(1) : undefined, mood: "open" }); p2.pose({ x: 1620, y: 1000, s: 1.7, look: [-0.7, -0.3], flap: t > at("bye") }); }
+});
+}
+</script>
+</body>
+</html>

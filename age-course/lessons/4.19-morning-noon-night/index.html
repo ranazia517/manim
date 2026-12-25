@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>4.19 Morning, noon and night</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="74.37" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="72.97" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film } = K;
+{ // the lesson
+// The sky from morning to night; p runs from 0 (sunrise) to 3 (night).
+const mix = (a, b, k) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, "0")).join(""), pick = (l, p) => { const i = Math.min(l.length - 2, Math.floor(p)); return mix(l[i], l[i + 1], p - i); };
+const sky = (g, w, h) => { const bg = box(0, 0, w, h, C.sky, g, 0), sr = Array.from({ length: 18 }, (_, i) => dot(((i * 397) % 97) / 97 * w, ((i * 251) % 89) / 89 * h * 0.8, 5, C.cream, g)), sun = G(g); for (let i = 0; i < 12; i++) ln(`M${82 * Math.cos(i * 0.5236)} ${82 * Math.sin(i * 0.5236)}L${106 * Math.cos(i * 0.5236)} ${106 * Math.sin(i * 0.5236)}`, "#ffd257", 12, sun); dot(0, 0, 66, "#ffd257", sun); const moon = shape("M20 -60A62 62 0 1 0 50 40A50 50 0 0 1 20 -60Z", "#fff3c4", g); g.go = (p, s = 1) => { set(bg, { fill: pick(["#ffd9b0", "#bfe4f5", "#f5a97f", "#2a3563"], p < 1 ? p ** 3 : p) }); const u = p / 2; put(sun, w * (0.1 + 0.8 * u), h * (0.98 - 0.78 * Math.sin(Math.min(1, u) * 3.14159)) + (p > 2 ? (p - 2) * h * 0.5 : 0), s, now() * 6); const n = clamp(p - 2); op(moon, n); put(moon, w * 0.75, h * (0.75 - 0.4 * n), s); sr.forEach((e, i) => op(e, n * (0.6 + 0.4 * Math.sin(now() * 2 + i)))); }; return g; }, now = K.now;
+const A = G(), R = room(A); op(R.window, 0); const frame = put(G(A), 240, 60), cp = add("clipPath", { id: "win" }, frame); add("rect", { width: 1440, height: 420, rx: 20 }, cp); box(-24, -24, 1488, 468, C.cream, frame, 30); const wi = G(frame); wi.setAttribute("clip-path", "url(#win)"); const s1 = sky(G(wi), 1440, 420); shape("M0 420V350Q360 280 760 340T1440 320V420Z", C.leaf, wi); box(712, 0, 16, 420, C.cream, frame, 0);
+const tb = G(A), noor = kid("noor", A), front = G(A); box(620, 800, 680, 40, C.wood, front, 14); box(680, 840, 40, 260, C.dark, front, 0); box(1200, 840, 40, 260, C.dark, front, 0); const bowl = P.bowl(front), spoon = G(front); ln("M0 0L46 -66", "#a9b2bc", 12, spoon); oval(0, 0, 17, 13, "#a9b2bc", spoon); put(bowl, 960, 800, 1.25);
+const brush = G(A); ln("M0 0H120", C.blue, 14, brush); box(-10, -20, 44, 16, C.white, brush, 4, { stroke: C.grey, "stroke-width": 3 }); const foam = [0, 1, 2, 3].map(() => dot(0, 0, 11, C.white, A)), bed = G(A); box(500, 760, 960, 170, C.wood, bed, 24); box(470, 600, 50, 400, C.dark, bed, 16); box(1440, 700, 50, 300, C.dark, bed, 16); box(540, 690, 260, 110, C.white, bed, 40); const bc = add("clipPath", { id: "bedclip" }, bed); add("rect", { x: 0, y: 0, width: 1920, height: 800 }, bc); const nbg = G(bed); nbg.setAttribute("clip-path", "url(#bedclip)"); const nb = kid("noor", nbg); shape("M520 800Q760 800 830 740Q880 690 960 690H1400Q1450 690 1450 760V900H520Z", C.blue, bed); for (const [x, y] of [[900, 760], [1040, 830], [1180, 750], [1320, 840]]) dot(x, y, 22, "#6fa8d6", bed); const z = [0, 1, 2].map(() => say(0, 0, "z", 80, C.cream, A)), night = box(0, 0, 1920, 1080, "#1c2550", A, 0); z.forEach((e) => A.append(e));
+const B = G(), s2 = sky(G(B), 1920, 1080); shape("M0 760Q560 690 1100 745T1920 720V1080H0Z", C.grass, B); const n2 = kid("noor", B), bl = P.ball(B, C.red, 66);
+const D = G(), R2 = room(D, "#d7e8f0", "#6fa8d6"); op(R2.window, 0); const slots = [0, 1, 2].map((i) => { box(170 + 560 * i, 130, 460, 400, "#bcd7e6", D, 26, { stroke: C.white, "stroke-width": 10, "stroke-dasharray": "30 22" }); return badge(400 + 560 * i, 610, 62, D); });
+const cards = [0, 1, 2].map((i) => { const c = G(D); box(-230, -200, 460, 400, C.white, c, 26); const id = "card" + i, q = add("clipPath", { id }, c); add("rect", { x: -212, y: -182, width: 424, height: 364, rx: 14 }, q); const g = G(c); g.setAttribute("clip-path", `url(#${id})`); const s = put(G(g), -212, -182), k = sky(G(s), 424, 364); k.go([0.35, 1, 3][i], 0.62); if (i < 2) shape("M-220 110Q-60 70 220 100V200H-220Z", [C.wood, C.grass][i], g); if (i === 0) put(P.bowl(g), 0, 140, 1.15); if (i === 1) put(P.ball(g, C.red, 62), 0, 90); if (i === 2) { box(-160, 60, 320, 70, C.wood, g, 12); box(-150, 20, 90, 50, C.white, g, 18); box(-70, 14, 230, 70, C.blue, g, 20); box(-172, -10, 18, 170, C.dark, g, 6); box(154, 20, 18, 140, C.dark, g, 6); } return c; }), pp = pip(D), n3 = kid("noor", D), back = shape("", C.gold, D, { stroke: C.white, "stroke-width": 8 }), st = stars();
+film("Morning, noon and night", (t) => {
+  R.go(); scenes([[A], [B, "noon-0.4"], [A, "eve-0.4"], [D, "mix-0.4"], [A, "bye-0.4"]]); const p = t > at("bye") - 0.4 ? 3 : track(0.02, ["mor", 3, 0.4], ["noon-0.6", 1.6, 1], ["play.end-0.4", 1.4, 1.5], ["eve", 2, 1.95], ["night-0.3", 1.8, 3]); s1.go(p); s2.go(p, 1.4);
+  const eating = t < at("noon"), teeth = t > at("eve") - 0.4 && t < at("night") - 0.2, abed = t >= at("night") - 0.2; op(front, eating ? 1 : 0); op(bed, abed ? 1 : 0); op(noor, abed ? 0 : 1); op(brush, teeth && t > at("bath") - 0.3 ? 1 : 0); op(night, abed ? 0.42 * go("night-0.2", 1.5) : 0);
+  const e = t > at("eat") ? 0.5 + 0.5 * Math.sin((t - at("eat")) * 5) : 0, bh = [84 - 58 * e, -128 - 52 * e]; const b2 = t > at("bath"), rub = b2 ? 10 * Math.sin(t * 16) : 0; noor.pose({ x: 960, y: 1010, s: 2.1, look: [0, eating ? 0.3 : 0], rh: teeth && b2 ? [74 + rub, -178] : eating && t > at("eat") - 0.2 ? bh : undefined, lh: t < at("eat") - 0.4 ? [-86, -240] : undefined, mood: teeth && b2 ? "oh" : t < at("eat") ? "open" : e > 0.7 ? "oh" : "smile", front: true });
+  const [hx, hy] = noor.out(bh); put(spoon, hx - 46, hy + 60 - 66 * 0.2, 1); op(spoon, t > at("eat") - 0.2 ? 1 : 0); put(brush, 960 + 8 + rub * 2.1, 1010 - 2.1 * 180, 1.15); foam.forEach((f, i) => { op(f, teeth && b2 ? 0.9 : 0); set(f, { cx: 930 + i * 20 + rub * 0.6, cy: 662 + 8 * Math.sin(t * 9 + i * 2) }); });
+  // In bed only the head shows over the blanket.
+  nb.pose({ x: 690, y: 1005, s: 1.35, look: [0, 0.2], mood: "shut" }); z.forEach((s, i) => { const k = (t * 0.45 + i / 3) % 1; op(s, abed && t > at("night:sleep") ? Math.sin(k * 3.14) : 0); put(s, 800 + 90 * k + 20 * Math.sin(k * 8), 640 - 130 * k, 0.6 + 0.6 * k); });
+  const j = Math.abs(Math.sin(t * 2.6)); n2.pose({ x: 820, y: 950, s: 1.9, look: [0.7, -0.2 - 0.4 * j], rh: [104, -170 - 24 * (1 - j)], mood: "open", up: 0 }); put(bl, 1050, 950 - 420 - 250 * j, 1.1, t * 120);
+  const S = [[960, 370], [1520, 330], [400, 330]], home = [[400, 330], [960, 330], [1520, 330]], ar = ["f:breakfast-0.2", "p:play-0.2", "last:bed-0.2"], M0 = [[1040, 830, -8], [600, 850, 7], [1430, 840, 5]]; cards.forEach((c, i) => { const k = go(ar[i], 0.6), a = go("mix-0.2", 0.5); const [x, y] = trip([M0[i][0], M0[i][1] + 500 * (1 - a)], [[ar[i], 0.6, ...home[i]]], 80); put(c, x, y + hop(["again:morning"][i ? 9 : 0] || "bye+9", 40), 0.86 + 0.14 * k, M0[i][2] * (1 - k)); }); slots.forEach((b, i) => b.show(i + 1, pop(["f:first", "p:then", "last:last"][i], 0.35)));
+  const mv = t > at("again") - 0.2 ? go("again-0.2", 0.5) : 0; pp.pose({ x: 1790, y: 1040, s: 1.45, look: [-0.8, -0.3], talk: during("mix"), up: hop("mix", 60) + hop("again:morning", 60) }); n3.pose({ x: 150, y: 1050, s: 1.4, look: [0.8, -0.4], mood: during("help", 0, 2) || during("then", 0, 2) ? "hmm" : "open", rh: during("you") ? [104, -200] : undefined });
+  const q = go("again:and-0.1", 1.2); set(back, { d: "M1500 700H420" }); const X = 1500 - 1080 * q; set(back, { d: arrow(1500, 790, Math.min(1499, X), 790, 34) }); op(back, q > 0.02 && t < at("you") ? 1 : 0); st.burst("last:bed", 960, 420, 640);
+});
+}
+</script>
+</body>
+</html>

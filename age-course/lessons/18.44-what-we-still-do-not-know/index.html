@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.44 What we still do not know</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 18; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="217.12" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="215.72" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6, "stroke-linejoin": "round" }, PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v)), R = (i) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, ph = (z) => Math.exp(-z * z / 2), mixv = (a, b, k) => a + (b - a) * k, sm = (k) => k * k * (3 - 2 * k), N = { grid: false, bg: "#10131c" }, W = "#fffdf6", since = (ref) => Math.max(0, t0 - at(ref));
+let t0 = 0;
+const rgb = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), p = h(a), q = h(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * cl(k, 0, 1))).join(",")})`; };
+const heat = (k) => (k < 0.33 ? rgb("#2f5fa8", "#6db59a", k * 3) : k < 0.66 ? rgb("#6db59a", "#f0c25a", k * 3 - 1) : rgb("#f0c25a", "#d8432a", k * 3 - 2));
+const path = (q) => q.map((v, i) => `${i ? "L" : "M"}${v[0].toFixed(1)} ${v[1].toFixed(1)}`).join("");
+const eye = (az, el, cx, cy, s) => (x, y, z = 0) => { const a = x * Math.cos(az) - y * Math.sin(az), b = x * Math.sin(az) + y * Math.cos(az); return [cx + s * a, cy + s * b * Math.sin(el) - s * z * Math.cos(el), b]; };
+// a surface over the square [-r, r] squared, as coloured tiles, the far ones first
+const mesh = (p, n, o = {}) => { const g = G(p), q = Array.from({ length: n * n }, () => shape("", "#fff", g, { stroke: "#1d2433", "stroke-width": 1.5, "stroke-linejoin": "round", ...o })); g.go = (f, e, r, lo, hi, k = 1, keep = () => true) => { op(g, k > 0 ? 1 : 0); if (k <= 0) return g; const L = [], h = 2 * r / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -r + i * h, y = -r + j * h; if (keep(x + h / 2, y + h / 2)) L.push([x, y, e(x + h / 2, y + h / 2)[2]]); } L.sort((a, b) => a[2] - b[2]); q.forEach((s, i) => { const c = L[i]; if (!c) return set(s, { d: "" }); const [x, y] = c, m = f(x + h / 2, y + h / 2); set(s, { d: path([[x, y], [x + h, y], [x + h, y + h], [x, y + h]].map(([u, v]) => e(u, v, f(u, v) * k))) + "Z", fill: heat((m - lo) / (hi - lo)) }); }); return g; }; return g; };
+const arrow = (p, c, w = 9) => { const l = ln("", c, w, p), h = shape("", c, p); return { go(x, y, X, Y, k = 1) { const L = Math.hypot(X - x, Y - y); if (k < 0.01 || L < 2) { op(l, 0); op(h, 0); return this; } op(l, 1); op(h, 1); const a = Math.atan2(Y - y, X - x), s = Math.min(w * 3.2, L * 0.6), ex = x + (X - x) * k, ey = y + (Y - y) * k; set(l, { d: `M${x} ${y}L${ex - s * 0.8 * Math.cos(a)} ${ey - s * 0.8 * Math.sin(a)}` }); set(h, { d: `M${ex} ${ey}L${ex - s * Math.cos(a - 0.45)} ${ey - s * Math.sin(a - 0.45)}L${ex - s * Math.cos(a + 0.45)} ${ey - s * Math.sin(a + 0.45)}Z` }); return this; }, op(k) { op(l, k); op(h, k); } }; };
+
+const A = P.paper(N), sk = Array.from({ length: 220 }, (_, i) => dot(1920 * R(i), 1080 * R(i + 300), 1.5 + 3 * R(i + 600), W, A)), gq = Array.from({ length: 200 }, (_, i) => [20 + 330 * Math.sqrt(R(i)), 6.283 * R(i + 900), dot(0, 0, 4, i % 3 ? "#a9c9ef" : "#ffd98a", A)]), qm = P.word(A, 960, 600, 330, "#ffd98a"), tx = P.word(A, 960, 950, 90, W), bh = dot(960, 540, 130, "#000", A, { stroke: "#f0a58f", "stroke-width": 9 }), an = [dot(0, 0, 50, C.red, A), dot(0, 0, 50, "#8fd0ef", A)], bb = dot(960, 540, 10, W, A), dna = Array.from({ length: 26 }, () => [ln("", "#565d70", 6, A), dot(0, 0, 16, "#9fe8b8", A), dot(0, 0, 16, "#f0a58f", A)]), ner = Array.from({ length: 34 }, (_, i) => { const a = 6.283 * R(i), r = 290 * Math.sqrt(R(i + 50)); return [960 + 1.25 * r * Math.cos(a), 500 + r * Math.sin(a)]; }), nl = ner.flatMap((p, i) => ner.map((q, j) => [i, j, Math.hypot(p[0] - q[0], p[1] - q[1])]).filter(([i, j, d]) => j > i && d < 135)), nel = nl.map(([i, j]) => ln(`M${ner[i][0]} ${ner[i][1]}L${ner[j][0]} ${ner[j][1]}`, "#565d70", 5, A)), ned = ner.map(([x, y]) => dot(x, y, 15, "#b79cf0", A));
+const B = P.paper(), zt = P.fn(B, C.blue, 9), cz = [7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1], cg = cz.map((v, i) => { const g = put(G(B), 200 + i * 98, 860 - v * 7.5); dot(0, 0, 40, v % 2 ? C.red : C.blue, g, O); say(0, 17, String(v), 46, W, g); return g; }), cl0 = ln("", "#b9c2cc", 6, B), wB = P.lines(B, [[1360, 190, 80, C.ink, "Riemann, 1859: open", "mat:idea"], [1360, 330, 72, C.blue, "even: ÷ 2", "sim:halve"], [1360, 430, 72, C.red, "odd: × 3 + 1", "sim:times"], [960, 1010, 72, C.ink, "always down to 1? Nobody knows", "sim:nobody"]]);
+const D = P.paper(), WAY = ["1 2 3", "+  ×", "½", "x", "slope", "∫", "ψ"], wy = WAY.map((w, i) => { const x = 170 + i * 263, y = 860 - i * 88 - 14 * Math.sin(i * 2), g = put(G(D), x, y); dot(0, 0, 100, [C.gold, C.red, C.leaf, C.blue, "#a9781a", "#9b3f6e", "#3f5fd0"][i], g, O); say(0, 26, w, w.length > 3 ? 66 : 84, W, g); return [g, x, y]; }), wl = ln(path(wy.map(([, x, y]) => [x, y])), "#c2b48a", 12, D, { "stroke-dasharray": "4 26", "stroke-linecap": "round" }); wy.forEach(([g]) => D.appendChild(g)); const wD = P.lines(D, [[560, 160, 76, C.ink, "cut it into small pieces", "sam:pieces"], [560, 260, 76, C.ink, "look for what stays", "sam:stays"], [560, 360, 76, C.ink, "draw a picture", "sam:draw"], [560, 460, 76, C.red, "ask: what if?", "sam:what"]]);
+const E = P.paper(N), wE = P.lines(E, [[960, 230, 90, W, "nobody great was always right", "wro:nobody"], [960, 400, 110, "#ffd98a", "be curious", "you1:curious"], [960, 540, 110, "#ffd98a", "and stubborn", "you1:stubborn"], [960, 740, 76, "#8fd0ef", "all of this was once unknown", "now:list"], [960, 900, 76, "#f0a58f", "not everything has been found", "trap:never"]]);
+const Y = P.ask(), F = P.paper(N), fs = Array.from({ length: 260 }, (_, i) => dot(1920 * R(i + 11), 1080 * R(i + 411), 1.5 + 3.5 * R(i + 711), W, F)), wF = P.lines(F, [[960, 420, 130, W, "Thank you", "end:thank"], [960, 680, 100, "#ffd98a", "the rest of the way is yours", "end:yours"]]), wY = P.lines(Y, [[960, 500, 130, C.ink, "Which question?", "you:question"], [960, 800, 130, C.leaf, "Begin there", "yes:begin"]]), st = stars(26);
+film("What we do not know", (t) => { t0 = t;
+  const s = scenes([[A], [B, "mat-0.2"], [D, "bac-0.2"], [E, "wro-0.2"], [Y, "you-0.2"], [F, "end-0.2"]]);
+  if (s === 0) { const R0 = ["ask", "one", "two", "thr", "fou", "fiv", "six", "sev"]; let m = 0; R0.forEach((r, i) => { if (t > at(r) - 0.2) m = i; }); sk.forEach((e, i) => { const z = m === 2 ? 1 + 0.12 * since("two") : 1; set(e, { cx: 960 + (1920 * R(i) - 960) * z, cy: 540 + (1080 * R(i + 300) - 540) * z }); op(e, m === 7 || m === 6 ? 0.25 : 0.5 + 0.5 * Math.sin(2 * t + i)); }); gq.forEach(([r, a, e]) => { const w = a + (t * 50) / Math.max(60, r); set(e, { cx: 960 + 1.5 * r * Math.cos(w), cy: 540 + 0.7 * r * Math.sin(w) }); op(e, m === 1 ? 1 : 0); }); op(bh, m === 3 ? 1 : 0); set(bh, { r: 130 + 6 * Math.sin(3 * t) }); const u = (since("fou") % 3) / 3, d = 420 * (1 - Math.min(1, u * 1.6)); an.forEach((e, i) => { set(e, { cx: 960 + (i ? 1 : -1) * d, cy: 540, r: u * 1.6 < 1 ? 50 : 50 + 500 * (u - 0.62) }); op(e, m === 4 ? (u * 1.6 < 1 ? 1 : Math.max(0, 1 - (u - 0.62) * 3)) : 0); }); op(bb, m === 5 ? 1 : 0); set(bb, { r: 8 + 260 * sm(cl((since("fiv") % 5) / 5, 0, 1)) }); op(bb, m === 5 ? 1 - 0.85 * cl((since("fiv") % 5) / 5, 0, 1) : 0); dna.forEach(([l, a, b], i) => { const x = 330 + i * 50, w = i * 0.45 + 1.5 * t, y1 = 540 + 150 * Math.sin(w), y2 = 540 - 150 * Math.sin(w); set(l, { d: `M${x} ${y1}V${y2}` }); set(a, { cx: x, cy: y1 }); set(b, { cx: x, cy: y2 }); [l, a, b].forEach((e) => op(e, m === 6 ? 1 : 0)); }); ned.forEach((e, i) => { op(e, m === 7 ? 0.45 + 0.55 * Math.max(0, Math.sin(4 * t - i * 0.7)) : 0); }); nel.forEach((e, i) => op(e, m === 7 ? 0.4 + 0.6 * Math.max(0, Math.sin(4 * t - nl[i][0] * 0.7)) : 0)); qm.show("?", m === 0 ? go("ask:nobody", 0.6) : 0); tx.show(["", "dark matter?", "dark energy?", "gravity and quantum?", "why is anything left?", "before the big bang?", "how did life begin?", "how do you feel?"][m], m ? 1 : 0); }
+  if (s === 1) { zt.go((x) => 330 - 90 * (Math.sin((x - 110) / 60) + 0.6 * Math.sin((x - 110) / 27 + 1)) * 0.8, 110, 930, t < at("sim") - 0.2 ? go("mat", 1.5) : 0); const n = t > at("sim:number") ? Math.min(cz.length, Math.floor(since("sim:number") * 1.6) + 1) : 0; cg.forEach((g, i) => op(g, i < n ? 1 : 0)); set(cl0, { d: n > 1 ? path(cz.slice(0, n).map((v, i) => [200 + i * 98, 860 - v * 7.5])) : "" }); wB.go(); }
+  if (s === 2) { const rf = ["bac:one", "way:plus", "way:fractions", "way:letters", "way:slopes", "way:areas", "way:waves"]; wy.forEach(([g], i) => op(g, go(rf[i], 0.4))); op(wl, go("bac", 0.8)); wD.go(); }
+  if (s === 3) wE.go();
+  if (s === 4) { Y.go(); wY.go(); }
+  if (s === 5) { fs.forEach((e, i) => op(e, 0.45 + 0.55 * Math.sin(1.7 * t + i))); wF.go(); }
+  st.burst(s === 4 ? "yes:begin" : "end:yours", 960, s === 4 ? 770 : 640, 480);
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.32 The hydrogen atom</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 18; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="231.08" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="229.68" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6, "stroke-linejoin": "round" }, PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v)), R = (i) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, ph = (z) => Math.exp(-z * z / 2), mixv = (a, b, k) => a + (b - a) * k, sm = (k) => k * k * (3 - 2 * k), N = { grid: false, bg: "#10131c" }, W = "#fffdf6", since = (ref) => Math.max(0, t0 - at(ref));
+let t0 = 0;
+const rgb = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), p = h(a), q = h(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * cl(k, 0, 1))).join(",")})`; };
+const heat = (k) => (k < 0.33 ? rgb("#2f5fa8", "#6db59a", k * 3) : k < 0.66 ? rgb("#6db59a", "#f0c25a", k * 3 - 1) : rgb("#f0c25a", "#d8432a", k * 3 - 2));
+const path = (q) => q.map((v, i) => `${i ? "L" : "M"}${v[0].toFixed(1)} ${v[1].toFixed(1)}`).join("");
+const eye = (az, el, cx, cy, s) => (x, y, z = 0) => { const a = x * Math.cos(az) - y * Math.sin(az), b = x * Math.sin(az) + y * Math.cos(az); return [cx + s * a, cy + s * b * Math.sin(el) - s * z * Math.cos(el), b]; };
+// a surface over the square [-r, r] squared, as coloured tiles, the far ones first
+const mesh = (p, n, o = {}) => { const g = G(p), q = Array.from({ length: n * n }, () => shape("", "#fff", g, { stroke: "#1d2433", "stroke-width": 1.5, "stroke-linejoin": "round", ...o })); g.go = (f, e, r, lo, hi, k = 1, keep = () => true) => { op(g, k > 0 ? 1 : 0); if (k <= 0) return g; const L = [], h = 2 * r / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -r + i * h, y = -r + j * h; if (keep(x + h / 2, y + h / 2)) L.push([x, y, e(x + h / 2, y + h / 2)[2]]); } L.sort((a, b) => a[2] - b[2]); q.forEach((s, i) => { const c = L[i]; if (!c) return set(s, { d: "" }); const [x, y] = c, m = f(x + h / 2, y + h / 2); set(s, { d: path([[x, y], [x + h, y], [x + h, y + h], [x, y + h]].map(([u, v]) => e(u, v, f(u, v) * k))) + "Z", fill: heat((m - lo) / (hi - lo)) }); }); return g; }; return g; };
+const arrow = (p, c, w = 9) => { const l = ln("", c, w, p), h = shape("", c, p); return { go(x, y, X, Y, k = 1) { const L = Math.hypot(X - x, Y - y); if (k < 0.01 || L < 2) { op(l, 0); op(h, 0); return this; } op(l, 1); op(h, 1); const a = Math.atan2(Y - y, X - x), s = Math.min(w * 3.2, L * 0.6), ex = x + (X - x) * k, ey = y + (Y - y) * k; set(l, { d: `M${x} ${y}L${ex - s * 0.8 * Math.cos(a)} ${ey - s * 0.8 * Math.sin(a)}` }); set(h, { d: `M${ex} ${ey}L${ex - s * Math.cos(a - 0.45)} ${ey - s * Math.sin(a - 0.45)}L${ex - s * Math.cos(a + 0.45)} ${ey - s * Math.sin(a + 0.45)}Z` }); return this; }, op(k) { op(l, k); op(h, k); } }; };
+
+// clouds: points drawn once from |psi|^2, then turned
+const cloud = (n, f, Rm, sd) => { const q = []; let i = 0, mx = 0; for (let j = 0; j < 4000; j++) { const x = (R(sd + j * 3) - 0.5) * 2 * Rm, y = (R(sd + j * 3 + 1) - 0.5) * 2 * Rm, z = (R(sd + j * 3 + 2) - 0.5) * 2 * Rm; mx = Math.max(mx, f(x, y, z)); } mx *= 0.8; while (q.length < n && i < 400000) { i++; const a = R(sd + 9e3 + i * 4), b = R(sd + 9e3 + i * 4 + 1), c = R(sd + 9e3 + i * 4 + 2), x = (a - 0.5) * 2 * Rm, y = (b - 0.5) * 2 * Rm, z = (c - 0.5) * 2 * Rm; if (R(sd + 9e3 + i * 4 + 3) * mx < f(x, y, z)) q.push([x, y, z, Math.sign(f.s ? f.s(x, y, z) : 1)]); } return q; };
+const r3 = (x, y, z) => Math.hypot(x, y, z), S1 = (x, y, z) => Math.exp(-2 * r3(x, y, z)), S2 = (x, y, z) => { const r = r3(x, y, z); return (2 - r) ** 2 * Math.exp(-r); }, PZ = (x, y, z) => z * z * Math.exp(-r3(x, y, z)), DX = (x, y, z) => (x * z) ** 2 * Math.exp((-2 * r3(x, y, z)) / 3); S2.s = (x, y, z) => 2 - r3(x, y, z); PZ.s = (x, y, z) => z; DX.s = (x, y, z) => x * z;
+const CL = [cloud(700, S1, 3, 10), cloud(900, S2, 8, 5e5), cloud(900, PZ, 8, 9e5), cloud(900, DX, 15, 14e5)], ZZ = [120, 47, 52, 30], shw = (p, n) => { const e = Array.from({ length: n }, () => dot(0, 0, 5, "#8fd0ef", p, { opacity: 0.75 })); e.go = (c, cx, cy, z, a, k = 1, tilt = 0.35, sw = 0) => e.forEach((d, i) => { const q0 = CL[c][i], q = q0 && sw ? [q0[2], q0[1], q0[0], q0[3]] : q0; if (!q || k === 0) return op(d, 0); const x = q[0] * Math.cos(a) - q[1] * Math.sin(a), y = q[0] * Math.sin(a) + q[1] * Math.cos(a), v = q[2] * Math.cos(tilt) + y * Math.sin(tilt); set(d, { cx: cx + z * x, cy: cy - z * v, fill: q[3] < 0 ? "#f0a58f" : "#8fd0ef" }); op(d, 0.75 * k); }); return e; };
+const A = P.paper(N), fn = P.fn(A, "#c2c9d1", 9), fn2 = P.fn(A, "#c2c9d1", 9), lv = [1, 2, 3].map((n) => ln("", ["#8fd0ef", "#9fe8b8", "#ffd98a"][n - 1], 7, A)), ca = shw(A, 700), nu = dot(640, 960, 24, C.red, A), wA = P.lines(A, [[1540, 260, 76, W, "1 proton, 1 electron", "ask:electron"], [1540, 380, 72, "#8fd0ef", "3 quarters of all matter", "ask:quarters"], [1540, 580, 76, W, "the box: a funnel", "bax:funnel"], [1540, 760, 72, "#ffd98a", "waves in 3 dimensions", "dru:three"]].map((q) => (q[4].length > 21 ? [...q.slice(0, 2), 64, ...q.slice(3)] : q)));
+const B = P.paper(N), cb = shw(B, 900), bn = dot(620, 480, 9, C.red, B), rd = G(B), rc = P.fn(rd, "#ffd98a", 8), rm = ln("M333 1010V830", W, 5, rd, { "stroke-dasharray": "10 8" }); ln("M200 1010H1060", "#565d70", 5, rd); const wB = P.lines(B, [[1540, 200, 84, "#8fd0ef", "1s: a round cloud", "one:s"], [1540, 330, 72, "#ffd98a", "most often: 0.53 Å", "rad:three"], [1540, 490, 80, "#8fd0ef", "2s: an empty shell", "two:shell"], [1540, 620, 80, "#f0a58f", "2p: a dumbbell, × 3", "ppp:dumbbell"], [1540, 750, 80, "#9fe8b8", "3d: clover leaves, × 5", "ddd:clover"], [1540, 920, 80, W, "n, l, m", "num:n"]].map((q) => [q[0], q[1], q[4].length > 18 ? 66 : 74, ...q.slice(3)]));
+const D = P.paper(), Yv = (n) => 160 + 760 / (n * n), lvd = [1, 2, 3, 4, 5, 6].map((n) => { ln(`M170 ${Yv(n)}H1040`, C.ink, n < 4 ? 7 : 5, D); if (n < 4) say(1110, Yv(n) + 18, "n = " + n, 56, C.ink, D); return 0; }), jm = [[3, 2, "#d8432a"], [4, 2, "#3aa7a0"], [5, 2, "#3f5fd0"], [6, 2, "#6a3fb0"], [2, 1, "#8d97a3"]].map(([a, b, c], i) => [arrow(D, c, 11), 280 + i * 150, Yv(a), Yv(b)]), wD = P.lines(D, [[1540, 240, 76, C.red, "E = −13.6 eV ÷ n²", "ene:over"], [1540, 370, 72, C.ink, "jumps: the colours", "ene:colours"], [1540, 550, 76, C.blue, "orbitals: 1, 4, 9", "fou:nine"], [1540, 720, 72, C.leaf, "Pauli: 2 in each", "pau:two#2"], [1540, 840, 90, C.leaf, "2, 8, 18", "pau:eighteen"]]);
+const E = P.paper(), tb = G(E), cell = [[0, 0], [17, 0], ...[0, 1, 12, 13, 14, 15, 16, 17].map((x) => [x, 1]), ...[0, 1, 12, 13, 14, 15, 16, 17].map((x) => [x, 2]), ...Array.from({ length: 18 }, (_, x) => [x, 3])].map(([x, y]) => { const e = box(90 + x * 61, 330 + y * 90, 56, 82, x < 2 ? "#f2b7a5" : x > 11 ? "#a9d5ae" : "#f5e6b8", tb, 6, { stroke: C.ink, "stroke-width": 3 }); return [e, y]; }), mo = G(E), mc = P.fn(mo, C.blue, 10), mf = shape("", "#cfe0f0", mo, { opacity: 0.8 }), ml = ln("M110 760H1190", C.ink, 6, mo), mn = [dot(0, 760, 24, C.red, mo, O), dot(0, 760, 24, C.red, mo, O)], wa = G(E); ln("M640 460L400 660M640 460L880 660", C.ink, 16, wa); dot(640, 460, 110, C.red, wa, O); dot(400, 660, 66, W, wa, O); dot(880, 660, 66, W, wa, O); const wE = P.lines(E, [[1540, 220, 72, C.ink, "the periodic table", "tab:periodic"], [1540, 370, 72, C.blue, "a bond: arrows add", "bon:arrows"], [1540, 520, 72, C.red, "water is bent", "wat:bent"], [1540, 700, 68, C.ink, "helium: no exact formula", "exa:none"], [1540, 860, 72, C.red, "no tracks", "trap:tracks"], [1540, 950, 64, C.ink, "edge: 9 times out of 10", "trap:nine"]].map((q) => (q[4].length > 21 ? [...q.slice(0, 2), 62, ...q.slice(3)] : q)));
+const Y = P.ask(), wY = P.lines(Y, [[960, 370, 120, C.ink, "n = 2", "you:two"], [960, 570, 110, C.red, "4 × 2", "yes:two"], [960, 810, 150, C.leaf, "8 electrons", "yes:eight"]]), st = stars(18);
+film("The hydrogen atom", (t) => { t0 = t;
+  const s = scenes([[A], [B, "one-0.2"], [D, "ene-0.2"], [E, "tab-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const f = (x) => Math.min(940, 180 + 42000 / Math.max(20, Math.abs(x - 640))), k = go("bax:funnel", 1.2); ca.go(0, 640, 500, 130, 0.4 * t, 1 - k); set(nu, { cy: mixv(500, 960, sm(k)) }); fn.go(f, 110, 600, k); fn2.go((x) => f(1280 - x), 110, 600, k); set(fn2, { transform: "translate(1280 0) scale(-1 1)" }); lv.forEach((e, i) => { const n = i + 1, y = 180 + 600 / (n * n), w = 42000 / (y - 180); set(e, { d: `M${640 - Math.min(w, 500)} ${y}H${640 + Math.min(w, 500)}` }); op(e, go("bax:stronger", 0.5, i * 0.3)); }); wA.go(); }
+  if (s === 1) { const m = t < at("two") - 0.1 ? 0 : t < at("ppp") - 0.1 ? 1 : t < at("ddd") - 0.1 ? 2 : 3, ax = m === 2 ? Math.floor(since("ppp") / 3) % 3 : 0, tl = m === 2 ? [0.2, 0.2, 0.9][ax] : 0.35, rk = go("rad", 0.5) * (1 - go("two", 0.3)); cb.go(m, 620, m === 0 && rk ? 480 : 500, ZZ[m], ax === 2 ? 0.9 + 0.15 * Math.sin(t) : ax === 1 ? 0.2 * Math.sin(t) : 0.5 * t, 1, tl, ax ? 1 : 0); set(bn, { cy: m === 0 && rk ? 480 : 500 }); op(rd, rk); rc.go((x) => { const r = (x - 200) / 133; return 1010 - 1200 * r * r * Math.exp(-2 * r); }, 200, 1060, go("rad", 1.5)); wB.go(); }
+  if (s === 2) { jm.forEach(([a, x, y1, y2], i) => a.go(x, y1, x, y2, go("ene:jumps", 0.5, i * 0.3))); wD.go(); }
+  if (s === 3) { const m = t < at("bon") - 0.1 ? 0 : t < at("wat") - 0.1 ? 1 : 2; op(tb, m === 0 ? 1 : 0); cell.forEach(([e, y]) => op(e, go("tab", 0.4, y * 0.8))); op(mo, m === 1 ? 1 : 0); op(wa, m === 2 ? 1 : 0); const d = mixv(330, 115, sm(go("bon:near", 2))), f = (x) => { const a = Math.exp(-Math.abs(x - 640 + d) / 95), b = Math.exp(-Math.abs(x - 640 - d) / 95); return 760 - 330 * (a + b) ** 2 / (1 + 0.6 * (115 / d) ** 2); }; mc.go(f, 110, 1190, 1); const q = [[110, 760]]; for (let x = 110; x <= 1190; x += 8) q.push([x, f(x)]); q.push([1190, 760]); set(mf, { d: path(q) + "Z" }); mn.forEach((e, i) => set(e, { cx: 640 + (i ? d : -d) })); wE.go(); }
+  if (s === 4) { Y.go(); wY.go(); }
+  st.burst(s === 3 ? "tab:table" : "yes:eight", s === 3 ? 640 : 960, s === 3 ? 500 : 780, 360);
+});
+}
+</script>
+</body>
+</html>

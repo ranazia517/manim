@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.15 The Lagrangian</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 18; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="228.12" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="226.72" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6, "stroke-linejoin": "round" }, PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v)), R = (i) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, ph = (z) => Math.exp(-z * z / 2), mixv = (a, b, k) => a + (b - a) * k, sm = (k) => k * k * (3 - 2 * k), N = { grid: false, bg: "#10131c" }, W = "#fffdf6", since = (ref) => Math.max(0, t0 - at(ref));
+let t0 = 0;
+const rgb = (a, b, k) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), p = h(a), q = h(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * cl(k, 0, 1))).join(",")})`; };
+const heat = (k) => (k < 0.33 ? rgb("#2f5fa8", "#6db59a", k * 3) : k < 0.66 ? rgb("#6db59a", "#f0c25a", k * 3 - 1) : rgb("#f0c25a", "#d8432a", k * 3 - 2));
+const path = (q) => q.map((v, i) => `${i ? "L" : "M"}${v[0].toFixed(1)} ${v[1].toFixed(1)}`).join("");
+const eye = (az, el, cx, cy, s) => (x, y, z = 0) => { const a = x * Math.cos(az) - y * Math.sin(az), b = x * Math.sin(az) + y * Math.cos(az); return [cx + s * a, cy + s * b * Math.sin(el) - s * z * Math.cos(el), b]; };
+// a surface over the square [-r, r] squared, as coloured tiles, the far ones first
+const mesh = (p, n, o = {}) => { const g = G(p), q = Array.from({ length: n * n }, () => shape("", "#fff", g, { stroke: "#1d2433", "stroke-width": 1.5, "stroke-linejoin": "round", ...o })); g.go = (f, e, r, lo, hi, k = 1, keep = () => true) => { op(g, k > 0 ? 1 : 0); if (k <= 0) return g; const L = [], h = 2 * r / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -r + i * h, y = -r + j * h; if (keep(x + h / 2, y + h / 2)) L.push([x, y, e(x + h / 2, y + h / 2)[2]]); } L.sort((a, b) => a[2] - b[2]); q.forEach((s, i) => { const c = L[i]; if (!c) return set(s, { d: "" }); const [x, y] = c, m = f(x + h / 2, y + h / 2); set(s, { d: path([[x, y], [x + h, y], [x + h, y + h], [x, y + h]].map(([u, v]) => e(u, v, f(u, v) * k))) + "Z", fill: heat((m - lo) / (hi - lo)) }); }); return g; }; return g; };
+const arrow = (p, c, w = 9) => { const l = ln("", c, w, p), h = shape("", c, p); return { go(x, y, X, Y, k = 1) { const L = Math.hypot(X - x, Y - y); if (k < 0.01 || L < 2) { op(l, 0); op(h, 0); return this; } op(l, 1); op(h, 1); const a = Math.atan2(Y - y, X - x), s = Math.min(w * 3.2, L * 0.6), ex = x + (X - x) * k, ey = y + (Y - y) * k; set(l, { d: `M${x} ${y}L${ex - s * 0.8 * Math.cos(a)} ${ey - s * 0.8 * Math.sin(a)}` }); set(h, { d: `M${ex} ${ey}L${ex - s * Math.cos(a - 0.45)} ${ey - s * Math.sin(a - 0.45)}L${ex - s * Math.cos(a + 0.45)} ${ey - s * Math.sin(a + 0.45)}Z` }); return this; }, op(k) { op(l, k); op(h, k); } }; };
+
+// the double pendulum, solved once in small steps from Lagrange's two equations
+const DP = (a, b, n) => { let w1 = 0, w2 = 0; const g = 9.8, h = 0.004, L = [], F = (q) => { const [x, y, u, v] = q, d = x - y, D = 2 - Math.cos(d) ** 2; return [u, v, (-g * 2 * Math.sin(x) + g * Math.sin(y) * Math.cos(d) - Math.sin(d) * (v * v + u * u * Math.cos(d))) / D, (2 * g * Math.sin(x) * Math.cos(d) - 2 * g * Math.sin(y) + Math.sin(d) * (2 * u * u + v * v * Math.cos(d))) / D]; }; let q = [a, b, w1, w2]; for (let i = 0; i < n; i++) { if (i % 4 === 0) L.push([q[0], q[1]]); const ad = (p, k, s) => p.map((z, j) => z + s * k[j]), k1 = F(q), k2 = F(ad(q, k1, h / 2)), k3 = F(ad(q, k2, h / 2)), k4 = F(ad(q, k3, h)); q = q.map((z, j) => z + (h / 6) * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j])); } return L; };
+const L1 = DP(2.0, 2.4, 44000), rig = (p, ox, oy, z) => { const g = G(p), tr = ln("", "#e2a99a", 5, g, { opacity: 0.8 }), r = ln("", C.ink, 11, g), a = dot(0, 0, 30, C.blue, g, O), b = dot(0, 0, 30, C.red, g, O); dot(ox, oy, 12, C.ink, g); g.go = (n, tail = 0) => { const P1 = (i) => { const [x, y] = L1[cl(i, 0, L1.length - 1)]; return [ox + z * Math.sin(x), oy + z * Math.cos(x), ox + z * (Math.sin(x) + Math.sin(y)), oy + z * (Math.cos(x) + Math.cos(y))]; }, q = P1(n); set(r, { d: `M${ox} ${oy}L${q[0]} ${q[1]}L${q[2]} ${q[3]}` }); set(a, { cx: q[0], cy: q[1] }); set(b, { cx: q[2], cy: q[3] }); const T = []; for (let i = Math.max(0, n - tail); i <= n; i += 2) { const v = P1(i); T.push([v[2], v[3]]); } set(tr, { d: tail && T.length ? path(T) : "" }); return q; }; return g; };
+const A = P.paper(), rA = rig(A, 600, 470, 210), fs = [C.red, "#a9781a", C.leaf, C.ink].map((c) => arrow(A, c, 10)), wA = P.lines(A, [[1540, 240, 76, C.red, "all those forces?", "ask:forces"], [1540, 410, 72, C.ink, "Lagrange: no arrows", "lag:arrows"], [1540, 600, 84, C.blue, "T: kinetic energy", "lll:kinetic"], [1540, 710, 84, C.leaf, "V: potential energy", "lll:potential"], [1540, 880, 130, C.red, "L = T − V", "lll:minus"]].map((q) => (q[2] === 84 ? [...q.slice(0, 2), 72, ...q.slice(3)] : q)));
+const B = P.paper(), wB = P.lines(B, [[960, 170, 110, C.red, "d/dt (∂L/∂v) = ∂L/∂x", "rec:recipe"], [960, 370, 90, C.ink, "L = ½ m v² − m g h", "sim:half"], [960, 520, 90, C.blue, "∂L/∂v = m v    → m a", "sim:slope"], [960, 660, 90, C.leaf, "∂L/∂h = −m g", "sim:slope#2"], [960, 840, 110, C.red, "m a = −m g", "sim:so"]].map((q) => (q[4].startsWith("d/dt") ? [q[0], q[1], 100, q[3], "( ∂L / ∂v )′  =  ∂L / ∂x", q[5]] : q)));
+const D = P.paper(), pv = G(D), pr = ln("", C.ink, 10, pv), pa = ln("", "#a9781a", 7, pv), pb = dot(0, 0, 44, C.red, pv, O); dot(440, 220, 13, C.ink, pv); ln("M440 220V860", "#8d97a3", 5, pv, { "stroke-dasharray": "14 12" }); const th = say(0, 0, "θ", 72, "#a9781a", pv), wD = P.lines(D, [[1330, 200, 84, C.blue, "T = ½ m l² θ′²", "pen:half"], [1330, 330, 84, C.leaf, "V = −m g l cos θ", "pen:minus"], [1330, 500, 84, C.blue, "m l² θ″", "der:two"], [1330, 630, 84, C.leaf, "= −m g l sin θ", "der:minus"], [1330, 830, 110, C.red, "θ″ = −(g/l) sin θ", "res:minus"], [1330, 960, 68, C.ink, "without a single force", "res:force"]].map((q) => q));
+const E = P.paper(), rE = rig(E, 600, 480, 215), wE = P.lines(E, [[1540, 200, 76, C.ink, "2 angles, 2 energies", "dou:two"], [1540, 310, 76, C.ink, "the same recipe", "dou:recipe"], [1540, 480, 72, C.blue, "robots, satellites", "bea:robot"], [1540, 640, 76, C.leaf, "x missing in L:", "cyc:missing"], [1540, 740, 76, C.leaf, "something is conserved", "cyc:conserved"], [1540, 910, 72, C.red, "T − V, not T + V", "trap:plus"]].map((q) => (q[4].length > 20 ? [...q.slice(0, 2), 68, ...q.slice(3)] : q)));
+const Y = P.ask(), wY = P.lines(Y, [[960, 400, 120, C.ink, "no z in L", "you:z"], [960, 720, 110, C.leaf, "the z-momentum stays", "yes:momentum"]]), st = stars(18);
+film("The Lagrangian", (t) => { t0 = t;
+  const s = scenes([[A], [B, "rec-0.2"], [D, "pen-0.2"], [E, "dou-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const q = rA.go(Math.floor(Math.max(0, t - 2.5) * 40)), k = go("ask:pull", 0.5) * (1 - go("lag:arrows", 0.5)); const v = (a, b, L) => { const n = Math.hypot(b[0] - a[0], b[1] - a[1]); return [a[0] + ((b[0] - a[0]) / n) * L, a[1] + ((b[1] - a[1]) / n) * L]; }, o = [600, 470], a = [q[0], q[1]], b = [q[2], q[3]]; fs[0].go(...a, ...v(a, o, 150), k); fs[1].go(...a, ...v(a, b, 130), k); fs[2].go(...b, ...v(b, a, 130), k); fs[3].go(...b, b[0], b[1] + 150, k); wA.go(); }
+  if (s === 1) wB.go();
+  if (s === 2) { const a = 0.7 * Math.cos(1.9 * since("pen")), x = 440 + 560 * Math.sin(a), y = 220 + 560 * Math.cos(a); set(pr, { d: `M440 220L${x} ${y}` }); set(pb, { cx: x, cy: y }); set(pa, { d: `M440 420A200 200 0 0 ${a > 0 ? 0 : 1} ${440 + 200 * Math.sin(a)} ${220 + 200 * Math.cos(a)}` }); set(th, { x: 440 + 260 * Math.sin(a / 2), y: 240 + 260 * Math.cos(a / 2) }); wD.go(); }
+  if (s === 3) { rE.go(Math.floor(since("dou") * 62), 420); wE.go(); }
+  if (s === 4) { Y.go(); wY.go(); }
+  st.burst(s === 1 ? "sim:works" : "yes:momentum", 960, s === 1 ? 820 : 700, 360);
+});
+}
+</script>
+</body>
+</html>

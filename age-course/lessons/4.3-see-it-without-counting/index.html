@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>4.3 See it without counting</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=block" />
+<style>#art text.kid { font-family: "Baloo 2", sans-serif; font-weight: 700; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="71.19" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="69.79" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('700 100px "Baloo 2"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film } = K;
+{ // the lesson
+const R = room(); op(R.window, 0); box(560, 110, 800, 560, C.cream, "art", 40, { stroke: C.blue, "stroke-width": 16 }); const D = Array.from({ length: 5 }, () => dot(0, 0, 58, C.blue)), lid = G(), dice = P.dice(), noor = kid("noor"), pp = pip(), n = badge(1500, 200, 105), hand = palm(), st = stars();
+box(-392, 0, 784, 544, C.gold, lid, 30); say(0, 350, "?", 260, C.white, lid);
+const L2 = { q1: [[760, 390], [1160, 390]], q2: [[720, 480], [960, 270], [1200, 480]], q4: [[760, 250], [1160, 250], [960, 390], [760, 530], [1160, 530]] };
+film("See it without counting", (t) => {
+  R.go(); const q = t >= at("q4") - 0.3 ? "q4" : t >= at("q2") - 0.3 ? "q2" : "q1", ans = { q1: "two", q2: "three", q4: "five" }[q], f = q + ".end+0.35", on = t >= at(f) && t < at(f) + 1.15, rev = t >= at(ans), inD = t > at("dice") - 0.3 && t < at("q4") - 0.4, pts = L2[q];
+  D.forEach((e, i) => { const s = pts[i] && !inD && t < at("you") - 0.3 ? 1 : 0; op(e, s); if (pts[i]) set(e, { cx: pts[i][0], cy: pts[i][1] + (rev ? hop(ans, 24) : 0), fill: { q1: C.blue, q2: C.red, q4: C.leaf }[q] }); });
+  // The lid slides up for a moment, then covers the dots until the answer.
+  const up = on ? Math.min(1, (t - at(f)) / 0.14, (at(f) + 1.15 - t) / 0.14) : rev ? go(ans + "-0.1", 0.3) : 0, last = t > at("you") - 0.3; put(lid, 960, 118, 1, 0, Math.max(0.001, 1 - up)); op(lid, inD || last || up > 0.99 || t < at("quick") - 0.4 ? 0 : 1); if (t < at("quick") - 0.4) D.forEach((e, i) => op(e, t > at("game:dots") && t < at("game:hide") && pts[i] ? pop("game:dots", 0.3) : 0));
+  const roll = clamp((t - at("pip.end+0.1")) / 1.2), face = t < at("d1") ? 1 : t < at("pip.end+0.1") ? [1, 2, 3, 4, 5].findLast((i) => t >= at(`d${i}`)) : roll < 1 ? 1 + (Math.floor(roll * 11) * 5) % 6 : 4;
+  op(dice, inD ? 1 : 0); dice.show(face); const thr = t > at("pip") - 0.3 && roll <= 0; put(dice, 960 + (thr ? 400 * go("pip-0.3", 0.5) : roll > 0 ? 400 * (1 - roll) : 0), 390 + (roll > 0 && roll < 1 ? -110 * Math.abs(Math.sin(roll * 9.4)) * (1 - roll) : 0) + hops(["d1", "d2", "d3", "d4", "d5"], 26, 0.35), 1.75 * pop("dice", 0.4), roll > 0 && roll < 1 ? -720 * (1 - roll) ** 1.4 : 0);
+  const num = [["two", 2, "q2"], ["three", 3, "dice"], ["d1", 1, "d2"], ["d2", 2, "d3"], ["d3", 3, "d4"], ["d4", 4, "d5"], ["d5", 5, "pip"], ["four", 4, "q4"], ["five", 5, "you"]].findLast(([r]) => t >= at(r)); n.show(num ? num[1] : "", num && t < at(num[2]) - 0.2 ? pop(num[0], 0.35) : 0);
+  op(hand, last ? go("you", 0.4) * (1 - go("bye-0.2", 0.3)) : 0); put(hand, 960, 470, 0.95); const h3 = go("you:three-0.2", 0.25); hand.show([h3, h3, h3, 0, 0]);
+  const hm = [["q1", "two"], ["q2", "three"], ["q3", "four"], ["q4", "five"]].some(([a, b]) => t > at(a) && t < at(b)), yes = ["two", "three", "four", "five"].some((i) => during(i));
+  noor.pose({ x: 270, y: 1015, s: 1.75, look: [0.9, -0.5], mood: yes ? "open" : hm ? "oh" : "smile", rh: t > at("bye") ? wave(1) : yes ? [80, -245] : undefined, up: hops(["two", "three", "four", "five"], 40) }); pp.pose({ x: 1640, y: 1015, s: 1.75, look: [-0.9, -0.5], talk: during("pip"), up: hops(["pip", "five"], 60), flap: roll > 0 && roll < 0.3 });
+  st.burst("five", 960, 390, 640);
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>16.36 The Doppler effect</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 16; window.SUBJECT = "Physics";</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="186.37" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="184.97" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+const { $, at, go, line, show, track, set, add, clamp } = L;
+const { C, G, put, op, dot, oval, box, shape, ln, say, pop, hop, hops, during, shake, cloud, meadow, room, kid, pip, wave, palm, arrow, claps, badge, counter, stars, ring, trip, scenes, film, crew, wash } = K, { now } = K;
+{ // the lesson
+const O = { stroke: C.ink, "stroke-width": 6 };
+const amb = (p) => { const g = G(p); shape("M-120 -36V-130H60L120 -80V-36Z", "#fffdf6", g, O); box(-96, -108, 20, 60, C.red, g, 0); box(-116, -88, 60, 20, C.red, g, 0); shape("M52 -118L96 -80H52Z", C.sky, g); g.l = box(-20, -152, 36, 22, C.blue, g, 5); [-66, 70].forEach((x) => dot(x, -30, 28, C.ink, g)); return g; };
+const mkR = (p, n, c = C.blue) => Array.from({ length: n }, () => dot(0, 0, 1, "none", p, { stroke: c, "stroke-width": 7 }));
+const rings = (R, q, x0, y, v, c, T) => R.forEach((e, i) => { const k = Math.floor(q / T) - i, te = k * T, r = c * (q - te); if (k < 0 || r < 1) return op(e, 0); set(e, { cx: x0 + v * te, cy: y, r }); op(e, Math.max(0, 0.9 - r / 1300)); });
+const A = P.paper({ grid: false, bg: "#e6eef2" }); box(0, 640, 1920, 440, "#b9bcc0", A, 0); const rA = mkR(A, 12), aA = amb(A), ear = put(G(A), 1500, 0), wA = P.lines(A, [[960, 110, 90, C.ink, "standing: circles with one centre", "sti:centre", "mov"], [430, 870, 84, C.blue, "behind: lower", "hea:lower"], [1480, 870, 84, C.red, "in front: higher", "hea:higher"]]);
+const B = P.paper(), wB = P.lines(B, [[960, 170, 90, C.ink, "the wave is shorter by v · T", "cal:shorter"], [960, 370, 130, C.red, "f′ = f · c ÷ (c − v)", "for:minus"], [960, 540, 76, C.ink, "coming: −    going: +", "for:plus"], [960, 730, 90, C.red, "640 × 340 ÷ 320 = 680 Hz", "exa:eighty"], [960, 880, 90, C.blue, "going: 604 Hz", "exa:four"]]);
+const D = P.paper(), dx = P.axes(D, 200, 860, 1500, 640, 0, "time", "note", 60), dc = ln("M200 380H930Q960 380 975 560Q990 740 1020 740H1640", C.red, 14, D, { pathLength: 1, "stroke-dasharray": 1 }), dt = ln("M200 560H1640", C.grey, 6, D, { "stroke-dasharray": "16 14" }), wD = P.lines(D, [[560, 290, 80, C.red, "high, all the time", "jum:high"], [1330, 660, 80, C.blue, "low", "jum:drops"], [1400, 490, 64, C.grey, "the driver", "jum"]]);
+const E = P.paper(), crr = put(P.car(E, C.red), 1450, 760, 1.5), gun = G(E); box(-70, -40, 150, 80, C.ink, gun, 14); box(-20, 30, 44, 110, C.ink, gun, 8); put(gun, 260, 600); const rw = P.fn(E, C.blue, 10), rb = P.fn(E, C.red, 10), wE = P.lines(E, [[960, 130, 90, C.ink, "a slightly different frequency: the speed", "rad:frequency"], [960, 950, 84, C.leaf, "ultrasound shows how fast the blood runs", "blo:fast"]]);
+const F = P.paper({ grid: false, bg: "#dbe8f2" }), rF = mkR(F, 14), jt = P.jet(F), cone = [0, 1].map(() => ln("", C.red, 11, F)), wF = P.lines(F, [[500, 130, 90, C.red, "the sonic boom", "fas:sonic"], [1380, 960, 84, C.ink, "light: Δλ ÷ λ = v ÷ c", "lig:v"], [500, 960, 76, C.ink, "speed of sound: the air's", "trap:air"]]);
+const Y = P.ask(), rY = mkR(Y, 8), tr = put(P.train ? P.car(Y, C.blue) : G(Y), 0, 0), wY = P.lines(Y, [[960, 330, 90, C.ink, "going away: longer or shorter?", "you:longer"], [1500, 620, 110, C.red, "longer", "yes:longer"], [1500, 800, 110, C.leaf, "a lower note", "yes:lower"]]), st = stars(18);
+film("The Doppler effect", (t) => {
+  const s = scenes([[A], [B, "cal-0.2"], [D, "jum-0.2"], [E, "rad-0.2"], [F, "fas-0.2"], [Y, "you-0.2"]]);
+  if (s === 0) { const m = t > at("mov") - 0.2, q = m ? (t - at("mov") + 0.4) % 9 : Math.max(0, t - 2.4), v = m ? 130 : t < at("sti") ? 0 : 0, x0 = m ? 380 : 960; rings(rA, q, x0, 560, v, 300, 0.42); put(aA, x0 + v * q, 700, 1); set(aA.l, { fill: Math.sin(t * 12) > 0 ? C.blue : C.sky }); wA.go(); }
+  if (s === 1) wB.go();
+  if (s === 2) { set(dc, { "stroke-dashoffset": 1 - clamp((t - at("jum")) / 7) }); wD.go(); }
+  if (s === 3) { rw.go((x) => 560 - 40 * Math.sin(x / 26 - t * 8), 360, 1260, go("rad:waves", 0.8)); rb.go((x) => 700 - 40 * Math.sin(x / 21 + t * 9), 360, 1240, go("rad:back", 0.8)); wE.go(); }
+  if (s === 4) { const q = (t - at("fas")) % 7, v = 330, c = 190, x0 = 100, x = x0 + v * q; rings(rF, q, x0, 520, v, c, 0.36); put(jt, x, 520, 1); const a = Math.asin(c / v), L = 600, k = go("fas:cone", 0.5); cone.forEach((e, i) => set(e, { d: k ? `M${x + 120} 520L${x + 120 - L * Math.cos(a)} ${520 + (i ? 1 : -1) * L * Math.sin(a)}` : "" })); wF.go(); }
+  if (s === 5) { const q = (t - at("you")) % 8; rings(rY, q, 1000, 640, -100, 230, 0.5); put(tr, 1000 - 100 * q, 700, 1); tr.go && tr.go(-100 * q); Y.go(); wY.go(); }
+  st.burst(s === 1 ? "exa:eighty" : "yes:lower", s === 1 ? 960 : 1500, s === 1 ? 730 : 800, 330);
+});
+}
+</script>
+</body>
+</html>
