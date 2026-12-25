@@ -28,6 +28,7 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 021 The lost bath toys, 1992. Verdict "On holiday". `nnFZp_YVlJ4`, 26 Dec 00:00
 - 022 The pizza funeral, 1973. Verdict "Rest in pizza". `fAJBZxcxiQ8`, 26 Dec 01:00
 - 023 The steel lid and the atomic test, 1957. Verdict "Flipped its lid". `pNNu-MsPN2w`, 26 Dec 02:00
+- 024 Switzerland invades Liechtenstein by mistake, 2007. Verdict "Nobody noticed". `Ihh91Iz6iOE`, 26 Dec 03:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
