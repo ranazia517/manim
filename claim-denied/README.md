@@ -22,6 +22,7 @@ Each episode is a page whose picture depends only on the time, like the lessons 
 - Change the claimant, the way the story unfolds, the look, the music and the verdict every time. YouTube does not pay for interchangeable videos.
 - No wolves, animals in suits, noir, or marketing exposés.
 - One Short goes public each hour, on the hour, never several at once (user, 24 Dec 2026). Upload every finished Short as soon as YouTube accepts it, with `"privacyStatus": "private"` and `"publishAt"` set to the next free hour in UTC (at least 15 minutes ahead); YouTube makes it public then. Give each its playlist, captions and a check that `publishAt` was stored, and list it with its hour under "Scheduled" in `backlog.md`. The next run moves it to "Done" once it is public.
+- Every finished MP4 is also kept in the private Google Drive folder "Claim Denied Shorts" (user, 25 Dec 2026), whether or not YouTube has taken it yet. The Drive connector refuses files over 7 MB, so open a resumable upload with the Zapier Drive request (`POST https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable`, folder id in `parents`), send the file with `curl -X PUT`, and compare the returned `md5Checksum` with the local file. The folder id is in the project memory.
 - Not made for kids. Shorts count toward the channel's upload limit; Math & Physics leaves room for about 24 a day. If YouTube refuses one, stop uploading for that run, leave it under "waiting", and keep making the next ones.
 - Keep keys, tokens and upload addresses out of this repository.
 
