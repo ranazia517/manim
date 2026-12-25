@@ -32,6 +32,7 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 025 The wrong-way flight to Ireland, 1938. Verdict "Wrong way". `Is0a8pP73T4`, 26 Dec 04:00
 - 026 The girl sent by parcel post, 1914. Verdict "Special delivery". `2EPF0GHp7HM`, 26 Dec 05:00
 - 027 The loneliest tree, hit by a truck, 1973. Verdict "How?". `NWXbKZRWs6U`, 26 Dec 06:00
+- 028 The two escaped pigs, 1998. Verdict "Free range". `TxMD7EstFak`, 26 Dec 07:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
