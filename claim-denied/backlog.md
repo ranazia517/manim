@@ -39,6 +39,7 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 - 032 The man who sold the Eiffel Tower, 1925. Verdict "Not for sale". `032-eiffel/032-eiffel.mp4`
+- 033 Wojtek the soldier bear, 1942. Verdict "All aboard". `033-bear/033-bear.mp4`
 
 ## Next
 - 014 Tacoma Narrows Bridge, 1940: the insurance agent had pocketed the premium.
