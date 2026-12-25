@@ -41,6 +41,7 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 032 The man who sold the Eiffel Tower, 1925. Verdict "Not for sale". `032-eiffel/032-eiffel.mp4`
 - 033 Wojtek the soldier bear, 1942. Verdict "All aboard". `033-bear/033-bear.mp4`
 - 034 The strangest Olympic marathon, 1904. Verdict "Nice drive". `034-marathon/034-marathon.mp4`
+- 035 Dord, the dictionary word that was a typo, 1934. Verdict "Typo". `035-dord/035-dord.mp4`
 
 ## Next
 - 014 Tacoma Narrows Bridge, 1940: the insurance agent had pocketed the premium.
