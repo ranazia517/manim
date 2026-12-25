@@ -38,6 +38,7 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 031 Boaty McBoatface, 2016. Verdict "McApproved". `qbiLGGQ77PA`, 26 Dec 10:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
+- 032 The man who sold the Eiffel Tower, 1925. Verdict "Not for sale". `032-eiffel/032-eiffel.mp4`
 
 ## Next
 - 014 Tacoma Narrows Bridge, 1940: the insurance agent had pocketed the premium.
