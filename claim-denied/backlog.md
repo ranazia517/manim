@@ -26,6 +26,7 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 019 The pigeon-guided missile, 1944. Verdict "Overqualified". `DizPx2jha-o`, 25 Dec 22:00
 - 020 London's Millennium Bridge, 2000. Verdict "Needs support". `H8dF1-_B534`, 25 Dec 23:00
 - 021 The lost bath toys, 1992. Verdict "On holiday". `nnFZp_YVlJ4`, 26 Dec 00:00
+- 022 The pizza funeral, 1973. Verdict "Rest in pizza". `fAJBZxcxiQ8`, 26 Dec 01:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
