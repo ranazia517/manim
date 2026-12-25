@@ -12,17 +12,17 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 ## Scheduled on YouTube (public at the hour given, UTC)
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
-- 006 Car-melting skyscraper, 2013. Verdict "Sun: innocent". Checked and ready: `006-sun/006-sun.mp4`. Refused for the upload limit at 18:30 UTC on 24 Dec; refused again at 19:30 UTC. At 20:30 UTC the call failed twice with "429 Too Many Requests" instead; upload limit again at 21:30 UTC; 429 twice at 22:30 UTC; 429 three times around 23:30 UTC.
+- 006 Car-melting skyscraper, 2013. Verdict "Sun: innocent". Checked and ready: `006-sun/006-sun.mp4`. Refused for the upload limit at 18:30 UTC on 24 Dec; refused again at 19:30 UTC. At 20:30 UTC the call failed twice with "429 Too Many Requests" instead; upload limit again at 21:30 UTC; 429 twice at 22:30 UTC; 429 three times around 23:30 UTC; 429 twice at 00:30 UTC on 25 Dec (reading still works, only uploads are refused).
 - 007 Hanoi rat bounty, 1902. Verdict "Well played". `007-rats/007-rats.mp4`, after 006.
 - 008 Lake Peigneur, 1980. Verdict "Returned". `008-lake/008-lake.mp4`, after 007.
 - 009 Sweden changes sides of the road, 1967. Verdict "It worked". `009-switch/009-switch.mp4`, after 008.
 - 010 Mars Climate Orbiter, 1999. Verdict "Check units". `010-units/010-units.mp4`, after 009.
 - 011 Kentucky meat shower, 1876. Verdict "Probably birds". `011-meat/011-meat.mp4`, after 010.
 - 012 Garbage barge Mobro 4000, 1987. Verdict "Try recycling". `012-barge/012-barge.mp4`, after 011.
+- 013 Boaty McBoatface, 2016. Verdict "She earned it". `013-boaty/013-boaty.mp4`, after 012.
 
 ## Next
 - 010 Project Habakkuk: a ship made of ice and sawdust.
-- 011 Boaty McBoatface, 2016: a claim for hurt dignity.
 - 013 London's Millennium Bridge, 2000: it wobbles because people walk.
 - 014 Tacoma Narrows Bridge, 1940: the insurance agent had pocketed the premium.
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.

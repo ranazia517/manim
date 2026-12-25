@@ -1,0 +1,5 @@
+- https://www.theguardian.com/environment/2016/apr/17/boaty-mcboatface-wins-poll-to-name-polar-research-vessel (124,109 votes; Attenborough fifth with 10,284; James Hand, who suggested Boaty McBoatface, voted for Attenborough)
+- https://www.bbc.com/news/uk-36225652 (ship named after Attenborough, submersible named Boaty)
+- https://oceannews.com/news/subsea-and-survey/noc-s-alr-boaty-mcboatface-completes-first-under-ice-antarctic-mission/ and Gizmodo (51 hours under the Antarctic ice, early 2018)
+- https://en.wikipedia.org/wiki/Boaty_McBoatface
+- Left out: the Iceland to Scotland trip, because a check by search found no clear second source for its length.
