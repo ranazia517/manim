@@ -30,6 +30,7 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 023 The steel lid and the atomic test, 1957. Verdict "Flipped its lid". `pNNu-MsPN2w`, 26 Dec 02:00
 - 024 Switzerland invades Liechtenstein by mistake, 2007. Verdict "Nobody noticed". `Ihh91Iz6iOE`, 26 Dec 03:00
 - 025 The wrong-way flight to Ireland, 1938. Verdict "Wrong way". `Is0a8pP73T4`, 26 Dec 04:00
+- 026 The girl sent by parcel post, 1914. Verdict "Special delivery". `2EPF0GHp7HM`, 26 Dec 05:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
@@ -41,6 +42,8 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 026 Operation Cat Drop, Borneo: check carefully, partly legend.
 - 028 Sinclair C5, 1985: a launch in the snow.
 - 030 The Kansas City library book or Berkeley Pit geese: find something kinder.
+- Mail-carrying cats of Liege, 1870s: DROP, it was newspaper satire (RTBF, 2023).
+- Vdara: too close to 006, skip.
 - 031 Cobra effect in Delhi: probably a legend, use only as "unproven".
 
 ## Set aside: company marketing stories (rule: no marketing exposés)
