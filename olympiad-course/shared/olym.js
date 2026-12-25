@@ -274,7 +274,7 @@
       };
       for (const [j, w] of z.clocks || []) { const a = R(`${j}.end`); clock(a, w).in(`${j}.end-0.3`).out(a + w - z.start, 0.25); }
       if (z.tryAt) {
-        if (z.hint) { const n = s.g(960, z.hintY || 968, (q) => { q.box(0, 0, Math.min(1660, 120 + z.hint.replace(/\{\w+:|[{}~^]/g, "").length * 24), 92, "#fbf1d3", { st: "gold", r: 46, sw: 5 }); q.t(0, -2, `{g:Hint:} ${z.hint}`, 50); }); n.in(z.hintAt, "up"); }
+        if (z.hint) { const n = s.g(960, z.hintY || 968, (q) => { q.box(0, 0, Math.min(1660, 120 + z.hint.replace(/\{\w+:|[{}~^]/g, "").length * 24 + (z.hint.match(/[∠A-ZΩω⟂→↔≡]/g) || []).length * 12 + (z.hint.match(/∠/g) || []).length * 24), 92, "#fbf1d3", { st: "gold", r: 46, sw: 5 }); q.t(0, -2, `{g:Hint:} ${z.hint}`, 50); }); n.in(z.hintAt, "up"); }
         clock(R(`${z.n}.end`), z.wait).in(`${z.n}.end-0.4`);
       }
     });
