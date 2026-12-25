@@ -35,6 +35,7 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 028 The two escaped pigs, 1998. Verdict "Free range". `TxMD7EstFak`, 26 Dec 07:00
 - 029 The spaghetti trees on television, 1957. Verdict "Add cheese". `v_ZtxX-FM8I`, 26 Dec 08:00
 - 030 Inky the octopus escapes, 2016. Verdict "Legged it". `k0sx7MyWe6E`, 26 Dec 09:00
+- 031 Boaty McBoatface, 2016. Verdict "McApproved". `qbiLGGQ77PA`, 26 Dec 10:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
