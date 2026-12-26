@@ -55,6 +55,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 048 The monkey selfie, 2011 to 2018. Verdict "No credit". `kbHpUz0Sli8`, 27 Dec 02:00
 - 049 The bomb that needed a chicken, Blue Peacock, 1957. Verdict "Chickened out". `dez3P6WzRMU`, 27 Dec 03:00
 - 050 Emperor Norton of San Francisco, 1859. Verdict "Self-made". `o2xrw07VNdI`, 27 Dec 04:00
+- 051 12,150 puddings for 1.25 million air miles, 1999. Verdict "Just desserts". `sInZ7fFASA8`, 27 Dec 05:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 

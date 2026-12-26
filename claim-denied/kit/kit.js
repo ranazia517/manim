@@ -72,7 +72,7 @@ function person({ who = "O", skin = "#c98a62", shirt = TEAL, trousers = "#3f5fa8
       + (glasses ? `<circle cx="-42" cy="-632" r="36" fill="none" stroke="${INK}" stroke-width="8"/><circle cx="42" cy="-632" r="36" fill="none" stroke="${INK}" stroke-width="8"/>` : "")
       + el(0, -590, 24, 20, "rgba(120,50,20,.28)") + (m > .12 ? el(0, -528, 24 + 14 * m, 6 + 24 * m, "#6d1f2c") : line(`M-30 -526Q0 ${-526 - 16 + mood * 34} 30 -526`, 8, "#6d1f2c"))
       + (moustache ? p("M0 -566Q-60 -580 -78 -540Q-40 -548 0 -548Q40 -548 78 -540Q60 -580 0 -566Z", moustache) : "")
-      + line(`M-66 ${-672 + mood * 4}L-22 ${-684 - (1 - mood) * 8}M66 ${-672 + mood * 4}L22 ${-684 - (1 - mood) * 8}`, 11, brows))
+      + line(`M-66 ${-672 + mood * 4}L-22 ${-684 - (1 - mood) * 8 + Math.max(0, mood) * 16}M66 ${-672 + mood * 4}L22 ${-684 - (1 - mood) * 8 + Math.max(0, mood) * 16}`, 11, brows))
     + (HATS[hat] ? cut(HATS[hat](hatColor)) : "") + arm(1, armR, holdR);
 }
 // ---------- props ----------
