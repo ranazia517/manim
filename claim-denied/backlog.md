@@ -49,6 +49,7 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 040 The Berners Street hoax, 1810. Verdict "Not home". `040-door/040-door.mp4`
 - 041 The Pig War, 1859. Verdict "Hogwash". `041-pig/041-pig.mp4`
 - 042 The Supreme Court judges the tomato, 1893. Verdict "Vegetable". `042-tomato/042-tomato.mp4`
+- 043 HMS Diamond Rock, the rock that was a ship, 1804. Verdict "Unsinkable". `043-rock/043-rock.mp4`
 
 ## Next
 - 014 Tacoma Narrows Bridge, 1940: the insurance agent had pocketed the premium.
