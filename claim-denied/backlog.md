@@ -44,6 +44,7 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 035 Dord, the dictionary word that was a typo, 1934. Verdict "Typo". `035-dord/035-dord.mp4`
 - 036 The Gävle goat that keeps burning, 1966 to 2023. Verdict "Try bricks". `036-goat/036-goat.mp4`
 - 037 Rabbit Hash elects a dog as mayor, 2020. Verdict "Good boy". `037-mayor/037-mayor.mp4`
+- 038 One red paperclip swapped up to a house, 2006. Verdict "Upgraded". `038-paperclip/038-paperclip.mp4`
 
 ## Next
 - 014 Tacoma Narrows Bridge, 1940: the insurance agent had pocketed the premium.
