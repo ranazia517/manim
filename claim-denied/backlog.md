@@ -51,6 +51,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 044 The Great Moon Hoax, 1835. Verdict "Moonshine". `Jm0HI5opaRs`, 26 Dec 22:00
 - 045 Bielefeld, the city that does not exist, 2019. Verdict "Totally real". `7WRG-SV8f2Y`, 26 Dec 23:00
 - 046 The great maple syrup heist, 2012. Verdict "Syruptitious". `e8trjnOeiP8`, 27 Dec 00:00
+- 047 Sir Nils Olav, the penguin general, 1972 to 2023. Verdict "Outranked". `8yVHU3p683k`, 27 Dec 01:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
