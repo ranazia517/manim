@@ -56,11 +56,11 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 049 The bomb that needed a chicken, Blue Peacock, 1957. Verdict "Chickened out". `dez3P6WzRMU`, 27 Dec 03:00
 - 050 Emperor Norton of San Francisco, 1859. Verdict "Self-made". `o2xrw07VNdI`, 27 Dec 04:00
 - 051 12,150 puddings for 1.25 million air miles, 1999. Verdict "Just desserts". `sInZ7fFASA8`, 27 Dec 05:00
+- 052 Tacoma Narrows Bridge and the pocketed insurance, 1940. Verdict "Cover blown". `DhaLQ2WlDxg`, 27 Dec 06:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
 ## Next
-- 014 Tacoma Narrows Bridge, 1940: the insurance agent had pocketed the premium.
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
 - 019 Acoustic Kitty, 1960s: the spy cat. Check the taxi story, it is disputed.
 - 024 Walkie-talkie to Vdara: the hotel "death ray", Las Vegas.
