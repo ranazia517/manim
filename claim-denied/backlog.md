@@ -50,6 +50,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 043 HMS Diamond Rock, the rock that was a ship, 1804. Verdict "Unsinkable". `UP7ZjEdxhBA`, 26 Dec 21:00
 - 044 The Great Moon Hoax, 1835. Verdict "Moonshine". `Jm0HI5opaRs`, 26 Dec 22:00
 - 045 Bielefeld, the city that does not exist, 2019. Verdict "Totally real". `7WRG-SV8f2Y`, 26 Dec 23:00
+- 046 The great maple syrup heist, 2012. Verdict "Syruptitious". `e8trjnOeiP8`, 27 Dec 00:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
