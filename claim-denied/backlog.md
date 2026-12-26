@@ -45,6 +45,7 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 036 The Gävle goat that keeps burning, 1966 to 2023. Verdict "Try bricks". `036-goat/036-goat.mp4`
 - 037 Rabbit Hash elects a dog as mayor, 2020. Verdict "Good boy". `037-mayor/037-mayor.mp4`
 - 038 One red paperclip swapped up to a house, 2006. Verdict "Upgraded". `038-paperclip/038-paperclip.mp4`
+- 039 The Cardiff Giant and the fake of the fake, 1869. Verdict "Both fake". `039-giant/039-giant.mp4`
 
 ## Next
 - 014 Tacoma Narrows Bridge, 1940: the insurance agent had pocketed the premium.
