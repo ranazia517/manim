@@ -53,6 +53,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 046 The great maple syrup heist, 2012. Verdict "Syruptitious". `e8trjnOeiP8`, 27 Dec 00:00
 - 047 Sir Nils Olav, the penguin general, 1972 to 2023. Verdict "Outranked". `e8D31mztAe4` (fast start), 27 Dec 01:00
 - 048 The monkey selfie, 2011 to 2018. Verdict "No credit". `kbHpUz0Sli8`, 27 Dec 02:00
+- 049 The bomb that needed a chicken, Blue Peacock, 1957. Verdict "Chickened out". `dez3P6WzRMU`, 27 Dec 03:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
