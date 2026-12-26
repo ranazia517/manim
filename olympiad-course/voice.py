@@ -13,6 +13,8 @@ sys.path[:0] = [str(HERE.parent / "course"), str(HERE.parent / "age-course")]
 import build_voice  # noqa: E402
 import sounds  # noqa: E402
 
+sounds.MAKE["steam"] = sounds.MAKE["sizzle"]
+
 CACHE = Path.home() / ".cache/olympiad-voice"
 CACHE.mkdir(parents=True, exist_ok=True)
 Real, model = build_voice.Kokoro, []
