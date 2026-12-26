@@ -39,19 +39,19 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 032 The man who sold the Eiffel Tower, 1925. Verdict "Not for sale". `RDJmmdOvryY`, 26 Dec 10:00
 - 033 Wojtek the soldier bear, 1942. Verdict "All aboard". `oa6N-BkX5Ww`, 26 Dec 11:00
 - 034 The strangest Olympic marathon, 1904. Verdict "Nice drive". `ltUcV8lcA84`, 26 Dec 12:00
-- 035 Dord, the dictionary word that was a typo, 1934. Verdict "Typo". `VrfZCP6yOFo`, 26 Dec 13:00
+- 035 Dord, the dictionary word that was a typo, 1934. Verdict "Typo". `W0W0GJSU7wI` (fast start), 26 Dec 13:00
 - 036 The Gävle goat that keeps burning, 1966 to 2023. Verdict "Try bricks". `dGC21EjKMy4`, 26 Dec 14:00
-- 037 Rabbit Hash elects a dog as mayor, 2020. Verdict "Good boy". `cK48GLCDpi4`, 26 Dec 15:00
+- 037 Rabbit Hash elects a dog as mayor, 2020. Verdict "Good boy". `XmQfAdxbWBw` (fast start), 26 Dec 15:00
 - 038 One red paperclip swapped up to a house, 2006. Verdict "Upgraded". `ttF3oBop0Gg`, 26 Dec 16:00
-- 039 The Cardiff Giant and the fake of the fake, 1869. Verdict "Both fake". `f8WkJo8WyVA`, 26 Dec 17:00
+- 039 The Cardiff Giant and the fake of the fake, 1869. Verdict "Both fake". `feB2Q88lbAc` (fast start), 26 Dec 17:00
 - 040 The Berners Street hoax, 1810. Verdict "Not home". `-NruyCRFHjc`, 26 Dec 18:00
-- 041 The Pig War, 1859. Verdict "Hogwash". `4SBCMuDfW5E`, 26 Dec 19:00
+- 041 The Pig War, 1859. Verdict "Hogwash". `zVpR_Zm9NHo` (fast start), 26 Dec 19:00
 - 042 The Supreme Court judges the tomato, 1893. Verdict "Vegetable". `KHNRHRk4ogE`, 26 Dec 20:00
-- 043 HMS Diamond Rock, the rock that was a ship, 1804. Verdict "Unsinkable". `UP7ZjEdxhBA`, 26 Dec 21:00
+- 043 HMS Diamond Rock, the rock that was a ship, 1804. Verdict "Unsinkable". `E1IfYu6PIi8` (fast start), 26 Dec 21:00
 - 044 The Great Moon Hoax, 1835. Verdict "Moonshine". `Jm0HI5opaRs`, 26 Dec 22:00
-- 045 Bielefeld, the city that does not exist, 2019. Verdict "Totally real". `7WRG-SV8f2Y`, 26 Dec 23:00
+- 045 Bielefeld, the city that does not exist, 2019. Verdict "Totally real". `Tu8ywVHLURg` (fast start), 26 Dec 23:00
 - 046 The great maple syrup heist, 2012. Verdict "Syruptitious". `e8trjnOeiP8`, 27 Dec 00:00
-- 047 Sir Nils Olav, the penguin general, 1972 to 2023. Verdict "Outranked". `8yVHU3p683k`, 27 Dec 01:00
+- 047 Sir Nils Olav, the penguin general, 1972 to 2023. Verdict "Outranked". `e8D31mztAe4` (fast start), 27 Dec 01:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
@@ -75,3 +75,10 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 
 ## Held back (private on YouTube, not scheduled)
 - 031 Boaty McBoatface again, 2016: repeats 013, made by mistake. `qbiLGGQ77PA`, unscheduled 26 Dec 07:35 UTC. Do not schedule unless the user asks.
+- 035, slower first version. `VrfZCP6yOFo`, unscheduled 26 Dec. Replaced by `W0W0GJSU7wI`.
+- 037, slower first version. `cK48GLCDpi4`, unscheduled 26 Dec. Replaced by `XmQfAdxbWBw`.
+- 039, slower first version. `f8WkJo8WyVA`, unscheduled 26 Dec. Replaced by `feB2Q88lbAc`.
+- 041, slower first version. `4SBCMuDfW5E`, unscheduled 26 Dec. Replaced by `zVpR_Zm9NHo`.
+- 043, slower first version. `UP7ZjEdxhBA`, unscheduled 26 Dec. Replaced by `E1IfYu6PIi8`.
+- 045, slower first version. `7WRG-SV8f2Y`, unscheduled 26 Dec. Replaced by `Tu8ywVHLURg`.
+- 047, slower first version. `8yVHU3p683k`, unscheduled 26 Dec. Replaced by `e8D31mztAe4`.
