@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M14.3 Finding the equality case first</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M14.3"; window.MARKS = {"0":{"a":"s0l1:b#2","b":"s0l2:eight#1","c":"s0l3:wrong#1"},"1":{"a":"s1l1:moment#1","b":"s1l2:one#5","c":"s1l3:together#1","d":"s1l4:map#1"},"2":{"a":"s2l1:nine#1","b":"s2l2:a#2","c":"s2l3:a#5","d":"s2l4:nine#1","e":"s2l5:eight#1"},"3":{"a":"s3l1:x#3","b":"s3l2:two#3","c":"s3l3:forbidden#1","d":"s3l4:ten#2"},"4":{"a":"s4l1:equal#1","b":"s4l2:value#1","c":"s4l3:always#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="280.58" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="279.18" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M14.3", title: "Equality case first" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "when is each step equal?", hintY: 0, draw: (s) => { s.t(900, 220, "a + b = 1", 96, { c: "b" }).in(1); s.t(900, 360, "(1 + {f:1|a})(1 + {f:1|b})  smallest?", 100).in("a-2"); s.steps(420, 520, [["2+1.5", "1 + {f:1|a} ≥ {f:2|√a},   1 + {f:1|b} ≥ {f:2|√b}"], ["b-5", "product ≥ {f:4|√(ab)} ≥ {r:8}"]], { size: 78, gap: 150, w: 1200 }); s.no(1430, 670, 1.3).in("c"); } },
+{ k: "idea", n: 4, name: "Ask: when is it equal?", draw: (s) => { const L = (x, col, m, w) => { s.box(x, 420, 300, 130, "none", { st: col, sw: 26, r: 65 }).in(m); s.t(x, 560, w, 76, { c: col === "red" ? "r" : "b" }).in(m + "+0.8"); }; L(520, "red", "2", "a = 1"); L(960, "red", "b-1", "b = 1"); L(1400, "blue", "3", "a = b = {f:1|2}"); s.t(960, 260, "tight at the same moment?", 92, { c: "p" }).in("a-2"); s.no(960, 700, 1.6).in("c"); s.t(960, 870, "first guess the equality case, then choose the step", 80, { c: "e" }).in("d"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { s.steps(130, 250, [["a-2", "a = b = {f:1|2}:   3 · 3 = {r:9}"], ["b-3", "1 + {f:1|a} + {f:1|b} + {f:1|ab}"], ["c-4", "= 1 + {f:a + b|ab} + {f:1|ab} = 1 + {f:2|ab}"], ["4+3", "ab ≤ {f:1|4}   →   {f:2|ab} ≥ 8"], ["d", "{e:value ≥ 9 ■}"]], { size: 82, gap: 148, w: 1100 }); const p = s.plot(1260, 330, 520, 420, { x: [0, 1, 0.5], y: [0, 20, 5], size: 40, xl: "a" }); p.curve((a) => (1 + 1 / a) * (1 + 1 / (1 - a)), 0.125, 0.875, "blue", 9).in(1); p.pt(0.5, 9, "red", 20).in("a"); s.ln([[p.X(0), p.Y(8)], [p.X(1), p.Y(8)]], "grey", 6, { dash: "14 12" }).in("e"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const p = s.plot(180, 280, 760, 500, { x: [0, 8, 2], y: [0, 20, 4], grid: 1, size: 44, xl: "x" }); const f = (x) => 2 * x + 8 / x; p.curve(f, 0.42, 8, "blue", 9).in("a-1"); p.pt(2, 8, "green", 20).in("b"); s.poly([[p.X(0), p.Y(20)], [p.X(4), p.Y(20)], [p.X(4), p.Y(0)], [p.X(0), p.Y(0)]], "red", { o: 0.18, st: "none" }).in("c"); p.pt(4, 10, "red", 20).in("4+3"); s.steps(1060, 290, [["a", "2x · {f:8|x} = 16"], ["2+4", "2x + {f:8|x} ≥ {e:8}"], ["3", "but now x ≥ 4"], ["4+8", "{f:x|2} + {f:8|x} ≥ 4"], ["4+13", "{f:3x|2} ≥ 6,  total ≥ {r:10}"]], { size: 78, gap: 138, w: 800 }); } },
+{ k: "trap", n: 3, name: "", draw: (s) => { s.table(960, 250, [["step", "equal for"], ["{@1:step 1}", "{@1+1:a = 1}"], ["{@1+1.6:step 2}", "{@1+2.4:b = 1}"], ["{@1+3:step 3}", "{@1+3.6:a = b}"]], { cw: 560, rh: 115, size: 78, head: 1 }).in(0.3); s.no(1620, 480, 1.4).in("b-3"); s.t(960, 840, "all tight together?  Only then: smallest value", 80, { c: "p" }).in("b"); } },
+{ k: "turn", n: 6, name: "", turn: [["Find the smallest value of 3x + 12/x for positive x.","Find the smallest value of three x plus twelve over x, for positive x.","3x · 12/x = 36, so at least 12, reached at x = 2"],["x + y = 10. Find the smallest value of x² + y².","x plus y is ten. Find the smallest value of x squared plus y squared.","Guess 5 and 5: 50. Proof: 2(x² + y²) ≥ (x + y)² = 100"],["Positive a, b, c with a + b + c = 1. Find the smallest value of 1/a + 1/b + 1/c.","Positive numbers a, b and c have the sum one. Find the smallest value of one over a, plus one over b, plus one over c.","Guess 1/3 each: 9. Proof: 1/a + 9a ≥ 6, and so on; add: sum + 9 ≥ 18"]], size: 56, next: "Splitting cleverly" }
+]);
+</script>
+</body>
+</html>

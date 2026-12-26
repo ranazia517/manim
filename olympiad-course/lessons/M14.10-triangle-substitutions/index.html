@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M14.10 Triangle substitutions</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M14.10"; window.MARKS = {"0":{"a":"s0l1:c#1","b":"s0l2:second#1","c":"s0l3:larger#1"},"1":{"a":"s1l1:long#1","b":"s1l2:c#1","c":"s1l3:y#2","d":"s1l4:positive#1"},"2":{"a":"s2l1:left#1","b":"s2l2:y#3","c":"s2l3:on#1","d":"s2l4:z#1","e":"s2l5:sides#1"},"3":{"a":"s3l1:r#2","b":"s3l2:perimeter#1","c":"s3l3:z#2","d":"s3l4:this#1"},"4":{"a":"s4l1:triangle#1","b":"s4l1:forbidden#1","c":"s4l2:smaller#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="301.38" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="299.98" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M14.10", title: "Triangle letters" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "draw the incircle", hintY: 0, draw: (s) => { const A = [420, 700], B = [1000, 700], C = [600, 300]; s.poly([A, B, C], "blue", { o: 0.15 }).in(0.5); s.t(840, 470, "a", 92, { c: "b" }).in("a-2"); s.t(460, 470, "b", 92, { c: "r" }).in("a-1.4"); s.t(710, 765, "c", 92, { c: "e" }).in("a-0.8"); s.t(1390, 250, "abc", 110, { c: "k" }).in("a+1"); s.t(1390, 375, "≥ ?", 90, { c: "p" }).in("c-1"); s.t(1390, 640, "(a + b − c)\n(b + c − a)\n(c + a − b)", 92, { c: "k" }).in("b-3"); } },
+{ k: "idea", n: 4, name: "Three secret lengths", draw: (s) => { const A = [260, 780], B = [1080, 780], C = [560, 230]; const D = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]); const a = D(B, C), b = D(C, A), c = D(A, B), S = a + b + c; const I = [(a * A[0] + b * B[0] + c * C[0]) / S, (a * A[1] + b * B[1] + c * C[1]) / S]; const r = 780 - I[1]; const x = S / 2 - a, y = S / 2 - b, z = S / 2 - c; const on = (p, q, d) => { const L = D(p, q); return [p[0] + (q[0] - p[0]) * d / L, p[1] + (q[1] - p[1]) * d / L]; }; const Pc = on(A, B, x), Pb = on(A, C, x), Pa = on(B, C, y); s.poly([A, B, C], "blue", { o: 0.08 }).in(0.3); s.ring(I[0], I[1], r, r, "gold", 9).in("1+1", "draw"); [[A, Pc, "red", "b"], [A, Pb, "red", "b"], [B, Pc, "green", "b+0.7"], [B, Pa, "green", "b+0.7"], [C, Pa, "purple", "b+1.4"], [C, Pb, "purple", "b+1.4"]].forEach(([p, q, col, m]) => s.ln([p, q], col, 14).in(m, "draw")); [Pa, Pb, Pc].forEach((p) => s.dot(...p, 14, "ink").in("a-3")); [[A, B, x / 2, 0, 52, "x", "r", "b"], [A, C, x / 2, -56, -10, "x", "r", "b"], [B, A, y / 2, 0, 52, "y", "e", "b+0.7"], [B, C, y / 2, 50, -26, "y", "e", "b+0.7"], [C, A, z / 2, -56, -10, "z", "p", "b+1.4"], [C, B, z / 2, 50, -26, "z", "p", "b+1.4"]].forEach(([p, q, d, dx, dy, w, col, m]) => { const t = on(p, q, d); s.t(t[0] + dx, t[1] + dy, w, 76, { c: col }).in(m); }); s.t(200, 800, "A", 70, { c: "q" }).in(0.3); s.t(1140, 800, "B", 70, { c: "q" }).in(0.3); s.t(600, 200, "C", 70, { c: "q" }).in(0.3); s.steps(1290, 330, [["c-3.5", "a = y + z"], ["c-1.7", "b = z + x"], ["c", "c = x + y"], ["d", "{r:x, y, z > 0}"]], { size: 92, gap: 130, w: 600 }); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { s.steps(300, 260, [["a-3", "a + b − c = {r:2z},   b + c − a = {r:2x},   c + a − b = {r:2y}"], ["2+1", "second product = {r:8xyz}"], ["b-3", "abc = (y + z)(z + x)(x + y)"], ["c-3", "y + z ≥ 2√(yz),   z + x ≥ 2√(zx),   x + y ≥ 2√(xy)"], ["d-2", "{e:abc ≥ 8 √(x²y²z²) = 8xyz ■}"]], { size: 78, gap: 128, w: 1500 }); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const X = 480, Y = 520, R = 300, an = [3.6, 5.85, 1.9]; const [A, B, C] = an.map((u) => [X + R * Math.cos(u), Y - R * Math.sin(u)]); const D = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]); const a = D(B, C), b = D(C, A), c = D(A, B), S = a + b + c; const I = [(a * A[0] + b * B[0] + c * C[0]) / S, (a * A[1] + b * B[1] + c * C[1]) / S]; const area = Math.abs((B[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (B[1] - A[1])) / 2, r = 2 * area / S; s.poly([A, B, C], "blue", { o: 0.12 }).in(0.3); s.ring(I[0], I[1], r, r, "gold", 10).in(2, "draw"); s.ring(X, Y, R, R, "red", 10).in("a-2", "draw"); s.ln([I, [I[0] + r, I[1]]], "gold", 8).in(3); s.t(I[0] + r / 2, I[1] - 42, "r", 72, { c: "a" }).in(3); s.t(X + R * 0.8, Y - R * 0.85, "R", 84, { c: "r" }).in("a"); s.steps(960, 250, [["2+1", "F = {f:abc|4R} = r · s"], ["3+1", "F² = s · xyz"], ["c-2", "{f:R|r} = {f:abc · s|4F²} = {f:abc|4xyz}"], ["4+3", "{f:R|r} ≥ {f:8xyz|4xyz} = 2"], ["d-1", "{e:R ≥ 2r  (Euler)}"]], { size: 80, gap: 155, w: 860 }); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(900, 270, "a = 1,  b = 1,  c = 5", 104, { c: "r" }).in("a+1"); s.no(1560, 270, 1.4).in("a+3"); s.t(960, 440, "a + b − c = −3   →   z < 0", 96).in("b-2"); s.t(960, 660, "one bracket negative:  product < 0 < abc  ✓", 84, { c: "e" }).in("c-2"); s.t(960, 810, "two brackets add up to 2a, 2b or 2c > 0", 80, { c: "p" }).in("c+1"); } },
+{ k: "turn", n: 6, name: "", turn: [["Find x, y, z for the triangle with sides 5, 6, 7.","Find x, y and z for the triangle with the sides five, six and seven.","s = 9: x = 9 − 5 = 4, y = 3, z = 2"],["Triangle with sides a, b, c. Prove a² + b² + c² < 2(ab + bc + ca).","a, b and c are the sides of a triangle. Prove that a squared plus b squared plus c squared is less than two times a b plus b c plus c a.","a < b + c gives a² < ab + ac. Add all three"],["Triangle with sides a, b, c. Prove a/(b + c − a) + b/(c + a − b) + c/(a + b − c) ≥ 3.","For the sides of a triangle, prove that a over b plus c minus a, plus b over c plus a minus b, plus c over a plus b minus c, is at least three.","It is ½(y/x + z/x + z/y + x/y + x/z + y/z), three pairs, each at least 2"]], size: 48, next: "Schur's inequality" }
+]);
+</script>
+</body>
+</html>

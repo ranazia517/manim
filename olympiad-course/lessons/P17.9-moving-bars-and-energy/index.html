@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P17.9 Moving bars and energy</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P17.9"; window.MARKS = {"0":{"a":"s0l1:ohm#1","b":"s0l2:faster#2","c":"s0l3:back#1"},"1":{"a":"s1l1:battery#1","b":"s1l2:voltage#2","c":"s1l3:motion#1","d":"s1l4:brake#2"},"2":{"a":"s2l1:squared#1","b":"s2l2:second#1","c":"s2l3:watt#1","d":"s2l4:heat#1"},"3":{"a":"s3l1:slide#1","b":"s3l2:x#1","c":"s3l3:metres#1","d":"s3l4:out#1"},"4":{"a":"s4l1:brake#1","b":"s4l2:edge#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="264.05" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="262.65" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P17.9", title: "Moving bars" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "top speed: brake = your pull", hintY: 0, draw: (s) => { const x = (t) => { const u = Math.max(0, t - s.at("2") + 0.5) % 7, v = 160; return 330 + v * (u - 1.1 * (1 - Math.exp(-u / 1.1))); }; s.field(330, 330, 1290, 610, "in", 0.3, { step: 135 }); s.ln([[180, 270], [1420, 270]], "q", 18).in(0.2, "fade"); s.ln([[180, 670], [1420, 670]], "q", 18).in(0.2, "fade"); s.res([180, 270], [180, 670], "1 Ω", { off: -90 }).in(0.2); s.box(330, 470, 36, 440, "#c98a4b", { st: "ink", r: 6 }).in(0.3).fn((v, t) => { v.x = x(t); }); s.g(0, 470, (q) => { q.arr(28, 0, 150, 0, "green", 16); q.t(90, -55, "F", 62, { c: "e" }); }).in("2").fn((v, t) => { v.x = x(t); }); s.t(1690, 420, "L = 20 cm\nB = 0.5 T\nF = 0.1 N", 60, { c: "q" }).in("2+2"); s.t(1650, 660, "v = ?", 100, { c: "r" }).in("c-3"); } },
+{ k: "idea", n: 4, name: "The bar is a battery", draw: (s) => { s.field(160, 280, 760, 620, "in", 0.3, { step: 120 }); s.poly([[120, 250], [560, 250], [560, 650], [120, 650]], "gold", { o: 0.35, st: "none" }).in("2"); s.poly([[560, 250], [690, 250], [690, 650], [560, 650]], "green", { o: 0.45, st: "none" }).in("2+2"); s.t(625, 710, "v · 1 s", 54, { c: "e" }).in("2+2"); s.ln([[840, 250], [120, 250], [120, 650], [840, 650]], "q", 14).in(0.2, "fade"); s.box(560, 450, 34, 430, "#c98a4b", { st: "ink", r: 6 }).in(0.2); s.arr(590, 450, 800, 450, "green", 15).in(1); s.t(790, 390, "v", 66, { c: "e" }).in(1); s.arr(530, 450, 380, 450, "red", 15).in("c-1"); s.t(400, 385, "B I L", 58, { c: "r" }).in("c-1"); s.steps(1000, 300, [["b-1", "V = B L v"], ["3+1", "I = {f:B L v|R}"], ["d-3", "{r:brake = {f:(B L)^2 v|R}}"]], { size: 92, gap: 170, w: 850 }); } },
+{ k: "solve", n: 4, name: "", draw: (s) => { s.steps(180, 290, [["a-2.5", "v = {f:F R|(B L)^2}"], ["b-3", "= {f:0.1 · 1|0.01} = {r:10 m/s}"], ["c-3.5", "heat: 1 V · 1 A = 1 W"], ["4+2", "hand: 0.1 N · 10 m/s = 1 W"]], { size: 82, gap: 155, w: 900 }); const p = s.plot(1130, 290, 560, 400, { x: [0, 25, 5], y: [0, 12, 4], xl: "t in s", yl: "v" }); p.in("2"); p.seg([[0, 10], [25, 10]], "q", 6, { dash: "16 14" }).in("b"); p.curve((t) => 10 * (1 - Math.exp(-t / 5)), 0, 25, "red", 11).in("b", "draw"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.steps(170, 290, [["b-3.5", "m dv = − {f:(B L)^2|R} v dt = − {f:(B L)^2|R} {r:dx}"], ["3+2", "m v = {f:(B L)^2|R} · x"], ["c-3.5", "x = {f:0.05 · 2 · 1|0.01} = {r:10 m}"]], { size: 88, gap: 175, w: 1500 }); s.ln([[180, 830], [1500, 830]], "q", 14).in(0.3, "fade"); s.box(180, 795, 30, 60, "#c98a4b", { st: "ink", r: 5 }).in(0.3).fn((v, t) => { v.x = 190 + 1200 * (1 - Math.exp(-Math.max(0, t - s.at("a") + 1.5) / 4)); }); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.field(500, 280, 1150, 700, "in", 0.3, { step: 108 }); const b = s.box(0, 490, 210, 210, "none", { st: "orange", sw: 14, r: 6 }).in("2"); b.fn((v, t) => { v.x = 250 + ((130 * Math.max(0, t - s.at("2"))) % 1150); }); s.t(1580, 390, "fully inside:\nno current", 72, { c: "e" }).in("2+4"); s.t(1580, 620, "at the edge:\nbrake", 72, { c: "r" }).in("b-0.5"); s.t(820, 210, "cut loop: voltage, but no brake", 70, { c: "p" }).in("a-1").out("2"); } },
+{ k: "turn", n: 6, name: "", turn: [["A plane with 60 m wings flies at 250 m/s. The upright part of the Earth's field is 40 μT. Voltage between the tips?","A plane with wings of sixty metres flies at two hundred and fifty metres in a second. The upright part of the Earth's field is forty microtesla. Find the voltage between the tips.","BLv = 0.6 V"],["A bar (m, L, R) falls down between two upright rails in a field B. Top speed?","A bar with the mass m falls down between two upright rails, joined by R, in a field B. Find its top speed.","v = mgR/(BL)²"],["Our rails are joined by a capacitor C, not a resistor. You pull with F. Acceleration?","The rails are joined by a capacitor C, instead of a resistor. You pull with a constant force F. Find the acceleration.","I = CBLa: a = F/(m + CB²L²)"]], size: 40, next: "Changing fields without motion" }
+]);
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M13.13 Graphs: dots and lines</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M13.13"; window.MARKS = {"0":{"a":"s0l1:not#1","b":"s0l2:strangers#1","c":"s0l3:it#2"},"1":{"a":"s1l1:graph#1","b":"s1l2:noor#2","c":"s1l3:colour#1","d":"s1l4:exchanged#1"},"2":{"a":"s2l1:c#1","b":"s2l2:triangle#1","c":"s2l3:triangle#1","d":"s2l4:finished#1","e":"s2l5:cases#1"},"3":{"a":"s3l1:strangers#1","b":"s3l2:colour#1","c":"s3l3:one#1","d":"s3l4:party#1"},"4":{"a":"s4l1:lines#1","b":"s4l2:fail#1","c":"s4l3:counterexample#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="266.41" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="265.01" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M13.13", title: "Friends or strangers" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "find a one-coloured triangle", hintY: 0, draw: (s) => { const X = 760, Y = 500, R = 270, P = (i) => [X + R * Math.sin(i * Math.PI / 3), Y - R * Math.cos(i * Math.PI / 3)]; const red = ["01", "13", "24", "35", "05", "23", "14"]; let n = 0; for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) s.ln([P(i), P(j)], red.includes("" + i + j) ? "red" : "blue", 9).in("4+" + (0.8 + n++ * 0.1).toFixed(1), "draw"); for (let i = 0; i < 6; i++) s.dot(...P(i), 46, "#fffdf7", { st: "ink" }).in(0.5 + i * 0.2); s.t(1430, 380, "{r:red}: they know\neach other", 76).in("a-2"); s.t(1430, 600, "{b:blue}: strangers", 76).in("a"); } },
+{ k: "idea", n: 4, name: "Pick one person", draw: (s) => { const X = 640, Y = 520, R = 280, P = (i) => [X + R * Math.sin(i * Math.PI / 3), Y - R * Math.cos(i * Math.PI / 3)]; for (let i = 1; i < 6; i++) for (let j = i + 1; j < 6; j++) s.ln([P(i), P(j)], "rule", 7).in(1.5, "fade"); for (let i = 1; i < 6; i++) { s.ln([P(0), P(i)], "grey", 10).in("2+1", "draw"); s.ln([P(0), P(i)], [1, 3, 4].includes(i) ? "red" : "blue", 13).in("c-0.5+" + (i * 0.15).toFixed(2), "draw"); } for (let i = 0; i < 6; i++) s.dot(...P(i), 46, i ? "#fffdf7" : "gold", { st: "ink" }).in(0.4); s.t(X + 150, Y - R - 10, "Noor", 72, { c: "a" }).in("b-1"); s.t(1420, 380, "5 lines, 2 colours", 88, { c: "b" }).in("3"); s.t(1420, 540, "→ 3 in one colour", 88, { c: "r" }).in("c"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { const one = (X, c, m, k) => { const N = [X, 260], A = [X - 220, 610], B = [X, 690], C = [X + 220, 610]; [A, B, C].forEach((p) => s.ln([N, p], "red", 12).in(0.4, "draw")); if (k) { s.poly([N, A, B], "red", { o: 0.3, st: "none" }).in(m); s.ln([A, B], "red", 12).in(m + "-1", "draw"); s.ln([B, C], "grey", 8, { dash: "16 14" }).in(m + "-1"); s.ln([A, C], "grey", 8, { dash: "16 14" }).in(m + "-1"); } else { s.poly([A, B, C], "blue", { o: 0.3, st: "none" }).in(m); [[A, B], [B, C], [A, C]].forEach((l) => s.ln(l, "blue", 12).in(m + "-1.5", "draw")); } [[N, "N", "gold"], [A, "A"], [B, "B"], [C, "C"]].forEach(([p, w, col]) => { s.dot(...p, 44, col || "#fffdf7", { st: "ink" }).in(0.2); s.t(...p, w, 56).in(0.2); }); s.t(X, 830, k ? "one is red" : "none is red", 84, { c }).in(m + "-2"); }; one(520, "r", "b", 1); one(1400, "b", "c", 0); s.t(960, 915, "one case is always true ■", 72, { c: "e" }).in("d-1"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const X = 420, Y = 470, R = 230, P = (i) => [X + R * Math.sin(i * 2 * Math.PI / 5), Y - R * Math.cos(i * 2 * Math.PI / 5)]; for (let i = 0; i < 5; i++) { s.ln([P(i), P((i + 1) % 5)], "red", 12).in("a-3", "draw"); s.ln([P(i), P((i + 2) % 5)], "blue", 12).in("a", "draw"); } for (let i = 0; i < 5; i++) s.dot(...P(i), 40, "#fffdf7", { st: "ink" }).in(0.5); s.t(X, 800, "5 people: no triangle", 76, { c: "p" }).in("b"); s.steps(880, 270, [["3+1", "IMO 1964: 17 people, 3 colours"], ["4+1.5", "16 = 3 · 5 + 1  →  6 lines, one colour"], ["4+6", "one more of it  →  triangle"], ["4+10", "none  →  6 people, 2 colours"], ["d", "{e:→ our party ■}"]], { size: 66, gap: 120, w: 980 }); } },
+{ k: "trap", n: 3, name: "", draw: (s) => { s.t(960, 270, "2^{15} = 32 768 colourings", 110, { c: "r" }).in("a-2"); s.box(530, 590, 780, 260, "blue", { t: "“always”\n→ a proof", size: 92, r: 34 }).in("3"); s.box(1390, 590, 780, 260, "gold", { t: "“not always”\n→ one example", size: 92, r: 34, tc: "k" }).in("c-1"); } },
+{ k: "turn", n: 6, name: "", turn: [["Every two of 8 towns are joined by a road or a railway, never both. Prove: you can make a round trip through 3 towns with only one of them.","Every two of eight towns are joined, either by a road, or by a railway. Prove that you can make a round trip through three towns, using only roads, or only railways.","Take any 6 of the towns: it is the party"],["At a party of 10, everybody knows at least 6 others. Prove that three people all know each other.","At a party of ten people, everybody knows at least six others. Prove that there are three people, who all know each other.","A and B know each other. Each knows 5 more of the other 8. 5 + 5 > 8, so they share a friend"],["Prove that at the party of six there are always at least two such triangles.","Prove that at the party of six, there are always at least two such triangles.","At each dot at most 2 · 3 = 6 pairs of lines have two colours. A mixed triangle has 2 such pairs. So at most 36 ÷ 2 = 18 of the 20 triangles are mixed"]], size: 42, next: "Seven bridges" }
+]);
+</script>
+</body>
+</html>

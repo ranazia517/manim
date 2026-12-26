@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M25.5 Turán's theorem</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M25.5"; window.MARKS = {"0":{"a":"s0l1:triangle#1","b":"s0l2:twenty-five#1","c":"s0l3:cannot#1"},"1":{"a":"s1l1:triangle#1","b":"s1l2:nine#1","c":"s1l3:one#1","d":"s1l4:twenty-five#1"},"2":{"a":"s2l1:four#1","b":"s2l2:possible#1","c":"s2l3:lines#1","d":"s2l4:thirty-three#1"},"3":{"a":"s3l1:centimetres#1","b":"s3l2:joined#1","c":"s3l3:one#2","d":"s3l4:pairs#1"},"4":{"a":"s4l1:them#1","b":"s4l2:less#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="241.67" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="240.27" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M25.5", title: "Turán's theorem" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "x — y joined: nobody knows both", hintY: 0, draw: (s) => { const P = [...Array(10)].map((_, i) => s.on([500, 470], 210, 90 + i * 36)); P.forEach((p, i) => s.ln([p, P[(i + 1) % 10]], "blue", 7).in("2+" + (0.2 + i * 0.1).toFixed(1))); P.forEach((p) => s.dot(p[0], p[1], 20, "ink").in(0.4)); s.t(500, 750, "10", 80, { c: "b" }).in("2+1.5"); const L = [...Array(5)].map((_, i) => [1050 + i * 110, 270]), R = [...Array(5)].map((_, i) => [1050 + i * 110, 660]); L.forEach((a, i) => R.forEach((b, j) => s.ln([a, b], "green", 5).in("b-" + (3 - (i * 5 + j) * 0.1).toFixed(1)))); L.forEach((a) => s.dot(a[0], a[1], 22, "red", { st: "ink" }).in("b-3.5")); R.forEach((a) => s.dot(a[0], a[1], 22, "blue", { st: "ink" }).in("b-3.5")); s.t(1270, 750, "25        26 ?", 80, { c: "e" }).in("b+0.3"); } },
+{ k: "idea", n: 4, name: "Take two points away", draw: (s) => { const X = [420, 380], Y = [720, 380], O = [...Array(8)].map((_, i) => [325 + i * 70, 650]); s.ln([X, Y], "red", 11).in(0.5); O.forEach((o, i) => s.ln([o, i % 3 ? X : Y], "ink", 6).in("2+" + (2 + i * 0.3).toFixed(1))); O.forEach((o) => s.dot(o[0], o[1], 20, "ink").in(0.5)); [[X, "x"], [Y, "y"]].forEach(([p, t]) => { s.dot(p[0], p[1], 40, "gold", { st: "ink" }).in(0.5); s.t(p[0], p[1], t, 56).in(0.5); }); s.t(570, 760, "1 + 8 = 9 lines", 76, { c: "r" }).in("b-0.5"); [["10 points", "9"], ["8 points", "7"], ["6 points", "5"], ["4 points", "3"], ["2 points", "1"]].forEach(([a, b], i) => s.t(1330, 240 + i * 95, a + ":   ≤ " + b, 64).in(i ? "3+" + (2 + i * 1.7).toFixed(1) : "b+0.4")); s.t(1330, 770, "9 + 7 + 5 + 3 + 1 = 25", 80, { c: "e" }).in("4+0.5"); } },
+{ k: "solve", n: 4, name: "", tag: "The general rule", draw: (s) => { s.t(960, 210, "no triangle:   at most {f:n²|4} lines", 84, { c: "b" }).in("a-2"); s.t(960, 370, "11 points:   5 · 6 = 30", 72).in("2+1"); const C = [[620, 500], [480, 750], [780, 750]], N = [4, 3, 3], col = ["red", "blue", "green"], G = C.map((c, i) => [...Array(N[i])].map((_, k) => [c[0] + (k - (N[i] - 1) / 2) * 62, c[1]])); for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) G[i].forEach((p) => G[j].forEach((q) => s.ln([p, q], "rule", 4).in("4+1.5"))); G.forEach((g, i) => g.forEach((p) => s.dot(p[0], p[1], 22, col[i], { st: "ink" }).in("4"))); s.t(1300, 530, "no 4 all joined:", 72, { c: "p" }).in("c-3"); s.t(1300, 660, "4·3 + 4·3 + 3·3 = {r:33}", 76).in("d-3"); s.t(1300, 790, "three equal groups", 66, { c: "e" }).in("4+2"); } },
+{ k: "more", n: 4, name: "", tag: "Points in the plane", draw: (s) => { const A = [420, 640], B = [640, 330], C = [900, 560], D = [560, 780]; [[A, B], [B, C]].forEach((l) => s.ln(l, "blue", 10).in("3+1")); s.ln([A, C], "red", 10).in("c-4", "draw"); [[A, D], [D, C], [B, D]].forEach((l) => s.ln(l, "q", 5).in("b-1")); s.angp([A, C], B, 70, 64, "gold", ""); [A, B, C, D].forEach((p) => s.dot(p[0], p[1], 22, "ink").in("2+3")); s.t(440, 440, "> {f:1|√2}", 56, { c: "b" }).in("3+3"); s.t(850, 420, "> {f:1|√2}", 56, { c: "b" }).in("3+3"); s.t(960, 640, "> 1", 64, { c: "r" }).in("c-1.5"); s.t(1400, 280, "angle ≥ 90°", 72, { c: "o" }).in("3+1"); s.t(1400, 420, "no 4 all joined", 72, { c: "p" }).in("4+0.5"); s.t(1400, 560, "4 + 4 + 4 points", 72).in("4+1.5"); s.t(1400, 700, "3 · 16 = {r:48}", 90).in("d-2"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 310, "example   and   proof", 124, { c: "r" }).in("a-6"); s.t(960, 680, "no K₄   →   3 groups", 116, { c: "b" }).in("b-6"); } },
+{ k: "turn", n: 6, name: "", turn: [["20 points, no triangle. At most how many lines?","Twenty points, no triangle. At most how many lines?","100"],["9 people, no 4 of whom all know each other. At most how many pairs know each other?","Nine people. No four of them all know each other. At most how many pairs know each other?","3 · 9 = 27"],["10 points, 26 lines. Show that there is not just one triangle, but at least 2.","Ten points and twenty-six lines. Show that there are at least two triangles.","remove one line of a triangle: 25 lines, no triangle → 5 + 5; the line back makes 5"]], size: 44, next: "Ramsey" }
+]);
+</script>
+</body>
+</html>

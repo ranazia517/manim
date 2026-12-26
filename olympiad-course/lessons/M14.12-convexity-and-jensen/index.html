@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M14.12 Convexity and Jensen</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M14.12"; window.MARKS = {"0":{"a":"s0l1:triangle#1","b":"s0l2:longer#1","c":"s0l3:it#2"},"1":{"a":"s1l1:curve#1","b":"s1l2:curve#1","c":"s1l3:round#1","d":"s1l4:jensen#1"},"2":{"a":"s2l1:angle#1","b":"s2l2:c#1","c":"s2l3:hill#1","d":"s2l4:two#1","e":"s2l5:wins#1"},"3":{"a":"s3l1:be#1","b":"s3l2:average#2","c":"s3l3:quarters#1","d":"s3l4:half#1"},"4":{"a":"s4l1:use#1","b":"s4l1:valley#1","c":"s4l2:enough#1","d":"s4l3:derivative#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="271.72" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="270.32" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M14.12", title: "Convexity and Jensen" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "how does the sine curve bend?", hintY: 0, draw: (s) => { const X = 760, Y = 510, R = 290; s.ring(X, Y, R, R, "ink", 8).in(0.3, "draw"); const P = s.poly([[X, Y], [X, Y], [X, Y]], "blue", { o: 0.2 }).in("a-2"); const D = [0, 1, 2].map(() => s.g(0, 0, (q) => q.dot(0, 0, 18, "red", { st: "ink" })).in(0.8)); const an = (i, t) => 1.57 + i * 2.0944 * (0.35 + 0.65 * Math.min(1, Math.max(0, (t - s.at("2") - 1) / 6))); s.each((t) => P.pts([0, 1, 2].map((i) => [X + R * Math.cos(an(i, t)), Y - R * Math.sin(an(i, t))]))); D.forEach((d, i) => d.fn((v, t) => { v.x = X + R * Math.cos(an(i, t)); v.y = Y - R * Math.sin(an(i, t)); })); s.t(1420, 400, "longest\nway round?", 104, { c: "p" }).in("3"); } },
+{ k: "idea", n: 4, name: "Smile or hill", draw: (s) => { const p = s.plot(130, 260, 740, 480, { x: [0, 4, 1], y: [0, 16, 4], size: 38 }), q = s.plot(1060, 260, 740, 480, { x: [0, 4, 1], y: [0, 2.4, 1], size: 38 }); const g = (x) => Math.sqrt(x); p.curve((x) => x * x, 0, 4, "blue", 10).in(1); q.curve(g, 0, 4, "green", 10).in("2"); p.seg([[1, 1], [3.5, 12.25]], "red", 9).in("1+6", "draw"); p.pt(1, 1, "red", 17).in("1+4"); p.pt(3.5, 12.25, "red", 17).in("1+4"); q.seg([[0.3, g(0.3)], [3.7, g(3.7)]], "red", 9).in("2+2", "draw"); q.pt(0.3, g(0.3), "red", 17).in("2+1.5"); q.pt(3.7, g(3.7), "red", 17).in("2+1.5"); p.pt(2.25, 6.625, "gold", 17).in("3+1"); p.pt(2.25, 2.25 ** 2, "blue", 17).in("3+1.5"); q.pt(2, (g(0.3) + g(3.7)) / 2, "gold", 17).in("3+1"); q.pt(2, g(2), "green", 17).in("3+1.5"); s.t(500, 225, "convex: smile", 80, { c: "b" }).in("a"); s.t(1430, 225, "concave: hill", 80, { c: "e" }).in("b"); s.t(960, 880, "hill:  average of heights ≤ height at the average", 80, { c: "p" }).in("4+1"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { const p = s.plot(130, 280, 860, 440, { x: [0, 180, 60], y: [0, 1.2, 0.5], size: 40, xl: "°" }); const f = (x) => Math.sin(x * Math.PI / 180); p.curve(f, 0, 180, "green", 10).in("3"); const T = [25, 50, 105]; p.seg([[25, f(25)], [50, f(50)], [105, f(105)], [25, f(25)]], "red", 7).in("3+4", "draw"); T.forEach((x, i) => p.pt(x, f(x), "red", 17).in("3+" + (2 + i * 0.5).toFixed(1))); p.pt(60, (f(25) + f(50) + f(105)) / 3, "gold", 18).in("3+7"); p.pt(60, f(60), "green", 20).in("4+3"); s.steps(1080, 290, [["a-2", "side = 2R · sin (angle)"], ["b-1", "way = 2R (sin A + sin B + sin C)"], ["4", "average angle: 60°"], ["e-8", "sum ≤ 3 · sin 60° = {f:3√3|2} ≈ {r:2.6}"]], { size: 62, gap: 140, w: 800 }); s.t(560, 850, "gold: average height, below the hill", 66, { c: "a" }).in("3+8"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const p = s.plot(160, 280, 700, 480, { x: [0, 1, 0.5], y: [0, 24, 6], size: 40 }); const f = (x) => (x + 1 / x) ** 2; p.curve(f, 0.222, 1, "blue", 10).in(1); p.seg([[0.25, f(0.25)], [0.75, f(0.75)]], "red", 8).in("2+2", "draw"); p.pt(0.25, f(0.25), "red", 17).in("2+1"); p.pt(0.75, f(0.75), "red", 17).in("2+1"); p.pt(0.5, 6.25, "green", 20).in("c-2"); s.t(1370, 260, "a + b = 1", 88, { c: "b" }).in("1+2"); s.t(1370, 400, "(a + {f:1|a})² + (b + {f:1|b})²", 88).in("1+4"); s.t(1370, 580, "≥ 2 · ({f:1|2} + 2)²", 88).in("c"); s.t(1370, 760, "= 2 · {f:25|4} = {r:{f:25|2}}", 92, { c: "k" }).in("d-1.5"); } },
+{ k: "trap", n: 3, name: "", draw: (s) => { const p = s.plot(200, 280, 1500, 440, { x: [0, 360, 90], y: [-1, 1, 1], size: 42, xl: "°" }); p.curve((x) => Math.sin(x * Math.PI / 180), 0, 180, "green", 10).in(1); p.curve((x) => Math.sin(x * Math.PI / 180), 180, 360, "red", 10).in("b-2"); p.curve((x) => Math.cos(x * Math.PI / 180), 0, 180, "blue", 6).in("2"); s.t(960, 850, "one bend on the whole part!", 92, { c: "p" }).in("3"); } },
+{ k: "turn", n: 6, name: "", turn: [["Three numbers have the sum 30. How small can the sum of their squares be?","Three numbers have the sum thirty. How small can the sum of their squares be?","x² is convex: at least 3 · 10² = 300"],["Four points on a circle form a quadrilateral. Which one has the longest way round?","Four points on a circle form a shape with four sides. Which one has the longest way round?","Sides 2R sin of half the centre angles, which add to 180°. Average 45°: the square"],["Prove for positive a, b, c: a³ + b³ + c³ ≥ (a + b + c)³/9.","Prove for positive numbers, that a cubed plus b cubed plus c cubed is at least a plus b plus c, cubed, over nine.","x³ is convex for x ≥ 0: the average of the cubes is at least the cube of the average. Multiply by 3"]], size: 56, next: "Summation notation" }
+]);
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M7.4 Repeated letters</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M7.4"; window.MARKS = {"0":{"a":"s0l1:banana#1","b":"s0l3:make#1"},"1":{"a":"s1l1:blue#1","b":"s1l2:colours#1","c":"s1l3:twice#1","d":"s1l4:six#1","e":"s1l5:group#1"},"2":{"a":"s2l1:seven#1","b":"s2l2:two#2","c":"s2l3:sixty#1","d":"s2l4:twenty#1","e":"s2l4:last#1","f":"s2l5:sixty#1"},"3":{"a":"s3l1:eight#1","b":"s3l2:word#1","c":"s3l3:twelve#1","d":"s3l4:count#1"},"4":{"a":"s4l1:b#1","b":"s4l2:rest#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="252.05" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="250.65" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M7.4", title: "Repeated letters" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "swap two As: what changes?", hintY: 0, draw: (s) => { const W = "BANANA", C = { B: "blue", A: "red", N: "green" }, P = [[0, 1, 2, 3, 4, 5], [5, 0, 1, 2, 3, 4], [2, 1, 0, 3, 4, 5]]; [...W].forEach((l, i) => { const n = s.box(0, 380, 200, 240, C[l], { t: l, size: 160, r: 24 }).in(0.3 + i * 0.15); n.fn((v, t) => { const a = s.go("2+2"), b = s.go("2+5"); let k = P[0][i]; k += (P[1][i] - k) * a; k += (P[2][i] - k) * b; v.x = 385 + k * 230; v.y -= 40 * Math.sin(Math.PI * (a < 1 ? a : b < 1 ? b : 0)) * (i % 2 ? 1 : -1); }); }); s.t(960, 730, "how many different words?", 110, { c: "p" }).in("b"); } },
+{ k: "idea", n: 5, name: "Painted letters", draw: (s) => { const L = [["a", "A", "N"], ["A", "a", "N"], ["a", "N", "A"], ["A", "N", "a"], ["N", "a", "A"], ["N", "A", "a"]]; L.forEach((r, i) => r.forEach((l, j) => { const x = 230 + (i % 2) * 520 + j * 145, y = 220 + Math.floor(i / 2) * 190, b = s.box(x, y, 126, 150, l === "N" ? "green" : l === "A" ? "red" : "blue", { t: l === "N" ? "N" : "A", size: 100, r: 16 }).in("a+" + (1.5 + i * 0.35).toFixed(2)); b.col("b", "#8a8f94"); })); [0, 1, 2].forEach((i) => s.t(1320, 220 + i * 190, "→  {r:" + ["A A N", "A N A", "N A A"][i] + "}", 92).in("b+" + (4 + i * 0.8).toFixed(1))); s.t(1700, 410, "6 ÷ 2 = 3", 90, { c: "p", w: 500 }).in("c"); s.t(960, 830, "{f:(all letters)!|(group)! × (group)! × ...}", 104).in("e-2"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { s.t(960, 210, "{f:6!|{r:3!} × {e:2!}} = {f:720|{r:6} × {e:2}} = {p:60}", 120).in("c-3");  const X = (i) => 385 + i * 230; for (let i = 0; i < 6; i++) s.box(X(i), 520, 200, 200, "#fffdf7", { st: "ink", sw: 7, r: 22 }).in("4"); [0, 2, 5].forEach((i, j) => s.t(X(i), 520, "A", 140, { c: "r" }).in("d-" + (1.4 - j * 0.4).toFixed(1))); [1, 4].forEach((i, j) => s.t(X(i), 520, "N", 140, { c: "e" }).in("d+" + (2.6 + j * 0.4).toFixed(1))); s.t(X(3), 520, "B", 140, { c: "b" }).in("e"); s.t(500, 740, "{r:20} for the As", 80).in("d"); s.t(960, 740, "× {e:3}", 80).in("d+3.8"); s.t(1330, 740, "× {b:1}", 80).in("e+0.4"); s.t(960, 890, "20 × 3 × 1 = {p:60}", 116).in("f"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const w = 92, h = 74, x0 = 190, y0 = 870; let d = `M${x0} ${y0}`; for (let i = 0; i < 8; i++) d += `v${-h}h${w}`; s.ln(d + `V${y0}Z`, "ink", 8, { fill: "gold", o: 0.35 }).in(0.3, "draw", 1.2); const L = [2, 1, 2, 1, 2]; let k = 0; const pos = [0]; L.forEach((z) => { k += z; pos.push(k); }); const b = s.dot(x0 - 40, y0 - 34, 32, "red", { st: "ink" }).in("a"); b.fn((v, t) => { let q = 0; for (let i = 0; i < 5; i++) { const u = s.go("a+" + (1.5 + i * 1.1).toFixed(1), 0.6); q += (pos[i + 1] - pos[i]) * u; if (u > 0 && u < 1) v.y -= 70 * Math.sin(Math.PI * u); } v.x = x0 - 40 + q * w; v.y -= q * h; }); s.cards(1420, 250, ["D", "S", "D", "S", "D"], 140, { cs: ["blue", "green", "blue", "green", "blue"], tc: "w", st: "ink" }).forEach((n, i) => n.in("b+" + (1.5 + i * 0.3).toFixed(1))); s.t(1390, 530, "{f:5!|3! × 2!} = {f:120|12} = {r:10}", 110, { w: 1000 }).in("c-2"); s.t(1330, 770, "write it as a word,\nthen count", 88, { c: "p", w: 900 }).in("d-1"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.box(330, 330, 200, 220, "blue", { t: "B", size: 150, r: 24 }).in("a"); [..."ANANA"].forEach((l, i) => s.box(620 + i * 230, 330, 200, 220, l === "A" ? "red" : "green", { t: l, size: 150, r: 24 }).in("1+" + (6.5 + i * 0.3).toFixed(1))); s.t(960, 620, "{f:5!|3! × 2!} = {p:10}", 120).in("1+10"); s.t(960, 850, "first fix, then count the rest", 96, { c: "e" }).in("b"); } },
+{ k: "turn", n: 6, name: "", turn: [["How many words can you make with the letters of LEVEL?","How many different words can you make with the letters of the word level?","5! / (2! × 2!) = 30"],["In how many words of BANANA are the three As side by side?","In how many of the sixty words of banana do the three As stand side by side?","Glue them: AAA, B, N, N gives 4!/2! = 12"],["How many 7-digit numbers use the digits 1, 1, 1, 2, 2, 0, 0?","How many seven-digit numbers can you write with the digits one, one, one, two, two, zero, zero?","All orders 210, minus those that begin with 0: 60. So 150"]], size: 46, next: "Pascal's triangle and lattice paths" }
+]);
+</script>
+</body>
+</html>

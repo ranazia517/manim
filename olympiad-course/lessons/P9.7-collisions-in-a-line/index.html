@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P9.7 Collisions in a line</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P9.7"; window.MARKS = {"0":{"a":"s0l1:still#1","b":"s0l2:dead#1","c":"s0l3:light#2"},"1":{"a":"s1l1:two#1","b":"s1l2:squared#3","c":"s1l3:two#1","d":"s1l4:came#1"},"2":{"a":"s2l1:u#2","b":"s2l2:swap#1","c":"s2l3:two#1","d":"s2l4:jumps#1"},"3":{"a":"s3l1:percent#1","b":"s3l1:helps#1","c":"s3l2:together#1","d":"s3l3:hundred#2"},"4":{"a":"s4l1:second#1","b":"s4l2:both#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="283.83" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="282.43" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P9.7", title: "Collisions in a line" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "momentum and energy, both", hintY: 0, draw: (s) => { const row = (y, r1, r2, k1, k2, m) => { s.ln([[130, y + Math.max(r1, r2)], [1180, y + Math.max(r1, r2)]], "ink", 8).in(m); const B = Math.max(r1, r2), X0 = 640; const f = (t) => { const T = typeof m === "number" ? 0.8 : s.at(m); const u = ((t - T) % 5 + 5) % 5; return t < T ? -1.3 : u - 1.3; }; s.dot(0, 0, r1, "red", { st: "ink" }).in(m).fn((v, t) => { const u = f(t); v.x = X0 - r1 - r2 + (u < 0 ? 330 * u : 330 * k1 * Math.min(u, 1.45)); v.y = y + B - r1 - 4; }); s.dot(0, 0, r2, "blue", { st: "ink" }).in(m).fn((v, t) => { const u = f(t); v.x = X0 + (u < 0 ? 0 : 330 * k2 * Math.min(u, 1.45)); v.y = y + B - r2 - 4; }); }; row(230, 46, 46, 0, 1, 0.3); row(430, 30, 66, -0.6, 0.4, "c-3"); row(650, 66, 30, 0.5, 1.1, "c"); s.t(1425, 270, "same: it stops", 80, { c: "e" }).in("b"); s.t(1500, 490, "light on heavy?", 80, { c: "r" }).in("c-3"); s.t(1500, 710, "heavy on light?", 80, { c: "r" }).in("c"); } },
+{ k: "idea", n: 4, name: "The shortcut", draw: (s) => { s.steps(200, 260, [["a", "m{s:1} (u − v{s:1}) = m{s:2} v{s:2}"], ["b-2", "m{s:1} (u^2 − v{s:1}^2) = m{s:2} v{s:2}^2"], ["3+1", "divide!"], ["c-1", "u + v{s:1} = v{s:2}"], ["d-2", "{r:v{s:2} − v{s:1} = u}"]], { size: 90, gap: 125, w: 900 }); s.t(1480, 380, "come together\nas fast as\nthey part", 92, { c: "e" }).in("d"); s.arr(1250, 640, 1420, 640, "red", 14).in("d"); s.t(1335, 700, "u", 72, { c: "r" }).in("d"); s.arr(1540, 640, 1710, 640, "green", 14).in("d+0.6"); s.t(1625, 700, "v{s:2} − v{s:1}", 64, { c: "e" }).in("d+0.6"); } },
+{ k: "solve", n: 4, name: "", draw: (s) => { s.t(500, 290, "v{s:1} = {f:m{s:1} − m{s:2}|m{s:1} + m{s:2}} u", 84, { c: "r" }).in("a-6"); s.t(500, 480, "v{s:2} = {f:2 m{s:1}|m{s:1} + m{s:2}} u", 84, { c: "b" }).in("a-1.5"); s.table(1370, 200, [["", "v{s:1}", "v{s:2}"], ["equal", "{@2:0}", "{@2+3:u}"], ["on a wall", "{@3+3:−u}", "{@3+4:0}"], ["heavy on light", "{@c-1:u}", "{@c:2u}"]], { cw: [380, 190, 190], rh: 100, size: 62 }).in("2"); s.ln([[380, 610], [1080, 610]], "ink", 10).in("4"); for (let i = 0; i < 5; i++) { const x0 = 620 + 62 * i; s.g(x0, 610, (q) => { q.ln([[0, 0], [0, 200]], "ink", 4); q.dot(0, 230, 30, "grey", { st: "ink" }); }).in("4").fn((v, t) => { const w = Math.sin(t * 3); v.a = i === 0 ? 32 * Math.max(0, w) : i === 4 ? 32 * Math.min(0, w) : 0; }); } } },
+{ k: "more", n: 4, name: "", draw: (s) => { const b = (x, y, r, w, c, m) => { s.dot(x, y, r, c, { st: "ink" }).in(m); s.t(x, y, w, 52, { c: "w" }).in(m); }; b(210, 320, 34, "1", "red", 0.3); b(620, 320, 78, "9", "blue", 0.3); s.arr(265, 320, 510, 320, "ink", 9).in(0.5); s.t(870, 320, "36%", 88, { c: "r" }).in("a-0.5"); b(210, 540, 34, "1", "red", "a+1"); b(400, 540, 50, "3", "gold", "a+1"); b(620, 540, 78, "9", "blue", "a+1"); s.t(870, 540, "56%", 88, { c: "e" }).in("b-1.5"); s.t(500, 760, "best: m = {rt:m{s:1} m{s:2}}", 84, { c: "p" }).in("b+1"); s.g(1420, 200, (q) => { q.ln([[-60, 0], [-60, 230]], "ink", 5); q.ln([[60, 0], [60, 230]], "ink", 5); q.box(0, 290, 210, 120, "wood", { st: "ink" }); }).in("3").fn((v, t) => { const u = Math.max(0, t - s.at("3+3")); v.a = -16 * Math.sin(u * 2.4) * Math.exp(-u * 0.25); }); s.dot(0, 0, 15, "red", { st: "ink" }).in("3").fn((v, t) => { const u = t - s.at("3+2.5"); v.x = Math.min(1330, 1130 + 400 * Math.max(0, u)); v.y = 490; v.o = v.x < 1325 ? 1 : 0; }); s.t(1420, 660, "½ v^2 = g h → 1 m/s", 70, { c: "b" }).in("3+8"); s.t(1420, 770, "bullet: {r:100 m/s}", 84).in("d-0.5"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 270, "½ m v^2 = (M + m) g h", 100).in(1); s.no(960, 420, 1.7).in("a"); s.box(560, 690, 620, 170, "red", { t: "1. the hit: momentum", size: 60, r: 26 }).in("2+1.5"); s.arr(890, 690, 1030, 690, "ink", 13).in("2+3"); s.box(1360, 690, 620, 170, "green", { t: "2. the swing: energy", size: 60, r: 26 }).in("2+3.5"); } },
+{ k: "turn", n: 6, name: "", turn: [["2 kg with 3 m/s hit 1 kg at rest and stick to it. How fast do they go on?","Two kilograms with three metres per second hit one kilogram at rest, and stick to it. How fast do they go on?","6 ÷ 3 = 2 m/s"],["1 kg with 6 m/s hits 2 kg at rest, elastic. Both speeds?","One kilogram with six metres per second hits two kilograms at rest. The hit is elastic. Find both speeds.","−2 m/s and +4 m/s"],["A small ball (speed u) hits a huge wall that comes towards it with the speed V, elastic. How fast is the ball after that?","A small ball with the speed u hits a huge wall, that comes towards it with the speed V. The hit is elastic. How fast is the ball after that?","u + 2V"]], size: 44, next: "Collisions in a plane" }
+]);
+</script>
+</body>
+</html>

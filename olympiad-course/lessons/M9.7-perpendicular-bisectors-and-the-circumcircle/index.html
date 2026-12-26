@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M9.7 Perpendicular bisectors and the circumcircle</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M9.7"; window.MARKS = {"0":{"a":"s0l1:kilometres#1","b":"s0l2:all#1","c":"s0l3:walk#1"},"1":{"a":"s1l1:bisector#1","b":"s1l2:it#2","c":"s1l3:o#1","d":"s1l4:too#1","e":"s1l5:big#1"},"2":{"a":"s2l1:right#1","b":"s2l2:in#2","c":"s2l3:long#1","d":"s2l4:five#1","e":"s2l5:again#1"},"3":{"a":"s3l1:area#1","b":"s3l2:and#2","c":"s3l3:eight#1","d":"s3l4:outside#1"},"4":{"a":"s4l1:angle#1","b":"s4l2:corners#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="259.82" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="258.42" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M9.7", title: "Perpendicular bisectors and the circumcircle" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "6, 8, 10: what kind of triangle?", hintY: 0, draw: (s) => { const u = 68, A = [580, 780], B = [580 + 8 * u, 780], C = [580, 780 - 6 * u - 100]; const c = [580, 780 - 6 * u]; s.tri([A, B, c], "gold", "ABC", { off: 82 }).in(0.4); s.t(850, 845, "8", 80).in("a-1.4"); s.t(525, 575, "6", 80).in("a-2"); s.t(905, 545, "10", 80).in("a-0.6"); [A, B, c].forEach((p, i) => s.dot(...p, 26, ["red", "blue", "green"][i], { st: "ink" }).in(0.5 + i * 0.4)); s.t(1450, 420, "fair point = ?", 104, { c: "p", w: 800 }).in("b"); } },
+{ k: "idea", n: 5, name: "Fair for two, fair for three", draw: (s) => { const A = [150, 560], B = [700, 560], M = s.mid(A, B), P = [M[0], 260]; s.ln([A, B], "ink", 9).in(0.2); s.ln([[M[0], 180], [M[0], 800]], "red", 10).in("a-1.5", "draw"); s.angp(P, M, B, 40).in("a"); s.tick(A, M, 1, "ink").in("a-3"); s.tick(M, B, 1, "ink").in("a-3"); s.dot(...A, 20, "blue").in(0.2); s.dot(...B, 20, "blue").in(0.2); s.t(150, 630, "A", 72).in(0.2); s.t(700, 630, "B", 72).in(0.2); const q = (t) => [M[0], 470 + 210 * Math.sin((t - s.at("2")) * 1.1 + 4)]; const l = s.ln([A, P, B], "green", 9).in("2+0.3", "fade"), d = s.dot(...P, 20, "green").in("2+0.3"); d.fn((v, t) => { [v.x, v.y] = q(t); }); s.each((t) => { const p = q(t); l.d(`M${A.join(" ")}L${p.join(" ")}L${B.join(" ")}`); }); const X = [980, 700], Y = [1720, 740], Z = [1240, 230], o = (() => { const m = s.mid(X, Y), n = s.mid(Y, Z), r = (a, b, m) => [m[0] - (b[1] - a[1]), m[1] + (b[0] - a[0])]; return s.meet(m, r(X, Y, m), n, r(Y, Z, n)); })(), R = s.dist(o, X); s.tri([X, Y, Z], "gold", "ABC").in("3-0.3"); const pb = (a, b, m) => { const c = s.mid(a, b); s.ln([s.along(o, c, 1.35), s.along(o, c, -0.35)], "red", 9).in(m, "draw"); }; pb(X, Y, "3+2"); pb(Y, Z, "3+3.2"); pb(Z, X, "d-1"); s.dot(...o, 18, "ink").in("c"); s.t(o[0] + 60, o[1] - 20, "O", 72).in("c"); s.ring(o[0], o[1], R, R, "blue", 9).in("5+0.5", "draw", 1.6); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { const u = 82, A = [180, 800], B = [180 + 8 * u, 800], C = [180, 800 - 6 * u], O = s.mid(B, C); s.tri([A, B, C], "gold", "ABC").in(0.2); s.angp(B, A, C, 44).in("a"); s.ln([[A[0] + 4 * u, 840], [A[0] + 4 * u, 480]], "red", 10).in("2+1", "draw"); s.ln([[130, 800 - 3 * u], [600, 800 - 3 * u]], "red", 10).in("3+0.5", "draw"); s.dot(...O, 20, "ink").in("b"); s.t(O[0] + 48, O[1] - 38, "O", 72).in("c"); s.ln([O, A], "green", 10).in("d-1.5", "draw"); s.ring(O[0], O[1], 5 * u, 5 * u, "blue", 7).in("d", "draw", 1.6); s.t(1430, 270, "6^2 + 8^2 = 10^2", 96, { w: 900 }).in("a-3"); s.t(1430, 430, "R = 10 ÷ 2 = {r:5 km}", 96, { w: 900 }).in("d-1"); s.t(1430, 690, "right angle:\nO = middle of the\nlong side", 84, { w: 900, c: "p" }).in("5+1.5"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.t(620, 200, "R = {f:a · b · c|4 · area}", 116, { w: 1000, c: "p" }).in("a-1.5"); s.t(620, 420, "{f:h|b} = {f:a|2R}   →   h = {f:ab|2R}", 88, { w: 1100 }).in("b-5"); const O = [1500, 330], R = 220, C = s.on(O, R, 115), A = s.on(O, R, 205), B = s.on(O, R, 330), D = s.on(O, R, 295), H = s.foot(C, A, B); s.ring(O[0], O[1], R, R, "blue", 7).in("2-0.3", "fade"); s.tri([A, B, C], "gold", "ABC", { off: 45, size: 60 }).in("2-0.3"); s.ln([C, D], "green", 9).in("2+2", "draw"); s.ln([C, H], "red", 9).in("2+3.3", "draw"); s.ln([D, B], "green", 6).in("2+5", "draw"); s.t(620, 595, "{f:13 · 14 · 15|4 · 84} = {f:65|8} ≈ {r:8.1}", 88, { w: 1100 }).in("3+3"); [[[90, 215, 325], "inside"], [[60, 180, 0], "on the side"], [[90, 40, 140], "outside"]].forEach(([a, w], i) => { const o = [420 + i * 540, i === 2 ? 905 : 850], r = 115, m = "4+" + (1.5 + i * 1.8); s.tri(a.map((x) => s.on(o, r, x)), "gold", "", { sw: 6 }).in(m); s.dot(...o, 13, "red").in(m); s.t(o[0] + (i === 2 ? 250 : i ? 290 : 230), 840, w, 60, { w: 320 }).in(m); }); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { const f = (dx, k) => { const A = [dx, 700], B = [dx + 560, 700], C = [dx + 180, 270]; return [A, B, C]; }; { const [A, B, C] = f(200), a = s.dist(B, C), b = s.dist(A, C), c = s.dist(A, B), I = [0, 1].map((i) => (a * A[i] + b * B[i] + c * C[i]) / (a + b + c)); s.tri([A, B, C], "gold").in(0.4); s.ring(I[0], I[1], 700 - I[1], 700 - I[1], "green", 9).in(1, "draw"); [A, B, C].forEach((p) => s.ln([p, I], "red", 7).in("a", "draw")); s.t(480, 850, "incircle: angles", 80, { c: "e", w: 800 }).in("a"); } { const [A, B, C] = f(1120), m = s.mid(A, B), y = (() => { const h = 430, u = 180, v = 380; return 700 - (h * h - u * v) / (2 * h); })(), O = [m[0], y], R = s.dist(O, A); s.tri([A, B, C], "gold").in("a+3"); s.ring(O[0], O[1], R, R, "blue", 9).in("a+3.5", "draw"); [[A, B], [B, C], [C, A]].forEach(([p, q]) => s.ln([O, s.mid(p, q)], "red", 7).in("a+6", "draw")); s.t(1400, 940, "circumcircle: middles", 80, { c: "b", w: 900 }).in("a+6"); } } },
+{ k: "turn", n: 6, name: "", turn: [["Find the circumradius of a 5-12-13 triangle.","Find the radius of the circumcircle of the triangle with the sides five, twelve and thirteen.","13/2 = 6.5"],["In a right triangle, the median to the long side is 8.5 and one leg is 8. Find the other leg.","In a right-angled triangle, the median to the long side is eight point five, and one leg is eight. Find the other leg.","Long side 17, so 15"],["Find the circumradius of an isosceles triangle with sides 10, 10 and 12.","Find the radius of the circumcircle of a triangle with the sides ten, ten and twelve.","Area 48: 1200 / 192 = 6.25"]], size: 48, next: "Altitudes and the orthocentre" }
+]);
+</script>
+</body>
+</html>

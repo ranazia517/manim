@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M12.9 Wilson's theorem</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M12.9"; window.MARKS = {"0":{"a":"s0l1:factorial#1","b":"s0l2:remainder#1","c":"s0l3:pattern#1"},"1":{"a":"s1l1:one#2","b":"s1l2:one#5","c":"s1l3:vanishes#1","d":"s1l4:too#1"},"2":{"a":"s2l1:p#1","b":"s2l2:factors#1","c":"s2l3:two#1","d":"s2l4:one#4","e":"s2l5:twenty-eight#1"},"3":{"a":"s3l1:twenty-nine#1","b":"s3l2:factorial#2","c":"s3l3:twenty-eight#2","d":"s3l4:fourteen#1"},"4":{"a":"s4l1:nothing#1","b":"s4l2:primes#2","c":"s4l3:thousands#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="274.96" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="273.56" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M12.9", title: "Wilson's theorem" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "4! = 24 = 4 · 5 + 4", hintY: 0, draw: (s) => { s.t(900, 280, "28! = 1 · 2 · 3 · ... · 28", 130, { c: "b" }).in(1); s.t(900, 430, "÷ 29  →  remainder ?", 110, { c: "r" }).in("b-1.5"); s.t(480, 640, "4! ÷ 5", 92).in("3+2"); s.t(960, 640, "6! ÷ 7", 92).in("3+4"); s.t(1440, 640, "10! ÷ 11", 92).in("3+6"); s.t(480, 770, "24 → ?", 84, { c: "q" }).in("4"); s.t(960, 770, "720 → ?", 84, { c: "q" }).in("5"); } },
+{ k: "idea", n: 4, name: "Hold hands", draw: (s) => { const X = (n) => 190 + (n - 1) * 172, Y = 560; const P = [[2, 6, "red", "2+6", 175], [3, 4, "green", "2+9.5", 70], [5, 9, "purple", "2+12", 250], [7, 8, "blue", "b-1", 70]]; const col = { 1: "gold", 10: "gold" }; P.forEach(([a, b, c, m, h]) => { col[a] = c; col[b] = c; const g = s.ln(`M${X(a)} ${Y - 60} C${X(a)} ${Y - 60 - h} ${X(b)} ${Y - 60 - h} ${X(b)} ${Y - 60}`, c, 12).in(m, "draw"); g.out("c"); }); for (let n = 1; n <= 10; n++) { const alone = n === 1 || n === 10; const d = s.dot(X(n), Y, 60, "#e6dfd0", { st: "ink" }).in(0.5 + n * 0.1); const p = P.find((q) => q[0] === n || q[1] === n); const e = s.dot(X(n), Y, 60, col[n], { st: "ink", o: 1 }).in(alone ? (n === 1 ? "4+2" : "d-2") : p[3]); const w = s.t(X(n), Y, String(n), 72, { c: "k" }).in(0.6 + n * 0.1); if (!alone) { d.out("c"); e.out("c"); w.out("c"); } } s.t(960, 230, "remainders 4, 6, 10  →  always  p − 1 ≡ −1", 88, { c: "b" }).in("a-2"); s.t(960, 730, "2·6 ≡ 3·4 ≡ 5·9 ≡ 7·8 ≡ 1  (mod 11)", 84).in("b"); s.t(960, 870, "left:  1 · 10 ≡ −1", 92, { c: "e" }).in("d"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { s.steps(480, 220, [["a-1.5", "x^2 ≡ 1  (mod p)"], ["2+0.5", "p divides (x − 1)(x + 1)"], ["c-3.5", "x ≡ 1  or  x ≡ −1"]], { size: 96, gap: 120, w: 1100 }); s.box(960, 660, 1200, 170, "#fffdf7", { st: "red", r: 28 }).in("4+2.5"); s.t(960, 660, "(p − 1)! ≡ −1  (mod p)", 116, { c: "r" }).in("4+3"); s.t(960, 850, "28! ≡ −1 ≡ {r:28}  (mod 29)", 108, { c: "e" }).in("e-1.5"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.t(960, 230, "26! ≡ ?  (mod 29)", 116, { c: "b" }).in("a-2"); s.steps(480, 420, [["2+2", "28! = 28 · 27 · 26!"], ["3+0.5", "−1 ≡ (−1) · (−2) · 26!"], ["c-1", "2 · 26! ≡ 28"], ["d-0.5", "26! ≡ {r:14}"]], { size: 100, gap: 130, w: 1200 }); } },
+{ k: "trap", n: 3, name: "", draw: (s) => { s.t(960, 280, "5! = 120 ≡ 0  (mod 6)", 116, { c: "r" }).in(3); s.t(960, 480, "2 · 3 is already inside", 88, { c: "q" }).in("a+1.5"); s.box(960, 720, 1360, 170, "#fffdf7", { st: "green", r: 28 }).in("2+2"); s.t(960, 720, "(n − 1)! ≡ −1  ⟺  n is prime", 100, { c: "e" }).in("2+2.5"); } },
+{ k: "turn", n: 6, name: "", turn: [["Find the remainder when 100! is divided by 101. (101 is prime.)","Find the remainder, when one hundred factorial is divided by one hundred and one. One hundred and one is prime.","−1 ≡ 100"],["Find the remainder when 15! is divided by 17.","Find the remainder, when fifteen factorial is divided by seventeen.","16! = 16 · 15!, so −1 ≡ −15!: the remainder 1"],["Prove that 18! + 1 can be divided by 437 = 19 · 23.","Prove that eighteen factorial plus one can be divided by four hundred and thirty-seven, which is nineteen times twenty-three.","Mod 19: 18! ≡ −1. Mod 23: 22! = 22 · 21 · 20 · 19 · 18! ≡ 24 · 18! ≡ 18!, so 18! ≡ −1"]], size: 50, next: "The order of a number" }
+]);
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M13.2 Pigeonhole with sums and distances</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M13.2"; window.MARKS = {"0":{"a":"s0l1:two#1","b":"s0l2:go#1","c":"s0l3:two#2"},"1":{"a":"s1l1:holes#1","b":"s1l2:one#1","c":"s1l3:two#2","d":"s1l4:works#1"},"2":{"a":"s2l1:sums#1","b":"s2l2:five#1","c":"s2l3:sums#1","d":"s2l4:four#1","e":"s2l5:finished#1"},"3":{"a":"s3l1:triangle#1","b":"s3l2:one#2","c":"s3l3:done#1","d":"s3l4:holes#1"},"4":{"a":"s4l1:stripes#1","b":"s4l1:apart#1","c":"s4l2:hole#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="253.51" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="252.11" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M13.2", title: "Pigeons in a square" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "√2 = diagonal of a unit square", hintY: 0, draw: (s) => { const x = 420, y = 230, a = 560; s.box(x + a / 2, y + a / 2, a, a, "#fffdf7", { st: "ink", r: 0, sw: 10 }).in(0.3); s.t(x + a / 2, y + a + 55, "2", 80).in("a"); s.t(x - 60, y + a / 2, "2", 80).in("a"); [[0.03, 0.03], [0.97, 0.03], [0.03, 0.97], [0.97, 0.97]].forEach(([u, v], i) => s.dot(x + u * a, y + v * a, 22, "red", { st: "ink" }).in("2+" + (2 + i * 0.4).toFixed(1))); s.dot(x + a / 2, y + a / 2, 22, "purple", { st: "ink" }).in("b"); s.t(1420, 440, "5 points", 100, { c: "r" }).in("a+2"); s.t(1420, 600, "two at most {rt:2} apart?", 78, { c: "p", w: 760 }).in("c-1.5"); } },
+{ k: "idea", n: 4, name: "Cut the picture into holes", draw: (s) => { const x = 300, y = 220, a = 560; s.box(x + a / 2, y + a / 2, a, a, "#fffdf7", { st: "ink", r: 0, sw: 10 }).in(0.2); s.box(x + a * 0.75, y + a * 0.25, a / 2 - 6, a / 2 - 6, "gold", { r: 0, o: 0.45 }).in("b+3"); s.ln([[x + a / 2, y], [x + a / 2, y + a]], "blue", 10).in("b", "draw"); s.ln([[x, y + a / 2], [x + a, y + a / 2]], "blue", 10).in("b+0.4", "draw"); [[0.12, 0.2], [0.62, 0.1], [0.9, 0.4], [0.3, 0.8], [0.75, 0.85]].forEach(([u, v]) => s.dot(x + u * a, y + v * a, 22, "red", { st: "ink" }).in(0.6)); s.ln([[x + a / 2, y], [x + a, y + a / 2]], "red", 9, { dash: "20 14" }).in("c-2", "draw"); s.t(1360, 300, "5 pigeons: the points", 84, { c: "r" }).in(1.5); s.t(1360, 430, "4 holes: small squares", 84, { c: "b" }).in("b"); s.t(1360, 620, "longest distance:\n{rt:1^2 + 1^2} = {rt:2}", 92, { c: "e" }).in("c-2"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { [2, 6, 1, 4, 3].forEach((n, i) => { const x = 420 + i * 270; s.box(x, 270, 200, 170, [2, 3].includes(i) ? "blue" : "blue", { t: String(n), size: 110, r: 26 }).in(3 + i * 0.6); }); s.box(420 + 2.5 * 270, 270, 500, 210, "none", { st: "red", sw: 14, r: 34 }).in("b+1").out("3"); s.box(420 + 2.5 * 270, 270, 500, 210, "none", { st: "red", sw: 14, r: 34 }).in("d-1"); [2, 8, 9, 13, 16].forEach((n, i) => { const x = 420 + i * 270, m = "3+" + (1 + i * 1.2).toFixed(1), h = [1, 3].includes(i); s.t(x, 470, String(n), 92).in(m); s.box(x, 620, 170, 120, "#e6dfd0", { t: String(n % 5), size: 78, r: 20, tc: "k" }).in("c+" + (2 + i * 0.7).toFixed(1)); if (h) s.box(x, 620, 170, 120, "red", { t: "3", size: 78, r: 20 }).in("4"); }); s.t(170, 470, "sums", 62, { c: "q" }).in("3+0.6"); s.t(170, 620, "mod 5", 62, { c: "q" }).in("c+1.5"); s.t(960, 830, "13 − 8 = 1 + 4 = 5", 104, { c: "e" }).in("d-1"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const X = 260, Y = 790, a = 220, h = a * 0.866; const P = (i, j) => [X + a * i + a * j / 2, Y - h * j]; s.poly([P(0, 0), P(3, 0), P(0, 3)], "#fffdf7", { st: "ink", o: 1 }).in(0.4); for (const [p, q] of [[[1, 0], [0, 1]], [[2, 0], [0, 2]], [[1, 0], [1, 2]], [[2, 0], [2, 1]], [[0, 1], [2, 1]], [[0, 2], [1, 2]]]) s.ln([P(...p), P(...q)], "blue", 9).in("b-1.5", "draw"); [[0.2, 0.2], [1.1, 0.15], [2.3, 0.2], [0.5, 0.7], [1.5, 0.4], [0.2, 1.3], [1.2, 1.2], [0.3, 2.2], [0.75, 1.75], [0.55, 1.1]].forEach(([i, j], n) => s.dot(...P(i, j), 17, "red", { st: "ink" }).in(3 + n * 0.12)); s.t(1360, 320, "10 points", 92, { c: "r" }).in(3); s.t(1360, 460, "9 triangles, side 1", 92, { c: "b" }).in("b"); s.t(1360, 700, "holes = points − 1", 96, { c: "p" }).in("d"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { const x = 300, y = 230, a = 520; s.box(x + a / 2, y + a / 2, a, a, "#fffdf7", { st: "ink", r: 0, sw: 10 }).in(0.2); [1, 2, 3].forEach((i) => s.ln([[x, y + i * a / 4], [x + a, y + i * a / 4]], "blue", 9).in("a", "draw")); s.dot(x + 25, y + a * 0.28, 20, "red", { st: "ink" }).in("b-2"); s.dot(x + a - 25, y + a * 0.47, 20, "red", { st: "ink" }).in("b-2"); s.ln([[x + 45, y + a * 0.285], [x + a - 45, y + a * 0.465]], "red", 8).in("b-1", "draw"); s.no(1330, 330, 1.8).in("b"); s.t(1330, 560, "1. how many holes?", 88, { c: "b" }).in("2+2"); s.t(1330, 700, "2. how long is a hole?", 88, { c: "r" }).in("2+4"); } },
+{ k: "turn", n: 6, name: "", turn: [["Prove: among 51 numbers from 1 to 100 there are two neighbours.","Prove that among fifty-one numbers from one to one hundred, there are two neighbours.","50 holes: (1, 2), (3, 4), ..., (99, 100)"],["Nine points lie in a square of side 1. Prove that some three form a triangle with area at most 1/8.","Nine points lie in a square with side one. Prove that some three of them form a triangle with an area of at most one eighth.","4 squares of area 1/4: one holds 3 points. A triangle in a square has at most half its area"],["Given ten two-digit numbers. Prove: two groups without a common number have the same sum.","Ten different two-digit numbers are given. Prove that you can choose two groups without a common number, that have the same sum.","1023 groups, but sums are at most 945. Two groups agree. Remove common numbers from both"]], size: 46, next: "Something that never changes" }
+]);
+</script>
+</body>
+</html>

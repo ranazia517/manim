@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M13.9 Recursion</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M13.9"; window.MARKS = {"0":{"a":"s0l1:lie#1","b":"s0l2:mixtures#1","c":"s0l3:altogether#1"},"1":{"a":"s1l1:end#1","b":"s1l2:ways#1","c":"s1l3:two#2","d":"s1l4:recursion#1"},"2":{"a":"s2l1:ways#1","b":"s2l2:eight#1","c":"s2l3:eighty-nine#1","d":"s2l4:additions#1","e":"s2l5:fits#1"},"3":{"a":"s3l1:most#1","b":"s3l2:each#1","c":"s3l3:pieces#1","d":"s3l4:fifty-six#1"},"4":{"a":"s4l1:sixteen#1","b":"s4l2:thirty-one#1","c":"s4l3:reason#2"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="248.3" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="246.90" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M13.9", title: "Recursion" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "how can the left end look?", hintY: 0, draw: (s) => { const x = 310, a = 130, strip = (y, V, m) => { let c = 0; V.forEach((k, i) => { if (k) { s.box(x + (c + 0.5) * a, y + a, a - 10, 2 * a - 10, "blue", { r: 18, st: "ink" }).in(m + "+" + (i * 0.15).toFixed(2)); c += 1; } else { [0, 1].forEach((j) => s.box(x + (c + 1) * a, y + (j + 0.5) * a, 2 * a - 10, a - 10, "gold", { r: 18, st: "ink" }).in(m + "+" + (i * 0.15).toFixed(2))); c += 2; } }); }; strip(270, [1, 1, 0, 1, 0, 0, 1], "1+1"); strip(590, [0, 0, 1, 1, 1, 0, 1], "2+3"); } },
+{ k: "idea", n: 4, name: "Only look at the end", draw: (s) => { const x = 220, a = 100; [[250, 1], [560, 0]].forEach(([y, st], r) => { const m = r ? "3+1" : "2+1"; if (st) s.box(x + a / 2, y + a, a - 8, 2 * a - 8, "blue", { r: 16, st: "ink" }).in(m); else [0, 1].forEach((j) => s.box(x + a, y + (j + 0.5) * a, 2 * a - 8, a - 8, "gold", { r: 16, st: "ink" }).in(m + "+" + j * 1.8)); const w = st ? 7 : 6; s.box(x + (st ? 1 : 2) * a + w * a / 2, y + a, w * a - 8, 2 * a - 8, "#fffdf7", { st: "ink", r: 10, t: st ? "n − 1 columns" : "n − 2 columns", size: 72, tc: "k" }).in(m + "+0.6"); s.t(1450, y + a, st ? "a{s:n−1} ways" : "a{s:n−2} ways", 92, { c: st ? "b" : "a" }).in(st ? "b" : "c"); }); s.t(960, 870, "a{s:n} = a{s:n−1} + a{s:n−2}", 124, { c: "r" }).in("4+2"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { const F = [1, 2, 3, 5, 8, 13, 21, 34, 55, 89], M = ["1+3", "a", "2+4", "2+8", "b", "b+1", "b+2", "3", "3+1", "c"]; F.forEach((f, i) => { const x = 140 + i * 182; s.t(x, 260, String(i + 1), 64, { c: "q" }).in(0.4); s.box(x, 390, 162, 150, i === 9 ? "red" : "blue", { t: String(f), size: 84, r: 22 }).in(M[i]); if (i > 1) { s.ln(`M${x - 340} 475 Q${x - 190} 560 ${x - 20} 478`, "gold", 8).in(M[i] + "-0.3", "draw").out(M[i] + "+0.8"); } }); const a = 80; [[1, 1, 1], [0, 1], [1, 0]].forEach((V, r) => { let c = 0; const x0 = 480 + r * 370; V.forEach((k) => { if (k) { s.box(x0 + (c + 0.5) * a, 760, a - 8, 2 * a - 8, "blue", { r: 12, st: "ink" }).in("5+" + (2 + r * 1.2).toFixed(1)); c++; } else { [0, 1].forEach((j) => s.box(x0 + (c + 1) * a, 720 + j * a, 2 * a - 8, a - 8, "gold", { r: 12, st: "ink" }).in("5+" + (2 + r * 1.2).toFixed(1))); c += 2; } }); }); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const X = 560, Y = 520; s.dot(X, Y, 300, "#e8b04b", { st: "ink" }).in(0.3); s.dot(X, Y, 268, "#f2d28a").in(0.35); [[[-290, -60], [290, 40], "2"], [[-90, -290], [60, 290], "2+2"], [[-279, 109], [109, -279], "2+5"]].forEach(([p, q, m], i) => s.ln([[X + p[0], Y + p[1]], [X + q[0], Y + q[1]]], i === 2 ? "red" : "ink", 10).in(m, "draw")); s.table(1370, 250, [["cuts", "pieces"], ["0", "1"], ["{@2+0.5:1}", "{@2+1:2}"], ["{@2+2.5:2}", "{@2+3:4}"], ["{@b-1:3}", "{@b:7}"], ["{@c:n}", "{@c+0.5:+ n}"]], { cw: 300, rh: 82, size: 62, head: 1 }).in("a"); s.t(1370, 850, "1 + 1 + 2 + ... + 10 = {r:56}", 80, { c: "e" }).in("d-2"); } },
+{ k: "trap", n: 3, name: "", draw: (s) => { const X = 480, Y = 540, R = 300, A = [0.1, 1.15, 2.0, 3.2, 4.3, 5.2].map((a) => [X + R * Math.cos(a), Y + R * Math.sin(a)]); s.ring(X, Y, R, R, "ink", 8).in(0.3); for (let i = 0; i < 6; i++) for (let j = 0; j < i; j++) s.ln([A[i], A[j]], "blue", 6).in(1 + i * 1.6, "draw"); A.forEach((p, i) => s.dot(...p, 18, "red", { st: "ink" }).in(0.6 + i * 1.6)); s.table(1350, 270, [["points", "pieces"], ["2", "{@1+3:2}"], ["3", "{@1+5:4}"], ["4", "{@a-2:8}"], ["5", "{@a:16}"], ["6", "{@b:{r:31}}"]], { cw: 320, rh: 88, size: 66, head: 1 }).in(0.5); s.t(1350, 870, "the reason is the proof", 72, { c: "p" }).in("c-1"); } },
+{ k: "turn", n: 6, name: "", turn: [["You climb 8 stairs, taking 1 or 2 at a time. How many ways are there?","You climb eight stairs. You take one or two at a time. How many ways are there?","The same recursion: 34"],["How many words of 6 letters, only A and B, have no two A's side by side?","How many words of six letters, made only of A and B, have no two A's side by side?","2, 3, 5, 8, 13, 21: 21 words"],["In how many ways can a 3 × 4 board be covered by dominoes?","In how many ways can a board of three times four squares be covered by dominoes?","11. (3 × 2 gives 3; cut in the middle: 3 · 3 = 9, and 2 ways cannot be cut)"]], size: 52, next: "Perfect partners" }
+]);
+</script>
+</body>
+</html>

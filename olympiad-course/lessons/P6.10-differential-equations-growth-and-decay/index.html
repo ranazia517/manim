@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P6.10 Differential equations: growth and decay</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P6.10"; window.MARKS = {"0":{"a":"s0l1:fifty-five#1","b":"s0l2:minutes#1","c":"s0l3:minus#1"},"1":{"a":"s1l1:half#1","b":"s1l2:again#2","c":"s1l3:tau#1","d":"s1l4:differential#1"},"2":{"a":"s2l1:degrees#1","b":"s2l1:five#1","c":"s2l2:closer#2","d":"s2l3:tau#1","e":"s2l4:minutes#2","f":"s2l4:minutes#3"},"3":{"a":"s3l1:current#1","b":"s3l2:years#1","c":"s3l3:pressure#1","d":"s3l4:something#1"},"4":{"a":"s4l1:wrong#1","b":"s4l2:at#3"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="283.44" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="282.04" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P6.10", title: "Coffee that cools" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "how much warmer than the room?", hintY: 0, draw: (s) => { s.poly([[260, 420], [680, 420], [640, 790], [300, 790]], "white", { st: "ink" }).in(0.2); s.box(470, 445, 412, 50, "wood", { r: 10, st: "ink" }).in(0.2); s.ring(715, 570, 50, 82, "ink", 18).in(0.2); [380, 470, 560].forEach((x, i) => { const q = s.g(x, 370, (k) => k.ln([[0, 0], [16, -40], [-12, -84], [10, -130]], "grey", 9)).in(0.6 + i * 0.3); q.fn((v, t) => { v.y = 370 - 14 * Math.sin(t * 1.6 + i); v.o = 0.5 + 0.35 * Math.sin(t * 1.6 + i); }); }); s.table(1240, 270, [["time", "coffee"], ["0 min", "{@1+1:90°}"], ["10 min", "{@a:55°}"], ["20 min", "{@b:?}"], ["30 min", "{@b+2:?}"]], { cw: 330, rh: 115, size: 78, head: 1 }).in(0.6); s.t(1240, 190, "room: 20°", 76, { c: "b" }).in("1+3"); } },
+{ k: "idea", n: 4, name: "Half, and half again", draw: (s) => { const X = [300, 520, 740, 960], H = [70, 35, 17.5, 8.75], M = ["1", "1+4", "b", "b+1.5"]; s.ln([[170, 790], [1100, 790]], "ink", 10).in(0.2, "fade"); X.forEach((x, i) => { const h = H[i] * 7; s.box(x, 785 - h / 2, 130, h, i ? "gold" : "red", { st: "ink", r: 0 }).in(M[i]); s.t(x, 785 - h - 45, ["70", "35", "17.5", "8.75"][i], 72).in(M[i]); s.t(x, 850, ["0", "10", "20", "30 min"][i], 56, { c: "q" }).in(M[i]); }); s.t(1500, 330, "the more, the faster", 80, { c: "q" }).in("3"); s.t(1500, 520, "{f:dD|dt} = − {f:D|τ}", 136, { c: "r" }).in("c-1"); s.t(1500, 740, "differential equation", 80, { c: "p" }).in("d"); } },
+{ k: "solve", n: 4, name: "", draw: (s) => { const p = s.plot(180, 200, 800, 600, { x: [0, 60, 10], y: [0, 100, 20], xl: "minutes", yl: "degrees" }).in(0.2); s.ln([[p.X(0), p.Y(20)], [p.X(60), p.Y(20)]], "blue", 7, { dash: "18 14" }).in(0.8, "draw"); p.curve((t) => 20 + 70 * Math.pow(0.5, t / 10), 0, 60, "red", 13).in("2", "draw", 2.5); p.pt(0, 90, "ink", 15).in(0.6); p.pt(10, 55, "ink", 15).in(0.9); p.pt(20, 37.5, "ink", 15).in("a"); p.pt(30, 28.75, "ink", 15).in("b"); s.steps(1070, 260, [["a", "20 min: 20 + 17.5 = {r:37.5°}"], ["b", "30 min: 20 + 8.75 = {r:28.75°}"], ["d-1", "D = 70 e^{−t/τ}"], ["4+5", "τ = 10 / ln 2 = {b:14.4 min}"], ["f-4", "60°:  t = τ ln (70 / 40) = {e:8 min}"]], { size: 64, gap: 135, w: 820 }); } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.box(960, 220, 1000, 170, "#fbe9e4", { st: "red", r: 30 }).in(0.5); s.t(960, 220, "{f:dN|dt} = −{f:N|τ}   →   N = N{s:0} e^{−t/τ}", 84).in(0.6); [["capacitor", "charge", "a"], ["old bones", "5730 years", "b"], ["medicine", "in the blood", "3"], ["air", "pressure", "c"]].forEach(([a, b, m], i) => { const x = 330 + i * 420; s.box(x, 560, 380, 330, "white", { st: "ink", r: 26 }).in(m); s.t(x, 440, a, 66, { c: "b" }).in(m); s.t(x, 690, b, 52, { c: "q" }).in(m); const pts = []; for (let k = 0; k <= 20; k++) pts.push([x - 130 + k * 13, 640 - 140 * Math.exp(-k / 6)]); s.ln(pts, "red", 10).in(m, "draw"); }); s.t(960, 850, "+ sign: it grows,  − sign: it shrinks", 84, { c: "p" }).in("d+1"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 270, "90° → 45° → 22.5°", 120, { c: "r" }).in(1); s.no(1520, 270, 1.4).in("a"); s.t(960, 440, "70 → 35 → 17.5  above the room", 100, { c: "e" }).in("a+2"); s.yes(1740, 440, 1.4).in("a+3.5"); s.t(960, 690, "milk first: hotter after 10 minutes", 100, { c: "p" }).in("b"); } },
+{ k: "turn", n: 6, name: "", turn: [["Soup is 80° in a room of 20°. After 5 min it has 50°. How warm is it after 15 min?","Soup has eighty degrees, in a room of twenty. After five minutes it has fifty. How warm is it after fifteen minutes?","60 → 30 → 15 → 7.5, so 27.5°"],["Medicine has a half-life of 4 hours. How much of 160 mg is left after one day?","A medicine has a half-life of four hours. How much of one hundred and sixty milligrams is left after one day?","6 half-lives: 160 ÷ 64 = 2.5 mg"],["A drop falls with dv/dt = g − v/τ, starting from rest. What is its final speed, and v(t)?","A raindrop starts from rest. The rate of change of its speed is g minus v over tau. What is its final speed? And what is the speed at any time t?","Final speed gτ, and v = gτ (1 − e^(−t/τ))"]], size: 48, next: "The equation of every swing" }
+]);
+</script>
+</body>
+</html>

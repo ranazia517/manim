@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M1.8 Prime numbers and the sieve</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M1.8"; window.MARKS = {"0":{"a":"s0l1:three#1","b":"s0l1:seven#1","c":"s0l2:two#1","d":"s0l3:prime#1","e":"s0l4:every#1"},"1":{"a":"s1l1:sieve#1","b":"s1l2:one#1","c":"s1l3:so#2","d":"s1l4:multiples#1","e":"s1l5:twenty-five#1","f":"s1l6:ten#1"},"2":{"a":"s2l1:multiples#1","b":"s2l2:three#1","c":"s2l2:five#1","d":"s2l2:seven#1","e":"s2l3:stop#1","f":"s2l4:twenty-one#1","g":"s2l5:twenty-five#1"},"3":{"a":"s3l1:ninety-seven#1","b":"s3l2:three#1","c":"s3l2:seven#1","d":"s3l3:prime#2"},"4":{"a":"s4l1:one#1","b":"s4l2:two#1","c":"s4l3:ninety-one#1","d":"s4l3:fifty-one#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { border-top: 0.06em solid currentColor; padding: 0 0.08em; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="298.74" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="297.34" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M1.8", title: "Primes and the sieve" }, [
+{ k: "puzzle", n: 6, name: "", tryAt: "5", hintAt: "6", wait: 12, hint: "cross out what is not prime", hintY: 0, draw: (s) => { [[1, 12], [2, 6], [3, 4]].forEach(([r, c], i) => s.grid(620, 150 + [0, 90, 225][i], c, r, 52, "blue").in("a+" + i * 0.4, "fill", 0.5)); s.grid(1400, 270, 7, 1, 84, "red").in("b", "fill", 0.7); s.t(1400, 370, "7 = 1 × 7", 66).in("c"); s.t(960, 500, "{r:Prime}: exactly two factors, 1 and itself", 84).in("d"); s.cards(960, 655, [2, 3, 5, 7], 130).forEach((n, i) => n.in("d+" + (3 + i * 0.5))); s.t(960, 845, "Find every prime below 100", 76, { c: "b" }).in("e"); } },
+{ k: "idea", n: 6, name: "Crossing out", draw: (s) => {
+        s.t(960, 190, "The sieve of Eratosthenes", 76, { c: "p" }).in("1");
+        const X = (n) => 330 + ((n - 1) % 10) * 140, Y = (n) => 380 + Math.floor((n - 1) / 10) * 160, why = (n) => (n === 1 ? "b" : n > 2 && n % 2 === 0 ? "c" : n > 3 && n % 3 === 0 ? "d" : n === 25 ? "e" : ""), P = "red blue green purple".split(" ");
+        for (let n = 1; n <= 30; n++) { const m = why(n), b = s.box(X(n), Y(n), 122, 136, "#fffdf7", { st: "rule", t: n, tc: "k", size: 66 }).in("a+" + (n * 0.05).toFixed(2)); if (m) { b.fd(m + "+" + (n * 0.05).toFixed(2), 0.35, 0.3); s.ln([[X(n) - 45, Y(n) + 50], [X(n) + 45, Y(n) - 50]], { b: "ink", c: "red", d: "blue", e: "green" }[m], 9).in(m + "+" + (n * 0.05).toFixed(2), "draw", 0.25); } else s.box(X(n), Y(n), 122, 136, "gold", { t: n, tc: "k", size: 66 }).in(n < 6 ? { 2: "3", 3: "4", 5: "5" }[n] : "6+" + (n * 0.12).toFixed(2)); }
+        s.t(960, 900, "10 primes below 30", 84, { c: "e" }).in("f");
+      } },
+{ k: "solve", n: 6, name: "", draw: (s) => {
+        const X = (n) => 180 + ((n - 1) % 10) * 92, Y = (n) => 165 + Math.floor((n - 1) / 10) * 88, why = (n) => (n === 1 ? "1+2" : n > 2 && n % 2 === 0 ? "a" : n > 3 && n % 3 === 0 ? "b" : n > 5 && n % 5 === 0 ? "c" : n > 7 && n % 7 === 0 ? "d" : ""), K = { a: "red", b: "blue", c: "green", d: "purple" };
+        for (let n = 1; n <= 100; n++) { const m = why(n); if (m) s.box(X(n), Y(n), 82, 78, K[m] || "ink", { t: n, size: 44, r: 8 }).in(m.length > 1 ? m : m + "+" + (n * 0.012).toFixed(2), "fade").fd(m.length > 1 ? "a" : m + "+2", 0.22); else s.box(X(n), Y(n), 82, 78, "gold", { t: n, tc: "k", size: 46, r: 8 }).in("e+" + (n * 0.01).toFixed(2)); }
+        for (let n = 1; n <= 100; n++) { const m = why(n) || "e+0.8"; s.box(X(n), Y(n), 82, 78, "#fffdf7", { st: "rule", t: n, tc: "k", size: 44, r: 8, sw: 4 }).in(0.05, "fade").out(m.length > 1 ? m : m + "+" + (n * 0.012).toFixed(2)); }
+        [["a", "multiples of 2", "r"], ["b", "multiples of 3", "b"], ["c", "multiples of 5", "e"], ["d", "multiples of 7", "p"]].forEach(([m, t, c], i) => s.t(1200, 240 + i * 90, t, 68, { a: "left", c, w: 700 }).in(m)); s.t(1200, 640, "11 × 11 = 121\nis outside", 68, { a: "left", w: 700 }).in("f"); s.t(1200, 850, "{r:25} primes", 110, { a: "left", w: 700 }).in("g"); s.stars("g", 1450, 850);
+      } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.t(400, 300, "97", 260, { c: "r" }).in("a", "pop"); s.steps(760, 240, [["2+2", "2 ?   97 is odd"], ["b", "3 ?   3 × 32 = 96, one left"], ["c-4", "5 ?   does not end in 0 or 5"], ["c", "7 ?   7 × 13 = 91, six left"], ["3", "11 ?   11 × 11 = 121, too big: {r:stop}"]], { size: 66, gap: 108, w: 1100 }); s.t(960, 900, "97 is prime", 120, { c: "e" }).in("d"); } },
+{ k: "trap", n: 3, name: "", draw: (s) => { s.steps(420, 270, [["a", "1 is {r:not} prime"], ["b", "2 {e:is} prime, the only even one"], ["c", "91 = 7 × 13, {r:not} prime"], ["d", "51 = 3 × 17, {r:not} prime"]], { size: 92, gap: 170, w: 1400 }); } },
+{ k: "turn", n: 6, name: "", turn: [["Which numbers between 20 and 30 are prime?","Which numbers between twenty and thirty are prime?","23 and 29"],["Is 119 prime?","Is one hundred and nineteen prime?","No, 119 = 7 × 17"],["3, 5, 7 are three primes with steps of 2. Is there another such triple? Why?","Three, five and seven are three primes, two apart. Is there another triple like that? Why?","No. Among n, n + 2 and n + 4 one is always a multiple of 3, and the only prime multiple of 3 is 3 itself."]], size: 0, next: "Quick tests for dividing" }
+]);
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M25.4 Hall's marriage theorem</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M25.4"; window.MARKS = {"0":{"a":"s0l1:each#1","b":"s0l2:ranks#1","c":"s0l3:that#1"},"1":{"a":"s1l1:twice#1","b":"s1l2:alone#1","c":"s1l3:enough#1","d":"s1l4:works#1"},"2":{"a":"s2l1:move#1","b":"s2l2:two#3","c":"s2l3:chain#2","d":"s2l4:find#1"},"3":{"a":"s3l1:exists#1","b":"s3l2:another#2","c":"s3l3:ranks#1","d":"s3l4:row#1"},"4":{"a":"s4l1:fail#1","b":"s4l2:sum#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="248.37" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="246.97" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M25.4", title: "Hall's theorem" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "5 piles = 20 cards, 4 of each rank", hintY: 0, draw: (s) => { const R = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]; let r = 11; const D = []; R.forEach((x) => { for (let i = 0; i < 4; i++) D.push([x, i]); }); for (let i = 51; i > 0; i--) { r = (r * 16807) % 2147483647; const j = r % (i + 1); [D[i], D[j]] = [D[j], D[i]]; } D.forEach(([x, su], i) => { const p = Math.floor(i / 4), k = i % 4, X = 330 + p * 105, Y = 260 + k * 100; s.box(X, Y, 86, 88, "#fffdf7", { t: x, size: 50, r: 10, st: "ink", tc: su % 2 ? "red" : "ink" }).in("1+" + (0.6 + p * 0.25 + k * 0.05).toFixed(2)); }); s.t(960, 740, "one card per pile:   A 2 3 4 5 6 7 8 9 10 J Q K ?", 68, { c: "p" }).in("b-5"); } },
+{ k: "idea", n: 4, name: "Hall's condition", draw: (s) => { const A = [250, 400, 550, 700], N = [[0, 1], [0, 1], [0, 1], [2, 3]]; s.g(0, 0, (g) => { A.forEach((y, i) => { N[i].forEach((j) => g.ln([[430, y], [760, A[j]]], i < 3 ? "red" : "ink", 7)); }); A.forEach((y, i) => { g.dot(430, y, 40, i < 3 ? "red" : "blue", { st: "ink" }); g.dot(760, y, 40, "gold", { st: "ink" }); g.t(760, y, ["A", "2", "3", "4"][i], 46); }); }).in("2"); s.t(430, 800, "piles", 56, { c: "q" }).in("2"); s.t(760, 800, "ranks", 56, { c: "q" }).in("2"); s.t(1330, 270, "3 piles, 2 ranks:  ✗", 72, { c: "r" }).in("b-3"); s.t(1330, 430, "Hall:  any k know\nat least k   →   it works", 68, { c: "b" }).in("3+1"); s.t(1330, 660, "k piles = 4k cards", 72).in("4+2"); s.t(1330, 780, "≥ {f:4k|4} = k ranks  ✓", 76, { c: "e" }).in("d-4"); } },
+{ k: "solve", n: 4, name: "", tag: "How to find it", draw: (s) => { const L = [["Ali", 260], ["Sami", 440], ["Noor", 620]], R = [["A", 260], ["2", 440], ["3", 620]]; [[0, 0], [1, 1], [1, 2], [2, 0], [2, 1]].forEach(([a, b]) => s.ln([[620, L[a][1]], [1220, R[b][1]]], "q", 5).in(0.5)); L.forEach(([t, y]) => { s.dot(560, y, 52, "blue", { st: "ink" }).in(0.5); s.t(400, y, t, 64).in(0.5); }); R.forEach(([t, y]) => { s.box(1280, y, 100, 110, "#fffdf7", { t, size: 66, st: "ink", r: 14, tc: "ink" }).in(0.5); }); s.ln([[620, 260], [1220, 260]], "green", 14).in("1+2"); s.ln([[620, 440], [1220, 440]], "green", 14).in("1+3").out("b-2.5"); s.ln([[620, 440], [1220, 620]], "red", 14).in("b-2.3", "draw"); s.ln([[620, 620], [1220, 440]], "red", 14).in("b-0.8", "draw"); s.t(960, 790, "alternating path:  free, taken, free", 76, { c: "p" }).in("3+1"); } },
+{ k: "more", n: 4, name: "", tag: "Equal numbers", draw: (s) => { const q = [[1, 2, 3, 4, 5], [2, 3, 5, 1, 4], [4, 5, 1, 2, 3], [5, 1, 4, 3, 2], [3, 4, 2, 5, 1]], col = ["", "red", "blue", "green", "orange", "purple"]; q.forEach((row, r) => row.forEach((v, c) => { const x = 420 + c * 115, y = 240 + r * 115; s.box(x, y, 108, 108, "#fffdf7", { r: 8, st: "rule" }).in(0.4); s.box(x, y, 108, 108, col[v], { t: String(v), size: 62, r: 8 }).in(r < 2 ? "1" : "4+" + (1 + (r - 2) * 1.3 + c * 0.1).toFixed(1)); })); s.t(1370, 300, "all have d lines", 72, { c: "b" }).in("a-6"); s.t(1370, 420, "→  a matching", 72, { c: "e" }).in("a-1.5"); s.t(1370, 560, "→  d matchings", 72, { c: "e" }).in("b-0.5"); s.t(1370, 730, "every row can\nbe continued", 66, { c: "p" }).in("d-3"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 310, "each knows 2:   not enough", 112, { c: "r" }).in("a-6"); s.t(960, 680, "A or 2,   A or 2,   A or 2:   together only 2", 92, { c: "b" }).in("b-5"); } },
+{ k: "turn", n: 6, name: "", turn: [["A: 1, 2   B: 1, 2   C: 1, 2, 3   D: 3, 4.   Matching?","Four people. A knows one and two, B one and two, C one, two and three, D three and four. Is there a matching?","yes: A1, B2, C3, D4"],["A: 1, 2   B: 2, 3   C: 1, 3   D: 1, 2, 3.   Matching?","A knows one, two. B two, three. C one, three. D one, two, three. Can all four get different numbers?","No: 4 people know only 3"],["Each boy knows 3 girls, each girl 3 boys. Show: all can dance at once.","At a dance each boy knows exactly three girls, and each girl exactly three boys. Show that all can dance at the same time.","k boys: 3k lines, each girl takes at most 3"]], size: 48, next: "Turán's theorem" }
+]);
+</script>
+</body>
+</html>

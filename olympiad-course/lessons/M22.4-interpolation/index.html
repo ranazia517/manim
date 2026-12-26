@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M22.4 Interpolation</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M22.4"; window.MARKS = {"0":{"a":"s0l1:seventeen#1","b":"s0l2:squares#1","c":"s0l3:answer#1"},"1":{"a":"s1l1:three#2","b":"s1l2:factors#1","c":"s1l3:sixth#1","d":"s1l4:twenty-nine#1"},"2":{"a":"s2l1:eight#1","b":"s2l2:one#1","c":"s2l3:again#1","d":"s2l4:twenty-nine#1"},"3":{"a":"s3l1:others#1","b":"s3l2:zero#1","c":"s3l3:value#2","d":"s3l4:impossible#1"},"4":{"a":"s4l1:too#1","b":"s4l2:correction#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="251.51" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="250.11" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M22.4", title: "Interpolation" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "look at P(x) − x²", hintY: 0, draw: (s) => { const p = s.plot(300, 210, 700, 540, { x: [0, 5, 1], y: [0, 30, 5], size: 42 }); p.in(0.3); p.curve((x) => x * x, 0, 5, "q", 5).in("b-1", "draw"); [[1, 1], [2, 4], [3, 9], [4, 17]].forEach(([x, y], i) => p.pt(x, y, "red", 16).in("1+" + (3 + i * 1.4))); s.table(1390, 270, [["x", "1", "2", "3", "4", "5"], ["P", "1", "4", "9", "17", "?"]], { cw: 95, rh: 110, size: 58, head: false }).in(0.6); s.t(1390, 640, "degree 3", 84, { c: "b" }).in(1); } },
+{ k: "idea", n: 4, name: "Correct a guess", draw: (s) => { s.t(960, 230, "P(x) − x² = k (x − 1)(x − 2)(x − 3)", 92, { c: "b" }).in("2+1"); s.t(960, 400, "x = 4:   17 − 16 = k · 3 · 2 · 1   →   k = {r:{f:1|6}}", 80).in("3+1"); s.t(960, 590, "x = 5:   {f:1|6} · 4 · 3 · 2 = 4", 80).in("4+2"); s.t(960, 780, "P(5) = 25 + 4 = {r:29}", 104).in("d-3"); } },
+{ k: "solve", n: 4, name: "", tag: "With differences", draw: (s) => { const R = [[1, 4, 9, 17, 29], [3, 5, 8, 12], [2, 3, 4], [1, 1]], col = ["blue", "green", "orange", "purple"]; R.forEach((r, i) => r.forEach((v, j) => { const last = j === r.length - 1; const m = last ? ["d-1", "4+4", "4+2.5", "c-1"][i] : i === 0 ? 0.4 + j * 0.3 : i === 1 ? "a-" + (2 - j * 0.7).toFixed(1) : i === 2 ? "2+" + (1 + j * 0.7) : "b-0.5"; s.dot(430 + j * 260 + i * 130, 250 + i * 160, 58, last ? "red" : col[i], { st: "ink" }).in(m); s.t(430 + j * 260 + i * 130, 250 + i * 160, String(v), 60, { c: "w" }).in(m); })); } },
+{ k: "more", n: 4, name: "", tag: "Lagrange's switches", draw: (s) => { const p = s.plot(320, 220, 640, 520, { x: [0, 5, 1], y: [-1, 3, 1], size: 42 }); p.in(0.3); p.curve((x) => (x - 2) * (x - 4) / 3, 0.1, 4.95, "red", 8).in("2+1", "draw"); p.pt(1, 1, "red", 15).in("2+4"); p.pt(2, 0, "ink", 13).in("b-0.7"); p.pt(4, 0, "ink", 13).in("b-0.7"); s.t(1360, 280, "L₁ = {f:(x − 2)(x − 4)|(1 − 2)(1 − 4)}", 84, { c: "r" }).in("2+2"); s.t(1420, 500, "P = y₁L₁ + y₂L₂ + y₃L₃", 72, { c: "b" }).in("c-3"); s.t(1360, 690, "3 zeros, degree 2:\nonly the zero polynomial", 66, { c: "p" }).in("d-3"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 310, "1, 4, 9, 16, 100:  degree 4 can do it", 100, { c: "r" }).in("a-6"); s.t(960, 680, "differences need equal steps", 108, { c: "b" }).in("b-5"); } },
+{ k: "turn", n: 6, name: "", turn: [["P has degree 2, P(0) = 1, P(1) = 3, P(2) = 9. Find P(3).","P has degree two. P of zero is one, P of one is three, P of two is nine. Find P of three.","differences 2, 6, 10: P(3) = 19"],["P has degree 4 and leading coefficient 1, and P(1) = P(2) = P(3) = P(4) = 7. Find P(5).","P has degree four, and starts with x to the fourth. At one, two, three and four it is always seven. Find P of five.","7 + 4 · 3 · 2 · 1 = 31"],["P has degree 3, P(k) = 1/k for k = 1, 2, 3, 4. Find P(5). Hint: xP(x) − 1.","P has degree three, and P of k is one over k, for k from one to four. Find P of five. Look at x P of x, minus one.","x P(x) − 1 = −(1/24)(x−1)…(x−4): P(5) = 0"]], size: 44, next: "Integer polynomials" }
+]);
+</script>
+</body>
+</html>

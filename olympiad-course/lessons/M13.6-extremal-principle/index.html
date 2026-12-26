@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M13.6 Extremal principle</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M13.6"; window.MARKS = {"0":{"a":"s0l1:line#1","b":"s0l2:two#2","c":"s0l3:three#1"},"1":{"a":"s1l1:properties#1","b":"s1l2:other#1","c":"s1l3:other#2","d":"s1l4:writes#1"},"2":{"a":"s2l1:distance#1","b":"s2l2:three#1","c":"s2l3:this#1","d":"s2l4:contradiction#1","e":"s2l5:searching#1"},"3":{"a":"s3l1:problem#1","b":"s3l2:a#4","c":"s3l3:wins#1","d":"s3l4:contradiction#1"},"4":{"a":"s4l1:smallest#2","b":"s4l2:finitely#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="282.54" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="281.14" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M13.6", title: "Take the smallest" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "the smallest distance: point to line", hintY: 0, draw: (s) => { const A = [500, 740], B = [1300, 740], C = [900, 260], m = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; const D = m(A, B), E = m(B, C), F = m(A, C), G = [900, 580]; [[A, B], [B, C], [A, C], [A, E], [B, F], [C, D]].forEach(([p, q], i) => { const d = [q[0] - p[0], q[1] - p[1]]; s.ln([[p[0] - d[0] * 0.08, p[1] - d[1] * 0.08], [q[0] + d[0] * 0.08, q[1] + d[1] * 0.08]], "blue", 7).in("2+" + (0.8 + i * 0.4).toFixed(1), "draw"); }); [[D, E], [E, F], [F, D]].forEach(([p, q], i) => s.ln([p, q], "red", 9).in("b+" + (i * 0.3).toFixed(1), "draw")); [A, B, C, D, E, F, G].forEach((p, i) => s.dot(...p, 22, "ink").in(0.5 + i * 0.2)); s.t(1560, 420, "2 points only", 78, { c: "r" }).in("b+1"); s.t(1560, 560, "always?", 104, { c: "p" }).in("c"); } },
+{ k: "idea", n: 4, name: "Begin with the most extreme", draw: (s) => { const P = [[260, 330], [520, 620], [640, 300], [860, 480], [960, 560], [1180, 300], [1240, 660], [1500, 420], [1640, 640], [420, 780]]; const near = (i) => { let b = -1, m = 1e9; P.forEach((p, j) => { const d = Math.hypot(p[0] - P[i][0], p[1] - P[i][1]); if (j !== i && d < m) { m = d; b = j; } }); return b; }; s.ring(910, 520, 120, 110, "gold", 14).in("3"); P.forEach((p, i) => { const q = P[near(i)], d = [q[0] - p[0], q[1] - p[1]], L = Math.hypot(...d), n = [-d[1] / L * 9, d[0] / L * 9]; s.arr(p[0] + d[0] / L * 36 + n[0], p[1] + d[1] / L * 36 + n[1], q[0] - d[0] / L * 38 + n[0], q[1] - d[1] / L * 38 + n[1], [3, 4].includes(i) ? "red" : "grey", 8).in("2+" + (3.5 + i * 0.25).toFixed(1)); }); P.forEach((p, i) => s.dot(...p, 26, [3, 4].includes(i) ? "red" : "blue", { st: "ink" }).in("2+" + (0.3 + i * 0.1).toFixed(1))); s.t(960, 890, "smallest distance → they throw to each other", 80, { c: "e" }).in("c-1"); s.t(960, 220, "biggest?  smallest?  nearest?  longest?", 88, { c: "p" }).in(1.5); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { const P = [700, 270], F = [700, 740], B = [900, 740], C = [1400, 740], A = [420, 740]; s.ln([[200, 740], [1700, 740]], "blue", 10).in(1, "draw"); s.ln([P, F], "red", 11).in("a", "draw"); s.t(560, 520, "smallest", 64, { c: "r", w: 300 }).in("a+2"); s.dot(...P, 24, "red", { st: "ink" }).in("a-1"); s.t(700, 205, "P", 84, { c: "r" }).in("a-1"); [A, B, C].forEach((p) => s.dot(...p, 24, "blue", { st: "ink" }).in("b")); s.t(700, 805, "F", 80, { c: "q" }).in("b+2"); s.t(900, 805, "B", 84, { c: "b" }).in("b+6"); s.t(1400, 805, "C", 84, { c: "b" }).in("b+7"); const d = [C[0] - P[0], C[1] - P[1]], L = Math.hypot(...d), k = ((B[0] - P[0]) * d[0] + (B[1] - P[1]) * d[1]) / L / L, Q = [P[0] + d[0] * k, P[1] + d[1] * k]; s.ln([[P[0] - d[0] * 0.08, P[1] - d[1] * 0.08], [C[0] + d[0] * 0.12, C[1] + d[1] * 0.12]], "purple", 10).in("3+1", "draw"); s.ln([B, Q], "green", 12).in("c", "draw"); s.t(1390, 420, "even smaller!", 88, { c: "e" }).in("c+3"); s.t(960, 910, "contradiction → only 2 points on the line ■", 80, { c: "p" }).in("d"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.dot(420, 520, 80, "gold", { st: "ink" }).in(1); s.t(420, 520, "A", 100).in(1); [300, 460, 620, 780].forEach((y, i) => { s.dot(980, y - 20, 46, "blue", { st: "ink" }).in("2+0.5"); s.arr(505, 520 + (y - 540) * 0.1, 925, y - 22, "gold", 10).in("c-0.5+" + (i * 0.2).toFixed(1)); s.arr(1435, 520 + (y - 540) * 0.1, 1035, y - 20, "red", 10).in("c+4+" + (i * 0.2).toFixed(1)); }); s.dot(1520, 520, 80, "red", { st: "ink" }).in("c+2"); s.t(1520, 520, "B", 100, { c: "w" }).in("c+2"); s.ln("M1500 430C1450 180 480 180 432 428", "red", 10).in("c+2.5", "draw"); s.poly([[415, 385], [450, 385], [431, 430]], "red", { o: 1 }).in("c+3.5"); s.t(420, 690, "most wins", 72, { c: "q" }).in("c"); s.t(960, 890, "B would have one win more:  impossible ■", 84, { c: "e" }).in("d-2"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(900, 250, "1, {f:1|2}, {f:1|3}, {f:1|4}, ...  no smallest", 104, { c: "r" }).in("a-3"); for (let i = 0; i < 17; i++) for (let j = 0; j < 6; j++) s.dot(200 + i * 95, 420 + j * 80, 11, "ink").in("2+2"); s.ln([[105, 860], [1815, 390 + 30]], "red", 0).in("2+3"); s.ln([[200, 820], [1720, 420 + 80 * 1 - 80]], "blue", 0).in("2+3"); s.ln([[120, 860], [1080, 380]], "red", 7).in("2+4", "draw"); s.ln([[650, 380], [1130, 860]], "blue", 7).in("2+5", "draw"); s.t(960, 930, "infinitely many points: the claim is false", 70, { c: "p" }).in("2+6"); } },
+{ k: "turn", n: 6, name: "", turn: [["Eight numbers stand in a circle. Each is the average of its two neighbours. Prove that all are equal.","Eight numbers stand in a circle. Each one is the average of its two neighbours. Prove that all of them are equal.","Take the largest. Its neighbours average to it, so both are equally large. Go around"],["10 red and 10 blue points, no three on a line. Prove: you can join them in red-blue pairs without crossings.","Ten red and ten blue points, no three on a line. Prove that you can join them in red and blue pairs, without any crossing.","Take the pairing with the smallest total length. If two segments cross, swapping partners makes it shorter"],["In a park, every path is one-way, and from every bench at least one path starts. Prove that you can walk in a circle.","In a park with finitely many benches, every path is one-way. From every bench, at least one path starts. Prove that you can walk in a circle.","Take the longest walk without repeating a bench. From its last bench a path leads to a bench already visited"]], size: 44, next: "Winning games" }
+]);
+</script>
+</body>
+</html>

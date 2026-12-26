@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P24.1 Alternating current</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P24.1"; window.MARKS = {"0":{"a":"s0l1:curve#1","b":"s0l2:volts#1","c":"s0l3:thirty#2"},"1":{"a":"s1l1:negative#1","b":"s1l2:square#1","c":"s1l3:half#1","d":"s1l4:two#1"},"2":{"a":"s2l1:well#1","b":"s2l2:seventy#1","c":"s2l3:three#1","d":"s2l4:middle#1"},"3":{"a":"s3l1:root#2","b":"s3l2:ten#3","c":"s3l3:eight#1","d":"s3l4:recipe#1"},"4":{"a":"s4l1:peak#1","b":"s4l2:power#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="249.88" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="248.48" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P24.1", title: "Alternating current" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "heating: V² : R", hintY: 0, draw: (s) => { const p = s.plot(200, 200, 1050, 570, { x: [0, 40, 10], y: [-350, 350, 100], xl: "ms", yl: "V", size: 40 }); p.in(0.4); p.curve((x) => 325 * Math.sin(0.1 * Math.PI * x), 0, 40, "red", 10).in("a-3", "draw"); p.seg([[0, 325], [40, 325]], "q", 5, { dash: "16 14" }).in("b-1"); s.t(1480, 330, "peak: 325 V", 76, { c: "r" }).in("b-0.5"); s.t(1500, 560, "50 times a second", 62, { c: "b" }).in("2+4"); s.t(1480, 710, "why “230 V” ?", 80, { c: "p" }).in("c-2"); } },
+{ k: "idea", n: 4, name: "Compare the heat", draw: (s) => { const p = s.plot(190, 230, 860, 480, { x: [0, 2, 0.5], y: [0, 1, 0.5], xl: "periods", yl: "sin^2", size: 44 }); p.in(0.3); const f = (x) => Math.sin(2 * Math.PI * x) ** 2; const P = (a, b, up) => { const q = up ? [[a, 0.5]] : [[a, 0.5]]; for (let i = 0; i <= 30; i++) { const x = a + ((b - a) * i) / 30; q.push([x, f(x)]); } q.push([b, 0.5]); return q.map(([x, y]) => [p.X(x), p.Y(y)]); }; for (let k = 0; k < 4; k++) { s.poly(P(0.125 + k / 2, 0.375 + k / 2, 1), "orange", { o: 0.45 }).in("3+" + (4 + k * 0.4)); if (k < 3) s.poly(P(0.375 + k / 2, 0.625 + k / 2, 0), "blue", { o: 0.35 }).in("3+" + (5.5 + k * 0.4)); } p.curve(f, 0, 2, "red", 10).in("b-0.5", "draw"); p.seg([[0, 0.5], [2, 0.5]], "green", 9).in("c-1", "draw"); s.t(1450, 290, "P = {f:V²|R}", 90, { c: "r" }).in("2+4"); s.t(1450, 480, "average of sin^{2} = ½", 70, { c: "e" }).in("c"); s.t(1450, 680, "V{s:eff} = {f:V{s:0}|√2}", 96, { c: "p" }).in("d-1"); } },
+{ k: "solve", n: 4, name: "", tag: "The kettle", draw: (s) => { s.t(500, 240, "230 V · √2 = 325 V", 84, { c: "r" }).in("a-3"); s.t(500, 360, "120 V · √2 = 170 V", 84, { c: "b" }).in("b-2"); s.prop(500, 640, "kettle", 1.1).in("3"); s.t(500, 860, "I = 8.7 A,  peak 12.3 A", 66, { c: "p" }).in("c-1.5"); const p = s.plot(1010, 240, 700, 470, { x: [0, 20, 5], y: [0, 4000, 1000], xl: "ms", yl: "W", size: 40 }); p.in("4"); p.curve((x) => 4000 * Math.sin(0.1 * Math.PI * x) ** 2, 0, 20, "red", 10).in("4+1", "draw"); p.seg([[0, 2000], [20, 2000]], "green", 8, { dash: "18 14" }).in("d-1"); s.t(1360, 830, "mean: 2000 W", 66, { c: "e" }).in("d-1"); } },
+{ k: "more", n: 4, name: "", tag: "Other shapes", draw: (s) => { const p = s.plot(200, 200, 620, 250, { x: [0, 4, 1], y: [-10, 10, 10], size: 38 }), q = s.plot(200, 590, 620, 230, { x: [0, 4, 1], y: [0, 10, 5], size: 38 }); p.in("2"); p.seg([[0, 10], [1, 10], [1, -10], [2, -10], [2, 10], [3, 10], [3, -10], [4, -10]], "blue", 9).in("2+1", "draw"); q.in("3"); q.seg([[0, 0], [1, 10], [1, 0], [2, 10], [2, 0], [3, 10], [3, 0], [4, 10]], "red", 9).in("3+1", "draw"); s.t(1330, 250, "square → average → root", 72, { c: "p" }).in("a-2"); s.t(1330, 390, "√100 = 10 V", 80, { c: "b" }).in("b-1.5"); s.t(1330, 670, "{f:10 V|√3} = 5.8 V", 84, { c: "r" }).in("c-1.5"); s.t(1330, 850, "rms = root mean square", 66, { c: "q" }).in("d-2"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 310, "breaks at the peak: 325 V > 250 V", 100, { c: "r" }).in("a+1"); s.t(960, 680, "first square, then average", 112, { c: "b" }).in("b-2"); } },
+{ k: "turn", n: 6, name: "", turn: [["A wall lamp works at 12 V AC. What is the peak?","A lamp works with twelve volts of alternating current. What is the peak voltage?","17 V"],["The current is 3 A constant plus an AC part of 4 A effective. What is the effective value?","A constant current of three amperes flows, plus an alternating one of four amperes effective. What is the effective value of both together?","√(9 + 16) = 5 A"],["A diode cuts off the lower half of the sine. What does 230 V become (effective)?","A diode cuts off the lower half of the sine. What does two hundred and thirty volts become?","half the power: 230 : √2 = 163 V"]], size: 46, next: "One number for every part" }
+]);
+</script>
+</body>
+</html>

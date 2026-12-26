@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M17.9 Sum of the divisors</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M17.9"; window.MARKS = {"0":{"a":"s0l1:divisors#1","b":"s0l2:all#1","c":"s0l3:better#1"},"1":{"a":"s1l1:three#2","b":"s1l2:divisors#1","c":"s1l3:three#1","d":"s1l4:twenty-eight#2"},"2":{"a":"s2l1:five#2","b":"s2l2:fifteen#1","c":"s2l3:thirteen#1","d":"s2l4:six#1","e":"s2l5:seventy#1","f":"s2l6:proof#1"},"3":{"a":"s3l1:one#4","b":"s3l2:six#3","c":"s3l3:one#2","d":"s3l4:exists#1"},"4":{"a":"s4l1:twenty-four#1","b":"s4l2:seven#3"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="252.86" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="251.46" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M17.9", title: "Sum of the divisors" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "divisors of 12 in a table", hintY: 0, draw: (s) => { const d = []; for (let i = 1; i <= 360; i++) if (360 % i === 0) d.push(i); d.forEach((v, i) => s.box(330 + (i % 8) * 180, 250 + Math.floor(i / 8) * 150, 155, 120, ["blue", "green", "purple"][Math.floor(i / 8)], { r: 18, t: String(v), size: 66 }).in((1 + i * 0.12))); s.t(960, 760, "sum = ?", 130, { c: "r" }).in("b"); } },
+{ k: "idea", n: 4, name: "A table of divisors", draw: (s) => { const u = 100, x = 240, y = 330, W = [1, 2, 4], H = [1, 3]; let X = x; W.forEach((w, i) => { let Y = y; s.t(X + w * u / 2, y - 60, String(w), 76, { c: "b" }).in("2"); H.forEach((h, j) => { s.box(X + w * u / 2, Y + h * u / 2, w * u - 6, h * u - 6, ["gold", "green"][j], { r: 8, o: 0.75, st: "ink", t: String(w * h), size: 76, tc: "k" }).in("b-" + (1.5 - i * 0.3 - j * 0.3).toFixed(1)); Y += h * u; }); X += w * u; }); s.t(x - 60, y + u / 2, "1", 76, { c: "r" }).in("2+1"); s.t(x - 60, y + 2.5 * u, "3", 76, { c: "r" }).in("2+1"); s.t(1440, 300, "12 = 2² · 3", 92).in("a-3"); s.t(1440, 480, "({b:1 + 2 + 4}) · ({r:1 + 3})", 84).in("c"); s.t(1440, 640, "= 7 · 4 = {e:28}", 100).in("d-3"); s.t(590, 810, "1 + 2 + 3 + 4 + 6 + 12 = 28", 72).in("d-1"); } },
+{ k: "solve", n: 6, name: "", draw: (s) => { s.t(960, 230, "360 = {b:2³} · {e:3²} · {r:5}", 112).in("a-3"); [["1 + 2 + 4 + 8", "15", "blue", "b"], ["1 + 3 + 9", "13", "green", "c"], ["1 + 5", "6", "red", "d"]].forEach(([w, v, c, m], i) => { s.box(400 + i * 560, 460, 500, 230, c, { r: 30 }).in(m + "-1"); s.t(400 + i * 560, 420, w, 72, { c: "w" }).in(m + "-1"); s.t(400 + i * 560, 510, "= " + v, 84, { c: "w" }).in(m); }); s.t(960, 720, "15 · 13 · 6 = {r:1170}", 130).in("e-1.5"); s.t(960, 850, "each divisor appears once", 72, { c: "p" }).in("f-1"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.t(960, 230, "1 + p + p² + … + p^{a} = {f:p^{a+1} − 1|p − 1}", 88).in("a-3"); s.t(960, 420, "1 + 2 + 3 = {r:6}      1 + 2 + 4 + 7 + 14 = {r:28}", 80).in("b-1"); s.table(960, 540, [["2ⁿ − 1", "3", "7", "31"], ["· 2ⁿ⁻¹", "2", "4", "16"], ["perfect", "{r:6}", "{r:28}", "{r:496}"]], { cw: 330, rh: 105, size: 68 }).in("3+2"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.table(960, 270, [["360 = 2³ · 3² · 5", "result"], ["how many?   4 · 3 · 2", "24"], ["sum?   15 · 13 · 6", "1170"]], { cw: 760, rh: 130, size: 68 }).in(1); s.t(960, 790, "σ(16) = 31,   not 7 · 7", 92, { c: "r" }).in("b-1"); } },
+{ k: "turn", n: 6, name: "", turn: [["Find the sum of all divisors of 100.","Find the sum of all divisors of one hundred.","7 · 31 = 217"],["Find the sum of all even divisors of 360.","Find the sum of all even divisors of three hundred and sixty.","(2 + 4 + 8) · 13 · 6 = 1092"],["Find the sum of the reciprocals 1/d over all divisors d of 360.","Find the sum of one over d, for all divisors d of three hundred and sixty.","1/d = (360/d)/360: the sum is 1170/360 = 3.25"]], size: 52, next: "One triangle, all" }
+]);
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P9.2 Potential energy curves</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P9.2"; window.MARKS = {"0":{"a":"s0l1:cubed#1","b":"s0l2:right#1","c":"s0l3:ever#1"},"1":{"a":"s1l1:energy#3","b":"s1l2:turns#1","c":"s1l3:slope#1","d":"s1l4:stable#1","e":"s1l4:unstable#1"},"2":{"a":"s2l1:three#2","b":"s2l1:one#3","c":"s2l2:unstable#1","d":"s2l3:second#1","e":"s2l4:second#1"},"3":{"a":"s3l1:wall#1","b":"s3l2:bond#2","c":"s3l3:bigger#1","d":"s3l4:spring#1"},"4":{"a":"s4l1:right#1","b":"s4l2:steep#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="283.4" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="282.00" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P9.2", title: "Energy curves" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "kinetic energy = the gap", hintY: 0, draw: (s) => { const p = s.plot(240, 230, 860, 530, { x: [-1, 3, 1], y: [0, 5, 1], xl: "x in m", yl: "U in J" }).in(0.2); const U = (x) => 3 * x * x - x * x * x; p.curve(U, -1, 3, "purple", 13).in("a-3", "draw", 1.6); s.ln([[p.X(-1), p.Y(2)], [p.X(3), p.Y(2)]], "green", 8, { dash: "20 14" }).in("2"); s.t(p.X(3) + 85, p.Y(2) - 45, "E = 2 J", 60, { c: "e" }).in("2"); s.dot(p.X(0), p.Y(0), 24, "red", { st: "ink" }).in("2+2"); s.arr(p.X(0) + 30, p.Y(0) - 60, p.X(0) + 170, p.Y(0) - 60, "red", 12).in("b"); s.t(1520, 330, "U = 3x^2 − x^3", 84, { c: "p" }).in("a"); s.t(1520, 500, "turns where?", 80, { c: "r" }).in("3"); s.t(1520, 610, "rests where?", 80, { c: "r" }).in("3+2"); s.t(1520, 720, "escapes when?", 80, { c: "r" }).in("c-1"); } },
+{ k: "idea", n: 4, name: "Three readings", draw: (s) => { const f = (u) => 330 * (0.5 + 0.42 * Math.cos(u * 6.6 + 0.2) + 0.12 * u * 1.5), X = (u) => 180 + 760 * u, Y = (u) => 770 - f(u); const P = []; for (let i = 0; i <= 80; i++) P.push([X(i / 80), Y(i / 80)]); s.ln(P, "purple", 13).in(0.2, "draw"); const E = 560; s.ln([[160, E], [960, E]], "green", 8, { dash: "20 14" }).in("1+1"); s.t(1010, E, "E", 72, { c: "e" }).in("1+1"); s.arr(X(0.42), Y(0.42) - 4, X(0.42), E + 6, "red", 12).in("a-1"); const cr = []; for (let i = 0; i < 400; i++) { const a = Y(i / 400) - E, b = Y((i + 1) / 400) - E; if (a * b <= 0) cr.push(X(i / 400)); } cr.forEach((x) => s.dot(x, E, 19, "gold", { st: "ink" }).in("b")); let lo = 0, hi = 0; for (let i = 100; i < 300; i++) if (Y(i / 400) > Y(lo / 400)) lo = i; for (let i = 200; i <= 400; i++) if (Y(i / 400) < Y(hi / 400) || hi === 0) hi = i; s.dot(X(lo / 400), Y(lo / 400) - 24, 24, "green", { st: "ink" }).in("d-1"); s.dot(X(hi / 400), Y(hi / 400) - 24, 24, "red", { st: "ink" }).in("e-1"); s.steps(1100, 280, [["a", "gap = ½ m v^2"], ["b", "gap 0: turning point"], ["c-1", "F = −{f:dU|dx}"], ["d", "valley: {e:stable}"], ["e", "hill: {r:unstable}"]], { size: 86, gap: 135, w: 760 }); } },
+{ k: "solve", n: 4, name: "", draw: (s) => { const p = s.plot(190, 230, 760, 530, { x: [-1, 3, 1], y: [0, 5, 1], xl: "x in m", yl: "U in J" }).in(0.2); const U = (x) => 3 * x * x - x * x * x; p.curve(U, -1, 3, "purple", 12).in(0.2, "fade"); s.ln([[p.X(-1), p.Y(2)], [p.X(3), p.Y(2)]], "green", 7, { dash: "20 14" }).in(0.3).out("4+1"); s.ln([[p.X(-1), p.Y(4)], [p.X(3), p.Y(4)]], "red", 7, { dash: "20 14" }).in("4+1"); s.dot(0, 0, 22, "red", { st: "ink" }).in(0.4).fn((v, t) => { const x = 0.15 + 0.87 * Math.sin(t * 1.9); v.x = p.X(x); v.y = p.Y(U(x)); }); s.dot(p.X(1), p.Y(2), 15, "gold", { st: "ink" }).in("b"); s.dot(p.X(-0.732), p.Y(2), 15, "gold", { st: "ink" }).in("b"); s.dot(p.X(2), p.Y(4), 19, "blue", { st: "ink" }).in("c-1"); s.steps(1080, 260, [["a-3", "3x^2 − x^3 = 2"], ["b-1", "x = {r:1} and {r:−0.73}"], ["2", "6x − 3x^2 = 0"], ["c-1", "0: {e:stable}, 2: {r:unstable}"], ["d-0.5", "at 0: v = 2 m/s"], ["e-1", "escape: v > {r:2.83 m/s}"]], { size: 76, gap: 110, w: 780 }); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const p = s.plot(220, 230, 860, 560, { x: [0, 4, 1], y: [-1, 1, 1], xl: "distance", yl: "U", grid: false, size: 1 }).in(0.2); const M = (x) => { const e = Math.exp(-1.7 * (x - 1.1)); return 0.85 * ((1 - e) ** 2 - 1); }; p.curve(M, 0.71, 4, "purple", 13).in(0.6, "draw", 1.6); s.ln([[p.X(1.1), p.Y(0)], [p.X(1.1), p.Y(-0.85)]], "green", 7, { dash: "16 12" }).in("2"); s.t(p.X(1.1) + 20, p.Y(0) - 48, "bond length", 58, { c: "e" }).in("2"); s.arr(p.X(2.6), p.Y(0), p.X(2.6), p.Y(-0.85), "red", 11).in("b-2"); s.t(p.X(2.6) + 160, p.Y(-0.5), "bond energy", 58, { c: "r" }).in("b-2"); const E = [-0.65, -0.35]; E.forEach((e, i) => { let a = 0.7, b = 3.9; while (M(a) > e) a += 0.01; while (M(b) > e) b -= 0.01; const m = "c-" + (3 - i); s.ln([[p.X(a), p.Y(e)], [p.X(b), p.Y(e)]], "gold", 8).in(m); s.dot(p.X((a + b) / 2), p.Y(e), 13, "blue").in(m); }); s.t(1510, 330, "warm = wider", 84, { c: "b" }).in("c-1"); s.t(1510, 560, "near the bottom:\nU ≈ ½ k x^2", 88, { c: "p" }).in("4+2"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { const P = []; for (let i = 0; i <= 60; i++) { const u = i / 60; P.push([200 + 800 * u, 560 - 260 * Math.sin(u * 3.14) ** 2]); } s.ln(P, "purple", 13).in(0.2, "draw"); s.ln([[200, 720], [1000, 720]], "ink", 9).in(1); s.dot(0, 0, 24, "red", { st: "ink" }).in(1).fn((v, t) => { v.x = 330 + 110 * Math.sin(t * 2); v.y = 695; }); s.t(600, 810, "it moves only here", 70, { c: "r" }).in("a"); s.t(1460, 380, "height = energy", 92, { c: "p" }).in("a+1.5"); s.t(1460, 560, "slope = force", 92, { c: "e" }).in("b"); s.t(600, 230, "flat: F = 0", 66, { c: "e" }).in("b+1"); } },
+{ k: "turn", n: 6, name: "", turn: [["U = 5x² (in J, x in m) and E = 20 J. Where does the particle turn round?","The potential energy is five x squared, and the total energy is twenty joules. Where does the particle turn round?","x = ±2 m"],["U = x⁴ − 2x². Find all the rest points. Which are stable?","The potential energy is x to the fourth, minus two x squared. Find all the rest points. Which ones are stable?","0 is unstable, +1 and −1 are stable"],["U = a/x² − b/x with a, b > 0. At which x can the particle rest, and is it stable?","The potential energy is a over x squared, minus b over x. Both numbers are positive. At which x can the particle rest, and is it stable?","x = 2a/b, a valley: stable"]], size: 46, next: "Looping the loop" }
+]);
+</script>
+</body>
+</html>

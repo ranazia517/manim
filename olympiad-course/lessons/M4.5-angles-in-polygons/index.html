@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M4.5 Angles in polygons</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M4.5"; window.MARKS = {"0":{"a":"s0l1:five#1","b":"s0l2:five#1","c":"s0l3:always#1"},"1":{"a":"s1l1:diagonal#1","b":"s1l1:three#1","c":"s1l2:three#1","d":"s1l2:n#3","e":"s1l3:walk#1","f":"s1l3:once#2","g":"s1l4:every#1"},"2":{"a":"s2l1:long#1","b":"s2l1:b#3","c":"s2l2:other#1","d":"s2l2:c#2","e":"s2l3:small#1","f":"s2l4:one#2","g":"s2l5:crooked#1"},"3":{"a":"s3l1:one#2","b":"s3l2:thirty#1","c":"s3l3:twelve#1","d":"s3l4:regular#1","e":"s3l4:gap#1"},"4":{"a":"s4l1:not#1","b":"s4l2:all#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="267.76" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="266.36" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M4.5", title: "Angles in polygons" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "outside angle = sum of two inner ones", hintY: 0, draw: (s) => { const P = [[560, 170], [930, 420], [800, 850], [330, 830], [190, 380]]; const o = [0, 2, 4, 1, 3, 0].map((i) => P[i]); s.ln(o, "ink", 11).in("a", "draw", 2.5); P.forEach((p, i) => { const a = [P[(i + 2) % 5], P[(i + 3) % 5]].map((q) => (Math.atan2(p[1] - q[1], q[0] - p[0]) * 180 / Math.PI + 360) % 360).sort((x, y) => x - y); const [u, v] = a[1] - a[0] > 180 ? [a[1], a[0] + 360] : a; s.ang(...p, 85, u, v, ["red", "gold", "green", "blue", "purple"][i]).in("b+" + i * 0.3); }); s.t(1420, 450, "sum = ?", 150, { c: "r" }).in("c"); } },
+{ k: "idea", n: 4, name: "Cut it, or walk around it", draw: (s) => { const Q = [[180, 300], [520, 230], [620, 560], [240, 620]]; s.poly(Q, "blue", { st: "ink", o: 0.25 }).in("1+2").out("3-0.4"); s.ln([Q[0], Q[2]], "red", 9).in("a").out("3-0.4"); s.t(400, 740, "2 × 180° = 360°", 72).in("b").out("3-0.4"); const p5 = [0, 1, 2, 3, 4].map((i) => [1080 + 220 * Math.sin(i * 1.2566), 430 - 220 * Math.cos(i * 1.2566)]); s.poly(p5, "green", { st: "ink", o: 0.25 }).in("2").out("3-0.4"); s.ln([p5[0], p5[2]], "red", 9).in("2+2").out("3-0.4"); s.ln([p5[0], p5[3]], "red", 9).in("c-0.4").out("3-0.4"); s.t(1080, 740, "3 × 180° = 540°", 72).in("c+1").out("3-0.4"); s.t(960, 890, "n sides: {r:(n − 2) × 180°}", 100).in("d-1").out("3-0.4"); const X = 560, Y = 520, R = 270, V = [0, 1, 2, 3, 4].map((i) => [X + R * Math.cos(i * 1.2566 - 0.94), Y + R * Math.sin(i * 1.2566 - 0.94)]); s.poly(V, "green", { st: "ink", o: 0.25 }).in("3"); V.forEach((p, i) => { const b = V[(i + 4) % 5], d = [p[0] - b[0], p[1] - b[1]], l = Math.hypot(...d), e = [p[0] + d[0] / l * 150, p[1] + d[1] / l * 150]; s.ln([p, e], "grey", 5, { dash: "12 10" }).in("3+1", "fade"); const n = V[(i + 1) % 5], a1 = Math.atan2(-d[1], d[0]) * 57.29578, a0 = a1 - 72; s.ang(...p, 85, a0, a1, ["red", "gold", "purple", "blue", "ink"][i]).in("e+" + (1.2 + i * 0.7)); }); const w = s.dot(V[0][0], V[0][1], 22, "red", { st: "ink" }).in("e-0.5"); w.fn((v) => { const u = 5 * Math.min(0.9999, s.go("e", 4.5)), i = Math.floor(u), f = u - i; v.x = V[i][0] + (V[(i + 1) % 5][0] - V[i][0]) * f; v.y = V[i][1] + (V[(i + 1) % 5][1] - V[i][1]) * f; }); s.t(1420, 420, "one full turn", 96).in("f-1"); s.t(1420, 580, "= {r:360°}", 130).in("f"); s.t(1420, 760, "for every polygon", 76, { c: "p" }).in("g"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { const X = 520, Y = 540, R = 350, r = R * 0.381966, T = (d, k = R) => [X + k * Math.cos(d * Math.PI / 180), Y - k * Math.sin(d * Math.PI / 180)]; const A = T(90), B = T(18), C = T(306), D = T(234), E = T(162), P = T(54, r), Q = T(126, r); const t1 = s.poly([D, B, Q], "blue", { sw: 0, o: 0.3 }).in("a-0.5").out("2-0.3"); const t2 = s.poly([C, E, P], "green", { sw: 0, o: 0.3 }).in("c-0.5").out("3-0.3"); s.poly([A, P, Q], "gold", { sw: 0, o: 0.45 }).in("e"); s.ln([A, C, E, B, D, A], "ink", 9).in(0.1, "fade"); [[A, "A", 90], [B, "B", 18], [C, "C", 306], [D, "D", 234], [E, "E", 162]].forEach(([p, n, d]) => { const l = T(d, R + 50); s.t(l[0], l[1], n, 66).in(0.4); }); s.ang(...B, 90, 180, 216, "blue").in("a"); s.ang(...D, 90, 36, 72, "blue").in("a"); s.ang(...Q, 62, 0, 72, "blue").in("b"); s.ang(...C, 90, 108, 144, "green").in("c"); s.ang(...E, 90, 324, 360, "green").in("c"); s.ang(...P, 62, 108, 180, "green").in("d"); s.ang(...A, 90, 252, 288, "red").in("e"); s.steps(1080, 270, [["b", "{b:here: B + D}"], ["d", "{e:here: C + E}"], ["e", "small triangle: 180°"], ["f-2", "A + B + C + D + E"], ["f", "= {r:180°}"]], { size: 84, gap: 135, w: 820 }); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const G = (n, x, y, r, c, m, a = 0) => { const p = []; for (let i = 0; i < n; i++) { const q = a + i * 2 * Math.PI / n; p.push([x + r * Math.cos(q), y + r * Math.sin(q)]); } return s.poly(p, c, { st: "ink", sw: 5, o: 0.4 }).in(m); }; G(12, 380, 350, 210, "blue", "a-1"); s.t(380, 350, "150°", 80).in("a"); s.t(1240, 230, "outside: 180° − 150° = 30°", 80, { w: 1200 }).in("b"); s.t(1240, 390, "360° ÷ 30° = {r:12 sides}", 92, { w: 1200 }).in("c-1"); for (let i = 0; i < 6; i++) { const q = i * Math.PI / 3; s.poly([[270, 770], [270 + 125 * Math.cos(q), 770 + 125 * Math.sin(q)], [270 + 125 * Math.cos(q + 1.0472), 770 + 125 * Math.sin(q + 1.0472)]], "red", { st: "ink", sw: 5, o: 0.4 }).in("4+5"); } [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(([i, j]) => s.box(625 + i * 112, 714 + j * 112, 112, 112, "gold", { st: "ink", o: 0.4, r: 0 }).in("4+6.2")); [0, 1, 2].forEach((i) => { const q = i * 2.0944 + 0.5236; G(6, 1100 + 84 * Math.cos(q), 770 + 84 * Math.sin(q), 84, "green", "4+7.6", Math.PI / 6); }); [0, 1, 2].forEach((i) => { const a0 = i * 1.88496 - 1.2; const S = 100, c = S / (2 * Math.sin(Math.PI / 5)), m = a0 + 0.94248; const cx = 1560 + c * Math.cos(m), cy = 770 + c * Math.sin(m); G(5, cx, cy, c, "purple", "e-2.5", m + Math.PI); }); s.t(1560, 930, "gap!", 64, { c: "r", bg: 1 }).in("e"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { const T = (x, d, k) => [x + k * Math.cos(d * Math.PI / 180), 440 - k * Math.sin(d * Math.PI / 180)]; s.ln([90, 234, 18, 162, 306, 90].map((d) => T(480, d, 250)), "ink", 9).in(0.3); s.t(480, 780, "5 tips: 180°", 84, { c: "r" }).in("a+2"); const p = []; for (let i = 0; i < 10; i++) p.push(T(1420, 90 + i * 36, i % 2 ? 95.5 : 250)); s.poly(p, "gold", { st: "ink" }).in("b-1"); s.t(1420, 780, "10 corners: 8 × 180° = 1440°", 72, { c: "b", w: 900 }).in("b+3"); } },
+{ k: "turn", n: 6, name: "", turn: [["Find the angle sum of a hexagon.","Find the sum of the inner angles of a polygon with six sides.","720° (4 × 180°)"],["Each inner angle of a regular polygon is 8 times its outside angle. How many sides?","In a regular polygon, each inner angle is eight times its outside angle. How many sides does it have?","18 (outside angle 20°)"],["A star with 7 points: join every third point on a circle. What is the sum of the 7 tips?","Put seven points on a circle, and join every third one, until you are back. What is the sum of the seven tips?","180° again. (Joining every second point gives 540°.)"]], size: 44, next: "Area" }
+]);
+</script>
+</body>
+</html>

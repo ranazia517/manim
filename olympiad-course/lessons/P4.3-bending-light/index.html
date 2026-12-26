@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P4.3 Bending light</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P4.3"; window.MARKS = {"0":{"a":"s0l1:pool#1","b":"s0l2:no#1","c":"s0l3:wrong#1"},"1":{"a":"s1l1:slower#1","b":"s1l2:deep#1","c":"s1l2:turns#1","d":"s1l3:towards#1","e":"s1l3:away#1","f":"s1l4:nothing#1"},"2":{"a":"s2l1:ground#1","b":"s2l1:your#1","c":"s2l2:straight#1","d":"s2l2:higher#1","e":"s2l3:three#1","f":"s2l4:one#1","g":"s2l4:four#1"},"3":{"a":"s3l1:under#1","b":"s3l2:flat#1","c":"s3l2:any#1","d":"s3l3:total#1","e":"s3l4:glass#2"},"4":{"a":"s4l1:misses#1","b":"s4l1:below#1","c":"s4l2:directly#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="250.55" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="249.15" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P4.3", title: "Bending light" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "a pencil in water looks broken", hintY: 0, draw: (s) => { s.box(760, 640, 1000, 460, "#5aa5d6", { r: 0, o: 0.7 }).in(0.1, "fade"); s.ln([[100, 408], [260, 408], [260, 872], [1262, 872], [1262, 408], [1420, 408]], "ink", 12).in(0.1, "fade"); s.kid(190, 404, 0.62, "sami", { mood: "o", look: [1, 0.8] }).in(0.2); s.arr(560, 420, 560, 752, "green", 9).in("a+3"); s.ln([[270, 760], [1250, 760]], "white", 7, { dash: "20 16" }).in("a+3", "fade"); s.t(700, 590, "1.5 m ?", 76, { c: "w" }).in("a+3.5"); s.arr(1000, 420, 1000, 860, "red", 11).in("b+1"); s.t(1130, 640, "2 m!", 80, { c: "w" }).in("b+1"); s.t(1660, 640, "why?", 120, { c: "r", w: 400 }).in("c"); } },
+{ k: "idea", n: 4, name: "Light changes its speed", draw: (s) => { s.box(480, 700, 760, 400, "#e8cf9a", { r: 0 }).in("2").out("3-0.4"); s.t(265, 570, "sand: slow", 60, { c: "q" }).in("2+0.5").out("3-0.4"); s.t(230, 200, "road: fast", 60, { c: "q" }).in("2+0.5").out("3-0.4"); for (let i = 0; i < 6; i++) { const d = s.dot(0, 0, 24, ["red", "blue", "green", "gold", "purple", "ink"][i], { st: "white" }).in("2").out("3-0.4"); d.fn((v, t) => { const T = Math.max(0, t - s.at("2") - 1) * 85, a = 40 * Math.PI / 180, dir = [Math.sin(a), Math.cos(a)], perp = [Math.cos(a), -Math.sin(a)]; const x0 = 230 + perp[0] * 52 * i, y0 = 330 + perp[1] * 52 * i + 60; const L = (500 - y0) / dir[1]; if (T < L) { v.x = x0 + dir[0] * T; v.y = y0 + dir[1] * T; } else { const b = Math.asin(Math.sin(a) * 0.6), r = (T - L) * 0.6; v.x = x0 + dir[0] * L + Math.sin(b) * r; v.y = 500 + Math.cos(b) * r; } }); } s.table(1450, 220, [["", "speed of light"], ["air", "300 000 km/s"], ["water", "225 000 km/s"], ["glass", "200 000 km/s"]], { cw: 350, rh: 95, size: 54, head: 1 }).in("a"); const D = (x, up, m, w) => { s.box(x, 780, 420, 300, "#5aa5d6", { r: 0, o: 0.7 }).in("3"); s.ln([[x, 420], [x, 930]], "ink", 5, { dash: "12 10" }).in("3", "fade"); const A = [x - 200, 630 - 200 / Math.tan(48 * Math.PI / 180)], B = [x + 180, 630 + 180 / Math.tan(33.9 * Math.PI / 180)]; const p = up ? [[x + 178, 895], [x, 630], [x - 200, 450]] : [[x - 200, 450], [x, 630], [x + 178, 895]]; s.arr(...p[0], ...p[1], "gold", 12).in(m); s.arr(...p[1], ...p[2], "red", 12).in(m + "+0.7"); s.t(x, 985, w, 52).in(m); }; D(330, 0, "d-0.5", "into water: towards"); D(870, 1, "e-0.5", "out: away"); s.t(1430, 780, "slower → bends", 88, { c: "p" }).in("4"); } },
+{ k: "solve", n: 4, name: "", draw: (s) => { s.box(620, 660, 1050, 460, "#5aa5d6", { r: 0, o: 0.6 }).in(0.1, "fade"); s.ln([[95, 430], [1145, 430]], "blue", 7).in(0.1, "fade"); s.ln([[95, 890], [1145, 890]], "ink", 9).in(0.1, "fade"); const C = [420, 870], P = [590, 430], th = Math.atan2(170, 440), o = Math.asin(Math.min(1, Math.sin(th) * 1.333)), E = [590 + 280 * Math.sin(o) / Math.cos(o), 150]; s.dot(...C, 24, "gold", { st: "ink" }).in("a"); s.ln([C, P], "gold", 10).in("a+1", "draw", 0.8); s.ln([P, E], "gold", 10).in("b-1", "draw", 0.8); s.ln([[590, 300], [590, 560]], "ink", 5, { dash: "12 10" }).in("a+2", "fade"); s.prop(E[0] + 40, E[1] + 40, "eye", 0.55).in("b"); const I = [420 + 0, 430 + 170 / Math.tan(o)]; s.ln([P, I], "red", 7, { dash: "18 12" }).in("c", "fade"); s.dot(...I, 24, "gold", { o: 0.5, st: "red" }).in("d"); s.t(260, I[1], "seen", 60, { c: "r" }).in("d"); s.t(260, 850, "real", 60).in("a+0.5"); s.steps(1230, 330, [["e", "{f:speed in water|speed in air} = {f:3|4}"], ["f-1", "2 m × {f:3|4} = {r:1.5 m}"], ["g", "real = seen × {f:4|3}"]], { size: 78, gap: 190, w: 660 }); } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.box(500, 640, 860, 380, "#5aa5d6", { r: 0, o: 0.6 }).in(0.1, "fade"); s.ln([[70, 450], [930, 450]], "blue", 7).in(0.1, "fade"); const O = [500, 450]; s.ln([[500, 200], [500, 800]], "ink", 5, { dash: "12 10" }).in(0.3, "fade"); const A = () => 15 + 33.6 * s.go("a+1", 6) + 14 * s.go("c-1", 2); const i = s.ln("M0 0", "gold", 13).in("a"), r = s.ln("M0 0", "red", 13).in("a+0.5"); i.fn(() => { const q = A() * Math.PI / 180; i.d(`M${500 - 370 * Math.sin(q)} ${450 + 370 * Math.cos(q)}L500 450`); }); r.fn(() => { const q = A() * Math.PI / 180, k = Math.sin(q) * 1.333; if (k < 1) { const o = Math.asin(k); r.d(`M500 450L${500 + 300 * Math.sin(o)} ${450 - 300 * Math.cos(o)}`); } else r.d(`M500 450L${500 + 370 * Math.sin(q)} ${450 + 370 * Math.cos(q)}`); }); s.num(230, 330, () => Math.round(A()) + "°", 84, { c: "b" }).in("a+0.5"); s.t(1420, 300, "over 49°: no way out", 80, { c: "r", w: 900 }).in("c"); s.t(1420, 420, "total reflection", 88, { c: "p" }).in("d"); s.ln("M1050 640C1250 560 1400 760 1600 680S1800 640 1850 640", "#bfe0f2", 90).in("4"); s.ln([[1050, 610], [1130, 650], [1215, 590], [1310, 665], [1400, 650], [1490, 740], [1580, 650], [1690, 690], [1770, 612], [1850, 660]], "red", 7).in("e", "draw", 3); s.t(1450, 830, "glass fibre", 66, { c: "q" }).in("e"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.box(760, 700, 1300, 420, "#5aa5d6", { r: 0, o: 0.6 }).in(0.1, "fade"); const F = (x, y, o, m) => { const g = s.g(x, y, (q) => { q.ln("M-70 0C-30 -45 40 -40 70 0C40 40 -30 45 -70 0Z", "gold", 6, { fill: "gold", o: 0.9 }); q.poly([[-66, 0], [-110, -32], [-110, 32]], "gold", { sw: 0, o: 1 }); q.dot(38, -8, 6, "ink"); }).in(m); g.fn((v) => { v.o = o; }); }; F(980, 800, 1, 0.3); F(980, 690, 0.4, 0.5); s.t(1150, 690, "seen", 56, { c: "w" }).in(0.6); s.t(1150, 800, "real", 56, { c: "w" }).in(0.6); s.ln([[330, 200], [900, 660]], "wood", 11).in("a-1"); s.no(620, 330, 1.2).in("a"); s.ln([[330, 200], [900, 780]], "green", 9, { dash: "20 14" }).in("b", "fade"); s.t(1620, 330, "spear: lower\nlaser: at the picture", 66, { w: 620, c: "p" }).in("c"); } },
+{ k: "turn", n: 6, name: "", turn: [["A pond looks 90 cm deep from above. How deep is it?","Looking straight down, a pond seems to be ninety centimetres deep. How deep is it really?","120 cm (× 4/3)"],["Light enters a glass plate with flat, parallel sides at a slant. In which direction does it leave?","Light enters a flat glass plate at a slant. In which direction does it leave on the other side?","The same direction as before, only shifted a little to the side"],["A lifeguard runs 5 m/s on sand and swims 2 m/s. Why does the fastest way to a swimmer have a bend?","A lifeguard runs at five metres a second on the sand, but swims at only two. Why does the fastest way to somebody in the water have a bend?","More sand and less water saves time. Light does exactly the same: it takes the fastest way."]], size: 40, next: "Lenses" }
+]);
+</script>
+</body>
+</html>

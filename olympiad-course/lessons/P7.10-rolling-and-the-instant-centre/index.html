@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P7.10 Rolling and the instant centre</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P7.10"; window.MARKS = {"0":{"a":"s0l1:hour#1","b":"s0l2:still#1","c":"s0l3:backwards#1"},"1":{"a":"s1l1:forward#1","b":"s1l2:backward#1","c":"s1l3:r#2","d":"s1l4:it#1"},"2":{"a":"s2l1:hour#1","b":"s2l2:line#1","c":"s2l2:hour#1","d":"s2l3:centre#1"},"3":{"a":"s3l1:cross#1","b":"s3l2:rectangle#1","c":"s3l3:five#1","d":"s3l4:derivative#1"},"4":{"a":"s4l1:acceleration#1","b":"s4l2:turning#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="264.82" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="263.42" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P7.10", title: "The rolling wheel" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "forward plus turning", hintY: 0, draw: (s) => { s.ln([[120, 760], [1800, 760]], "ink", 10).in(0.2, "fade"); const R = 150, w = 0.75, X = (a) => 330 + R * a; const tr = s.ln("M0 0", "red", 8).in(0.2, "fade"), g = s.g(0, 0, (q) => { q.dot(0, 0, R, "#4a4f55", { st: "ink" }); q.dot(0, 0, R * 0.62, "#c9ced3", { st: "ink" }); [0, 60, 120].forEach((d) => { const a = d * Math.PI / 180; q.ln([[-90 * Math.cos(a), -90 * Math.sin(a)], [90 * Math.cos(a), 90 * Math.sin(a)]], "ink", 9); }); q.dot(0, R - 14, 17, "white", { st: "red" }); }).in(0.2); const A = (t) => ((t * w) % 9); g.fn((v, t) => { const a = A(t); v.x = X(a); v.y = 760 - R; v.a = a * 180 / Math.PI; }); s.each((t) => { const a = A(t); let d = ""; for (let i = 0; i <= 80; i++) { const b = a * i / 80, r = R - 14; d += `${i ? "L" : "M"}${X(b) - r * Math.sin(b)} ${760 - R + r * Math.cos(b)}`; } tr.d(d); }); s.t(960, 270, "100 km/h", 100, { c: "b" }).in("a-1"); s.t(620, 400, "one point: 0", 80, { c: "e" }).in("b"); s.t(1300, 400, "one point: 200 km/h", 80, { c: "r" }).in("b+2"); } },
+{ k: "idea", n: 4, name: "Add the arrows", draw: (s) => { const W = (x, m, lab, c) => { s.ring(x, 480, 170, 170, "ink", 11).in(m); s.dot(x, 480, 14, "ink").in(m); s.t(x, 800, lab, 72, { c }).in(m); }; W(330, 0.3, "moving", "b"); [310, 480, 650].forEach((y) => s.arr(330, y, 500, y, "blue", 12).in("a-1")); s.t(630, 480, "+", 130).in("2"); W(870, "2", "turning", "e"); s.arr(870, 310, 1040, 310, "green", 12).in("b-1.5"); s.arr(870, 650, 700, 650, "green", 12).in("b"); s.arr(1040, 480, 1040, 640, "green", 12).in("b-1"); s.t(1190, 480, "=", 130).in("3"); W(1450, "3", "rolling", "r"); s.arr(1450, 480, 1620, 480, "red", 12).in("4"); s.arr(1450, 310, 1790, 310, "red", 13).in("4"); s.t(1690, 240, "2v", 76, { c: "r" }).in("4"); s.dot(1450, 650, 24, "red", { st: "ink" }).in("4+3"); s.t(1450, 720, "0", 76, { c: "r" }).in("4+3"); s.t(620, 210, "no slipping:  v = ω r", 88, { c: "p" }).in("c"); } },
+{ k: "solve", n: 3, name: "", draw: (s) => { const C = [480, 470], R = 230, B = [480, 700]; s.ln([[150, 700], [860, 700]], "ink", 10).in(0.2, "fade"); s.ring(...C, R, R, "ink", 12).in(0.2); s.dot(...C, 15, "ink").in(0.2); s.dot(...B, 22, "red", { st: "ink" }).in(0.6); s.arr(480, 240, 800, 240, "red", 13).in("a-1"); s.t(650, 175, "200", 72, { c: "r" }).in("a"); s.ln([B, [710, 470]], "grey", 8, { dash: "16 12" }).in("b-2"); s.arr(710, 470, 840, 600, "purple", 14).in("c-1"); s.t(880, 510, "141", 72, { c: "p" }).in("c"); s.dot(710, 470, 20, "purple", { st: "ink" }).in("b-3"); s.steps(1050, 210, [["2+2", "speed = ω × distance to B"], ["c-3", "distance = r√2"]], { size: 72, gap: 110, w: 800 }); s.box(1400, 700, 640, 40, "grey", { r: 0, st: "ink" }).in("3"); s.ring(1400, 560, 120, 120, "ink", 12).in("3"); s.ring(1400, 560, 155, 155, "blue", 9).in("3+2"); s.dot(1400, 715, 20, "red", { st: "ink" }).in("d-1"); s.arr(1400, 760, 1250, 760, "red", 12).in("d"); s.t(1400, 860, "backwards!", 80, { c: "r" }).in("d"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const O = [260, 740], k = 125, T = [260, 740 - 4 * k], F = [260 + 3 * k, 740], I = [F[0], T[1]]; s.ln([[260, 160], O, [820, 740]], "ink", 12).in(0.2); s.ln([T, F], "wood", 18).in(0.4); s.arr(...F, F[0] + 150, F[1], "red", 13).in("2+1"); s.arr(...T, T[0], T[1] + 110, "blue", 13).in("2+4"); s.ln([F, I], "grey", 7, { dash: "16 12" }).in("2+2.5"); s.ln([T, I], "grey", 7, { dash: "16 12" }).in("2+5.5"); s.dot(...I, 26, "purple", { st: "ink" }).in("b-1"); s.t(I[0] + 150, I[1], "centre", 66, { c: "p" }).in("b-1"); s.t(450, 195, "3", 72).in("3"); s.t(690, 500, "4", 72).in("3"); const M = [(T[0] + F[0]) / 2, (T[1] + F[1]) / 2]; s.dot(...M, 20, "gold", { st: "ink" }).in("4"); s.ln([M, I], "gold", 7).in("4+1"); s.steps(1040, 280, [["3+1", "foot: 4 m  →  1 m/s"], ["c-1", "top: 3 m  →  {r:0.75 m/s}"], ["4+2", "middle: 2.5 m"], ["d-4", "→  {f:2.5|4} = {r:0.625 m/s}"]], { size: 88, gap: 150, w: 800 }); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.ln([[250, 760], [900, 760]], "ink", 10).in(0.2, "fade"); s.ring(570, 540, 220, 220, "ink", 12).in(0.3); s.dot(570, 760, 24, "red", { st: "ink" }).in(0.5); s.arr(570, 740, 570, 580, "green", 14).in("a+1"); s.t(665, 600, "{f:v^2|r}", 80, { c: "e" }).in("a+1"); s.t(1370, 350, "speeds: yes", 110, { c: "e" }).in("2"); s.yes(1750, 350, 1.4).in("2+1"); s.t(1370, 540, "accelerations: no", 96, { c: "r" }).in("2+2.5"); s.no(1800, 540, 1.3).in("2+3"); } },
+{ k: "turn", n: 6, name: "", turn: [["A wheel (r = 0.3 m) rolls at 6 m/s. How fast does it turn, and how fast is its top?","A wheel with a radius of thirty centimetres rolls with six metres per second. How fast does it turn? And how fast is its top point?","ω = 20 rad/s, top 12 m/s"],["A board lies on rolling logs. The logs move 1 m along the ground. How far does the board move?","A heavy board lies on round logs, and they roll without slipping. The middle of the logs moves one metre. How far does the board move?","2 m, like the top of a wheel"],["A coin rolls once around another coin of the same size that lies still. How often does it turn about itself?","A coin rolls once around another coin of the same size, which lies still. How often does the rolling coin turn about itself?","2 times: its middle runs 2π × 2r"]], size: 48, next: "Free body diagrams" }
+]);
+</script>
+</body>
+</html>

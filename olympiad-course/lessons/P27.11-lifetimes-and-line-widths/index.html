@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P27.11 Lifetimes and line widths</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P27.11"; window.MARKS = {"0":{"a":"s0l1:second#2","b":"s0l2:last#1","c":"s0l3:be#1"},"1":{"a":"s1l1:tau#2","b":"s1l2:time#1","c":"s1l3:that#2","d":"s1l4:both#1"},"2":{"a":"s2l1:megahertz#1","b":"s2l2:million#2","c":"s2l3:go#1","d":"s2l4:lasers#1"},"3":{"a":"s3l1:energy#1","b":"s3l2:seconds#1","c":"s3l3:proton#1","d":"s3l4:second#2"},"4":{"a":"s4l1:widths#1","b":"s4l2:gives#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="253.77" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="252.37" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P27.11", title: "Lifetime and width" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "error ≈ 1 wave in τ", hintY: 0, draw: (s) => { s.wave((x, t) => 330 - 90 * Math.sin((2 * Math.PI * (x - 200 * t)) / 60), 150, 1150, 0.4, "blue", 8, 420); s.t(1430, 330, "long: clear tone", 64, { c: "b" }).in(1); s.wave((x, t) => 600 - 90 * Math.sin((2 * Math.PI * (x - 200 * t)) / 60) * Math.exp(-(((x - 650) / 55) ** 2)), 150, 1150, "a-1", "red", 8, 420); s.t(1430, 600, "short: click!", 64, { c: "r" }).in("a"); s.t(960, 830, "atom: τ = 16 ns.  How sharp?", 72, { c: "p" }).in("c-3"); } },
+{ k: "idea", n: 4, name: "Time against frequency", draw: (s) => { const tau = (t) => 1.6 + 1.2 * Math.cos(0.7 * Math.max(0, t - 1)); const p = s.plot(150, 200, 480, 260, { x: [0, 6, 1], y: [-1, 1, 1], xl: "t", yl: "", size: 1 }), q = s.plot(150, 580, 480, 250, { x: [-3, 3, 1], y: [0, 1, 1], xl: "f", yl: "", size: 1 }); p.in(0.3); q.in(0.6); const A = s.ln([[0, 0], [1, 1]], "blue", 6).in(0.5), B = s.ln([[0, 0], [1, 1]], "red", 9).in(0.8); s.each((t) => { const T = tau(t); let d = ""; for (let i = 0; i <= 300; i++) { const x = i / 50; d += (i ? "L" : "M") + p.X(x) + " " + p.Y(Math.exp(-x / T) * Math.cos(18 * x)); } A.d(d); let e = ""; const g = 0.5 / T; for (let i = 0; i <= 200; i++) { const x = -3 + i * 0.03; e += (i ? "L" : "M") + q.X(x) + " " + q.Y((0.95 * (T / 2.8) * g * g) / (x * x + g * g)); } B.d(e); }); s.t(1300, 300, "Δf = {f:1|2π τ}", 110, { c: "r" }).in("a-1.5"); s.t(1300, 530, "ΔE = {f:ħ|τ}", 110, { c: "p" }).in("b-3"); s.t(1300, 760, "short life = blurred energy", 70, { c: "b" }).in("3+4"); } },
+{ k: "solve", n: 4, name: "", tag: "The yellow of sodium", draw: (s) => { s.steps(130, 240, [["a-2.5", "Δf = {f:1|2π · 16.2 ns} = 9.8 MHz"], ["b-2.5", "{f:9.8 MHz|5.09 · 10^{14} Hz} = 2 · 10^{−8}"], ["c-4", "v = √{f:k T|m} = 425 m/s"], ["d-7", "Δf = f · {f:v|c} = 720 MHz"]], { size: 68, gap: 165, w: 900 }); const p = s.plot(1130, 260, 580, 420, { x: [-3, 3, 1], y: [0, 1, 0.5], xl: "f", yl: "", size: 1 }); p.in("2"); p.curve((x) => 0.002 / (x * x + 0.002), -3, 3, "red", 7).in("2+1", "draw"); p.curve((x) => 0.8 * Math.exp(-x * x), -3, 3, "blue", 10).in("d-6", "draw"); s.t(1420, 790, "hot gas: 70 × wider", 62, { c: "b" }).in("d-4"); } },
+{ k: "more", n: 4, name: "", tag: "The shortest times", draw: (s) => { const p = s.plot(180, 220, 600, 430, { x: [86, 96, 2], y: [0, 1, 0.5], xl: "GeV", yl: "", size: 42 }); p.in(0.3); const f = (x) => 1.56 / ((x - 91.19) ** 2 + 1.56); p.curve(f, 86, 96, "red", 10).in(0.8, "draw"); for (let i = 0; i < 11; i++) { const x = 86.5 + i * 0.9; p.pt(x, Math.min(1, f(x) + 0.02 * Math.sin(9 * i)), "blue", 12).in("1+" + (2 + i * 0.3)); } p.seg([[89.94, 0.5], [92.44, 0.5]], "purple", 8).in("2+3"); s.t(p.X(94.3), p.Y(0.62), "2.5 GeV", 52, { c: "p" }).in("2+3"); s.t(1360, 280, "τ = {f:6.6 · 10^{−25} GeV s|2.5 GeV}", 72, { c: "b" }).in("b-3"); s.t(1360, 450, "= 2.6 · 10^{−25} s", 80, { c: "r" }).in("b-1"); s.t(1360, 680, "caesium: 9 192 631 770 Hz", 62, { c: "e" }).in("d-9"); s.t(1360, 790, "1 s in 100 million years", 62, { c: "e" }).in("d-1"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 310, "Δf = {f:1|2π} ({f:1|τ{s:1}} + {f:1|τ{s:2}})", 110, { c: "b" }).in("a-3"); s.t(960, 680, "τ = {f:T{s:½}|0.693}", 116, { c: "r" }).in("b-5"); } },
+{ k: "turn", n: 6, name: "", turn: [["A state lives 1 ns. Find ΔE in eV (ħ = 6.6 · 10⁻¹⁶ eV s).","A state lives for one nanosecond. Find the width of its energy.","6.6 · 10⁻⁷ eV"],["A flash of 5 fs. How wide is its frequency at least? Compare with 5 · 10¹⁴ Hz.","A flash lasts five femtoseconds. How wide is its frequency at least?","about 3 · 10¹³ Hz: 6 %"],["Hydrogen gas and sodium gas, same T: whose line is wider in Δf/f, and by which factor?","Hydrogen and sodium gas at the same temperature. Whose line is wider, and by which factor?","Hydrogen, √23 = 4.8"]], size: 46, next: "One photon becomes two" }
+]);
+</script>
+</body>
+</html>

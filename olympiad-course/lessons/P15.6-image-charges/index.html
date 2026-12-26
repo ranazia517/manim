@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P15.6 Image charges</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P15.6"; window.MARKS = {"0":{"a":"s0l1:ground#1","b":"s0l2:down#1","c":"s0l3:how#2"},"1":{"a":"s1l1:zero#1","b":"s1l2:side#1","c":"s1l2:too#1","d":"s1l3:completely#1","e":"s1l4:charge#1"},"2":{"a":"s2l1:centimetres#1","b":"s2l2:four#2","c":"s2l3:gram#1","d":"s2l4:q#2"},"3":{"a":"s3l1:d#2","b":"s3l2:corner#1","c":"s3l3:corner#1","d":"s3l4:squared#2"},"4":{"a":"s4l1:half#1","b":"s4l2:d#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="265.99" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="264.59" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P15.6", title: "Image charges" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "look into the mirror", hintY: 0, draw: (s) => { s.box(720, 640, 1200, 60, "#b9bfc9", { st: "ink", r: 4 }).in(0.2); s.charge(720, 400, "+", 48).in(0.3).fn((v, t) => { v.y = 400 + 6 * Math.sin(2 * t); }); [-430, -290, -180, -100, -40, 40, 100, 180, 290, 430].forEach((d, i) => s.charge(720 + d, 620, "−", 20).in("2+" + (0.3 + 0.1 * i))); s.ln([[720, 670], [720, 740]], "ink", 7).in("a-0.5"); [[90, 740], [60, 765], [30, 790]].forEach(([w, y]) => s.ln([[720 - w / 2, y], [720 + w / 2, y]], "ink", 7).in("a-0.5")); s.arr(560, 400, 560, 600, "q", 8).in(1.5); s.t(450, 490, "1 cm", 60).in(1.5); s.arr(720, 455, 720, 560, "red", 15).in("b"); s.t(1590, 320, "q = 10 nC", 84, { c: "r" }).in(1); s.t(1590, 500, "F = ?", 120, { c: "r" }).in("c-2"); } },
+{ k: "idea", n: 4, name: "Same picture, easier charges", draw: (s) => { const Y = 480, q = [440, 300], m = [440, 660]; s.ln([[90, Y], [820, Y]], "q", 8, { dash: "18 14" }).in(0.3); s.t(900, Y, "V = 0", 60, { c: "e" }).in("a-0.5"); const line = (a) => { let x = q[0] + 14 * Math.sin(a), y = q[1] - 14 * Math.cos(a) * -1, P = [[x, y]]; for (let i = 0; i < 700; i++) { const r1 = Math.hypot(x - q[0], y - q[1]), r2 = Math.hypot(x - m[0], y - m[1]); const ex = (x - q[0]) / r1 ** 3 - (x - m[0]) / r2 ** 3, ey = (y - q[1]) / r1 ** 3 - (y - m[1]) / r2 ** 3, e = Math.hypot(ex, ey); x += (4 * ex) / e; y += (4 * ey) / e; if (y > Y || x < 60 || x > 850 || y < 150) break; P.push([x, y]); } return P; }; [-2.2, -1.6, -1.05, -0.5, 0, 0.5, 1.05, 1.6, 2.2].forEach((a) => { const P = line(a); s.ln(P, "gold", 6).in("a"); s.ln(P.map(([x, y]) => [x, 2 * Y - y]), "gold", 6, { dash: "10 12" }).in("b+0.5"); }); s.charge(q[0], q[1], "+", 38).in(0.3); s.charge(m[0], m[1], "−", 38).in("b-1"); s.steps(1000, 300, [["b", "mirror charge: − q"], ["c-1", "equal distances → V = 0"], ["d-2.5", "same border, same charge"], ["d", "{r:same field above}"]], { size: 76, gap: 145, w: 860 }); } },
+{ k: "solve", n: 4, name: "", draw: (s) => { s.steps(180, 270, [["1+0.5", "distance: 2 d = 2 cm"], ["2+0.5", "F = {f:k q^2|(2 d)^2}"], ["b-2.5", "= {f:9 · 10^9 · 10^{−16}|4 · 10^{−4}}"], ["3+0.3", "= {r:0.0023 N, down}"]], { size: 84, gap: 160, w: 1000 }); s.charge(1480, 320, "+", 44).in(0.4); s.ln([[1220, 480], [1740, 480]], "q", 8, { dash: "18 14" }).in(0.4); s.charge(1480, 640, "−", 44).in(0.8); s.arr(1480, 372, 1480, 460, "red", 15).in("3"); s.t(1650, 560, "2d", 72, { c: "b" }).in("1+0.5"); s.t(1480, 780, "plate: − q", 72, { c: "b" }).in("d-1"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const O = [430, 480], d = 150; s.poly([[130, 480], [430, 480], [430, 780], [130, 780]], "#b9bfc9", { o: 0.25 }).in(0.2); s.ln([[O[0], 190], [O[0], 480], [830, 480]], "ink", 14).in(0.2); const P = [[1, -1, "+", 0.4], [-1, -1, "−", "2+0.5"], [1, 1, "−", "2+1.2"], [-1, 1, "+", "b-0.5"]]; P.forEach(([a, b, q, w]) => s.charge(O[0] + a * d, O[1] + b * d, q, 40).in(w)); const q0 = [O[0] + d, O[1] - d]; s.arr(q0[0] - 48, q0[1], q0[0] - 185, q0[1], "blue", 13).in("3"); s.arr(q0[0], q0[1] + 48, q0[0], q0[1] + 185, "blue", 13).in("3+0.6"); s.arr(q0[0] + 34, q0[1] - 34, q0[0] + 104, q0[1] - 104, "red", 13).in("4"); s.t(660, 420, "d", 60).in("a-1"); s.steps(950, 290, [["3+2.5", "pull: √2 · {f:1|4} = 0.354"], ["4+2", "push: {f:1|8} = 0.125"], ["d-2.5", "{r:F = 0.23 · {f:k q^2|d^2}}"]], { size: 84, gap: 185, w: 900 }); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 290, "{x:− {f:k q^2|2 d}}", 110, { c: "r" }).in(2.5); s.t(960, 500, "energy = − {f:k q^2|4 d}", 110, { c: "e" }).in("a"); s.t(960, 720, "∫ {f:k q^2|(2 x)^2} dx  from d to ∞", 84, { c: "b" }).in("b-2.5"); } },
+{ k: "turn", n: 6, name: "", turn: [["The charge above the plate moves to 3d. How does the force change?","The charge above the plate moves up, to three times the distance. How does the force change?","1/9"],["How strong is E on the plate, just below the charge?","How strong is the field on the plate, exactly below the charge?","two equal arrows: 2kq/d²"],["Two walls meet at 60°. How many mirror charges do you need?","Two metal walls meet at sixty degrees. How many mirror charges do you need?","360/60 − 1 = 5"]], size: 48, next: "Capacitors" }
+]);
+</script>
+</body>
+</html>

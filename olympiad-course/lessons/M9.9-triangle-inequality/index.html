@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M9.9 Triangle inequality</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M9.9"; window.MARKS = {"0":{"a":"s0l1:eight#1","b":"s0l2:triangle#1","c":"s0l3:have#1"},"1":{"a":"s1l1:corner#1","b":"s1l2:b#3","c":"s1l3:third#1","d":"s1l4:meet#1","e":"s1l5:flat#1"},"2":{"a":"s2l1:side#1","b":"s2l2:eleven#1","c":"s2l3:five#1","d":"s2l4:true#1","e":"s2l5:five#2","f":"s2l6:sum#1"},"3":{"a":"s3l1:quadrilateral#1","b":"s3l2:c#2","c":"s3l3:b#2","d":"s3l4:both#1","e":"s3l5:problems#1"},"4":{"a":"s4l1:flat#1","b":"s4l2:check#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="253.15" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="251.75" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M9.9", title: "The triangle inequality" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "turn the short stick until everything is flat", hintY: 0, draw: (s) => { const u = 105, A = [620, 640], B = [620 + 8 * u, 640]; s.ln([A, B], "blue", 24).in("a-0.6", "draw"); s.t(1100, 715, "8", 92, { c: "b" }).in("a"); const T = (t) => s.on(A, 3 * u, 62 + 50 * Math.sin((t || 0) * 0.8)), k = s.ln([A, T(0)], "red", 24).in("1+1.5", "draw"), x = s.ln([T(0), B], "gold", 18).in("2+0.6", "draw"); k.fn((v, t) => { const p = T(t).map((z) => z.toFixed(1)); k.d(`M${A.join(" ")}L${p.join(" ")}`); }); x.fn((v, t) => { const p = T(t).map((z) => z.toFixed(1)); x.d(`M${p.join(" ")}L${B.join(" ")}`); }); s.t(520, 480, "3", 92, { c: "r" }).in("1+2"); s.t(1240, 420, "x", 100, { c: "g" }).in("2+1.2"); s.t(960, 835, "x = whole number.  How many?", 96, { c: "p" }).in("c"); } },
+{ k: "idea", n: 5, name: "The straight way is the shortest", draw: (s) => { const A = [150, 470], B = [830, 470], C = [560, 190]; s.tri([A, B, C], "none", "ABC").in(0.3); s.ln([A, C, B], "red", 12).in("a-1", "draw", 1.6); s.ln([A, B], "green", 14).in("2+0.5", "draw"); s.t(490, 600, "AC + CB > AB", 100, { c: "r" }).in("b"); s.t(490, 760, "a + b > c", 124, { c: "p" }).in("c-1"); const u = 95, P = [1080, 420], Q = [1080 + 8 * u, 420], arm = (y, a, b, m, col) => { const p = [P[0], y], q = [Q[0], y]; s.ln([p, q], "blue", 14).in(m, "draw"); [[p, a, 0, 1], [q, b, 180, -1]].forEach(([o, l, z, d], i) => { const n = s.ln([o, s.on(o, l * u, z + d * 60)], i ? "gold" : "red", 14).in(m + "+0.8", "draw"); n.fn(() => { const e = s.on(o, l * u, z + d * 60 * (1 - s.go(m + "+2.6", 1.8))).map((v) => v.toFixed(1)); n.d(`M${o.join(" ")}L${e.join(" ")}`); }); }); s.t(1460, y + 65, a + " + " + b + (a + b < 8 ? " < 8" : " = 8"), 84, { c: col }).in(m + "+3.6"); }; arm(400, 3, 4, "4+1.5", "r"); arm(830, 3, 5, "5", "q"); } },
+{ k: "solve", n: 6, name: "", draw: (s) => { s.steps(170, 200, [["b-2.5", "3 + 8 > x     →    x < {r:11}"], ["c-2.5", "3 + x > 8     →    x > {b:5}"], ["d-2.5", "8 + x > 3     →    always"]], { size: 96, gap: 135, w: 1500 }); s.nl(330, 1590, 660, 4, 12, { every: 1, size: 56 }).in("a"); const X = (v) => 330 + (v - 4) * 157.5; s.ring(X(11), 660, 24, 24, "red", 9).in("b"); s.ring(X(5), 660, 24, 24, "blue", 9).in("c"); [6, 7, 8, 9, 10].forEach((v, i) => s.dot(X(v), 660, 30, "gold", { st: "ink" }).in("5+" + (2 + i * 0.5))); s.t(960, 860, "difference < third side < sum", 104, { c: "p" }).in("f-3"); } },
+{ k: "more", n: 5, name: "", draw: (s) => { const F = [[200, 700], [860, 820], [980, 330], [340, 200]], X = s.meet(F[0], F[2], F[1], F[3]); s.poly(F, "green", { o: 0.2, st: "ink", sw: 7 }).in(0.4); const P = () => { const u = s.go("d-0.5", 1.6); return [430 + (X[0] - 430) * u, 570 + (X[1] - 570) * u]; }; s.ln([F[0], F[2]], "red", 7, { dash: "18 14" }).in("b", "fade"); s.ln([F[1], F[3]], "blue", 7, { dash: "18 14" }).in("c", "fade"); F.forEach((f, i) => { const n = s.ln([f, [430, 570]], i % 2 ? "blue" : "red", 11).in("1+4", "draw"); n.fn(() => n.d(`M${f.join(" ")}L${P().map((v) => v.toFixed(1)).join(" ")}`)); }); F.forEach((f, i) => s.dot(...f, 42, "gold", { st: "ink", t: "ABCD"[i], size: 58 }).in(0.5 + i * 0.3)); s.dot(430, 570, 26, "purple", { st: "ink" }).in("1+3.5").fn((v) => { [v.x, v.y] = P(); }); s.steps(1130, 270, [["b", "{r:AP + PC ≥ AC}"], ["c", "{b:BP + PD ≥ BD}"], ["4+1.5", "total ≥ AC + BD"]], { size: 92, gap: 140, w: 760 }); s.t(1470, 760, "best: where the\ndiagonals cross", 88, { c: "p", w: 860 }).in("d+0.6"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 230, "5,  5,  10", 140).in(0.8); s.ln([[560, 400], [1360, 400]], "blue", 18).in("a-2", "draw"); s.ln([[560, 372], [955, 372]], "red", 16).in("a-1.4", "draw"); s.ln([[965, 372], [1360, 372]], "gold", 16).in("a-0.8", "draw"); s.t(960, 500, "5 + 5 = 10,  not > 10", 100, { c: "r" }).in("a"); s.no(1560, 500, 1.2).in("a+0.4"); s.t(960, 740, "longest < sum of the other two", 108, { c: "p" }).in("b-2"); s.yes(1760, 740, 1.2).in("b"); } },
+{ k: "turn", n: 6, name: "", turn: [["Two sides are 4 and 7, the third is a whole number. How many triangles?","Two sides are four and seven. The third side is a whole number. How many triangles are possible?","3 < x < 11: seven triangles"],["An isosceles triangle has the sides 4 and 9. Find its perimeter.","An isosceles triangle has a side four and a side nine. Find its perimeter. Be careful.","4, 4, 9 is impossible. 4 + 9 + 9 = 22"],["How many triangles have whole number sides and perimeter 12?","How many different triangles have whole number sides and the perimeter twelve?","Longest side below 6: 5-5-2, 5-4-3, 4-4-4. Three"]], size: 48, next: "Angles at the centre and at the edge" }
+]);
+</script>
+</body>
+</html>

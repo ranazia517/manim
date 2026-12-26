@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P14.1 Describing a travelling wave</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P14.1"; window.MARKS = {"0":{"a":"s0l1:it#1","b":"s0l1:t#1","c":"s0l2:long#1","d":"s0l2:move#1"},"1":{"a":"s1l1:k#2","b":"s1l2:pi#1","c":"s1l3:too#1","d":"s1l3:k#2"},"2":{"a":"s2l1:right#1","b":"s2l2:metres#1","c":"s2l2:second#1","d":"s2l3:second#1","e":"s2l4:travels#1"},"3":{"a":"s3l1:centimetres#1","b":"s3l2:right#1","c":"s3l3:ninety#1","d":"s3l4:sooner#1"},"4":{"a":"s4l1:water#1","b":"s4l2:more#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="256.46" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="255.06" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P14.1", title: "A travelling wave" }, [
+{ k: "puzzle", n: 4, name: "", tryAt: "3", hintAt: "4", wait: 12, hint: "ride on one crest", hintY: 0, draw: (s) => { const Y = 420, k = 2 * Math.PI / 520, w = 2.2, f = (x, t) => Y - 70 * Math.sin(k * x - w * t); const w1 = s.poly([[60, 420], [1860, 420], [1860, 640], [60, 640]], "water", { o: 0.6 }).in(0.2); s.each((t) => { const P = []; for (let x = 60; x <= 1860; x += 20) P.push([x, f(x, t)]); w1.pts([...P, [1860, 640], [60, 640]]); }); s.wave(f, 60, 1860); s.box(900, 0, 56, 70, "wood", { st: "ink", r: 12 }).in("a-1").fn((v, t) => { v.y = f(900, t) - 10; }); s.t(960, 230, "y = 3 cm · sin(4x − 8t)", 100, { c: "b" }).in("b-2"); ["which way?", "how long?", "how fast?", "cork?"].forEach((q, i) => s.t(330 + i * 420, 750, q, 72, { c: "r" }).in("2+" + (2.5 + i * 1.8))); } },
+{ k: "idea", n: 3, name: "Freeze it, then ride it", draw: (s) => { const x0 = 130, W = 760, k = (2 * Math.PI) / 380; s.wave((x, t) => 300 - 80 * Math.sin(k * (x - x0)), x0, x0 + W, 0.3); s.brace(x0 + 95, x0 + 475, 405, "λ = {f:2π|k}", { size: 66 }).in("a-1"); const Y = 700; s.wave((x, t) => Y - 70 * Math.sin(k * (x - x0) - 2.4 * (t - s.at("3"))), x0, x0 + W, "3", "red"); s.dot(0, 0, 22, "ink").in("3+1").fn((v, t) => { const ph = 2.4 * (t - s.at("3")); let x = (Math.PI / 2 + ph) / k; x = x % 760; v.x = x0 + (x < 0 ? 0 : x); v.y = Y - 70 * Math.sin(k * x - ph) - 26; }); s.steps(1040, 300, [["b-1", "T = {f:2π|ω}"], ["3+2", "k x − ω t = same"], ["d-1.5", "{r:v = {f:ω|k}}"]], { size: 88, gap: 170, w: 800 }); } },
+{ k: "solve", n: 4, name: "", draw: (s) => { s.steps(130, 260, [["1+0.5", "4x {r:−} 8t: to the right"], ["2+0.5", "λ = {f:2π|4} = 1.57 m"], ["c-2.5", "v = {f:8|4} = {r:2 m/s}"], ["d-3", "cork: ω A = 8 · 0.03 = {b:0.24 m/s}"]], { size: 78, gap: 150, w: 1000 }); const f = (x, t) => 420 - 80 * Math.sin((2 * Math.PI * x) / 420 - 2.2 * t); s.wave(f, 1240, 1840, "3"); s.box(1540, 0, 56, 70, "wood", { st: "ink", r: 12 }).in("3").fn((v, t) => { v.y = f(1540, t) - 10; }); s.arr(1540, 640, 1540, 560, "blue", 9).in("3+3"); s.arr(1540, 640, 1540, 720, "blue", 9).in("3+3"); s.arr(1660, 640, 1830, 640, "red", 13).in("4"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { const x0 = 160, u = 5.2, k = (2 * Math.PI) / (120 * u); [[330, 0, "blue", 0.3, "t = 0"], [640, 30, "red", "a-2", "t = 0.1 s"]].forEach(([Y, d, c, w, n]) => { s.wave((x) => Y - 70 * Math.cos(k * (x - x0 - d * u)), x0, x0 + 300 * u, w, c); s.t(1780, Y - 110, n, 56, { c: c === "blue" ? "b" : "r" }).in(w); }); [0, 120, 240].forEach((v) => s.dot(x0 + v * u, 260, 14, "ink").in(0.5)); [30, 150, 270].forEach((v, i) => { s.ln([[x0 + v * u, 570], [x0 + v * u, 480]], "red", 5, { dash: "14 12" }).in(i ? "3+" + (2 + i) : "a"); s.t(x0 + v * u, 440, "+" + v, 54, { c: "r" }).in(i ? "3+" + (2 + i) : "a"); }); s.t(960, 810, "3, 15, 27, … m/s  or  9 m/s to the left", 76, { c: "p" }).in("4+1"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.table(960, 280, [["speed of the shape", "speed of the water"], ["{f:ω|k}", "ω A"], ["does not know A", "grows with A"]], { cw: 760, rh: 160, size: 76, ins: [0.3, "a-3", "2"] }); } },
+{ k: "turn", n: 6, name: "", turn: [["y = 0.1 sin(2x + 6t) in metres. Which way, and how fast?","The height is zero point one times the sine of two x plus six t, in metres. Which way does the wave run, and how fast?","to the left, 3 m/s"],["λ = 0.5 m, v = 2 m/s, size 1 cm. How fast is the water at most?","The wave is half a metre long, runs at two metres per second, and is one centimetre high. How fast does the water move at most?","f = 4 per s: 2π · 4 · 0.01 = 0.25 m/s"],["Two points are λ/3 apart. By which angle does one lag behind the other?","Two points are one third of a wavelength apart. By which angle does one lag behind the other?","2π/3 = 120°"]], size: 46, next: "Wave speed on a string" }
+]);
+</script>
+</body>
+</html>

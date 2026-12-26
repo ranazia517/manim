@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>P6.12 Vectors: dot and cross products</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Physics olympiad  ·  P6.12"; window.MARKS = {"0":{"a":"s0l1:metres#1","b":"s0l2:degrees#1","c":"s0l3:way#1"},"1":{"a":"s1l1:sine#1","b":"s1l2:number#1","c":"s1l3:sine#1","d":"s1l4:direction#1"},"2":{"a":"s2l1:joules#1","b":"s2l2:lighter#1","c":"s2l3:metres#1","d":"s2l4:f#2"},"3":{"a":"s3l1:add#1","b":"s3l1:zero#1","c":"s3l2:two#3","d":"s3l3:minus#1","e":"s3l4:circles#1"},"4":{"a":"s4l1:not#1","b":"s4l2:zero#1","c":"s4l2:squared#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="277.66" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="276.26" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "P6.12", title: "Dot and cross products" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "along helps to pull, across helps to turn", hintY: 0, draw: (s) => { s.ln([[150, 640], [900, 640]], "ink", 9).in(0.2, "fade"); const g = s.g(330, 640, (q) => { q.box(0, -70, 230, 40, "wood", { st: "ink" }); q.ln([[-130, -8], [120, -8], [160, -50]], "ink", 12); q.ln([[-80, -10], [-80, -50]], "ink", 9); q.ln([[80, -10], [80, -50]], "ink", 9); }).in(0.2); s.arr(450, 570, 600, 310, "red", 14).in(0.8); s.ln([[450, 570], [720, 570]], "grey", 6, { dash: "14 12" }).in(1); s.t(610, 510, "60°", 60, { c: "b" }).in(1.6); s.t(430, 370, "50 N", 76, { c: "r" }).in(1); s.arr(250, 740, 780, 740, "blue", 11).in("a-1"); s.t(520, 810, "20 m", 72, { c: "b" }).in("a-1"); s.poly([[1090, 640], [1120, 588], [1180, 588], [1210, 640], [1180, 692], [1120, 692]], "grey", { st: "ink" }).in("2"); s.box(1400, 640, 400, 50, "#aab6bf", { r: 20, st: "ink" }).in("2"); s.arr(1590, 640, 1764, 540, "red", 14).in("b-3"); s.ln([[1590, 640], [1820, 640]], "grey", 6, { dash: "14 12" }).in("b-1"); s.t(1790, 480, "100 N", 72, { c: "r" }).in("b-3"); s.t(1790, 700, "30°", 60, { c: "b" }).in("b"); s.t(1390, 760, "0.3 m", 72, { c: "b" }).in("2+2"); } },
+{ k: "idea", n: 4, name: "Along and across", draw: (s) => { s.arr(180, 640, 600, 640, "blue", 13).in(0.3); s.arr(180, 640, 440, 290, "red", 13).in(0.3); s.t(620, 580, "a", 80, { c: "b" }).in(0.3); s.t(395, 260, "b", 80, { c: "r" }).in(0.3); s.arr(180, 670, 440, 670, "green", 11).in("1+3"); s.t(310, 740, "along: cos", 64, { c: "e" }).in("1+3"); s.arr(440, 640, 440, 310, "purple", 11).in("a"); s.t(600, 450, "across: sin", 64, { c: "p" }).in("a"); s.t(1290, 280, "a · b = a b cos α", 108, { c: "e" }).in("b-2"); s.t(1290, 385, "a number", 62, { c: "q" }).in("b"); s.t(1290, 530, "|a × b| = a b sin α", 108, { c: "p" }).in("c"); s.t(1290, 635, "an arrow, at a right angle to both", 62, { c: "q" }).in("4"); s.poly([[1080, 830], [1330, 830], [1450, 710], [1200, 710]], "purple", { o: 0.35, st: "purple" }).in("c+2"); s.t(1620, 770, "area", 72, { c: "p" }).in("c+2"); } },
+{ k: "solve", n: 4, name: "", draw: (s) => { s.steps(180, 270, [["1", "W = F · s = F s cos 60°"], ["1+5", "= 50 × 20 × 0.5 = {r:500 J}"]], { size: 92, gap: 130, w: 900 }); s.steps(180, 610, [["3", "τ = r × F, size r F sin 30°"], ["3+5", "= 0.3 × 100 × 0.5 = {r:15 N m}"]], { size: 82, gap: 130, w: 900 }); s.arr(1330, 400, 1480, 140, "red", 13).in(0.4); s.arr(1330, 400, 1480, 400, "green", 13).in("1+2"); s.t(1580, 400, "25 N", 72, { c: "e" }).in("1+2"); s.arr(1330, 400, 1330, 140, "grey", 11).in("b-2"); s.t(1215, 260, "43 N", 64, { c: "q" }).in("b-2"); s.ln([[1180, 760], [1560, 760]], "grey", 24).in("3"); s.dot(1180, 760, 36, "ink").in("3"); s.arr(1560, 760, 1733, 660, "red", 13).in("3"); s.arr(1560, 760, 1560, 660, "purple", 13).in("3+2"); s.t(1500, 610, "50 N", 72, { c: "p" }).in("3+2"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.steps(180, 260, [["1", "(3, 4) · (4, −3)"], ["b-3", "= 3 × 4 + 4 × (−3) = {r:0}"], ["2+1", "x{s:1} y{s:2} − y{s:1} x{s:2}"], ["2+7", "= 3 × (−3) − 4 × 4 = {p:−25}"], ["4+4", "F = q v × B"]], { size: 84, gap: 135, w: 950 }); const C = [1480, 480], R = 210, P = [["x", -90], ["y", 30], ["z", 150]]; P.forEach(([n, a], i) => { const f = (d) => [C[0] + R * Math.cos(d * Math.PI / 180), C[1] + R * Math.sin(d * Math.PI / 180)], q = []; for (let k = 0; k <= 12; k++) q.push(f(a + 20 + k * 6)); s.ln(q, "green", 10).in("3+" + (1 + i * 1.6)); const e = f(a + 92), g = f(a + 100); s.arr(e[0], e[1], g[0], g[1], "green", 10).in("3+" + (1 + i * 1.6)); const [X, Y] = f(a); s.dot(X, Y, 54, ["red", "blue", "gold"][i], { st: "ink" }).in("3"); s.t(X, Y - 4, n, 66, { c: "w" }).in("3"); }); s.t(1480, 800, "backwards: minus!", 76, { c: "r" }).in("d"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 270, "a · b = b · a", 124, { c: "e" }).in("1+3"); s.t(960, 440, "a × b = {r:−} b × a", 124).in("a"); s.t(560, 690, "a × a = 0", 112, { c: "p" }).in("b"); s.t(1360, 690, "a · a = |a|^2", 112, { c: "b" }).in("c-2"); } },
+{ k: "turn", n: 6, name: "", turn: [["Find (1, 2, 3) · (4, 5, 6).","Find the dot product of one, two, three, with four, five, six.","4 + 10 + 18 = 32"],["A porter carries a 200 N suitcase 30 m along a flat road. How much work does the lifting force do?","A porter carries a suitcase of two hundred newtons, thirty metres along a flat road. How much work does the lifting force do?","0 J, because cos 90° = 0"],["What is the angle between a space diagonal of a cube and an edge?","What is the angle between a space diagonal of a cube, and one of its edges?","(1,1,1) · (1,0,0) = 1 = √3 cos α, so α ≈ 54.7°"]], size: 50, next: "Moving on a line" }
+]);
+</script>
+</body>
+</html>

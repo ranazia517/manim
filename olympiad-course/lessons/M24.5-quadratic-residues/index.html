@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M24.5 Quadratic residues</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M24.5"; window.MARKS = {"0":{"a":"s0l1:square#2","b":"s0l2:square#1","c":"s0l3:rule#1"},"1":{"a":"s1l1:two#1","b":"s1l2:two#1","c":"s1l3:no#1","d":"s1l4:answer#1"},"2":{"a":"s2l1:one#3","b":"s2l2:cancel#1","c":"s2l3:one#3","d":"s2l4:complete#1"},"3":{"a":"s3l1:three#1","b":"s3l2:numbers#1","c":"s3l3:one#4","d":"s3l4:impossible#1"},"4":{"a":"s4l1:enough#1","b":"s4l2:squares#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="260.96" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="259.56" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M24.5", title: "Is −1 a square?" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "p = 4k + 1  or  4k + 3 ?", hintY: 0, draw: (s) => { [["5", 1], ["7", 0], ["11", 0], ["13", 1], ["17", 1], ["19", 0]].forEach(([p, y], i) => { const x = 420 + i * 215, m = ["a-1", "b-0.7", "3+1", "3+4.5", "c-2", "c-1.5"][i]; s.box(x, 330, 175, 150, y ? "green" : "red", { t: p, size: 84, r: 22 }).in(m, "pop"); (y ? s.yes(x, 480, 1.1) : s.no(x, 480, 1.1)).in(m); }); s.t(960, 680, "x² ≡ −1  (mod p)", 100, { c: "p" }).in(2); } },
+{ k: "idea", n: 4, name: "Fermat says no", draw: (s) => { s.t(960, 230, "x² ≡ −1", 100, { c: "b" }).in(1); s.t(960, 390, "x^{p−1} ≡ (−1)^{(p−1)/2}", 100).in("a-1"); s.t(960, 540, "1 ≡ (−1)^{(p−1)/2}", 100, { c: "e" }).in("b-3"); s.t(960, 700, "{f:p − 1|2} even     →     p = 4k + 1", 88, { c: "r" }).in("c-7"); s.t(960, 850, "p = 7:   (−1)³ = −1 ≠ 1", 72, { c: "q" }).in("c-3"); } },
+{ k: "solve", n: 4, name: "", tag: "Wilson says yes", draw: (s) => { for (let i = 1; i <= 12; i++) { const x = 300 + (i - 1) * 120, h = i > 6; s.box(x, 260, 104, 100, h ? "orange" : "blue", { t: String(i), size: 54, r: 14 }).in(0.5 + i * 0.12); if (h) s.t(x, 370, "−" + (13 - i), 56, { c: "r" }).in("2+" + (0.5 + (12 - i) * 0.7).toFixed(1)); } s.t(960, 500, "12! ≡ −1", 80).in("a-3"); s.t(960, 630, "(1 · 2 · 3 · 4 · 5 · 6)² ≡ −1", 84, { c: "b" }).in("3+0.5"); s.t(960, 790, "6! = 720 ≡ 5,      5² = 25 ≡ −1", 80, { c: "e" }).in("c-5"); } },
+{ k: "more", n: 4, name: "", tag: "A killer tool", draw: (s) => { s.t(960, 220, "p | n² + 1    →    p = 2  or  p = 4k + 1", 84, { c: "r" }).in("a-6"); s.t(960, 390, "4xy − x − y = z²", 96, { c: "b" }).in("b-5"); s.t(960, 550, "(4x − 1)(4y − 1) = (2z)² + 1", 92).in("3+1"); s.t(960, 720, "4x − 1  has a prime 4k + 3", 80, { c: "p" }).in("4+2"); s.no(960, 850, 1.3).in("d-0.3"); } },
+{ k: "trap", n: 2, name: "", draw: (s) => { s.t(960, 310, "15 = 3 · 5:   one bad prime is enough", 100, { c: "b" }).in("a-7"); s.t(960, 680, "{f:p − 1|2} squares,   {f:p − 1|2} non-squares", 100, { c: "r" }).in("b-5"); } },
+{ k: "turn", n: 6, name: "", turn: [["Is 3 a square modulo 13?","Is three a square modulo thirteen?","4² = 16 ≡ 3: yes"],["Can 7 divide n² + 1? Can 21 divide n² + 49?","Can seven divide n squared plus one? Can twenty-one divide n squared plus forty-nine?","No. No: 3 | n² + 1 is impossible"],["Show that there are infinitely many primes 4k + 1. Use (2·p₁·p₂·…)² + 1.","Show that there are infinitely many primes of the form four k plus one. Use the square of two times all known ones, plus one.","its primes are odd, new, and 4k + 1"]], size: 46, next: "Quadratic reciprocity" }
+]);
+</script>
+</body>
+</html>

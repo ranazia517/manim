@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>M15.6 Bounded and monotone sequences</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/cues.js"></script>
+<script src="assets/lesson.js"></script>
+<script>window.AGE = 10; window.LABEL = "Math olympiad  ·  M15.6"; window.MARKS = {"0":{"a":"s0l1:square#1","b":"s0l2:stops#1","c":"s0l3:it#2"},"1":{"a":"s1l1:limit#1","b":"s1l2:number#1","c":"s1l3:add#1","d":"s1l4:last#1"},"2":{"a":"s2l1:three#2","b":"s2l2:n#2","c":"s2l3:cancels#1","d":"s2l4:two#2","e":"s2l5:five#1"},"3":{"a":"s3l1:end#1","b":"s3l2:ceiling#1","c":"s3l3:ceiling#1","d":"s3l4:two#3"},"4":{"a":"s4l1:groups#1","b":"s4l2:ceiling#1","c":"s4l3:thousand#1"},"5":{}};</script>
+<script src="assets/kids.js"></script>
+<script src="assets/props.js"></script>
+<script src="assets/olym.js"></script>
+<link rel="stylesheet" href="assets/lesson.css" />
+<style>
+#art text.kid { font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; stroke: none; }
+foreignObject { overflow: visible; }
+.tx { display: flex; align-items: center; font-family: "EB Garamond", serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.tx > div { white-space: pre-wrap; }
+.tx sup, .tx sub { font-size: 0.62em; line-height: 0; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1; margin: 0 0.08em; font-size: 0.82em; }
+.fr > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.12em 0.06em; }
+.fr > span:last-child { padding: 0.04em 0.12em 0; }
+.rt { position: relative; display: inline-block; border-top: 0.05em solid currentColor; padding: 0 0.1em 0 0.06em; margin-left: 0.56em; line-height: 1.08; min-width: 0.4em; }
+.rt svg { position: absolute; left: -0.55em; top: -0.05em; width: 0.57em; height: calc(100% + 0.02em); overflow: visible; }
+.rt path { fill: none; stroke: currentColor; stroke-width: 0.055em; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="288.36" data-width="1920" data-height="1080">
+  <svg id="art" viewBox="0 0 1920 1080"></svg>
+  <audio id="voice" class="clip" data-start="0" data-duration="286.96" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+document.fonts.load('500 100px "EB Garamond"');
+O.film({ id: "M15.6", title: "A ceiling for sums" }, [
+{ k: "puzzle", n: 5, name: "", tryAt: "4", hintAt: "5", wait: 12, hint: "1/3² < 1/(2 · 3)", hintY: 0, draw: (s) => { s.t(880, 215, "1 + {f:1|4} + {f:1|9} + {f:1|16} + {f:1|25} + ...", 104, { c: "b" }).in(1); const p = s.plot(330, 350, 1200, 400, { x: [0, 20, 5], y: [0, 2.2, 1], size: 42 }); let S = 0; for (let n = 1; n <= 20; n++) { S += 1 / n / n; p.pt(n, S, "blue", 13).in("2+" + (n * 0.12).toFixed(2)); } s.ln([[p.X(0), p.Y(2)], [p.X(20), p.Y(2)]], "red", 8, { dash: "20 14" }).in("3"); s.t(1610, p.Y(2), "2", 84, { c: "r" }).in("3"); } },
+{ k: "idea", n: 4, name: "Rising, with a ceiling", draw: (s) => { const p = s.plot(140, 290, 760, 440, { x: [0, 10, 5], y: [0, 5, 5], size: 36 }), q = s.plot(1050, 290, 760, 440, { x: [0, 10, 5], y: [0, 5, 5], size: 36 }); for (let n = 1; n <= 10; n++) { p.pt(n, 0.45 * n, "red", 15).in(1 + n * 0.2); q.pt(n, 3.6 * (1 - Math.pow(0.68, n)), "blue", 15).in("2+" + (n * 0.25).toFixed(2)); } s.ln([[q.X(0), q.Y(3.7)], [q.X(10), q.Y(3.7)]], "green", 8, { dash: "18 14" }).in("2+1"); s.t(520, 225, "no limit", 80, { c: "r" }).in("a"); s.t(1470, 215, "ceiling → it settles down", 72, { c: "e" }).in("b-2"); s.t(960, 865, "find a slightly bigger sum that you can add", 84, { c: "p" }).in("c-2"); } },
+{ k: "solve", n: 5, name: "", draw: (s) => { s.steps(200, 270, [["a-3", "{f:1|2²} < {f:1|1·2},   {f:1|3²} < {f:1|2·3},   ...,   {f:1|n²} < {f:1|(n − 1)n}"], ["b-2.5", "sum < 1 + {f:1|1·2} + {f:1|2·3} + ... + {f:1|(n − 1)n}"], ["3", "= 1 + (1 − {f:1|2}) + ({f:1|2} − {f:1|3}) + ... − {f:1|n}"], ["d-2.5", "= {r:2 − {f:1|n}} < 2   ■"]], { size: 84, gap: 160, w: 1600 }); s.t(960, 890, "Euler, 1734:  π²/6 ≈ 1.645", 80, { c: "p" }).in("e-1"); } },
+{ k: "more", n: 4, name: "", draw: (s) => { s.t(960, 260, "√2,    √(2 + √2),    √(2 + √(2 + √2)),   ...", 92, { c: "b" }).in(1.5); s.t(960, 400, "1.41,   1.85,   1.96,   1.99, ...", 88).in("2"); s.t(960, 570, "x < 2   →   √(2 + x) < √4 = 2", 92, { c: "e" }).in("3+2"); s.t(960, 740, "L = √(2 + L)   →   L² − L − 2 = 0", 92).in("4+4"); s.t(960, 890, "(L − 2)(L + 1) = 0,   L = {r:2}", 92).in("d-2"); } },
+{ k: "trap", n: 3, name: "", draw: (s) => { s.t(960, 270, "1 + {f:1|2} + ({b:{f:1|3} + {f:1|4}}) + ({r:{f:1|5} + {f:1|6} + {f:1|7} + {f:1|8}}) + ...", 92).in(1); s.t(960, 480, "{b:> {f:1|2}}          {r:> {f:1|2}}          > {f:1|2}   ...", 96).in("2+2"); s.t(960, 680, "no ceiling!", 104, { c: "r" }).in("b-1"); s.t(960, 840, "12 367 terms to get past 10", 78, { c: "q" }).in("c-1"); } },
+{ k: "turn", n: 6, name: "", turn: [["0.9 + 0.09 + 0.009 + ... How large does it get?","Zero point nine, plus zero point zero nine, plus zero point zero zero nine, and so on. What number does it settle at?","Ceiling 1, and it comes as close as you like: 1"],["√6, √(6 + √6), √(6 + √(6 + √6)), ... Where does it settle?","Root six. The root of six plus root six. And so on. Where does it settle?","L² = 6 + L: L = 3"],["Prove 1/1! + 1/2! + 1/3! + ... + 1/n! < 2.","Prove that one over one factorial, plus one over two factorial, plus one over three factorial, and so on, stays below two.","k! ≥ 2ᵏ⁻¹, so the sum is at most 1 + 1/2 + 1/4 + ... < 2"]], size: 56, next: "Running in circles" }
+]);
+</script>
+</body>
+</html>
