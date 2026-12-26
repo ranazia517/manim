@@ -53,6 +53,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 
 ## Held back (private on YouTube, not scheduled)
 - 031 Boaty McBoatface again, 2016: repeats 013, made by mistake. `qbiLGGQ77PA`, unscheduled 26 Dec 07:35 UTC. Do not schedule unless the user asks.
+- 044 The Great Moon Hoax, 1835. Verdict "Moonshine". `044-moon/044-moon.mp4`
 
 ## Next
 - 014 Tacoma Narrows Bridge, 1940: the insurance agent had pocketed the premium.
