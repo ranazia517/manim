@@ -36,21 +36,21 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 028 The two escaped pigs, 1998. Verdict "Free range". `TxMD7EstFak`, 26 Dec 07:00
 - 029 The spaghetti trees on television, 1957. Verdict "Add cheese". `v_ZtxX-FM8I`, 26 Dec 08:00
 - 030 Inky the octopus escapes, 2016. Verdict "Legged it". `k0sx7MyWe6E`, 26 Dec 09:00
+- 032 The man who sold the Eiffel Tower, 1925. Verdict "Not for sale". `RDJmmdOvryY`, 26 Dec 10:00
+- 033 Wojtek the soldier bear, 1942. Verdict "All aboard". `oa6N-BkX5Ww`, 26 Dec 11:00
+- 034 The strangest Olympic marathon, 1904. Verdict "Nice drive". `ltUcV8lcA84`, 26 Dec 12:00
+- 035 Dord, the dictionary word that was a typo, 1934. Verdict "Typo". `VrfZCP6yOFo`, 26 Dec 13:00
+- 036 The Gävle goat that keeps burning, 1966 to 2023. Verdict "Try bricks". `dGC21EjKMy4`, 26 Dec 14:00
+- 037 Rabbit Hash elects a dog as mayor, 2020. Verdict "Good boy". `cK48GLCDpi4`, 26 Dec 15:00
+- 038 One red paperclip swapped up to a house, 2006. Verdict "Upgraded". `ttF3oBop0Gg`, 26 Dec 16:00
+- 039 The Cardiff Giant and the fake of the fake, 1869. Verdict "Both fake". `f8WkJo8WyVA`, 26 Dec 17:00
+- 040 The Berners Street hoax, 1810. Verdict "Not home". `-NruyCRFHjc`, 26 Dec 18:00
+- 041 The Pig War, 1859. Verdict "Hogwash". `4SBCMuDfW5E`, 26 Dec 19:00
+- 042 The Supreme Court judges the tomato, 1893. Verdict "Vegetable". `KHNRHRk4ogE`, 26 Dec 20:00
+- 043 HMS Diamond Rock, the rock that was a ship, 1804. Verdict "Unsinkable". `UP7ZjEdxhBA`, 26 Dec 21:00
+- 044 The Great Moon Hoax, 1835. Verdict "Moonshine". `Jm0HI5opaRs`, 26 Dec 22:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
-- 032 The man who sold the Eiffel Tower, 1925. Verdict "Not for sale". `032-eiffel/032-eiffel.mp4`
-- 033 Wojtek the soldier bear, 1942. Verdict "All aboard". `033-bear/033-bear.mp4`
-- 034 The strangest Olympic marathon, 1904. Verdict "Nice drive". `034-marathon/034-marathon.mp4`
-- 035 Dord, the dictionary word that was a typo, 1934. Verdict "Typo". `035-dord/035-dord.mp4`
-- 036 The Gävle goat that keeps burning, 1966 to 2023. Verdict "Try bricks". `036-goat/036-goat.mp4`
-- 037 Rabbit Hash elects a dog as mayor, 2020. Verdict "Good boy". `037-mayor/037-mayor.mp4`
-- 038 One red paperclip swapped up to a house, 2006. Verdict "Upgraded". `038-paperclip/038-paperclip.mp4`
-- 039 The Cardiff Giant and the fake of the fake, 1869. Verdict "Both fake". `039-giant/039-giant.mp4`
-- 040 The Berners Street hoax, 1810. Verdict "Not home". `040-door/040-door.mp4`
-- 041 The Pig War, 1859. Verdict "Hogwash". `041-pig/041-pig.mp4`
-- 042 The Supreme Court judges the tomato, 1893. Verdict "Vegetable". `042-tomato/042-tomato.mp4`
-- 043 HMS Diamond Rock, the rock that was a ship, 1804. Verdict "Unsinkable". `043-rock/043-rock.mp4`
-- 044 The Great Moon Hoax, 1835. Verdict "Moonshine". `044-moon/044-moon.mp4`
 
 ## Next
 - 014 Tacoma Narrows Bridge, 1940: the insurance agent had pocketed the premium.
