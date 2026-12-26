@@ -57,6 +57,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 050 Emperor Norton of San Francisco, 1859. Verdict "Self-made". `o2xrw07VNdI`, 27 Dec 04:00
 - 051 12,150 puddings for 1.25 million air miles, 1999. Verdict "Just desserts". `sInZ7fFASA8`, 27 Dec 05:00
 - 052 Tacoma Narrows Bridge and the pocketed insurance, 1940. Verdict "Cover blown". `DhaLQ2WlDxg`, 27 Dec 06:00
+- 053 The chess robot with a man inside, 1770. Verdict "Inside job". `S3wTMAQC0A8`, 27 Dec 07:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
