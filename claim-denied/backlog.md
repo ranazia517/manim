@@ -1,6 +1,7 @@
 # Stories
 
 Each still needs two opened sources. The angle is a starting point; vary the structure.
+Before starting a story, search this whole file for it: 031 repeated 013.
 
 ## Done
 - 001 Exploding whale, 1970. Approved. `2j3iEgafg-U`
@@ -35,7 +36,6 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 028 The two escaped pigs, 1998. Verdict "Free range". `TxMD7EstFak`, 26 Dec 07:00
 - 029 The spaghetti trees on television, 1957. Verdict "Add cheese". `v_ZtxX-FM8I`, 26 Dec 08:00
 - 030 Inky the octopus escapes, 2016. Verdict "Legged it". `k0sx7MyWe6E`, 26 Dec 09:00
-- 031 Boaty McBoatface, 2016. Verdict "McApproved". `qbiLGGQ77PA`, 26 Dec 10:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 - 032 The man who sold the Eiffel Tower, 1925. Verdict "Not for sale". `032-eiffel/032-eiffel.mp4`
@@ -50,6 +50,9 @@ Each still needs two opened sources. The angle is a starting point; vary the str
 - 041 The Pig War, 1859. Verdict "Hogwash". `041-pig/041-pig.mp4`
 - 042 The Supreme Court judges the tomato, 1893. Verdict "Vegetable". `042-tomato/042-tomato.mp4`
 - 043 HMS Diamond Rock, the rock that was a ship, 1804. Verdict "Unsinkable". `043-rock/043-rock.mp4`
+
+## Held back (private on YouTube, not scheduled)
+- 031 Boaty McBoatface again, 2016: repeats 013, made by mistake. `qbiLGGQ77PA`, unscheduled 26 Dec 07:35 UTC. Do not schedule unless the user asks.
 
 ## Next
 - 014 Tacoma Narrows Bridge, 1940: the insurance agent had pocketed the premium.
