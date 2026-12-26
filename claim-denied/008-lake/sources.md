@@ -1,0 +1,3 @@
+- https://en.wikipedia.org/wiki/Lake_Peigneur (drill reached the salt mine, 55 miners and 7 rig crew got out, canal reversed, nine of eleven barges came back up, cause never officially settled; cites the MSHA report)
+- https://www.damninteresting.com/lake-peigneur-the-swirling-vortex-of-doom/ (three hours, 14-inch hole growing as the salt dissolved, refilled with salt water over two days, no deaths or serious injuries)
+- Sources disagree on the number of miners (50 to 55) and the height of the waterfall, so neither is in the film. Three dogs were reported killed, so the film says "every person", not "nobody was hurt". No company is named.

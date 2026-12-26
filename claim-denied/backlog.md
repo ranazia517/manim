@@ -1,0 +1,90 @@
+# Stories
+
+Each still needs two opened sources. The angle is a starting point; vary the structure.
+Before starting a story, search this whole file for it: 031 repeated 013.
+
+## Done
+- 001 Exploding whale, 1970. Approved. `2j3iEgafg-U`
+- 002 Bat bombs, 1943. Denied. `f4Ubi7hT1Xk`
+- 003 Ten-cent beer night, 1974. Verdict "See you in July". `eqEArp0PC-g`
+- 004 Vasa, 1628. Verdict "Nobody did it". `Ot-8G3WdC8s`
+- 005 Emu War, 1932. Verdict "Emus win". `YZ0Weh0oo0Q`
+
+## Scheduled on YouTube (public at the hour given, UTC)
+- 006 Car-melting skyscraper, 2013. Verdict "Sun: innocent". `_HTz_rkzt4A`, 25 Dec 09:00
+- 007 Hanoi rat bounty, 1902. Verdict "Well played". `GbqXGrxm8kI`, 25 Dec 10:00
+- 008 Lake Peigneur, 1980. Verdict "Returned". `DYC-rNg4-Lc`, 25 Dec 11:00
+- 009 Sweden changes sides of the road, 1967. Verdict "It worked". `Zf7ubV7MkC0`, 25 Dec 12:00
+- 010 Mars Climate Orbiter, 1999. Verdict "Check units". `08oxbcdWRGE`, 25 Dec 13:00
+- 011 Kentucky meat shower, 1876. Verdict "Probably birds". `8cVz0P-sYYw`, 25 Dec 14:00
+- 012 Garbage barge Mobro 4000, 1987. Verdict "Try recycling". `fxp_dh3I8K4`, 25 Dec 15:00
+- 013 Boaty McBoatface, 2016. Verdict "She earned it". `JLicu58zojs`, 25 Dec 16:00
+- 014 The Chicago onion corner, 1955. Verdict "It's the onions". `LjvMSR5oNHo`, 25 Dec 17:00
+- 015 Australia's cane toads, 1935. Verdict "You're fired". `Y1KH6c2WD2Y`, 25 Dec 18:00
+- 016 Project Habakkuk, the ice ship, 1943. Verdict "Ice melts". `eeyJb0Z-cx8`, 25 Dec 19:00
+- 017 Denver airport's baggage system, 1994. Verdict "Carry on". `_ih0J2mP0rw`, 25 Dec 20:00
+- 018 The license plate that said NULL, 2018. Verdict "Null and void". `6HcteeDZkGQ`, 25 Dec 21:00
+- 019 The pigeon-guided missile, 1944. Verdict "Overqualified". `DizPx2jha-o`, 25 Dec 22:00
+- 020 London's Millennium Bridge, 2000. Verdict "Needs support". `H8dF1-_B534`, 25 Dec 23:00
+- 021 The lost bath toys, 1992. Verdict "On holiday". `nnFZp_YVlJ4`, 26 Dec 00:00
+- 022 The pizza funeral, 1973. Verdict "Rest in pizza". `fAJBZxcxiQ8`, 26 Dec 01:00
+- 023 The steel lid and the atomic test, 1957. Verdict "Flipped its lid". `pNNu-MsPN2w`, 26 Dec 02:00
+- 024 Switzerland invades Liechtenstein by mistake, 2007. Verdict "Nobody noticed". `Ihh91Iz6iOE`, 26 Dec 03:00
+- 025 The wrong-way flight to Ireland, 1938. Verdict "Wrong way". `Is0a8pP73T4`, 26 Dec 04:00
+- 026 The girl sent by parcel post, 1914. Verdict "Special delivery". `2EPF0GHp7HM`, 26 Dec 05:00
+- 027 The loneliest tree, hit by a truck, 1973. Verdict "How?". `NWXbKZRWs6U`, 26 Dec 06:00
+- 028 The two escaped pigs, 1998. Verdict "Free range". `TxMD7EstFak`, 26 Dec 07:00
+- 029 The spaghetti trees on television, 1957. Verdict "Add cheese". `v_ZtxX-FM8I`, 26 Dec 08:00
+- 030 Inky the octopus escapes, 2016. Verdict "Legged it". `k0sx7MyWe6E`, 26 Dec 09:00
+- 032 The man who sold the Eiffel Tower, 1925. Verdict "Not for sale". `RDJmmdOvryY`, 26 Dec 10:00
+- 033 Wojtek the soldier bear, 1942. Verdict "All aboard". `oa6N-BkX5Ww`, 26 Dec 11:00
+- 034 The strangest Olympic marathon, 1904. Verdict "Nice drive". `ltUcV8lcA84`, 26 Dec 12:00
+- 035 Dord, the dictionary word that was a typo, 1934. Verdict "Typo". `W0W0GJSU7wI` (fast start), 26 Dec 13:00
+- 036 The Gävle goat that keeps burning, 1966 to 2023. Verdict "Try bricks". `dGC21EjKMy4`, 26 Dec 14:00
+- 037 Rabbit Hash elects a dog as mayor, 2020. Verdict "Good boy". `XmQfAdxbWBw` (fast start), 26 Dec 15:00
+- 038 One red paperclip swapped up to a house, 2006. Verdict "Upgraded". `ttF3oBop0Gg`, 26 Dec 16:00
+- 039 The Cardiff Giant and the fake of the fake, 1869. Verdict "Both fake". `feB2Q88lbAc` (fast start), 26 Dec 17:00
+- 040 The Berners Street hoax, 1810. Verdict "Not home". `-NruyCRFHjc`, 26 Dec 18:00
+- 041 The Pig War, 1859. Verdict "Hogwash". `zVpR_Zm9NHo` (fast start), 26 Dec 19:00
+- 042 The Supreme Court judges the tomato, 1893. Verdict "Vegetable". `KHNRHRk4ogE`, 26 Dec 20:00
+- 043 HMS Diamond Rock, the rock that was a ship, 1804. Verdict "Unsinkable". `E1IfYu6PIi8` (fast start), 26 Dec 21:00
+- 044 The Great Moon Hoax, 1835. Verdict "Moonshine". `Jm0HI5opaRs`, 26 Dec 22:00
+- 045 Bielefeld, the city that does not exist, 2019. Verdict "Totally real". `Tu8ywVHLURg` (fast start), 26 Dec 23:00
+- 046 The great maple syrup heist, 2012. Verdict "Syruptitious". `e8trjnOeiP8`, 27 Dec 00:00
+- 047 Sir Nils Olav, the penguin general, 1972 to 2023. Verdict "Outranked". `e8D31mztAe4` (fast start), 27 Dec 01:00
+- 048 The monkey selfie, 2011 to 2018. Verdict "No credit". `kbHpUz0Sli8`, 27 Dec 02:00
+- 049 The bomb that needed a chicken, Blue Peacock, 1957. Verdict "Chickened out". `dez3P6WzRMU`, 27 Dec 03:00
+- 050 Emperor Norton of San Francisco, 1859. Verdict "Self-made". `o2xrw07VNdI`, 27 Dec 04:00
+- 051 12,150 puddings for 1.25 million air miles, 1999. Verdict "Just desserts". `sInZ7fFASA8`, 27 Dec 05:00
+- 052 Tacoma Narrows Bridge and the pocketed insurance, 1940. Verdict "Cover blown". `DhaLQ2WlDxg`, 27 Dec 06:00
+- 053 The chess robot with a man inside, 1770. Verdict "Inside job". `S3wTMAQC0A8`, 27 Dec 07:00
+
+## Finished, waiting to be uploaded (do these first, one public hour each)
+- 054 Dull, Boring and Bland, 2012. Verdict "Perfect match". `054-dull/054-dull.mp4`
+
+## Next
+- 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
+- 019 Acoustic Kitty, 1960s: the spy cat. Check the taxi story, it is disputed.
+- 024 Walkie-talkie to Vdara: the hotel "death ray", Las Vegas.
+- 026 Operation Cat Drop, Borneo: check carefully, partly legend.
+- 028 Sinclair C5, 1985: a launch in the snow.
+- 030 The Kansas City library book or Berkeley Pit geese: find something kinder.
+- Mail-carrying cats of Liege, 1870s: DROP, it was newspaper satire (RTBF, 2023).
+- Vdara: too close to 006, skip.
+- 031 Cobra effect in Delhi: probably a legend, use only as "unproven".
+
+## Set aside: company marketing stories (rule: no marketing exposés)
+- 007 Hoover free flights, 1992: a man with too many vacuum cleaners.
+- 009 Pepsi and the jet, 1996: check the court opinion.
+- 021 McDonald's 1984 Olympics "When the US wins, you win".
+- 022 Red Lobster's endless crab, 2003.
+
+## Held back (private on YouTube, not scheduled)
+- 031 Boaty McBoatface again, 2016: repeats 013, made by mistake. `qbiLGGQ77PA`, unscheduled 26 Dec 07:35 UTC. Do not schedule unless the user asks.
+- 035, slower first version. `VrfZCP6yOFo`, unscheduled 26 Dec. Replaced by `W0W0GJSU7wI`.
+- 037, slower first version. `cK48GLCDpi4`, unscheduled 26 Dec. Replaced by `XmQfAdxbWBw`.
+- 039, slower first version. `f8WkJo8WyVA`, unscheduled 26 Dec. Replaced by `feB2Q88lbAc`.
+- 041, slower first version. `4SBCMuDfW5E`, unscheduled 26 Dec. Replaced by `zVpR_Zm9NHo`.
+- 043, slower first version. `UP7ZjEdxhBA`, unscheduled 26 Dec. Replaced by `E1IfYu6PIi8`.
+- 045, slower first version. `7WRG-SV8f2Y`, unscheduled 26 Dec. Replaced by `Tu8ywVHLURg`.
+- 047, slower first version. `8yVHU3p683k`, unscheduled 26 Dec. Replaced by `e8D31mztAe4`.

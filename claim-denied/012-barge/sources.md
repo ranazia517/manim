@@ -1,0 +1,3 @@
+- https://en.wikipedia.org/wiki/Mobro_4000 (3,168 tons, left Islip 22 March 1987; refused by North Carolina, Louisiana, Alabama, three other states, Mexico, Belize, the Bahamas; Mexican navy; burned in Brooklyn, ash to the Islip landfill; "World Tour '87" shirt)
+- https://retroreport.org/video/voyage-of-the-mobro-4000/ (over six million pounds, from Long Island and New York City; warplanes of two nations; burned over five months after leaving; Greenpeace banner "next time...try recycling")
+- The shirt in the film is our own drawing; the real one showed a cartoon scow. The load was partly New York City's, so the film says "the town that sent it", not "came from".

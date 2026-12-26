@@ -1,0 +1,5 @@
+- https://www.wired.com/story/null-license-plate-landed-one-hacker-ticket-hell/ (NULL and VOID for the couple's driveway; a $35 ticket paid in 2018, then other people's tickets; $12,049; the DMV had the bulk voided; "it appears that" tickets without a plate number were matched to NULL)
+- https://www.thedrive.com/news/29388/california-mans-plot-to-avoid-tickets-with-null-vanity-plate-nets-him-12k-in-fines ("I'm gonna be invisible. Instead, I got all the tickets.")
+- https://www.slashgear.com/vanity-license-plates-have-proven-traffic-ticket-systems-faulty-for-four-decades-15587385 (both the NULL and the 1979 NO PLATE stories)
+- https://www.snopes.com/fact-check/auto-no-plate/ (NO PLATE, 1979, about 2,500 notices; officers told to write NONE, some wrote MISSING, and the owner of the plate MISSING got tickets)
+- The drivers are private people, so the film and the description do not name them. He later said avoiding tickets was not his first aim; the plate was a joke.

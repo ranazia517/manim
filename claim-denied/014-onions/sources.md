@@ -1,0 +1,3 @@
+- https://en.wikipedia.org/wiki/Onion_Futures_Act and https://en.wikipedia.org/wiki/Vincent_Kosuga (30 million pounds; 98 to 99.3% of Chicago's onions; $2.75 in August 1955 to 10 cents in March 1956; less than the bags; ban signed August 1958, still in force)
+- https://todayifoundout.com/?p=31887 (98%, 30 million pounds, $2.75 to 10 cents, "worth less than the sacks", short selling)
+- Left out: the price of an empty sack (no source opened) and onions dumped in the Chicago River (one source, not opened). The traders are not named; a 1960 government decision found the evidence for one of the charges against one of them too weak.
