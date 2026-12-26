@@ -60,6 +60,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 053 The chess robot with a man inside, 1770. Verdict "Inside job". `S3wTMAQC0A8`, 27 Dec 07:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
+- 054 Dull, Boring and Bland, 2012. Verdict "Perfect match". `054-dull/054-dull.mp4`
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
