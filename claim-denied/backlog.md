@@ -50,9 +50,6 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 041 The Pig War, 1859. Verdict "Hogwash". `041-pig/041-pig.mp4`
 - 042 The Supreme Court judges the tomato, 1893. Verdict "Vegetable". `042-tomato/042-tomato.mp4`
 - 043 HMS Diamond Rock, the rock that was a ship, 1804. Verdict "Unsinkable". `043-rock/043-rock.mp4`
-
-## Held back (private on YouTube, not scheduled)
-- 031 Boaty McBoatface again, 2016: repeats 013, made by mistake. `qbiLGGQ77PA`, unscheduled 26 Dec 07:35 UTC. Do not schedule unless the user asks.
 - 044 The Great Moon Hoax, 1835. Verdict "Moonshine". `044-moon/044-moon.mp4`
 
 ## Next
@@ -72,3 +69,6 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 009 Pepsi and the jet, 1996: check the court opinion.
 - 021 McDonald's 1984 Olympics "When the US wins, you win".
 - 022 Red Lobster's endless crab, 2003.
+
+## Held back (private on YouTube, not scheduled)
+- 031 Boaty McBoatface again, 2016: repeats 013, made by mistake. `qbiLGGQ77PA`, unscheduled 26 Dec 07:35 UTC. Do not schedule unless the user asks.
