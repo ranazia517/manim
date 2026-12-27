@@ -1,0 +1,90 @@
+{
+ "title": "13.12 Latent and sparse attention",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Latent and Sparse Attention: MLA, Sliding Windows, Top-k | ML Paper Math 13.12",
+  "about": "Two ways to make attention cheaper: store a small summary instead of all keys and values, or look at only some of the tokens. This lesson reads the formulas of multi-head latent attention and of sparse patterns.",
+  "learn": [
+   "MLA: compress, then expand",
+   "Sliding windows: O(n · w)",
+   "Learned selection: top-k"
+  ],
+  "references": [
+   "DeepSeek-AI, DeepSeek-V2 (multi-head latent attention): https://arxiv.org/abs/2405.04434",
+   "Beltagy et al., Longformer: https://arxiv.org/abs/2004.05150",
+   "DeepSeek-AI, DeepSeek-V3.2 (sparse attention): https://arxiv.org/abs/2512.02556"
+  ],
+  "tags": [
+   "multi-head latent attention",
+   "sliding window attention",
+   "sparse attention"
+  ],
+  "next": "13.13 Linear attention"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "The cache is too large. First idea: do not store K and V. Store a small summary c, and make K and V from it, when you need them.",
+   "pause": 0.55,
+   "chapter": "Store a summary"
+  },
+  {
+   "id": "s0l2",
+   "text": "The formulas look new, but they are only tables. D for down: make it small. U for up: make it large again. The upper letters are names.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Now the cache holds only c. In the DeepSeek V two paper: two times the heads times their width becomes one small number, d c. That is why it is called latent attention: the hidden summary is what stays.",
+   "pause": 0.55,
+   "chapter": "What it saves"
+  },
+  {
+   "id": "s1l2",
+   "text": "It is again the low-rank idea: a big table, written as two thin ones. When you see W with D and W with U, think: down, up.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Second idea: look at fewer words. A sliding window: only the last w tokens. The table is then a narrow band. The cost falls from n squared to n times w.",
+   "pause": 0.55,
+   "chapter": "Look at less"
+  },
+  {
+   "id": "s2l2",
+   "text": "But far words are cut off. Each layer passes information on, so after many layers it can still travel. Many models mix both: some layers with a window, some with full sight.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Third: let the model choose. A small, cheap attention first gives every old token a rough score. Only the k best go into the real attention. That is learned, sparse attention.",
+   "pause": 0.55,
+   "chapter": "Choose"
+  },
+  {
+   "id": "s3l2",
+   "text": "The formula has a set in it: j in the top k of the scores. Everything else stays the same. In the newest models of twenty twenty six you find all three ideas, often together.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. A window of four thousand, a text of one hundred thousand. How many words does one word see in one layer?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "Four thousand. The length of the text does not matter any more.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "Store a small summary, or look at fewer words.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

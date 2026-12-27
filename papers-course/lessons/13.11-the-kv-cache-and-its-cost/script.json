@@ -1,0 +1,89 @@
+{
+ "title": "13.11 The KV cache and its cost",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "The KV Cache: 2 · L · n_kv · d_h · T Numbers | ML Paper Math 13.11",
+  "about": "When a model writes, it keeps the keys and values of all earlier tokens. This lesson explains the cache, its memory formula with real numbers, and the two abbreviations MQA and GQA.",
+  "learn": [
+   "What is kept and why",
+   "The memory formula, computed",
+   "MQA and GQA: fewer key heads"
+  ],
+  "references": [
+   "Shazeer, Fast Transformer Decoding: One Write-Head is All You Need: https://arxiv.org/abs/1911.02150",
+   "Ainslie et al., GQA: https://arxiv.org/abs/2305.13245"
+  ],
+  "tags": [
+   "KV cache",
+   "grouped-query attention",
+   "inference memory"
+  ],
+  "next": "13.12 Latent and sparse attention"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "The model writes one word after the other. For each new word, it needs the keys and values of all words before. They have not changed. So why compute them again?",
+   "pause": 0.55,
+   "chapter": "Do not repeat"
+  },
+  {
+   "id": "s0l2",
+   "text": "Keep them. That is the K V cache. For a new word: one new query, one new key, one new value. The rest is read from memory.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "How much memory? Two, for K and V. Times L layers. Times the number of heads. Times the width of a head. Times T, the tokens so far. Times the bytes for each number.",
+   "pause": 0.55,
+   "chapter": "The bill"
+  },
+  {
+   "id": "s1l2",
+   "text": "An example: thirty two layers, thirty two heads of one hundred twenty eight, eight thousand tokens, two bytes. That is four gigabytes. For one single user.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Which factor can be made smaller? The heads. Multi-query attention, M Q A: many queries, but only one head for keys and values.",
+   "pause": 0.55,
+   "chapter": "Fewer key heads"
+  },
+  {
+   "id": "s2l2",
+   "text": "That is very small, but a bit worse. The middle way: G Q A, grouped queries. Several query heads share one key head. Thirty two queries, eight keys: the cache is four times smaller.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "This is why papers separate two phases. Prefill: read the whole question at once. That is a lot of computing. Decode: write one word at a time. That is a lot of reading from memory.",
+   "pause": 0.55,
+   "chapter": "Two phases"
+  },
+  {
+   "id": "s3l2",
+   "text": "They have their own names: time to first token, T T F T. And tokens per second. A trick can help one and hurt the other. So always ask: which one is measured?",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. The text becomes twice as long. What happens to the cache?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "It doubles too. It grows in a straight line with T.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "Keep keys and values. The bill grows with layers, key heads and tokens.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

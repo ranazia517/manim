@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>13.3 Why the square root</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","one",1],"b":["s0l1","products",1],"c":["s0l1","one",2],"d":["s0l2","up",1],"e":["s0l2","root",1]},"1":{"a":["s1l1","bad",1],"b":["s1l1","nicely",1],"c":["s1l1","larger",1],"d":["s1l1","zero",1],"e":["s1l2","learning",1]},"2":{"a":["s2l1","size",1],"b":["s2l1","again",1],"c":["s2l1","itself",1],"d":["s2l2","one",3],"e":["s2l2","all",1]},"3":{"a":["s3l1","again",1],"b":["s3l1","n",2],"c":["s3l1","n",4],"d":["s3l2","taming",1],"e":["s3l2","line",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="129.848" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="-0.20" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "13.3", title: "Why the square root", label: "How to read the math in ML papers", thumb: {"tex":"\\Var(q \\cdot k) = \\p{r}{d_k}","words":"Why the square root?"}, scenes: [
+{ draw: (s) => { s.f(960, 230, R`q \cdot k = \sum_{i=1}^{d_k} q_i\, k_i`, 110).in(0.4); s.f(960, 500, R`\Var(q \cdot k) = \p{a}{1 + 1 + \cdots + 1} = \p{d}{d_k}`, 116).in("2+0.4").hl("a", "d-0.4", "b").hl("d", "d+0.6", "r"); s.f(960, 760, R`\text{typical size} = \p{r}{\sqrt{d_k}}`, 124).in("e-2").hl("r", "e-0.4", "r"); } },
+{ draw: (s) => { const z = [0.4, 1.1, -0.3, 0.7, -0.9]; const k = s.track(1, ["c-0.6", 3, 12]); const p = () => { const e = z.map((v) => Math.exp(v * k())), q = e.reduce((a, b) => a + b); return e.map((v) => v / q); }; z.forEach((_, i) => { const x = 340 + i * 190; const b = s.ln("", "b", 2, { fill: "b", o: 1 }).in(0.4, "fade"); b.p.removeAttribute("stroke-dasharray"); b.draws.push(() => b.d(`M${x} 760V${760 - Math.max(0.003, p()[i]) * 520}h140V760Z`)); }); s.ln([[310, 760], [1270, 760]], "k", 6).in(0.4); s.num(1590, 380, () => `$\\times ${k().toFixed(1)}$`, 104, { c: "r" }).in("b"); s.t(1590, 560, "size of the scores", 58, { c: "q" }).in("b"); s.t(960, 890, "flat softmax: no gradient", 62, { i: true, c: "r" }).in("e-0.8"); } },
+{ draw: (s) => { s.f(960, 250, R`\Var\Big(\frac{q \cdot k}{\p{r}{\sqrt{d_k}}}\Big) = \p{s}{\frac{1}{d_k}} \cdot d_k = 1`, 120).in("a-1").hl("r", "a", "r").hl("s", "2+1", "b"); s.t(960, 480, "$\\operatorname{Var}(c\\,X) = c^2 \\operatorname{Var}(X)$", 80, { c: "b" }).in("c+0.6"); s.table(960, 750, [["$d_k$", "64", "512", "4096"], ["$\\sqrt{d_k}$", "8", "22.6", "64"]], { cw: [260, 300, 300, 300], rh: 115, size: 70 }).in("d+0.6"); } },
+{ draw: (s) => { [["$1 / \\sqrt{n}$", "starting weights", "a+0.4"], ["$\\sigma / \\sqrt{n}$", "error bars", "b-1"], ["$1 / \\sqrt{d_k}$", "attention", "b+0.4"]].forEach(([a, b, r], i) => { s.t(620, 230 + i * 170, a, 100, { c: "r" }).in(i ? r : 0.4); s.t(1240, 230 + i * 170, b, 74).in(i ? r : 0.4); }); s.t(960, 820, "a sum of $n$ random things has size $\\sqrt{n}$", 72, { i: true, c: "b" }).in("c-1.6"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$d_k = 100$", 150, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$\\sqrt{100} = 10$", 150, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\operatorname{Var}(q \\cdot k) = d_k$\nso divide by $\\sqrt{d_k}$", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Many heads", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

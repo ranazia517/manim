@@ -1,0 +1,89 @@
+{
+ "title": "13.9 The whole block, shape by shape",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "A Transformer Block, Shape by Shape: (B, T, C) | ML Paper Math 13.9",
+  "about": "The whole transformer block in two lines, and then a walk through it with the shapes in hand: batch, time and channels. At the end you can count the parameters of a real model.",
+  "learn": [
+   "The two lines of a block",
+   "B, T, C at every step",
+   "12 d² per layer"
+  ],
+  "references": [
+   "Vaswani and others, Attention Is All You Need: https://arxiv.org/abs/1706.03762",
+   "Xiong et al., On Layer Normalization in the Transformer Architecture: https://arxiv.org/abs/2002.04745"
+  ],
+  "tags": [
+   "transformer block",
+   "tensor shapes",
+   "parameter count"
+  ],
+  "next": "13.10 Sampling"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "A whole block in two lines. x plus attention of the norm of x. Then the same with the feed-forward layer.",
+   "pause": 0.55,
+   "chapter": "Two lines"
+  },
+  {
+   "id": "s0l2",
+   "text": "Read it from the inside: normalise, mix the words, add. Normalise, think alone, add. Stack this thirty or a hundred times. That is a large language model.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Now the shapes. B: how many texts at once. T: how many tokens in each. C, or d: how wide each vector is.",
+   "pause": 0.55,
+   "chapter": "Three letters"
+  },
+  {
+   "id": "s1l2",
+   "text": "The input of a block has shape B, T, C. The output too. That is why you can stack them. Between, the shapes change. Follow them.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Start: B, T, C. Make Q, K, V, and cut into heads: B, h, T, d k. Q times K transposed: B, h, T, T. The C is gone: this is the big square.",
+   "pause": 0.55,
+   "chapter": "The walk"
+  },
+  {
+   "id": "s2l2",
+   "text": "Times V: B, h, T, d k again. Glue the heads: B, T, C. Feed-forward: B, T, four C, and back. Whenever you are lost in a paper, write the shapes at the margin.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Now count the parameters. Attention: four tables of d times d. Feed-forward: two tables of d times four d, so eight. Together twelve d squared for each block.",
+   "pause": 0.55,
+   "chapter": "Count it"
+  },
+  {
+   "id": "s3l2",
+   "text": "Test it: d is four thousand and ninety six, thirty two blocks. Twelve times seventeen million, times thirty two: six point four billion. That is a seven B model. The rest is the embedding table.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. Which part of the walk grows with the square of the text length?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "The scores, Q times K transposed. T times T.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "Norm, mix, add. Norm, think, add. In and out: B, T, C.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}
