@@ -58,9 +58,10 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 051 12,150 puddings for 1.25 million air miles, 1999. Verdict "Just desserts". `sInZ7fFASA8`, 27 Dec 05:00
 - 052 Tacoma Narrows Bridge and the pocketed insurance, 1940. Verdict "Cover blown". `DhaLQ2WlDxg`, 27 Dec 06:00
 - 053 The chess robot with a man inside, 1770. Verdict "Inside job". `S3wTMAQC0A8`, 27 Dec 07:00
+- 054 Dull, Boring and Bland, 2012. Verdict "Perfect match". `IF2kSKLdzTQ`, 27 Dec 09:00
+- 055 The joke that emptied the shops of toilet paper, 1973. Verdict "Wiped out". `fc4mgONowJg`, 27 Dec 10:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
-- 054 Dull, Boring and Bland, 2012. Verdict "Perfect match". `054-dull/054-dull.mp4`
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
