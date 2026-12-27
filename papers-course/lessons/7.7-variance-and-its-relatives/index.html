@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>7.7 Variance and its relatives</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","average",1],"b":["s0l1","calm",1],"c":["s0l1","variance",1],"d":["s0l2","average",2],"e":["s0l2","middle",1]},"1":{"a":["s1l1","papers",1],"b":["s1l1","squared",1],"c":["s1l1","add",2],"d":["s1l2","d",4],"e":["s1l2","again",1]},"2":{"a":["s2l1","once",1],"b":["s2l1","positive",1],"c":["s2l1","negative",1],"d":["s2l1","zero",1],"e":["s2l2","again",1]},"3":{"a":["s3l1","units",1],"b":["s3l1","one",2],"c":["s3l2","variances",1],"d":["s3l2","whom",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="140.424" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="139.22" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "7.7", title: "Variance and its relatives", label: "How to read the math in ML papers", thumb: {"tex":"\\operatorname{Var}(X) = \\p{r}{\\sigma^2}","words":"How spread out?"}, scenes: [
+{ draw: (s) => { const u = s.rng(8), n = () => Math.sqrt(-2 * Math.log(u() + 1e-9)) * Math.cos(6.2832 * u()); [[400, 80, "r"], [980, 26, "b"]].forEach(([x, k, c], i) => { [180, 120, 60].forEach((r) => s.ln(ring(x, 360, r, r), "l", 5).in(0.2, "fade")); const p = []; for (let j = 0; j < 26; j++) p.push([x + n() * k, 360 + n() * k]); s.cloud(p, c, 11, 0.8).in(i ? "b-0.4" : "a-0.4"); }); s.f(960, 720, R`\Var(X) = \E\big[(\p{d}{X - \mu})^{\p{s}{2}}\big] = \sigma^2`, 116).in("2-0.3").hl("d", "2+0.3", "b").hl("s", "2+2", "r"); s.t(1560, 360, "$\\sigma$: a typical\ndistance", 66, { c: "e" }).in("e-1.6"); } },
+{ draw: (s) => { s.f(960, 210, R`\Var(\p{a}{a}X) = \p{b}{a^2}\,\Var(X)`, 110).in(0.3).hl("a b", "b-0.4", "r"); s.f(960, 390, R`\Var(X + Y) = \Var(X) + \Var(Y)`, 100, { c: "b" }).in("c-1.6"); s.t(1600, 474, "(independent)", 48, { c: "q" }).in("c-1"); s.f(960, 620, R`q^\top k = \sum_{i=1}^{d} q_i k_i \;\Rightarrow\; \Var = d`, 84).in("2+1.4"); s.f(960, 880, R`\frac{q^\top k}{\p{s}{\sqrt{d}}} \;\Rightarrow\; \Var = 1`, 84).in("d").hl("s", "d+0.6", "r"); } },
+{ draw: (s) => { const u = s.rng(21), n = () => Math.sqrt(-2 * Math.log(u() + 1e-9)) * Math.cos(6.2832 * u()); [[380, 0.85, "b", "positive", "b-0.8"], [960, -0.85, "r", "negative", "c-0.6"], [1540, 0, "q", "zero", "d-0.6"]].forEach(([x, r, c, w, t]) => { const p = []; for (let j = 0; j < 130; j++) { const a = n(), b = r * a + Math.sqrt(1 - r * r) * n(); if (Math.abs(a) < 2.4 && Math.abs(b) < 2.4) p.push([x + a * 85, 350 - b * 85]); } s.ln([[x - 215, 350], [x + 215, 350]], "l", 5).in(0.3, "fade"); s.ln([[x, 135], [x, 565]], "l", 5).in(0.3, "fade"); s.cloud(p, c, 9, 0.6).in(t); s.t(x, 620, w, 64, { c }).in(t); }); s.f(960, 810, R`\Cov(X, Y) = \E\big[(X - \mu_X)(Y - \mu_Y)\big]`, 100).in("2"); } },
+{ draw: (s) => { s.f(960, 250, R`\p{r}{\rho} = \frac{\Cov(X, Y)}{\sigma_X\, \sigma_Y}, \qquad -1 \le \rho \le 1`, 104).in(0.3).hl("r", "b-1.6", "r"); const M = s.mat(960, 660, [["$\\sigma_1^2$", "$c_{12}$", "$c_{13}$"], ["$c_{12}$", "$\\sigma_2^2$", "$c_{23}$"], ["$c_{13}$", "$c_{23}$", "$\\sigma_3^2$"]], { cell: [180, 120], size: 72 }).in("2"); s.f(500, 660, R`\Sigma =`, 120).in("2"); [0, 1, 2].forEach((k) => M.hl(`${k},${k}`, `c+${(-0.4 + k * 0.2).toFixed(1)}`, "o")); s.t(1530, 600, "diagonal: spread", 58, { c: "g" }).in("c"); s.t(1530, 720, "beside: together?", 58, { c: "b" }).in("d-0.6"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$\\operatorname{Var}(X) = 4, \\quad \\operatorname{Var}(3X) = \\;?$", 110, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$9 \\cdot 4 = 36$, so $\\sigma = 6$", 92, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "Var: how spread out?\nCov: do they move together?", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: The bell curve, piece by piece", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>
