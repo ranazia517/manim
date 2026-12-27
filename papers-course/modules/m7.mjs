@@ -49,7 +49,7 @@ lesson({
     { name: "The semicolon", say: ["And the semicolon? Behind it stand the [a]settings. p of x, semicolon theta: theta is not random here. It is the position of the [b]knobs.", "Others write theta as a small index. Or, if they think of theta as random, with a [c]bar. All three often mean the same in practice: the chance of x, if the knobs stand like [d]this."],
       draw: (s) => { s.f(960, 260, R`p(x \p{s}{;}\, \p{t}{\theta})`, 170).in(0.3).hl("s", "a-0.4", "r").hl("t", "a+1.8", "b"); [[430, R`p(x; \theta)`, "settings"], [960, R`p_\theta(x)`, "the same, shorter"], [1490, R`p(x \mid \theta)`, "$\\theta$ may be random"]].forEach(([x, t, w], i) => { s.f(x, 620, t, 110).in(`2+${(0.2 + i * 1.6).toFixed(1)}`); s.t(x, 780, w, 58, { c: "q" }).in(`2+${(0.5 + i * 1.6).toFixed(1)}`); }); } },
   ],
-  turn: ["Use the table. What is p of win, given spam?", R`spam: 30 with “win”, 10 without. $\quad p(\text{win} \mid \text{spam}) = \;?$`, "Thirty of forty: seventy five percent. Turning the bar around gives a different number.", R`$\tfrac{30}{40} = 0.75$, not $0.86$`], qs: 76, as: 100,
+  turn: ["Use the table. What is p of win, given spam?", R`spam: 30 with “win”, 10 without`+"\n"+R`$p(\text{win} \mid \text{spam}) = \;?$`, "Thirty of forty: seventy five percent. Turning the bar around gives a different number.", R`$\tfrac{30}{40} = 0.75$, not $0.86$`], qs: 76, as: 100,
   keep: ["Comma: both. Bar: given. Semicolon: settings.", "comma: both\nbar: given\nsemicolon: settings"],
 });
 

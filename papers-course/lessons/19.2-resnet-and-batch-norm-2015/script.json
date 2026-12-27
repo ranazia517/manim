@@ -1,0 +1,89 @@
+{
+ "title": "19.2 ResNet and batch norm (2015)",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "ResNet and Batch Norm (2015): Two Short Formulas | ML Paper Math 19.2",
+  "about": "Two papers of 2015 changed how deep networks can be. We read equation 1 and 2 of ResNet, then Algorithm 1 of Batch Normalization, with the running averages that are used after training.",
+  "learn": [
+   "y = F(x, {W_i}) + x",
+   "The degradation problem",
+   "Algorithm 1 of batch norm"
+  ],
+  "references": [
+   "He and others, Deep Residual Learning: https://arxiv.org/abs/1512.03385",
+   "Ioffe and Szegedy, Batch Normalization: https://arxiv.org/abs/1502.03167"
+  ],
+  "tags": [
+   "ResNet",
+   "batch normalization",
+   "paper explained"
+  ],
+  "next": "19.3 Attention Is All You Need, part one (2017)"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "The ResNet paper starts with a strange picture. A net with fifty six layers is worse than one with twenty. Not only on the test, also in the training!",
+   "pause": 0.55,
+   "chapter": "A strange plot"
+  },
+  {
+   "id": "s0l2",
+   "text": "So it is not overfitting. The deeper net could just copy the smaller one and do nothing in the other layers. It could. But it does not find it. The paper calls it degradation.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The answer is equation one. y is F of x, plus x. In words: do not learn the whole result H, learn only the difference to the input.",
+   "pause": 0.55,
+   "chapter": "Equation one"
+  },
+  {
+   "id": "s1l2",
+   "text": "The curly brackets with W i mean: the set of all weights in this block, here two layers. If doing nothing is best, then the net only has to push F to zero. That is easy. The plus x costs no weight and nearly no time.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Equation two handles a small problem. If the output has another size than x, the plus does not fit. So a matrix W s brings x to the right size. s for shortcut. You see: again, a shape explains a symbol.",
+   "pause": 0.55,
+   "chapter": "Equation two"
+  },
+  {
+   "id": "s2l2",
+   "text": "With this the authors trained one hundred and fifty two layers, and also more than one thousand. Today this plus stands in every transformer.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "The other paper: batch normalization. Algorithm one has four lines. The mean of the batch, for each feature. The variance. Subtract and divide, with a small epsilon. Then gamma and beta.",
+   "pause": 0.55,
+   "chapter": "Batch norm"
+  },
+  {
+   "id": "s3l2",
+   "text": "Why the last line? So that the network may undo everything: with gamma equal to the root of the variance, and beta equal to the mean. And after the training there is no batch. Then one takes averages collected during the training. Forgetting that is a classical bug.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. F is a matrix of zeros. What does the ResNet block do?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "Nothing: y equals x. And that is just the point.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "Learn the difference, keep the input. And bring each batch to mean zero, spread one.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

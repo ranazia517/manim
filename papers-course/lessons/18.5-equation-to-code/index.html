@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>18.5 Equation to code</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","inside",1],"b":["s0l1","first",1],"c":["s0l2","root",1],"d":["s0l2","v",1],"e":["s0l2","lines",1]},"1":{"a":["s1l1","down",1],"b":["s1l1","transpose",1],"c":["s1l1","comment",1],"d":["s1l2","overflows",1],"e":["s1l2","fits",1]},"2":{"a":["s2l1","dictionary",1],"b":["s2l1","axis",1],"c":["s2l1","max",2],"d":["s2l2","comparison",1],"e":["s2l2","disappears",1]},"3":{"a":["s3l1","test",1],"b":["s3l1","one",1],"c":["s3l2","third",1],"d":["s3l2","equation",1],"e":["s3l2","it",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="130.666" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="129.47" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "18.5", title: "Equation to code", label: "How to read the math in ML papers", thumb: {"tex":"\\textstyle\\sum_j \\p{b}{a_{ij}} \\p{r}{v_j} \\;\\to\\; \\texttt{A @ V}","words":"From paper to Python"}, scenes: [
+{ draw: (s) => { s.f(960, 280, R`\p{s}{\softmax\Big(} \p{d}{\frac{\p{q}{Q K^\top}}{\sqrt{d_k}}} \p{s}{\Big)}\, \p{v}{V}`, 140).in(0.4).hl("q", "2", "r").hl("s", "c+0.2", "b").hl("v", "d-0.6", "e"); [["$1$", "$QK^\\top$", "2"], ["$2$", "$\\div \\sqrt{d_k}$", "c-0.8"], ["$3$", "softmax", "c+0.2"], ["$4$", "$\\cdot V$", "d-0.6"]].forEach(([n, t, r], i) => { const x = 330 + i * 420; s.box(x, 660, 340, 170, ["r", "g", "b", "e"][i], { t, size: 66, o: 0.12 }).in(r); s.t(x, 520, n, 62, { c: "q" }).in(r); if (i) s.arr(x - 245, 660, x - 180, 660, "k", 8).in(r); }); } },
+{ draw: (s) => { s.code(240, 200, [["def attention(Q, K, V):", 0.4], ["    S = Q @ K.T            {q:# (n, n)}", "a"], ["    S = S / np.sqrt(K.shape[1])", "b"], ["    S = S - S.max(1, keepdims=True)", "2"], ["    A = np.exp(S)", "d"], ["    A = A / A.sum(1, keepdims=True)", "d+1.4"], ["    return A @ V           {q:# (n, d)}", "e-1"]], 54); } },
+{ draw: (s) => { [[R`\sum_j x_{ij}`, "x.sum(1)", "b-1.4"], [R`\E[\ell]`, "loss.mean()", "b+0.6"], [R`a \odot b`, "a * b", "c+0.8"], [R`\epsilon \sim \N(0, I)`, "randn(d)", "2"], [R`\norm{x}_2`, "norm(x)", "2+1.6"], [R`\mathbb{1}[y = c]`, "y == c", "d-0.8"]].forEach(([f, c, r], i) => { const x = i < 3 ? 0 : 860, y = 250 + (i % 3) * 210; s.f((i < 3 ? 360 : 1175), y, f, i === 3 ? 72 : 82).in(r); s.arr(530 + x, y, 610 + x, y, "g", 7).in(r); s.t(650 + x, y, c, 54, { cls: "code", a: "l" }).in(r); }); s.t(960, 118, "from math to code", 54, { c: "q" }).in(0.3); } },
+{ draw: (s) => { s.code(280, 200, [["Q, K, V = randn(3, 4), randn(3, 4), randn(3, 4)", 0.4], ["attention(Q, K, V).shape     {e:# (3, 4)}", "a+1.6"], ["A.sum(1)                     {e:# [1. 1. 1.]}", "b-0.8"], ["attention(0 * Q, K, V)       {e:# = V.mean(0)}", "2+1.4"], ["abs(mine - library).max()    {e:# 1e-16}", "c+2"]], 50); s.t(960, 820, "now it is yours", 80, { i: true, c: "r" }).in("e-0.8"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$\\frac{1}{N} \\sum_{i=1}^{N} (y_i - \\hat{y}_i)^2$", 170, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$\\texttt{((y - y\\_hat)**2).mean()}$", 100, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\sum_j \\to$ sum(1), $\\; \\E \\to$ mean()\nwhich index disappears?", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: When the paper is wrong", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>
