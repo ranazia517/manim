@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>5.2 Dot product, four spellings</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","length",1],"b":["s0l1","add",1],"c":["s0l1","eleven",1],"d":["s0l2","out",1]},"1":{"a":["s1l1","ways",1],"b":["s1l1","column",1],"c":["s1l1","inner",1],"d":["s1l1","sigma",1],"e":["s1l2","dot",1]},"2":{"a":["s2l1","mean",1],"b":["s2l1","agree",1],"c":["s2l1","angle",1],"d":["s2l1","negative",1]},"3":{"a":["s3l1","weights",1],"b":["s3l2","key",1],"c":["s3l2","products",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="117.308" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="116.11" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "5.2", title: "Dot product, four spellings", label: "How to read the math in ML papers", thumb: {"tex":"\\p{r}{x^\\top y} = \\p{b}{\\langle x, y\\rangle}","words":"One idea, four spellings"}, scenes: [
+{ draw: (s) => { const M = s.mat(620, 330, [[2], [1], [3]], { cell: [150, 130], size: 90, c: "b" }).in(0.3), N = s.mat(960, 330, [[3], [-1], [2]], { cell: [150, 130], size: 90, c: "r" }).in(0.6); ["b", "b+1.8", "b+4"].forEach((r, k) => { s.t(790, 200 + k * 130, "$\\times$", 70, { c: "q" }).in(r); s.f(1270, 200 + k * 130, ["=\\; 6", "=\\; {-1}", "=\\; 6"][k], 84).in(`${r}+0.4`); }); s.f(960, 720, R`6 - 1 + 6 = \p{r}{11}`, 130).in("c-1").show("r", "c-0.2").hl("r", "c", "e"); s.t(960, 890, "two lists in, one number out", 66, { i: true }).in("2"); } },
+{ draw: (s) => { const L = [[R`x^\top y`, "row on column", "b-0.8", "r"], [R`\langle x, y \rangle`, "inner product", "c-1.6", "b"], [R`x \cdot y`, "dot", "c+0.6", "e"], [R`\sum_{i=1}^{d} x_i\, y_i`, "the long form", "d-0.6", "p"]]; L.forEach(([t, w, r, c], i) => { const x = 520 + (i % 2) * 880, y = 280 + Math.floor(i / 2) * 390; s.f(x, y, t, i === 3 ? 110 : 150, { c }).in(i ? r : 0.4); s.t(x, y + (i === 3 ? 200 : 165), w, 54, { c: "q" }).in(r); }); } },
+{ draw: (s) => { const P = s.plane({ x: [-3, 3], y: [-2.6, 2.6], box: [180, 130, 900, 780], step: [1, 1], grid: true }).in(0.2); const an = s.track(0.25, ["c-1", 1, 1.5708], ["d-0.8", 1, 2.7]); const v = P.vec(0, 0, 2.5, 0, "b", 15).in("a"); const w = P.vec(0, 0, 2, 1, "r", 15).in("a+0.4"); w.fn(() => { w.to = [P.X(0), P.Y(0), P.X(2.4 * Math.cos(an())), P.Y(2.4 * Math.sin(an()))]; }); s.num(1480, 340, () => { const v = 6 * Math.cos(an()); return `$x^\\top y = ${(Math.abs(v) < 0.05 ? 0 : v).toFixed(1)}$`; }, 110).in("b-0.6"); s.t(1480, 560, "they agree", 76, { c: "e" }).in("b").out("c-0.8"); s.t(1480, 560, "nothing in common", 76, { c: "q" }).in("c-0.2").out("d-0.6"); s.t(1480, 560, "they disagree", 76, { c: "r" }).in("d"); s.t(1480, 760, "a score of agreement", 66, { i: true }).in("2+0.4"); } },
+{ draw: (s) => { const f = s.f(960, 260, R`\sigma(\p{w}{w^\top x} + b)`, 140).in(0.3); f.box("w", "a+0.8", "o"); s.f(560, 640, R`q \cdot k`, 140, { c: "r" }).in("b-1"); s.t(560, 800, "one score", 58, { c: "q" }).in("b"); s.f(1300, 570, R`\p{d}{QK^\top}`, 120, { c: "r" }).in("c-1.6"); s.mat(1300, 780, [[4, 1, 0], [1, 5, 2], [0, 2, 3]], { cell: [110, 80], size: 48, heat: "r" }).in("c-0.6"); s.arr(730, 640, 1010, 640, "q", 9).in("c-1"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$x = (1, 2), \\quad y = (4, -2), \\quad x^\\top y = \\;?$", 88, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$4 - 4 = 0$: a right angle", 92, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$x^\\top y = \\langle x, y\\rangle = x \\cdot y = \\sum_i x_i y_i$\nhow much they agree", 74, { w: 1500 }).in(0.1); s.t(960, 850, "Next: The double bars", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

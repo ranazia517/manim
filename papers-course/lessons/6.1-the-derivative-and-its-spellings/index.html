@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>6.1 The derivative and its spellings</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","move",2],"b":["s0l1","derivative",1],"c":["s0l2","smaller",1],"d":["s0l2","curve",2]},"1":{"a":["s1l1","write",1],"b":["s1l1","prime",1],"c":["s1l1","one",1],"d":["s1l2","books",1],"e":["s1l2","speed",1]},"2":{"a":["s2l1","message",1],"b":["s2l1","falls",1],"c":["s2l1","top",1],"d":["s2l2","right",1]},"3":{"a":["s3l1","rules",1],"b":["s3l1","one",1],"c":["s3l1","itself",1],"d":["s3l1","x",3]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="130.034" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="128.83" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "6.1", title: "The derivative and its spellings", label: "How to read the math in ML papers", thumb: {"tex":"\\p{r}{f'(x)} = \\p{b}{\\frac{df}{dx}}","words":"It is a slope"}, scenes: [
+{ draw: (s) => { const P = s.plane({ x: [-0.4, 3.2], y: [-0.6, 7], box: [160, 190, 880, 720], step: [1, 1], names: ["$x$", "$f(x)$"] }).in(0.2); P.fn((x) => x * x, "b", { a: -0.4, b: 2.62 }).in(0.4); const h = s.track(1.5, ["c-0.2", 2.4, 0.02]); const l = P.live((x) => 1 + (2 + h()) * (x - 1), "r", { w: 7 }).in("b-1"); P.dot(1, 1, 18, "r").in("a-0.6"); P.run(() => [1 + h(), (1 + h()) ** 2], 16, "g").in("a"); s.num(1480, 330, () => `step $= ${h().toFixed(2)}$`, 84, { c: "g" }).in("a+0.4"); s.num(1480, 520, () => `slope $= ${(2 + h()).toFixed(2)}$`, 100, { c: "r" }).in("b"); s.f(1480, 780, R`f(x) = x^2, \;\; f'(1) = 2`, 84).in("d"); } },
+{ draw: (s) => { [[R`f'(x)`, "a dash", "b-0.6", "r"], [R`\frac{df}{dx}`, "tiny over tiny", "b+1", "b"], [R`Df(x)`, "in some books", "d-1.4", "g"], [R`\dot{x} = \frac{dx}{dt}`, "only for time: speed", "e-2.4", "e"]].forEach(([t, w, r, c], i) => { const x = 520 + (i % 2) * 880, y = 280 + Math.floor(i / 2) * 390; s.f(x, y, t, 130, { c }).in(i ? r : 0.4); s.t(x, y + 200, w, 56, { c: "q" }).in(r); }); } },
+{ draw: (s) => { const P = s.plane({ x: [-3, 3], y: [0, 5], box: [260, 160, 1000, 720], names: ["$\\theta$", "loss"], grid: false }).in(0.2), g = (x) => 0.5 * x * x + 0.6; P.fn(g, "b").in(0.4); const sl = (x, c, r) => { P.seg(x - 0.7, g(x) - 0.7 * x, x + 0.7, g(x) + 0.7 * x, c, 9).in(r); P.dot(x, g(x), 16, c).in(r); }; sl(2, "r", "a+1"); sl(-2, "e", "b-0.8"); sl(0, "g", "c-2.4"); s.t(1570, 320, "slope $> 0$: step left", 64, { c: "r" }).in("2+1"); s.t(1570, 460, "slope $< 0$: step right", 64, { c: "e" }).in("d-1.4"); s.t(1570, 600, "slope $= 0$: flat", 64, { c: "g" }).in("c-1.6"); s.arr(P.X(1.8), P.Y(1.4), P.X(0.8), P.Y(1.4), "r", 10).in("2+1.4"); s.arr(P.X(-1.8), P.Y(1.4), P.X(-0.8), P.Y(1.4), "e", 10).in("d-1"); } },
+{ draw: (s) => { s.table(960, 480, [["$f(x)$", "$f'(x)$"], ["$x^n$", "{r:$n\\,x^{n-1}$}"], ["$e^x$", "{r:$e^x$}"], ["$\\ln x$", "{r:$1/x$}"]], { cw: [520, 520], rh: 160, size: 100, in: [0.3, "b-1.6", "c-0.4", "d-0.8"] }); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$L'(\\theta) = -3$", 120, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "right: more $\\theta$, less loss", 80, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$f' = \\dfrac{df}{dx}$: a slope", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: The curly d", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

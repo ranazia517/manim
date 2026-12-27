@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>6.14 Stop the gradient</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","brackets",1],"b":["s0l1","nothing",1],"c":["s0l1","wall",1],"d":["s0l2","number",1],"e":["s0l2","gradient",1]},"1":{"a":["s1l1","that",1],"b":["s1l1","teacher",1],"c":["s1l1","student",3],"d":["s1l2","squared",1],"e":["s1l2","distillation",1]},"2":{"a":["s2l1","example",1],"b":["s2l1","codebook",1],"c":["s2l1","same",1],"d":["s2l2","moves",1],"e":["s2l2","strength",1]},"3":{"a":["s3l1","way",1],"b":["s3l1","staircase",1],"c":["s3l1","it",2],"d":["s3l2","not",1],"e":["s3l2","z",5]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="134.67" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="133.47" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "6.14", title: "Stop the gradient", label: "How to read the math in ML papers", thumb: {"tex":"\\p{r}{\\operatorname{sg}}[\\,z\\,]","words":"No slope through here"}, scenes: [
+{ draw: (s) => { s.f(960, 200, R`\p{s}{\operatorname{sg}}[z] = z`, 140).in(0.3).hl("s", "a-0.4", "r"); s.box(960, 510, 260, 170, "o", { t: "sg", size: 80, tc: "k", o: 0.3 }).in("b-1"); s.arr(330, 470, 810, 470, "b", 13).in("b-0.4"); s.arr(1110, 470, 1590, 470, "b", 13).in("b"); s.t(560, 410, "value", 56, { c: "b" }).in("b-0.2"); s.arr(1590, 560, 1110, 560, "r", 13).in("c-0.6"); s.t(1350, 625, "slope", 56, { c: "r" }).in("c-0.4"); s.ln([[640, 520], [720, 600]], "r", 12).in("c"); s.ln([[720, 520], [640, 600]], "r", 12).in("c"); s.code(740, 830, [["z.detach()", "e-1.6"]], 64); } },
+{ draw: (s) => { s.f(960, 230, R`\big\|\, \p{s}{f_\theta(x)} - \p{g}{\operatorname{sg}}[\p{t}{f_{\bar\theta}(x)}]\,\big\|^2`, 118).in("d-3").hl("s", "d-2.6", "b").hl("t", "d-1.4", "e").hl("g", "d-1.8", "r"); s.ln([[420, 600], [1340, 600]], "l", 6, { dash: "14 14" }).in("b+0.6", "fade"); s.dot(1400, 600, 60, "e").in("b"); s.t(1400, 720, "teacher: stands still", 60, { c: "e" }).in("b+0.2"); const d = s.dot(420, 600, 60, "b").in("b-0.8"); d.mv("b+1.6", 1040, 600, 1.6); s.t(560, 720, "student: moves", 60, { c: "b" }).in("b-0.6"); s.t(960, 890, "one is pulled, the other is not", 66, { i: true }).in("d+0.8"); } },
+{ draw: (s) => { s.f(960, 260, R`\p{a}{\|\operatorname{sg}[z] - e\|_2^2} \;+\; \p{b}{\beta}\,\p{c}{\|z - \operatorname{sg}[e]\|_2^2}`, 112).in("c-1.6").hl("a", "2", "b", "d+0.4").hl("c", "d+0.8", "e").hl("b", "e-0.4", "r"); [[480, "b", "2+0.6", "only $e$ moves", 1], [1420, "e", "d+1", "only $z$ moves", 0]].forEach(([x, c, r, t, k]) => { s.dot(x - 180, 620, 26, "e").in("b-1"); s.dot(x + 180, 620, 26, "b").in("b-0.6"); s.t(x - 180, 540, "$z$", 66, { c: "e" }).in("b-1"); s.t(x + 180, 540, "$e$", 66, { c: "b" }).in("b-0.6"); k ? s.arr(x + 145, 620, x - 60, 620, c, 13).in(r) : s.arr(x - 145, 620, x + 60, 620, c, 13).in(r); s.t(x, 790, t, 66, { c }).in(r); }); } },
+{ draw: (s) => { const P = s.plane({ x: [-0.4, 4.4], y: [-0.4, 4.4], box: [140, 150, 660, 700], step: [1, 1], names: ["$z$", ""] }).in(0.2); for (let k = 0; k <= 4; k++) P.seg(Math.max(-0.4, k - 0.5), k, Math.min(4.4, k + 0.5), k, "r", 10).in("b-0.6"); P.seg(-0.4, -0.4, 4.4, 4.4, "b", 7, { dash: "18 14" }).in("d-1", "fade"); s.t(1360, 260, "forwards: round", 66, { c: "r" }).in("2+0.8"); s.t(1360, 380, "backwards: a straight line", 66, { c: "b" }).in("d-1"); s.f(1360, 640, R`\p{z}{z} + \operatorname{sg}\big[\operatorname{round}(z) - z\big]`, 88).in("d+2.6").hl("z", "e-0.6", "b"); s.t(1360, 790, "value: round$(z)$, slope: $1$", 60, { i: true }).in("e-1.4"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$\\big(\\operatorname{sg}[a] - b\\big)^2$", 130, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "only $b$", 100, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "sg: the value goes through,\nthe slope does not.", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: P, p, Pr", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>
