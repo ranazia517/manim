@@ -1,0 +1,88 @@
+{
+ "title": "14.3 The reparameterisation trick",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "The Reparameterisation Trick: z = μ + σ ⊙ ε | ML Paper Math 14.3",
+  "about": "You can't take a derivative of a dice roll. The reparameterisation trick writes a random sample as a fixed formula plus outside noise, so gradients can reach μ and σ.",
+  "learn": [
+   "Why sampling blocks the gradient",
+   "z = μ + σ ⊙ ε, ε ~ N(0, I)",
+   "The KL of two bells in closed form"
+  ],
+  "references": [
+   "Kingma and Welling, Auto-Encoding Variational Bayes: https://arxiv.org/abs/1312.6114"
+  ],
+  "tags": [
+   "reparameterization trick",
+   "variational autoencoder",
+   "gradient estimation"
+  ],
+  "next": "14.4 GANs"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "The encoder gives a mean and a width. Then you draw z from that bell. Then the decoder. And now you want the gradient, back through everything.",
+   "pause": 0.55,
+   "chapter": "Dice in the way"
+  },
+  {
+   "id": "s0l2",
+   "text": "But stop: how does a dice roll change, if you move mu a little? There is no answer. The path is blocked.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The trick: roll the dice outside. Draw epsilon from the standard bell. It depends on nothing. Then z is mu plus sigma times epsilon.",
+   "pause": 0.55,
+   "chapter": "The trick"
+  },
+  {
+   "id": "s1l2",
+   "text": "It has exactly the same distribution. But now z is just a plus and a times. The slope for mu is one, the slope for sigma is epsilon. The path is open.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Here are the epsilons: fixed points. Now change mu: all slide along. Change sigma: they spread out. Every point moves smoothly.",
+   "pause": 0.55,
+   "chapter": "See it"
+  },
+  {
+   "id": "s2l2",
+   "text": "That is the idea: the randomness is frozen, and the shape is what we learn.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "And the other term of the ELBO? For two bells, the KL has a closed formula. One half, sum over all places of: mu squared, plus sigma squared, minus one, minus log sigma squared.",
+   "pause": 0.55,
+   "chapter": "The KL you can compute"
+  },
+  {
+   "id": "s3l2",
+   "text": "Check it: mu zero and sigma one gives zero plus one minus one minus zero. Zero! That is right: then q is the prior. This line stands in many papers, and in every V A E code.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. Mu is three, sigma is two, epsilon is minus one. What is z?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "Three minus two: one.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "Draw the noise outside. Then gradients reach mu and sigma.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

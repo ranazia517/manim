@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>13.18 Looped transformers</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","weights",1],"b":["s0l1","three",1],"c":["s0l1","again",2],"d":["s0l2","x",1],"e":["s0l2","forgotten",1]},"1":{"a":["s1l1","forever",1],"b":["s1l1","more",1],"c":["s1l1","point",1],"d":["s1l2","diagonal",1],"e":["s1l2","it",1]},"2":{"a":["s2l1","interesting",1],"b":["s2l1","rounds",1],"c":["s2l1","rounds",2],"d":["s2l2","words",1],"e":["s2l2","not",2]},"3":{"a":["s3l1","loop",1],"b":["s3l1","them",1],"c":["s3l1","memory",1],"d":["s3l2","way",1],"e":["s3l2","it",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="139.516" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="-0.20" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "13.18", title: "Looped transformers", label: "How to read the math in ML papers", thumb: {"tex":"\\p{r}{z^\\star} = f(\\p{r}{z^\\star}, x)","words":"Think again, same layer"}, scenes: [
+{ draw: (s) => { [0, 1, 2].forEach((i) => { s.box(330 + i * 220, 300, 180, 130, ["b", "e", "g"][i], { t: `$\\theta_${i + 1}$`, size: 66, o: 0.16 }).in(`b+${(-1.6 + i * 0.6).toFixed(1)}`); if (i) s.arr(220 + i * 220, 300, 238 + i * 220 - 2, 300, "k", 7).in("b"); }); s.t(550, 440, "a normal stack", 58, { c: "q" }).in("b"); s.box(1420, 330, 240, 150, "r", { t: "$\\theta$", size: 84, o: 0.18 }).in("c-0.8"); s.bend(1560, 380, 1280, 380, -190, "r", 11).in("c-0.4"); s.t(1420, 560, "a loop", 58, { c: "r" }).in("c"); s.f(960, 760, R`\p{z}{z_{r+1}} = f_\theta(\p{z}{z_r},\; \p{x}{x}), \quad r = 0, \ldots, R - 1`, 108).in("2").hl("z", "2+1", "r").hl("x", "d+0.4", "b"); s.t(960, 120, "stack or loop?", 56, { c: "q" }).in(0.3); } },
+{ draw: (s) => { const P = s.plane({ x: [0, 4], y: [0, 4], box: [220, 170, 720, 700], grid: false, names: ["$z$", "$f(z)$"] }).in(0.2); const f = (z) => 1.1 + 0.55 * z + 0.12 * Math.sin(2 * z); P.seg(0, 0, 4, 4, "l", 6).in(0.4); P.fn(f, "b", { w: 9, b: 4 }).in(0.5); let z = 0.3; const pts = [[P.X(z), P.Y(0)]]; for (let i = 0; i < 9; i++) { const y = f(z); pts.push([P.X(z), P.Y(y)], [P.X(y), P.Y(y)]); z = y; } s.ln(pts, "r", 7).in("a+0.4", "draw", 5); P.dot(z, z, 22, "e").in("c-0.4"); s.f(1430, 360, R`z^\star = f(z^\star, x)`, 124).in("c-1").hl; s.t(1430, 560, "put it in, get it back", 64, { i: true, c: "e" }).in("c+0.6"); } },
+{ draw: (s) => { const mk = (y, n, c, r, t) => { s.t(300, y, t, 66).in(r); for (let i = 0; i < n; i++) s.box(520 + i * (n > 10 ? 30 : 60), y, n > 10 ? 24 : 48, 90, c, { o: 0.4 }).in(r === "0.4" ? 0.4 : `${r}+${(i * 0.04).toFixed(2)}`); }; mk(260, 4, "b", "b-0.4", "easy"); mk(420, 40, "r", "c-0.6", "hard"); s.table(960, 710, [["", "$R = 4$", "$R = 40$"], ["parameters", "the same", "the same"], ["compute", "$1\\times$", "$10\\times$"]], { cw: [420, 380, 380], rh: 115, size: 68, head: true }).in("2+0.6"); s.t(960, 120, "how many rounds?", 56, { c: "q" }).in(0.3); } },
+{ draw: (s) => { for (let i = 0; i < 7; i++) { const x = 270 + i * 230; s.box(x, 280, 160, 130, "r", { t: "$\\theta$", size: 66, o: 0.16 }).in(`a+${(-0.4 + i * 0.12).toFixed(2)}`); if (i) s.arr(x - 148, 260, x - 84, 260, "k", 7).in(`a+${(-0.4 + i * 0.12).toFixed(2)}`); if (i) s.arr(x - 84, 305, x - 148, 305, "b", 7).in(`b+${(-0.8 + (6 - i) * 0.12).toFixed(2)}`); } s.t(960, 430, "forward, and {b:back through every copy}", 60).in("b-0.4"); s.f(960, 700, R`\frac{\partial L}{\partial \theta} = \frac{\partial L}{\partial z^\star}\, \p{i}{(I - J)^{-1}}\, \frac{\partial f}{\partial \theta}`, 116).in("d-3").hl("i", "e-1.8", "r"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$z = \\tfrac{z}{2} + 1$", 140, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$z^\\star = 2$", 160, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "same $\\theta$, $R$ rounds\n$z^\\star = f(z^\\star)$: nothing changes", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Scaling laws", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

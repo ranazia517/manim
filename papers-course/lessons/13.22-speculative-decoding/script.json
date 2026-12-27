@@ -1,0 +1,88 @@
+{
+ "title": "13.22 Speculative decoding",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Speculative Decoding: Accept with min(1, p/q) | ML Paper Math 13.22",
+  "about": "A small model guesses several words, the large one checks them in a single pass, and the result is exactly as if the large model had written alone. This lesson explains the acceptance rule and the correction.",
+  "learn": [
+   "Draft model q, target model p",
+   "The rule min(1, p/q)",
+   "The leftover distribution"
+  ],
+  "references": [
+   "Leviathan et al., Fast Inference from Transformers via Speculative Decoding: https://arxiv.org/abs/2211.17192"
+  ],
+  "tags": [
+   "speculative decoding",
+   "rejection sampling",
+   "LLM inference"
+  ],
+  "next": "13.23 Test-time training and memory"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "A large model writes slowly: one pass for each word. But checking many words costs only one pass, too. So let a small, fast model guess a few words.",
+   "pause": 0.55,
+   "chapter": "Guess and check"
+  },
+  {
+   "id": "s0l2",
+   "text": "The large one checks all at once. Right, right, right, wrong. Keep the good ones, fix the wrong one, go on. Four words for one big pass.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "When is a guess right? The small model picked x with chance q of x. The large one would give it p of x. Is p larger or equal? Accept it, always.",
+   "pause": 0.55,
+   "chapter": "The rule"
+  },
+  {
+   "id": "s1l2",
+   "text": "Is p smaller? Then the small model says this word too often. Accept only with chance p over q. Both cases in one line: the minimum of one, and p over q.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "And if it is rejected? Then draw a new word. But not from p! From what is missing: the places where p is larger than q. Max of zero, and p minus q. Then make it sum to one again.",
+   "pause": 0.55,
+   "chapter": "The leftover"
+  },
+  {
+   "id": "s2l2",
+   "text": "The two halves fit together exactly. What the small model gives too little, the correction gives back. So the final text has exactly the distribution of the large model.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "How fast does it get? That depends on how often guesses are accepted. The average chance is the sum of the minimum of p and q: the green part. The overlap of the two models.",
+   "pause": 0.55,
+   "chapter": "How much faster"
+  },
+  {
+   "id": "s3l2",
+   "text": "If they are similar, you gain a lot. If not, nothing. The quality never changes, only the speed. Today many models guess for themselves, with small extra heads. The rule stays the same.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. The small model gives a word chance zero point eight, the large one zero point four. How often is it accepted?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "Half of the time.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "A small model guesses, a large one checks. The text is exactly the large model's.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

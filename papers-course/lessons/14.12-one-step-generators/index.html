@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>14.12 One-step generators</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","steps",1],"b":["s0l1","bent",1],"c":["s0l1","curve",1],"d":["s0l2","go",1],"e":["s0l2","road",2]},"1":{"a":["s1l1","models",1],"b":["s1l1","ends",1],"c":["s1l1","answer",1],"d":["s1l2","copy",1],"e":["s1l2","teacher",1]},"2":{"a":["s2l1","flows",1],"b":["s2l1","car",1],"c":["s2l1","time",3],"d":["s2l2","u",1],"e":["s2l2","noise",2]},"3":{"a":["s3l1","integral",1],"b":["s3l1","t",2],"c":["s3l1","remains",1],"d":["s3l2","target",1],"e":["s3l2","v",3]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="146.182" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="144.98" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "14.12", title: "One-step generators", label: "How to read the math in ML papers", thumb: {"tex":"u = \\frac{1}{t - r}\\int_r^t \\p{b}{v}\\, d\\tau","words":"Fifty steps in one"}, scenes: [
+{ draw: (s) => { const f = (t) => [260 + 1400 * t, 720 - 420 * t ** 2.4]; const pts = [...Array(60)].map((_, i) => f(i / 59)); s.ln(pts, "b", 11).in(0.3, "draw", 1.4); s.dot(...f(0), 34, "r").in(0.3); s.dot(...f(1), 34, "e").in(1.4); s.t(260, 820, "noise", 60, { c: "r" }).in(0.3); s.t(1660, 210, "picture", 60, { c: "e" }).in(1.4); s.arr(260, 720, 1560, 712, "q", 8).in("c-0.8"); s.t(1660, 760, "missed", 60, { c: "q" }).in("c"); s.arr(270, 700, 1625, 312, "g", 12).in("e-0.8"); s.t(850, 460, "average", 62, { c: "g" }).in("e-0.4"); } },
+{ draw: (s) => { s.f(960, 210, R`\p{f}{f_\theta}(x_t, t) = \p{f}{f_\theta}(x_{s}, s)`, 116).in("c-1.2").hl("f", "c", "r"); const g = (t) => [260 + 1240 * t, 600 - 190 * t ** 2.2]; s.ln([...Array(50)].map((_, i) => g(i / 49)), "b", 9).in(0.4); [0.15, 0.45, 0.75].forEach((t, i) => { const p = g(t); s.dot(p[0], p[1], 22, "r").in("b-1.4"); s.bend(p[0], p[1] + 24, 1500, 440, 110 - i * 34, "g", 6).in(`b+${(-0.8 + i * 0.3).toFixed(1)}`); }); s.dot(1500, 410, 30, "e").in(0.5); s.f(960, 830, R`d\big( f_\theta(x_{n+1}, t_{n+1}),\; \p{m}{f_{\theta^-}}(x_n, t_n) \big)`, 92).in("2+3.4").hl("m", "d-0.8", "b"); } },
+{ draw: (s) => { s.f(960, 260, R`\p{u}{u(z_t, r, t)} = \frac{1}{\p{t}{t - r}} \p{i}{\int_r^t v(z_\tau, \tau)\, d\tau}`, 88).in("b+0.4").hl("u", "b+1", "g").hl("i", "c-1.4", "b").hl("t", "c", "r"); s.f(960, 530, R`z_r = z_t - (t - r)\, \p{u}{u(z_t, r, t)}`, 100).in("2+0.6").hl("u", "d-0.4", "g"); s.f(960, 760, R`z_0 = \p{e}{\varepsilon} - u(\varepsilon, 0, 1)`, 116).in("d+1").hl("e", "e-0.4", "r"); s.t(960, 110, "needle or average?", 54, { c: "q" }).in(0.3); } },
+{ draw: (s) => { s.f(960, 245, R`\frac{d}{dt} \big[ (t - r)\, u \big] = \frac{d}{dt} \int_r^t v \, d\tau`, 78).in("b-1.4"); s.f(960, 480, R`u + (t - r)\, \frac{du}{dt} = \p{v}{v}`, 92).in("c-1.6").hl("v", "c", "b"); s.f(960, 685, R`\p{u}{u} = \p{v}{v} - (t - r)\, \p{d}{\frac{du}{dt}}`, 100).in("2").hl("u", "2+0.6", "g").hl("v", "2+1.2", "b").hl("d", "d+1", "r"); s.t(960, 860, "$\\dfrac{du}{dt} = v\\, \\partial_z u + \\partial_t u$", 56, { c: "r" }).in("d+3"); s.t(960, 110, "get rid of the integral", 54, { c: "q" }).in(0.3); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$v = \\;?\\quad u = \\;?$", 150, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$v = 80, \\quad u = 60$", 150, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$f(x_t, t) = f(x_s, s)$: same end\n$u$: average, $v$: this moment", 88, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Diffusion for text", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

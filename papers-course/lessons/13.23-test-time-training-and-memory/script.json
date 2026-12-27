@@ -1,0 +1,89 @@
+{
+ "title": "13.23 Test-time training and memory",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Test-Time Training: Wₜ = Wₜ₋₁ − η∇ℓ(Wₜ₋₁; xₜ) | ML Paper Math 13.23",
+  "about": "What if the memory of a model is itself a small model that learns while it reads? This lesson reads the update rule of test-time training layers and the surprise and forgetting terms of Titans.",
+  "learn": [
+   "A hidden state made of weights",
+   "Inner loop and outer loop",
+   "Surprise, momentum and forgetting"
+  ],
+  "references": [
+   "Sun et al., Learning to (Learn at Test Time): https://arxiv.org/abs/2407.04620",
+   "Behrouz et al., Titans: Learning to Memorize at Test Time: https://arxiv.org/abs/2501.00663"
+  ],
+  "tags": [
+   "test-time training",
+   "Titans",
+   "neural memory"
+  ],
+  "next": "14.1 Autoencoders and codes"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "A recurrent network carries a state: h t. A few numbers. What if the state is a whole small network, with weights W t? Then to remember means: to learn.",
+   "pause": 0.55,
+   "chapter": "The state learns"
+  },
+  {
+   "id": "s0l2",
+   "text": "For each new word: one step of gradient descent. You know this line from training. But now it runs while the model is reading.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "A loss needs a right answer. Where from? Make it from the word itself. Theta K x is the question, theta V x the answer. W should turn one into the other.",
+   "pause": 0.55,
+   "chapter": "What does it learn"
+  },
+  {
+   "id": "s1l2",
+   "text": "Afterwards you ask with a third view, theta Q. Keys, values, queries: the same three as in attention. In fact, if W is a simple table, this gives linear attention again.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "So there are two kinds of learning. The inner loop: W changes with every word, and starts fresh with each text. The outer loop: the thetas, trained once, slowly, as always.",
+   "pause": 0.55,
+   "chapter": "Two loops"
+  },
+  {
+   "id": "s2l2",
+   "text": "The outer loop learns how to make a good inner loop. Learning to learn. So keep them apart when you read: which gradient is it, with respect to what, and when?",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "The Titans paper calls the gradient surprise. An expected word: small gradient, hardly stored. A surprising one: large gradient, stored well. Like for us.",
+   "pause": 0.55,
+   "chapter": "Surprise"
+  },
+  {
+   "id": "s3l2",
+   "text": "Then two terms you know. S carries the surprise on for a while: that is momentum, with eta. And one minus alpha lets the memory fade: weight decay, as forgetting. The whole training toolbox has become a memory. Beautiful, isn't it?",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. The memory already predicts the value perfectly. What is the update?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "Zero. No surprise, nothing new to store.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "The memory is a small model. Reading means taking gradient steps.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "title": "13.13 Linear attention",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Linear Attention: Move the Brackets, φ(Q)(φ(K)ᵀV) | ML Paper Math 13.13",
+  "about": "Attention costs n² because of one bracket. If softmax is replaced by a feature map, the bracket can move, and attention becomes a running sum with a fixed-size memory.",
+  "learn": [
+   "Brackets decide the cost",
+   "The feature map φ",
+   "Attention as a recurrent network"
+  ],
+  "references": [
+   "Katharopoulos et al., Transformers are RNNs: https://arxiv.org/abs/2006.16236"
+  ],
+  "tags": [
+   "linear attention",
+   "associativity",
+   "efficient transformers"
+  ],
+  "next": "13.14 State space models"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Three tables multiplied. The result does not depend on the brackets. But the cost does! Q times K transposed first: a table of n times n. Huge.",
+   "pause": 0.55,
+   "chapter": "Brackets"
+  },
+  {
+   "id": "s0l2",
+   "text": "K transposed times V first: a table of d times d. Small. Same answer, and the n squared is gone.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "But there is softmax. It sits around Q K transposed, and holds the bracket shut. So replace it. Write the weight as an inner product of two feature vectors: phi of q, phi of k.",
+   "pause": 0.55,
+   "chapter": "Softmax is in the way"
+  },
+  {
+   "id": "s1l2",
+   "text": "Phi must give positive numbers, so that they can be shares. The paper uses e l u plus one. Then the bracket opens. The price: it is not exactly the same attention any more.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now look at one word at a time. The table in the bracket is a sum over all words so far. So keep it, and for each new word add one small piece: k v transposed.",
+   "pause": 0.55,
+   "chapter": "A running sum"
+  },
+  {
+   "id": "s2l2",
+   "text": "That is a state, S t. It has a fixed size, for any length of the text. So linear attention is a recurrent network in disguise. The title of the paper says just that.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Why does not everybody use it? A state of fixed size cannot remember everything. If you only add, old and new things blur together.",
+   "pause": 0.55,
+   "chapter": "The weak point"
+  },
+  {
+   "id": "s3l2",
+   "text": "So the newer papers change this one line. They let the state forget, or replace old entries. That leads to gates, state space models and delta rules. You will read them next. All start from this line.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. Ten thousand tokens become twenty thousand. How does the cost of linear attention change?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "It doubles. With normal attention it would be four times as much.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "Move the brackets, and n squared becomes n. The state has a fixed size.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

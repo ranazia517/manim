@@ -1,0 +1,88 @@
+{
+ "title": "13.20 LoRA",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "LoRA: W + (α/r) B A | ML Paper Math 13.20",
+  "about": "LoRA adapts a huge model by training two thin matrices next to a frozen one. This lesson reads the shapes of A and B, counts the parameters, and explains the start at zero and the factor α/r.",
+  "learn": [
+   "Frozen W, trained B and A",
+   "Rank r and the savings",
+   "Why B starts at zero"
+  ],
+  "references": [
+   "Hu and others, LoRA: https://arxiv.org/abs/2106.09685"
+  ],
+  "tags": [
+   "LoRA",
+   "low-rank adaptation",
+   "fine-tuning"
+  ],
+  "next": "13.21 Quantisation"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "You want to teach a big model something new. Its table W has millions of numbers. Leave them frozen. Learn only the change, delta W.",
+   "pause": 0.55,
+   "chapter": "Two thin tables"
+  },
+  {
+   "id": "s0l2",
+   "text": "And write the change as two thin tables: B times A. B is tall and narrow, A is low and wide. Between them, only r numbers. r is the rank, often eight or sixteen.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Count. W: four thousand times four thousand, sixteen million. B and A with r equal eight: two times eight times four thousand. Sixty four thousand. That is two hundred and fifty times less.",
+   "pause": 0.55,
+   "chapter": "Count it"
+  },
+  {
+   "id": "s1l2",
+   "text": "Why is that enough? The bet of the paper: the change needed for a new task is simple. It lives in a few directions, even if W itself does not.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "At the start, A is random and B is zero. So B times A is zero, and the model behaves exactly as before. Training moves away from there, gently.",
+   "pause": 0.55,
+   "chapter": "The start and the scale"
+  },
+  {
+   "id": "s2l2",
+   "text": "Then the factor alpha over r. It keeps the size of the change similar when you try another rank. In practice it works like a learning rate. So a paper must tell you three things: r, alpha, and which tables get a LoRA.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "After training, just add it: W plus the change. One table again. No extra cost at run time. And you can keep many small LoRAs for one big model, and swap them.",
+   "pause": 0.55,
+   "chapter": "Merge"
+  },
+  {
+   "id": "s3l2",
+   "text": "You will meet relatives: QLoRA puts a LoRA on a compressed model. Others change the scale, or the start. The core is always the same three letters: B, A, r.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. B has shape d times r, A has shape r times d. What shape has B A?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "d times d, just like W. The r in the middle disappears.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "Freeze W, and learn two thin tables beside it.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

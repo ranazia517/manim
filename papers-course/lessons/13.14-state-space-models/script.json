@@ -1,0 +1,90 @@
+{
+ "title": "13.14 State space models",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "State Space Models and Mamba: hₜ = A hₜ₋₁ + B xₜ | ML Paper Math 13.14",
+  "about": "State space models come from control theory: a hidden state that evolves in time. This lesson reads the continuous equations, how a step size Δ makes them discrete, and what Mamba adds.",
+  "learn": [
+   "State, input, output: A, B, C",
+   "Ā = exp(ΔA): from smooth to steps",
+   "Selective: Δ, B, C depend on x"
+  ],
+  "references": [
+   "Gu and Dao, Mamba: https://arxiv.org/abs/2312.00752",
+   "Gu et al., Efficiently Modeling Long Sequences with Structured State Spaces: https://arxiv.org/abs/2111.00396",
+   "Dao and Gu, Transformers are SSMs: https://arxiv.org/abs/2405.21060"
+  ],
+  "tags": [
+   "state space model",
+   "Mamba",
+   "selective SSM"
+  ],
+  "next": "13.15 Gated and hybrid recurrence"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Two short lines. The hidden state h changes in time: A says how it moves by itself, B how the input pushes it. And C reads the output from it.",
+   "pause": 0.55,
+   "chapter": "Two lines"
+  },
+  {
+   "id": "s0l2",
+   "text": "That comes from engineering: rockets, springs, motors. The dash on the h means: how fast it changes.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Text comes in steps, not smoothly. So we jump by a small time delta. The bar over A and B means: the version for steps. A bar equals e to the delta A.",
+   "pause": 0.55,
+   "chapter": "Into steps"
+  },
+  {
+   "id": "s1l2",
+   "text": "Now it looks like a recurrent network. But there is no tanh, nothing bends. It is linear. And that makes it possible to compute all steps in parallel, not one after the other.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "The table A is the memory. Its bar version is multiplied again and again: A bar to the power of k. If its numbers are just below one, things fade slowly.",
+   "pause": 0.55,
+   "chapter": "What A does"
+  },
+  {
+   "id": "s2l2",
+   "text": "Zero point nine nine to the power of one hundred: still zero point three seven. Zero point five to the power of ten: gone. So A holds many clocks, fast and slow. A good start for A was the key to the first success.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "So far, every word is treated the same. Mamba changes that: delta, B and C are computed from the word. That is the word selective in the title.",
+   "pause": 0.55,
+   "chapter": "Selective"
+  },
+  {
+   "id": "s3l2",
+   "text": "A large delta: take this in, forget the old. Delta near zero: ignore this word, keep the memory. That is a gate! The cost stays a straight line in the length. And no cache that grows.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. Delta is zero. What is A bar?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "The identity. The memory stays exactly as it is.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "A moves the memory, B lets things in, C reads out. Mamba lets each word choose the step.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}
