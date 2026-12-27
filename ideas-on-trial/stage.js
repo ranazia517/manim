@@ -63,6 +63,46 @@ const countdown = (ref, seconds, x, y, r = 84) => {
   text(Math.ceil(left), x, y + 32, 92);
 };
 
+// A speech bubble as wide as its words; `tail` points down on the left (-1) or right (1).
+const bubble = (lines, x, y, size, tail = -1) => about(x, y, 1, () => {
+  g.font = `800 ${size}px "Inter Display", Inter`;
+  const w = Math.max(...lines.map((l) => g.measureText(l).width)) + 110, h = lines.length * size * 1.18 + 66, k = tail * w * 0.22;
+  box(-w / 2, -h / 2, w, h, 44, C.paper, 9);
+  g.beginPath(); g.moveTo(k - 55, h / 2 - 5); g.lineTo(k + tail * 60, h / 2 + 88); g.lineTo(k + 55, h / 2 - 5); g.fillStyle = C.paper; g.fill();
+  g.beginPath(); g.moveTo(k - 55, h / 2); g.lineTo(k + tail * 60, h / 2 + 88); g.lineTo(k + 55, h / 2); g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = C.ink; g.stroke();
+  lines.forEach((l, i) => text(l, 0, -h / 2 + 33 + (i + 0.86) * size * 1.18, size));
+}, 0.012 * Math.sin(now * 2));
+
+// A coloured label that pops in.
+const tag = (ref, s, x, y, size, color, turn = 0) => about(x, y, pop(ref), () => {
+  g.font = `800 ${size}px "Inter Display", Inter`;
+  const w = g.measureText(s).width + size * 0.9;
+  box(-w / 2, -size * 0.8, w, size * 1.6, size * 0.45, color, 8); text(s, 0, size * 0.36, size, C.paper);
+}, turn);
+const right = (x, y, s, color = "#138A5B") => { g.beginPath(); g.moveTo(x - s, y); g.lineTo(x - s * 0.3, y + s * 0.7); g.lineTo(x + s, y - s * 0.7); g.lineWidth = s * 0.5; g.lineCap = g.lineJoin = "round"; g.strokeStyle = color; g.stroke(); };
+const wrong = (x, y, s, color = C.a) => { g.beginPath(); for (const k of [-1, 1]) { g.moveTo(x - s * 0.8, y - k * s * 0.8); g.lineTo(x + s * 0.8, y + k * s * 0.8); } g.lineWidth = s * 0.5; g.lineCap = "round"; g.strokeStyle = color; g.stroke(); };
+const source = (s, y = 1245) => text(s, 505, y, 34, C.ink, "center", 700);
+
+// The last two parts of an episode: the verdict with its reasons, and the question from memory.
+const verdict = (word, cards) => {
+  about(505, 460, pop("verdict", 0.3), () => {
+    g.font = '800 104px "Inter Display", Inter'; const w = g.measureText(word).width + 110;
+    box(-w / 2, -92, w, 184, 24, C.ink); text(word, 0, 37, 104, C.bg);
+  }, -0.05);
+  cards.forEach(([ref, a, b, color], i) => about(505, 750 + i * 270, pop(ref), () => {
+    box(-425, -115, 850, 230, 36, C.paper, 8); text(a, -385, -15, 70, color, "left"); text(b, -385, 70, 60, C.ink, "left", 700);
+  }));
+};
+const yourTurn = (question, hidden, answer, color, note, size = 200) => {
+  const done = during("end");
+  text("Your turn", 505, 400, 110);
+  box(80, 470, 850, 560, 44, C.paper, 9);
+  question.forEach((q, i) => text(q, 505, 568 + i * 70, 58));
+  text(done ? answer : hidden, 505, 850, done ? size : 200, done ? color : C.grey);
+  if (done) text(note, 505, 965, 46, C.ink, "center", 700);
+  countdown("you.end", 3, 505, 1150);
+};
+
 const wrap = (words, size, width) => {
   g.font = `700 ${size}px "Inter Display", Inter`;
   const rows = [[]];
@@ -70,6 +110,12 @@ const wrap = (words, size, width) => {
     if (rows.at(-1).length && g.measureText([...rows.at(-1), w].join(" ")).width > width) rows.push([]);
     rows.at(-1).push(w);
   }
+  return rows;
+};
+// The same number of rows, as equal in width as they can be, so no word is left alone.
+const even = (words, size, width) => {
+  let rows = wrap(words, size, width);
+  for (let w = width - 40; w > 200; w -= 40) { const next = wrap(words, size, w); if (next.length > rows.length) break; rows = next; }
   return rows;
 };
 // The words being spoken, in short pieces, with the current word marked.
@@ -83,10 +129,10 @@ const captions = () => {
   const pieces = parts.filter((p) => p.length).flatMap((p) => { const n = Math.ceil(p.length / 7), k = Math.ceil(p.length / n); return Array.from({ length: n }, (_, j) => p.slice(j * k, j * k + k)); });
   // Numbers such as sixty-one are one written word and two spoken ones.
   let n = 0;
-  const when = words.map((w) => { const t = said[Math.min(n, said.length - 1)]; n += said.length > words.length && /-(one|three)\W*$/.test(w) ? 2 : 1; return t; });
+  const when = words.map((w) => { const t = said[Math.min(n, said.length - 1)]; n += said.length > words.length && /-(one|two|three|four|five|six|seven|eight|nine)\W*$/.test(w) ? 2 : 1; return t; });
   const piece = pieces.findLast((p) => now >= when[p[0]] - 0.05) || pieces[0];
   const current = piece.findLast((i) => now >= when[i]) ?? piece[0];
-  const size = 58, rows = wrap(piece.map((i) => words[i]), size, 800), h = rows.length * 76 + 44;
+  const size = 58, rows = even(piece.map((i) => words[i]), size, 800), h = rows.length * 76 + 44;
   const wide = Math.max(...rows.map((r) => g.measureText(r.join(" ")).width)) + 80;
   box(505 - wide / 2, 1375 - h / 2, wide, h, 30, C.ink);
   let i = piece[0];
