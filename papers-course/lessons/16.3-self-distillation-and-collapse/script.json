@@ -1,0 +1,89 @@
+{
+ "title": "16.3 Self-distillation and collapse",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Self-Distillation: EMA Teachers, sg, and Why It Doesn't Collapse | ML Paper Math 16.3",
+  "about": "BYOL and DINO learn without negatives: a network predicts its own slowly moving copy. This lesson reads the EMA update, the stop-gradient, and the collapse that centring and sharpening prevent.",
+  "learn": [
+   "The collapse: always the same answer",
+   "Teacher = moving average",
+   "Centring and sharpening"
+  ],
+  "references": [
+   "Grill et al., Bootstrap your own latent: https://arxiv.org/abs/2006.07733",
+   "Caron et al., Emerging Properties in Self-Supervised Vision Transformers: https://arxiv.org/abs/2104.14294"
+  ],
+  "tags": [
+   "self-distillation",
+   "BYOL",
+   "DINO"
+  ],
+  "next": "16.4 Predicting in latent space"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Without negatives, only one wish is left: two views of a picture should give the same vector. But there is a lazy way to do that: give the same vector for everything, always.",
+   "pause": 0.55,
+   "chapter": "The lazy answer"
+  },
+  {
+   "id": "s0l2",
+   "text": "The loss is zero, and nothing is learned. This is called collapse. All papers on this subject are about one question: how do you avoid it without negatives?",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The trick: two networks. The student has the weights theta, and learns. The teacher has the weights xi, and does not learn at all. It is only a slow average of the student.",
+   "pause": 0.55,
+   "chapter": "A slow teacher"
+  },
+  {
+   "id": "s1l2",
+   "text": "m is zero point nine nine six, for example. So the teacher keeps ninety nine point six percent of itself, and takes a tiny bit of the student. E M A: exponential moving average. The gradient flows only into the student: stop gradient at the teacher.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "What does such an average look like? The student jumps around, the teacher moves smoothly. Its memory is about one over one minus m steps.",
+   "pause": 0.55,
+   "chapter": "Average of the past"
+  },
+  {
+   "id": "s2l2",
+   "text": "With zero point nine nine six: two hundred and fifty steps. The teacher is a calm mixture of many old students. And such a mixture is mostly a bit better than each of them.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "DINO adds two small steps for the teacher. Centring: subtract the mean c of all outputs. So no answer can win always. But then everything could become flat, all equal.",
+   "pause": 0.55,
+   "chapter": "Center and sharpen"
+  },
+  {
+   "id": "s3l2",
+   "text": "So sharpen: a small temperature for the teacher. One prevents a single peak, the other prevents flatness. Together they hold the balance. Read the formula: minus c, divided by tau t.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. m is zero point nine, the teacher is at ten, the student at twenty. Where is the teacher after one step?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "At eleven.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "Learn from your own slow average. And stop the gradient there.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

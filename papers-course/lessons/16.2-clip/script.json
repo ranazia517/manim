@@ -1,0 +1,89 @@
+{
+ "title": "16.2 CLIP",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "CLIP: One Table, Read Along Rows and Columns | ML Paper Math 16.2",
+  "about": "CLIP links pictures and texts with one similarity matrix and two cross-entropies. This lesson reads the loss row by row and column by column, zero-shot classification, and the sigmoid variant.",
+  "learn": [
+   "An N × N table of similarities",
+   "Rows and columns",
+   "Zero-shot: classes as sentences"
+  ],
+  "references": [
+   "Radford and others, CLIP: https://arxiv.org/abs/2103.00020",
+   "Zhai et al., Sigmoid Loss for Language Image Pre-Training: https://arxiv.org/abs/2303.15343"
+  ],
+  "tags": [
+   "CLIP",
+   "multimodal",
+   "zero-shot"
+  ],
+  "next": "16.3 Self-distillation and collapse"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "N pictures and N texts from the internet. One network makes a vector from each picture: I. Another one from each text: T. Then all inner products: a table, N times N.",
+   "pause": 0.55,
+   "chapter": "The table"
+  },
+  {
+   "id": "s0l2",
+   "text": "On the diagonal are the pairs that belong together. There the numbers should be large. Everywhere else small.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Read a row: here is a picture, which text fits? A softmax along the row, and the right answer is on the diagonal. That gives one loss.",
+   "pause": 0.55,
+   "chapter": "Rows, then columns"
+  },
+  {
+   "id": "s1l2",
+   "text": "Read a column: here is a text, which picture fits? A softmax down the column. A second loss. Take the average. The formula looks long, but it is the same thing twice. Only the running index changes.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now the surprise: this model can sort pictures into classes that it was never trained for. Write each class as a sentence: a photo of a dog, a photo of a cat.",
+   "pause": 0.55,
+   "chapter": "Zero-shot"
+  },
+  {
+   "id": "s2l2",
+   "text": "Compare the picture with each sentence, and take the best. That is called zero shot: no example of the task was shown. The classes are just words, and you may write new ones at any time.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "A newer version, SigLIP, drops the softmax. Each cell of the table is its own question: does this pair fit, yes or no? A sigmoid for each cell. The label z is plus one on the diagonal, minus one elsewhere.",
+   "pause": 0.55,
+   "chapter": "Without the softmax"
+  },
+  {
+   "id": "s3l2",
+   "text": "The good thing: a cell does not need to know the others. So the batch can be spread over many machines more easily. And b? Most cells are no. The bias b starts very negative, so that the beginning is calm.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. The batch has one thousand pairs. How many negatives does each picture have?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "Nine hundred and ninety nine. And the table has one million cells.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "One table. Rows: picture asks text. Columns: text asks picture.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

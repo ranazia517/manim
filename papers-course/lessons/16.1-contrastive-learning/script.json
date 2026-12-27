@@ -1,0 +1,89 @@
+{
+ "title": "16.1 Contrastive learning",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Contrastive Learning: InfoNCE, τ, Positives and Negatives | ML Paper Math 16.1",
+  "about": "Contrastive learning pulls matching pairs together and pushes the rest apart, without labels. This lesson reads the InfoNCE loss as a quiz, and explains the temperature τ and the size of the batch.",
+  "learn": [
+   "Two views of one picture",
+   "InfoNCE is cross-entropy",
+   "Temperature and negatives"
+  ],
+  "references": [
+   "van den Oord et al., Representation Learning with Contrastive Predictive Coding: https://arxiv.org/abs/1807.03748",
+   "Chen et al., A Simple Framework for Contrastive Learning: https://arxiv.org/abs/2002.05709"
+  ],
+  "tags": [
+   "contrastive learning",
+   "InfoNCE",
+   "SimCLR"
+  ],
+  "next": "16.2 CLIP"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Take one picture, and cut out two different pieces. A network should give them nearly the same vector. They belong together: a positive pair.",
+   "pause": 0.55,
+   "chapter": "Pull and push"
+  },
+  {
+   "id": "s0l2",
+   "text": "All the other pictures in the batch are negatives. Their vectors should be far away. No labels anywhere. The picture itself is the teacher.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Now the formula. It is a quiz: here is z i. Which of these is its partner? Above the line, the similarity to the right one. Below, the sum over all.",
+   "pause": 0.55,
+   "chapter": "A quiz"
+  },
+  {
+   "id": "s1l2",
+   "text": "That is a softmax. And minus log of it is the plain cross entropy, with the partner as the right class. So the only new thing is: the classes are the other examples in the batch.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "The vectors have length one. So z i times z k is a cosine, between minus one and one. Too tame for a softmax! Divide by tau, a small number like zero point one, and the differences become large.",
+   "pause": 0.55,
+   "chapter": "The temperature"
+  },
+  {
+   "id": "s2l2",
+   "text": "Small tau: the loss looks almost only at the hardest negatives, the ones that are too near. Large tau: all count the same. Tau is one of the most important numbers in these papers.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "More negatives make the quiz harder, and the learning better. That is why such papers use huge batches, or keep a queue of old vectors.",
+   "pause": 0.55,
+   "chapter": "Why big batches"
+  },
+  {
+   "id": "s3l2",
+   "text": "There is also a theorem: log N minus the loss is a lower bound for the mutual information. So with N examples, you can never prove more than log N. That is one reason people want N large. And a warning: two pictures of dogs count as negatives, too.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. There are four candidates, and all similarities are equal. What is the loss?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "Log four: about one point four. Pure guessing.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "A quiz: find your partner in the batch. Tau makes it sharp.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

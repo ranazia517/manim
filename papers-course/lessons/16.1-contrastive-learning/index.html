@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>16.1 Contrastive learning</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","pieces",1],"b":["s0l1","vector",1],"c":["s0l1","pair",1],"d":["s0l2","away",1],"e":["s0l2","teacher",1]},"1":{"a":["s1l1","formula",1],"b":["s1l1","partner",1],"c":["s1l1","all",1],"d":["s1l2","entropy",1],"e":["s1l2","batch",1]},"2":{"a":["s2l1","one",3],"b":["s2l1","one",4],"c":["s2l2","near",1],"d":["s2l2","same",1],"e":["s2l2","papers",1]},"3":{"a":["s3l1","harder",1],"b":["s3l1","vectors",1],"c":["s3l2","information",1],"d":["s3l2","large",1],"e":["s3l2","too",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="144.674" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="-0.20" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "16.1", title: "Contrastive learning", label: "How to read the math in ML papers", thumb: {"tex":"-\\log \\frac{e^{\\p{e}{z_i \\cdot z_j}/\\tau}}{\\sum_k e^{\\p{r}{z_i \\cdot z_k}/\\tau}}","words":"Find your partner"}, scenes: [
+{ draw: (s) => { const c = [700, 480], R0 = 300; s.ln(ring(c[0], c[1], R0, R0), "l", 6).in(0.3); const at = (a) => [c[0] + R0 * Math.cos(a), c[1] - R0 * Math.sin(a)]; const k = s.track(0, ["b-0.8", 1.8, 1]), m = s.track(0, ["d-1.2", 1.8, 1]); const mv = (f, col, t) => { const d = s.dot(0, 0, 40, col, { t, size: 40 }); d.fn((q) => { const p = at(f()); q.x = p[0]; q.y = p[1]; }).in(0.5); }; mv(() => 2.3 - 0.75 * k(), "e", "$z_i$"); mv(() => 0.5 + 0.75 * k(), "e", "$z_j$"); [[1.75, 2.6], [1.0, 0.1], [3.4, 3.5], [4.4, 4.5], [5.4, 5.6]].forEach(([a, b]) => mv(() => a + (b - a) * m(), "r", "")); s.t(1440, 330, "same picture: together", 66, { c: "e" }).in("c-0.6"); s.t(1440, 480, "all others: apart", 66, { c: "r" }).in("d-0.6"); s.t(1440, 700, "no labels", 66, { i: true, c: "q" }).in("d+0.8"); } },
+{ draw: (s) => { s.f(960, 280, R`\ell_{i,j} = -\log \frac{\p{p}{\exp(z_i \cdot z_j / \tau)}}{\p{n}{\sum_{k \ne i} \exp(z_i \cdot z_k / \tau)}}`, 112).in(0.4).hl("p", "b+1", "e").hl("n", "c-0.6", "r"); s.t(960, 480, "which one is my partner?", 66, { i: true, c: "q" }).in("b-0.6"); s.bars(560, 820, [0.7, 0.05, 0.1, 0.03, 0.08, 0.04], { w: 110, gap: 50, h: 320, dp: 2, size: 44, c: ["e", "r", "r", "r", "r", "r"] }).in("d-1.4"); s.t(1600, 720, "softmax", 64).in("d-1"); } },
+{ draw: (s) => { s.f(960, 210, R`\norm{z} = 1 \;\Rightarrow\; -1 \le z_i \cdot z_k \le 1`, 96).in(0.4); const c = [0.9, 0.7, 0.4, 0.1, -0.3]; const so = (t) => { const e = c.map((v) => Math.exp(v / t)), z = e.reduce((a, b) => a + b); return e.map((v) => v / z); }; const b = s.bars(520, 800, so(1), { w: 150, gap: 80, h: 420, dp: 2, size: 48, c: ["e", "r", "r", "r", "r"] }).in("a"); b.to("b-0.4", so(0.1)); b.to("d-0.8", so(0.7)); c.forEach((v, i) => s.t(520 + i * 230, 850, `$${v}$`, 50, { c: "q" }).in("a")); s.t(1660, 480, "$\\tau = 1$", 70).in("a").out("b-0.6"); s.t(1660, 480, "$\\tau = 0.1$", 70, { c: "r" }).in("b").out("d-1"); s.t(1660, 480, "$\\tau = 0.7$", 70, { c: "b" }).in("d-0.4"); } },
+{ draw: (s) => { s.f(960, 270, R`I(x; y) \;\ge\; \p{n}{\log N} - L_{\text{InfoNCE}}`, 124).in("c-1.6").hl("n", "c+1.6", "r"); s.t(960, 120, "more negatives, harder quiz", 54, { c: "q" }).in(0.3); s.table(960, 640, [["$N$", "$256$", "$4096$", "$65\\,536$"], ["$\\log N$", "$5.5$", "$8.3$", "$11.1$"]], { cw: [280, 300, 300, 340], rh: 125, size: 76, head: true }).in("c+0.6"); s.t(960, 850, "a dog against a dog: a false negative", 62, { i: true, c: "g" }).in("e-1.6"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$-\\log \\frac{1}{4}$", 160, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$\\log 4 \\approx 1.39$", 160, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$-\\log \\dfrac{e^{z_i \\cdot z_j / \\tau}}{\\sum_k e^{z_i \\cdot z_k / \\tau}}$\ncross-entropy over partners", 92, { w: 1500 }).in(0.1); s.t(960, 850, "Next: CLIP", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>
