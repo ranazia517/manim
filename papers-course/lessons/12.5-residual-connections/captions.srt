@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:11,089
+A normal layer replaces x by something new. A residual layer keeps x, and adds a correction. y equals x plus F of x.
+
+2
+00:00:11,639 --> 00:00:20,621
+So F must learn only the difference. That is why it is called residual: the rest. If nothing should change, F can simply be zero.
+
+3
+00:00:21,621 --> 00:00:28,575
+Why does it help? Take the derivative. The derivative of x is one. So the gradient is one, plus something small.
+
+4
+00:00:29,125 --> 00:00:39,749
+Now stack many layers, and multiply. Without the one, small numbers get smaller and smaller. With the one, there is always a path straight through, where nothing is lost.
+
+5
+00:00:40,749 --> 00:00:53,912
+In transformer papers, this line is called the residual stream. Think of a road. x travels along it. Attention reads from the road, and adds something. The feed-forward layer reads, and adds something.
+
+6
+00:00:54,462 --> 00:01:03,763
+At the end, x is the start, plus the sum of all additions. That is a sum over layers. Papers that look inside models use exactly this.
+
+7
+00:01:04,763 --> 00:01:13,851
+Where does the norm go? The first transformer put it after the sum: post-norm. Most models today put it inside, before F: pre-norm.
+
+8
+00:01:14,401 --> 00:01:25,260
+Look at the difference. In post-norm, everything on the road goes through the norm. In pre-norm, the wire stays free. That is why deep models train more easily with it.
+
+9
+00:01:26,260 --> 00:01:30,975
+Your turn. F of x is zero in all layers. What does the network compute?
+
+10
+00:01:35,975 --> 00:01:39,303
+Nothing. The input comes out as it went in: the identity.
+
+11
+00:01:40,203 --> 00:01:43,488
+Keep x, and add a correction. The gradient gets a one.
