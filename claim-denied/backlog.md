@@ -64,6 +64,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 057 The New York to Paris race and the bicycle lamp, 1908. Verdict "Light work". `Q-Yg67bdgME`, 27 Dec 12:00
 - 058 The stolen beach, 2008. Verdict "Shore loss". `w502UyqmQws`, 27 Dec 13:00
 - 059 The will that started a baby race, 1926. Verdict "Heir raising". `30UgJF3MTUk`, 27 Dec 14:00
+- 060 The Whisky War over Hans Island, 1984 to 2022. Verdict "On the rocks". `ZadIQd_DWr0`, 27 Dec 15:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
