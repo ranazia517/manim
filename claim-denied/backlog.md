@@ -71,6 +71,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 064 Cows painted like zebras, 2019. Verdict "Bug fixed". `oNYcD8A-1mQ`, 28 Dec 08:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
+- 065 The tree that owns itself, 1890. Verdict "Family tree". `065-tree/065-tree.mp4`
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
