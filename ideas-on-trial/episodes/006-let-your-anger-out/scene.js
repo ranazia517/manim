@@ -49,7 +49,7 @@ function scene() {
     [["hit it, thinking of them", 29.8, "res"], ["hit it, thinking of fitness", 27.3, "still"], ["sat still", 26.3, "still+0.3"]].forEach(([l, v, ref], i) => {
       const k = go(ref, 0.9), y = 480 + i * 210; if (!k) return;
       text(l, 130, y + 36, 46, C.ink, "left", 700); box(130, y + 60, v * 19 * k, 92, 16, FACE[i][0]); text(v.toFixed(1), 150 + v * 19 * k, y + 132, 72, FACE[i][0], "left"); });
-    if (during("res", "still")) flame(505, 1060, 1.5 + 0.8 * go("res:kept", 1));
+    if (during("res", "still")) flame(505, 1060, 1.2 + 0.6 * go("res:kept", 1));
     source("Bushman, 2002. 200 students in each group.", 1200);
   }
   if (during("verdict", "you")) verdict("BAD ADVICE", [["verdict:letting", "Let it out", "and it keeps going.", C.a], ["verdict:two", "Two quiet minutes", "did better.", "#138A5B"]]);
