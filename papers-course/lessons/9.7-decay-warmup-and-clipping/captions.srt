@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:11,900
+Weight decay pulls every weight a little towards zero, at every step. With plain gradient descent, that is the same as a squared penalty in the loss.
+
+2
+00:00:12,450 --> 00:00:27,959
+With Adam it is not. The penalty would go through the division, and large gradients would get less decay. So Adam W takes it out: first the Adam step, then the shrinking, side by side. That is the W: decoupled weight decay.
+
+3
+00:00:28,959 --> 00:00:41,994
+Eta with a small t: the learning rate changes during training. Most papers start with a warmup: a straight line up from zero. At the start, the gradients are wild and Adam's memories are empty.
+
+4
+00:00:42,544 --> 00:00:52,187
+Then it goes down along a cosine. At t equals zero, the cosine is one, and you get the maximum. At the end it is minus one, and you get zero.
+
+5
+00:00:53,187 --> 00:01:04,600
+Sometimes one batch gives a huge gradient, and one bad step can ruin days of work. So there is a limit, c. Is the length of the gradient larger than c? Then shorten it.
+
+6
+00:01:05,150 --> 00:01:13,769
+Read the formula: multiply g by c over its length, but never by more than one. The direction stays. Only the length is cut.
+
+7
+00:01:14,769 --> 00:01:32,667
+Now read a real paragraph. We use Adam W, beta one zero point nine, beta two zero point nine five, weight decay zero point one. The learning rate warms up over two thousand steps, and then decays with a cosine. We clip gradients at one point zero.
+
+8
+00:01:33,217 --> 00:01:37,271
+Five minutes ago, this was noise. Now each number has a picture.
+
+9
+00:01:38,271 --> 00:01:43,625
+Your turn. The gradient has length five, the limit is one. By what is it multiplied?
+
+10
+00:01:48,625 --> 00:01:52,124
+By one fifth. Afterwards its length is exactly one.
+
+11
+00:01:53,024 --> 00:01:59,168
+Decay shrinks, warmup starts gently, the cosine lands softly, clipping stops wild steps.

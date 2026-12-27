@@ -229,7 +229,7 @@ lesson({
     { name: "The hard part", say: ["It looks innocent. But how many z are [a]there? If z has a hundred places, there are more values than atoms in the [b]world. Nobody can go through them.", "Papers call this integral intractable. When you read that word, you know what comes next: a [c]trick. A lower bound. Or samples. Or a clever choice, where the integral can be done by [d]hand."],
       draw: (s) => { s.f(960, 260, R`\int p(x \mid z)\, p(z)\, dz`, 140).in(0.3); s.t(960, 440, "“intractable”", 90, { i: true, c: "r" }).in("2"); [["a lower bound", "ELBO", "c+0.4", "b"], ["samples", "Monte Carlo", "c+1.4", "e"], ["by hand", "bells and lists", "d-0.8", "g"]].forEach(([a, b, r, c], i) => { s.box(400 + i * 560, 730, 480, 220, c, { o: 0.1 }).in(r); s.t(400 + i * 560, 690, a, 64, { c }).in(r); s.t(400 + i * 560, 780, b, 52, { c: "q" }).in(r); }); } },
   ],
-  turn: ["z is a coin. What is p of x?", R`$p(z{=}0) = p(z{=}1) = \tfrac12,\;\; p(x \mid 0) = 0.2,\;\; p(x \mid 1) = 0.6$`, "Zero point four. The average of zero point two and zero point six.", "$\\tfrac12 \\cdot 0.2 + \\tfrac12 \\cdot 0.6 = 0.4$"], qs: 80, as: 100,
+  turn: ["z is a coin. What is p of x?", R`$p(z{=}0) = p(z{=}1) = \tfrac12,\;\; p(x \mid 0) = 0.2,\;\; p(x \mid 1) = 0.6$`, "Zero point four. The average of zero point two and zero point six.", "$\\tfrac12 \\cdot 0.2 + \\tfrac12 \\cdot 0.6 = 0.4$"], qs: 68, as: 100,
   keep: ["Add up over z, and z is gone.", R`$p(x) = \sum_z p(x, z)$` + "\nadd over $z$, and $z$ is gone"],
 });
 
