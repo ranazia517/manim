@@ -60,6 +60,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 053 The chess robot with a man inside, 1770. Verdict "Inside job". `S3wTMAQC0A8`, 27 Dec 07:00
 - 054 Dull, Boring and Bland, 2012. Verdict "Perfect match". `IF2kSKLdzTQ`, 27 Dec 09:00
 - 055 The joke that emptied the shops of toilet paper, 1973. Verdict "Wiped out". `fc4mgONowJg`, 27 Dec 10:00
+- 056 Pickles and the stolen World Cup, 1966. Verdict "Sniffed out". `0QbHlODJTVo`, 27 Dec 11:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
