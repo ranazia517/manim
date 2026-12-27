@@ -1,0 +1,89 @@
+{
+ "title": "9.8 Muon and matrix optimisers",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Muon Explained: Orthogonalized Updates for Matrices | ML Paper Math 9.8",
+  "about": "Muon treats a weight matrix as a matrix, not as a list of numbers. It makes all directions of the update equally strong. This lesson reads its formula with the SVD, shows the Newton-Schulz iteration with numbers, and compares it with Adam.",
+  "learn": [
+   "What orthogonalizing an update means",
+   "Newton-Schulz without an SVD",
+   "The spectral norm behind it"
+  ],
+  "references": [
+   "text: Jordan et al., Muon: An optimizer for hidden layers in neural networks, https://kellerjordan.github.io/posts/muon/",
+   "Liu et al., Muon is Scalable for LLM Training: https://arxiv.org/abs/2502.16982"
+  ],
+  "tags": [
+   "Muon optimizer",
+   "Newton-Schulz iteration",
+   "spectral norm"
+  ],
+  "next": "9.9 Convex, smooth, Lipschitz"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "The weights of a layer form a matrix. Adam forgets that. It treats them as a long list of numbers. But look at a typical update as a matrix: a few directions are very strong, and the rest are nearly silent.",
+   "pause": 0.55,
+   "chapter": "A few loud directions"
+  },
+  {
+   "id": "s0l2",
+   "text": "Those silent ones may still matter for learning. The idea of Muon: let every direction speak.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Take the matrix apart: U, Sigma, V transpose. Turn, stretch, turn. Sigma holds the strengths. Now replace every strength by one, and put it back together: U times V transpose.",
+   "pause": 0.55,
+   "chapter": "Set them all to one"
+  },
+  {
+   "id": "s1l2",
+   "text": "The result has the same directions, but all equally strong. It is the closest matrix of this kind. The step is then theta minus eta times this O.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "But an S V D at every step is slow. So Muon uses a trick from numerics, Newton Schulz: only matrix products. In its simplest form: one and a half X, minus one half X, X transpose, X.",
+   "pause": 0.55,
+   "chapter": "Newton-Schulz"
+  },
+  {
+   "id": "s2l2",
+   "text": "What does it do to one strength s? One and a half s, minus one half s cubed. Start at zero point two, and repeat. It climbs to one, and stays there. Muon uses a faster polynomial, but the idea is the same.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "There is a clean reason behind it. Remember the leash of gradient descent? It measured the length of the step as a list of numbers. Muon measures it with the spectral norm: how much can this matrix stretch any input?",
+   "pause": 0.55,
+   "chapter": "Why it makes sense"
+  },
+  {
+   "id": "s3l2",
+   "text": "The best step under that leash is exactly U V transpose. So Muon is steepest descent, with another ruler. It is used for the hidden matrices only. Embeddings, biases and the last layer usually stay with Adam.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. The strengths of an update are nine, one and zero point one. What are they after Muon?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "One, one, one. Same directions, equal strength.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "Adam evens out the numbers. Muon evens out the directions.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

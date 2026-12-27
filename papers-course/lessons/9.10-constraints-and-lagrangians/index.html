@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>9.10 Constraints and Lagrangians</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","circle",1],"b":["s0l1","lower",1],"c":["s0l1","touches",1],"d":["s0l2","line",1],"e":["s0l2","back",1]},"1":{"a":["s1l1","function",1],"b":["s1l1","rule",1],"c":["s1l1","zero",1],"d":["s1l2","price",1],"e":["s1l2","loss",1]},"2":{"a":["s2l1","point",1],"b":["s2l1","holds",1],"c":["s2l1","negative",1],"d":["s2l2","zero",1],"e":["s2l2","lean",1]},"3":{"a":["s3l1","around",1],"b":["s3l1","alone",1],"c":["s3l1","problem",1],"d":["s3l2","training",1],"e":["s3l2","loss",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="133.452" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="132.25" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "9.10", title: "Constraints and Lagrangians", label: "How to read the math in ML papers", thumb: {"tex":"L(x, \\p{r}{\\lambda}) = f(x) + \\p{r}{\\lambda}\\, g(x)","words":"Rules become prices"}, scenes: [
+{ draw: (s) => { [70, 140].forEach((r, i) => s.ln(ring(1130, 330, r, r), "b", 4).in(0.3 + i * 0.08)); s.dot(1130, 330, 16, "b").in(0.3); s.ln(ring(620, 640, 220, 220), "e", 9, { fill: "e", o: 0.15, close: true }).in("a-0.6"); s.ln(Array.from({ length: 50 }, (_, i) => -0.5 + i * 0.0845).map((w) => [1130 + 373 * Math.cos(w), 330 + 373 * Math.sin(w)]), "b", 4).in(0.6); const c = Math.atan2(-310, 510), a = s.track(c - 1.9, ["b-1.8", 2.6, c]); const d = s.dot(0, 0, 22, "r").in("a+0.2"); d.fn((q) => { q.x = 620 + 220 * Math.cos(a()); q.y = 640 + 220 * Math.sin(a()); }); const x = 620 + 220 * Math.cos(c), y = 640 + 220 * Math.sin(c); s.arr(x, y, x + 150 * Math.cos(c), y + 150 * Math.sin(c), "b", 13).in("d-0.6"); s.arr(x, y, x - 150 * Math.cos(c), y - 150 * Math.sin(c), "e", 13).in("d"); s.t(945, 440, "$-\\nabla f$", 62, { c: "b" }).in("d-0.4"); s.t(700, 640, "$-\\lambda \\nabla g$", 62, { c: "e" }).in("d+0.2"); s.t(1500, 840, "$\\nabla f + \\lambda\\, \\nabla g = 0$", 84).in("e-1"); } },
+{ draw: (s) => { const f = s.f(960, 300, R`\mathcal{L}(x, \p{l}{\lambda}) = \p{f}{f(x)} + \p{m}{\lambda}\, \p{g}{g(x)}`, 140).in(0.4); f.hl("f", "b-1.6", "b").hl("g", "b-0.2", "e").hl("l m", "d-0.4", "r"); s.f(960, 560, R`\text{rule:} \quad g(x) \le 0`, 96, { c: "e" }).in("c-1"); s.t(960, 780, "$\\lambda$: the price of breaking the rule", 74, { i: true, c: "r" }).in("d"); } },
+{ draw: (s) => { [["\\nabla f(x) + \\lambda \\nabla g(x) = 0", "forces balance", 0.4, "b"], ["g(x) \\le 0", "the rule holds", "b-0.4", "e"], ["\\lambda \\ge 0", "no negative price", "c-0.6", "g"], ["\\lambda\\, g(x) = 0", "no contact, no price", "d-0.6", "r"]].forEach(([f, t, r, c], i) => { s.f(620, 220 + i * 185, f, 92, { c }).in(r); s.t(1420, 220 + i * 185, t, 68).in(r); }); } },
+{ draw: (s) => { s.f(960, 280, R`\p{a}{\max_{\lambda \ge 0}}\; \p{b}{\min_{x}}\; \mathcal{L}(x, \lambda) \;\; \le \;\; \min_{x:\, g(x) \le 0} f(x)`, 104).in(0.4).hl("b", "a+1", "b").hl("a", "b", "r"); s.t(620, 470, "dual", 66, { c: "r" }).in("b"); s.t(1420, 470, "the real problem", 66, { c: "q" }).in("c-0.6"); [["SVMs", "2+0.6"], ["safe RL: $\\lambda$ is learned", "d-1.4"], ["“we relax the constraint”", "e-1.8"]].forEach(([t, r], i) => s.t(960, 640 + i * 110, t, 70, { i: i === 2 }).in(r)); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$g(x) = -3, \\quad \\lambda\\, g(x) = 0$", 120, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$\\lambda = 0$", 140, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$f(x) + \\lambda\\, g(x)$\na rule with a price", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Min against max", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

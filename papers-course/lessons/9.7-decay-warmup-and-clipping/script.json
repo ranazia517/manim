@@ -1,0 +1,90 @@
+{
+ "title": "9.7 Decay, warmup and clipping",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "AdamW, Warmup, Cosine Schedule and Gradient Clipping | ML Paper Math 9.7",
+  "about": "Training sections of papers are full of short formulas: decoupled weight decay, warmup, cosine schedules, clipping. This lesson reads them one by one with a picture each.",
+  "learn": [
+   "Weight decay in AdamW",
+   "Reading a schedule η_t",
+   "Clipping by the norm"
+  ],
+  "references": [
+   "Loshchilov and Hutter, Decoupled Weight Decay Regularization: https://arxiv.org/abs/1711.05101",
+   "Loshchilov and Hutter, SGDR: https://arxiv.org/abs/1608.03983",
+   "Vaswani and others, Attention Is All You Need: https://arxiv.org/abs/1706.03762"
+  ],
+  "tags": [
+   "AdamW",
+   "cosine schedule",
+   "gradient clipping"
+  ],
+  "next": "9.8 Muon and matrix optimisers"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Weight decay pulls every weight a little towards zero, at every step. With plain gradient descent, that is the same as a squared penalty in the loss.",
+   "pause": 0.55,
+   "chapter": "Decay"
+  },
+  {
+   "id": "s0l2",
+   "text": "With Adam it is not. The penalty would go through the division, and large gradients would get less decay. So Adam W takes it out: first the Adam step, then the shrinking, side by side. That is the W: decoupled weight decay.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Eta with a small t: the learning rate changes during training. Most papers start with a warmup: a straight line up from zero. At the start, the gradients are wild and Adam's memories are empty.",
+   "pause": 0.55,
+   "chapter": "Schedule"
+  },
+  {
+   "id": "s1l2",
+   "text": "Then it goes down along a cosine. At t equals zero, the cosine is one, and you get the maximum. At the end it is minus one, and you get zero.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Sometimes one batch gives a huge gradient, and one bad step can ruin days of work. So there is a limit, c. Is the length of the gradient larger than c? Then shorten it.",
+   "pause": 0.55,
+   "chapter": "Clipping"
+  },
+  {
+   "id": "s2l2",
+   "text": "Read the formula: multiply g by c over its length, but never by more than one. The direction stays. Only the length is cut.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Now read a real paragraph. We use Adam W, beta one zero point nine, beta two zero point nine five, weight decay zero point one. The learning rate warms up over two thousand steps, and then decays with a cosine. We clip gradients at one point zero.",
+   "pause": 0.55,
+   "chapter": "In a paper"
+  },
+  {
+   "id": "s3l2",
+   "text": "Five minutes ago, this was noise. Now each number has a picture.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. The gradient has length five, the limit is one. By what is it multiplied?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "By one fifth. Afterwards its length is exactly one.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "Decay shrinks, warmup starts gently, the cosine lands softly, clipping stops wild steps.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

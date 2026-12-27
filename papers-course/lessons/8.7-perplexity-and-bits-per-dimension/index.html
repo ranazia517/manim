@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>8.7 Perplexity and bits per dimension</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","word",1],"b":["s0l1","loss",2],"c":["s0l1","perplexity",1],"d":["s0l2","sides",1],"e":["s0l2","easy",1]},"1":{"a":["s1l1","way",1],"b":["s1l1","root",1],"c":["s1l1","likely",1],"d":["s1l2","e",1],"e":["s1l2","log",1]},"2":{"a":["s2l1","dimensions",1],"b":["s2l1","numbers",1],"c":["s2l2","that",1],"d":["s2l2","eight",1],"e":["s2l2","zip",1]},"3":{"a":["s3l1","warning",1],"b":["s3l1","compare",1],"c":["s3l1","test",1],"d":["s3l2","letter",1],"e":["s3l2","them",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="130.496" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="129.30" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "8.7", title: "Perplexity and bits per dimension", label: "How to read the math in ML papers", thumb: {"tex":"\\text{perplexity} = \\p{r}{e^{\\,\\text{loss}}}","words":"How many choices?"}, scenes: [
+{ draw: (s) => { s.f(960, 230, R`\text{PPL} = \p{e}{e}^{\,\p{l}{L}}`, 150).in(0.4).hl("l", "a-0.4", "b").hl("e", "b-0.4", "r"); s.f(960, 450, R`e^{2.3} \approx 10`, 110).in("b"); for (let i = 0; i < 10; i++) s.box(375 + i * 130, 700, 106, 106, "r", { o: 0.2, t: `${i + 1}`, size: 52 }).in(`2+${(0.6 + i * 0.12).toFixed(2)}`); s.t(960, 850, "as unsure as a fair die with 10 sides", 66, { i: true }).in("d-0.8"); } },
+{ draw: (s) => { s.f(960, 280, R`\text{PPL} = \Big(\frac{1}{p(x_1, \ldots, x_T)}\Big)^{\p{r}{1/T}} = \exp\!\Big(\!-\frac{1}{T} \sum_{t} \log p(x_t \mid x_{<t})\Big)`, 70).in(0.4).hl("r", "b-0.4", "r"); s.f(600, 680, R`L \;\text{in nats}: \; e^{L}`, 100, { c: "b" }).in("2"); s.f(1340, 680, R`L \;\text{in bits}: \; 2^{L}`, 100, { c: "e" }).in("2+1"); s.t(960, 860, "same perplexity", 64, { c: "q" }).in("e-1"); } },
+{ draw: (s) => { const u = s.rng(9); for (let i = 0; i < 64; i++) s.box(230 + (i % 8) * 46, 250 + Math.floor(i / 8) * 46, 42, 42, ["b", "e", "r", "o"][Math.floor(u() * 4)], { o: 0.25 + 0.6 * u(), sw: 0, r: 2 }).in(0.3, "fade"); s.t(390, 690, "$32 \\cdot 32 \\cdot 3 = 3072$", 68).in("b-1.6"); s.f(1290, 300, R`\text{bpd} = \frac{-\log_2 p(x)}{\p{d}{D}}`, 120).in("a").hl("d", "a+0.6", "r"); s.bars(980, 850, [8, 3], { w: 180, gap: 120, h: 38, dp: 0, c: ["q", "b"], labels: ["raw", "model"], ls: 56, ly: 50 }).in("c+1.6"); } },
+{ draw: (s) => { const row = (y, parts, c, r) => { let x = 330; parts.forEach((t, k) => { const w = 60 + t.length * 44; s.box(x + w / 2, y, w - 8, 110, c, { o: 0.18, t, size: 68 }).in(r); x += w; }); }; row(230, ["un", "believ", "able"], "b", "a+0.4"); s.t(1500, 230, "3 tokens", 66, { c: "b" }).in("a+0.6"); row(400, ["unbeliev", "able"], "r", "a+1.6"); s.t(1500, 400, "2 tokens", 66, { c: "r" }).in("a+1.8"); s.f(960, 690, R`\text{bits per byte} = \frac{\text{bits per token} \cdot \text{tokens}}{\text{bytes}}`, 92).in("2+0.4"); s.t(960, 890, "lower is better", 68, { i: true, c: "e" }).in("e-1.4"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$\\text{PPL} = 1$", 140, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "loss $0$: always certain, always right", 76, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\text{PPL} = e^{\\text{loss}}$\nas unsure as a die with so many sides", 84, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Other distances between distributions", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>
