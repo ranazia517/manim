@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>17.5 Minimax and lower bounds</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","seconds",1],"b":["s0l1","twelve",2],"c":["s0l1","five",1],"d":["s0l2","this",1],"e":["s0l2","yet",1]},"1":{"a":["s1l1","know",1],"b":["s1l1","least",1],"c":["s1l1","speed",1],"d":["s1l2","terms",1],"e":["s1l2","sharp",1]},"2":{"a":["s2l1","sup",1],"b":["s2l1","theta",2],"c":["s2l2","case",1],"d":["s2l2","best",1],"e":["s2l2","method",2]},"3":{"a":["s3l1","same",1],"b":["s3l1","apart",1],"c":["s3l2","them",1],"d":["s3l2","n",1],"e":["s3l2","fano",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="147.354" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="-0.20" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "17.5", title: "Minimax and lower bounds", label: "How to read the math in ML papers", thumb: {"tex":"\\p{b}{\\inf_{\\hat\\theta}} \\; \\p{r}{\\sup_{\\theta}} \\; \\E\\,\\ell(\\hat\\theta, \\theta)","words":"Nobody can do better"}, scenes: [
+{ draw: (s) => { s.arr(260, 560, 1680, 560, "k", 9).in(0.2); s.t(1680, 640, "seconds", 54, { c: "q" }).in(0.2); s.box(1190, 560, 760, 60, "e", { o: 0.35 }).in("b-0.8"); s.box(480, 560, 400, 60, "r", { o: 0.35 }).in("d-1.2"); s.dot(812, 560, 24, "e").in("a-0.6"); s.t(812, 460, "$12$", 80, { c: "e" }).in("a-0.6"); s.t(1240, 330, "$O$: this is possible", 70, { c: "e" }).in("b"); s.t(480, 330, "$\\Omega$: nobody can", 70, { c: "r" }).in("d-1"); s.t(745, 700, "the gap: open question", 58, { i: true, c: "q" }).in("e-1.4"); } },
+{ draw: (s) => { s.table(960, 420, [["$O(n^2)$", "at most", "upper bound"], ["$\\Omega(n^2)$", "at least", "lower bound"], ["$\\Theta(n^2)$", "exactly this rate", "tight"], ["$\\tilde{O}(n^2)$", "at most, logs hidden", ""]], { cw: [360, 620, 460], rh: 132, size: 80 }).in(0.4); s.t(960, 820, "upper $=$ lower: the question is closed", 66, { i: true, c: "e" }).in("e-2.4"); } },
+{ draw: (s) => { s.f(960, 280, R`\p{i}{\inf_{\hat{\theta}}} \; \p{s}{\sup_{\theta \in \Theta}} \; \E_\theta \big[ \ell(\p{h}{\hat{\theta}}, \theta) \big]`, 132).in(0.4).hl("i", "a+1.6", "b").hl("s", "b-0.8", "r"); s.box(500, 620, 560, 220, "b", { o: 0.1 }).in("a+1.6"); s.t(500, 580, "you", 74, { c: "b" }).in("a+1.6"); s.t(500, 670, "choose the method", 58).in("a+1.8"); s.box(1420, 620, 560, 220, "r", { o: 0.1 }).in("b-0.8"); s.t(1420, 580, "nature", 74, { c: "r" }).in("b-0.8"); s.t(1420, 670, "chooses the worst truth", 58).in("b-0.6"); s.arr(800, 620, 1120, 620, "k", 11).in("e-1"); } },
+{ draw: (s) => { const P = s.plane({ x: [-4, 4], y: [0, 1.1], box: [330, 170, 1260, 440], grid: false, bare: true, names: ["", ""] }); P.seg(-4, 0, 4, 0, "k", 5).in(0.2); const d = s.track(0.25, ["d-1.6", 1.6, 0.8]); P.live((x) => Math.exp(-((x + d()) ** 2) / 2), "b", { w: 10 }).in(0.4); P.live((x) => Math.exp(-((x - d()) ** 2) / 2), "r", { w: 10 }).in("a-1"); s.t(520, 700, "$\\theta_0$", 72, { c: "b" }).in(0.6); s.t(1400, 700, "$\\theta_1$", 72, { c: "r" }).in("a-1"); s.t(960, 700, "nobody can tell them apart", 58, { c: "q" }).in("b-0.6"); s.f(960, 840, R`|\theta_0 - \theta_1| \sim \frac{1}{\sqrt{n}}`, 84).in("d-0.6"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$O(n^2), \\quad \\Omega(n)$", 170, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "nobody knows yet", 150, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\inf_{\\hat\\theta} \\sup_\\theta \\E[\\ell(\\hat\\theta, \\theta)]$\nyou choose, then nature", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Function spaces", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

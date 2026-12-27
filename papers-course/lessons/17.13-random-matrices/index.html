@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>17.13 Random matrices</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","noise",1],"b":["s0l1","one",1],"c":["s0l2","ones",1],"d":["s0l2","three",1],"e":["s0l2","more",1]},"1":{"a":["s1l1","pastur",1],"b":["s1l1","example",1],"c":["s1l1","squared",2],"d":["s1l2","well",1],"e":["s1l2","inverted",1]},"2":{"a":["s2l1","for",1],"b":["s2l1","matrix",1],"c":["s2l1","noise",1],"d":["s2l2","learned",1],"e":["s2l2","picture",1]},"3":{"a":["s3l1","curve",1],"b":["s3l1","overfitting",1],"c":["s3l1","one",1],"d":["s3l2","again",1],"e":["s3l2","norm",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="151.488" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="-0.20" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "17.13", title: "Random matrices", label: "How to read the math in ML papers", thumb: {"tex":"\\lambda_\\pm = (1 \\pm \\sqrt{\\p{r}{\\gamma}})^2","words":"The shape of pure noise"}, scenes: [
+{ draw: (s) => { const G = 0.5, a = (1 - Math.sqrt(G)) ** 2, b = (1 + Math.sqrt(G)) ** 2; const f = (x) => (x <= a || x >= b ? 0 : Math.sqrt((b - x) * (x - a)) / (2 * Math.PI * G * x)); const P = s.plane({ x: [0, 4], y: [0, 1], box: [260, 170, 1100, 620], step: [1, 5], ticks: true, grid: false, names: ["eigenvalue", ""] }).in(0.2); const u = s.rng(41); for (let i = 0; i < 24; i++) { const x = a + ((b - a) * (i + 0.5)) / 24, h = f(x) * (0.93 + 0.14 * u()); s.box(P.X(x), P.Y(h / 2), 27, P.Y(0) - P.Y(h), "b", { o: 0.35, sw: 3 }).in(`c+${(0.2 + i * 0.05).toFixed(2)}`); } P.fn(f, "r", { a: a, b: b, w: 10 }).in("d+1"); s.arr(P.X(1), P.Y(0), P.X(1), P.Y(0.95), "e", 12).in("b-0.4"); s.t(1580, 300, "truth: all $1$", 66, { c: "e" }).in("b-0.4"); s.t(1580, 430, "measured: a hill", 66, { c: "b" }).in("c+0.8"); } },
+{ draw: (s) => { s.f(960, 210, R`\p{g}{\gamma} = \frac{d}{n}, \qquad \lambda_\pm = \big( 1 \pm \sqrt{\p{g}{\gamma}} \big)^2`, 108).in("a").hl("g", "b-1", "r"); const P = s.plane({ x: [0, 4.2], y: [0, 1.5], box: [330, 370, 1000, 430], step: [1, 5], ticks: true, grid: false, names: ["", ""] }).in(0.3); const g = s.track(0.5, ["d-2", 1.6, 0.06], ["d+1", 2, 0.985]); P.live((x) => { const G = g(), a = (1 - Math.sqrt(G)) ** 2, b = (1 + Math.sqrt(G)) ** 2; return x <= a || x >= b ? 0 : Math.min(1.5, Math.sqrt((b - x) * (x - a)) / (2 * Math.PI * G * Math.max(x, 0.01))); }, "b", { w: 10 }).in(0.4); s.num(1600, 520, () => `$\\gamma = ${g().toFixed(2)}$`, 84, { c: "r" }).in("b"); } },
+{ draw: (s) => { const G = 0.3, a = (1 - Math.sqrt(G)) ** 2, b = (1 + Math.sqrt(G)) ** 2; const f = (x) => (x <= a || x >= b ? 0 : Math.sqrt((b - x) * (x - a)) / (2 * Math.PI * G * x)); const P = s.plane({ x: [0, 7], y: [0, 1], box: [260, 200, 1400, 500], grid: false, bare: true, names: ["", ""] }); P.seg(0, 0, 7, 0, "k", 6).in(0.2); P.fn(f, "q", { a, b, w: 9 }).in(0.4); P.area(f, a, b, "q").in(0.4); [3.6, 4.5, 6.2].forEach((x, i) => s.box(P.X(x), P.Y(0.16), 26, P.Y(0) - P.Y(0.32), "r", { o: 0.6 }).in(`b+${i * 0.2}`)); s.t(P.X(1.1), 780, "could be noise", 62, { c: "q" }).in("c-0.6"); s.t(P.X(4.8), 780, "signal", 62, { c: "r" }).in("c+1"); } },
+{ draw: (s) => { const P = s.plane({ x: [0, 10], y: [0, 1.1], box: [260, 170, 1400, 600], grid: false, bare: true, names: ["", ""] }); P.seg(0, 0, 10, 0, "k", 6).in(0.2); P.seg(0, 0, 0, 1.1, "k", 6).in(0.2); const f = (x) => 0.2 + 0.62 * Math.exp(-x / 1.1) + 0.75 * Math.exp(-((x - 4.2) ** 2) / 0.5) * (x < 4.2 ? 1 : 0) + (x >= 4.2 ? 0.75 * Math.exp(-(x - 4.2) / 0.9) : 0) - 0.05 * Math.max(0, (x - 4.2) / 6); P.fn(f, "b", { a: 0, b: 4.2, w: 12 }).in("a+0.4", "draw", 3); P.fn(f, "e", { a: 4.2, b: 10, w: 12 }).in("d-1", "draw", 2); s.ln([[P.X(4.2), 190], [P.X(4.2), 770]], "r", 6, { dash: "16 14" }).in("c-1.4", "fade"); s.t(P.X(4.2), 830, "weights $\\approx$ examples", 60, { c: "r" }).in("c-1.4"); s.t(1520, 830, "model size", 54, { c: "q" }).in(0.4); s.t(1360, 380, "better again!", 66, { c: "e" }).in("d"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$\\gamma = 0.01, \\quad (1 \\pm \\sqrt\\gamma)^2$", 160, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$0.81$ to $1.21$", 210, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\lambda_\\pm = (1 \\pm \\sqrt{\\gamma})^2, \\; \\gamma = \\frac{d}{n}$\nwhat sticks out is signal", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: The map of a paper", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

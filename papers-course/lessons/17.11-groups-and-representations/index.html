@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>17.11 Groups and representations</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","square",1],"b":["s0l1","same",1],"c":["s0l2","moves",1],"d":["s0l2","list",2],"e":["s0l2","undone",1]},"1":{"a":["s1l1","numbers",1],"b":["s1l1","sine",1],"c":["s1l2","matrices",1],"d":["s1l2","representation",1],"e":["s1l2","representations",1]},"2":{"a":["s2l1","words",1],"b":["s2l1","down",1],"c":["s2l2","along",1],"d":["s2l2","molecule",1],"e":["s2l2","same",1]},"3":{"a":["s3l1","already",1],"b":["s3l1","permutations",1],"c":["s3l2","mirrors",1],"d":["s3l2","shifts",2],"e":["s3l2","side",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="144.218" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="-0.20" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "17.11", title: "Groups and representations", label: "How to read the math in ML papers", thumb: {"tex":"f(\\p{r}{\\rho(g)}\\, x) = \\p{r}{\\rho'(g)}\\, f(x)","words":"Turn first, or turn later"}, scenes: [
+{ draw: (s) => { const a = s.track(0, ["a+0.8", 0.9, 1], ["b+0.6", 0.9, 2], ["b+1.6", 0.8, 3], ["b+2.5", 0.8, 4]); const c = [560, 480], r = 270; const pts = () => [0, 1, 2, 3].map((i) => { const t = (i * Math.PI) / 2 + Math.PI / 4 - (a() * Math.PI) / 2; return [c[0] + r * Math.cos(t), c[1] - r * Math.sin(t)]; }); const l = s.ln([...pts()], "b", 10, { close: true }); l.p.removeAttribute("stroke-dasharray"); l.draws.push(() => l.d("M" + pts().map((p) => p.join(" ")).join("L") + "Z")); l.in(0.3, "fade"); ["r", "g", "e", "b"].forEach((k, i) => { const d = s.dot(0, 0, 28, k); d.fn((q) => { const p = pts()[i]; q.x = p[0]; q.y = p[1]; }).in(0.3); }); s.t(1400, 250, "$G = \\{e, g, g^2, g^3\\}$", 86).in("b+2"); [["$g \\cdot g = g^2$", "d-1.4"], ["$e \\cdot g = g$", "d+0.8"], ["$g^{-1} g = e$", "e-1"]].forEach(([t, k], i) => s.t(1400, 440 + i * 130, t, 80, { c: ["b", "g", "r"][i] }).in(k)); } },
+{ draw: (s) => { s.f(960, 270, R`\p{r}{\rho(g)} = \begin{pmatrix} \cos\alpha & -\sin\alpha \\ \sin\alpha & \cos\alpha \end{pmatrix}`, 104).in("a").hl("r", "a+1", "r"); s.f(960, 560, R`\rho(g h) = \rho(g)\, \rho(h)`, 120).in("2+0.4"); s.t(960, 740, "moves become matrices", 66, { i: true, c: "e" }).in("d-0.4"); s.t(960, 860, "irreps: the smallest blocks", 62, { c: "g" }).in("e-1.4"); } },
+{ draw: (s) => { s.f(960, 230, R`f(\p{r}{\rho(g)}\, x) = f(x)`, 120).in("b-2.4").hl("r", "b-1.6", "r"); s.t(960, 350, "invariant: “cat”", 62, { c: "b" }).in("b-1.4"); s.f(960, 570, R`f(\p{r}{\rho(g)}\, x) = \p{o}{\rho'(g)}\, f(x)`, 120).in("2").hl("r", "e-3.4", "r").hl("o", "e-1.4", "g"); s.t(960, 690, "equivariant: forces, arrows", 62, { c: "e" }).in("d-1"); s.t(960, 850, "$\\rho$ for the input, $\\rho'$ for the output", 60, { c: "q" }).in("e-0.6"); s.t(960, 110, "turn first, or turn later?", 52, { c: "q" }).in(0.3); } },
+{ draw: (s) => { s.table(960, 470, [["group", "its moves", "where"], ["$S_n$", "swap the order", "sets, attention"], ["$\\mathbb{Z}^2$", "shift", "convolution"], ["$SO(3)$", "turn", "spheres, 3D"], ["$SE(3)$", "turn, shift", "proteins"], ["$E(3)$", "turn, shift, mirror", "molecules"]], { cw: [300, 620, 480], rh: 112, size: 74, head: true }).in(0.4); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$f(\\rho(g)x) = \\rho'(g) f(x)$", 160, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "equivariant", 200, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$f(\\rho(g)\\, x) = \\rho'(g)\\, f(x)$\nturn first, or turn later: the same", 104, { w: 1500 }).in(0.1); s.t(960, 850, "Next: The neural tangent kernel", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

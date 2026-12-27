@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>17.8 Optimal transport</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","sand",1],"b":["s0l1","possible",1],"c":["s0l2","carried",1],"d":["s0l2","where",1],"e":["s0l2","distributions",1]},"1":{"a":["s1l1","table",1],"b":["s1l1","coupling",1],"c":["s1l2","needed",1],"d":["s1l2","nu",1],"e":["s1l2","invented",1]},"2":{"a":["s2l1","it",1],"b":["s2l1","price",1],"c":["s2l1","two",1],"d":["s2l2","distance",2],"e":["s2l2","lines",1]},"3":{"a":["s3l1","kl",1],"b":["s3l1","far",1],"c":["s3l1","go",1],"d":["s3l2","closer",1],"e":["s3l2","one",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="136.544" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="-0.20" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "17.8", title: "Optimal transport", label: "How to read the math in ML papers", thumb: {"tex":"\\inf_{\\p{r}{\\gamma} \\in \\Pi(\\mu, \\nu)} \\int \\p{b}{c(x, y)}\\, d\\p{r}{\\gamma}","words":"The cheapest way to move sand"}, scenes: [
+{ draw: (s) => { const P = s.plane({ x: [0, 10], y: [-1.05, 1.05], box: [220, 200, 1480, 560], grid: false, bare: true, names: ["", ""] }); const a = (x) => 0.85 * Math.exp(-((x - 2.4) ** 2) / 0.9), b = (x) => -0.85 * Math.exp(-((x - 7.4) ** 2) / 0.9); P.seg(0, 0, 10, 0, "k", 6).in(0.2); P.fn(a, "b", { a: 0, b: 5, w: 10 }).in(0.4); P.area(a, 0, 5, "b").in(0.4); P.fn(b, "r", { a: 5, b: 10, w: 10 }).in("a+0.4"); P.area(b, 5, 10, "r").in("a+0.4"); [[-0.8, 0.3], [0, 0.6], [0.8, 0.3]].forEach(([d, h], i) => s.bend(P.X(2.4 + d), P.Y(h + 0.2), P.X(7.4 + d) - 12, P.Y(0.06), -90 - 30 * i, "g", 7).in(`b+${(-1 + i * 0.3).toFixed(1)}`)); s.t(P.X(2.4), 550, "$\\mu$", 80, { c: "b" }).in(0.5); s.t(P.X(7.4), 820, "$\\nu$", 80, { c: "r" }).in("a+0.4"); s.t(560, 830, "price: how far", 62, { c: "g" }).in("c-0.4"); } },
+{ draw: (s) => { const M = [["0.3", "0.1", "0"], ["0", "0.2", "0.1"], ["0", "0", "0.3"]]; s.mat(560, 480, M, { cell: [170, 140], size: 64, heat: "g" }).in(0.6); ["0.4", "0.3", "0.3"].forEach((v, i) => s.t(230, 334 + i * 146, `$${v}$`, 66, { c: "b" }).in("2+0.4")); ["0.3", "0.3", "0.4"].forEach((v, i) => s.t(384 + i * 176, 210, `$${v}$`, 66, { c: "r" }).in("c-1")); s.t(140, 480, "$\\mu$", 78, { c: "b" }).in("2+0.4"); s.t(560, 120, "$\\nu$", 78, { c: "r" }).in("c-1"); s.f(1390, 300, R`\p{g}{\gamma}(x, y)`, 120).in("b-0.8").hl("g", "b-0.4", "g"); s.f(1390, 500, R`\gamma \in \Pi(\p{m}{\mu}, \p{n}{\nu})`, 110).in("d-1.4").hl("m", "d-0.6", "b").hl("n", "d-0.2", "r"); s.t(1390, 700, "nothing lost, nothing invented", 60, { i: true }).in("e-1.8"); } },
+{ draw: (s) => { s.f(960, 290, R`W_2(\mu, \nu) = \Big( \p{i}{\inf_{\gamma \in \Pi(\mu, \nu)}} \int \p{c}{\norm{x - y}^2}\, \p{g}{d\gamma(x, y)} \Big)^{1/2}`, 92).in(0.4).hl("i", "a+0.4", "r").hl("g", "b-0.8", "g").hl("c", "b", "b"); s.t(420, 520, "{r:the best plan}", 62).in("a+0.8"); s.t(960, 520, "{b:price}", 62).in("b"); s.t(1420, 520, "{g:amount}", 62).in("b-0.8"); s.table(960, 750, [["$W_1$", "price $\\|x - y\\|$", "earth mover"], ["$W_2$", "price $\\|x - y\\|^2$", "straight paths"]], { cw: [240, 560, 460], rh: 110, size: 72 }).in("2+0.6"); } },
+{ draw: (s) => { const P = s.plane({ x: [0, 10], y: [0, 1.05], box: [260, 150, 1400, 300], grid: false, bare: true, names: ["", ""] }); P.seg(0, 0, 10, 0, "k", 5).in(0.2); const m = s.track(8.4, ["2+0.8", 3, 4]); P.live((x) => 0.9 * Math.exp(-((x - 2) ** 2) / 0.05), "b", { w: 9 }).in(0.4); P.live((x) => 0.9 * Math.exp(-((x - m()) ** 2) / 0.05), "r", { w: 9 }).in(0.4); s.t(560, 560, "$\\mathrm{KL} = \\infty$", 84, { c: "q" }).in("b-0.8"); s.num(1320, 560, () => `$W = ${(m() - 2).toFixed(1)}$`, 84, { c: "e" }).in("2"); s.f(960, 790, R`W_1 = \p{s}{\sup_{\norm{f}_{\text{Lip}} \le 1}} \; \E_\mu[f] - \E_\nu[f]`, 100).in("d+1.4").hl("s", "e-1.4", "r"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$\\mu = \\delta_0, \\quad \\nu = \\delta_3$", 170, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$W_2 = 3$", 220, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\inf_{\\gamma \\in \\Pi(\\mu, \\nu)} \\int c(x, y)\\, d\\gamma$\nbest plan, price times amount", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Itô and Fokker-Planck", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>
