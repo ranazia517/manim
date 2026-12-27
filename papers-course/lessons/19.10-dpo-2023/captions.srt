@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:16,060
+The paper wants to train on pairs: for a question x, people prefer the answer y w over y l. w for winner, l for loser. The older way: first a reward model, then reinforcement learning.
+
+2
+00:00:16,610 --> 00:00:29,709
+Its goal: high reward, but stay close to the model you started from. Beta says how strongly you hold on to it. For this goal, the best answer is known in closed form. The star means: the optimal one.
+
+3
+00:00:30,709 --> 00:00:40,479
+Read it: take the old probability, and push it up where the reward is high. Z of x is the sum over all possible answers. Nobody can compute that!
+
+4
+00:00:41,029 --> 00:00:56,261
+Now the clever idea of the paper: solve for r. Divide by pi ref, take the logarithm, times beta. Now the reward is written with the policy. So the policy itself is a reward model. But the ugly Z is still there.
+
+5
+00:00:57,261 --> 00:01:07,523
+Next, a model for preferences: Bradley and Terry. The probability that people prefer the first answer is the sigmoid of the difference of the two rewards.
+
+6
+00:01:08,073 --> 00:01:22,750
+Difference! Put both rewards in. Each has the same beta log Z of x, because Z depends only on the question, not on the answer. So it cancels. The number that nobody can compute is gone. That is the heart of the paper.
+
+7
+00:01:23,750 --> 00:01:37,361
+Equation seven: the loss. Minus log sigma of the difference. Two fractions, one for the winner, one for the loser. All four probabilities can be read off your two models. No reward model, no sampling.
+
+8
+00:01:37,911 --> 00:01:49,367
+And the gradient? It has a weight: the sigmoid of the reward of the loser, minus that of the winner. So pairs that the model still gets wrong count more. Those that are right hardly count.
+
+9
+00:01:50,367 --> 00:01:56,511
+Your turn. At the start, pi theta equals pi ref. How large is the loss for each pair?
+
+10
+00:02:01,511 --> 00:02:09,468
+Both logarithms are zero. Sigma of zero is one half. So the loss is log two, about zero point six nine.
+
+11
+00:02:10,368 --> 00:02:14,741
+Solve the best policy for the reward. Take a difference. Z is gone.

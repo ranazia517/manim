@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:11,025
+Why does a sampler need many steps? Because the road from noise to picture is bent. A big step along the first direction misses the curve.
+
+2
+00:00:11,575 --> 00:00:18,253
+Two ideas to jump in one go. Learn where the road ends. Or learn the average direction of the whole road.
+
+3
+00:00:19,253 --> 00:00:32,565
+Idea one: consistency models. A function f looks at any point of a road and says where the road ends. So for two points of the same road, f must give the same answer. That is the whole condition.
+
+4
+00:00:33,115 --> 00:00:46,021
+At the end of the road nothing is to do: f of x is x. That is the border condition. And in training, two neighbours must agree. The one with theta minus is a frozen, older copy, the teacher.
+
+5
+00:00:47,021 --> 00:00:58,520
+Idea two: mean flows. v is the speed at one moment, like the needle in the car. u is the average speed from time r to time t: the way, divided by the time.
+
+6
+00:00:59,070 --> 00:01:10,505
+With an average you can jump. One step: the start minus the whole time times u. From one to zero, that is just: noise minus u. In this paper, time one is the noise.
+
+7
+00:01:11,505 --> 00:01:22,918
+But we cannot compute that integral in training. So multiply by t minus r, and take the derivative by t. Product rule on the left, and on the right only v remains.
+
+8
+00:01:23,468 --> 00:01:40,343
+So: u equals v minus t minus r, times the change of u along the road. A target without any integral! d u by d t is a total derivative: z moves too. In code it is a J V P. And at r equals t: u is just v.
+
+9
+00:01:41,343 --> 00:01:47,828
+Your turn. You drive one hour at forty, then one hour at eighty. What is v at the end, and what is u?
+
+10
+00:01:52,828 --> 00:01:55,559
+The needle says eighty. The average is sixty.
+
+11
+00:01:56,459 --> 00:02:01,003
+Learn the end of the road, or its average direction. Then one step is enough.

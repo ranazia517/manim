@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:12,391
+A large model writes slowly: one pass for each word. But checking many words costs only one pass, too. So let a small, fast model guess a few words.
+
+2
+00:00:12,941 --> 00:00:21,709
+The large one checks all at once. Right, right, right, wrong. Keep the good ones, fix the wrong one, go on. Four words for one big pass.
+
+3
+00:00:22,709 --> 00:00:32,479
+When is a guess right? The small model picked x with chance q of x. The large one would give it p of x. Is p larger or equal? Accept it, always.
+
+4
+00:00:33,029 --> 00:00:44,229
+Is p smaller? Then the small model says this word too often. Accept only with chance p over q. Both cases in one line: the minimum of one, and p over q.
+
+5
+00:00:45,229 --> 00:00:58,328
+And if it is rejected? Then draw a new word. But not from p! From what is missing: the places where p is larger than q. Max of zero, and p minus q. Then make it sum to one again.
+
+6
+00:00:58,878 --> 00:01:09,438
+The two halves fit together exactly. What the small model gives too little, the correction gives back. So the final text has exactly the distribution of the large model.
+
+7
+00:01:10,438 --> 00:01:21,937
+How fast does it get? That depends on how often guesses are accepted. The average chance is the sum of the minimum of p and q: the green part. The overlap of the two models.
+
+8
+00:01:22,487 --> 00:01:34,753
+If they are similar, you gain a lot. If not, nothing. The quality never changes, only the speed. Today many models guess for themselves, with small extra heads. The rule stays the same.
+
+9
+00:01:35,753 --> 00:01:44,265
+Your turn. The small model gives a word chance zero point eight, the large one zero point four. How often is it accepted?
+
+10
+00:01:49,265 --> 00:01:50,396
+Half of the time.
+
+11
+00:01:51,296 --> 00:01:57,035
+A small model guesses, a large one checks. The text is exactly the large model's.

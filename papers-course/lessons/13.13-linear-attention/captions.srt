@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:13,564
+Three tables multiplied. The result does not depend on the brackets. But the cost does! Q times K transposed first: a table of n times n. Huge.
+
+2
+00:00:14,114 --> 00:00:21,410
+K transposed times V first: a table of d times d. Small. Same answer, and the n squared is gone.
+
+3
+00:00:22,410 --> 00:00:34,954
+But there is softmax. It sits around Q K transposed, and holds the bracket shut. So replace it. Write the weight as an inner product of two feature vectors: phi of q, phi of k.
+
+4
+00:00:35,504 --> 00:00:47,856
+Phi must give positive numbers, so that they can be shares. The paper uses e l u plus one. Then the bracket opens. The price: it is not exactly the same attention any more.
+
+5
+00:00:48,856 --> 00:00:59,907
+Now look at one word at a time. The table in the bracket is a sum over all words so far. So keep it, and for each new word add one small piece: k v transposed.
+
+6
+00:01:00,457 --> 00:01:11,699
+That is a state, S t. It has a fixed size, for any length of the text. So linear attention is a recurrent network in disguise. The title of the paper says just that.
+
+7
+00:01:12,699 --> 00:01:21,147
+Why does not everybody use it? A state of fixed size cannot remember everything. If you only add, old and new things blur together.
+
+8
+00:01:21,697 --> 00:01:34,625
+So the newer papers change this one line. They let the state forget, or replace old entries. That leads to gates, state space models and delta rules. You will read them next. All start from this line.
+
+9
+00:01:35,625 --> 00:01:41,833
+Your turn. Ten thousand tokens become twenty thousand. How does the cost of linear attention change?
+
+10
+00:01:46,833 --> 00:01:50,652
+It doubles. With normal attention it would be four times as much.
+
+11
+00:01:51,552 --> 00:01:55,840
+Move the brackets, and n squared becomes n. The state has a fixed size.

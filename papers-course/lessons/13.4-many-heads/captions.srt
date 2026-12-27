@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:08,145
+One word has many questions. Who did it? Which word does it belong to? What came just before?
+
+2
+00:00:08,695 --> 00:00:18,530
+One softmax can only give one set of shares. So we take several attentions, side by side. Each with its own small tables. Those are the heads.
+
+3
+00:00:19,530 --> 00:00:34,037
+The paper writes: head i is an attention, with Q W i Q, K W i K, V W i V. The upper Q is not a power. It is a name: the table for the queries. The lower i: the number of the head.
+
+4
+00:00:34,587 --> 00:00:43,909
+Then Concat: put the results side by side, as one long row. And at the end one more table, W O, that mixes them. O for output.
+
+5
+00:00:44,909 --> 00:00:56,579
+Do many heads cost more? No. The width is shared. Five hundred and twelve, divided by eight heads: sixty four each. Eight small attentions cost about as much as one big one.
+
+6
+00:00:57,129 --> 00:01:07,817
+Rule: d k equals d model over h. So h must divide d model. In code, no loop is needed. One reshape, and the heads are just one more axis.
+
+7
+00:01:08,817 --> 00:01:19,526
+Do the heads really learn different things? Some do. Researchers found heads that look at the word before. Heads that find an earlier copy of the same text: induction heads.
+
+8
+00:01:20,076 --> 00:01:27,735
+But others do nearly nothing. Whole heads can be removed, with little loss. So be careful with nice stories about single heads.
+
+9
+00:01:28,735 --> 00:01:34,964
+Your turn. d model is one thousand and twenty four, with sixteen heads. How wide is one head?
+
+10
+00:01:39,964 --> 00:01:41,052
+Sixty four.
+
+11
+00:01:41,952 --> 00:01:45,813
+Several small attentions side by side, then glued and mixed.

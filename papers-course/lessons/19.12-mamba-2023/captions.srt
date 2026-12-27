@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:15,100
+Section two starts with an equation from physics. h prime: the speed of change of a hidden state h. It depends on h itself, and on the input x. The output y is read from h.
+
+2
+00:00:15,650 --> 00:00:29,474
+A: how the memory fades. B: how new things come in. C: how it is read out. Careful: h is a vector with N numbers, and N here is the size of the state, not the number of data. A new paper, a new N.
+
+3
+00:00:30,474 --> 00:00:42,399
+Words come in steps, not in flowing time. So the equation is cut into steps of the size Delta. The results get a bar. A bar is the matrix exponential of Delta times A.
+
+4
+00:00:42,949 --> 00:00:58,245
+Now it looks like a recurrent network: old state times A bar, plus new input times B bar. Delta is a step size: with a large Delta, the old memory fades and the new word counts. With a small one, the word is nearly ignored.
+
+5
+00:00:59,245 --> 00:01:11,811
+Up to here everything was known. A, B, C and Delta were the same for every word. The new idea of Mamba: B, C and Delta become functions of the input. x in brackets, that is all.
+
+6
+00:01:12,361 --> 00:01:28,659
+Now the model can choose at each word: remember, or let it pass. The paper calls it selection. For Delta they use a small linear layer, and then softplus, so that it's always positive. A step can't be negative: again the symbol explains the function.
+
+7
+00:01:29,659 --> 00:01:44,507
+The authors show a nice special case. One state, A minus one, B one. Then everything becomes one line: h t is one minus g times the old state, plus g times the new word. g is a number between zero and one.
+
+8
+00:01:45,057 --> 00:01:55,937
+That is the gate from the recurrent networks of nineteen ninety seven! So the new and the old meet. When you read a paper, always look for the special case. That's where you understand it.
+
+9
+00:01:56,937 --> 00:02:02,100
+Your turn. In the special case, Delta is nearly zero. What happens to the state?
+
+10
+00:02:07,100 --> 00:02:09,916
+It stays as it is. The word is passed over.
+
+11
+00:02:10,816 --> 00:02:14,315
+Cut time into steps, and let each word choose its own step.

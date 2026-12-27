@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:11,175
+A language model must guess the next word. So it must not see it. But attention looks at all words, also the later ones. That would be cheating.
+
+2
+00:00:11,725 --> 00:00:20,173
+So we close the upper part of the table. Word three may look at one, two and three. Not at four. What stays open is a triangle.
+
+3
+00:00:21,173 --> 00:00:30,069
+How do you close a cell in a formula? You add minus infinity to the score. Then comes softmax: e to the minus infinity is zero.
+
+4
+00:00:30,619 --> 00:00:41,947
+Why not simply set it to zero before? Because e to the zero is one. That word would still get a share. With minus infinity it gets nothing, and the others still add up to one.
+
+5
+00:00:42,947 --> 00:00:54,595
+So the full line has an extra M: softmax of Q K transposed over root d k, plus M. M is zero where looking is allowed, and minus infinity where it is not.
+
+6
+00:00:55,145 --> 00:01:07,881
+For the causal mask: M i j is minus infinity, if j is larger than i. Often the paper does not write M at all. It only says: we use causal, or masked, self-attention.
+
+7
+00:01:08,881 --> 00:01:16,902
+Two more kinds. Padding: short texts in a batch are filled up with empty words. Nobody should look at them: a closed column.
+
+8
+00:01:17,452 --> 00:01:29,185
+And one trap in the code: sometimes one means open, sometimes one means closed. In PyTorch, both exist. If a model learns suspiciously fast, check the mask first.
+
+9
+00:01:30,185 --> 00:01:35,113
+Your turn. In causal attention, how many words can the very first word look at?
+
+10
+00:01:40,113 --> 00:01:41,500
+One. Only itself.
+
+11
+00:01:42,400 --> 00:01:46,283
+Add minus infinity before softmax, and the cell gets zero.

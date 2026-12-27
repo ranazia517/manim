@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:12,625
+The model writes one word after the other. For each new word, it needs the keys and values of all words before. They have not changed. So why compute them again?
+
+2
+00:00:13,175 --> 00:00:21,367
+Keep them. That is the K V cache. For a new word: one new query, one new key, one new value. The rest is read from memory.
+
+3
+00:00:22,367 --> 00:00:34,271
+How much memory? Two, for K and V. Times L layers. Times the number of heads. Times the width of a head. Times T, the tokens so far. Times the bytes for each number.
+
+4
+00:00:34,821 --> 00:00:44,720
+An example: thirty two layers, thirty two heads of one hundred twenty eight, eight thousand tokens, two bytes. That is four gigabytes. For one single user.
+
+5
+00:00:45,720 --> 00:00:54,467
+Which factor can be made smaller? The heads. Multi-query attention, M Q A: many queries, but only one head for keys and values.
+
+6
+00:00:55,017 --> 00:01:07,347
+That is very small, but a bit worse. The middle way: G Q A, grouped queries. Several query heads share one key head. Thirty two queries, eight keys: the cache is four times smaller.
+
+7
+00:01:08,347 --> 00:01:20,550
+This is why papers separate two phases. Prefill: read the whole question at once. That is a lot of computing. Decode: write one word at a time. That is a lot of reading from memory.
+
+8
+00:01:21,100 --> 00:01:31,852
+They have their own names: time to first token, T T F T. And tokens per second. A trick can help one and hurt the other. So always ask: which one is measured?
+
+9
+00:01:32,852 --> 00:01:36,905
+Your turn. The text becomes twice as long. What happens to the cache?
+
+10
+00:01:41,905 --> 00:01:44,999
+It doubles too. It grows in a straight line with T.
+
+11
+00:01:45,899 --> 00:01:50,443
+Keep keys and values. The bill grows with layers, key heads and tokens.

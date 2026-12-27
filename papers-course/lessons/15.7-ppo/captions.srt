@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:12,199
+Playing is expensive. So you want to use the same games for several steps. But after the first step, the policy is a new one, and the games came from the old.
+
+2
+00:00:12,749 --> 00:00:27,618
+The ratio repairs that: new chance over old chance. Careful, here r is not the reward! It starts at exactly one. One point two means: this action is now twenty percent more likely. That is importance weighting.
+
+3
+00:00:28,618 --> 00:00:41,823
+Ratio times advantage: maximise that, and you get the policy gradient again. But nothing stops it. If A is positive, the ratio wants to go to infinity. The policy jumps, and breaks.
+
+4
+00:00:42,373 --> 00:00:55,131
+So clip: cut the ratio off at one minus epsilon and one plus epsilon. Epsilon is often zero point two. Outside, the curve is flat. No slope, no reason to go further.
+
+5
+00:00:56,131 --> 00:01:10,595
+Now the whole formula: the minimum of the plain and the clipped one. For a good action, the curve climbs, and stops at one plus epsilon. For a bad action, it is the other way round: it stops at one minus epsilon.
+
+6
+00:01:11,145 --> 00:01:19,337
+Why the min? If the policy went the wrong way, the plain part is smaller, and it still has a slope. So a mistake can always be repaired.
+
+7
+00:01:20,337 --> 00:01:30,491
+In the paper you find three terms. The clipped part. Minus c one times the critic's mistake. Plus c two times the entropy, a reward for staying curious.
+
+8
+00:01:31,041 --> 00:01:44,289
+In code all signs are flipped, because optimisers go down. So if your code says minus min, that is right. And watch the ratio in practice: if it leaves the band too often, the learning rate is too high.
+
+9
+00:01:45,289 --> 00:01:53,055
+Your turn. Epsilon is zero point two, the ratio is one point five, and A is ten. What is the clipped value?
+
+10
+00:01:58,055 --> 00:02:00,103
+Twelve. And the slope there is zero.
+
+11
+00:02:01,003 --> 00:02:05,077
+The ratio compares new with old. The clip says: not too far.

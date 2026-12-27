@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:14,673
+N pictures and N texts from the internet. One network makes a vector from each picture: I. Another one from each text: T. Then all inner products: a table, N times N.
+
+2
+00:00:15,223 --> 00:00:21,303
+On the diagonal are the pairs that belong together. There the numbers should be large. Everywhere else small.
+
+3
+00:00:22,303 --> 00:00:31,071
+Read a row: here is a picture, which text fits? A softmax along the row, and the right answer is on the diagonal. That gives one loss.
+
+4
+00:00:31,621 --> 00:00:45,168
+Read a column: here is a text, which picture fits? A softmax down the column. A second loss. Take the average. The formula looks long, but it is the same thing twice. Only the running index changes.
+
+5
+00:00:46,168 --> 00:00:56,813
+Now the surprise: this model can sort pictures into classes that it was never trained for. Write each class as a sentence: a photo of a dog, a photo of a cat.
+
+6
+00:00:57,363 --> 00:01:09,033
+Compare the picture with each sentence, and take the best. That is called zero shot: no example of the task was shown. The classes are just words, and you may write new ones at any time.
+
+7
+00:01:10,033 --> 00:01:24,390
+A newer version, SigLIP, drops the softmax. Each cell of the table is its own question: does this pair fit, yes or no? A sigmoid for each cell. The label z is plus one on the diagonal, minus one elsewhere.
+
+8
+00:01:24,940 --> 00:01:38,060
+The good thing: a cell does not need to know the others. So the batch can be spread over many machines more easily. And b? Most cells are no. The bias b starts very negative, so that the beginning is calm.
+
+9
+00:01:39,060 --> 00:01:44,393
+Your turn. The batch has one thousand pairs. How many negatives does each picture have?
+
+10
+00:01:49,393 --> 00:01:53,511
+Nine hundred and ninety nine. And the table has one million cells.
+
+11
+00:01:54,411 --> 00:01:59,360
+One table. Rows: picture asks text. Columns: text asks picture.

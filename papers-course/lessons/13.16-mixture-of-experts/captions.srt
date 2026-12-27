@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:11,367
+Instead of one feed-forward layer: many. Each one is called an expert. But one word uses only a few of them. A small router decides.
+
+2
+00:00:11,917 --> 00:00:20,493
+It compares the word with a vector e i for each expert. An inner product: a score. The k best experts work, the others rest.
+
+3
+00:00:21,493 --> 00:00:36,319
+The output: u, plus the sum over all experts of g i times F F N i of u. It looks as if all are computed. But g i is zero for all outside the top k. And zero times something is not computed.
+
+4
+00:00:36,869 --> 00:00:48,944
+So there are two sizes. Total parameters, what is stored. Active parameters, what works for one token. For example: six hundred billion in total, thirty seven billion active.
+
+5
+00:00:49,944 --> 00:00:59,139
+A problem. Early in training, one expert is a bit better. So it gets more words, and learns more, and gets even more. The others never wake up.
+
+6
+00:00:59,689 --> 00:01:15,497
+The old cure: an extra loss. f i is the share of words that expert i gets, P i its mean score. The sum of f times P is smallest when all are used equally. But this loss also pulls the model away from its real goal.
+
+7
+00:01:16,497 --> 00:01:26,929
+The newer way has no extra loss. Add a small number b i to each score, only for choosing. Is an expert too busy? Lower its b. Too lazy? Raise it.
+
+8
+00:01:27,479 --> 00:01:40,620
+The weight g still uses the pure score. So the bias changes who works, but not how loud they speak. One small detail in the formula, and it matters: s plus b in the choice, only s in the value.
+
+9
+00:01:41,620 --> 00:01:46,975
+Your turn. There are sixty four experts, and k is four. How many work for one token?
+
+10
+00:01:51,975 --> 00:01:55,580
+Four. The other sixty have weight zero, and are not computed.
+
+11
+00:01:56,480 --> 00:02:01,344
+A router picks k experts. Total is what you store, active is what works.
