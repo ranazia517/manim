@@ -1,0 +1,88 @@
+{
+ "title": "19.12 Mamba (2023)",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Mamba (2023): Selection and Discretisation | ML Paper Math 19.12",
+  "about": "We read the core of the Mamba paper: from the continuous system to the discrete one, the bars over A and B, how Δ, B and C become functions of the input, and why that is called selection.",
+  "learn": [
+   "h′ = Ah + Bx and its discrete form",
+   "What Δ does",
+   "Selection: Δ, B, C depend on x"
+  ],
+  "references": [
+   "Gu and Dao, Mamba: https://arxiv.org/abs/2312.00752"
+  ],
+  "tags": [
+   "Mamba",
+   "state space models",
+   "paper explained"
+  ],
+  "next": "19.13 Flow Matching (2022)"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Section two starts with an equation from physics. h prime: the speed of change of a hidden state h. It depends on h itself, and on the input x. The output y is read from h.",
+   "pause": 0.55,
+   "chapter": "In flowing time"
+  },
+  {
+   "id": "s0l2",
+   "text": "A: how the memory fades. B: how new things come in. C: how it is read out. Careful: h is a vector with N numbers, and N here is the size of the state, not the number of data. A new paper, a new N.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Words come in steps, not in flowing time. So the equation is cut into steps of the size Delta. The results get a bar. A bar is the matrix exponential of Delta times A.",
+   "pause": 0.55,
+   "chapter": "The bars"
+  },
+  {
+   "id": "s1l2",
+   "text": "Now it looks like a recurrent network: old state times A bar, plus new input times B bar. Delta is a step size: with a large Delta, the old memory fades and the new word counts. With a small one, the word is nearly ignored.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Up to here everything was known. A, B, C and Delta were the same for every word. The new idea of Mamba: B, C and Delta become functions of the input. x in brackets, that is all.",
+   "pause": 0.55,
+   "chapter": "Selection"
+  },
+  {
+   "id": "s2l2",
+   "text": "Now the model can choose at each word: remember, or let it pass. The paper calls it selection. For Delta they use a small linear layer, and then softplus, so that it's always positive. A step can't be negative: again the symbol explains the function.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "The authors show a nice special case. One state, A minus one, B one. Then everything becomes one line: h t is one minus g times the old state, plus g times the new word. g is a number between zero and one.",
+   "pause": 0.55,
+   "chapter": "A gate"
+  },
+  {
+   "id": "s3l2",
+   "text": "That is the gate from the recurrent networks of nineteen ninety seven! So the new and the old meet. When you read a paper, always look for the special case. That's where you understand it.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. In the special case, Delta is nearly zero. What happens to the state?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "It stays as it is. The word is passed over.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "Cut time into steps, and let each word choose its own step.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

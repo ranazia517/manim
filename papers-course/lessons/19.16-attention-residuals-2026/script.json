@@ -1,0 +1,90 @@
+{
+ "title": "19.16 Attention Residuals (2026)",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Attention Residuals (2026): Attention Over Depth | ML Paper Math 19.16",
+  "about": "A 2026 technical report asks: why should every layer get the plain sum of all layers before it? Attention Residuals replaces the sum by attention over depth. We read it with nothing but what you already know.",
+  "learn": [
+   "The residual stream as a sum",
+   "αᵢ→ₗ: weights over layers",
+   "Blocks: O(L²) made cheap"
+  ],
+  "references": [
+   "Attention Residuals: https://arxiv.org/abs/2603.15031",
+   "He and others, Deep Residual Learning: https://arxiv.org/abs/1512.03385",
+   "Vaswani and others, Attention Is All You Need: https://arxiv.org/abs/1706.03762"
+  ],
+  "tags": [
+   "attention residuals",
+   "transformer depth",
+   "paper explained"
+  ],
+  "next": "19.17 A current theory paper (2026)"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "A paper from two thousand twenty six. You need nothing new to read it. Start with the usual rule: h plus f of h. Write it out for all layers.",
+   "pause": 0.55,
+   "chapter": "A plain sum"
+  },
+  {
+   "id": "s0l2",
+   "text": "Then the input of layer l is the first state, plus everything that the layers before have added. All with the weight one! Layer fifty gets a sum of forty nine things, mixed together, and can't choose. The words in a text can choose, by attention. The layers can't.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The change is one letter: the ones become alpha. Read the index: from i, arrow, to l. How much does layer l take from layer i? In the sum over i all the alphas give one.",
+   "pause": 0.55,
+   "chapter": "Equation one"
+  },
+  {
+   "id": "s1l2",
+   "text": "And how do you get alpha? A query for the layer, a key for each earlier output, a softmax. Phi is the exponential of the dot product. So it is exactly attention, but over depth instead of over words.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "One detail is pretty. The query isn't computed from the text. It is a learned vector, one for each layer. And it begins at zero.",
+   "pause": 0.55,
+   "chapter": "The query"
+  },
+  {
+   "id": "s2l2",
+   "text": "What happens then? You saw this in the last module: with a zero query all scores are the same, so softmax gives equal weights. So at the beginning it is an average over all layers, nearly the old plain sum. During the training the weights become different. A safe start, as with the zeros in LoRA.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Now the cost. Every layer looks back at all before it: that's L squared. L is below a thousand, but all these outputs must stay in memory. So the layers are grouped into N blocks. Within a block, the plain sum. Between the blocks, attention.",
+   "pause": 0.55,
+   "chapter": "Blocks"
+  },
+  {
+   "id": "s3l2",
+   "text": "The memory falls from L vectors to N. They tested it in a model with forty eight billion weights. Then the questions you always ask: compared with what? At the same cost? And has somebody else repeated it? It is a report, still young.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. Layer five looks back at five things, with a zero query. How large is each alpha?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "One fifth. Equal scores, equal weights.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "A sum with ones becomes a sum with weights. You read a paper of 2026.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

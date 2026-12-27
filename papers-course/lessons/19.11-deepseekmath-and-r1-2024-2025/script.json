@@ -1,0 +1,89 @@
+{
+ "title": "19.11 DeepSeekMath and R1 (2024, 2025)",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "GRPO in DeepSeekMath and R1, As Written | ML Paper Math 19.11",
+  "about": "Group Relative Policy Optimization, exactly as it is written in the DeepSeekMath and DeepSeek-R1 papers: the group advantage, the clipped ratio, the per-answer average, and the KL penalty.",
+  "learn": [
+   "Aᵢ from the group itself",
+   "The double sum and 1/|oᵢ|",
+   "What R1 used as reward"
+  ],
+  "references": [
+   "Shao and others, DeepSeekMath: https://arxiv.org/abs/2402.03300",
+   "DeepSeek-AI, DeepSeek-R1: https://arxiv.org/abs/2501.12948"
+  ],
+  "tags": [
+   "GRPO",
+   "DeepSeek R1",
+   "paper explained"
+  ],
+  "next": "19.12 Mamba (2023)"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Take one question q. The old model writes G answers: o one to o G. Each answer gets a reward: r i. For example one, if the result is right, and zero if not.",
+   "pause": 0.55,
+   "chapter": "One group"
+  },
+  {
+   "id": "s0l2",
+   "text": "In R1 there are sixteen answers for each question. The hat now is not needed: advantage A i is the reward minus the mean of the group, divided by the standard deviation. So there is no extra network that estimates the value. The group is its own ruler.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Now the objective. At first it looks like a wall. So from the outside in. The E: over questions, and over groups of answers written by the old model. Then the average over the G answers.",
+   "pause": 0.55,
+   "chapter": "The long formula"
+  },
+  {
+   "id": "s1l2",
+   "text": "Then one over the length of o i, and a sum over t: the average over the words. The bars here mean the length! So a long answer doesn't count more than a short one. Inside: one number for each word.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Inside stands an old friend: the clipped term of PPO. The ratio: new probability of this word, over the old one. Times the advantage. And the same with the ratio held between one minus epsilon and one plus epsilon.",
+   "pause": 0.55,
+   "chapter": "Inside"
+  },
+  {
+   "id": "s2l2",
+   "text": "The minimum of both: take the more careful one. Then minus beta times a KL to the reference model. Look at the plan: ratio, clip, min, minus KL. Four known pieces, in a new order.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "The R1 paper uses this with very simple rewards. One: is the result right? A rule can check it. Two: is the format right? Both count the same. No reward network.",
+   "pause": 0.55,
+   "chapter": "R1"
+  },
+  {
+   "id": "s3l2",
+   "text": "And one strange number: the clip epsilon is ten. That allows huge ratios, so there is hardly any clipping at all. In PPO, zero point two is usual. So always look in the appendix. The formula is the same, but one number makes it a different method.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. All sixteen answers are right. What are the advantages?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "All zero. The mean is one, so nothing can be learned here. Good questions are neither too easy nor too hard.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "A group of answers is its own ruler. The rest is PPO with a KL.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

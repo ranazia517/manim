@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>19.16 Attention Residuals (2026)</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","six",1],"b":["s0l1","layers",1],"c":["s0l2","added",1],"d":["s0l2","choose",1],"e":["s0l2","can't",2]},"1":{"a":["s1l1","alpha",1],"b":["s1l1","i",2],"c":["s1l2","alpha",1],"d":["s1l2","product",1],"e":["s1l2","words",1]},"2":{"a":["s2l1","vector",1],"b":["s2l1","zero",1],"c":["s2l2","weights",1],"d":["s2l2","sum",1],"e":["s2l2","different",1]},"3":{"a":["s3l1","memory",1],"b":["s3l1","attention",1],"c":["s3l2","n",1],"d":["s3l2","what",1],"e":["s3l2","it",2]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="170.862" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="169.66" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "19.16", title: "Attention Residuals (2026)", label: "How to read the math in ML papers", thumb: {"tex":"h_l = \\sum_i \\p{r}{\\alpha_{i \\to l}}\\, f_i(h_i)","words":"Read the paper: AttnRes"}, scenes: [
+{ draw: (s) => { s.f(960, 210, R`h_{l+1} = h_l + f_l(h_l)`, 104).in(0.4); s.f(960, 440, R`h_l = \p{o}{1} \cdot h_1 + \sum_{i=1}^{l-1} \p{o}{1} \cdot f_i(h_i)`, 100).in("b-0.6").hl("o", "c", "r"); for (let i = 0; i < 9; i++) { s.box(420 + i * 120, 790, 96, 110, i === 8 ? "b" : "q", { t: `$${i + 1}$`, size: 48, o: 0.2 }).in("c-1"); if (i < 8) s.bend(420 + i * 120, 725, 1380, 725, -(16 + (8 - i) * 9), "r", 4).in("c+0.4"); } s.t(960, 905, "layers, all with the same weight", 50, { c: "q" }).in("c-1"); } },
+{ draw: (s) => { s.f(960, 250, R`h_l = \p{a}{\alpha_{0 \to l}} \cdot h_1 + \sum_{i=1}^{l-1} \p{a}{\alpha_{i \to l}} \cdot f_i(h_i)`, 88).in(0.4).hl("a", "a-0.6", "r"); s.f(960, 530, R`\p{a}{\alpha_{i \to l}} = \frac{\phi(q_l, k_i)}{\sum_{j=0}^{l-1} \phi(q_l, k_j)}`, 92).in("c-0.4").hl("a", "c-0.4", "r"); s.f(960, 740, R`\phi(q, k) = \exp\big( q^T \text{RMSNorm}(k) \big)`, 92).in("2+3.4"); s.t(960, 880, "attention over depth, not over words", 60, { i: true, c: "b" }).in("e-1.6"); } },
+{ draw: (s) => { s.f(960, 220, R`q_l = w_l \in \R^d, \qquad w_l = \p{z}{0} \text{ at the start}`, 96).in(0.5).hl("z", "b", "r"); const B = s.bars(430, 740, [0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125], { w: 100, gap: 52, h: 900, vals: false, c: Array(8).fill("b") }).in("2+1"); B.to("d+0.4", [0.27, 0.03, 0.05, 0.02, 0.1, 0.06, 0.14, 0.33]); s.t(960, 810, "layer $i$", 54, { c: "q" }).in("2+1"); s.t(960, 910, "$\\alpha_{i \\to l}$, an example, not measured", 48, { c: "q", i: true }).in("2+1"); } },
+{ draw: (s) => { s.f(960, 200, R`O(L\, d) \;\longrightarrow\; O(\p{n}{N}\, d)`, 100).in(0.5).hl("n", "a+2.4", "r"); [0, 1, 2, 3].forEach((b) => { s.box(420 + b * 360, 500, 310, 200, "b", { o: 0.12 }).in("a+2.4"); [0, 1, 2].forEach((k) => s.box(325 + b * 360 + k * 95, 500, 76, 110, "q", { o: 0.3 }).in("a-0.8")); if (b < 3) s.bend(420 + b * 360, 390, 1500, 390, -(18 + (3 - b) * 14), "r", 7).in("b"); }); s.t(960, 660, "inside: plain sum.   {r:between: attention}", 60).in("b"); ["compared with what?", "at the same cost?", "repeated by others?"].forEach((t, i) => s.t(420 + i * 540, 830, t, 58, { i: true, c: "g" }).in(`d+${(i * 1.6 - 0.4).toFixed(1)}`)); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$q_5 = 0, \\quad i = 0, \\ldots, 4$", 160, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$\\alpha_{i \\to 5} = \\tfrac{1}{5}$", 170, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$h_l = \\sum_i \\alpha_{i \\to l}\\, f_i(h_i)$\nattention over depth", 104, { w: 1500 }).in(0.1); s.t(960, 850, "Next: A current theory paper (2026)", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>
