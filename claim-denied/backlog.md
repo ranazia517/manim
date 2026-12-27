@@ -72,6 +72,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 - 065 The tree that owns itself, 1890. Verdict "Family tree". `065-tree/065-tree.mp4`
+- 066 The town that banned dying, 2012. Verdict "Dead end". `066-nodying/066-nodying.mp4`
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
