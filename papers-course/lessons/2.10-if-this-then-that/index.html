@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>2.10 If this, then that</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","too",1],"b":["s0l1","brace",1],"c":["s0l1","condition",1],"d":["s0l2","zero",1],"e":["s0l2","relu",1]},"1":{"a":["s1l1","indicator",1],"b":["s1l1","zero",1],"c":["s1l2","counting",1],"d":["s1l2","share",1],"e":["s1l3","equals",1]},"2":{"a":["s2l1","helpers",1],"b":["s2l1","one",2],"c":["s2l2","down",1],"d":["s2l2","up",1],"e":["s2l3","four",1]},"3":{"a":["s3l1","walls",1],"b":["s3l1","wall",1],"c":["s3l1","upper",1],"d":["s3l2","wild",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="98.22" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="97.02" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "2.10", title: "If this, then that", label: "How to read the math in ML papers", thumb: {"tex":"\\begin{cases}1 & x>0\\\\ 0 & \\text{else}\\end{cases}","words":"Math can say IF"}, scenes: [
+{ draw: (s) => { const f = s.f(960, 360, R`f(x) = \p{b}{\begin{cases} \p{u}{x} & \p{v}{\text{if } x > 0} \\ \p{w}{0} & \p{z}{\text{otherwise}} \end{cases}}`, 130).in("a-0.3"); f.hl("v z", "c-0.2", "b", "2"); f.hl("u v", "2+1", "r", "d+0.8").hl("w z", "d+1", "r"); s.code(620, 720, [["if x > 0:   return x", "2+0.6"], ["else:       return 0", "d+0.6"]], 50); } },
+{ draw: (s) => { s.f(960, 210, R`\mathbf{1}[\,3 > 2\,] = 1 \qquad \mathbf{1}[\,3 > 7\,] = 0`, 100).in("a-0.2"); const G = ["7", "2", "1", "4", "9"], T = ["7", "2", "7", "4", "9"]; s.t(330, 450, R`$\hat{y}_i$`, 74, { c: "b" }).in("c-1.4"); s.t(330, 560, "$y_i$", 74, { c: "e" }).in("c-1.4"); s.t(330, 690, R`$\mathbf 1[\cdot]$`, 74, { c: "r" }).in("c-0.6"); G.forEach((g, i) => { const x = 560 + i * 190; s.t(x, 450, `$${g}$`, 80).in("c-1.4"); s.t(x, 560, `$${T[i]}$`, 80).in("c-1.4"); s.t(x, 690, g === T[i] ? "$1$" : "$0$", 90, { c: g === T[i] ? "r" : "q" }).in(`c+${(-0.4 + i * 0.25).toFixed(2)}`); }); s.f(1610, 690, R`4 \text{ of } 5`, 80, { c: "r" }).in("c+1.4"); s.f(960, 890, R`\text{accuracy} = \frac{1}{n}\sum_{i=1}^{n} \mathbf{1}[\,\hat{y}_i = y_i\,]`, 96).in("d-1.4"); } },
+{ draw: (s) => { s.f(420, 260, R`\operatorname{sign}(x)`, 100, { c: "r" }).in("a"); s.f(960, 260, R`\lfloor x \rfloor`, 120, { c: "b" }).in("2+0.5"); s.f(1500, 260, R`\lceil x \rceil`, 120, { c: "e" }).in("d-1.4"); const mk = (cx, r) => s.plane({ x: [-3, 3], y: [-3, 3], box: [cx - 210, 380, 420, 420], step: [1, 1], names: ["", ""] }).in(r); const A = mk(420, "a+0.3"), B = mk(960, "c-0.6"), C = mk(1500, "d-0.8"); A.seg(-3, -1, 0, -1, "r", 9).in("b-0.6"); A.seg(0, 1, 3, 1, "r", 9).in("b-1.2"); for (let k = -3; k < 3; k++) { B.seg(k, k, k + 1, k, "b", 9).in(`c+${((k + 3) * 0.12).toFixed(2)}`); C.seg(k, k + 1, k + 1, k + 1, "e", 9).in(`d+${((k + 3) * 0.12).toFixed(2)}`); } s.t(960, 900, R`$\lfloor 3.7 \rfloor = 3$`, 80, { c: "b" }).in("3+0.6"); s.t(1500, 900, R`$\lceil 3.7 \rceil = 4$`, 80, { c: "e" }).in("e-0.6"); s.t(420, 900, R`$\operatorname{sign}(-0.2) = -1$`, 72, { c: "r" }).in("b"); } },
+{ draw: (s) => { const P = s.plane({ x: [-1, 3], y: [0, 2], box: [180, 230, 860, 600], names: ["$x$", ""], grid: false }).in(0.2); const F = (x) => s.clamp(x, 0.5, 1.5); P.fn((x) => x, "l", { a: 0, b: 2, w: 8 }).in("a-1"); P.fn(F, "r", { w: 11 }).in("a", "draw", 1.4); P.seg(-1, 0.5, 3, 0.5, "b", 5, { dash: "14 14" }).in("b-0.4", "fade"); P.seg(-1, 1.5, 3, 1.5, "b", 5, { dash: "14 14" }).in("c-0.4", "fade"); s.f(1480, 380, R`\operatorname{clip}(x,\, \p{l}{0.5},\, \p{h}{1.5})`, 92).in("a-0.4").hl("l", "b", "b").hl("h", "c", "b"); s.t(1480, 600, "$0.2 \\to 0.5$\n$1.1 \\to 1.1$\n$9 \\to 1.5$", 84).in("c+1"); s.t(960, 950, "keeps steps from getting too wild", 62, { i: true, c: "q" }).in("d-1"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$\\sum_{i=1}^{n} \\mathbf{1}[\\,x_i < 0\\,]$", 110, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "how many $x_i$ are negative", 92, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "brace: if, else\n$\\mathbf{1}[\\cdot]$: 1 if true, else 0", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: What the dots mean", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

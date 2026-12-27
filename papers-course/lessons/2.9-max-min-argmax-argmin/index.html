@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>2.9 Max, min, argmax, argmin</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","hill",1],"b":["s0l1","high",1],"c":["s0l1","where",1],"d":["s0l2","five",1],"e":["s0l2","three",1]},"1":{"a":["s1l1","use",1],"b":["s1l1","bird",1],"c":["s1l1","sure",1],"d":["s1l1","dog",2],"e":["s1l2","change",1]},"2":{"a":["s2l1","lowest",1],"b":["s2l1","loss",1],"c":["s2l2","sign",1],"d":["s2l2","f",2]},"3":{"a":["s3l1","sup",1],"b":["s3l1","min",1],"c":["s3l2","one",3],"d":["s3l2","one",4],"e":["s3l3","inf",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="115.51" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="114.31" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "2.9", title: "Max, min, argmax, argmin", label: "How to read the math in ML papers", thumb: {"tex":"\\p{r}{\\max}\\;\\;\\text{or}\\;\\;\\p{b}{\\arg\\max}","words":"Height or place?"}, scenes: [
+{ draw: (s) => { const F = (x) => 1 + 4 * Math.exp(-((x - 3) ** 2) / 2.2); const P = s.plane({ x: [0, 7], y: [0, 6], box: [180, 170, 980, 740], step: [1, 1], ticks: true, names: ["$x$", "$f(x)$"] }).in(0.2); P.fn(F, "k").in("a-0.4", "draw", 1.2); P.dot(3, 5, 20, "o").in("a+1"); P.seg(0, 5, 3, 5, "r", 9).in("b"); P.seg(3, 0, 3, 5, "b", 9).in("c"); s.f(1540, 340, R`\p{m}{\max_{x}} f(x) = \p{v}{5}`, 96).in("2").hl("m", "2+0.5", "r").hl("v", "d", "r").show("v", "d-0.1"); s.t(1540, 470, "the height", 60, { c: "r" }).in("d"); s.f(1540, 680, R`\p{m}{\argmax_{x}} f(x) = \p{v}{3}`, 90).in("e-1.6").hl("m", "e-1.4", "b").hl("v", "e", "b").show("v", "e-0.1"); s.t(1540, 820, "the place", 60, { c: "b" }).in("e"); } },
+{ draw: (s) => { const b = s.bars(420, 740, [0.2, 0.7, 0.1], { w: 170, gap: 70, h: 640, c: ["q", "r", "q"], vals: true, dp: 1, size: 56 }).in("a+0.4"); ["cat", "dog", "bird"].forEach((t, i) => s.t(b.X(i), 820, t, 64, { c: i === 1 ? "b" : "k" }).in("a+1.6")); s.f(1420, 260, R`\max_{c}\; p_c = 0.7`, 92, { c: "r" }).in("c-1.6"); s.f(1420, 470, R`\argmax_{c}\; p_c = \text{dog}`, 92, { c: "b" }).in("d-1"); s.f(1420, 760, R`\theta^{*} = \p{a}{\argmin_{\theta}}\; L(\theta)`, 92).in("e+1.6").hl("a", "e+2.4", "e"); } },
+{ draw: (s) => { const F = (x) => 2.6 * Math.exp(-((x - 3) ** 2) / 1.6); const P = s.plane({ x: [0, 6], y: [-3, 3], box: [200, 170, 860, 720], names: ["$x$", ""], grid: false }).in(0.2); const k = s.track(-1, ["2+0.4", 0.8, 1], ["c", 1.4, -1]); P.live((x) => k() * F(x), "k").in(0.3); P.run(() => [3, k() * 2.6], 20, "r").in(0.3); P.seg(3, -3, 3, 3, "b", 5, { dash: "14 14" }).in("c-0.4", "fade"); s.f(1500, 380, R`\min_{\theta} L(\theta)`, 110, { c: "r" }).in("a"); s.f(1500, 660, R`\argmax_x f(x)`, 92).in("d-1.6"); s.f(1500, 820, R`= \argmin_x -f(x)`, 92, { c: "b" }).in("d-0.6"); } },
+{ draw: (s) => { s.f(960, 200, R`\p{a}{\sup} \approx \max \qquad \p{b}{\inf} \approx \min`, 120).in("a-0.4").hl("a", "a", "r").hl("b", "a+0.5", "b"); const P = s.plane({ x: [0, 13], y: [0, 1.25], box: [300, 420, 1320, 440], names: ["$n$", ""], grid: false }).in("2"); for (let n = 1; n <= 12; n++) P.dot(n, 1 - 1 / n, 13, "k").in(`2+${(1 + n * 0.12).toFixed(2)}`); P.seg(0, 1, 13, 1, "r", 7, { dash: "18 14" }).in("c-0.2", "fade"); P.t(11.2, 1.14, R`$\sup = 1$`, 66, { c: "r" }).in("d-0.2"); P.t(8.4, 0.55, R`$1 - \frac{1}{n}$`, 80).in("2+1"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "the: 0.1 $\\quad$ blue: 0.8 $\\quad$ red: 0.1", 88, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "arg max = blue\nmax = 0.8", 80, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\max$ : how high?\n$\\arg\\max$ : where?", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: If this, then that", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

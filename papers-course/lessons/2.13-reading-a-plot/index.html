@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>2.13 Reading a plot</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","plot",1],"b":["s0l1","axis",1],"c":["s0l2","left",1],"d":["s0l2","higher",1]},"1":{"a":["s1l1","axis",1],"b":["s1l1","ten",2],"c":["s1l2","line",1],"d":["s1l2","factor",1],"e":["s1l3","giant",1]},"2":{"a":["s2l1","band",1],"b":["s2l1","differ",1],"c":["s2l2","clear",1],"d":["s2l2","interval",1]},"3":{"a":["s3l1","start",1],"b":["s3l1","ninety",1],"c":["s3l2","the",2],"d":["s3l2","fooled",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="139.242" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="138.04" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "2.13", title: "Reading a plot", label: "How to read the math in ML papers", thumb: {"tex":"10^{\\p{r}{1}}\\;\\;10^{\\p{r}{2}}\\;\\;10^{\\p{r}{3}}","words":"Read the axes first"}, scenes: [
+{ draw: (s) => { const P = s.plane({ x: [0, 10], y: [0, 5], box: [330, 150, 1200, 700], names: ["", ""], step: [2, 1] }).in(0.2); const A = (x) => 0.35 + 4.2 * Math.exp(-0.42 * x), B = (x) => 0.9 + 3.8 * Math.exp(-0.5 * x) + 0.012 * x * x; P.fn(A, "b").in(0.5); P.fn(B, "r").in(0.7); const X = s.t(930, 930, "training steps", 70, { c: "k", b: true }).in("b"); s.t(200, 480, "loss", 70, { b: true }).in("c+0.6"); s.arr(200, 560, 200, 720, "e").in("d-0.8"); s.t(200, 780, "lower is\nbetter", 50, { c: "e" }).in("d-0.6"); P.t(8.5, 0.95, "training data", 52, { c: "b" }).in("d+1.8"); P.t(8.6, 2.45, "new data", 52, { c: "r" }).in("d+3"); } },
+{ draw: (s) => { const F = (x) => 4 * x ** -0.3; const P = s.plane({ x: [0, 1000], y: [0, 4.2], box: [180, 230, 680, 560], names: ["", "loss"], grid: false }).in(0.2); P.fn(F, "r", { a: 1, N: 600 }).in(0.5); [["$0$", 0], ["$500$", 500], ["$1000$", 1000]].forEach(([t, v]) => P.t(v, -0.28, t, 44, { c: "q" }).in(0.3)); const Q = s.plane({ x: [0, 3], y: [-0.4, 0.75], box: [1080, 230, 680, 560], names: ["", "loss"], step: [1, 0.25] }).in("a-0.2"); s.t(1420, 930, "compute, log axis", 50).in("a"); ["1", "10", "100", "1000"].forEach((t, i) => s.t(Q.X(i), 850, `$${t}$`, 52, { c: "r" }).in(`a+${(i * 0.5).toFixed(1)}`)); Q.fn((x) => Math.log10(4 * (10 ** x) ** -0.3), "r").in("c-0.6"); s.t(520, 930, "compute, normal axis", 50).in(0.4); } },
+{ draw: (s) => { const P = s.plane({ x: [0, 10], y: [0, 5], box: [260, 170, 1400, 660], names: ["steps", "score"], step: [2, 1] }).in(0.2); const A = (x) => 4 * (1 - Math.exp(-0.45 * x)), B = (x) => 3.6 * (1 - Math.exp(-0.55 * x)); const band = (F, w, c, r) => { let d = ""; const N = 60; for (let i = 0; i <= N; i++) { const x = i / 6; d += `${i ? "L" : "M"}${P.X(x).toFixed(1)} ${P.Y(F(x) + w * Math.min(1, x / 2)).toFixed(1)}`; } for (let i = N; i >= 0; i--) { const x = i / 6; d += `L${P.X(x).toFixed(1)} ${P.Y(F(x) - w * Math.min(1, x / 2)).toFixed(1)}`; } s.ln(d + "Z", "n", 0, { fill: c, o: 0.22 }).in(r, "fade"); }; band(A, 0.45, "r", "a-0.2"); P.fn(A, "r").in(0.5); band(B, 0.5, "b", "2"); P.fn(B, "b").in("2"); s.t(960, 960, "std, standard error, or 95% interval?", 60, { i: true, c: "q" }).in("d-3"); } },
+{ draw: (s) => { const k = s.track(0, ["c-1.6", 1.6, 1]); const lo = () => 90 * (1 - k()); const g = [92.1, 94.3]; [0, 1].forEach((i) => { const x = 760 + i * 400, n = s.box(x, 0, 220, 10, i ? "r" : "b", { fill: i ? "r" : "b", o: 1, r: 4, sw: 0 }).in(0.3, "fade"); const top = () => 850 - (600 * (g[i] - lo())) / (95 - lo()); n.fn((v) => { v.y = (850 + top()) / 2; }); s.each(() => { const h = 850 - top(); n.b.setAttribute("height", h.toFixed(1)); n.b.setAttribute("y", (-h / 2).toFixed(1)); }); s.t(x, 910, i ? "B" : "A", 70).in(0.3); const l = s.t(x, 0, `$${g[i]}$`, 64).in(0.5, "fade"); l.fn((v) => { v.y = top() - 45; }); }); s.ln([[560, 850], [1360, 850]], "k", 5).in(0.2, "fade"); s.ln([[560, 850], [560, 200]], "k", 5).in(0.2, "fade"); s.num(460, 850, () => `$${Math.round(lo())}$`, 66, { c: "r" }).in("a-0.6"); s.t(460, 250, "$95$", 60, { c: "q" }).in(0.4); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "both axes: $1,\\; 10,\\; 100$\n a straight line down", 80, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "a power law: $y = a\\,x^{-b}$", 92, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "1. axes   2. scale\n3. curves   4. band", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: The big sigma is a loop", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>
