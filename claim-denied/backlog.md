@@ -66,6 +66,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 059 The will that started a baby race, 1926. Verdict "Heir raising". `30UgJF3MTUk`, 27 Dec 14:00
 - 060 The Whisky War over Hans Island, 1984 to 2022. Verdict "On the rocks". `ZadIQd_DWr0`, 27 Dec 15:00
 - 061 The Englishman who posted himself, 1900. Verdict "Signed for". `wYypogA3Xek`, 27 Dec 16:00
+- 062 The bank with half a million cheeses, since 1953. Verdict "Grate idea". `hwmZOZe1DYQ`, 27 Dec 17:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
