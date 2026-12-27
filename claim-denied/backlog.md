@@ -66,9 +66,9 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 059 The will that started a baby race, 1926. Verdict "Heir raising". `30UgJF3MTUk`, 27 Dec 14:00
 - 060 The Whisky War over Hans Island, 1984 to 2022. Verdict "On the rocks". `ZadIQd_DWr0`, 27 Dec 15:00
 - 061 The Englishman who posted himself, 1900. Verdict "Signed for". `wYypogA3Xek`, 27 Dec 16:00
-- 062 The bank with half a million cheeses, since 1953. Verdict "Grate idea". `hwmZOZe1DYQ`, 27 Dec 17:00
-- 063 The Swedish Number, 2016. Verdict "Good call". `YfY0gNigZrI`, 27 Dec 18:00
-- 064 Cows painted like zebras, 2019. Verdict "Bug fixed". `oNYcD8A-1mQ`, 27 Dec 19:00
+- 062 The bank with half a million cheeses, since 1953. Verdict "Grate idea". `hwmZOZe1DYQ`, 28 Dec 04:00
+- 063 The Swedish Number, 2016. Verdict "Good call". `YfY0gNigZrI`, 28 Dec 06:00
+- 064 Cows painted like zebras, 2019. Verdict "Bug fixed". `oNYcD8A-1mQ`, 28 Dec 08:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
