@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>11.7 Gaussian processes</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","numbers",1],"b":["s0l1","curves",1],"c":["s0l1","different",1],"d":["s0l2","kernel",1],"e":["s0l2","places",1]},"1":{"a":["s1l1","points",1],"b":["s1l1","them",1],"c":["s1l1","out",1],"d":["s1l2","are",1],"e":["s1l2","none",1]},"2":{"a":["s2l1","band",1],"b":["s2l1","values",1],"c":["s2l1","saw",1],"d":["s2l2","subtract",1],"e":["s2l2","measurements",1]},"3":{"a":["s3l1","them",1],"b":["s3l1","next",1],"c":["s3l1","optimisation",1],"d":["s3l2","width",1],"e":["s3l2","three",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="144.550" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="-0.20" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "11.7", title: "Gaussian processes", label: "How to read the math in ML papers", thumb: {"tex":"f \\sim \\mathcal{GP}(\\p{b}{m}, \\p{r}{k})","words":"A bell over functions"}, scenes: [
+{ draw: (s) => { const P = s.plane({ x: [0, 10], y: [-3, 3], box: [180, 330, 1560, 560], grid: false, names: ["$x$", "$f$"] }).in(0.2); const u = s.rng(9); ["b", "r", "e", "g", "q"].forEach((c, i) => { const a = Array.from({ length: 7 }, () => [(u() - 0.5) * 1.9, 0.3 + u() * 1.5, u() * 6.28]); P.fn((x) => a.reduce((t, [m, w, p]) => t + m * Math.sin(w * x + p), 0), c, { w: 8 }).in(`b+${(-0.6 + i * 0.5).toFixed(1)}`); }); s.f(960, 200, R`f \sim \mathcal{GP}\big(\p{m}{m(x)},\; \p{k}{k(x, x')}\big)`, 116).in("2").hl("m", "2+2", "b").hl("k", "d-0.4", "r"); } },
+{ draw: (s) => { const X = [1.5, 4, 7.5], Y = [-0.8, 1.2, -0.3], k = (a, b) => Math.exp(-((a - b) ** 2) / 2.4); const K = X.map((a, i) => X.map((b, j) => k(a, b) + (i === j ? 1e-4 : 0))); const inv = ((m) => { const n = m.length, a = m.map((r, i) => [...r, ...r.map((_, j) => (i === j ? 1 : 0))]); for (let i = 0; i < n; i++) { const p = a[i][i]; a[i] = a[i].map((v) => v / p); for (let j = 0; j < n; j++) if (j !== i) { const f = a[j][i]; a[j] = a[j].map((v, q) => v - f * a[i][q]); } } return a.map((r) => r.slice(n)); })(K); const mu = (x) => X.reduce((t, xi, i) => t + k(x, xi) * X.reduce((q, _, j) => q + inv[i][j] * Y[j], 0), 0), sd = (x) => Math.sqrt(Math.max(0, 1 - X.reduce((t, xi, i) => t + k(x, xi) * X.reduce((q, xj, j) => q + inv[i][j] * k(x, xj), 0), 0))); const P = s.plane({ x: [0, 10], y: [-3, 3], box: [180, 180, 1560, 660], grid: false, names: ["$x$", ""] }).in(0.2); const q = []; for (let i = 0; i <= 100; i++) q.push([P.X(i / 10), P.Y(mu(i / 10) + 2 * sd(i / 10))]); for (let i = 100; i >= 0; i--) q.push([P.X(i / 10), P.Y(mu(i / 10) - 2 * sd(i / 10))]); s.ln(q, "b", 1, { fill: "b", o: 0.2, close: true }).in("c-0.8", "fade"); const u = s.rng(3); for (let c = 0; c < 6; c++) { const a = Array.from({ length: 5 }, () => [(u() - 0.5) * 1.5, 0.4 + u() * 1.2, u() * 6.28]), g = (x) => a.reduce((t, [m, w, p]) => t + m * Math.sin(w * x + p), 0), z = X.map((x, i) => g(x)); const h = (x) => mu(x) + g(x) - X.reduce((t, xi, i) => t + k(x, xi) * X.reduce((r, _, j) => r + inv[i][j] * z[j], 0), 0); P.fn(h, "l", { w: 5 }).in(`b+${(-0.6 + c * 0.12).toFixed(2)}`); } P.fn(mu, "b", { w: 10 }).in("2+0.4"); X.forEach((x, i) => P.dot(x, Y[i], 22, "r").in(`a+${(-0.4 + i * 0.2).toFixed(1)}`)); } },
+{ draw: (s) => { s.f(960, 290, R`\mu_* = \p{k}{k_*^\top} \p{i}{(K + \p{n}{\sigma^2 I})^{-1}} \p{y}{y}`, 124).in("a+0.8").hl("k", "a+2.6", "b").hl("y", "b-0.4", "r"); s.f(960, 600, R`\sigma_*^2 = \p{a}{k(x_*, x_*)} - \p{b}{k_*^\top (K + \sigma^2 I)^{-1} k_*}`, 108).in("2").hl("a", "2+1.2", "r").hl("b", "d-0.2", "e"); s.t(600, 780, "full doubt", 66, { c: "r" }).in("2+1.4"); s.t(1330, 780, "explained by the data", 66, { c: "e" }).in("d"); s.t(960, 110, "one for the line, one for the band", 56, { c: "q" }).in(0.3); } },
+{ draw: (s) => { const P = s.plane({ x: [0, 10], y: [-2.4, 2.4], box: [180, 190, 940, 460], grid: false, bare: true, names: ["", ""] }); const w = (x) => 0.1 + 0.95 * Math.abs(Math.sin(x * 0.55 + 0.35)) , m = (x) => 0.9 * Math.sin(x * 0.7); const q = []; for (let i = 0; i <= 100; i++) q.push([P.X(i / 10), P.Y(m(i / 10) + w(i / 10))]); for (let i = 100; i >= 0; i--) q.push([P.X(i / 10), P.Y(m(i / 10) - w(i / 10))]); s.ln(q, "b", 1, { fill: "b", o: 0.2, close: true }).in(0.3, "fade"); P.fn(m, "b", { w: 9 }).in(0.3); P.dot(2.2, m(2.2) + w(2.2), 22, "r").in("b-0.4"); P.t(2.2, m(2.2) + w(2.2) + 0.5, "try here next", 58, { c: "r" }).in("b-0.2"); s.t(1530, 330, "expensive tests", 66).in("a+0.4"); s.t(1530, 440, "Bayesian optimisation", 66, { c: "r" }).in("c-0.4"); s.t(1530, 550, "infinitely wide networks", 66, { c: "b" }).in("d-0.4"); s.f(960, 830, R`\text{cost} = O(n^3)`, 110).in("e-1.6"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$k_* = 0 \\;\\Rightarrow\\; \\mu_* = \\;?\\quad \\sigma_*^2 = \\;?$", 96, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$\\mu_* = 0, \\;\\; \\sigma_*^2 = k(x_*, x_*)$", 100, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$f \\sim \\mathcal{GP}(m, k)$\ndata pins the curves", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: PCA", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

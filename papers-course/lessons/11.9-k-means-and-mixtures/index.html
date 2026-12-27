@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>11.9 K-means and mixtures</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","points",1],"b":["s0l1","random",1],"c":["s0l1","centre",1],"d":["s0l2","points",1],"e":["s0l2","moves",2]},"1":{"a":["s1l1","minimising",1],"b":["s1l1","centre",1],"c":["s1l1","centres",1],"d":["s1l2","stops",1],"e":["s1l2","best",1]},"2":{"a":["s2l1","version",1],"b":["s2l1","mixture",1],"c":["s2l2","each",1],"d":["s2l2","all",1],"e":["s2l2","one",2]},"3":{"a":["s3l1","again",1],"b":["s3l1","softmax",1],"c":["s3l1","distances",1],"d":["s3l2","k-means",1],"e":["s3l2","temperatures",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="132.398" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="-0.20" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "11.9", title: "K-means and mixtures", label: "How to read the math in ML papers", thumb: {"tex":"\\p{r}{\\gamma_{ik}} = \\frac{\\pi_k \\mathcal{N}_k(x_i)}{\\sum_j \\pi_j \\mathcal{N}_j(x_i)}","words":"Yours, or half yours?"}, scenes: [
+{ draw: (s) => { const u = s.rng(23), n = () => Math.sqrt(-2 * Math.log(u() + 1e-9)) * Math.cos(6.2832 * u()), pt = []; [[430, 360], [1010, 290], [800, 760]].forEach(([x, y]) => { for (let i = 0; i < 26; i++) pt.push([x + n() * 85, y + n() * 72]); }); let C = [[620, 560], [860, 520], [700, 830]]; const H = [C], A = []; for (let k = 0; k < 5; k++) { const a = pt.map(([x, y]) => C.map(([p, q]) => (x - p) ** 2 + (y - q) ** 2).reduce((b, v, i, l) => (v < l[b] ? i : b), 0)); A.push(a); C = C.map((c, i) => { const m = pt.filter((_, j) => a[j] === i); return m.length ? [m.reduce((t, v) => t + v[0], 0) / m.length, m.reduce((t, v) => t + v[1], 0) / m.length] : c; }); H.push(C); } const T = ["d-0.6", "d+1.4", "d+3", "e-0.6"], S = ["c-0.4", "d+0.8", "d+2.4", "e-1"]; const col = ["r", "b", "e"]; pt.forEach(([x, y], j) => { s.dot(x, y, 14, "l").in(0.3); S.forEach((r, k) => { const d = s.dot(x, y, 14, col[A[k][j]]).in(r, "fade"); if (k < 3) d.out(S[k + 1]); }); }); col.forEach((c, i) => { const p = s.track(H[0][i], ...T.map((r, k) => [r, 0.7, H[k + 1][i]])); const d = s.dot(0, 0, 32, c, { st: "k" }).in("b-0.4"); d.fn((q) => { [q.x, q.y] = p(); }); }); s.t(1540, 360, "1. join the nearest", 64).in("c-0.6"); s.t(1540, 480, "2. move to the middle", 64).in("d-0.8"); } },
+{ draw: (s) => { s.f(960, 350, R`\p{o}{\min_{\mu_1, \ldots, \mu_K}} \; \sum_{i=1}^{n} \; \p{m}{\min_{k}}\; \|x_i - \p{u}{\mu_k}\|^2`, 130).in(0.4).hl("m u", "b+0.6", "b").hl("o", "c-0.8", "r"); s.t(560, 640, "move the centres", 68, { c: "r" }).in("c-0.4"); s.t(1360, 640, "nearest centre", 68, { c: "b" }).in("b+1"); s.t(960, 850, "start several times, keep the best", 66, { i: true }).in("e-1.6"); } },
+{ draw: (s) => { s.f(960, 200, R`p(x) = \sum_{k} \p{p}{\pi_k}\, \mathcal{N}(x;\, \mu_k, \Sigma_k)`, 104).in("a+0.6").hl("p", "b-1", "r"); const P = s.plane({ x: [-4, 5], y: [0, 0.32], box: [140, 400, 900, 420], grid: false, bare: true, names: ["", ""] }); const a = (x) => 0.6 * 0.4 * Math.exp(-((x + 1) ** 2) / 2), b = (x) => (0.4 * 0.4 / 1.1) * Math.exp(-((x - 2) ** 2) / 2.42); P.seg(-4, 0, 5, 0, "k", 5).in(0.3); P.fn(a, "b", { w: 9 }).in(0.4); P.fn(b, "r", { w: 9 }).in(0.6); const x0 = 0.75; P.seg(x0, 0, x0, a(x0), "b", 10).in("c-0.6"); P.seg(x0 + 0.12, 0, x0 + 0.12, b(x0), "r", 10).in("c-0.4"); P.dot(x0, 0, 20, "k").in("2"); s.f(1440, 540, R`\p{g}{\gamma_{ik}} = \frac{\pi_k\, \mathcal{N}_k(x_i)}{\sum_j \pi_j\, \mathcal{N}_j(x_i)}`, 88).in("d-2").hl("g", "e-2.6", "g"); s.t(1440, 760, `$${(a(x0) / (a(x0) + b(x0))).toFixed(2)}$ and $${(b(x0) / (a(x0) + b(x0))).toFixed(2)}$`, 84).in("e-0.6"); } },
+{ draw: (s) => { s.f(960, 260, R`\gamma_{i} = \p{s}{\softmax}\Big(\!-\frac{\|x_i - \mu_k\|^2}{2\, \p{t}{\sigma^2}}\Big)`, 120).in(0.5).hl("s", "b-0.6", "r").hl("t", "d-1.8", "b"); const v = s.track([0.42, 0.35, 0.23], ["2+0.6", 2, [0.98, 0.015, 0.005]]); [0, 1, 2].forEach((i) => { const b = s.ln("", "b", 2, { fill: "b", o: 1 }).in("b", "fade"); b.p.removeAttribute("stroke-dasharray"); b.draws.push(() => b.d(`M${690 + i * 200} 820V${820 - v()[i] * 340}h140V820Z`)); }); s.ln([[650, 820], [1270, 820]], "k", 6).in("b"); s.t(400, 660, "soft", 72, { c: "q" }).in("b+0.4"); s.t(1530, 660, "narrow bells:\nhard", 72, { c: "r" }).in("d-0.6"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$\\gamma_{i1} = \\gamma_{i2} = \\tfrac12$", 140, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "right between two heaps", 96, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "k-means: one owner\nmixture: shares $\\gamma_{ik}$", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: EM and the lower bound", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>
