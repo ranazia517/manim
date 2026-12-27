@@ -68,6 +68,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 061 The Englishman who posted himself, 1900. Verdict "Signed for". `wYypogA3Xek`, 27 Dec 16:00
 - 062 The bank with half a million cheeses, since 1953. Verdict "Grate idea". `hwmZOZe1DYQ`, 27 Dec 17:00
 - 063 The Swedish Number, 2016. Verdict "Good call". `YfY0gNigZrI`, 27 Dec 18:00
+- 064 Cows painted like zebras, 2019. Verdict "Bug fixed". `oNYcD8A-1mQ`, 27 Dec 19:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
