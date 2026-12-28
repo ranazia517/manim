@@ -6,14 +6,14 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 const HOME = dirname(fileURLToPath(import.meta.url)), clean = (w) => w.replace(/[^\p{L}\p{N}_'-]/gu, "").toLowerCase(), wide = (s) => s.replace(/</g, "＜").replace(/>/g, "＞");
 const STYLE = /<style>[\s\S]*<\/style>/.exec(readFileSync(join(HOME, "../olympiad-course/build.mjs"), "utf8"))[0];
-const words = (l) => (Array.isArray(l) ? l[0] : l), pause = (l, d) => (Array.isArray(l) ? l[1] : d), file = join(HOME, "thumbs.json"), thumbs = existsSync(file) ? JSON.parse(readFileSync(file)) : {};
+const words = (l) => (Array.isArray(l) ? l[0] : l), pause = (l, d) => (Array.isArray(l) ? l[1] : d);
 const GSAP = join(homedir(), ".cache/explainers/gsap.min.js"); // a copy on disk, so that many pages at once do not depend on the network
 if (!existsSync(GSAP)) { mkdirSync(dirname(GSAP), { recursive: true }); writeFileSync(GSAP, await (await fetch("https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js")).text()); }
 let nn;
 globalThis.video = (o) => {
   const slug = `${nn}-${o.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`, dir = join(HOME, "lessons", slug);
   mkdirSync(join(dir, "assets"), { recursive: true });
-  const lines = [], MARKS = {}, sounds = [["0.35", "jingle", 0.5], ["2.0", "whoosh", 0.4]], scenes = o.scenes.map((z) => ({ ...z }));
+  const lines = [], MARKS = {}, sounds = [["0.35", "jingle", 0.5], ["2.0", "whoosh", 0.4]], scenes = o.scenes.map((z) => ({ night: o.night, ...z }));
   scenes.forEach((z, i) => {
     const say = [...z.say]; MARKS[i] = {};
     if (z.try) { z.tryAt = String(say.length + 1); z.hintAt = String(say.length + z.try.length); say.push(...z.try); z.wait ??= 6; }
@@ -70,8 +70,7 @@ ${js}
 </body>
 </html>
 `);
-  thumbs[slug] = o.thumb;
+  writeFileSync(join(dir, "thumb.json"), JSON.stringify(o.thumb) + "\n");
   console.log(slug, lines.reduce((a, l) => a + l.text.split(" ").length, 0), "words");
 };
 for (nn of process.argv.slice(2)) await import(`./modules/${nn}.mjs`);
-writeFileSync(file, `{\n${Object.keys(thumbs).sort().map((k) => ` ${JSON.stringify(k)}: ${JSON.stringify(thumbs[k])}`).join(",\n")}\n}\n`);
