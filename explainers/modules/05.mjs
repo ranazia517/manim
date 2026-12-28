@@ -5,7 +5,7 @@ video({
   learn: ["What flows in a wire, and how slow it really is", "Why the lamp still lights at once", "What volts, amps and ohms mean, with a picture of water", "What comes out of the wall, and why birds can sit on a power line"],
   refs: ["OpenStax, University Physics 2: current, drift velocity, resistance: https://openstax.org/books/university-physics-volume-2/pages/9-2-model-of-conduction-in-metals", "OpenStax, College Physics 2e: electric hazards and the human body: https://openstax.org/books/college-physics-2e/pages/20-6-electric-hazards-and-the-human-body", "International Electrotechnical Commission, World plugs: https://www.iec.ch/world-plugs"],
   tags: ["how does electricity work", "electricity explained", "current and voltage", "electrons", "ohms law", "physics for beginners", "volts and amps"],
-  thumb: { scene: 4, at: "3", view: [120, 60, 1700], words: ["Slower than", "a snail?!"], y: 150, size: 100, col: "#c8381a" },
+  thumb: { scene: 4, at: "3", view: [120, 60, 1700], words: ["Slower than", "a snail?!"], y: 440, size: 100, col: "#c8381a" },
   scenes: [
     { k: "ask", chapter: "The question",
       say: ["You press a switch, and the lamp is on [a!click*0.7]at once.", "Now a surprise. Inside the wire, the tiny things that move are slower than a [b!pop]snail. From the switch to the lamp, one of them would need [c]hours.", "So how can the lamp light up at once?", "When you can answer that, you understand [d!ding*0.5]electricity. Let us start with what is inside a wire."],

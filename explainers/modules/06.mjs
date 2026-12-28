@@ -5,7 +5,7 @@ video({
   learn: ["Newton's answer: everything pulls everything", "Why heavy and light things fall together", "Why the Moon and the astronauts never hit the ground", "Einstein's answer: curved space and slow time"],
   refs: ["NASA, Apollo 15 hammer and feather drop: https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html", "OpenStax, University Physics 1, Gravitation: https://openstax.org/books/university-physics-volume-1/pages/13-introduction", "LIGO, What are gravitational waves: https://www.ligo.caltech.edu/page/what-are-gw", "Einstein Online, From gravity to curved spacetime: https://www.einstein-online.info/en/spotlight/geometry_force/"],
   tags: ["how does gravity work", "gravity explained", "newton apple", "einstein gravity", "general relativity", "why do astronauts float", "curved space"],
-  thumb: { scene: 8, at: "3", view: [0, 60, 1500], words: ["Nothing pulls", "the apple?!"], y: 130, size: 104, col: "#c8381a" },
+  thumb: { scene: 8, at: "3+3", view: [390, 60, 1530], words: ["Nothing pulls", "the apple?!"], y: 440, size: 104, col: "#c8381a" },
   scenes: [
     { k: "ask", chapter: "The question",
       say: ["An apple falls from a tree. You have seen things fall [a!pop]your whole life. But why does it fall?", "There are two famous answers. Newton says: the Earth [b!pop]pulls the apple down.", "Einstein says: [c!pop]nothing pulls it. The apple goes straight on, and it is the ground that comes up.", "That sounds crazy. By the end of this video it will make [d!ding*0.5]sense. We start with Newton."],

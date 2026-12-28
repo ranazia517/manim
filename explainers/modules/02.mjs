@@ -5,7 +5,7 @@ video({
   learn: ["The real reason a wing gets lift, and how to feel it with your own hand", "Why the famous answer about the longer path is wrong", "How a plane can fly upside down", "What a stall is, and what happens when the engines stop"],
   refs: ["NASA Glenn Research Center, What is lift?: https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/what-is-lift/", "NASA Glenn, Incorrect lift theory: https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/foilw1/", "University of Cambridge, How wings really work (H. Babinsky): https://www.cam.ac.uk/research/news/how-wings-really-work", "H. Babinsky, How do wings work? Physics Education 38, 497 (2003): https://doi.org/10.1088/0031-9120/38/6/001", "D. McLean, Understanding Aerodynamics, Wiley (2012)"],
   tags: ["how do airplanes fly", "how do planes fly", "lift", "aerodynamics", "airplane wing", "Bernoulli", "stall"],
-  thumb: { scene: 4, at: "4", view: [180, 190, 1420], words: ["How planes", "REALLY fly"], col: "#1f5fa8" },
+  thumb: { scene: 0, at: "2", view: [0, 100, 1700], words: ["How planes", "REALLY fly"], y: 425, size: 112, col: "#1f5fa8" },
   scenes: [
     { k: "ask", chapter: "The question",
       say: ["A big jet can weigh two hundred and forty tonnes. That is [a!pop]about fifty elephants.", "And under it, there is only [b]air.", "So what holds it up?", "Maybe you learned an answer at school, about a curved wing and a longer path. That answer is [c!oops*0.6]wrong.", "The real answer is simpler. You can feel it with [d!ding*0.6]your own hand."],
