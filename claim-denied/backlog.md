@@ -76,6 +76,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 067 The town with one person, Monowi, since 2004. Verdict "One of a kind". `067-one/067-one.mp4`
 - 068 The goat they tried to turn into a man, 1932. Verdict "No kidding". `068-kid/068-kid.mp4`
 - 069 The garden shed that became London's top restaurant, 2017. Verdict "Five stars". `069-shed/069-shed.mp4`
+- 070 The jet that ran out of fuel and landed on a race track, 1983. Verdict "Nice landing". `070-glide/070-glide.mp4`
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
