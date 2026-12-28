@@ -83,6 +83,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 074 The art students' fake holiday, 1998. Verdict "First class". `074-holiday/074-holiday.mp4`
 - 075 The world's worst orchestra, 1970. Verdict "Noteworthy". `075-orchestra/075-orchestra.mp4`
 - 076 The coffee pot that got the first webcam, 1991. Verdict "Good grounds". `076-coffee/076-coffee.mp4`
+- 077 The bridge that did not meet in the middle, 2003. Verdict "Mind the gap". `077-bridge/077-bridge.mp4`
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
