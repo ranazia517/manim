@@ -80,6 +80,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 073 The road sign that was out of the office, 2008. Verdict "Out of office". `R0B9pkZnSHA`, 29 Dec 06:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
+- 074 The art students' fake holiday, 1998. Verdict "First class". `074-holiday/074-holiday.mp4`
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
