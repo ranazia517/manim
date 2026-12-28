@@ -76,6 +76,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 069 The garden shed that became London's top restaurant, 2017. Verdict "Five stars". `YmxUqjTSOC8`, 28 Dec 18:00
 - 070 The jet that ran out of fuel and landed on a race track, 1983. Verdict "Nice landing". `7fXxImrCa9g`, 28 Dec 20:00
 - 071 The suitcase of pepperoni and the hotel ban, 2001. Verdict "Gull-ty". `E49LuyjFays`, 28 Dec 22:00
+- 072 The town that put mirrors on its mountain, 1913 to 2013. Verdict "Bright idea". `N7RNuNpiE-c`, 29 Dec 04:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
