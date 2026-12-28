@@ -103,3 +103,16 @@ window.RUN = (s, P, x, y, z, ref, v, cols, rs, { out, tail = 260, hold = 0, dim 
 window.rnd = (i, k = 1) => { const u = Math.sin(i * 127.1 + k * 74.7) * 43758.5453; return u - Math.floor(u); };
 window.GAL = (g, x, y, r, c, a) => g.g(x, y, (q) => { q.ln("M" + -r + " 0A" + r + " " + r * 0.45 + " 0 0 0 " + r + " 0A" + r + " " + r * 0.45 + " 0 0 0 " + -r + " 0", c, r * 0.16); q.dot(0, 0, r * 0.32, "#fff6dd"); q.ln([[-r * 0.7, r * 0.1], [r * 0.7, -r * 0.1]], c, r * 0.2); }).fn((v) => { v.a = a; });
 window.NET = (s, k, ref, { cx = 960, cy = 440, d = 150, n = 6, r = 26, net = true, out, sizes = true } = {}) => { for (let i = -n; i <= n; i++) for (let j = -4; j <= 4; j++) { const o = s.g(0, 0, (g) => GAL(g, 0, 0, r * (0.7 + 0.6 * rnd(i * 9 + j)), ["#7fb4f0", "#ffd9a0", "#d5c8f0"][(i * 3 + j + 40) % 3], 360 * rnd(i + j * 7, 3))).in(ref, "fade").fn((v, t) => { v.x = cx + (i + 0.5 * rnd(i + j * 5, 5)) * d * k(t); v.y = cy + (j + 0.5 * rnd(i * 5 + j, 6)) * d * k(t); if (i === 0 && j === 0) { v.x = cx; v.y = cy; } if (v.x < 520 && v.y < 100) v.o = 0; else v.o = 1; v.s = sizes ? Math.min(1, 0.35 + 0.65 * k(t)) : 1; }); if (out) o.out(out); } };
+// No empty pages: if everything has gone and the next thing comes later, what went last stays until then.
+window.HOLD = (R, z, end) => {
+  const from = (n) => { const w = [...n.e.querySelectorAll(".tx > div")]; let a = n.i ? n.i[0] : z.start; // words that wait for their own moment
+    if (w.length === 1 && w[0].childNodes.length && [...w[0].childNodes].every((c) => c.dataset?.at || !c.textContent.trim())) a = Math.max(a, Math.min(...[...w[0].childNodes].filter((c) => c.dataset?.at).map((c) => R(c.dataset.at)))); return a; };
+  const flat = (P) => R.first.filter((n) => n.e.parentNode === P).flatMap((n) => { const k = n.group && !n.i && !n.u ? flat(n.e) : []; return k.some((c) => c.i) ? k : [n]; }); // a group without its own moments counts as its parts
+  const list = flat(z.g).filter((n) => (n.i || !R.first.some((m) => m.i && m.e === n.e)) && !(n.e.tagName === "rect" && n.e.getAttribute("width") === "1920")).map((n) => ({ n, a: from(n), b: n.u ? n.u[0] : Infinity })).filter((q) => q.b > q.a).sort((p, q) => p.a - q.a);
+  let last = null;
+  [...list, { a: end }].forEach((q) => {
+    if (last !== null && q.a - last > 1.2) list.filter((p) => p.a < last && last - p.b < 0.7 && p.b <= last).forEach((p) => { p.n.u[0] = q.a - 0.15; });
+    if (q.n) last = Math.max(last ?? 0, q.b);
+  });
+  return list[0]?.a ?? end;
+};

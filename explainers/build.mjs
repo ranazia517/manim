@@ -37,7 +37,7 @@ globalThis.video = (o) => {
   for (const f of ["age-course/shared/kids.js", "age-course/shared/props.js", "olympiad-course/shared/olym.js", "course/shared/lesson.js", "course/shared/lesson.css", "explainers/shared/explain.js"]) copyFileSync(join(HOME, "..", f), join(dir, "assets", f.split("/").pop()));
   copyFileSync(GSAP, join(dir, "assets/gsap.min.js"));
   const cues = join(dir, "assets/cues.js"), total = existsSync(cues) ? +/TOTAL = ([\d.]+)/.exec(readFileSync(cues, "utf8"))[1] : 1;
-  const js = scenes.map((z) => `{ k: "${z.k}", n: ${z.n}, night: ${!!z.night}, name: ${JSON.stringify(z.name || " ")}, ${z.tag ? `tag: ${JSON.stringify(z.tag)}, ` : ""}${z.tryAt ? `tryAt: "${z.tryAt}", hintAt: "${z.hintAt}", wait: ${z.wait}, hint: ${JSON.stringify(z.hint || "")}, hintY: ${z.hintY || 0}, ` : ""}draw: ${z.draw} }`).join(",\n");
+  const js = scenes.map((z) => `{ k: "${z.k}", n: ${z.n}, night: ${!!z.night}, name: ${JSON.stringify(z.name || z.chapter || " ")}, ${z.tag ? `tag: ${JSON.stringify(z.tag)}, ` : ""}${z.tryAt ? `tryAt: "${z.tryAt}", hintAt: "${z.hintAt}", wait: ${z.wait}, hint: ${JSON.stringify(z.hint || "")}, hintY: ${z.hintY || 0}, ` : ""}draw: ${z.draw} }`).join(",\n");
   writeFileSync(join(dir, "index.html"), `<!doctype html>
 <html lang="en" data-resolution="landscape">
 <head>

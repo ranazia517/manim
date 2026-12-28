@@ -268,8 +268,9 @@
       const id = s.t(1850, 1040, meta.id, 38, { a: "right", c: "q", w: 300 }); id.o = 0.7; id.e.dataset.fix = 1; 
       R.first = [];
       if (z.k === "turn") turn(s, z, meta); else { const day = { ...COL }; if (z.night) { Object.assign(COL, window.NIGHT); K.box(0, 0, 1920, 1080, window.NIGHT.sky, z.g, 0); z.g.prepend(z.g.lastChild); } z.draw(s); for (const k in COL) delete COL[k]; Object.assign(COL, day); }
-      const first = Math.min(...R.first.filter((n) => n.i || !n.group).map((n) => (n.i ? n.i[0] : 0))); // a page that begins empty shows its name first
-      if (first > z.start + 1.3) s.t(960, 480, z.name || z.tag || { puzzle: meta.title, idea: "The idea", solve: "Let us solve it", more: "One more problem", trap: "Watch out!" }[z.k], 120, { c: z.night ? "#f4efe4" : TAGS[z.k][1] }).in(0.2, "fade").out(first - z.start - 0.35);
+      const held = window.HOLD?.(R, z, list[i + 1] ? when(`s${i + 1}l1`) - 0.4 : TOTAL);
+      const first = held ?? Math.min(...R.first.filter((n) => n.i || !n.group).map((n) => (n.i ? n.i[0] : 0))); // a page that begins empty shows its name first
+      if (first > z.start + (held === undefined ? 1.3 : 2.2)) s.t(960, 480, z.name || z.tag || { puzzle: meta.title, idea: "The idea", solve: "Let us solve it", more: "One more problem", trap: "Watch out!" }[z.k], 120, { c: z.night ? "#f4efe4" : TAGS[z.k][1] }).in(0.2, "fade").out(first - z.start - 0.35);
       const clock = (a, wait) => {
         const g = G(z.g), c = s.node(g, 1750, 160, "pop"), b = a + wait; K.dot(0, 0, 84, "#fffdf7", g, { stroke: C.rule, "stroke-width": 16 });
         const arc = K.ln("M0 -84A84 84 0 1 1 -0.01 -84", C.gold, 16, g, { pathLength: 1, "stroke-dasharray": "1 2" }), n = builder(R, g, z.update).num(0, 0, (t) => String(Math.max(0, Math.ceil(Math.min(wait, b - t)))), 84);
