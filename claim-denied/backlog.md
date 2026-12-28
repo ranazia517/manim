@@ -69,14 +69,14 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 062 The bank with half a million cheeses, since 1953. Verdict "Grate idea". `hwmZOZe1DYQ`, 28 Dec 04:00
 - 063 The Swedish Number, 2016. Verdict "Good call". `YfY0gNigZrI`, 28 Dec 06:00
 - 064 Cows painted like zebras, 2019. Verdict "Bug fixed". `oNYcD8A-1mQ`, 28 Dec 08:00
+- 065 The tree that owns itself, 1890. Verdict "Family tree". `A9IPTvZeBt4`, 28 Dec 10:00
+- 066 The town that banned dying, 2012. Verdict "Dead end". `dX6q7Q4fm9s`, 28 Dec 12:00
+- 067 The town with one person, Monowi, since 2004. Verdict "One of a kind". `jBQJoCZmYbo`, 28 Dec 14:00
+- 068 The goat they tried to turn into a man, 1932. Verdict "No kidding". `LluSXew4NR8`, 28 Dec 16:00
+- 069 The garden shed that became London's top restaurant, 2017. Verdict "Five stars". `YmxUqjTSOC8`, 28 Dec 18:00
+- 070 The jet that ran out of fuel and landed on a race track, 1983. Verdict "Nice landing". `7fXxImrCa9g`, 28 Dec 20:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
-- 065 The tree that owns itself, 1890. Verdict "Family tree". `065-tree/065-tree.mp4`
-- 066 The town that banned dying, 2012. Verdict "Dead end". `066-nodying/066-nodying.mp4`
-- 067 The town with one person, Monowi, since 2004. Verdict "One of a kind". `067-one/067-one.mp4`
-- 068 The goat they tried to turn into a man, 1932. Verdict "No kidding". `068-kid/068-kid.mp4`
-- 069 The garden shed that became London's top restaurant, 2017. Verdict "Five stars". `069-shed/069-shed.mp4`
-- 070 The jet that ran out of fuel and landed on a race track, 1983. Verdict "Nice landing". `070-glide/070-glide.mp4`
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
