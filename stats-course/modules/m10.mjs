@@ -24,7 +24,7 @@ lesson({
       "Now suppose the bag tells the [z]truth. Then t would usually be near zero, and only rarely far [a]away. How rarely? That is what this curve [b]says.",
       "It is not quite the normal curve. It is the t curve with eleven degrees of [c]freedom, twelve minus one. Its tails are a little fatter, because we had to estimate the spread from only twelve [d]bags.",
       "Here is our value: minus three point [e]three. The area beyond it, on both sides, is zero point seven [f]percent. So if the promise were true, you would see something like that only once in about one hundred forty [g]tries. The promise doesn't look [h]good."],
-      draw: (s) => {
+      draw: (s) => { s.fill("If the bag is honest", 9.3, 0, 0, { y: 900, dy: -232 });
         const P = s.plane({ x: [-5, 5], y: [0, 0.42], box: [260, 190, 1400, 500], step: [0, 0], bare: true }), c = Math.exp(s.lgam(6) - s.lgam(5.5)) / Math.sqrt(11 * Math.PI), f = (x) => c * (1 + x * x / 11) ** -6, g = (x) => 0.3989 * Math.exp(-x * x / 2); P.area(f, -5, -3.28, "r", 0.85).in("f-1.4"); P.area(f, 3.28, 5, "r", 0.85).in("f-1"); s.ln([[240, 690], [1680, 690]], "k", 5).in(0.2); [-4, -2, 0, 2, 4].forEach((v) => s.t(P.X(v), 745, String(v).replace("-", "−"), 60, { c: "q" }).in(0.3)); P.fn(g, "q", { w: 5, from: -5, to: 5 }).in("c-1.4"); P.fn(f, "b", { w: 10, from: -5, to: 5 }).in("b-1.2"); s.t(P.X(1.3) + 20, 330, "if the promise is true", 62, { c: "b", a: "l" }).in("b-0.4"); s.t(P.X(1.3) + 20, 410, "t with 11 degrees of freedom", 56, { c: "q", a: "l" }).in("c-0.4"); s.arr(P.X(-3.28), 520, P.X(-3.28), 665, "g", 13).in("e-0.8"); s.t(P.X(-3.28), 475, "−3.3", 80, { c: "g" }).in("e-0.8"); s.t(960, 870, "p = {r:0.007}", 100).in("f-0.4"); s.t(960, 990, "about once in 140 tries", 70, { c: "q", i: true }).in("g-0.8");
       } },
     { name: "The interval", say: [
@@ -45,7 +45,7 @@ lesson({
       "On the computer, it is one [z]line. In Python: t test, one sample. You give it the data, and the value that was [a]promised. In R: t dot test, with mu equals five [b]hundred.",
       "The program returns t, the degrees of freedom, p, and also the [c]interval.",
       "And how do you write it down? For [d]example: the bags weighed on average three point seven grams less than promised. The ninety-five percent interval goes from one point two to six point [e]one. T of eleven equals minus three point three, p equals zero point zero zero [f]seven. First the effect, then the interval, and p at the [g]end. This order fits every test that is still to [h]come."],
-      draw: (s) => {
+      draw: (s) => { s.fill("One line", 6, 1);
         s.t(170, 190, "Python", 56, { c: "b", a: "l" }).in("z+0.4"); s.code(210, 285, [["stats.ttest_1samp(bags, {o:500})", "a-2.4"]], 50, { w: 1540 }); s.t(170, 400, "R", 56, { c: "o", a: "l" }).in("a+0.4"); s.code(210, 495, [["t.test(bags, mu = {o:500})", "b-1.6"]], 50, { w: 1540 }); s.t(960, 610, "t · degrees of freedom · p · interval", 64, { c: "q" }).in("2+0.6"); s.box(960, 800, 1600, 250, "g", { fill: "w", r: 34, sw: 7 }).in("d-0.4"); s.t(960, 745, "{g:3.7 g less than promised} (95% interval: {e:1.2 to 6.1})", 68).in("d+0.4"); s.t(960, 850, "$t(11) = -3.3$, $p = 0.007$", 68, { c: "b" }).in("f-3"); s.t(960, 995, "{g:effect}, {e:interval}, then {b:p}", 76).in("g-1.8");
       } },
   ],
@@ -102,7 +102,7 @@ lesson({
       "In Python: t test, ind, for independent. And the important little word: equal var, [z]false. If you forget it, you get [a]Student. In R, you just write t dot test. There, Welch is the [b]default.",
       "What does it need? Independent observations, within the groups and between [c]them. If you drive with the same traffic jam three days in a row, then that is not three [d]pieces of information. And for small groups: no wild extreme values.",
       "Write it like [e]this: the train was on average seven minutes faster, ninety-five percent interval one point six to twelve point [f]four. And because the coin decided each morning, you may even say: because of the [g]train. Without the coin, you could only say: on train [h]days."],
-      draw: (s) => {
+      draw: (s) => { s.fill("One line", 5.2, 2);
         s.t(170, 185, "Python", 56, { c: "b", a: "l" }).in(0.6); s.code(210, 280, [["stats.ttest_ind(car, train, {g:equal_var=False})", "z-2.4"]], 50, { w: 1540 }); s.t(170, 395, "R", 56, { c: "o", a: "l" }).in("a+0.4"); s.code(210, 490, [["t.test(car, train)      {e:# Welch}", "b-1.4"]], 50, { w: 1540 }); s.t(960, 620, "independent, within and between the groups", 70, { c: "p" }).in("c-1.6"); s.box(960, 780, 1560, 170, "g", { fill: "w", r: 34, sw: 7 }).in("e-0.6"); s.t(960, 780, "{g:7 minutes faster} (95% interval: {e:1.6 to 12.4})", 76).in("e+0.4"); s.coin(340, 960, 0.75, "?").in("g-2"); s.t(430, 960, "the coin decided: “{e:because of} the train”", 70, { a: "l" }).in("g-1.2");
       } },
   ],
@@ -594,7 +594,7 @@ lesson({
       "Let us test the [z]test. Two groups, thirty values each, both from the same source. So every alarm is [a]false. We do this eight thousand times.",
       "With normal data: five percent, as [b]promised. Now with slightly heavier tails, so a few more extreme values: nineteen [c]percent. And with crooked data, like waiting times: [d]twenty-eight percent! More than every fourth time, the F-test shouts, and nothing is there.",
       "Why? The t-test compares means, and for means, the central limit theorem comes to [e]help. For variances, it doesn't help enough. The squares make every extreme value even more [f]extreme. A larger sample doesn't fix that. So the F-test is really more a test for the shape than for the [g]spread. George Box called this problem out as early as nineteen [h]fifty-three."],
-      draw: (s) => {
+      draw: (s) => { s.fill("Test the test", 8.5, 0, 0, { y: 900, dy: -220 });
         s.ln([[330, 700], [1650, 700]], "k", 5).in("z+0.2"); [["normal", 5, "e", "b-0.8", (x) => Math.exp(-x * x / 2)], ["heavier tails", 19, "o", "c-0.8", (x) => Math.exp(-Math.abs(x) * 1.41)], ["crooked", 28, "r", "d-0.8", (x) => (x > -1.6 ? Math.exp(-(x + 1.6)) : 0)]].forEach(([t, p, c, m, f], i) => { const x = 540 + i * 420, k = s.track(0, [m, 1.4, 1]), n = s.box(x, 600, 230, 10, c, { fill: c, o: 0.9, sw: 0, r: 8 }).in(m, "fade"); n.draws.push(() => { const h = p * 15 * k(); n.b.setAttribute("y", 100 - h); n.b.setAttribute("height", Math.max(0.5, h)); }); s.num(x, 0, () => `${Math.round(p * k())}%`, 90, { c }).in(m).fn((q) => { q.y = 700 - p * 15 * k() - 55; }); s.t(x, 755, t, 64, { c }).in(m); const P = s.plane({ x: [-3.4, 3.4], y: [0, 1.05], box: [x - 120, 790, 240, 110], step: [0, 0], bare: true }); P.fn(f, c, { w: 7, from: -3.4, to: 3.4 }).in(m); }); s.ln([[330, 625], [1650, 625]], "g", 7, { dash: "16 10" }).in("a+0.6"); s.t(1675, 625, "5%", 62, { c: "g", a: "l" }).in("a+0.6"); s.t(700, 230, "false alarms of the F-test", 70, { c: "q" }).in("a+0.4"); s.t(960, 975, "more people don't help", 78, { i: true, c: "r" }).in("f+1.6");
       } },
     { name: "Spreads into means", say: [

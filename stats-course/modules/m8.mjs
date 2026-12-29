@@ -316,7 +316,7 @@ lesson({
       "In Python, you need the library sci pi. From it, you take the [z]statistics part. You give it the confidence, the degrees of freedom, the mean, and the standard [a]error. Out come the two [b]limits.",
       "In R, it is even shorter: t dot test, and the name of your [c]data. It prints more than you asked for, but the interval is in the middle of the [d]output.",
       "And always do one check in your [e]head. Two standard errors, to both sides of the mean. Five point two, plus or minus zero point [f]eight. If the computer says something completely different, you have typed something [g]wrong. This little habit will save you from very embarrassing [h]mistakes."],
-      draw: (s) => {
+      draw: (s) => { s.fill("In Python", 3.9, 2);
         s.t(170, 172, "Python", 56, { c: "b", a: "l" }).in(0.3); s.code(210, 280, [["{p:from} scipy {p:import} stats", "z-0.8"], ["m, se = x.mean(), stats.sem(x)", "z+0.6"], ["stats.t.interval({o:0.95}, {o:15}, m, se)", "a-1.6"], ["{e:(4.35, 6.05)}", "b-0.4"]], 50, { w: 1240 }); s.t(170, 628, "R", 56, { c: "o", a: "l" }).in("2+0.2"); s.code(210, 730, [["t.test(x)$conf.int", "c-0.8"], ["{e:4.35  6.05}", "d-0.4"]], 50, { w: 1240 }); s.box(1640, 440, 400, 420, "g", { fill: "w", r: 28, sw: 6 }).in("e-0.6"); s.t(1640, 300, "in your head", 58, { c: "g" }).in("e-0.4"); s.f(1640, 420, R`5.2\pm 2\cdot 0.4`, 62).in("f-1.4"); s.t(1640, 550, "4.4 to 6.0", 66, { c: "e" }).in("f-0.2"); s.t(960, 960, "completely different? Then something is wrong", 68, { i: true }).in("g-1.6");
       } },
     { name: "The next customer", say: [

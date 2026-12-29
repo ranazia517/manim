@@ -1,0 +1,178 @@
+{
+ "title": "15.3 Odds, odds ratios and probabilities",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Odds Ratios Explained: How to Read Logistic Regression Output | Statistics 15.3",
+  "about": "On the Titanic, women had odds of survival 11 times those of men. But were they 11 times as likely to survive? No, 3.8 times. With real passenger data we separate risk, odds and their ratios, read a full logistic table, turn it into probabilities, and collect the mistakes that even good papers make.",
+  "learn": [
+   "Four numbers",
+   "Odds ratio is not risk ratio",
+   "Reading the table",
+   "Back to probabilities",
+   "The same ratio, other effects",
+   "Reporting it well"
+  ],
+  "references": [
+   "Norton and Dowd, Log Odds and the Interpretation of Logit Models, 2017: https://doi.org/10.1111/1475-6773.12712",
+   "Titanic passenger data, TitanicSurvival in the R package carData: https://vincentarelbundock.github.io/Rdatasets/doc/carData/TitanicSurvival.html",
+   "Cetinkaya-Rundel and Hardin, Introduction to Modern Statistics (free): https://openintro-ims.netlify.app/"
+  ],
+  "tags": [
+   "odds ratio",
+   "risk ratio",
+   "logistic regression",
+   "titanic",
+   "marginal effects",
+   "interpretation"
+  ],
+  "next": "15.4 Fitting and checking a logistic model"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "April nineteen twelve, the Titanic. We've got a list of one thousand three hundred nine passengers. Four hundred sixty-six women: three hundred thirty-nine survived. Eight hundred forty-three men: one hundred sixty-one survived.",
+   "pause": 0.55,
+   "chapter": "Four numbers"
+  },
+  {
+   "id": "s0l2",
+   "text": "How do you compare them? As risks: seventy-three percent against nineteen. The difference: fifty-four percentage points. The ratio: three point eight times as likely.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Or as odds. Women: three hundred thirty-nine to one hundred twenty-seven, so two point seven. Men: one hundred sixty-one to six hundred eighty-two, zero point two four. And their ratio: eleven point three! That's the odds ratio. Three numbers for the same thing: fifty-four points, three point eight times, eleven point three times.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "And here's the most common mistake in the medical literature: women were eleven times as likely to survive. Wrong! They were three point eight times as likely. Their odds were eleven times as large.",
+   "pause": 0.55,
+   "chapter": "Not the same"
+  },
+  {
+   "id": "s1l2",
+   "text": "When are the two nearly equal? When the event is rare. With one percent and two percent: risk ratio two, odds ratio two point zero two. Then you may mix them up.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "But the more common the event, the further they separate. Look: the risk ratio stays at two. At ten and twenty percent, the odds ratio is two point two five. At thirty and sixty: three point five. At forty-five and ninety: eleven! The odds ratio always lies further away from one. So if it's read as a risk, it always exaggerates.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now a real logistic regression: survival, on sex, age, and class. For one thousand forty-six passengers, the age is known. The computer gives log-odds. You take e to the power of them, and get odds ratios.",
+   "pause": 0.55,
+   "chapter": "The table"
+  },
+  {
+   "id": "s2l2",
+   "text": "Men against women: zero point zero eight. So the odds of a man were only eight percent of those of a woman of the same age and class. Per ten years of age: zero point seven one, so twenty-nine percent less odds.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Third class against first: zero point one. One is the magic boundary here. Below one: less. Above one: more. Interval contains one: no clear direction. Here, no interval does. And notice the scale: zero point one is as strong as ten. So draw odds ratios on a logarithmic axis, always. Otherwise, everything below one looks tiny.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Odds ratios are good for the table. For people, you need probabilities. So calculate cases. Four people, all thirty years old.",
+   "pause": 0.55,
+   "chapter": "Back again"
+  },
+  {
+   "id": "s3l2",
+   "text": "A woman in first class: ninety-two percent. A man in first class: fifty. A woman in third: fifty-five. A man in third class: nine.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "This picture tells the whole story in five seconds. No odds ratio can do that. And if you want one single number for the effect of sex? Then take everyone on the list. Calculate the probability once as if they were a man, once as if a woman, and average the differences. That gives forty-nine percentage points. It's called the average marginal effect, and almost every program can do it.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Something puzzles many people. In the model, the odds ratio between man and woman is the same in every class: twelve, if you turn it around. But the difference in percent isn't: forty-two points in the first class, forty-six in the third.",
+   "pause": 0.55,
+   "chapter": "Same ratio"
+  },
+  {
+   "id": "s4l2",
+   "text": "And for someone who had a ninety-nine percent chance anyway, it could make a difference of only a few points. The curve is steep in the middle, and flat at the edges. So the same step on the line means different things.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "A second puzzle: if you add another important variable to a logistic model, the odds ratio gets larger, even if it's no confounder at all! So you can't simply compare odds ratios from two different models. That's not a mistake, but a property of the odds. With differences in probabilities, that doesn't happen.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So how do you report it? Three rules. One: always say odds, if you mean odds. The odds were eleven times as high. Not: eleven times as likely.",
+   "pause": 0.55,
+   "chapter": "Reporting"
+  },
+  {
+   "id": "s5l2",
+   "text": "Two: always next to it, the raw probabilities. Seventy-three against nineteen percent. Then nobody can misunderstand you. Three: if you'd rather have risk ratios, there are models for that, for example with a logarithm as the link.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And why do we use these strange odds at all? Because they have a superpower. In a study with two hundred sick people and two hundred healthy ones, you've chosen the numbers yourself. You can't estimate any risk from that. But the odds ratio comes out right, no matter how many you take of each. That's why they're in every case-control study. Without this trick, we'd have found out much later that smoking causes lung cancer.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The risk rises from forty to sixty percent. Risk ratio and odds ratio?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. An odds ratio is zero point five. Turn the comparison around.",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. The interval of an odds ratio goes from zero point eight to one point six. Clear?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: one point five, and two point two five.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: two.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. It contains one.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Odds ratios for the table, probabilities for the people.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}
