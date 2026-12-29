@@ -1,0 +1,177 @@
+{
+ "title": "10.5 The chi-square test of independence",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Chi-Square Test of Independence, Explained Visually | Statistics 10.5",
+  "about": "Do young and older people get their news in different ways? A table of counts gives the answer, if you know what you would have expected. We build the expected counts, add up the surprises to chi-square, find the cells that cause it, and measure how strong the link really is.",
+  "learn": [
+   "A table of counts",
+   "What would you expect?",
+   "Add up the surprises",
+   "The chi-square curve",
+   "Which cell is it?",
+   "How strong is it?"
+  ],
+  "references": [
+   "Diez, Cetinkaya-Rundel and Barr, OpenIntro Statistics (free): https://www.openintro.org/book/os/",
+   "NIST, Chi-square test for independence: https://www.itl.nist.gov/div898/handbook/prc/section4/prc45.htm",
+   "SciPy, scipy.stats.chi2_contingency: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.chi2_contingency.html"
+  ],
+  "tags": [
+   "chi-square test",
+   "contingency table",
+   "test of independence",
+   "expected counts",
+   "cramer's v"
+  ],
+  "next": "10.6 Goodness of fit"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Where do people get their news? We ask one hundred people under thirty, and one hundred people over thirty. The answers: the phone, the television, or the newspaper.",
+   "pause": 0.55,
+   "chapter": "A table"
+  },
+  {
+   "id": "s0l2",
+   "text": "The young ones: fifty say the phone, thirty the television, twenty the newspaper. The older ones: thirty, forty, and thirty.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Here, we cannot calculate a mean. What is the average of phone and newspaper? There are only counts. And the question is: are age and news source connected, or are they independent? You know this word from probability. Independent means: knowing the age tells you nothing about the source. This test is one of the oldest of all, from the year nineteen hundred, by Karl Pearson.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "What would you expect, if age played no role? Look at the sums at the edge. Eighty of the two hundred people take the phone. That is forty percent.",
+   "pause": 0.55,
+   "chapter": "Expected"
+  },
+  {
+   "id": "s1l2",
+   "text": "So if age plays no role, it should be forty percent in both groups. Forty young ones, forty older ones. For the television: thirty-five and thirty-five. For the newspaper: twenty-five and twenty-five.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "This is the table of expected counts. In general: the sum of the row, times the sum of the column, over the total. That is nothing but the product rule for independent events. And now you hold two tables next to each other: what you have seen, and what you would have expected.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "For each cell, we ask: how far away is it? The first cell: fifty seen, forty expected. The distance is ten. Square it, so that plus and minus don't cancel: one hundred.",
+   "pause": 0.55,
+   "chapter": "The surprises"
+  },
+  {
+   "id": "s2l2",
+   "text": "And then divide by the expected count: one hundred over forty, two point five. Why divide? Because ten too many is a lot if you expect forty, but nothing if you expect ten thousand.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Do this for all six cells, and add everything up. Two point five, zero point seven, one, and the same again in the second row. The sum: eight point four. This is chi-square: the sum of all surprises. If everything were exactly as expected, it would be zero.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Is eight point four much? We shuffle again. We mix the ages, and give them to the answers blindly. Then there is surely no connection. And each time, we calculate chi-square.",
+   "pause": 0.55,
+   "chapter": "The curve"
+  },
+  {
+   "id": "s3l2",
+   "text": "Most values are small. They pile up on the left, and there is a long tail to the right. That is the chi-square curve with two degrees of freedom.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Why two? In a table with fixed sums, you may fill in only two cells freely. The rest is then given. In general: rows minus one, times columns minus one. Beyond eight point four lies one and a half percent. So p is zero point zero one five. Age and news source are probably connected.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Now you know that something is connected. But not what! Chi-square is only an alarm bell. So look at the single cells, at the so-called residuals.",
+   "pause": 0.55,
+   "chapter": "Which cell?"
+  },
+  {
+   "id": "s4l2",
+   "text": "Seen minus expected, over the root of expected. Then you see it at once: the young ones take the phone more often than expected, and the older ones less often. The other cells are calm.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "In a picture, it is even clearer. Two bars, each one hundred percent. That is much better than the p-value alone. And it says in plain words: half of the young people use the phone, but only three of ten older ones. This is the sentence that belongs in your report.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "One more trap. Chi-square grows with the number of people. Ask ten times as many, with the same percentages, and it becomes ten times as large. So a large chi-square doesn't mean a strong connection.",
+   "pause": 0.55,
+   "chapter": "How strong?"
+  },
+  {
+   "id": "s5l2",
+   "text": "For the strength, there is Cramér's V. Divide chi-square by the number of people, and take the root. It lies between zero and one. Here, it is zero point two one. A small to medium link.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "What does the test need? Each person counts only once. And no expected count should be much below five. If it is, join some columns, or take Fisher's exact test. In code, you give it only the table, and get back chi-square, p, the degrees of freedom, and the expected counts.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Row sum fifty, column sum forty, total two hundred. What is the expected count?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. A table with three rows and four columns. How many degrees of freedom?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Thirty seen, twenty expected. How much does this cell add?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: ten.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: two times three. Six.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: one hundred over twenty. Five.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Chi-square: compare what you have seen with what you would expect without a connection.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>10.6 Goodness of fit</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"z":["s0l1","six",1],"a":["s0l1","times",1],"b":["s0l2","count",1],"c":["s0l2","fives",1],"d":["s0l2","sixes",1],"e":["s0l3","suspicious",1],"f":["s0l3","now",1],"g":["s0l3","die",1],"h":["s0l3","fit",2]},"1":{"z":["s1l1","time",1],"a":["s1l1","expected",2],"b":["s1l1","cells",1],"c":["s1l2","five",2],"d":["s1l2","two",2],"e":["s1l2","one",3],"f":["s1l3","five",1],"g":["s1l3","seven",1],"h":["s1l3","barely",1]},"2":{"z":["s2l1","know",1],"a":["s2l1","unusual",1],"b":["s2l1","sixes",1],"c":["s2l2","one",1],"d":["s2l2","sixth",1],"e":["s2l2","three",1],"f":["s2l3","power",1],"g":["s2l3","throws",1],"h":["s2l3","hole",1]},"3":{"z":["s3l1","peas",1],"a":["s3l1","green",2],"b":["s3l1","one",1],"c":["s3l2","thirty-two",1],"d":["s3l2","thirty-five",1],"e":["s3l2","seven",1],"f":["s3l3","well",1],"g":["s3l3","too",2],"h":["s3l3","it",1]},"4":{"z":["s4l1","counts",1],"a":["s4l1","distribution",1],"b":["s4l1","goals",2],"c":["s4l2","on",1],"d":["s4l2","ones",1],"e":["s4l3","itself",1],"f":["s4l3","freedom",1],"g":["s4l3","four",1],"h":["s4l3","each",1]},"5":{"z":["s5l1","misunderstanding",1],"a":["s5l1","true",1],"b":["s5l1","contradiction",1],"c":["s5l2","round",1],"d":["s5l2","fair",1],"e":["s5l2","game",1],"f":["s5l3","useful",1],"g":["s5l3","where",1],"h":["s5l3","alone",1]},"6":{},"7":{}};</script>
+<script src="../../shared/paper.js"></script>
+<script src="../../shared/stats.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="364.924" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="363.72" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "10.6", title: "Goodness of fit", label: "Statistics for data analysis, from zero to expert", thumb: {"scene":0,"at":"e","words":"Is this die fair?","c":"r","view":[90,90,1740]}, scenes: [
+{ name: "A suspicious die", draw: (s) => {
+        const N = [15, 18, 22, 17, 16, 32], P = s.plane({ x: [0.3, 6.7], y: [0, 36], box: [330, 190, 1260, 500], step: [0, 0], bare: true }), k = s.track(0, ["2+2.6", 4, 1]); s.ln([[310, 690], [1610, 690]], "k", 5).in(0.2); N.forEach((v, i) => { const c = i === 5 ? "r" : "b", x = P.X(i + 1); s.die(x, 765, 90, i + 1).in(0.3 + i * 0.12); const n = s.box(x, 500, 150, 10, c, { fill: c, o: 0.85, sw: 0, r: 8 }).in("2+2.4", "fade"), m = s.track(0, [["2+4", "2+5.2", "2+6.4", "2+7.6", "c-1", "d-0.8"][i], 0.8, v]); n.draws.push(() => { const h = 690 - P.Y(m()); n.b.setAttribute("y", 190 - h); n.b.setAttribute("height", Math.max(0.5, h)); }); s.num(x, 0, () => String(Math.round(m())), 72, { c: "d" }).in("2+3").fn((q) => { q.y = P.Y(m()) + 44; }); }); s.ln([[320, P.Y(20)], [1600, P.Y(20)]], "g", 7, { dash: "16 10" }).in("2+0.8"); s.t(1625, P.Y(20), "20", 70, { c: "g", a: "l" }).in("2+0.8"); s.t(960, 930, "does it fit a {g:fair die}?", 88).in("g-1.6");
+      } },
+{ name: "Seen, expected", draw: (s) => {
+        s.f(960, 215, R`\chi^2=\sum\frac{(\text{seen}-20)^2}{20}`, 88).in("a-1.8"); [[15, 1.25], [18, 0.2], [22, 0.2], [17, 0.45], [16, 0.8], [32, 7.2]].forEach(([n, v], i) => { const x = 300 + i * 264, m = i ? i < 5 ? `c+${(0.4 + i * 0.4).toFixed(1)}` : "d-1" : "c-1.2"; s.die(x, 420, 84, i + 1).in(`b+${(-0.6 + i * 0.1).toFixed(1)}`); s.t(x, 515, String(n), 72, { c: i === 5 ? "r" : "b" }).in(`b+${(-0.4 + i * 0.1).toFixed(1)}`); s.box(x, 625, 230, 116, "r", { fill: "r", o: Math.min(0.9, 0.08 + v / 8), sw: 4, r: 16 }).in(m); s.t(x, 625, v.toFixed(v === 1.25 || v === 0.45 ? 2 : 1), 74).in(m); }); s.t(120, 515, "seen", 54, { c: "q" }).in("b-0.4"); s.f(560, 800, R`\chi^2=10.1`, 104, { c: "g" }).in("e-0.6"); s.f(1360, 800, R`df=6-1=5`, 84, { c: "p" }).in("f-1.4"); s.t(960, 960, "p = {o:0.07}", 104).in("g-0.8");
+      } },
+{ name: "A sharper question", draw: (s) => {
+        s.box(480, 395, 800, 460, "q", { fill: "w", r: 36, sw: 7 }).in("z+0.6"); s.t(480, 230, "all directions", 70, { c: "q" }).in("z+0.8"); [0, 1, 2, 3, 4, 5].forEach((i) => { const a = i * Math.PI / 3, c = Math.cos(a), n = Math.sin(a); s.arr(480 + 30 * c, 400 + 30 * n, 480 + 105 * c, 400 + 105 * n, "q", 10).in(`c+${(-1.4 + i * 0.1).toFixed(1)}`); }); s.t(480, 552, "p = 0.07", 64, { c: "o" }).in("c-0.2"); s.box(1440, 395, 800, 460, "g", { fill: "w", r: 36, sw: 8 }).in("b-1.4"); s.t(1440, 230, "only: too many sixes?", 70, { c: "g" }).in("b-1.2"); s.die(1200, 400, 130, 6).in("b-0.8"); s.f(1560, 400, R`\frac{32}{120}\ \text{or}\ \frac16\,?`, 76).in("d-2.4"); s.t(1440, 552, "z = 2.9,  p = {r:0.003}", 64).in("e-1.8"); s.t(960, 730, "a sharp question has more {g:power}", 88).in("f-0.8"); s.t(960, 870, "but ask it {r:before} you look", 84).in("g-1.4"); s.t(960, 990, "or throw again", 68, { i: true, c: "q" }).in("h+0.8");
+      } },
+{ name: "Too good?", draw: (s) => {
+        const D = [[315, 312.75, "g", 0, "9"], [108, 104.25, "e", 0, "3"], [101, 104.25, "g", 1, "3"], [32, 34.75, "e", 1, "1"]], mm = ["a-3.4", "a-2.4", "a-1.4", "a-0.4"]; D.forEach(([n, e, c, w, r], i) => { const x = 340 + i * 413; s.dot(x, 265, 66, c, { st: "k", sw: 4 }).in(mm[i]); if (w) [-28, 0, 28].forEach((d, j) => s.ln(`M${x + d - 10} ${228 + (j % 2) * 10}q18 34 0 70`, "d", 5).in(mm[i])); s.t(x, 395, r, 92, { c: "p" }).in(`b+${(-1.6 + i * 0.4).toFixed(1)}`); s.t(x, 520, String(n), 88).in(`2+${(0.8 + i * 1.2).toFixed(1)}`); s.t(x, 625, String(Math.round(e)), 70, { c: "p" }).in(`d+${(-3 + i * 0.9).toFixed(1)}`); }); s.t(120, 520, "seen", 54, { c: "q" }).in("2+0.6"); s.t(120, 625, "expected", 50, { c: "p" }).in("d-3"); s.t(960, 780, "$\\chi^2 = 0.47$,  p = {e:0.93}", 92).in("e-0.8"); s.t(960, 930, "too good to be true? Fisher, 1936", 76, { i: true, c: "o" }).in("f-1.4");
+      } },
+{ name: "Estimated models", draw: (s) => {
+        const O = [8, 20, 28, 21, 14, 9], E = [8.2, 20.5, 25.7, 21.4, 13.4, 10.9], P = s.plane({ x: [-0.6, 5.6], y: [0, 31], box: [330, 180, 1260, 480], step: [0, 0], bare: true }); s.ln([[310, 660], [1610, 660]], "k", 5).in(0.2); O.forEach((v, i) => { s.t(P.X(i), 712, i === 5 ? "5+" : String(i), 62, { c: "q" }).in(0.3); const h = 660 - P.Y(v); s.box(P.X(i), 660 - h / 2, 140, h, "b", { fill: "b", o: 0.75, sw: 0, r: 6 }).in(`d+${(-0.6 + i * 0.15).toFixed(2)}`); s.dot(P.X(i), P.Y(E[i]), 19, "p", { st: "k", sw: 5 }).in(`2+${(1.4 + i * 1).toFixed(1)}`); }); s.t(960, 780, "goals in a match", 58, { c: "q" }).in(0.3); s.t(1400, 250, "{p:model}: Poisson, 2.5", 64).in("b-0.6"); s.t(1400, 335, "{b:real matches}", 64).in("d-0.4"); s.f(960, 890, R`df=6-1-\p{a}{1}=4`, 96).in("f-0.6").hl("a", "f+0.2", "r"); s.t(960, 1000, "one less for each estimated number", 64, { c: "r", i: true }).in("f+0.6");
+      } },
+{ name: "All models are wrong", draw: (s) => {
+        s.box(480, 330, 800, 340, "b", { fill: "w", r: 36, sw: 7 }).in("a-1.4"); s.t(480, 230, "little data", 68, { c: "b" }).in("a-1.2"); s.t(480, 330, "p is large", 78).in("a-0.8"); s.t(480, 430, "no contradiction {r:seen}", 64).in("b-1.6"); s.box(1440, 330, 800, 340, "o", { fill: "w", r: 36, sw: 7 }).in("c+0.6"); s.t(1440, 230, "a million throws", 68, { c: "o" }).in("c+0.8"); s.t(1440, 330, "p is tiny", 78).in("d-1.8"); s.t(1440, 430, "a miss that nobody notices", 64).in("e-1.6"); s.t(960, 640, "“All models are wrong,", 88, { i: true, c: "g" }).in("f-2.8"); s.t(960, 750, "but some are useful.”", 88, { i: true, c: "g" }).in("f-1"); s.t(960, 845, "George Box", 60, { c: "q" }).in("f+0.2"); s.t(960, 970, "how much does it miss, and where?", 78).in("g-1.6");
+      } },
+{ name: "Your turn", draw: (s) => { const Q = [["A coin, 100 throws, 60 heads. The expected counts?","50 and 50"],["And how large is $\\chi^2$?","$\\frac{10^2}{50}+\\frac{10^2}{50}=4$"],["7 days of the week, nothing estimated. Degrees of freedom?","$7-1=6$"]], C = ["e", "b", "r"]; s.t(960, 130, "Your turn", 72, { c: "r" }).in(0.1);
+    Q.forEach(([q, a], i) => { const y = 310 + i * 245, m = String(i + 2); s.box(960, y, 1640, 215, "l", { fill: "w", r: 22, sw: 4 }).in(m, "fade"); s.dot(200, y, 46, C[i], { t: String(i + 1), size: 58, tc: "d" }).in(m); s.t(285, y, q, 50, { a: "l", w: 860 }).in(m, "fade"); s.ln([[1190, y - 78], [1190, y + 78]], "l", 4).in(m, "fade"); s.t(1480, y, "?", 110, { c: "l" }).in(m, "fade").out(String(i + 6) + "-0.2"); s.t(1480, y, a, 48, { c: C[i], w: 520 }).in(String(i + 6), "fade"); });
+    const a = s.R("5.end"), b = s.R("6") - 0.2, n = s.box(960, 960, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("5.end-0.2", "fade").out("6-0.2"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); } },
+{ name: "Remember", draw: (s) => { s.t(960, 470, "{b:Seen} against {p:expected}.\nThe sharper the {g:question}, the more it sees", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Small tables and matched pairs", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

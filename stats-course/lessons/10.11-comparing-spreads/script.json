@@ -1,0 +1,177 @@
+{
+ "title": "10.11 Comparing spreads",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Levene and Brown-Forsythe: Comparing Spreads | Statistics 10.11",
+  "about": "Two machines fill bottles. Both reach one hundred millilitres on average, but one of them is wild. How do you test a spread? The old F-test is the obvious idea, and a dangerous one: with slightly heavy tails, it rings five times too often. We build the better test from an idea you already know.",
+  "learn": [
+   "Two machines",
+   "The obvious test",
+   "Why it is fragile",
+   "Turn spreads into means",
+   "By hand",
+   "When you need it"
+  ],
+  "references": [
+   "Diez, Cetinkaya-Rundel and Barr, OpenIntro Statistics (free): https://www.openintro.org/book/os/",
+   "NIST, Levene test for equality of variances: https://www.itl.nist.gov/div898/handbook/eda/section3/eda35a.htm",
+   "SciPy, scipy.stats.levene: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.levene.html"
+  ],
+  "tags": [
+   "levene test",
+   "brown-forsythe test",
+   "f-test variances",
+   "equal variances",
+   "homogeneity of variance"
+  ],
+  "next": "10.12 Checking assumptions sensibly"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Two machines fill bottles. One hundred millilitres should go into each. You measure ten bottles from both. The average of the first: one hundred. The average of the second: one hundred, too.",
+   "pause": 0.55,
+   "chapter": "Two machines"
+  },
+  {
+   "id": "s0l2",
+   "text": "So both are equally good? Look at the dots! The first machine is always very close. The second one gives sometimes ninety, and sometimes one hundred eight. Nobody wants to buy that.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Often, the average is not the problem at all. It is the spread. In factories, for bus times, for the quality of a measuring device. So we need a test for this question: are two spreads equal? The first idea is almost one hundred years old, and a small trap.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The obvious idea: divide the two variances. Thirty-eight point seven, over one point three three, makes twenty-nine. If both were equal, the ratio would be close to one.",
+   "pause": 0.55,
+   "chapter": "The obvious test"
+  },
+  {
+   "id": "s1l2",
+   "text": "This ratio is called F, in honour of Ronald Fisher. And there is a curve for it, that you know from module seven. Our twenty-nine lies far, far out.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "So this case is clear. The F-test for two variances is in every book. It is quick, and it is exact. But only under one condition: the data must come from a true normal curve. And here, this is not a small detail in the footnote. It decides everything.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Let us test the test. Two groups, thirty values each, both from the same source. So every alarm is false. We do this eight thousand times.",
+   "pause": 0.55,
+   "chapter": "Fragile"
+  },
+  {
+   "id": "s2l2",
+   "text": "With normal data: five percent, as promised. Now with slightly heavier tails, so a few more extreme values: nineteen percent. And with crooked data, like waiting times: twenty-eight percent! More than every fourth time, the F-test shouts, and nothing is there.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Why? The t-test compares means, and for means, the central limit theorem comes to help. For variances, it doesn't help enough. The squares make every extreme value even more extreme. A larger sample doesn't fix that. So the F-test is really more a test for the shape than for the spread. George Box called this problem out as early as nineteen fifty-three.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Now the clever idea, by Howard Levene, from nineteen sixty. We are good at comparing means. So let us turn the spread into a mean!",
+   "pause": 0.55,
+   "chapter": "Spreads into means"
+  },
+  {
+   "id": "s3l2",
+   "text": "For each bottle, calculate its distance from the centre of its own group. Always positive, no matter in which direction. A quiet machine has small distances. A wild machine has large ones.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "So: the question about the spreads has become a question about the average distance. And for that, we have the t-test, or the analysis of variance if there are more groups. In nineteen seventy-four, Brown and Forsythe made it even more robust. They took the distance from the median, and not from the mean. This is the version you should use.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Let us do it. The median of machine one is one hundred. The distances: two, one, zero, one, two, zero, one, one, zero, zero. On average: zero point eight.",
+   "pause": 0.55,
+   "chapter": "By hand"
+  },
+  {
+   "id": "s4l2",
+   "text": "Machine two: the median is one hundred one and a half. The distances: six and a half, four and a half, one and a half, nine and a half, and so on. On average: five point two.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And now simply the t-test on these distances: t is four point one. P is below one in a thousand. The second machine is really wilder. And how does this test behave with heavy tails and crooked data? Four to five percent false alarms, in all three cases. This one, you can trust.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "When do you need a test for spreads? When the spread itself is your question. Which machine is more even? Which bus is more reliable? Does a new method measure more exactly?",
+   "pause": 0.55,
+   "chapter": "When you need it"
+  },
+  {
+   "id": "s5l2",
+   "text": "You do not need it as an entrance test before the t-test. You learned the reason in lesson two: just take Welch, always.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "In Python, the function is called levene, and by default, it already uses the median. In R, it is levene test, from the package car. Don't use bartlett or the F-test, unless you are very sure about the normal curve. And write down both spreads. One point two against six point two says more than any p-value.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The variances are four and twelve. How large is F?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Values two, five, and eleven. What are the distances from the median?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Your data has heavy tails. F-test, or Brown-Forsythe?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: three.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: three, zero, and six.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: Brown-Forsythe.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "To compare spreads, turn them into distances from the median, and compare their means.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}
