@@ -89,6 +89,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 082 The TV show that was a fire for eight hours, 2013. Verdict "On fire". `cmJ93ZamO54`, 30 Dec 02:00
 - 083 The sheep that hid from haircuts for six years, 2004. Verdict "Shear luck". `0-JEoGISKZw`, 30 Dec 04:00
 - 084 The tourist who joined the search for herself, 2012. Verdict "Self help". `XS4FugVeE5g`, 29 Dec 13:00
+- 085 The parrot that goes shopping with a smart speaker, 2018. Verdict "Fowl play". `lO3nQJ1__TI`, 29 Dec 17:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
