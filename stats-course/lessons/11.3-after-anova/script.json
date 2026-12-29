@@ -1,0 +1,179 @@
+{
+ "title": "11.3 After ANOVA",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "After ANOVA: Tukey, Dunnett and Planned Contrasts | Statistics 11.3",
+  "about": "ANOVA says that something differs, but not where. Three good ways lead to the answer: Tukey compares every pair, Dunnett compares everything with one control group, and planned contrasts ask exactly one clever question. We do all three with the same fifteen tomato plants, and see why the choice comes before the data.",
+  "learn": [
+   "Why not simply many t-tests?",
+   "Tukey: every pair",
+   "Dunnett: against the control",
+   "Contrasts: one clever question",
+   "Which one do I take?",
+   "In code, and in words"
+  ],
+  "references": [
+   "Diez, Cetinkaya-Rundel and Barr, OpenIntro Statistics (free): https://www.openintro.org/book/os/",
+   "NIST, Tukey's method: https://www.itl.nist.gov/div898/handbook/prc/section4/prc471.htm",
+   "SciPy, scipy.stats.tukey_hsd: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.tukey_hsd.html",
+   "SciPy, scipy.stats.dunnett: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.dunnett.html"
+  ],
+  "tags": [
+   "tukey hsd",
+   "dunnett test",
+   "post hoc",
+   "planned contrasts",
+   "anova",
+   "multiple comparisons"
+  ],
+  "next": "11.4 Two factors and their interaction"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Our tomato plants again: water, fertiliser A, fertiliser B. ANOVA rang. So they are not all the same. But where is the difference?",
+   "pause": 0.55,
+   "chapter": "Many pairs"
+  },
+  {
+   "id": "s0l2",
+   "text": "The simplest idea: compare every pair with a t-test. With three groups, that's three pairs. With five groups, already ten. With ten groups, forty-five.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "And now suppose that in truth, nothing works at all. Then with three groups, the chance of at least one false alarm is not five, but twelve percent. With five groups, twenty-nine. With ten groups, sixty-three. So we need tests that know how many questions you ask.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The first way is Tukey's method. It compares every pair with every other pair, and it keeps the promise of five percent for all of them together.",
+   "pause": 0.55,
+   "chapter": "Tukey"
+  },
+  {
+   "id": "s1l2",
+   "text": "The idea: if you take three averages from the same soil, how far apart do the largest and the smallest one lie, just by chance? There is a table for this. For three groups and twelve degrees of freedom, the number is three point eight. Times the noise of one average, that is two point seven centimetres. Only a gap larger than this one counts.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "And now we look. Water and A: five centimetres apart. Real. A and B: three. Also real, but only just. Water and B: two. Too little. So A beats both of the others. For B, we can't prove anything yet.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "But maybe you don't care whether A is better than B. You only want to know: is a fertiliser better than plain water?",
+   "pause": 0.55,
+   "chapter": "Dunnett"
+  },
+  {
+   "id": "s2l2",
+   "text": "Then you have only two questions, instead of three. And whoever asks less, pays less. That is Dunnett's test: everything against one control group. The limit drops from two point seven to two point five centimetres.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "A against water: five. Clear. B against water: two. Still too little. With three groups, the gain is small. But with six medicines against one placebo, there are only six comparisons instead of twenty-one. There you really feel it.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "The third way is the most elegant. You ask exactly one question. But a clever one. For example: does fertiliser help at all, no matter which?",
+   "pause": 0.55,
+   "chapter": "Contrasts"
+  },
+  {
+   "id": "s3l2",
+   "text": "For this, we take the average of A and B together: twenty-four point five. Minus water: twenty-one. That makes three point five. We write it with weights: minus one, plus a half, plus a half. The weights always add up to zero.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "The noise of this number is zero point eight seven. So t is four, and p is zero point zero zero two. One question, no penalty, and all fifteen plants help. But there is one condition: you wrote the question down before you saw the data.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "So which one do you take? It depends only on your question.",
+   "pause": 0.55,
+   "chapter": "Which one?"
+  },
+  {
+   "id": "s4l2",
+   "text": "You want to know everything about everyone? Tukey. There is one control group, and everything is measured against it? Dunnett. You have one or two precise questions, planned in advance? Contrasts. And if the spreads are very different: Games Howell. That is Tukey, with the idea of Welch.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "By the way: must ANOVA ring first, before you're allowed to use Tukey? Many books say so. But Tukey keeps his five percent promise all by himself. What is really forbidden is something else: to look at all the dots, pick the largest gap, and test exactly this one, as if you had planned it. That is not a test. That is a search party.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "In Python: tukey, and all groups inside. Dunnett needs to know who the control group is. In R, Tukey takes the ANOVA model directly, and the package emmeans can do all the rest.",
+   "pause": 0.55,
+   "chapter": "In code"
+  },
+  {
+   "id": "s5l2",
+   "text": "In words: plants with fertiliser A were five centimetres taller than with water. The interval, already corrected with Tukey, goes from two point three to seven point seven.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Notice: we say how big, and how sure, for every pair. Not only a little star. And if you find a table full of stars somewhere, ask your three questions: how many comparisons were made? Were they corrected? And were they planned before? Then you already read research better than many.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Five new batteries, and one old one. You want to know which new ones beat the old one. Which test?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Four groups. How many pairs are there?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. The Tukey interval goes from minus one to plus four. Is there a difference?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: Dunnett. Everything against one control group.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: six.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: not proven. Zero is inside.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "First decide on the questions, then on the test: Tukey for all pairs, Dunnett against a control, contrasts for one plan.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

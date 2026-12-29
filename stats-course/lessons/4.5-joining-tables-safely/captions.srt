@@ -1,0 +1,107 @@
+1
+00:00:02,300 --> 00:00:10,257
+In which city do we sell the most coffee? The orders are in one table. But the city is in another one, together with the customers.
+
+2
+00:00:10,807 --> 00:00:21,218
+Why not one big table? Because Ana orders often. We would write her city again and again, and one day we would write it wrong. So every fact lives in one place.
+
+3
+00:00:21,768 --> 00:00:33,501
+The bridge between the two is a key. Here, it is the number of the customer. In the table of customers, each number appears once. In the table of orders, it may appear many times.
+
+4
+00:00:34,501 --> 00:00:48,816
+Now take each order, and look up its customer. Order five hundred and one: Ana, Berlin. The next one: Ana again. Then Ben. And order five hundred and four belongs to number nine. There is no number nine.
+
+5
+00:00:49,366 --> 00:00:59,158
+An inner join keeps only what has a partner. Three rows. The left join keeps every order, and where it finds nobody, it writes missing. Four rows.
+
+6
+00:00:59,708 --> 00:01:12,807
+And the full join keeps everybody. Also Cem, who never ordered anything. Five rows. For most analyses, take the left join: start from the table that has your rows, and add information to it.
+
+7
+00:01:13,807 --> 00:01:23,279
+The first accident is silent. You start with one thousand orders. After an inner join, there are eight hundred and seventy. And no error message at all.
+
+8
+00:01:23,829 --> 00:01:36,586
+Why? The keys do not look the same. In one table, the number is a seven. In the other one, it is zero seven, as text. Or there is a space behind it. For the computer, these are different people.
+
+9
+00:01:37,136 --> 00:01:49,851
+The missing rows are never a random sample. Maybe they all come from one shop with an old system. So its customers are gone from your result, and you don't even know. Always ask: who found no partner?
+
+10
+00:01:50,851 --> 00:01:58,979
+The second accident is the opposite. Somebody has entered Ana twice in the list of customers. Watch what the join does with it.
+
+11
+00:01:59,529 --> 00:02:08,638
+Order five hundred and one finds two Anas. So it is written twice. The same with the next order. Our four orders have become six rows.
+
+12
+00:02:09,188 --> 00:02:25,039
+And now we add up the money. Before, it was fifteen euros. Now it is twenty-three. We have invented eight euros, with one single duplicate. If the key is repeated on both sides, a small table can explode into millions of rows.
+
+13
+00:02:26,039 --> 00:02:40,396
+Four small checks catch both accidents. One. Before the join: is the key really unique in the table that you look things up in? Two. Count the rows. After a left join, there must be exactly as many as before.
+
+14
+00:02:40,946 --> 00:02:53,319
+Three. Add up one important number, before and after. The money, for example. It must not change. Four. List all the rows that found no partner, and read some of them with your own eyes.
+
+15
+00:02:53,869 --> 00:02:58,627
+That takes two minutes. I know no better use of two minutes in the whole analysis.
+
+16
+00:02:59,627 --> 00:03:15,477
+Here it is in code. In Python, the join is called merge. Say which column is the key, and how to join. And then a small word that hardly anybody knows: validate, many to one. If the key is repeated, the program stops with an error.
+
+17
+00:03:16,027 --> 00:03:30,214
+The indicator adds a column that says where each row was found. In R, the same thing is called left join. You can state the relationship there, too. And the anti join gives you exactly the rows without a partner.
+
+18
+00:03:30,764 --> 00:03:37,121
+So let the computer guard the join for you. It never gets tired, and it never thinks: that will be fine.
+
+19
+00:03:38,121 --> 00:03:40,297
+Your turn. Here are three problems.
+
+20
+00:03:40,847 --> 00:03:47,503
+One. A left join from a table with five hundred rows gives five hundred and twelve rows. What happened?
+
+21
+00:03:48,303 --> 00:03:53,829
+Two. You want all customers, also those without an order. Which table do you start from?
+
+22
+00:03:54,629 --> 00:03:59,066
+Three. An inner join has lost a third of the rows. What do you do first?
+
+23
+00:03:59,766 --> 00:04:01,558
+Stop the video, and try them.
+
+24
+00:04:07,558 --> 00:04:11,825
+One: the key is not unique in the second table. Some rows were copied.
+
+25
+00:04:12,525 --> 00:04:16,898
+Two: the customers. A left join keeps every row of the left table.
+
+26
+00:04:17,598 --> 00:04:23,209
+Three: look at the rows that found no partner. Very often, the keys are written differently.
+
+27
+00:04:24,309 --> 00:04:28,298
+Before and after every join, count your rows, and count your money.

@@ -1,0 +1,179 @@
+{
+ "title": "11.2 One-way ANOVA",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "One-Way ANOVA by Hand: Comparing Three or More Groups | Statistics 11.2",
+  "about": "Water, fertiliser A, or fertiliser B: do the tomatoes really grow differently? With three groups, three t-tests are a trap. ANOVA asks one question instead: do the averages differ more than the plants inside each pot group do? We split the variation by hand, build F, and see where it can go wrong.",
+  "learn": [
+   "Fifteen tomato plants",
+   "Between and within",
+   "F by hand",
+   "The F curve",
+   "What it needs",
+   "In code, and in words"
+  ],
+  "references": [
+   "Diez, Cetinkaya-Rundel and Barr, OpenIntro Statistics (free): https://www.openintro.org/book/os/",
+   "NIST, Are the means equal?: https://www.itl.nist.gov/div898/handbook/prc/section4/prc43.htm",
+   "SciPy, scipy.stats.f_oneway: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.f_oneway.html"
+  ],
+  "tags": [
+   "anova",
+   "one-way anova",
+   "f test",
+   "sum of squares",
+   "between groups",
+   "within groups",
+   "eta squared"
+  ],
+  "next": "11.3 After ANOVA"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Fifteen little tomato plants. Five get only water. Five get fertiliser A. And five get fertiliser B. A list from the computer decided which plant gets what. After four weeks, you measure how tall they are.",
+   "pause": 0.55,
+   "chapter": "Fifteen plants"
+  },
+  {
+   "id": "s0l2",
+   "text": "Water: twenty-one centimetres on average. A: twenty-six. B: twenty-three. So is there a real difference?",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "You could make three t-tests: water against A, water against B, A against B. But you know the trap: with every test, the danger of a false alarm grows. We want one single question for all three groups: are they all the same, or not?",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Here is the idea, and it's beautiful. There are two kinds of variation in this picture.",
+   "pause": 0.55,
+   "chapter": "Between and within"
+  },
+  {
+   "id": "s1l2",
+   "text": "First: the plants inside one group are not equally tall, although they all got the same. That is the noise, the variation within. Second: the group averages are different from each other. That is the variation between.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Now look at the left. The groups lie apart, and each one is narrow. There you see immediately that something is going on. On the right: exactly the same averages, but the plants vary wildly. There you believe nothing. So we don't look at the distance alone, but at between, compared with within. That is why this test for averages is called: analysis of variance. Short: ANOVA.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Let's calculate. The average of all fifteen plants is twenty-three point three. How far are the group averages away from it? Square, and times five plants. That makes sixty-three point three. This is the sum of squares between.",
+   "pause": 0.55,
+   "chapter": "F by hand"
+  },
+  {
+   "id": "s2l2",
+   "text": "And inside the groups? Every plant minus its own group average, squared, and all added: thirty. That is the sum of squares within.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Now we divide each one by its degrees of freedom. Between: three groups, minus one, makes two. That gives thirty-one point seven. Within: fifteen plants, minus three groups, makes twelve. That gives two point five. And now the fraction: thirty-one point seven, over two point five. F equals twelve point seven. The averages vary almost thirteen times more than pure noise would do.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Is twelve point seven a lot? If all three groups were the same, then between and within would measure the same noise. And F would be somewhere around one.",
+   "pause": 0.55,
+   "chapter": "The F curve"
+  },
+  {
+   "id": "s3l2",
+   "text": "This curve shows which values chance likes to make. It has two degrees of freedom above, and twelve below. The limit for five percent is three point nine. And our value is far out here, at twelve point seven. The area behind it is zero point one percent.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "So no, these plants didn't all grow equally. And how big is the effect? Of the whole variation, sixty-three out of ninety-three belong to the fertiliser. That is sixty-eight percent. This number is called eta squared.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "What does ANOVA need? The same things that you know from the t-test. The plants must be independent. The groups should be roughly normal, if they are small. And the spreads should be similar.",
+   "pause": 0.55,
+   "chapter": "What it needs"
+  },
+  {
+   "id": "s4l2",
+   "text": "With equal group sizes, it forgives a lot. But small groups with a big spread, next to large groups with a small spread: there it rings far too often. The remedy has the name you already know: Welch. There is a Welch ANOVA, too.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And with exactly two groups? Then F is simply t squared. ANOVA is not a new world. It is the t-test, for more than two groups.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "In Python, you give all three groups to one function. In R, it's a formula: height, explained by food. And one test dot, with exactly the same formula, already does the Welch version for you.",
+   "pause": 0.55,
+   "chapter": "In code"
+  },
+  {
+   "id": "s5l2",
+   "text": "In words: the fertiliser made a difference. F with two and twelve degrees of freedom equals twelve point seven, p equals zero point zero zero one, eta squared, zero point six eight.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "But careful. ANOVA only says: somewhere there is a difference. It doesn't say where. Is A better than water? Is B? Is A better than B? That is what you really want to know. And it's our next video.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Four groups with ten people each. What are the two degrees of freedom?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. F is zero point nine. What do you think?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. With two groups, t is three. How large is F?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: three, and thirty-six.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: the averages differ no more than noise. There is no sign of an effect.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: nine.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "ANOVA compares the variation between the groups with the variation within them.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

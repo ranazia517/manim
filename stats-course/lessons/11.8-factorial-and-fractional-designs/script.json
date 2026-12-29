@@ -1,0 +1,180 @@
+{
+ "title": "11.8 Factorial and fractional designs",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Factorial Designs: Change Everything at Once (Correctly) | Statistics 11.8",
+  "about": "At school we learn to change only one thing at a time. That is slow, and it can even mislead you. A factorial design changes everything at once, on the corners of a cube, and uses every measurement for every question. We read a famous real example, find an interaction, and then save half of the runs, for a price you should know.",
+  "learn": [
+   "One thing at a time?",
+   "The cube with eight corners",
+   "Reading the effects",
+   "When factors work together",
+   "Half the work, and its price",
+   "In code, and when to use it"
+  ],
+  "references": [
+   "Diez, Cetinkaya-Rundel and Barr, OpenIntro Statistics (free): https://www.openintro.org/book/os/",
+   "NIST, How do you select an experimental design?: https://www.itl.nist.gov/div898/handbook/pri/section3/pri33.htm",
+   "NIST, Fractional factorial designs: https://www.itl.nist.gov/div898/handbook/pri/section3/pri334.htm",
+   "The eight runs are the famous pilot plant example from Box, Hunter and Hunter, Statistics for Experimenters. Book review: https://doi.org/10.1002/aic.690250233"
+  ],
+  "tags": [
+   "factorial design",
+   "fractional factorial",
+   "design of experiments",
+   "2^3 design",
+   "interaction",
+   "aliasing",
+   "confounding"
+  ],
+  "next": "11.9 A/B tests"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "At school you learned: always change only one thing at a time. It sounds sensible. But it is slow. And sometimes it leads you to the wrong place.",
+   "pause": 0.55,
+   "chapter": "One at a time?"
+  },
+  {
+   "id": "s0l2",
+   "text": "Imagine a mountain in the fog. You want to reach the top. First you only walk to the east, until it doesn't get higher. Then only to the north, until it doesn't get higher. You stop, and think: this is the top!",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "But the mountain has a ridge that runs diagonally. The real top lies far away. You could only have found it by moving in both directions at the same time. That's the first reason to change several things at once. The second one is: it's much cheaper.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "A chemical plant. Three switches: the temperature, the concentration, and the catalyst. Each one has two positions: low, or high.",
+   "pause": 0.55,
+   "chapter": "The cube"
+  },
+  {
+   "id": "s1l2",
+   "text": "How many combinations are there? Two times two times two: eight. And they sit on the corners of a cube. To the right, it's hotter. To the back, more concentrated. Upwards, the other catalyst. We make one run at every corner. The number says how many grams come out.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "And now look, how clever that is. If you want to know what the temperature does, you compare the whole left side with the whole right side. Four against four. For the concentration: front against back, again four against four. Every single number works for all three questions. One thing at a time would need sixteen runs for the same accuracy.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Let's calculate the temperature. The four hot runs: seventy-two, sixty-eight, eighty-three, eighty. On average seventy-five point seven five. The four cold ones: fifty-two point seven five. The effect: twenty-three grams. That's a lot.",
+   "pause": 0.55,
+   "chapter": "The effects"
+  },
+  {
+   "id": "s2l2",
+   "text": "The concentration, in the same way: minus five. More concentrated is a bit worse. And the catalyst: plus one point five. Almost nothing.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "The computer does this with a table of plus and minus. For each effect, there's one column. You multiply it with the results, add up, and divide by four. That's all. Eight numbers, three answers. But there's more hidden in there.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "The catalyst does almost nothing, on average. But you've learned to be suspicious, haven't you? Let's look at it separately: once cold, once hot.",
+   "pause": 0.55,
+   "chapter": "Working together"
+  },
+  {
+   "id": "s3l2",
+   "text": "In the cold, the new catalyst makes it worse: from fifty-seven down to forty-eight point five. In the heat, it makes it better: from seventy up to eighty-one point five. The lines are not parallel. That's an interaction of ten grams!",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "One thing at a time would have told you: the catalyst is useless, throw it away. But the best recipe is: hot, and with the new catalyst. You only find such things if you change several things together. That's the real reason for factorial designs.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "With three switches, eight runs are cheap. But with seven switches, it's already one hundred twenty-eight. With ten: over a thousand. Too expensive! So we only do a clever part of it. That's a fractional design.",
+   "pause": 0.55,
+   "chapter": "Half the work"
+  },
+  {
+   "id": "s4l2",
+   "text": "Here: only four corners of the cube. But not just any four! On every side, exactly two are left. Seven switches even fit into eight runs, instead of one hundred twenty-eight.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "But nothing is free. Look at the concentration. With all eight runs, its effect was minus five. With our four corners, we get plus five! The sign is wrong. Why? Because in this half, the concentration is mixed with the interaction of heat and catalyst: minus five, plus ten. Two things wear the same coat. This is called aliasing. So use such designs to search, and check the winner again.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "In code, it's the formula with stars: grams, explained by heat star concentration star catalyst. In Python, you create the corners with product from itertools. And always run them in random order! Otherwise the machine gets warm, and you believe it was the last switch.",
+   "pause": 0.55,
+   "chapter": "In code"
+  },
+  {
+   "id": "s5l2",
+   "text": "How do you use this in real life? In three steps. First: many switches, few runs, search for the important ones. Second: two or three switches, the complete cube, understand how they work together. Third: some additional points in the middle, to find the peak.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "You find this in chemistry, in factories, in kitchens, and on websites. Whoever changes only one thing at a time, asks nature one question per day. Whoever uses a factorial design, asks three.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Four switches with two positions each. How many corners?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Hot runs give ten, twelve, cold runs give six and eight. What is the effect of heat?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. In a half design, an effect looks great. What do you do next?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: sixteen.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: four.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: check it again. It could be mixed with an interaction.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Change several things at once, but by plan. Every run then answers every question.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}
