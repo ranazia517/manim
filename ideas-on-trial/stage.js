@@ -86,8 +86,8 @@ const source = (s, y = 1245) => text(s, 505, y, 34, C.ink, "center", 700);
 // The last two parts of an episode: the verdict with its reasons, and the question from memory.
 const verdict = (word, cards) => {
   about(505, 460, pop("verdict", 0.3), () => {
-    g.font = '800 104px "Inter Display", Inter'; const w = g.measureText(word).width + 110;
-    box(-w / 2, -92, w, 184, 24, C.ink); text(word, 0, 37, 104, C.bg);
+    g.font = '800 104px "Inter Display", Inter'; const size = Math.min(104, (104 * 740) / g.measureText(word).width), w = (g.measureText(word).width * size) / 104 + 110;
+    box(-w / 2, -92, w, 184, 24, C.ink); text(word, 0, size * 0.36, size, C.bg);
   }, -0.05);
   cards.forEach(([ref, a, b, color], i) => about(505, 750 + i * 270, pop(ref), () => {
     box(-425, -115, 850, 230, 36, C.paper, 8); text(a, -385, -15, 70, color, "left"); text(b, -385, 70, 60, C.ink, "left", 700);
