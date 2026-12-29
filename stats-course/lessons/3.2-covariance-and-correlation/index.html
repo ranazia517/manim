@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>3.2 Covariance and correlation</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"z":["s0l1","together",1],"a":["s0l1","y",1],"b":["s0l2","mean",1],"c":["s0l2","below",1],"d":["s0l2","below",2],"e":["s0l3","middle",1],"f":["s0l3","louder",2]},"1":{"z":["s1l1","rectangle",1],"a":["s1l1","y",1],"b":["s1l2","plus",1],"c":["s1l2","minus",1],"d":["s1l3","areas",1],"e":["s1l3","covariance",1],"f":["s1l3","zero",1],"g":["s1l3","deviation",1]},"2":{"z":["s2l1","problem",1],"a":["s2l1","two",1],"b":["s2l1","twenty",1],"c":["s2l2","tell",1],"d":["s2l2","that",1],"e":["s2l3","units",1],"f":["s2l3","deviation",1]},"3":{"a":["s3l1","average",1],"b":["s3l1","r",1],"c":["s3l1","name",1],"d":["s3l2","deviations",1],"e":["s3l2","same",2],"f":["s3l3","one",2],"g":["s3l3","all",3]},"4":{"z":["s4l1","hand",1],"a":["s4l1","three",2],"b":["s4l1","seven",1],"c":["s4l2","points",1],"d":["s4l2","two",2],"e":["s4l2","five",2],"f":["s4l3","fourteen",1],"g":["s4l3","three",1],"h":["s4l3","four",2],"i":["s4l3","it",1]},"5":{"z":["s5l1","look",1],"a":["s5l1","direction",1],"b":["s5l1","line",1],"c":["s5l2","is",1],"d":["s5l2","squared",1],"e":["s5l2","lines",1],"f":["s5l3","see",1],"g":["s5l3","steep",1],"h":["s5l3","down",1]},"6":{},"7":{}};</script>
+<script src="../../shared/paper.js"></script>
+<script src="../../shared/stats.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="356.178" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="354.98" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "3.2", title: "Covariance and correlation", label: "Statistics for data analysis, from zero to expert", thumb: {"scene":1,"at":"f","words":"Count the rectangles","c":"r","view":[200,130,1600]}, scenes: [
+{ name: "Four rooms", draw: (s) => {
+        const D = s.pairs(71, 36, 0.75).filter((p) => Math.abs(p[0]) < 2.3 && Math.abs(p[1]) < 2.3), X = (v) => 960 + v * 250, Y = (v) => 510 - v * 170; s.box(1262, 300, 604, 420, "r", { sw: 0, o: 0.16, r: 0 }).in("b-0.6", "fade"); s.box(658, 720, 604, 420, "r", { sw: 0, o: 0.16, r: 0 }).in("c-0.6", "fade"); s.box(658, 300, 604, 420, "b", { sw: 0, o: 0.16, r: 0 }).in("d-1.2", "fade"); s.box(1262, 720, 604, 420, "b", { sw: 0, o: 0.16, r: 0 }).in("d-0.8", "fade");
+        s.pops(D.map(([x, y]) => [X(x), Y(y)]), "k", 13, 0.2, 2); s.ln([[960, 90], [960, 930]], "o", 6).in("a-1.8"); s.ln([[356, 510], [1564, 510]], "o", 6).in("a-0.4"); s.t(960, 985, "mean of x", 54, { c: "o" }).in("a-1.6"); s.t(1580, 510, "mean of y", 54, { c: "o", a: "l" }).in("a-0.2");
+        s.t(1440, 150, "+ +", 90, { c: "r" }).in("b-0.4"); s.t(480, 870, "− −", 90, { c: "r" }).in("c-0.4"); s.t(480, 150, "− +", 90, { c: "b" }).in("d-1"); s.t(1440, 870, "+ −", 90, { c: "b" }).in("d-0.6");
+      } },
+{ name: "Signed rectangles", draw: (s) => {
+        const D = s.pairs(71, 36, 0.75).filter((p) => Math.abs(p[0]) < 2.3 && Math.abs(p[1]) < 2.3), X = (v) => 660 + v * 220, Y = (v) => 480 - v * 165, big = D.reduce((a, p) => (p[0] * p[1] > a[0] * a[1] ? p : a), [0, 0]), neg = D.reduce((a, p) => (p[0] * p[1] < a[0] * a[1] ? p : a), [0, 0]);
+        s.ln([[660, 90], [660, 880]], "o", 6).in(0.1); s.ln([[150, 480], [1170, 480]], "o", 6).in(0.1); const rect = ([x, y], m, op) => s.box((X(x) + 660) / 2, (Y(y) + 480) / 2, Math.max(2, Math.abs(X(x) - 660)), Math.max(2, Math.abs(Y(y) - 480)), x * y > 0 ? "r" : "b", { o: op, sw: 3, r: 0 }).in(m, "fade");
+        rect(big, "z+1.6", 0.3).out("3-0.1"); rect(neg, "c-2", 0.35).out("3-0.1"); D.forEach((p, i) => rect(p, `3+${(0.3 + i * 0.06).toFixed(2)}`, 0.1)); s.cloud(D.map(([x, y]) => [X(x), Y(y)]), "k", 12, 1).in(0.1); s.dot(X(big[0]), Y(big[1]), 19, "r").in("z+0.4").out("3-0.1"); s.dot(X(neg[0]), Y(neg[1]), 19, "b").in("c-2.4").out("3-0.1");
+        s.f(1500, 250, R`(x_i-\bar x)`, 84).in("a-3"); s.f(1500, 390, R`\times\;(y_i-\bar y)`, 84).in("a-0.6"); s.t(1500, 540, "same way: {r:+}", 72).in("b-0.4").out("3-0.1"); s.t(1500, 650, "opposite: {b:−}", 72).in("c-0.4").out("3-0.1"); s.f(1500, 640, R`\frac{1}{n-1}\sum (x_i-\bar x)(y_i-\bar y)`, 62).in("d-1"); s.t(1500, 790, "covariance", 96, { c: "o" }).in("e-0.4"); s.t(660, 980, "more red than blue: positive", 66, { c: "r" }).in("e+1.4");
+      } },
+{ name: "The units problem", draw: (s) => {
+        const D = s.pairs(81, 24, 0.75), o = (n) => n.out("3-0.1"); D.forEach(([x, y], i) => s.people([[480 + x * 125, 480 - y * 95]], 66 + y * 9, "b").in(0.1 + i * 0.04)); s.ln([[190, 180], [190, 770], [780, 770]], "k", 5).in(0.1); s.t(500, 830, "height", 56, { c: "q" }).in(0.1); s.t(210, 135, "weight", 56, { c: "q" }).in(0.1);
+        o(s.t(1360, 260, "height in metres", 64).in("a-1.8")); o(s.t(1360, 360, "covariance 1.2", 96, { c: "o" }).in("a-0.8")); o(s.t(1360, 540, "height in centimetres", 64).in("b-3")); o(s.t(1360, 640, "covariance 120", 96, { c: "r" }).in("b-0.8")); o(s.t(1360, 810, "unit: cm × kg ?", 68, { i: true, c: "q" }).in("d-2"));
+        s.f(1360, 330, R`z_x=\frac{x-\bar x}{s_x}`, 92).in("e+0.4"); s.f(1360, 620, R`z_y=\frac{y-\bar y}{s_y}`, 92).in("f-1.2"); s.t(1360, 820, "no units any more", 72, { c: "e", i: true }).in("f");
+      } },
+{ name: "Pearson's r", draw: (s) => {
+        s.f(960, 255, R`\p{r}{r}=\frac{1}{n-1}\sum_{i=1}^{n}\p{x}{z_{x,i}}\;\p{y}{z_{y,i}}`, 88).in("a-2.4").hl("x", "a-1.6", "b").hl("y", "a-1", "e").hl("r", "b-0.2", "o"); s.t(960, 490, "Pearson's correlation", 76, { c: "o" }).in("c-1").out("d-1.6"); s.f(960, 505, R`r=\frac{\text{covariance}}{s_x\,s_y}`, 80).in("d-0.8");
+        s.ln([[260, 800], [1660, 800]], "k", 6).in("f-1.4"); [[-1, "−1"], [0, "0"], [1, "+1"]].forEach(([v, w]) => { const x = 960 + v * 700; s.ln([[x, 780], [x, 820]], "k", 5).in("f-1.4"); s.t(x, 870, w, 76, { c: v < 0 ? "b" : v ? "r" : "q" }).in("f-1.2"); });
+        [[260, -1, "b", "f+3.2"], [960, 0, "q", "g-1.8"], [1660, 1, "r", "f+0.8"]].forEach(([x, r, c, m], i) => s.pairs(91 + i, 26, r).filter((p) => Math.abs(p[0]) < 2.2 && Math.abs(p[1]) < 2.2).forEach(([a, b]) => s.dot(x + a * 48, 680 - b * 32, 8, c === "q" ? "p" : c).in(m)));
+      } },
+{ name: "One by hand", draw: (s) => {
+        const X = (v) => 220 + v * 125, Y = (v) => 800 - v * 75; s.ln([[X(0), 180], [X(0), Y(0)], [X(4), Y(0)]], "k", 5).in(0.2); s.t(X(2), 860, "hours", 54, { c: "q" }).in(0.2); s.t(X(0) + 30, 135, "points", 54, { c: "q" }).in(0.2); s.dot(X(1), Y(2), 22, "b").in("b-2"); s.dot(X(2), Y(6), 22, "b").in("b-1"); s.dot(X(3), Y(7), 22, "b").in("b"); s.ln([[X(2), 200], [X(2), Y(0)]], "o", 5, { dash: "14 12" }).in("c-1.6"); s.ln([[X(0), Y(5)], [X(4), Y(5)]], "o", 5, { dash: "14 12" }).in("c-0.4");
+        const T = [["hours", "points", "from 2", "from 5", "product"], ["1", "2", "−1", "−3", "3"], ["2", "6", "0", "1", "0"], ["3", "7", "1", "2", "2"]], M = [["z", "z", "c", "d-1.6", "e-3"], ["a-1.8", "b-2", "c+1.4", "d-1.6", "e-2.4"], ["a-1", "b-1", "c+2", "d-0.8", "e-1.8"], ["a", "b", "c+2.6", "d", "e-1.2"]]; T.forEach((r, k) => r.forEach((v, j) => s.t(890 + j * 210, 200 + k * 110, v, k ? 74 : 52, { c: k ? ["k", "k", "b", "e", "o"][j] : "q" }).in(M[k][j]))); s.ln([[790, 255], [1830, 255]], "k", 4).in("z"); s.t(1730, 650, "sum {o:5}", 74).in("e-0.4"); s.t(1310, 650, "squares: {b:2} and {e:14}", 66).in("f-1");
+        s.f(1300, 820, R`r=\frac{5}{\sqrt{2\cdot 14}}=\frac{5}{5.29}=\p{v}{0.94}`, 92).in("g-3").hl("v", "h-0.6", "r"); s.t(1300, 990, "three dots: do not trust it", 62, { i: true, c: "q" }).in("i-1");
+      } },
+{ name: "What r looks like, and what it misses", draw: (s) => {
+        const A = s.pairs(101, 260, 0), r = s.track(0, ["a-1.6", 1.2, 0.5], ["a+1.2", 1.2, 0.8], ["b-1.6", 1.2, 0.95], ["c-1.4", 1.2, 0.5]), o = (n) => n.out("3-0.1"); o(s.ln([[240, 130], [240, 850], [1160, 850]], "k", 5).in(0.1)); A.filter((p) => Math.abs(p[0]) < 2.4 && Math.abs(p[1]) < 2.3).forEach(([x, e]) => o(s.dot(0, 0, 9, "b", { o: 0.85 }).in(0.2).fn((v) => { const q = r() * x + Math.sqrt(1 - r() ** 2) * e; v.x = 700 + x * 165; v.y = 490 - q * 115; }))); o(s.num(1500, 330, () => `r = ${r().toFixed(2)}`, 130, { c: "o" }).in(0.3)); o(s.f(1500, 560, R`r^2=0.25`, 110).in("d+1.6"));
+        const y = 430; [380, 960, 1540].forEach((x, i) => { s.ln([[x - 230, y - 220], [x - 230, y + 220], [x + 240, y + 220]], "k", 5).in(["3+0.1", "g-1.2", "h-2.4"][i]); }); Array.from({ length: 25 }, (_, i) => (i - 12) / 12).forEach((t, i) => s.dot(380 + t * 190, y + 160 - 320 * (1 - t * t), 11, "e").in(`f+${(0.6 + i * 0.03).toFixed(2)}`)); s.t(380, 740, "r = 0", 84, { c: "e" }).in("f+2.6"); s.t(380, 840, "a curve", 60, { c: "q" }).in("f+1");
+        [[0.75, "b"], [0.25, "p"]].forEach(([k, c]) => Array.from({ length: 13 }, (_, i) => (i - 6) / 6).forEach((t) => s.dot(960 + t * 190, y - t * 210 * k, 11, c).in("g-1"))); s.t(960, 740, "r = 1, and r = 1", 70, { c: "b" }).in("g-0.2"); s.t(960, 840, "steepness", 60, { c: "q" }).in("g");
+        const B = s.pairs(105, 30, 0).filter((p) => Math.abs(p[0]) < 2 && Math.abs(p[1]) < 2).map(([a, b]) => [1450 + a * 45, y + 110 - b * 40]), Q = [1745, 240], r0 = s.cor(B.map(([a, b]) => [a, -b])), r1 = s.cor([...B, Q].map(([a, b]) => [a, -b])); B.forEach(([a, b]) => s.dot(a, b, 11, "o").in("h-2.2")); s.dot(...Q, 20, "r").in("h-1"); const j = s.track(r0, ["h-0.8", 0.8, r1]); s.num(1540, 740, () => `r = ${s.fmt(j(), 2)}`, 84, { c: "r" }).in("h-2"); s.t(1540, 840, "an odd point", 60, { c: "q" }).in("h-1"); s.t(960, 980, "never r without a picture", 80, { i: true }).in("h+1.2");
+      } },
+{ name: "Your turn", draw: (s) => { const Q = [["All prices change from euros to dollars. What happens to r?","Nothing: units cancel"],["A friend reports r = 1.3. What do you say?","A mistake: r is never above 1"],["r = 0. Are the two things unrelated?","Not necessarily: maybe a curve"]], C = ["e", "b", "r"]; s.t(960, 130, "Your turn", 72, { c: "r" }).in(0.1);
+    Q.forEach(([q, a], i) => { const y = 310 + i * 245, m = String(i + 2); s.box(960, y, 1640, 215, "l", { fill: "w", r: 22, sw: 4 }).in(m, "fade"); s.dot(200, y, 46, C[i], { t: String(i + 1), size: 58, tc: "d" }).in(m); s.t(285, y, q, 50, { a: "l", w: 860 }).in(m, "fade"); s.ln([[1190, y - 78], [1190, y + 78]], "l", 4).in(m, "fade"); s.t(1480, y, "?", 110, { c: "l" }).in(m, "fade").out(String(i + 6) + "-0.2"); s.t(1480, y, a, 48, { c: C[i], w: 520 }).in(String(i + 6), "fade"); });
+    const a = s.R("5.end"), b = s.R("6") - 0.2, n = s.box(960, 960, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("5.end-0.2", "fade").out("6-0.2"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); } },
+{ name: "Remember", draw: (s) => { s.t(960, 470, "Correlation is the {o:average product}\nof two {b:z-scores}", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Rank correlation: Spearman and Kendall", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>
