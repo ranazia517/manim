@@ -121,6 +121,16 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 114 The goat that was president, Whangamomona, since 1989. Verdict "Goat the vote". `eR59zgyj_wg`, 31 Dec 12:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
+- 115 The ball of twine that keeps growing, since 1953. Verdict "No strings". For 31 Dec 14:00 UTC.
+- 116 A free burger for every gold medal, 1984. Verdict "Toast". For 31 Dec 16:00 UTC.
+- 117 The goldfish that drove a car, 2022. Verdict "O-fish-al". For 31 Dec 18:00 UTC.
+- 118 The hotel room with no walls, Switzerland. Verdict "Sky's limit". For 31 Dec 20:00 UTC.
+- 119 The phone throwing championship, Finland, since 2000. Verdict "Hung up". For 31 Dec 22:00 UTC.
+- 120 The elf rock that road workers buried, Iceland, 2015. Verdict "Elf & safety". For 1 Jan 00:00 UTC.
+- 121 The library book 288 years late, Cambridge, 1956. Verdict "Booked in". For 1 Jan 02:00 UTC.
+- 122 Seven hours of a train on TV, Norway, 2009. Verdict "On track". For 1 Jan 04:00 UTC.
+- 123 The thousand ducks that work on a wine farm, South Africa. Verdict "In a row". For 1 Jan 06:00 UTC.
+- 124 The wife carrying championship, Finland, since 1992. Verdict "Carried". For 1 Jan 08:00 UTC.
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
@@ -136,7 +146,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 ## Set aside: company marketing stories (rule: no marketing exposés)
 - 007 Hoover free flights, 1992: a man with too many vacuum cleaners.
 - 009 Pepsi and the jet, 1996: check the court opinion.
-- 021 McDonald's 1984 Olympics "When the US wins, you win".
+- 021 (made as 116) McDonald's 1984 Olympics "When the US wins, you win".
 - 022 Red Lobster's endless crab, 2003.
 
 ## Held back (private on YouTube, not scheduled)
