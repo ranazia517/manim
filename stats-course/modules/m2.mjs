@@ -489,3 +489,279 @@ lesson({
   ],
   keep: ["A sample sits too close to its own mean. Dividing by n minus one makes up for it.", "A sample sits too close to its own mean.\nDividing by {r:n − 1} makes up for it"],
 });
+
+lesson({
+  id: "2.7", yt: "Z-Scores, Percentiles and the 68-95-99.7 Rule", thumb: { scene: 3, at: "d+0.8", words: "68, 95, 99.7", c: "o", view: [120, 80, 1680] },
+  about: "Seventy-eight points in maths, or eighty-five in history: which result is better? You cannot compare the points, but you can compare how many standard deviations each one lies above its mean. That number is the z-score. We standardize a whole histogram, learn the 68-95-99.7 rule, and see when it must not be used.",
+  learn: ["How a z-score puts unlike things on one ruler", "Why standardizing does not change the shape", "The 68-95-99.7 rule for bell curves", "From a z-score to a percentile", "What holds for every shape: Chebyshev's rule"],
+  refs: ["os", "ims", "nist"], tags: ["z-score", "standardize", "68-95-99.7 rule", "percentile", "chebyshev"],
+  scenes: [
+    { name: "Which result is better?", say: [
+      "Mia has two exam results. Seventy-eight points in [a]maths, and eighty-five in [b]history. In which one did she do better? Eighty-five is more. But is it a better [c]result?",
+      "That depends on the others. In maths, the mean was seventy, with a standard deviation of [d]eight. In history, the exam was easy. The mean was eighty, and the standard deviation was [e]ten.",
+      "So in maths, she is eight points above the mean. That is one full standard [f]deviation. In history, she is five points above, and that is only half of [g]one. Compared with the others, maths is her better [h]result."],
+      draw: (s) => {
+        const u = s.rng(3), row = (y, m, q, c, name, at, v, dm, seed) => { const P = s.plane({ x: [40, 115], y: [0, 0.056], box: [420, y - 250, 1340, 250], step: [0, 0], grid: false, bare: true }); P.area((x) => s.bell(x, m, q), 40, 115, c, 0.35).in(dm); s.ln([[400, y], [1780, y]], "k", 5).in(at); [40, 60, 80, 100].forEach((t) => s.t(P.X(t), y + 42, String(t), 44, { c: "q" }).in(at)); s.t(230, y - 160, name, 76, { c }).in(at); s.t(230, y - 60, `${v} points`, 62).in(at); s.dot(P.X(v), y, 22, "o").in(at); s.ln([[P.X(m), y - s.bell(0, 0, q) / 0.056 * 250], [P.X(m), y]], "k", 5, { dash: "12 10" }).in(dm); s.t(P.X(m), y - 285, `mean ${m}, sd ${q}`, 50, { c: "q" }).in(dm); return P; };
+        const P = row(470, 70, 8, "b", "maths", "a-0.4", 78, "d-3", 1), Q = row(900, 80, 10, "e", "history", "b-0.4", 85, "e-3", 2);
+        s.arr(P.X(70), 440, P.X(78) - 4, 440, "o", 11).in("f-1.4"); s.t(P.X(84) + 90, 330, "8 / 8 = {o:1 sd}", 66, { a: "l" }).in("f-0.8"); s.arr(Q.X(80), 870, Q.X(85) - 4, 870, "o", 11).in("g-2"); s.t(P.X(95) + 60, 760, "5 / 10 = {o:½ sd}", 66, { a: "l" }).in("g-1"); s.box(230, 365, 340, 230, "o", { o: 0.12, r: 24 }).in("h-1.4", "fade");
+      } },
+    { name: "The z-score", say: [
+      "This number has a name. Take the value, subtract the [z]mean, and divide by the standard [a]deviation. That is the z-score. It answers one question: how many standard deviations away from the mean are [b]you?",
+      "Zero means: exactly at the [c]mean. Plus two means: two standard deviations [d]above. And minus one means: one [e]below.",
+      "The unit is [f]gone. Points divided by points, or kilos divided by kilos, is a pure number. So you may compare points with kilos, and prices with [g]temperatures. A pumpkin of nine kilos, and a man of two metres. Which one is more [h]unusual in its own world? Now you can answer that."],
+      draw: (s) => {
+        const F = s.f(960, 270, R`z=\frac{\p{a}{x}-\p{m}{\text{mean}}}{\p{s}{\text{standard deviation}}}`, 110).in(0.2); F.hl("m", "z-0.4", "b"); F.hl("s", "a-0.8", "o"); const L = s.line(-3, 3, 640, { l: 360, w: 1200, size: 58, f: (v) => (v > 0 ? "+" + v : String(v)) }); L.in("b-1.6");
+        s.dot(L.X(0), 640, 26, "b").in("c-0.4"); s.t(L.X(0), 490, "the mean", 58, { c: "b" }).in("c-0.4"); s.dot(L.X(2), 640, 26, "e").in("d-0.6"); s.bend(L.X(0) + 10, 600, L.X(2) - 6, 600, -70, "e", 7).in("d-0.4"); s.t(L.X(2) + 40, 540, "2 above", 58, { c: "e" }).in("d-0.2"); s.dot(L.X(-1), 640, 26, "r").in("e-0.4"); s.t(L.X(-1), 560, "1 below", 58, { c: "r" }).in("e-0.2");
+        s.f(500, 850, R`\frac{\text{points}}{\text{points}}=\text{a pure number}`, 74).in("f+0.4"); const g = s.dot(1120, 870, 72, "o").in("h-4.6"); s.ln([[1120, 800], [1132, 772]], "e", 14).in("h-4.6"); s.t(1120, 985, "9 kg", 58, { c: "o" }).in("h-4.6"); s.people([[1580, 860]], 210, "b").in("h-3.2", 0.1); s.t(1580, 1005, "2 m", 58, { c: "b" }).in("h-3.2"); s.t(1350, 860, "?", 120, { c: "r" }).in("h-1");
+      } },
+    { name: "Moving the whole histogram", say: [
+      "You can do this with every value at once. That is called [z]standardizing. Here are a thousand waits, with a mean of four minutes, and a standard deviation of about [a]two.",
+      "First we subtract the mean. The whole hill slides to [b]zero. Then we divide by the standard deviation. The hill gets [c]narrower, until its standard deviation is one.",
+      "Look at the shape. It was skewed to the right, and it still [d]is. Standardizing changes the ruler, and never the shape. A widespread mistake is to believe that z-scores make data [e]bell-shaped. They do not."],
+      draw: (s) => {
+        const u = s.rng(17), D = Array.from({ length: 1000 }, () => { let g = 0; for (let k = 0; k < 4; k++) g -= Math.log(1 - u()); return g; }), m = D.reduce((a, b) => a + b) / 1000, q = Math.sqrt(D.reduce((a, b) => a + (b - m) ** 2, 0) / 1000), sh = s.track(0, ["b-1.2", 1.8, m]), k = s.track(1, ["c-1.2", 1.8, q]), X = (v) => 640 + v * 96, w = 0.5, c = new Array(26).fill(0); D.forEach((v) => { const i = Math.floor(v / w); if (i < 26) c[i]++; }); const L = s.line(-4, 11, 800, { l: X(-4), w: 15 * 96, size: 48 }); L.in(0.1);
+        c.forEach((n, i) => { if (!n) return; const b = s.ln("", "o", 2, { fill: "o", o: 0.85 }); b.kind = "fade"; b.p.removeAttribute("stroke-dasharray"); b.in(0.2 + i * 0.03, "fade"); b.draws.push(() => { const a = X((i * w - sh()) / k()) + 1.5, z = X(((i + 1) * w - sh()) / k()) - 1.5, h = n * 2.35 * k(); b.d(`M${a} 797V${800 - h}H${z}V797Z`); }); });
+        const l = s.ln("", "b", 7); l.kind = "fade"; l.p.removeAttribute("stroke-dasharray"); l.in(1, "fade"); l.draws.push(() => l.d(`M${X((m - sh()) / k())} 200V800`)); s.num(1450, 290, () => `mean {b:${s.fmt((m - sh()) / k(), 1)}}`, 80).in("a-2.6"); s.num(1450, 400, () => `sd {o:${s.fmt(q / k(), 1)}}`, 80).in("a-0.8");
+        s.t(500, 950, "1. subtract the mean", 66, { c: "b" }).in("b-1.2").out("3-0.2"); s.t(1320, 950, "2. divide by the sd", 66, { c: "o" }).in("c-1.2").out("3-0.2"); s.t(960, 950, "new ruler, {o:same shape}", 84).in("d-0.6"); s.t(1450, 560, "still skewed", 66, { c: "r", i: true }).in("d");
+      } },
+    { name: "Sixty-eight, ninety-five", say: [
+      "For one shape, the z-score tells you even [z]more: for the bell curve. Many measurements come close to it, for example body heights within one [a]sex.",
+      "Within one standard deviation of the mean, you find about sixty-eight percent of all [b]values. Within two, about ninety-five [c]percent. Within three, ninety-nine point [d]seven. It is worth learning these three numbers by [e]heart.",
+      "So a z-score of one is quite [f]normal. Two is rather rare, about one in twenty lies further out, on one side or the [g]other. And beyond three, only three in a thousand are left."],
+      draw: (s) => {
+        const P = s.plane({ x: [-4, 4], y: [0, 0.43], box: [260, 150, 1400, 560], step: [0, 0], grid: false, bare: true }), f = (x) => s.bell(x); P.area(f, -4, 4, "q", 0.18).in(0.1); P.fn(f, "k", { w: 7 }).in(0.2); s.ln([[230, 710], [1690, 710]], "k", 5).in(0.1); for (let v = -3; v <= 3; v++) s.t(P.X(v), 755, v > 0 ? `+${v}` : `${v}`.replace("-", "−"), 52, { c: "q" }).in(0.3);
+        P.area(f, -3, 3, "p", 0.55).in("d-0.9"); P.area(f, -2, 2, "b", 0.75).in("c-0.9"); P.area(f, -1, 1, "o", 0.9).in("b-1.6"); s.t(960, 480, "68%", 130, { c: "d" }).in("b-1.4"); [[2, "95%", "b", "c-0.9", 870], [3, "99.7%", "p", "d-0.9", 975]].forEach(([k, w, c, m, y]) => { s.ln([[P.X(-k), y], [P.X(k), y]], c, 9).in(m); [-k, k].forEach((v) => s.ln([[P.X(v), y - 22], [P.X(v), y + 22]], c, 9).in(m)); s.t(960, y - 44, w, 68, { c }).in(m); });
+        s.t(400, 330, "beyond 2:\nabout 1 in 20", 62, { c: "r" }).in("g-2"); s.t(1540, 330, "beyond 3:\n3 in 1,000", 62, { c: "r" }).in("g+0.6");
+      } },
+    { name: "From z to percentile", say: [
+      "On a bell curve, every z-score belongs to a [z]percentile. At zero you are exactly in the middle, at the fiftieth. Slide to the [a]right, and the coloured share below you grows. At plus one, eighty-four percent are below [b]you. At plus two, nearly ninety-eight.",
+      "Why eighty-four? Take the fifty percent on the left, and half of sixty-eight on the [c]right. Fifty plus thirty-four.",
+      "Mia's one point zero in maths is about the eighty-fourth [d]percentile. That is, if the points form a bell. For other shapes, the table is [e]wrong. Then simply count how many people are [f]below you. That always works."],
+      draw: (s) => {
+        const P = s.plane({ x: [-3.6, 3.6], y: [0, 0.43], box: [260, 190, 1400, 560], step: [0, 0], grid: false, bare: true }), f = (x) => s.bell(x), z = s.track(-3.5, [0.4, 1.8, 0], ["a+0.4", 2.4, 1], ["b+0.6", 1.4, 2], ["2+0.2", 1, 1]), cdf = (x) => { const t = 1 / (1 + 0.2316419 * Math.abs(x)), d = s.bell(x), p = d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); return x > 0 ? 1 - p : p; };
+        P.area(f, -3.6, z, "e", 0.6).in(0.1); P.fn(f, "k", { w: 7 }).in(0.1); s.ln([[230, 750], [1690, 750]], "k", 5).in(0.1); [-3, -2, -1, 0, 1, 2, 3].forEach((v) => s.t(P.X(v), 795, v > 0 ? `+${v}` : `${v}`.replace("-", "−"), 52, { c: "q" }).in(0.1)); P.run(() => [z(), 0], 20, "o").in(0.2); s.num(960, 930, () => `z = {o:${s.fmt(z(), 1)}}:  {e:${(cdf(z()) * 100).toFixed(cdf(z()) > 0.95 ? 1 : 0)}%} are below`, 92).in(0.3);
+        s.ln([[P.X(0), P.Y(0.399)], [P.X(0), 750]], "k", 5, { dash: "14 12" }).in("2+0.4"); s.t(P.X(-0.75), 600, "50", 110).in("2+0.8"); s.t(P.X(0.47), 600, "34", 110).in("c-0.4"); s.t(1500, 300, "only for a bell!", 72, { c: "r", i: true }).in("e-1.2"); s.t(420, 300, "always works:\ncount who is below", 58, { c: "b" }).in("f-0.8");
+      } },
+    { name: "What holds for every shape", say: [
+      "And if the data are not a [z]bell? Then the numbers sixty-eight and ninety-five are not guaranteed. But something weaker is always [a]true, for every shape in the world.",
+      "At least three quarters of the values lie within two standard deviations. And at least eight ninths, that is eighty-nine percent, within [b]three. This is Chebyshev's rule, from the nineteenth [c]century. Usually there are many more, but never fewer.",
+      "So in a skewed world, a z-score of four can simply [d]happen. In a bell-shaped world, it would be a small [e]miracle: about one in thirty-two thousand. The same number, and two different meanings. First the shape, then the z-score."],
+      draw: (s) => {
+        const o = (n) => n.out("3-0.1"); [["any shape", "bell curve", ""], ["at least 75%", "95%", "within 2"], ["at least 89%", "99.7%", "within 3"]].forEach(([a, b, h], i) => { const y = 300 + i * 200, m = i === 0 ? 0.2 : i === 1 ? "2+0.2" : "b-2.4", c = i ? ["e", "o"] : ["q", "q"]; o(s.t(480, y, h, 80).in(m)); o(s.t(960, y, a, 84, { c: c[0] }).in(i ? m : "a-0.4")); o(s.t(1500, y, b, 84, { c: c[1] }).in(m)); o(s.ln([[260, y + 95], [1760, y + 95]], i ? "l" : "k", i ? 3 : 5).in(m)); }); o(s.f(960, 890, R`\text{at least } 1-\frac{1}{k^2}\text{ within } k \text{ standard deviations}`, 74).in("c-1"));
+        const E = (x) => (x < -1 ? 0 : Math.exp(-(x + 1))), B = (x) => s.bell(x); [[500, E, "o", "skewed", "1 in 150", "3+0.2", 1.05], [1420, B, "b", "bell", "1 in 32,000", "e-1.2", 0.43]].forEach(([x, f, c, w, t, m, ym]) => { const P = s.plane({ x: [-3, 5], y: [0, ym], box: [x - 370, 260, 740, 420], step: [0, 0], grid: false, bare: true }); P.area(f, c === "o" ? -1 : -3, 5, c, 0.45).in(m); P.fn(f, c, { a: c === "o" ? -0.999 : -3, w: 6 }).in(m); s.ln([[x - 385, 680], [x + 385, 680]], "k", 5).in(m); s.t(x, 210, w, 72, { c }).in(m); s.arr(P.X(4), 520, P.X(4), 660, "r", 10).in(m); s.t(P.X(4), 470, "z = 4", 60, { c: "r" }).in(m); s.t(x, 800, `z of 4 or more: ${t}`, 56).in(c === "o" ? "d-0.4" : "e+1.6"); });
+        s.t(960, 950, "first the shape, then the z-score", 76, { c: "e" }).in("3.end-2.2");
+      } },
+  ],
+  turn: [
+    ["One. The mean is fifty, and the standard deviation is four. What is the z-score of forty-four?", "Mean 50, sd 4. The z-score of 44?", "One: minus six, divided by four, is minus one point five.", "$\\dfrac{44-50}{4}=-1.5$"],
+    ["Two. Heights form a bell, with mean one hundred and seventy, and standard deviation seven. Between which heights are ninety-five percent?", "Heights: a bell, mean 170, sd 7. Between which heights are 95%?", "Two: two standard deviations are fourteen. So between one hundred and fifty-six, and one hundred and eighty-four.", "156 to 184"],
+    ["Three. Someone standardizes incomes, and says: now they are normally distributed. True?", "“I standardized the incomes. Now they are normal.” True?", "Three: false. The shape is still the same, with its long tail.", "False: the shape stays the same"],
+  ],
+  keep: ["A z-score counts standard deviations from the mean. First look at the shape.", "A {o:z-score} counts standard deviations\nfrom the mean"],
+});
+
+lesson({
+  id: "2.8", yt: "Skewness, Heavy Tails and Outliers", thumb: { scene: 0, at: "f+0.5", words: "One person changes it all", c: "r", view: [120, 80, 1680] },
+  about: "Put the tallest man who ever lived among a thousand people, and the average height does not move. Put a billionaire among them, and the average wealth explodes. The difference is in the tail. We measure skewness and kurtosis, compare a bell with a heavy tail, and decide what to do with an outlier, without cheating.",
+  learn: ["Why some averages are stable and others are not", "Skewness: the average of the cubed z-scores", "Kurtosis, a number about the tails and not about the peak", "What heavy tails do to averages", "Three kinds of outlier, and an honest way to treat each"],
+  refs: ["os", "nist", "Peter Westfall, Kurtosis as Peakedness, 1905 to 2014. R.I.P., The American Statistician 68(3), 2014: https://doi.org/10.1080/00031305.2014.917055", "Guinness World Records, tallest man ever, 272 cm: https://www.guinnessworldrecords.com/world-records/tallest-man-ever"],
+  tags: ["skewness", "kurtosis", "heavy tails", "outliers", "robust statistics"],
+  scenes: [
+    { name: "Two worlds", say: [
+      "Imagine a thousand people in a hall. On average, they are one hundred and seventy centimetres [a]tall. Now the tallest man ever measured walks in, Robert Wadlow, with two hundred and seventy-two [b]centimetres. How much does the average change? By one [c]millimetre.",
+      "Now look at their money. Say each of them owns a hundred [d]thousand. In walks somebody with a hundred [e]billion. The average is now about a hundred [f]million. One single person has changed it by a factor of a thousand.",
+      "So there are two [g]worlds. In one, no single value can ever matter much. In the other, a single value can be everything. The difference is hidden in the [h]tail."],
+      draw: (s) => {
+        s.t(480, 170, "height", 84, { c: "b" }).in(0.1); s.t(1440, 170, "money", 84, { c: "o" }).in("2+0.1"); s.ln([[960, 130], [960, 900]], "l", 4).in(0.1); s.people(s.rows(430, 420, 40, 25, 17, 15), 14, "b").in(0.1, 1); s.people(s.rows(1390, 420, 40, 25, 17, 15), 14, "o").in("2+0.1", 1);
+        s.people([[1000, 390]], 190, "r").in("b-1.6", 0.1).move("b-1.6", () => [850, 460], 1.2, 0).fd("2", 0.7); s.people([[2050, 430]], 190, "r").in("e-1.6", 0.1).move("e-1.6", () => [1815, 460], 1.2, 0); s.t(850, 645, "272 cm", 50, { c: "r" }).in("b-0.4"); s.t(1770, 645, "100 billion", 46, { c: "r" }).in("e-0.4");
+        const h = s.track(170, ["c-1", 0.8, 170.1]), w = s.track(5, ["f-1.2", 1.4, 8]); s.num(480, 760, () => `average {b:${h().toFixed(1)} cm}`, 80).in("a-0.8"); s.num(1440, 760, () => { const v = 10 ** w(); return `average {o:${v < 9e5 ? Math.round(v / 1e3) + " thousand" : Math.round(v / 1e6) + " million"}}`; }, 76).in("d-0.8"); s.t(480, 870, "+ 1 millimetre", 64, { c: "q" }).in("c"); s.t(1440, 870, "times 1,000", 64, { c: "r" }).in("f+1"); s.t(960, 1000, "the difference is in the {e:tail}", 76).in("h-0.8");
+      } },
+    { name: "A number for skew", say: [
+      "How lopsided is a shape? There is a number for it, called [z]skewness. Take the z-score of every value, and cube [a]it. Then take the average.",
+      "Why cubes? Because a cube keeps its [b]sign. Minus two gives minus eight, and plus two gives plus eight. In a symmetric shape, they [c]cancel, and the skewness is zero.",
+      "A long tail to the right brings a few huge positive [d]cubes, and the number becomes positive. A tail to the left makes it [e]negative. As a rough guide, beyond plus or minus one, the skew is strong. But it is only a summary. One look at the histogram tells you [f]more."],
+      draw: (s) => {
+        s.f(960, 235, R`\text{skewness}=\frac{1}{n}\sum_{i=1}^{n}\p{z}{z_i}^{\p{c}{3}}`, 92).in(0.3).hl("z", "z+1", "b").hl("c", "a-0.4", "o"); s.t(600, 480, "$(-2)^3=-8$", 96, { c: "r" }).in("2+0.6").out("3-0.1"); s.t(1320, 480, "$(+2)^3=+8$", 96, { c: "e" }).in("2+2").out("3-0.1"); s.t(960, 640, "−8 + 8 = 0", 100).in("c-0.6").out("3-0.1");
+        const G2 = (x, k) => (x <= 0 ? 0 : (x ** (k - 1) * Math.exp(-x)) / [1, 1, 1, 2, 6][k]); [[350, (x) => s.bell(x, 5, 1.5), "0", "b", "3+0.2", "symmetric"], [960, (x) => G2(x * 1.15, 3) * 1.1, "+1.2", "o", "d-1.4", "tail to the right"], [1570, (x) => G2((10 - x) * 1.15, 3) * 1.1, "−1.2", "p", "e-1", "tail to the left"]].forEach(([x, f, v, c, m, w]) => { const P = s.plane({ x: [0, 10], y: [0, 0.34], box: [x - 260, 440, 520, 300], step: [0, 0], grid: false, bare: true }); P.area(f, 0, 10, c, 0.5).in(m); P.fn(f, c, { w: 6 }).in(m); s.ln([[x - 270, 740], [x + 270, 740]], "k", 5).in(m); s.t(x, 830, v, 110, { c }).in(m); s.t(x, 930, w, 56, { c: "q" }).in(m); }); s.t(960, 1020, "beyond ±1: strong", 54, { i: true }).in("e+3");
+      } },
+    { name: "Kurtosis is about the tails", say: [
+      "Now the fourth power of the z-scores, averaged. That is the [z]kurtosis. For a bell curve it is three. Many programs subtract that three, and report the excess, which is [a]zero for a bell.",
+      "The fourth power hardly sees the values near the [b]mean. A z-score of a half gives a sixteenth. But a z-score of five gives six hundred and [c]twenty-five. So kurtosis listens to the extreme values, and to almost nothing [d]else.",
+      "You may read somewhere that kurtosis measures how pointed the peak is. That is a very old [e]mistake. It measures how heavy the [f]tails are."],
+      draw: (s) => {
+        s.f(560, 210, R`\text{kurtosis}=\frac{1}{n}\sum z_i^{\,4}`, 92).in(0.3); s.t(1420, 180, "bell: {b:3}", 72).in("z+1.4"); s.t(1420, 270, "excess: 3 − 3 = {b:0}", 64).in("a-1");
+        const P = s.plane({ x: [-5.4, 5.4], y: [0, 640], box: [240, 350, 1440, 440], step: [0, 0], grid: false, bare: true }); s.ln([[210, 790], [1710, 790]], "k", 5).in("2"); for (let v = -5; v <= 5; v++) { const h = Math.max(3, (v ** 4 / 640) * 440), c = Math.abs(v) >= 4 ? "r" : "b"; s.box(P.X(v), 790 - h / 2, 84, h, c, { fill: c, o: 0.85, sw: 0, r: 4 }).in(`2+${(0.3 + Math.abs(v) * 0.2).toFixed(1)}`, "fade"); s.t(P.X(v), 835, `${v}`.replace("-", "−"), 50, { c: "q" }).in("2"); } s.t(P.X(5) - 200, 380, "$5^4=625$", 72, { c: "r" }).in("c-0.6"); s.t(960, 660, "near the mean: nothing", 60, { c: "b", i: true }).in("b+1"); s.t(960, 900, "z-score", 50, { c: "q" }).in("2");
+        s.t(620, 1000, "not the peak", 72, { c: "q" }).in("e-0.6"); s.ln([[430, 1002], [810, 1002]], "r", 8).in("e+0.2"); s.t(1250, 1000, "the {r:tails}", 84).in("f-0.4");
+      } },
+    { name: "Life with a heavy tail", say: [
+      "Here are two worlds with the same middle. The blue one is a [z]bell. The orange one looks almost the same, but its tails are [a]heavy. They come down slowly.",
+      "In the bell, a value more than five standard deviations out happens about once in one point seven [b]million. You will never see it. In a heavy-tailed world, you wait for it every [c]week. Insurance claims, city sizes, money, the views of a video.",
+      "Watch the running average. In the blue world, it settles [d]quickly. In the orange world, it looks calm too, and then one value makes it [e]jump. So with heavy tails, a calm past proves very [f]little. You need far more data, or you use the median."],
+      draw: (s) => {
+        const T = (x) => 0.36 / (1 + (x * x) / 2.2) ** 1.6, o = (n) => n.out("3-0.1"), P = s.plane({ x: [-7, 7], y: [0, 0.42], box: [260, 180, 1400, 560], step: [0, 0], grid: false, bare: true }); o(P.area((x) => s.bell(x), -7, 7, "b", 0.3).in(0.1)); o(P.fn((x) => s.bell(x), "b").in(0.1)); o(P.fn(T, "o").in("a-1.6")); o(s.ln([[230, 740], [1690, 740]], "k", 5).in(0.1)); o(P.area(T, 3.4, 7, "o", 0.8).in("a-0.4")); o(P.area(T, -7, -3.4, "o", 0.8).in("a-0.4")); o(s.arr(P.X(5.2), 560, P.X(5.2), 690, "o", 10).in("a-0.2")); o(s.t(P.X(5.1), 500, "heavy tail", 64, { c: "o" }).in("a")); o(s.t(520, 280, "bell", 72, { c: "b" }).in(0.3));
+        o(s.t(540, 880, "beyond 5 sd: {b:1 in 1.7 million}", 62).in("b-2")); o(s.t(1420, 880, "beyond 5 sd: {o:it happens}", 62).in("c-1.2")); o(s.t(960, 985, "claims, city sizes, money, views", 56, { c: "q", i: true }).in("c+0.6"));
+        const u = s.rng(46), N = 1500, A = [], B = []; let a = 0, b = 0; for (let i = 0; i < N; i++) { a += 3 + u.g(); const v = 1 / (1 - u()) ** (1 / 1.25); b += v * 0.6; A.push(a / (i + 1)); B.push(b / (i + 1)); } const mb = Math.max(...B.slice(20)), m = s.track(10, ["3+0.4", 9, N]);
+        [[A, "b", 380, 6], [B, "o", 830, Math.max(5, mb * 1.1)]].forEach(([V, c, y, top]) => { const Y = (v) => y - (Math.min(v, top) / top) * 260; s.ln([[260, y], [1680, y]], "k", 5).in("3+0.1"); const l = s.ln("", c, 8); l.kind = "fade"; l.p.removeAttribute("stroke-dasharray"); l.in("3+0.2", "fade"); l.draws.push(() => { const n = Math.round(m()); let d = ""; for (let i = 5; i < n; i += 3) d += `${d ? "L" : "M"}${(260 + (i / N) * 1420).toFixed(1)} ${Y(V[i]).toFixed(1)}`; l.d(d || "M0 0"); }); }); s.t(1500, 430, "running average: bell", 52, { c: "b" }).in("3+0.4"); s.t(1460, 885, "running average: heavy tail", 52, { c: "o" }).in("3+0.4"); s.t(960, 990, "a calm past proves little", 72, { i: true, c: "r" }).in("f-0.8");
+      } },
+    { name: "What to do with an outlier", say: [
+      "An outlier is a value far from the [z]rest. What should you do with it? First, find out where it came from. There are three [a]cases.",
+      "One, an error. Somebody typed forty-five, and not four point [b]five. Correct it, or remove it, and write that [c]down. Two, it belongs to another group. The one adult in a class of [d]children. Then ask whether it belongs in your question at all. Three, it is [e]real. A real flood, a real giant order. Then it stays. It may be the most important value you have.",
+      "And whatever you do, be open. Report the result with the outlier, and [f]without it. If both say the same, wonderful. If not, your reader must [g]know."],
+      draw: (s) => {
+        const u = s.rng(4), P = s.rows(560, 200, 12, 1, 62).map(([x, y]) => [x + (u() - 0.5) * 30, y + (u() - 0.5) * 60]); P.forEach(([x, y], i) => s.dot(x, y, 18, "b").in(0.1 + i * 0.04)); s.dot(1600, 200, 26, "r").in("z-0.4"); s.t(1330, 200, "where from?", 66, { i: true, c: "r" }).in("a-1.6");
+        [["an error", "45, not 4.5", "correct it,\nwrite it down", "r", "2+0.1", "c-0.8"], ["another group", "an adult among\nchildren", "part of your\nquestion?", "o", "d-2.6", "d+1"], ["real", "a flood,\na giant order", "it stays", "e", "e-0.8", "e+2.6"]].forEach(([a, b, c, k, m, m2], i) => { const x = 380 + i * 580; s.box(x, 580, 520, 500, k, { fill: "w", r: 30, sw: 6 }).in(m, "fade"); s.t(x, 400, a, 78, { c: k }).in(m); s.t(x, 545, b, 58).in(i ? m + "+0.4" : "2+0.8"); s.t(x, 730, c, 60, { c: k, i: true }).in(m2); }); s.t(960, 940, "report the result {b:with} it, and {r:without} it", 80).in("f-1");
+      } },
+    { name: "Calm tools for wild data", say: [
+      "For wild data there are calm [z]tools. You know two of them, the median and the interquartile [a]range.",
+      "A third one is the trimmed [b]mean. Cut off the lowest ten percent and the highest ten percent, and average the [c]rest. Some sports do this with their judges. They throw away the best and the worst mark, so no single judge can decide the [d]game.",
+      "Here are ten waits, with one typing error. The mean jumps from five to more than [e]nine. The trimmed mean stays near five. And the median does not move at [f]all. If the calm tools and the mean disagree, you have learned something. Go and look at the [g]tail."],
+      draw: (s) => {
+        const J = [6.1, 7.8, 8.0, 8.1, 8.3, 8.4, 9.9], o = (n) => n.out("3-0.1"); J.forEach((v, i) => { const x = 330 + i * 210, e = i === 0 || i === 6; const p = s.people([[x, 330]], 130, e ? "r" : "b").in(`b+${(-0.8 + i * 0.08).toFixed(2)}`, 0.1); if (e) p.fd("c-1.4", 0.2); o(p); o(s.box(x, 520, 170, 110, e ? "r" : "b", { t: v.toFixed(1), size: 64, fill: "w" }).in(`b+${(-0.6 + i * 0.08).toFixed(2)}`)); if (e) o(s.ln([[x - 90, 580], [x + 90, 460]], "r", 9).in("c-1.4")); }); o(s.brace(330 + 210 - 80, 330 + 5 * 210 + 80, 630, "average only these: {b:8.1}", "b", { size: 72, dy: 80 }).in("c-0.4")); o(s.t(960, 170, "median, interquartile range, trimmed mean", 70, { c: "e" }).in("a-1.2"));
+        const V = [2, 3, 4, 4, 5, 5, 6, 6, 7, 8], x9 = s.track(8, ["e-2.8", 1.2, 50]), X = (v) => 260 + v * 27, L = s.line(0, 50, 400, { step: 10, l: 260, w: 1350, size: 48 }); L.in("3+0.1"); const h = {}; V.slice(0, 9).forEach((v) => { const k = (h[v] = (h[v] || 0) + 1) - 1; s.dot(X(v), 376 - k * 27, 12, "b").in("3+0.2"); }); s.dot(0, 376, 15, "r").in("3+0.2").fn((q) => { q.x = X(x9()); });
+        const S = () => { const A = [...V.slice(0, 9), x9()].sort((a, b) => a - b), av = (B) => B.reduce((a, b) => a + b) / B.length; return [av(A), av(A.slice(1, 9)), (A[4] + A[5]) / 2]; }; [["mean", "r"], ["trimmed mean", "o"], ["median", "e"]].forEach(([w, c], i) => { const y = 590 + i * 135; s.t(300, y, w, 70, { c, a: "l" }).in("3+0.4"); s.num(860, y, () => s.fmt(S()[i], 1), 90, { c }).in("3+0.4"); const b = s.ln("", c, 34); b.kind = "fade"; b.p.removeAttribute("stroke-dasharray"); b.in("3+0.4", "fade"); b.draws.push(() => b.d(`M1000 ${y}H${1000 + S()[i] * 70}`)); }); s.t(960, 1000, "if they disagree, look at the tail", 70, { i: true }).in("g-1.4");
+      } },
+  ],
+  turn: [
+    ["One. The skewness of your data is plus two. Where is the long tail?", "Skewness is +2. Where is the long tail?", "One: on the right, and it is strong.", "On the right, and it is strong"],
+    ["Two. One customer orders fifty times more than all others. May you delete the row?", "One customer orders 50 times more than the others. May you delete the row?", "Two: not without a reason. If the order is real, it stays. Report the result with and without it.", "Not if it is real: report with and without it"],
+    ["Three. Which one can a single wrong value destroy: the mean, or the median?", "Which one can a single wrong value destroy: mean or median?", "Three: the mean. The median only sees on which side the value lies.", "The mean"],
+  ],
+  keep: ["Look at the tail before you trust the average.", "Look at the {r:tail}\nbefore you trust the {b:average}"],
+});
+
+lesson({
+  id: "2.9", yt: "Weighted, Geometric and Harmonic Mean: Which Average?", thumb: { scene: 2, at: "c+0.5", words: "+50% and −50% = 0?", c: "r", view: [120, 90, 1680] },
+  about: "Plus fifty percent, then minus fifty percent: on average zero, and yet a quarter of your money is gone. The plain average is the wrong tool here. We meet three more: the weighted mean for groups, the geometric mean for growth, and the harmonic mean for speeds, and one question that tells you which to take.",
+  learn: ["Why averages of averages go wrong", "The weighted mean, as a beam with unequal weights", "The geometric mean for growth rates", "The harmonic mean for speeds and other rates", "One question that picks the right average"],
+  refs: ["os", "nist"], tags: ["weighted mean", "geometric mean", "harmonic mean", "average growth rate", "average speed"],
+  scenes: [
+    { name: "The average of averages", say: [
+      "A school has two classes. In class A, the average is ninety points. In class B, it is [a]seventy. So what is the average of the school? Eighty, you might [b]say, right in the middle.",
+      "But class A has only ten [c]pupils. Class B has [d]thirty. Let every pupil speak. Ten times ninety, plus thirty times seventy, is three [e]thousand. Divided by forty pupils, that is [f]seventy-five.",
+      "The average of averages is wrong, whenever the groups have different [g]sizes. The bigger group must pull [h]harder."],
+      draw: (s) => {
+        s.people(s.rows(480, 400, 5, 2, 90, 130), 104, "b").in("c-0.8", 0.6); s.people(s.rows(1440, 425, 10, 3, 76, 120), 98, "o").in("d-0.6", 0.8); s.t(480, 180, "class A", 72, { c: "b" }).in(0.1); s.t(1440, 180, "class B", 72, { c: "o" }).in(0.6); s.t(480, 650, "average {b:90}", 80).in(0.8); s.t(1440, 650, "average {o:70}", 80).in("a-0.6");
+        s.t(960, 400, "80?", 150, { c: "r" }).in("b-1.6", "pop").out("c-1"); s.f(960, 830, R`\frac{10\cdot 90+30\cdot 70}{40}=\frac{3000}{40}=\p{v}{75}`, 100).in("d+1.6").hl("v", "f-0.4", "e"); s.t(960, 990, "the bigger group pulls harder", 68, { i: true }).in("h-1.2");
+      } },
+    { name: "The weighted mean", say: [
+      "This is the weighted [z]mean. Every value gets a weight, multiply, add up, and divide by the sum of the [a]weights.",
+      "On the beam you can see it. A light weight at ninety, and a heavy one at [b]seventy. The balance point is not in the middle. It sits closer to the heavy [c]one, at seventy-five.",
+      "You meet it [d]everywhere. The final mark, where the exam counts sixty percent. A price index, where bread counts more than [e]caviar. And a survey, where young people answered too rarely, so each of them gets a larger [f]weight."],
+      draw: (s) => {
+        s.f(960, 210, R`\bar{x}_w=\frac{\sum \p{w}{w_i}\,x_i}{\sum \p{v}{w_i}}`, 104).in(0.2).hl("w", "a-2.6", "o").hl("v", "a-0.4", "o"); const X = (v) => 460 + (v - 60) * 25, out = (n) => n.out("3-0.1"); const p = s.track(80, ["c-1.2", 1.2, 75]);
+        out(s.ln([[400, 660], [1520, 660]], "k", 12).in("2-0.2")); for (let v = 60; v <= 100; v += 10) out(s.t(X(v), 715, String(v), 50, { c: "q" }).in("2-0.2")); out(s.box(X(90), 610, 90, 86, "b", { fill: "b", o: 0.9, sw: 0, t: "10", tc: "d", size: 50 }).in("2+0.8")); out(s.box(X(70), 540, 190, 226, "o", { fill: "o", o: 0.9, sw: 0, t: "30", tc: "d", size: 90 }).in("b-0.8")); const t = s.ln([[0, 0], [-56, 100], [56, 100]], "e", 7, { fill: "e", o: 0.5, close: true }).in("2-0.2", "fade"); t.y = 760; t.fn((q) => { q.x = X(p()); }); out(t); out(s.num(0, 925, () => s.fmt(p(), 0), 90, { c: "e" }).in("2-0.2").fn((q) => { q.x = X(p()); }));
+        [["final mark", "exam 60%, homework 40%", "b", "d"], ["price index", "bread counts more than caviar", "o", "e-1.4"], ["survey", "a rare group gets more weight", "e", "f-3"]].forEach(([a, b, c, m], i) => { const y = 470 + i * 200; s.box(960, y, 1500, 165, "l", { fill: "w", r: 24, sw: 4 }).in(m, "fade"); s.t(500, y, a, 72, { c }).in(m); s.t(1210, y, b, 60).in(m); });
+      } },
+    { name: "Growth multiplies", say: [
+      "Now a trap with [z]money. You invest one hundred. In the first year you gain fifty [a]percent. In the second year you lose fifty [b]percent. The average of plus fifty and minus fifty is [c]zero. So you still have your hundred?",
+      "Let us see. One hundred grows to one hundred and [d]fifty. And then half of that is gone. [e]Seventy-five. A quarter of your money has disappeared, with an average growth of zero.",
+      "The reason: growth does not add. It [f]multiplies. The first year means times one point five. The second means times zero point [g]five. So we need an average for multiplying."],
+      draw: (s) => {
+        s.ln([[260, 820], [1660, 820]], "k", 5).in(0.1); [[460, 100, "b", 0.4, "start"], [960, 150, "e", "d-1", "year 1"], [1460, 75, "r", "e-1.4", "year 2"]].forEach(([x, v, c, m, w]) => { const h = v * 3.3; s.box(x, 820 - h / 2, 240, h, c, { fill: c, o: 0.85, sw: 0, r: 8 }).in(m, "fade"); s.t(x, 770 - h, String(v), 100, { c }).in(m); s.t(x, 875, w, 60, { c: "q" }).in(m); });
+        s.t(710, 200, "+50%", 96, { c: "e" }).in("a-0.8").out("d-1.4"); s.t(1210, 200, "−50%", 96, { c: "r" }).in("b-0.8").out("d-1.4"); s.t(960, 330, "average 0%?", 84, { i: true }).in("c-0.6").out("d-1.4"); s.ln([[340, 490], [1660, 490]], "b", 5, { dash: "14 12" }).in("e-0.6"); s.t(710, 960, "× 1.5", 100, { c: "e" }).in("g-3"); s.t(1210, 960, "× 0.5", 100, { c: "r" }).in("g-0.8");
+      } },
+    { name: "The geometric mean", say: [
+      "We look for one factor that does the same work, year after [z]year. Multiply all the factors, and then take the root, the square root for two years, the third root for [a]three. That is the geometric mean.",
+      "Here, one point five times zero point five is zero point seven [b]five. The square root is zero point eight six [c]six. So you lost thirteen point four percent a [d]year. Check it. One hundred, times that factor, is eighty-six point six. Times that factor again: [e]seventy-five. Right.",
+      "There is a picture for two [f]numbers. Take a rectangle, two by eight. Which square has the same [g]area? Four by four. Four is the geometric mean of two and eight. The plain mean would be [h]five."],
+      draw: (s) => {
+        const o = (n) => n.out("3-0.1"); o(s.f(960, 230, R`\sqrt[n]{x_1\cdot x_2\cdots x_n}`, 120).in("z")); o(s.f(960, 470, R`\sqrt{1.5\cdot 0.5}=\sqrt{0.75}\approx \p{v}{0.866}`, 100).in("2+0.4").hl("v", "c-0.6", "o")); o(s.t(960, 640, "−13.4% a year", 100, { c: "r" }).in("d-1.6")); [["100", 420, "2+8.4"], ["86.6", 960, "e-3"], ["75", 1500, "e-0.4"]].forEach(([w, x, m], i) => { const q = i ? m : "d+0.6"; o(s.t(x, 860, w, 110, { c: "b" }).in(q)); if (i) { o(s.arr(x - 390, 860, x - 140, 860, "o", 11).in(q)); o(s.t(x - 270, 795, "× 0.866", 56, { c: "o" }).in(q)); } });
+        const U = 100; s.box(960, 330, 8 * U, 2 * U, "b", { o: 0.3, r: 4 }).in("f-0.2", "fade"); s.t(960, 330, "2 · 8 = 16", 90).in("f+0.4"); s.t(500, 330, "2", 80, { c: "b" }).in("f+0.2"); s.t(960, 480, "8", 80, { c: "b" }).in("f+0.2"); s.box(960, 760, 4 * U, 4 * U, "o", { o: 0.3, r: 4 }).in("g+0.2", "fade"); s.t(960, 760, "4 · 4 = 16", 80).in("g+0.6"); s.t(1500, 700, "geometric mean {o:4}", 68).in("g+1.4"); s.t(1500, 810, "plain mean 5", 64, { c: "q" }).in("h-0.6");
+      } },
+    { name: "Speeds, and the harmonic mean", say: [
+      "One more trap. You drive sixty kilometres to a lake, at sixty kilometres an [z]hour. On the way back there is traffic, and you make only [a]thirty. What was your average speed? Forty-five?",
+      "Count the [b]hours. The way there takes one hour. The way back takes [c]two. That is one hundred and twenty kilometres in three hours: [d]forty. You spent more time being slow, so the slow speed counts [e]more.",
+      "This is the harmonic mean: turn each value upside down, average, and turn the result back [f]again. You need it when the distance is the same, and the time is not. For speeds, for prices per piece, and later for a famous score in machine [g]learning."],
+      draw: (s) => {
+        const o = (n) => n, X0 = 360, X1 = 1560; s.ln([[X0, 330], [X1, 330]], "q", 8).in(0.1); s.ln([[X0, 520], [X1, 520]], "q", 8).in(0.1); s.city(250, 440, 0.45, "b", 4).in(0.1); s.ln(ring(1690, 425, 90, 46), "b", 6, { fill: "b", o: 0.5 }).in(0.2); s.t(1690, 520, "lake", 52, { c: "b" }).in(0.2); s.t(960, 425, "60 km", 60, { c: "q" }).in(0.3);
+        const g = s.track(0, ["z-2", 2.2, 1]), b = s.track(0, ["a-2.2", 4.4, 1]); s.box(X0, 296, 96, 46, "e", { fill: "e", o: 1, sw: 0, r: 16 }).in(0.2).fn((q) => { q.x = X0 + (X1 - X0) * g(); }); s.box(X1, 486, 96, 46, "r", { fill: "r", o: 1, sw: 0, r: 16 }).in("a-2.4").fn((q) => { q.x = X1 - (X1 - X0) * b(); }); s.t(960, 235, "60 km an hour", 64, { c: "e" }).in("z-1"); s.t(960, 590, "30 km an hour", 64, { c: "r" }).in("a-0.4");
+        const H = (x, w, c, t, m) => { s.box(x + w / 2, 740, w, 100, c, { fill: c, o: 0.8, sw: 0, r: 8 }).in(m, "fade").out("3-0.1"); s.t(x + w / 2, 740, t, 58, { c: "d" }).in(m).out("3-0.1"); }; H(480, 310, "e", "1 hour", "b+0.6"); H(800, 630, "r", "2 hours", "c-0.6"); s.t(960, 900, "120 km / 3 hours = {o:40}", 92).in("d-1.6").out("3-0.1");
+        s.f(960, 800, R`\frac{2}{\frac{1}{60}+\frac{1}{30}}=\p{v}{40}`, 98).in("3+0.6").hl("v", "f-0.4", "o"); s.t(960, 1000, "same distance, different time", 60, { i: true }).in("f+0.6");
+      } },
+    { name: "One question to choose", say: [
+      "How do you choose? Ask: what would stay the [z]same, if all values were replaced by their [a]average?",
+      "If the sum should stay the same, as with costs or weights, take the plain mean, [b]weighted if the groups differ. If the product should stay the same, as with growth, take the [c]geometric mean. If the total time for a fixed distance should stay the same, take the [d]harmonic mean.",
+      "For the same positive numbers, they always come in the same [e]order. For thirty and sixty: harmonic forty, geometric forty-two point four, and plain [f]forty-five. Only when all values are equal, all three agree."],
+      draw: (s) => {
+        s.t(960, 170, "what must stay the same?", 84, { c: "o" }).in("z-0.6"); [["the sum", "plain (weighted) mean", "b", "2+0.2"], ["the product", "geometric mean", "e", "c-2.6"], ["the total time", "harmonic mean", "p", "d-2.4"]].forEach(([a, b, c, m], i) => { const y = 320 + i * 150; s.box(960, y, 1500, 125, "l", { fill: "w", r: 24, sw: 4 }).in(m, "fade"); s.t(520, y, a, 68).in(m); s.arr(840, y, 960, y, "q", 10).in(m); s.t(1350, y, b, 68, { c }).in(m); });
+        const L = s.line(30, 60, 880, { step: 5, l: 360, w: 1200, size: 50 }); L.in("3+0.2"); [30, 60].forEach((v) => s.dot(L.X(v), 880, 20, "k").in("3+1.4")); [[40, "p", "40", "f-3.6", -50], [42.43, "e", "42.4", "f-2.4", 0], [45, "b", "45", "f-0.4", 50]].forEach(([v, c, w, m, d]) => { s.dot(L.X(v), 880, 24, c).in(m); s.t(L.X(v) + d, 800, w, 66, { c }).in(m); }); s.t(960, 1010, "harmonic ≤ geometric ≤ plain", 62, { c: "q" }).in("f+0.4");
+      } },
+  ],
+  turn: [
+    ["One. Ten items cost two euros each, and forty items cost one euro each. What is the average price of an item?", "10 items at 2 €, 40 items at 1 €. The average price?", "One: twenty plus forty is sixty euros, for fifty items. One euro twenty.", "$\\dfrac{20+40}{50}=1.20$ €"],
+    ["Two. A city doubles, and in the next ten years it grows by a factor of eight. What is the average factor for ten years?", "A city grows ×2, then ×8. The average factor?", "Two: the square root of sixteen, which is four.", "$\\sqrt{2\\cdot 8}=4$"],
+    ["Three. You run one kilometre at ten kilometres an hour, and one at fifteen. What is your average speed?", "1 km at 10 km/h, 1 km at 15 km/h. The average speed?", "Three: two, divided by a tenth plus a fifteenth, is twelve.", "$\\dfrac{2}{\\frac{1}{10}+\\frac{1}{15}}=12$ km/h"],
+  ],
+  keep: ["Values that add need the plain mean. Factors that multiply need the geometric mean.", "What adds: {b:plain mean}.\nWhat multiplies: {e:geometric mean}"],
+});
+
+lesson({
+  id: "2.10", yt: "The Log Scale: How to See a Mouse and a Whale Together", thumb: { scene: 0, at: "e+1.2", words: "Mouse to whale", c: "e", view: [120, 110, 1680] },
+  about: "A mouse, a cat, a person, an elephant and a blue whale on one line: on a normal scale, four of them sit on top of each other. A log scale gives each of them a place, because equal steps mean equal factors. We tame skewed data, turn growth into a straight line, and look at the traps of log axes.",
+  learn: ["Why equal steps on a log scale mean equal factors", "How a log turns a long tail into a hill", "Why steady growth becomes a straight line", "Four traps when you read a log axis", "How logs, percent and the geometric mean belong together"],
+  refs: ["os", "ims", "nist"], tags: ["log scale", "logarithm", "log transform", "exponential growth", "lognormal"],
+  scenes: [
+    { name: "From a mouse to a whale", say: [
+      "Let us put five animals on a line, by their [z]weight. A mouse has about twenty grams. A cat, four kilos. A person, seventy. An elephant, five [a]tonnes. And a blue whale, about a hundred [b]tonnes.",
+      "The whale is on the right. And where are the [c]others? The elephant is squeezed into the corner, and the rest are one single [d]dot. The line is correct, and it is useless.",
+      "Now we change the ruler. Every step to the right now means: ten times [e]more. And suddenly, everybody has a place. This is a log [f]scale."],
+      draw: (s) => {
+        const A = [["mouse", 0.02, "20 g", "p"], ["cat", 4, "4 kg", "b"], ["person", 70, "70 kg", "e"], ["elephant", 5000, "5 t", "o"], ["blue whale", 100000, "100 t", "r"]], N = (v) => 260 + (v / 100000) * 1400, L = (v) => 260 + ((Math.log10(v) + 2) / 7) * 1400, M = ["z+0.8", "z+3", "z+4.4", "a-0.8", "b-1.2"];
+        A.forEach(([w, v, g, c], i) => { s.t(330 + i * 315, 200, w, 64, { c }).in(M[i]); s.t(330 + i * 315, 285, g, 56, { c: "q" }).in(M[i]); s.dot(N(v), 600, 26, c).in("2+0.1", "fade").mv("e-1.4", L(v), 600, 1.6); s.ln([[330 + i * 315, 330], [L(v), 565]], c, 4, { dash: "8 10" }).in(`e+${(0.6 + i * 0.15).toFixed(2)}`); }); s.ln([[230, 600], [1690, 600]], "k", 5).in(0.3);
+        [0, 25, 50, 75, 100].forEach((v) => s.t(260 + v * 14, 660, `${v} t`, 50, { c: "q" }).in(0.4).out("e-1.4")); s.brace(248, 350, 720, "four of them", "r", { size: 62 }).in("d-0.8").out("e-1.4"); ["10 g", "100 g", "1 kg", "10 kg", "100 kg", "1 t", "10 t", "100 t"].forEach((w, i) => { s.t(260 + i * 200, 660, w, 50, { c: "q" }).in("e-0.6"); s.ln([[260 + i * 200, 586], [260 + i * 200, 614]], "k", 4).in("e-0.6"); if (i) { s.bend(260 + i * 200 - 190, 720, 260 + i * 200 - 10, 720, 50, "g", 5).in(`f+${(-1.4 + i * 0.1).toFixed(2)}`); s.t(260 + i * 200 - 100, 800, "× 10", 50, { c: "g" }).in(`f+${(-1.4 + i * 0.1).toFixed(2)}`); } }); s.t(960, 940, "a log scale", 100, { c: "o" }).in("f-0.2");
+      } },
+    { name: "Equal steps, equal factors", say: [
+      "On a normal scale, equal steps mean: equal amounts [z]more. Plus ten, plus ten, plus [a]ten. On a log scale, equal steps mean: equal [b]factors. Times ten, times ten.",
+      "Behind the picture there is the [c]logarithm from lesson one point seven. The log of ten is one, the log of a hundred is two, the log of a thousand is [d]three. We draw the logs, and we write the original numbers under the [e]line.",
+      "And doubling is always the same step, wherever you [f]are. From one to two, from ten to twenty, from five hundred to a thousand. The same [g]length. Because the log turns multiplying into adding."],
+      draw: (s) => {
+        const o = (n) => n, N = s.line(0, 40, 330, { step: 10, l: 360, w: 1200, size: 54 }); N.in(0.1); s.t(180, 330, "normal", 60, { c: "b" }).in(0.1); [0, 1, 2, 3].forEach((k) => { s.bend(N.X(k * 10) + 8, 295, N.X(k * 10 + 10) - 8, 295, -60, "b", 6).in(`a+${(-1.8 + k * 0.4).toFixed(1)}`); s.t(N.X(k * 10 + 5), 195, "+ 10", 58, { c: "b" }).in(`a+${(-1.8 + k * 0.4).toFixed(1)}`); });
+        const X = (v) => 360 + Math.log10(v) * 400; s.ln([[330, 660], [1590, 660]], "k", 5).in("b-1.4"); s.t(180, 660, "log", 60, { c: "o" }).in("b-1.4"); [1, 10, 100, 1000].forEach((v, k) => { s.ln([[X(v), 645], [X(v), 675]], "k", 4).in("b-1.4"); s.t(X(v), 715, v.toLocaleString("en-US"), 58, { c: "q" }).in("b-1.2"); s.t(X(v), 800, `$\\log_{10}=${k}$`, 56, { c: "p" }).in(`d+${(-2.6 + k * 0.7).toFixed(1)}`); if (k) { s.bend(X(v) - 392, 625, X(v) - 8, 625, -60, "o", 6).in("b").out("3-0.1"); s.t(X(v) - 200, 530, "× 10", 58, { c: "o" }).in("b").out("3-0.1"); } });
+        [[1, 2], [10, 20], [500, 1000]].forEach(([a, b], i) => { const m = `f+${(0.6 + i * 1.1).toFixed(1)}`; s.ln([[X(a), 640], [X(b), 640]], "e", 18).in(m); s.t((X(a) + X(b)) / 2, 580, `${a} → ${b.toLocaleString("en-US")}`, 54, { c: "e" }).in(m); }); s.f(960, 950, R`\log(a\cdot b)=\log a+\log b`, 92).in("g+0.8");
+      } },
+    { name: "Taming a long tail", say: [
+      "Now watch what it does to skewed [z]data. Here are two thousand incomes. Most of them are crowded on the left, and a few run far away to the [a]right. The mean is pulled up, and the picture is mostly empty.",
+      "Now we take the log of every income, and draw the histogram [b]again. The long tail is pulled in, the crowd on the left is spread out. And there is a [c]hill, almost symmetric.",
+      "On this hill, everything from the last lessons works again: the mean, the standard deviation, the sixty-eight percent [d]rule. That is why analysts often work with the log of money, of sizes, and of [e]times. Data that become a bell after the log are called [f]log-normal."],
+      draw: (s) => {
+        const u = s.rng(12), D = Array.from({ length: 2000 }, () => 30 * Math.exp(0.7 * u.g())), o = (n) => n.out("2-0.1"), P = s.plane({ x: [0, 260], y: [0, 0.32], box: [260, 180, 1400, 600], step: [50, 0], ticks: true, grid: false, bare: true, size: 50, names: ["income, in thousands", ""], nx: -230 }).in(0.1); P.out("2-0.1"); o(s.ln([[230, 780], [1690, 780]], "k", 5).in(0.1)); o(s.hist(P, D, s.track(100, [0.4, 2.6, 2000]), { from: 0, w: 10, bins: 26, c: "o" }).in(0.2)); const m = D.reduce((a, b) => a + b) / 2000, md = [...D].sort((a, b) => a - b)[1000]; o(s.ln([[P.X(md), 200], [P.X(md), 780]], "e", 6, { dash: "14 12" }).in("a+0.6")); o(s.t(P.X(md) - 16, 160, `median ${md.toFixed(0)}`, 54, { c: "e" }).in("a+0.6")); o(s.ln([[P.X(m), 270], [P.X(m), 780]], "r", 6, { dash: "14 12" }).in("a+0.9")); o(s.t(P.X(m) + 20, 290, `mean ${m.toFixed(0)}`, 54, { c: "r", a: "l" }).in("a+0.9")); o(s.arr(P.X(120), 640, P.X(230), 640, "o", 10).in("a-0.8")); o(s.t(P.X(175), 580, "a long tail", 60, { c: "o" }).in("a-0.8"));
+        const Q = s.plane({ x: [0.4, 2.6], y: [0, 0.16], box: [260, 180, 1400, 600], step: [0, 0], grid: false, bare: true }), lg = D.map(Math.log10), h = s.hist(Q, lg, s.track(200, ["2+0.4", 2.6, 2000]), { from: 0.4, w: 0.1, bins: 22, c: "e", hot: (x) => Math.abs(x - 1.477) < 0.304, hc: "b", hotAt: "d-1.2" }).in("2+0.2"); s.ln([[230, 780], [1690, 780]], "k", 5).in("2+0.2"); [5, 10, 20, 50, 100, 200].forEach((v) => { s.ln([[Q.X(Math.log10(v)), 780], [Q.X(Math.log10(v)), 800]], "k", 4).in("2+0.2"); s.t(Q.X(Math.log10(v)), 830, String(v), 50, { c: "q" }).in("2+0.2"); }); s.t(1480, 920, "income, log scale", 52).in("2+0.2"); s.t(1420, 260, "a hill", 80, { c: "e", i: true }).in("c-0.2"); s.t(480, 260, "about {b:68%}", 72).in("d-0.8"); s.t(760, 1000, "bell after the log: {o:log-normal}", 66).in("f-1.4");
+      } },
+    { name: "Growth becomes a line", say: [
+      "Logs are also made for [z]growth. A video has a hundred views, and the number doubles every [a]day. On a normal axis you see nothing for a week, and then a [b]wall. The beginning is invisible.",
+      "On a log axis, the same data are a straight [c]line. Every day is one step, always equally high, because every day means times [d]two.",
+      "So a straight line on a log axis means: a steady rate in [e]percent. A steeper line means faster growth. And when the line bends [f]down, growth is slowing, although the total is still rising. On the normal axis, you would notice that much [g]later."],
+      draw: (s) => {
+        const v = (d) => (d <= 9 ? 100 * 2 ** d : 100 * 2 ** (9 + 3.2 * (1 - Math.exp(-(d - 9) / 3.2)))), top = v(14), day = s.track(0, ["a-0.6", 5, 9], ["f-1.4", 2.4, 14]), Xn = (x, d) => x + (d / 14) * 700; const P1 = (d) => [Xn(150, d), 800 - (v(d) / (top * 1.05)) * 560], P2 = (d) => [Xn(1070, d), 800 - ((Math.log10(v(d)) - 2) / 3.2) * 560];
+        const mk = (P, c, m, x, w) => { s.ln([[x, 800], [x + 730, 800]], "k", 5).in(m); s.ln([[x, 800], [x, 220]], "k", 5).in(m); s.t(x + 365, 165, w, 68, { c }).in(m); s.t(x + 650, 850, "days", 50, { c: "q" }).in(m); const l = s.ln("", c, 9); l.kind = "fade"; l.p.removeAttribute("stroke-dasharray"); l.in(m, "fade"); l.draws.push(() => { let d = "M" + P(0).map((q) => q.toFixed(1)).join(" "); for (let t = 0.1; t <= day() + 0.001; t += 0.1) d += "L" + P(t).map((q) => q.toFixed(1)).join(" "); l.d(d); }); const dt = s.dot(0, 0, 18, c).in(m, "fade"); dt.fn((q) => { [q.x, q.y] = P(day()); }); };
+        mk(P1, "o", 0.2, 150, "normal axis"); mk(P2, "e", "2+0.2", 1070, "log axis"); [2, 3, 4, 5].forEach((k) => { const y = 800 - ((k - 2) / 3.2) * 560; s.t(1050, y, (10 ** k).toLocaleString("en-US"), 42, { c: "q", a: "r" }).in("2+0.2"); s.ln([[1070, y], [1800, y]], "l", 3).in("2+0.2"); });
+        s.num(960, 960, () => `day ${Math.round(day())}: {o:${Math.round(v(Math.round(day()))).toLocaleString("en-US")}} views`, 72).in(0.4).out("e-1.8"); s.t(960, 960, "straight line = a steady rate in percent", 72, { c: "e" }).in("e-1.4"); s.t(1500, 640, "same step\nevery day", 56, { c: "e", i: true }).in("d-0.8"); s.t(1420, 262, "bends: slowing down", 52, { c: "r" }).in("f+0.4");
+      } },
+    { name: "Four traps", say: [
+      "Log scales have [z]traps. One. Look at the [a]labels first. One, ten, a hundred, with equal steps: that is a log axis. Many readers do not notice.",
+      "Two. Large differences look [b]small. Ten thousand and twenty thousand are neighbours here. If it is your money, that is not a small [c]step.",
+      "Three. There is no [d]zero. You can go down to one, to a tenth, to a hundredth, and you never arrive. So zeros in the data are a real problem. And negative numbers have no log at [e]all. Do not quietly throw these rows away.",
+      "And four. Bars on a log axis make no [f]sense. A bar starts at zero, and here there is none. Use [g]dots."],
+      draw: (s) => {
+        const C = [[500, 330], [1420, 330], [500, 780], [1420, 780]], M = ["z", "2+0.1", "3+0.1", "4+0.1"], c = "bopr", T = ["read the labels", "big gaps look small", "no zero, no negatives", "no bars, use dots"]; C.forEach(([x, y], i) => { s.box(x, y, 860, 420, "l", { fill: "w", r: 28, sw: 4 }).in(M[i], "fade"); s.t(x, y - 150, `${i + 1}. ${T[i]}`, 62, { c: c[i] }).in(M[i]); });
+        s.ln([[160, 370], [840, 370]], "k", 5).in("a-0.6"); ["1", "10", "100", "1,000"].forEach((w, k) => { s.ln([[190 + k * 206, 355], [190 + k * 206, 385]], "k", 4).in("a-0.6"); s.t(190 + k * 206, 430, w, 54, { c: "b" }).in(`a+${(0.6 + k * 0.4).toFixed(1)}`); });
+        const X = (v) => 1100 + (Math.log10(v) - 2) * 210; s.ln([[1080, 370], [1760, 370]], "k", 5).in("2+0.2"); [100, 1000, 10000, 100000].forEach((v) => { s.ln([[X(v), 355], [X(v), 385]], "k", 4).in("2+0.2"); s.t(X(v), 430, v.toLocaleString("en-US"), 44, { c: "q" }).in("2+0.2"); }); s.dot(X(10000), 370, 20, "o").in("b+0.6"); s.dot(X(20000), 370, 20, "o").in("b+1.4"); s.t(X(14142), 300, "10,000 more", 54, { c: "o" }).in("c-0.8");
+        const Z = (k) => 800 - k * 170; s.ln([[90, 820], [900, 820]], "k", 5).in("d-0.6"); ["10", "1", "0.1", "0.01"].forEach((w, k) => { s.ln([[Z(k), 805], [Z(k), 835]], "k", 4).in("d-0.6"); s.t(Z(k), 880, w, 50, { c: "q" }).in(k ? `d+${(k * 0.7).toFixed(1)}` : "d-0.6"); }); s.arr(230, 760, 110, 760, "p", 10).in("d+2.8"); s.t(240, 715, "never arrives", 48, { c: "p", i: true }).in("d+2.8"); s.t(640, 735, "log(−5) = ?", 58, { c: "r" }).in("e-1.4");
+        s.ln([[1100, 940], [1740, 940]], "k", 5).in("f-0.8"); [[1210, 110], [1420, 170], [1630, 210]].forEach(([x, h], k) => { s.box(x, 940 - h / 2, 90, h, "r", { fill: "r", o: 0.6, sw: 0, r: 4 }).in("f-0.6", "fade").out("g-0.6"); s.dot(x, 940 - h, 22, "e").in("g-0.4"); }); s.ln([[1150, 720], [1690, 950]], "r", 12).in("f+0.2").out("g-0.6");
+      } },
+    { name: "Logs, percent and averages", say: [
+      "Two useful links to [z]finish. First, small steps in the natural logarithm are almost [a]percent. The log of one point zero five is zero point zero four [b]nine. So a difference of zero point zero five in logs means about five percent. For large steps, that breaks [c]down.",
+      "Second, take the logs, average them, and go [d]back. What do you get? The geometric [e]mean from the last lesson. For two and eight, in powers of two: the logs are one and three, their average is two, and two squared is [f]four.",
+      "So after a log, think in factors, and not in [g]differences. A change of one on this scale is a multiplication. If you remember that, the log scale is one of the best friends that a data analyst can have."],
+      draw: (s) => {
+        const o = (n) => n.out("2-0.1"); [["1.01", "0.010", "+1%", 1], ["1.05", "0.049", "+5%", 2], ["1.20", "0.182", "+20%", 3], ["2.00", "0.693", "+100%", 4]].forEach(([x, l, p], i) => { const y = 350 + i * 145, m = [ "a-0.4", "b-2", "c-1.4", "c-0.8"][i]; o(s.t(560, y, `$\\ln(${x})$`, 80).in(m)); o(s.t(960, y, l, 84, { c: i < 2 ? "e" : "r" }).in(m)); o(s.t(1360, y, p, 80, { c: "q" }).in(m)); }); o(s.t(960, 215, "natural log", 60, { c: "q" }).in("a-1.4")); o(s.t(1360, 215, "change", 60, { c: "q" }).in("a-1.4")); o(s.ln([[380, 265], [1540, 265]], "k", 5).in("a-1.4")); o(s.t(960, 930, "small steps: log difference ≈ percent", 66, { i: true }).in("b+3"));
+        const X = (k) => 460 + k * 250, y = 520; s.ln([[430, y], [1490, y]], "k", 5).in("2+0.2"); [0, 1, 2, 3, 4].forEach((k) => { s.ln([[X(k), y - 15], [X(k), y + 15]], "k", 4).in("2+0.2"); s.t(X(k), y + 65, String(2 ** k), 70).in("2+0.2"); s.t(X(k), y - 75, `$\\log_2=${k}$`, 50, { c: "p" }).in("2+0.6"); }); s.dot(X(1), y, 26, "b").in("d-0.6"); s.dot(X(3), y, 26, "b").in("d-0.4"); s.bend(X(1), y - 125, X(2) - 10, y - 125, -60, "b", 7).in("e+3"); s.bend(X(3), y - 125, X(2) + 10, y - 125, 60, "b", 7).in("e+3"); s.dot(X(2), y, 30, "o").in("f-1.8"); s.f(960, 780, R`2^{(1+3)/2}=2^2=4=\sqrt{2\cdot 8}`, 100).in("f-0.8"); s.t(960, 960, "after a log, think in {o:factors}", 80).in("g-1.8");
+      } },
+  ],
+  turn: [
+    ["One. On a log axis with base ten, how many steps are there from ten to one hundred thousand?", "Log axis, base 10. How many steps from 10 to 100,000?", "One: four. Ten, a hundred, a thousand, ten thousand, a hundred thousand.", "4 steps, each times 10"],
+    ["Two. A curve is a straight line on a log axis, and rises. What is constant?", "A rising straight line on a log axis. What is constant?", "Two: the growth rate in percent. Every step in time multiplies by the same factor.", "The growth rate in percent"],
+    ["Three. Your data contain zeros, and a program warns about a log. Why?", "Your data contain zeros, and a program warns about a log. Why?", "Three: there is no log of zero. Find out what the zeros mean, before you do anything.", "Zero has no log: ask what the zeros mean"],
+  ],
+  keep: ["On a log scale, equal steps mean equal factors.", "On a log scale,\n{o:equal steps} mean {e:equal factors}"],
+});
