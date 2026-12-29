@@ -34,13 +34,13 @@
 
   const scene = (i, root, ups) => {
     const art = svg("svg", { viewBox: "0 0 1920 1080" }, root), layer = document.createElement("div"); layer.className = "words"; root.appendChild(layer);
-    const R = (r) => time(i, r), s = { R, col, fmt, mix, clamp, tex, words, L: Math.log, now: () => now };
+    const R = (r) => time(i, r), s = { R, col, fmt, mix, clamp, tex, words, L: Math.log, nodes: [], now: () => now };
     s.go = (ref, d) => go(R(ref), d); s.each = (f) => ups.push(f);
     // A value that changes: s.track(1, ["a", 0.8, 5], ...) goes to 5 in 0.8 s from moment a. Call it to read it.
     s.track = (first, ...keys) => { const K = keys.map(([r, d, v]) => [R(r), d, v]); return () => K.reduce((v, [r, d, to]) => (Array.isArray(to) ? to.map((z, q) => mix(v[q], z, go(r, d))) : mix(v, to, go(r, d))), first); };
     // A thing on the page.
     const node = (e, x, y, kind = "fade") => {
-      const n = { e, x, y, s: 1, keys: [], fns: [], draws: [], kind };
+      const n = { e, x, y, s: 1, keys: [], fns: [], draws: [], kind }; s.nodes.push(n);
       const key = (f) => (ref, ...a) => { f(R(ref), ...a); return n; };
       n.in = (ref, k = n.kind, d = k === "draw" ? 0.8 : 0.45) => { n.i = [R(ref), k, d]; return n; };
       n.out = (ref, d = 0.35) => { n.u = [R(ref), d]; return n; };
@@ -194,7 +194,7 @@
     window.READY = (async () => {
       await Promise.all([...document.fonts].map((f) => f.load().catch(() => 0))); await document.fonts.ready;
       const root = document.getElementById("root"), S = [], N = o.scenes.length, first = (i) => cue(`s${i}l1`)[0];
-      o.scenes.forEach((z, i) => { const d = document.createElement("div"); d.className = "scene"; d.dataset.scene = i; root.appendChild(d); const ups = [], s = scene(i, d, ups); try { z.draw(s); } catch (e) { e.message = `scene ${i}: ${e.message}`; throw e; } S.push({ d, ups, a: i ? first(i) - 0.35 : 2.0, z: i < N - 1 ? first(i + 1) - 0.4 : 1e9 }); });
+      o.scenes.forEach((z, i) => { const d = document.createElement("div"); d.className = "scene"; d.dataset.scene = i; root.appendChild(d); const ups = [], s = scene(i, d, ups); try { z.draw(s); const t0 = i ? first(i) : 2, t1 = Math.min(...s.nodes.map((n) => (n.i ? n.i[0] : 0))); if (z.name && t1 > t0 + 0.7) s.t(960, 480, z.name, 120, { c: "o", kind: "fade" }).in(-0.2, "fade", 0.35).fn((v, now) => { if (now > t1 + 0.1) v.o = 0; else if (now > t1 - 0.25) v.o = (t1 + 0.1 - now) / 0.35; }); } catch (e) { e.message = `scene ${i}: ${e.message}`; throw e; } S.push({ d, ups, a: i ? first(i) - 0.35 : 2.0, z: i < N - 1 ? first(i + 1) - 0.4 : 1e9 }); });
       const head = document.createElement("div"); head.className = "scene"; head.innerHTML = `<div class="n l"><div style="font-size:40px;color:${COL.q}">${o.id}&ensp;${words(o.title)}</div></div><div class="n"><div style="font-size:150px;color:${COL.r};font-weight:500">${o.id}</div></div><div class="n wrap"><div style="font-size:${o.title.length > 30 ? 104 : 124}px;width:1600px;line-height:1.05">${words(o.title)}</div></div><div class="n"><div style="font-size:46px;color:${COL.q}">${o.label}</div></div><div style="position:absolute;left:0;top:1070px;height:10px;background:${COL.o}"></div>`; root.appendChild(head);
       const [a, b, c, e, bar] = head.children; const place = (el, x, y) => put(el, "transform", `translate(${x}px, ${y}px)`); place(a, 70, 58);
       const render = (t) => {

@@ -255,7 +255,7 @@ lesson({
         s.t(960, 950, "the truth: 40%", 66, { c: "b" }).in("a-2").out("2-0.1");
         const P = s.plane({ x: [14, 66], y: [0, 0.185], box: [240, 170, 1440, 690], step: [10, 0], ticks: true, grid: false, names: ["percent in the sample", ""], nx: -260, size: 48 }).in("2+0.1"), g = s.rng(31), D = Array.from({ length: 2000 }, () => { let k = 0; for (let i = 0; i < 50; i++) k += g() < 0.4; return k * 2; }), n = s.track(30, ["d+0.2", 3.4, 2000]);
         s.drops(P, D.slice(0, 30), { from: 13, w: 2, r: 13, at: "2+0.2", d: 1.6 }).out("d-0.4", 0.5); s.hist(P, D, n, { from: 13, w: 2, bins: 27, c: "e" }).in("d-0.4"); s.num(1460, 230, () => `${Math.round(n()).toLocaleString("en-US")} samples`, 64, { c: "e" }).in("2+0.3");
-        s.ln([[P.X(40), 150], [P.X(40), 858]], "b", 7).in("e-0.4"); s.t(P.X(40) - 30, 190, "truth: 40", 58, { c: "b", a: "r" }).in("e-0.3"); s.arr(P.X(40), 990, P.X(52), 990, "o", 10).in("f-0.4"); s.t(P.X(53), 990, "sampling error", 54, { c: "o", a: "l" }).in("f-0.4");
+        s.ln([[P.X(40), 150], [P.X(40), 858]], "b", 7).in("e-0.4"); s.t(P.X(40) - 30, 190, "truth: 40", 58, { c: "b", a: "r" }).in("e-0.3"); s.arr(P.X(40), 1018, P.X(52), 1018, "o", 10).in("f-0.4"); s.t(P.X(53), 1018, "sampling error", 54, { c: "o", a: "l" }).in("f-0.4");
       } },
     { name: "How big must it be?", say: [
       "How large should a sample be? Many people think it must be a fixed part of the population. Ten percent, [a]perhaps. But the cook does not need a bigger spoon for a bigger [b]pot.",

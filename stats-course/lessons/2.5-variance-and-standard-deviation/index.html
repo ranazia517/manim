@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>2.5 Variance and standard deviation</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","minutes",1],"b":["s0l1","five",3],"c":["s0l2","below",1],"d":["s0l2","above",1],"e":["s0l2","average",1],"f":["s0l3","zero",3],"g":["s0l3","cancel",1]},"1":{"z":["s1l1","minus",1],"a":["s1l1","nine",1],"b":["s1l1","it",1],"c":["s1l2","nine",1],"d":["s1l2","four",1],"e":["s1l2","giant",1],"f":["s1l3","four",1],"g":["s1l3","variance",1],"h":["s1l3","two",1],"i":["s1l3","deviation",1]},"2":{"z":["s2l1","variance",1],"a":["s2l1","minutes",2],"b":["s2l1","minutes",3],"c":["s2l2","calculates",1],"d":["s2l2","add",1],"e":["s2l2","read",1],"f":["s2l3","sigma",1],"g":["s2l3","s",1]},"3":{"z":["s3l1","formula",1],"a":["s3l1","mean",1],"b":["s3l1","squared",1],"c":["s3l1","areas",1],"d":["s3l1","are",1],"e":["s3l1","root",1],"f":["s3l2","root",1],"g":["s3l3","n",2],"h":["s3l3","two",2]},"4":{"a":["s4l1","longer",1],"b":["s4l1","two",1],"c":["s4l2","doubles",1],"d":["s4l2","too",1],"e":["s4l2","four",2],"f":["s4l3","zero",1],"g":["s4l3","negative",1]},"5":{"a":["s5l1","nine",1],"b":["s5l1","eight",1],"c":["s5l2","blame",1],"d":["s5l2","eighty",1],"e":["s5l2","too",1],"f":["s5l3","ruler",1],"g":["s5l3","mean",1]},"6":{},"7":{}};</script>
+<script src="../../shared/paper.js"></script>
+<script src="../../shared/stats.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="367.04" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="365.84" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "2.5", title: "Variance and standard deviation", label: "Statistics for data analysis, from zero to expert", thumb: {"scene":1,"at":"2+3","words":"Why squares?","c":"o","view":[120,90,1680]}, scenes: [
+{ name: "How far away, typically?", draw: (s) => {
+        const V = [2, 4, 4, 4, 5, 5, 7, 9], X = (v) => 300 + v * 132, L = s.line(0, 10, 640, { l: 300, w: 1320, size: 52 }); L.in(0.1); const h = {}; V.forEach((v, i) => { const k = (h[v] = (h[v] || 0) + 1) - 1; s.dot(X(v), 600 - k * 58, 27, "b").in(0.4 + i * 0.35); });
+        const m = s.ln([[0, 0], [-46, 84], [46, 84]], "o", 6, { fill: "o", o: 0.6, close: true }).in("b-0.4", "fade"); m.x = X(5); m.y = 720; s.t(X(5), 860, "mean 5", 72, { c: "o" }).in("b-0.2").out("3-0.2"); s.ln([[X(5), 180], [X(5), 625]], "o", 5, { dash: "14 12" }).in("b-0.2");
+        s.arr(X(5), 520, X(2) + 20, 520, "r", 10).in("c-0.6"); s.t(X(3.1), 465, "−3", 74, { c: "r" }).in("c-0.4"); s.arr(X(5), 380, X(9), 380, "e", 10).in("d-0.6"); s.t(X(7.2), 325, "+4", 74, { c: "e" }).in("d-0.4");
+        const W = ["−3", "−1", "−1", "−1", "0", "0", "+2", "+4"]; W.forEach((w, i) => s.t(330 + i * 145, 900, w, 76, { c: i < 4 ? "r" : i < 6 ? "q" : "e" }).in(`3+${(0.2 + i * 0.55).toFixed(2)}`)); s.t(1590, 900, "sum = {o:0}", 84).in("f-0.4"); s.t(960, 1010, "the two sides always cancel", 60, { i: true, c: "q" }).in("g-0.4");
+      } },
+{ name: "Square by square", draw: (s) => {
+        const U = 92, y0 = 690, X = (v) => 620 + (v - 5) * U, sq = (d, m, c, x0, yy, o = 0.32) => { const w = Math.abs(d) * U; return s.box(x0 + (d < 0 ? -w / 2 : w / 2), yy - w / 2, w, w, c, { o, r: 4, sw: 6 }).in(m, "fade"); };
+        const ax = s.line(1, 10, y0, { l: X(1), w: 9 * U, size: 46 }); ax.in(0.1); ax.out("3-0.1"); const h = {}; [2, 4, 4, 4, 5, 5, 7, 9].forEach((v, i) => { const k = (h[v] = (h[v] || 0) + 1) - 1; s.dot(X(v), y0 + 100 + k * 44, 19, "b").in(0.2).out("3-0.1"); }); s.ln([[X(5), 230], [X(5), y0]], "o", 6, { dash: "14 12" }).in(0.1).out("3-0.1");
+        s.t(1480, 210, "$(-3)\\cdot(-3)=9$", 88).in("a-1.4").out("2-0.2");
+        const o = (n) => n.out("3-0.1"); o(sq(-3, "b", "r", X(5), y0)); o(s.t(X(2.95), y0 - 2.2 * U, "9", 100, { c: "r" }).in("c-0.4")); [0, 1, 2].forEach((k) => o(sq(-1, `c+${(1.6 + k * 0.3).toFixed(1)}`, "p", X(5), y0, 0.25))); o(s.t(X(4.5), y0 - 0.5 * U, "1", 60, { c: "k" }).in("c+1.6")); o(s.t(X(4.4), y0 - 1.35 * U, "3 times", 44, { c: "k" }).in("c+2.2")); o(sq(4, "e-0.8", "e", X(5), y0, 0.18)); o(sq(2, "d-0.6", "b", X(5), y0, 0.35)); o(s.t(X(6), y0 - U, "4", 84, { c: "b" }).in("d-0.4")); o(s.t(X(7.6), y0 - 3 * U, "16", 110, { c: "e" }).in("e-0.4"));
+        o(s.t(1490, 450, "$9+1+1+1+0+0+4+16$", 60).in("e+0.4")); o(s.t(1500, 570, "= {o:32}", 110).in("e+1.4"));
+        s.f(480, 330, R`\frac{32}{8}=\p{v}{4}`, 130).in("f-1.6").hl("v", "f", "o"); s.box(1180, 520, 400, 400, "o", { o: 0.35, r: 6, sw: 8 }).in("f-0.2", "fade"); s.t(1180, 520, "4", 170, { c: "o" }).in("f"); s.t(480, 560, "variance = {o:4}", 88).in("g-0.6"); s.t(480, 650, "the average square", 56, { c: "q", i: true }).in("g"); s.brace(980, 1380, 750, "$\\sqrt{4}=2$", "e", { size: 88, dy: 90 }).in("h-0.8"); s.t(480, 830, "standard deviation = {e:2}", 78).in("i-0.6"); s.t(480, 915, "2 minutes: a typical distance", 56, { c: "q", i: true }).in("i+0.8");
+      } },
+{ name: "Why take the root?", draw: (s) => {
+        const o = (n) => n.out("3-0.1"); o(s.box(560, 470, 380, 380, "o", { o: 0.3, r: 8, sw: 8 }).in(0.1, "fade")); o(s.t(560, 470, "$4\\ \\text{min}^2$", 90, { c: "o" }).in("a-0.6")); o(s.t(560, 740, "variance", 76, { c: "o" }).in(0.3)); o(s.arr(810, 470, 1090, 470, "k", 13).in("b-1.4")); o(s.t(950, 400, "$\\sqrt{\\ \\ }$", 90).in("b-1.2")); o(s.ln([[1190, 470], [1570, 470]], "e", 16).in("b-0.6")); o(s.t(1380, 400, "2 min", 90, { c: "e" }).in("b-0.4")); o(s.t(1380, 740, "standard deviation", 76, { c: "e" }).in("b-0.2")); o(s.t(560, 850, "calculates well", 62, { i: true }).in("c-0.4")); o(s.t(1380, 850, "people can read it", 62, { i: true }).in("e-1")); o(s.t(560, 940, "independent variances add", 52, { c: "q" }).in("d-1.2"));
+        s.table(960, 520, [["", "variance", "standard deviation"], ["whole population", "$\\sigma^2$", "$\\sigma$"], ["a sample", "$s^2$", "$s$"]], { cw: [560, 460, 560], rh: 200, size: 82, in: ["3+0.2", "f-0.8", "g-1.4"], c: ["q", "o", "e"] });
+      } },
+{ name: "Reading the formula", draw: (s) => {
+        const F = s.f(960, 330, R`\sigma=\p{e}{\sqrt{\p{d}{\frac{1}{n}}\p{c}{\sum_{i=1}^{n}}(\p{a}{x_i-\mu})^{\p{b}{2}}}}`, 128).in(0.2); F.hl("a", "a-1", "b"); F.hl("b", "b-0.2", "o"); F.hl("c", "c-1", "p"); F.hl("d", "d-1.2", "e");
+        [["distance", "b", "a", "−3"], ["square", "o", "b", "9"], ["average", "p", "d", "4"], ["root", "e", "e", "2"]].forEach(([w, c, m, v], i) => { const x = 360 + i * 400; s.box(x, 700, 330, 220, c, { fill: "w", r: 24, sw: 6 }).in(`${m}-0.3`); s.t(x, 650, w, 68, { c }).in(`${m}-0.2`); s.t(x, 755, v, 78).in(`${m}+0.2`); if (i) s.arr(x - 232, 700, x - 170, 700, "q", 10).in(`${m}-0.4`); });
+        s.t(960, 930, "for a sample: divide by $n-1$,  $\\sqrt{32/7}\\approx 2.14$", 66, { c: "r" }).in("g-1.4");
+      } },
+{ name: "Shift it, stretch it", draw: (s) => {
+        const V = [2, 4, 4, 4, 5, 5, 7, 9], X = (v) => 240 + v * 78, L = s.line(0, 19, 700, { l: 240, w: 1482, size: 46 }); L.in(0.1); const sh = s.track(0, ["a-0.4", 1.4, 3], ["2-0.2", 0.8, 0]), k = s.track(1, ["c-0.4", 1.4, 2], ["3+0.2", 1.4, 0]), c0 = s.track(0, ["3+0.2", 1.4, 5]), f = (v) => v * k() + sh() + c0(), h = {};
+        V.forEach((v) => { const j = (h[v] = (h[v] || 0) + 1) - 1; s.dot(0, 0, 27, "b").in(0.2).fn((q) => { q.x = X(f(v)); q.y = 660 - j * 56; }); }); const band = s.ln("", "o", 5, { fill: "o", o: 0.18 }); band.kind = "fade"; band.p.removeAttribute("stroke-dasharray"); band.in(0.8, "fade"); band.draws.push(() => { const a = X(f(3)), b = X(f(7)); band.d(`M${a} 400H${b}V694H${a}Z`); });
+        s.num(0, 350, () => `± ${s.fmt(2 * k(), 1).replace(".0", "")}`, 74, { c: "o" }).in(0.8).fn((q) => { q.x = X(f(5)); });
+        s.num(500, 890, () => `mean: ${s.fmt(f(5), 1).replace(".0", "")}`, 86).in(0.6); s.num(1240, 890, () => `standard deviation: {o:${s.fmt(2 * k(), 1).replace(".0", "")}}`, 86).in(0.6); s.t(960, 190, "+ 3 for everybody", 84, { c: "b" }).in("a-0.6").out("2-0.3"); s.t(960, 190, "times 2 for everybody", 84, { c: "b" }).in("c-0.6").out("3-0.2"); s.t(960, 1000, "variance: 4 → 16", 64, { c: "q" }).in("e-0.6").out("3-0.2"); s.t(960, 190, "all the same: zero", 84, { c: "b" }).in("f-0.2"); s.t(960, 1000, "never negative", 64, { c: "q" }).in("g-0.4");
+      } },
+{ name: "One extreme value", draw: (s) => {
+        const o = (n) => n.out("3-0.1"), V = [2, 4, 4, 4, 5, 5, 7], last = s.track(9, ["a-1", 1.4, 29]), X = (v) => 200 + v * 50, L = s.line(0, 30, 740, { step: 5, l: 200, w: 1500, size: 48 }); L.in(0.1); L.out("3-0.1"); const h = {}; V.forEach((v) => { const j = (h[v] = (h[v] || 0) + 1) - 1; o(s.dot(X(v), 708 - j * 46, 22, "b").in(0.1)); }); o(s.dot(0, 708, 22, "r").in(0.1).fn((q) => { q.x = X(last()); }));
+        const st = () => { const A = [...V, last()], m = A.reduce((a, b) => a + b) / 8; return [m, Math.sqrt(A.reduce((a, b) => a + (b - m) ** 2, 0) / 8)]; }; o(s.num(560, 900, () => `mean ${s.fmt(st()[0], 1)}`, 84).in(0.4)); o(s.num(1300, 900, () => `standard deviation {o:${s.fmt(st()[1], 1)}}`, 84).in(0.4));
+        o(s.box(X(7.5) + 10.75 * 24, 735 - 21.5 * 12, 21.5 * 24, 21.5 * 24, "r", { o: 0.2, r: 6, sw: 6 }).in("c-0.2", "fade")); o(s.t(X(7.5) + 10.75 * 24, 460, "462", 130, { c: "r" }).in("c+1.6")); o(s.box(1500, 560, 215, 215, "b", { o: 0.3, r: 6, sw: 6 }).in("d-0.6", "fade")); o(s.t(1500, 560, "80", 84, { c: "b" }).in("d-0.4")); o(s.t(1500, 400, "all the others", 52, { c: "b" }).in("d-0.4"));
+        const u = s.rng(71), P = s.plane({ x: [-4, 4], y: [0, 0.19], box: [260, 230, 1400, 580], step: [0, 0], grid: false, bare: true }), D = Array.from({ length: 4000 }, () => u.g()); s.hist(P, D, s.track(300, ["3+0.3", 3, 4000]), { from: -4, w: 0.333333, bins: 24, c: "q", hot: (x) => Math.abs(x) < 1, hc: "o", hotAt: "g-2.4" }).in("3+0.2"); s.ln([[230, 810], [1690, 810]], "k", 5).in("3+0.2"); s.t(P.X(0), 870, "mean", 60).in("f"); s.t(P.X(-1), 870, "− 1 sd", 56, { c: "o" }).in("g-2.6"); s.t(P.X(1), 870, "+ 1 sd", 56, { c: "o" }).in("g-2.6"); s.t(960, 170, "about {o:two thirds} within one standard deviation", 72).in("g-1.8");
+      } },
+{ name: "Your turn", draw: (s) => { const Q = [["Waits: 4, 6, 8. Variance, dividing by 3?","$\\dfrac{4+0+4}{3}\\approx 2.67$"],["All prices rise by 10 euros. What happens to the standard deviation?","Nothing: no distance changes"],["Heights: sd 7 cm. The sd and the variance in millimetres?","sd 70 mm, variance 4,900 mm²"]], C = ["e", "b", "r"]; s.t(960, 130, "Your turn", 72, { c: "r" }).in(0.1);
+    Q.forEach(([q, a], i) => { const y = 310 + i * 245, m = String(i + 2); s.box(960, y, 1640, 215, "l", { fill: "w", r: 22, sw: 4 }).in(m, "fade"); s.dot(200, y, 46, C[i], { t: String(i + 1), size: 58, tc: "d" }).in(m); s.t(285, y, q, 50, { a: "l", w: 860 }).in(m, "fade"); s.ln([[1190, y - 78], [1190, y + 78]], "l", 4).in(m, "fade"); s.t(1480, y, "?", 110, { c: "l" }).in(m, "fade").out(String(i + 6) + "-0.2"); s.t(1480, y, a, 48, { c: C[i], w: 520 }).in(String(i + 6), "fade"); });
+    const a = s.R("5.end"), b = s.R("6") - 0.2, n = s.box(960, 960, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("5.end-0.2", "fade").out("6-0.2"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); } },
+{ name: "Remember", draw: (s) => { s.t(960, 470, "{b:Distance}, {o:square}, {p:average}, {e:root}:\nthe standard deviation", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Why we divide by n − 1", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

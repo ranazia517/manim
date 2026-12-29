@@ -31,7 +31,7 @@ globalThis.lesson = (o) => {
   const refs = (o.refs || []).map((r) => REF[r] || r), bad = refs.find((r) => !/https?:/.test(r)); if (bad) throw new Error(`${o.id}: reference ${bad}`);
   const safe = (t) => t.replace(/</g, "＜").replace(/>/g, "＞");
   writeFileSync(join(dir, "script.json"), JSON.stringify({ title: `${o.id} ${title}`, voice: "af_heart", speed: 0.9, lead_in: 2.3, tail: 1.2, youtube: { title: safe(`${o.yt} | Statistics ${o.id}`), about: safe(o.about), learn: o.learn.map(safe), references: refs, tags: o.tags || [], next: next ? `${next.lesson} ${next.title}` : "The course is complete" }, lines }, null, 1) + "\n");
-  const cues = join(dir, "assets/cues.js"), total = existsSync(cues) ? +/TOTAL = ([\d.]+)/.exec(readFileSync(cues, "utf8"))[1] : 1, js = scenes.map((z) => `{ draw: ${z.src || z.draw} }`).join(",\n");
+  const cues = join(dir, "assets/cues.js"), total = existsSync(cues) ? +/TOTAL = ([\d.]+)/.exec(readFileSync(cues, "utf8"))[1] : 1, js = scenes.map((z) => `{ name: ${JSON.stringify(z.name)}, draw: ${z.src || z.draw} }`).join(",\n");
   writeFileSync(join(dir, "index.html"), `<!doctype html>
 <html lang="en" data-resolution="landscape">
 <head>

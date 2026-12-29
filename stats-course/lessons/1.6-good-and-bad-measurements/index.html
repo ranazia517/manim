@@ -20,18 +20,18 @@
 </div>
 <script>
 film({ id: "1.6", title: "Good and bad measurements", label: "Statistics for data analysis, from zero to expert", thumb: {"scene":1,"at":"d+0.4","words":"Precise, and wrong","c":"p","view":[60,130,1800]}, scenes: [
-{ draw: (s) => {
+{ name: "Three scales", draw: (s) => {
         const V = [[1001, 999, 1000, 1002, 998], [1050, 1051, 1049, 1050, 1050], [985, 1020, 1000, 975, 1020]], C = ["e", "p", "o"], M = ["b", "b+1", "b+2"], X = [360, 960, 1560];
         const bag = s.ln("M800 640L780 270Q960 190 1140 270L1120 640Z", "k", 6, { fill: "#fffdf8", o: 0.9, close: false }).in(0.1, "fade").out("b-0.7"); s.t(960, 440, "flour", 110, { c: "#33486b" }).in(0.2).out("b-0.7"); s.t(960, 780, "1,000 g", 130, { c: "b" }).in("a-0.8").out("b-0.7");
         V.forEach((v, k) => { const x = X[k], m = ["b-0.3", "2+3.4", "d-1.4"][k]; s.box(x, 250, 470, 130, C[k], { t: `scale ${k + 1}`, size: 70, r: 26 }).in("b-0.3"); v.forEach((g, i) => s.t(x, 390 + i * 100, `${g.toLocaleString("en-US")} g`, 76, { c: "k" }).in(`${k ? (k === 1 ? "c" : "d") : "2"}+${(k ? -2.2 : 0.3) + i * 0.4}`)); });
         s.t(960, 935, "scale 2 or scale 3?", 90, { c: "r", i: true }).in("e-0.4", "pop");
       } },
-{ draw: (s) => {
+{ name: "On the target", draw: (s) => {
         const u = s.rng(12), X = [370, 960, 1550], P = [[0, 0, 26], [70, -80, 20], [0, 0, 72]], M = ["b-0.6", "d-2.4", "c-1.8"]; X.forEach((x) => s.target(x, 480, 250).in(0.1)); X.forEach((x) => s.dot(x, 480, 10, "b").in("a-0.3"));
         [["1", "close, and centred", "e", "b"], ["2", "precise, but biased", "p", "e-0.4"], ["3", "centred, not precise", "o", "c"]].forEach(([n, w, c, m], k) => { for (let i = 0; i < 9; i++) s.dot(X[k] + P[k][0] * 1.6 + u.g() * P[k][2], 480 + P[k][1] * 1.4 + u.g() * P[k][2], 14, c).in(`${M[k].slice(0, 1)}+${(parseFloat(M[k].slice(1)) + i * 0.13).toFixed(2)}`); s.t(X[k], 800, `scale ${n}`, 66, { c }).in(0.3 + k * 0.1); s.t(X[k], 890, w, 58).in(m); });
         s.arr(960, 480, 1058, 380, "r", 12).in("e-0.4"); s.t(960, 170, "bias", 84, { c: "r" }).in("e-0.4"); s.t(960, 990, "five equal numbers look trustworthy", 58, { i: true, c: "q" }).in("f-1.4");
       } },
-{ draw: (s) => {
+{ name: "Truth plus bias plus noise", draw: (s) => {
         const f = s.f(960, 230, R`\p{m}{\text{measured}}=\p{t}{\text{truth}}+\p{b}{\text{bias}}+\p{n}{\text{noise}}`, 100).in(0.1); f.hl("t", "a-0.3", "b").hl("b", "b-0.3", "r").hl("n", "c-0.3", "o");
         const u = s.rng(8), L = s.line(900, 1100, 720, { step: 25, size: 48 }); L.in("a-0.2"); s.ln([[L.X(1000), 390], [L.X(1000), 720]], "b", 7).in("a+0.2", "draw"); s.t(L.X(1000), 350, "truth", 56, { c: "b" }).in("a+0.2").out("2-0.2");
         s.arr(L.X(1000), 640, L.X(1050), 640, "r", 12).in("b").out("2-0.2"); s.t(L.X(1025), 580, "bias", 56, { c: "r" }).in("b").out("2-0.2"); for (let i = 0; i < 14; i++) s.dot(L.X(1050 + u.g() * 9), 690 - (i % 4) * 30, 11, "o").in(`c+${(i * 0.18).toFixed(2)}`).out("2-0.2");
@@ -39,25 +39,25 @@ film({ id: "1.6", title: "Good and bad measurements", label: "Statistics for dat
         [[A, "o", 470, "scale 3"], [B, "p", 590, "scale 2"]].forEach(([d, c, y, w]) => { const q = s.dot(0, 0, 24, c).in("e-0.4"); q.fn((v) => { v.x = L.X(d[Math.round(n())]); v.y = y; }); s.t(230, y, w, 62, { c }).in("e-0.4"); s.num(1700, y, () => `${d[Math.round(n())].toFixed(0).replace(/^1/, "1,")} g`, 70, { c }).in("e-0.4"); });
         s.num(960, 860, () => `average of ${Math.round(n()).toLocaleString("en-US")} ${Math.round(n()) === 1 ? "try" : "tries"}`, 66).in("e-0.4"); s.t(960, 970, "averaging removes {o:noise}, never {r:bias}", 76).in("h-1.4");
       } },
-{ draw: (s) => {
+{ name: "Do you measure the right thing?", draw: (s) => {
         s.off("2-0.1", s.box(500, 430, 700, 330, "e", { r: 30 }).in("a-0.4", "fade"), s.t(500, 360, "reliable", 110, { c: "e" }).in("a-0.4"), s.t(500, 500, "again gives the same", 60).in("a+1.4"), s.box(1420, 430, 700, 330, "b", { r: 30 }).in("b-0.4", "fade"), s.t(1420, 360, "valid", 110, { c: "b" }).in("b-0.4"), s.t(1420, 500, "it is what you say it is", 60).in("b+1"), s.t(960, 800, "two different questions", 70, { c: "q", i: true }).in(0.2));
         s.off("3-0.1", s.people([[560, 560]], 560, "p").in("2+0.1"), s.ln("M470 345Q560 400 650 345", "o", 16).in("c-0.4"), s.t(1330, 300, "57.2 cm", 100, { c: "o" }).in("c+0.6"), s.t(1330, 420, "57.2 cm", 100, { c: "o" }).in("d-0.6"), s.t(1330, 580, "reliable: {e:yes}", 80).in("d"), s.t(1330, 700, "valid for cleverness: {r:no}", 80).in("e-2.4"));
         s.box(960, 330, 760, 200, "o", { t: "50 minutes in the app", size: 78, r: 34 }).in("3+0.3"); s.arr(800, 450, 560, 590, "q", 12).in("f-2.6"); s.arr(1120, 450, 1360, 590, "q", 12).in("f-1.2"); s.box(500, 680, 560, 150, "e", { t: "joy?", size: 84, r: 30 }).in("f-2.4"); s.box(1420, 680, 560, 150, "r", { t: "lost in a menu?", size: 74, r: 30 }).in("f-1"); s.t(960, 900, "what does the number stand for?", 80, { c: "o", i: true }).in("g-1.6");
       } },
-{ draw: (s) => {
+{ name: "A bias that hurts", draw: (s) => {
         s.ln("M200 580H930Q1040 580 1040 645T930 710H200", "k", 7, { fill: "#c98f6b", o: 0.55 }).in(0.2, "fade").out("2-0.1"); s.off("2-0.1", s.box(900, 520, 420, 110, "b", { fill: "w", r: 24 }).in("a+0.4"), s.box(900, 760, 420, 110, "b", { fill: "w", r: 24 }).in("a+0.4"), s.t(900, 520, "97%", 72, { c: "e" }).in("a+1.2")); for (let k = 0; k < 5; k++) s.ln([[800 + k * 50, 582], [800 + k * 50, 700]], "r", 7, { dash: "10 12" }).in(`b+${(0.4 + k * 0.1).toFixed(1)}`).out("2-0.1"); s.t(960, 270, "is the bias the same for everybody?", 80, { c: "r", i: true }).in(0.2).out("a-0.7"); s.off("2-0.1", s.t(960, 270, "a clip that estimates oxygen", 80, { c: "b" }).in("a"), s.t(1480, 640, "light through\nthe skin", 70, { c: "r" }).in("b+0.6"));
         [[500, "White patients", 4, "d-1.6", "3.6%"], [1420, "Black patients", 12, "e-1.6", "11.7%"]].forEach(([x, w, k, m, p], j) => { const set = new Set(s.pick(s.rng(j + 5), 100, k)); s.t(x, 190, w, 70).in("2+0.2"); s.people(s.rows(x, 500, 20, 5, 40, 100), 62, "e").in("2+0.4", 1.6).color(m, (i) => (set.has(i) ? "r" : "e"), 0.8); s.t(x, 850, p, 120, { c: "r" }).in(`${m.slice(0, 1)}-0.4`); });
         s.t(960, 975, "{e:the clip said “fine”}   {r:the blood test said “too low”}", 56).in("d-3");
       } },
-{ draw: (s) => {
+{ name: "Before you trust a number", draw: (s) => {
         s.off("2-0.1", s.box(500, 470, 740, 520, "l", { fill: "w", r: 28, sw: 4 }).in("a-0.6", "fade"), s.t(500, 290, "1  measure twice", 72, { c: "o" }).in("a-0.5"), s.t(500, 440, "985 g", 90).in("a+0.4"), s.t(500, 560, "1,020 g", 90).in("a+0.8"), s.t(500, 665, "noise", 66, { c: "o", i: true }).in("a+2.2"), s.box(1420, 470, 740, 520, "l", { fill: "w", r: 28, sw: 4 }).in("b-1.6", "fade"), s.t(1420, 290, "2  measure what you know", 72, { c: "r" }).in("b-1.5"), s.t(1420, 440, "known: 1,000 g", 84, { c: "b" }).in("b-0.6"), s.t(1420, 560, "shown: 1,050 g", 84).in("b+0.2"), s.t(1420, 665, "bias", 66, { c: "r", i: true }).in("b+1.4"));
         const u = s.rng(19), P = s.plane({ x: [40, 220], y: [0, 0.3], box: [150, 260, 760, 560], step: [40, 0], ticks: true, grid: false, size: 44, names: ["weight", ""], nx: -60 }).in("2+0.2"), D = Array.from({ length: 600 }, () => (u() < 0.6 ? 72 + 9 * u.g() : 2.2 * (72 + 9 * u.g()))); s.t(530, 180, "3  kilograms or pounds?", 70, { c: "p" }).in("2+0.2"); s.hist(P, D, s.track(60, ["c+0.2", 2, 600]), { from: 40, w: 8, bins: 23, c: "b", hot: (x) => x > 112, hc: "p", hotAt: "d-0.6" }).in("c-0.2");
         s.t(1440, 180, "4  last digits", 70, { c: "o" }).in("e-1.4"); const B = s.bars(1100, 820, [0.95, 0.06, 0.12, 0.05, 0.12, 0.3, 0.1, 0.05, 0.13, 0.04], { w: 52, gap: 24, h: 560, c: ["r", "q", "q", "q", "q", "q", "q", "q", "q", "q"], vals: false, labels: [..."0123456789"], ls: 50, ly: 44 }); B.in("e-0.8"); s.t(1440, 960, "120, 130, 140 ... rounded", 60, { c: "r", i: true }).in("f-1");
       } },
-{ draw: (s) => { const Q = [["A clock is always 10 minutes fast. Noisy or biased?","Biased. Known and constant, so subtract it"],["The first cm of a tape has broken off. Does the average of 1,000 tries help?","No: every value is 1 cm too long"],["“More app openings means happier customers.” What do you ask?","Is it valid? A late parcel opens apps too"]], C = ["e", "b", "r"]; s.t(960, 130, "Your turn", 72, { c: "r" }).in(0.1);
+{ name: "Your turn", draw: (s) => { const Q = [["A clock is always 10 minutes fast. Noisy or biased?","Biased. Known and constant, so subtract it"],["The first cm of a tape has broken off. Does the average of 1,000 tries help?","No: every value is 1 cm too long"],["“More app openings means happier customers.” What do you ask?","Is it valid? A late parcel opens apps too"]], C = ["e", "b", "r"]; s.t(960, 130, "Your turn", 72, { c: "r" }).in(0.1);
     Q.forEach(([q, a], i) => { const y = 310 + i * 245, m = String(i + 2); s.box(960, y, 1640, 215, "l", { fill: "w", r: 22, sw: 4 }).in(m, "fade"); s.dot(200, y, 46, C[i], { t: String(i + 1), size: 58, tc: "d" }).in(m); s.t(285, y, q, 50, { a: "l", w: 860 }).in(m, "fade"); s.ln([[1190, y - 78], [1190, y + 78]], "l", 4).in(m, "fade"); s.t(1480, y, "?", 110, { c: "l" }).in(m, "fade").out(String(i + 6) + "-0.2"); s.t(1480, y, a, 48, { c: C[i], w: 520 }).in(String(i + 6), "fade"); });
     const a = s.R("5.end"), b = s.R("6") - 0.2, n = s.box(960, 960, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("5.end-0.2", "fade").out("6-0.2"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); } },
-{ draw: (s) => { s.t(960, 470, "Averaging removes {o:noise}.\nIt never removes {r:bias}", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Just enough math", 50, { c: "q" }).in("1.end-0.6"); } }
+{ name: "Remember", draw: (s) => { s.t(960, 470, "Averaging removes {o:noise}.\nIt never removes {r:bias}", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Just enough math", 50, { c: "q" }).in("1.end-0.6"); } }
 ] });
 </script>
 </body>

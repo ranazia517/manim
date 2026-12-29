@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>2.3 Mean, median and mode</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","year",1],"b":["s0l1","thousand",1],"c":["s0l2","in",1],"d":["s0l2","year",1],"e":["s0l2","thousand",1],"f":["s0l3","ago",1],"g":["s0l3","nonsense",1]},"1":{"z":["s1l1","mean",1],"a":["s1l1","share",1],"b":["s1l1","each",1],"c":["s1l2","beam",1],"d":["s1l2","four",1],"e":["s1l3","three",1],"f":["s1l3","everybody",1],"g":["s1l3","follow",1]},"2":{"z":["s2l1","calmer",1],"a":["s2l1","middle",1],"b":["s2l1","half",1],"c":["s2l2","line",1],"d":["s2l2","thirty-eight",1],"e":["s2l2","moved",1],"f":["s2l3","million",2],"g":["s2l3","side",1],"h":["s2l3","robust",1]},"3":{"z":["s3l1","mode",1],"a":["s3l1","often",1],"b":["s3l1","teas",1],"c":["s3l1","favourite",1],"d":["s3l2","repeat",1],"e":["s3l2","idea",1]},"4":{"z":["s4l1","shape",1],"a":["s4l1","place",1],"b":["s4l2","right",1],"c":["s4l2","tail",2],"d":["s4l3","warning",1],"e":["s4l3","law",1]},"5":{"z":["s5l1","use",1],"a":["s5l1","guest",1],"b":["s5l1","thirty-six",1],"c":["s5l1","twenty",2],"d":["s5l2","too",1],"e":["s5l2","each",1],"f":["s5l2","zero",1],"g":["s5l2","buy",1],"h":["s5l3","typical",1],"i":["s5l3","mean",1],"j":["s5l3","both",1]},"6":{},"7":{}};</script>
+<script src="../../shared/paper.js"></script>
+<script src="../../shared/stats.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="359.87" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="358.67" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "2.3", title: "Mean, median and mode", label: "Statistics for data analysis, from zero to expert", thumb: {"scene":0,"at":"e+0.8","words":"Everyone is rich now?","c":"o","view":[120,70,1680]}, scenes: [
+{ name: "A rich guest", draw: (s) => {
+        const V = [24, 28, 30, 32, 35, 38, 41, 45, 52, 75], X = (i) => 215 + i * 140; s.people(V.map((_, i) => [X(i), 560]), 130, "b").in(0.1, 0.8); V.forEach((v, i) => s.t(X(i), 690, String(v), 66, { c: "q" }).in(`a+${(-0.6 + i * 0.08).toFixed(2)}`)); s.ln([[130, 640], [1800, 640]], "l", 5).in(0.1);
+        s.t(1000, 910, "earned in a year, in thousands", 50, { c: "q", i: true }).in("a"); const v = s.track(40, ["e-1.2", 1.6, 945.45]); s.num(960, 250, () => `average: {o:${v() < 41 ? "40" : Math.round(v()).toLocaleString("en-US")}}`, 120).in("b-0.8");
+        s.people([[2050, 530]], 200, "o").in("c-0.6", 0.1).move("c-0.6", () => [1680, 530], 1.6, 0); s.t(1680, 690, "10,000", 76, { c: "o" }).in("d-0.6");
+        s.t(960, 400, "is anybody richer?", 76, { c: "r", i: true }).in("f-1"); s.t(960, 1000, "right sum, wrong picture", 72, { c: "r" }).in("g-0.6");
+      } },
+{ name: "The mean is a balance point", draw: (s) => {
+        const V = [2, 3, 4, 7], o = (n) => n.out("2-0.1"), X = [390, 620, 850, 1080], sp = []; o(s.ln([[260, 800], [1210, 800]], "k", 5).in(0.1)); X.forEach((x, i) => { for (let k = 0; k < V[i]; k++) { const d = s.dot(x, 762 - k * 66, 30, "o", { st: "g", sw: 5 }).in(0.2 + i * 0.12 + k * 0.05); if (i === 3 && k >= 4) sp.push(d); o(d); } }); [[0, 2], [0, 3], [1, 3]].forEach(([i, k], q) => sp[q].mv(`b-${(1.4 - q * 0.25).toFixed(2)}`, X[i], 762 - k * 66, 0.9));
+        o(s.t(1540, 330, "add up, divide", 60, { c: "q" }).in(1.6)); o(s.f(1540, 500, R`\frac{2+3+4+7}{4}`, 92).in("a+1.2")); o(s.t(1540, 690, "= 4", 110, { c: "o" }).in("b-0.3")); X.forEach((x, i) => o(s.t(x, 860, String(V[i]), 62, { c: "q" }).in("a+0.8")));
+        const P = (v) => 300 + (v - 0) * 110, pos = s.track(7, ["g-2.6", 1.6, 11]), mean = () => (2 + 3 + 4 + pos()) / 4, beam = s.ln([[260, 560], [1660, 560]], "k", 12).in("2+0.1"); for (let v = 0; v <= 12; v++) { s.ln([[P(v), 566], [P(v), 588]], "q", 4).in("2+0.1"); s.t(P(v), 625, String(v), 48, { c: "q" }).in("2+0.1"); }
+        [2, 3, 4].forEach((v, i) => s.dot(P(v), 516, 38, "b").in(`c+${(-0.4 + i * 0.12).toFixed(2)}`)); s.dot(P(7), 516, 38, "r").in("c").fn((q) => { q.x = P(pos()); });
+        const tri = s.ln([[0, 0], [-58, 110], [58, 110]], "o", 7, { fill: "o", o: 0.6, close: true }).in("d-0.6", "fade"); tri.x = 0; tri.fn((q) => { q.x = P(mean()); q.y = 668; }); s.num(0, 850, () => `mean ${s.fmt(mean(), Math.abs(mean() - Math.round(mean())) < 0.02 ? 0 : 1)}`, 80, { c: "o" }).in("d-0.2").fn((q) => { q.x = P(mean()); });
+        s.bend(P(4), 470, P(2), 470, 90, "b", 7).in("3+0.6").out("f-0.4"); s.bend(P(4), 470, P(3), 470, 40, "b", 7).in("3+0.9").out("f-0.4"); s.bend(P(4), 470, P(7), 470, -110, "r", 7).in("e-0.8").out("f-0.4"); s.t(P(2.7), 340, "2 + 1", 72, { c: "b" }).in("3+1.2").out("f-0.4"); s.t(P(5.5), 340, "3", 72, { c: "r" }).in("e-0.4").out("f-0.4"); s.f(1420, 330, R`2+1=3`, 90).in("e+0.6").out("f-0.4"); s.t(960, 240, "every value pulls on the mean", 74, { i: true }).in("f-0.2");
+      } },
+{ name: "The median is the middle person", draw: (s) => {
+        const V = [24, 28, 30, 32, 35, 38, 41, 45, 52, 75], O = [6, 2, 9, 0, 5, 3, 8, 1, 7, 4], X = (i) => 215 + i * 145; s.people(V.map((_, i) => [X(O[i]), 520]), 130, (i) => "b").in(0.05, 0.5).move(2.2, (i) => [X(i), 520], 1.3, 0.3).color("a-0.2", (i) => (i === 4 || i === 5 ? "e" : "b")).color("d-1.4", (i) => (i === 5 ? "e" : "b"));
+        V.forEach((v, i) => { const t = s.t(X(O[i]), 650, String(v), 66, { c: "q" }).in(0.2); t.mv(2.2 + 0.03 * i, X(i), 650, 1.3); if (i === 4 || i === 5) t.col("a-0.2", "e", i === 4 ? "d-1.4" : undefined); }); s.ln([[130, 602], [1800, 602]], "l", 5).in(0.1);
+        s.t(960, 230, "36.5", 120, { c: "e" }).in("b-0.8").out("d-1.4").x = X(4.5); s.arr(X(4.5), 300, X(4.5), 430, "e", 11).in("a-0.2").out("d-1.4"); s.arr(X(5), 300, X(5), 430, "e", 11).in("d-1.2"); s.t(X(5), 230, "median: 38", 110, { c: "e" }).in("d-0.4");
+        s.people([[2050, 505]], 170, "o").in("c-0.8", 0.1).move("c-0.8", () => [X(10), 505], 1.4, 0); s.t(X(10), 650, "10,000", 62, { c: "o" }).in("c+0.4").out("f-1"); s.t(X(10) + 28, 650, "100,000", 56, { c: "o" }).in("f-0.6");
+        s.brace(X(0) - 40, X(4) + 40, 740, "5 below", "b", { size: 64 }).in("g-0.4"); s.brace(X(6) - 40, X(10) + 40, 740, "5 above", "p", { size: 64 }).in("g+0.1"); s.t(960, 970, "{e:robust}: one extreme value cannot move it far", 68).in("h-0.6");
+      } },
+{ name: "The mode is the favourite", draw: (s) => {
+        const o = (n) => n.out("2-0.1"), D = [["latte", 9, "r"], ["tea", 6, "e"], ["mocha", 4, "b"], ["water", 2, "p"]]; D.forEach(([w, n, c], j) => { const x = 420 + j * 360; for (let k = 0; k < n; k++) o(s.cup(x, 800 - k * 74, 0.55, c).in(0.2 + j * 0.15 + k * 0.08)); o(s.t(x, 890, w, 64).in(0.2 + j * 0.15)); }); o(s.ln([[240, 838], [1690, 838]], "k", 5).in(0.1)); o(s.box(420, 540, 220, 800, "o", { o: 0.1, r: 24 }).in("a-0.3", "fade")); o(s.t(570, 200, "mode: latte", 84, { c: "o", a: "l" }).in("a")); o(s.t(1330, 320, "latte + tea = {r:?}", 84).in("b-1.2")); o(s.t(1330, 450, "no sum, no middle", 60, { i: true, c: "q" }).in("b+0.8"));
+        const u = s.rng(9), W = Array.from({ length: 400 }, () => { let g = 0; for (let k = 0; k < 5; k++) g -= Math.log(1 - u()) * 0.78; return Math.min(14.9, g); }); [[1, 15, 0.29, "o", 510, "bins of 1 minute"], [1.5, 10, 0.42, "p", 1410, "bins of 1½ minutes"]].forEach(([w, b, ym, c, x, t], i) => { const P = s.plane({ x: [0, 15], y: [0, ym], box: [x - 380, 300, 760, 440], step: [5, 0], ticks: true, grid: false, bare: true, size: 46 }), cn = new Array(b).fill(0); P.in(`2+${0.2 + i}`); W.forEach((v) => cn[Math.floor(v / w)]++); const top = cn.indexOf(Math.max(...cn)); s.hist(P, W, () => 400, { from: 0, w, bins: b, c, hot: (v) => Math.floor(v / w) === top, hc: "r", hotAt: "e-2.4" }).in(`2+${0.2 + i}`); s.ln([[x - 395, 740], [x + 395, 740]], "k", 5).in(`2+${0.2 + i}`); s.t(x, 230, t, 60, { c }).in(`2+${0.2 + i}`); s.t(x, 870, `peak: ${top * w} to ${(top + 1) * w}`, 70, { c: "r" }).in("e-2.2"); });
+      } },
+{ name: "A tail pulls the mean", draw: (s) => {
+        const z = s.track(0.02, ["b-0.6", 4.5, 0.75]), P = s.plane({ x: [0, 12], y: [0, 0.62], box: [220, 200, 1480, 600], step: [0, 0], grid: false, bare: true }), pdf = (x) => { const q = Math.max(z(), 0.02), md = 4.2, sg = q, k = 0.85 / Math.max(0.2, q * md), h = 1; if (q < 0.2) { const a = (q - 0.02) / 0.18; return (1 - a) * s.bell(x, md, 0.85) + a * ln(x, md, 0.2); } return ln(x, md, sg); }; const ln = (x, m, g) => (x <= 0.02 ? 0 : Math.exp(-0.5 * (Math.log(x / m) / g) ** 2) / (x * g * Math.sqrt(2 * Math.PI)));
+        const st = () => { const q = z(), g = q < 0.2 ? 0.2 * ((q - 0.02) / 0.18) : q; return { median: 4.2, mean: 4.2 * Math.exp((g * g) / 2), mode: 4.2 * Math.exp(-g * g) }; };
+        P.area(pdf, 0, 12, "b", 0.35).in(0.1); P.live(pdf, "b").in(0.1); s.ln([[190, 800], [1730, 800]], "k", 5).in(0.1);
+        [["mode", "p", 870], ["median", "e", 940], ["mean", "o", 1010]].forEach(([k, c, y]) => { const l = s.ln("", c, 8); l.kind = "fade"; l.p.removeAttribute("stroke-dasharray"); l.in("a-1.6", "fade"); l.draws.push(() => { const x = P.X(st()[k]); l.d(`M${x} ${P.Y(Math.min(0.6, pdf(st()[k])))}V${y - 34}`); }); s.t(0, y, k, 64, { c, bg: "#11203a" }).in("a-1.4").fn((q) => { q.x = P.X(st()[k]); }); });
+        s.t(1330, 300, "the tail pulls the mean", 72, { c: "o" }).in("c-1").out("d-1.6"); s.t(1330, 300, "mean far above median:\na tail on the right", 68, { c: "r" }).in("d-1.2"); s.t(1330, 480, "a sign, not a law", 60, { i: true, c: "q" }).in("e-0.4");
+      } },
+{ name: "When each one lies", draw: (s) => {
+        const o = (n) => n.out("2-0.1"), q = (n) => n.out("3-0.1"); const L = s.line(0, 40, 740, { step: 10, size: 50, l: 300, w: 1320 }); L.in(0.1); L.out("2-0.1"); o(s.people(s.rows(L.X(4), 640, 5, 2, 48, 78), 60, "e").in("a+1.6", 0.6)); o(s.people(s.rows(L.X(36), 590, 5, 2, 74, 130), 104, "b").in("a+3", 0.6)); o(s.t(L.X(4), 480, "children: 4", 58, { c: "e" }).in("a+1.8")); o(s.t(L.X(36), 405, "parents: 36", 58, { c: "b" }).in("b-0.8"));
+        s.t(960, 230, "the mean lies: {o:a long tail}", 76).in(1.4).out("a+0.8"); o(s.t(960, 230, "the mean lies: {o:two groups}", 76).in("a+1.4")); o(s.arr(L.X(20), 480, L.X(20), 700, "o", 11).in("c-2.2")); o(s.t(L.X(20), 425, "mean: 20", 72, { c: "o" }).in("c-2")); o(s.t(L.X(20), 900, "nobody here is 20", 68, { c: "r", i: true }).in("c-0.6"));
+        q(s.t(960, 180, "the median can lie too", 76, { c: "e" }).in("d-0.6")); const win = new Set(s.pick(s.rng(14), 100, 10)); s.rows(620, 580, 10, 10, 92, 66).forEach(([x, y], i) => { const w = win.has(i); q(s.box(x, y, 80, 52, w ? "o" : "l", { t: w ? "50" : "0", size: 38, tc: w ? "d" : "q", fill: w ? "o" : "w", sw: 3, r: 8 }).in(`2+${(0.4 + i * 0.012).toFixed(2)}`, "fade")); });
+        q(s.t(1480, 380, "median: {e:0}", 88).in("f-0.4")); q(s.t(1480, 540, "$\\dfrac{10\\cdot 50}{100}$ = {o:5}", 88).in("f+3")); q(s.t(1480, 680, "mean: {o:5} a ticket", 68).in("f+3.4")); q(s.t(1480, 850, "worth 500, price 300", 64, { c: "r" }).in("g-1.2"));
+        [["the typical case", "median", "e", "h"], ["the total matters", "mean", "o", "i"], ["far apart", "report both", "b", "j"]].forEach(([a, b, c, m], i) => { const y = 300 + i * 230; s.box(960, y, 1500, 180, "l", { fill: "w", r: 26, sw: 4 }).in(`${m}-1`, "fade"); s.t(560, y, a, 74).in(`${m}-0.9`); s.arr(890, y, 1050, y, "q", 11).in(`${m}-0.5`); s.t(1370, y, b, 92, { c }).in(`${m}-0.3`); });
+      } },
+{ name: "Your turn", draw: (s) => { const Q = [["Waits: 1, 2, 2, 3, 12. Mean, median, mode?","Mean 4, median 2, mode 2"],["“The average house here costs 900,000.” What do you ask?","And the median? A few palaces pull the mean"],["How much water does a festival need? Median or mean?","The mean: mean × guests = total"]], C = ["e", "b", "r"]; s.t(960, 130, "Your turn", 72, { c: "r" }).in(0.1);
+    Q.forEach(([q, a], i) => { const y = 310 + i * 245, m = String(i + 2); s.box(960, y, 1640, 215, "l", { fill: "w", r: 22, sw: 4 }).in(m, "fade"); s.dot(200, y, 46, C[i], { t: String(i + 1), size: 58, tc: "d" }).in(m); s.t(285, y, q, 50, { a: "l", w: 860 }).in(m, "fade"); s.ln([[1190, y - 78], [1190, y + 78]], "l", 4).in(m, "fade"); s.t(1480, y, "?", 110, { c: "l" }).in(m, "fade").out(String(i + 6) + "-0.2"); s.t(1480, y, a, 48, { c: C[i], w: 520 }).in(String(i + 6), "fade"); });
+    const a = s.R("5.end"), b = s.R("6") - 0.2, n = s.box(960, 960, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("5.end-0.2", "fade").out("6-0.2"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); } },
+{ name: "Remember", draw: (s) => { s.t(960, 470, "The {o:mean} balances,\nthe {e:median} stands in the middle", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Range, quartiles and the box plot", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>
