@@ -19,6 +19,9 @@ window.STATS = (s, { svg, put, node, G, col, R, go, mix, clamp, COL }) => {
   // Places in rows and columns, centred on x, y.
   s.rows = (x, y, cols, rows, dx, dy = dx) => Array.from({ length: cols * rows }, (_, i) => [x + ((i % cols) - (cols - 1) / 2) * dx, y + (Math.floor(i / cols) - (rows - 1) / 2) * dy]);
   // A histogram of the first m() values, on the plane P. o: from, w (bin width), bins, c, hot (x => true for bars in another colour), hc, hotAt, total (share of all)
+  // Lesson 8.9 and 8.10: travel times of twelve people
+  s.trip = [18, 21, 22, 24, 25, 27, 29, 31, 34, 39, 46, 62]; s.hue = ["b", "b", "b", "e", "e", "e", "o", "o", "o", "r", "r", "r"];
+  s.medOf = (L) => { const q = [...L].sort((a, b) => a - b), n = q.length; return n % 2 ? q[(n - 1) / 2] : (q[n / 2 - 1] + q[n / 2]) / 2; }; s.meanOf = (L) => L.reduce((a, b) => a + b, 0) / L.length;
   s.hist = (P, data, m, o = {}) => {
     const { from, w, bins, c = "b", hot, hc = "r", hotAt = 0, gap = 3, op = 0.85 } = o, n = node(G(), 0, 0, "fade"), at = R(hotAt);
     const idx = data.map((v) => Math.floor((v - from) / w)), bars = Array.from({ length: bins }, () => svg("rect", { "fill-opacity": op }, n.e)), cnt = new Array(bins); let last = -1;
