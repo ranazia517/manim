@@ -1,0 +1,177 @@
+{
+ "title": "9.12 Many tests at once",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Multiple Testing: Bonferroni, Holm and the Dead Salmon | Statistics 9.12",
+  "about": "Test often enough, and you will find something, even in a dead fish. We see why many tests produce false alarms, and how to stop them: the Bonferroni correction, and Holm's method, which is never worse and often better. And we ask the difficult question: which tests belong together?",
+  "learn": [
+   "Twenty colours",
+   "The family-wise error",
+   "A salmon in the scanner",
+   "Bonferroni",
+   "Holm, step by step",
+   "What is a family?"
+  ],
+  "references": [
+   "Bennett, Wolford and Miller, The principled control of false positives in neuroimaging, 2009: https://pmc.ncbi.nlm.nih.gov/articles/PMC2799957",
+   "Randall Munroe, Significant: https://xkcd.com/882/",
+   "statsmodels, multipletests: https://www.statsmodels.org/stable/generated/statsmodels.stats.multitest.multipletests.html"
+  ],
+  "tags": [
+   "multiple testing",
+   "bonferroni correction",
+   "holm method",
+   "family-wise error rate",
+   "dead salmon fmri"
+  ],
+  "next": "9.13 The false discovery rate"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Do sweets cause pimples? Researchers test it. No. But maybe only a certain colour does? So they test all twenty colours, one after the other.",
+   "pause": 0.55,
+   "chapter": "Twenty colours"
+  },
+  {
+   "id": "s0l2",
+   "text": "Red: nothing. Blue: nothing. Yellow: nothing. And then: green! P is zero point zero three. The next day, it is in the newspaper: green sweets cause pimples.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "You know what happened. With twenty tests at five percent, one false alarm is exactly what you would expect. The newspaper doesn't mention the other nineteen. This idea comes from a famous comic, but it happens in real life every day.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "How large is the chance of at least one false alarm? One test stays quiet with ninety-five percent. Two: ninety-five percent times ninety-five. With twenty tests, that leaves only thirty-six percent for silence.",
+   "pause": 0.55,
+   "chapter": "One in the family"
+  },
+  {
+   "id": "s1l2",
+   "text": "So in sixty-four percent of the cases, at least one test rings, although nothing is there. This is called the family-wise error rate.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Look at the curve. With five tests: twenty-three percent. With fourteen: already more than one half. With a hundred, it is practically certain. So whoever tests a lot, always finds something. The question is only: what?",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "In two thousand nine, researchers put a salmon into a brain scanner. They showed it photos of people, and asked it what these people feel. The salmon was dead.",
+   "pause": 0.55,
+   "chapter": "The dead salmon"
+  },
+  {
+   "id": "s2l2",
+   "text": "And still, the computer found activity in its brain! Sixteen small spots of about eight thousand lit up. Why? Each spot was tested on its own, with a border of one in a thousand. Eight thousand tests, one in a thousand: so, about eight false alarms are to be expected.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Then they corrected for the many tests. And all the activity disappeared. The researchers were not joking. At that time, a part of all real brain studies was published without this correction.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "The simplest cure is called Bonferroni. Divide the border by the number of tests. Twenty tests: five percent over twenty, that is zero point two five percent.",
+   "pause": 0.55,
+   "chapter": "Bonferroni"
+  },
+  {
+   "id": "s3l2",
+   "text": "Now all the tests together ring with at most five percent. Always, even if the tests hang together. You can do it in your head, and nobody can cheat. The green sweets with zero point zero three are far away from it.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "But you pay for it. The border gets very strict. With a hundred tests, real effects are missed, one after the other. The power sinks. For many tests, Bonferroni is safe, but blind.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "There is a better way that costs you nothing. It is by Sture Holm. Four tests, with these four p-values. Bonferroni says: five percent over four, one point two five percent, for all of them. Two pass, two do not.",
+   "pause": 0.55,
+   "chapter": "Holm, step by step"
+  },
+  {
+   "id": "s4l2",
+   "text": "Holm goes step by step. Sort them, the smallest first. It must be below five percent over four. It is! So this one is done, and only three tests are left. The next: over three. It passes.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "The third: over two. Two percent is below two point five. Passes! The last one: over one. Four percent is below five. Passes, too. As soon as one fails, you stop, and all the rest fail. The promise is the same as with Bonferroni, but Holm never finds less. So always take Holm.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "One difficult question remains. Which tests belong together? All tests in one paper? All tests of your life? Clearly not.",
+   "pause": 0.55,
+   "chapter": "What is a family?"
+  },
+  {
+   "id": "s5l2",
+   "text": "A good rule is: all tests that lead to the same decision. If the medicine is approved as soon as one of five results rings, then these five are a family. If you have one main question, and the rest is only for curiosity, then test the main question alone, and mark the others as ideas.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "In Python, there is one function for all. You give it the p-values and the name of the method. And the most important thing costs nothing: tell your readers how many tests you have done. Then they can do the correction themselves.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Ten tests, nothing is there, each at five percent. How likely is at least one false alarm?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Bonferroni with ten tests. What is the new border?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Three p-values: zero point zero one, zero point zero three, zero point zero four. What does Holm say?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: forty percent.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: zero point zero zero five.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: the first passes. The second must be below zero point zero two five, and fails. So stop.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Whoever tests often, finds something. Count your tests, and take Holm.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

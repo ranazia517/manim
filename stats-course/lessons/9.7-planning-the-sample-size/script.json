@@ -1,0 +1,177 @@
+{
+ "title": "9.7 Planning the sample size",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Sample Size Calculation: How Many Do You Need for a Test? | Statistics 9.7",
+  "about": "Before every good study stands one calculation. We put the effect, the noise, alpha and power together into one formula, shorten it to a rule that you can do in your head, sixteen over d squared, and use it for means, for shares, and with real software. And we talk about the most difficult number: the effect that matters.",
+  "learn": [
+   "Four numbers, one answer",
+   "Where the formula comes from",
+   "Sixteen over d squared",
+   "Two shares",
+   "Which effect?",
+   "Code and practice"
+  ],
+  "references": [
+   "statsmodels, TTestIndPower: https://www.statsmodels.org/stable/generated/statsmodels.stats.power.TTestIndPower.html",
+   "R documentation, power.t.test: https://stat.ethz.ch/R-manual/R-devel/library/stats/html/power.t.test.html",
+   "Diez, Cetinkaya-Rundel and Barr, OpenIntro Statistics (free): https://www.openintro.org/book/os/"
+  ],
+  "tags": [
+   "sample size calculation",
+   "power analysis",
+   "lehr's rule",
+   "effect size",
+   "study design"
+  ],
+  "next": "9.8 Effect sizes"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "How many people do we need for this test? To answer that, you need four things. First: how large is the effect that you want to see? Second: how large is the noise? So, the spread.",
+   "pause": 0.55,
+   "chapter": "Four numbers"
+  },
+  {
+   "id": "s0l2",
+   "text": "Third: how many false alarms do you allow? Mostly five percent. Fourth: how often do you want to find the effect, if it is there? At least eighty percent. That is the power.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "If you have these four, then the number of people follows. They all hang together like gears. You can turn it around, too. If you only have fifty people, then you can calculate which effect you would still see.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The formula is only a picture in disguise. Here are the two hills again. The border must lie one point nine six standard errors to the right of the blue centre. Then only five percent are false alarms, two and a half on each side.",
+   "pause": 0.55,
+   "chapter": "Where it comes from"
+  },
+  {
+   "id": "s1l2",
+   "text": "And it must lie zero point eight four to the left of the orange centre. Then eighty percent of the orange hill lie beyond it. So the hills must be two point eight standard errors apart.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "So: the effect must be two point eight times the standard error of the difference. And that is s times the root of two over n. Solve for n, and you get: two, times two point eight, times s over the effect, squared. That is all. One picture, one line.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "It gets even shorter. Divide the effect by the spread. The result is called d: the effect, counted in standard deviations. Then two times two point eight squared is nearly sixteen.",
+   "pause": 0.55,
+   "chapter": "Sixteen over d squared"
+  },
+  {
+   "id": "s2l2",
+   "text": "So: n is about sixteen over d squared, for each group. You can do that in your head! A large effect, zero point eight: twenty-five people. A medium one, zero point five: sixty-four. A small one, zero point two: four hundred.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Half the effect needs four times as many people. And small effects are the rule, not the exception. The new headline, the new button, the new teaching method: they are mostly nearer to zero point two than to zero point eight.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "For shares, it is similar. Version A sells to twelve percent. You want to notice if version B sells to fifteen percent. So the effect is three points.",
+   "pause": 0.55,
+   "chapter": "Two shares"
+  },
+  {
+   "id": "s3l2",
+   "text": "The spread comes from the shares themselves: p times one minus p, for each group. Add both, times two point eight squared, over the difference squared. That gives about two thousand people per group.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And if you only want to notice one point more, thirteen instead of twelve? Then it is seventeen thousand per group! That surprises many people who run small online shops. If you have only two hundred visitors a day, that test would run for about half a year. So test big ideas, not the colour of a button.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "The hardest number is the effect. Where does it come from? Many people take what a small earlier study has found. But you know the winner's curse. It was probably too large. Then your new study is too small again.",
+   "pause": 0.55,
+   "chapter": "Which effect?"
+  },
+  {
+   "id": "s4l2",
+   "text": "The better question is: which effect would matter? What is the smallest difference for which we would really change something? If a new pill lowers the pressure by less than five points, no doctor would switch. So plan for five.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Then both answers are useful. If the test rings, you have something. And if it stays silent, then an important effect is unlikely. This is a question for doctors, teachers, and users, not for the computer. Talk to them first.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "In Python, statsmodels does it for you. Effect zero point five, alpha five percent, power eighty percent. It says sixty-three point eight. Round up: sixty-four. Exactly as our rule.",
+   "pause": 0.55,
+   "chapter": "Code and practice"
+  },
+  {
+   "id": "s5l2",
+   "text": "In R, it is called power t test. Leave out one of the numbers, and the program finds it. So you can also ask for the power, or for the effect.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And for a complicated plan, with groups, with dropouts, with several visits? Then don't look for a formula. Simulate! Invent data with the effect that you care about, run your analysis, and do it a thousand times. The share of the runs in which the test rings: that is your power. This works for everything. And you find mistakes in your plan before they cost money.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. d is zero point four. How many people per group?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. You need sixty-four per group, and twenty percent drop out. How many do you invite?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Which effect should you plan with?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: sixteen over zero point one six. One hundred.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: sixty-four over zero point eight. Eighty per group.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: the smallest one that would matter.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "About sixteen over d squared, in each group. And choose the smallest effect that matters.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}
