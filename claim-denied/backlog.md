@@ -103,6 +103,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 097 The Hague's squirrel bridge, 2012. Verdict "That is nuts". `qmQlmvcMQqg`, 30 Dec 14:00
 - 098 Scotland's named snow trucks, since 2006. Verdict "Snow joke". `OvFoRSiEQtk`, 30 Dec 16:00
 - 096 The moose war, Canada and Norway, 2019. Verdict "Moose point". `_74ooHVBubE`, 30 Dec 13:00
+- 099 The drone-catching eagles, Netherlands, 2016. Verdict "Will not fly". `4c9-e11B0i0`, 30 Dec 17:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
