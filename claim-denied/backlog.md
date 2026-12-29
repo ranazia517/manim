@@ -87,6 +87,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 078 The railway that patented a flying saucer, 1970. Verdict "Delayed". `078-saucer/078-saucer.mp4`
 - 079 The farmer who moved the border of France, 2021. Verdict "Borderline". `079-border/079-border.mp4`
 - 080 The train that left 20 seconds early, 2017. Verdict "Too soon". `080-train/080-train.mp4`
+- 081 The ducks that stopped an Olympic race, 1928. Verdict "Just ducky". `081-race/081-race.mp4`
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
