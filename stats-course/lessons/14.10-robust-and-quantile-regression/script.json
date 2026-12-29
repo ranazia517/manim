@@ -1,0 +1,178 @@
+{
+ "title": "14.10 Robust and quantile regression",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Robust and Quantile Regression: Outliers, Medians, Extremes | Statistics 14.10",
+  "about": "One wrong zero in a table of sixty flats, and the slope jumps from 10 to 32. Robust regression doesn't let itself be impressed. And quantile regression asks a new question altogether: not what the average does, but the poorest and the richest tenth. With Engel's famous food data from 1857.",
+  "learn": [
+   "One wrong zero",
+   "Less voice for outliers",
+   "The median line",
+   "Every quantile its line",
+   "Engel's law",
+   "When to use what"
+  ],
+  "references": [
+   "Huber, Robust Estimation of a Location Parameter, 1964: https://doi.org/10.1214/aoms/1177703732",
+   "Koenker and Hallock, Quantile Regression, 2001: https://doi.org/10.1257/jep.15.4.143",
+   "statsmodels, Quantile Regression: https://www.statsmodels.org/stable/examples/notebooks/generated/quantile_regression.html"
+  ],
+  "tags": [
+   "robust regression",
+   "huber loss",
+   "quantile regression",
+   "median regression",
+   "engel curve",
+   "outliers"
+  ],
+  "next": "14.11 Inference after selection"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Our sixty flats: ten euros more per square metre. Now someone makes a typo. One rent of one thousand three hundred thirty-one euros becomes thirteen thousand three hundred ten. One zero too many.",
+   "pause": 0.55,
+   "chapter": "A wrong zero"
+  },
+  {
+   "id": "s0l2",
+   "text": "And the slope? It jumps from ten to almost thirty-two! One single row out of sixty has taken over the whole line. And small flats would now have a negative rent.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Why does it have so much power? Because of the square. A miss that's ten times as large counts a hundred times. So the line does everything it can to please this one point. Of course, you'd find this typo in a picture. But in a table with a hundred columns? We need a method that keeps calm.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Peter Huber had the idea in nineteen sixty-four. Close to the line, count the square, as usual. But from a certain distance on, only count the simple distance.",
+   "pause": 0.55,
+   "chapter": "Less voice"
+  },
+  {
+   "id": "s1l2",
+   "text": "So the bill keeps growing for a far-off point, but no longer explodes. In practice, it works with weights. Fit the line. Then look: who is far away? They get less voice. Fit again. And again, until nothing changes.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Our typo ends up with a weight of one percent. And the slope is again exactly ten! With all the others, almost everything stays the same. So you lose nearly nothing if the data are clean, and you win a lot if they're dirty. Another version, Tukey's biweight, even gives very distant points a weight of zero. It simply doesn't see them any more.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "There's an even older way, and it's surprisingly simple. Don't square at all. Make the sum of the absolute misses as small as possible.",
+   "pause": 0.55,
+   "chapter": "Median line"
+  },
+  {
+   "id": "s2l2",
+   "text": "What comes out? You know it from one variable: the mean minimises the squares, and the median the absolute distances. So here, you get a line through the conditional median. Half of the points lie above it, half below.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "And that's why the typo is completely powerless. For the median, it only matters that a point is above. Not how far above. Thirteen thousand, or thirteen million: the line doesn't move by a hair. But it's still not invulnerable: against outliers in x, so far to the right or left, it doesn't help. There, the leverage is too strong. And with perfectly normal data, it's less precise than the usual line.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "And now comes a beautiful leap. If you can draw a line for the median, then why not for every other quantile, too? For the lowest tenth. For the highest tenth.",
+   "pause": 0.55,
+   "chapter": "Quantiles"
+  },
+  {
+   "id": "s3l2",
+   "text": "The trick is a crooked bill. For the ninetieth percentile, a point above the line costs nine times as much as one below. So the line moves up, until only ten percent are above it.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "This is quantile regression, by Roger Koenker and Gilbert Bassett, nineteen seventy-eight. It answers questions that the mean can't even ask. How do the smallest babies react to smoking? How high does the water rise in the worst year? What do the top earners gain from a degree?",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "The most famous example. Eighteen fifty-seven, two hundred thirty-five Belgian working-class families. How much do they earn, and how much do they spend on food? Ernst Engel looked at it.",
+   "pause": 0.55,
+   "chapter": "Engel"
+  },
+  {
+   "id": "s4l2",
+   "text": "The more income, the more for food, but the share gets smaller. That's Engel's law. And now the quantiles. Look how they fan out! The lowest tenth: of each additional franc, forty cents go into food. The median: fifty-six. The highest tenth: sixty-nine.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "So there isn't one effect. There are many! Families with the same income live very differently, and the richer they are, the more so. The ordinary line says: forty-nine cents. It's even below the median, because a few rich families pull it down. One number for everyone would have hidden the whole story.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "When do you take what? Are there outliers that you can't explain, or can't check? Fit both, the usual and a robust line. If they agree: good, report the usual one. If not: go and look for the points. The difference is an alarm bell, for free.",
+   "pause": 0.55,
+   "chapter": "When"
+  },
+  {
+   "id": "s5l2",
+   "text": "Is the distribution skewed, or the edge more important than the middle? Quantile regression. For salaries, waiting times, birth weights, risks.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "But two traps. Don't call everything an outlier, only because it's uncomfortable. The rent of thirteen thousand could be a penthouse. Robust means: I limit its influence. It doesn't mean: I hide it. And the ninetieth percentile needs many data, because only a tenth of them lies above it. In code: R L M, and quantreg.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. One point has a miss of twenty instead of two. How much more does it count with squares?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Line for the twentieth percentile. How many points lie below it?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. The highest quantile line is steeper than the lowest. What does the cloud look like?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: a hundred times.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: about twenty percent.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: like a funnel, it fans out.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "The mean is only one question. Ask about the median and the edges, too.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

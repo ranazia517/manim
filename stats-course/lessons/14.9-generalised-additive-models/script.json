@@ -1,0 +1,178 @@
+{
+ "title": "14.9 Generalised additive models",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Generalised Additive Models (GAMs) Explained with Real Data | Statistics 14.9",
+  "about": "One smooth curve for every variable, and then simply add them up. With the ozone measurements of New York from 1973, we see what a straight line hides: below 24 degrees nothing happens, above it the ozone shoots up. We read the curves, count their freedom, and learn where the model can fool you.",
+  "learn": [
+   "Ozone in New York",
+   "One curve per variable",
+   "How it is fitted",
+   "Reading the curves",
+   "Was it worth it?",
+   "Where it can fool you"
+  ],
+  "references": [
+   "Hastie and Tibshirani, Generalized Additive Models, 1986: https://doi.org/10.1214/ss/1177013604",
+   "Wood, Generalized Additive Models: An Introduction with R, 2017: https://doi.org/10.1201/9781315370279",
+   "Clark, Generalized Additive Models: https://m-clark.github.io/generalized-additive-models/"
+  ],
+  "tags": [
+   "gam",
+   "generalized additive model",
+   "splines",
+   "partial effects",
+   "mgcv",
+   "nonlinear regression"
+  ],
+  "next": "14.10 Robust and quantile regression"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "New York, summer of nineteen seventy-three. Every day, someone measures the ozone in the air. And also the temperature, the wind, and the sunshine. One hundred eleven complete days.",
+   "pause": 0.55,
+   "chapter": "Ozone"
+  },
+  {
+   "id": "s0l2",
+   "text": "The ordinary regression says: each degree Celsius brings three units more. Always the same, whether it's fifteen or thirty-five degrees. Is that true?",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Look at the dots. On cool days, almost nothing happens. And from about twenty-four degrees on, the ozone shoots up. The straight line is too low on the left, in the middle too high, and on the right too low again. Sure, you could take a spline for the temperature. But the wind is curved, too! And the sun perhaps, as well. So: one curve for each one. That's called a generalised additive model, G A M.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The model is wonderfully simple. The usual regression: a number times sun, plus a number times wind, plus a number times temperature.",
+   "pause": 0.55,
+   "chapter": "One each"
+  },
+  {
+   "id": "s1l2",
+   "text": "The additive model: a curve of the sun, plus a curve of the wind, plus a curve of the temperature. That's all. Straight lines become smooth curves, and everything else stays.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "And here they are. The sun: rises, then levels off. The wind: when it's calm, a lot of ozone, and from about sixteen kilometres per hour, it hardly matters any more. The temperature: flat, and then steep. For a prediction, you just read off three heights, and add them to the average of forty-two. Each curve has zero as its middle. Above zero means: more ozone than usual. And you can explain that to anybody, with three pictures.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "How do you find three curves at the same time? The classic way is wonderfully clear: it's called backfitting.",
+   "pause": 0.55,
+   "chapter": "Fitting"
+  },
+  {
+   "id": "s2l2",
+   "text": "Start with the temperature, and draw a smooth curve. What's left over, the residuals, you give to the wind: draw a smooth curve. What's left now goes to the sun. And then back to the temperature: now without the parts of the wind and the sun. Round and round, until nothing moves any more.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Do you recognise it? It's holding the others fixed, only with curves. Today, programs do it in one step: each curve is a spline with a penalty on bending. And how strong the penalty is, is chosen automatically for each curve, from the data. If a curve doesn't need any bends, then it becomes a straight line all by itself. That happened here almost with the sun.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "What does the table say? For each curve, there's a number called e d f: the effective degrees of freedom. One means: a straight line. The larger, the more bends.",
+   "pause": 0.55,
+   "chapter": "Reading"
+  },
+  {
+   "id": "s3l2",
+   "text": "The sun: one point nine. A gentle bend. The wind: three point one. The temperature: three point two.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Next to it there's a p-value for the whole curve: is it perhaps completely flat? But the picture is more important than the table. Always draw it with its band! Where there are few days, at the edges, the band gets wide. There, please don't tell any stories. In the wind curve there's a small rise at the very end. Three stormy days. Would you bet on that? And say the finding in words: up to twenty-four degrees, temperature hardly plays a role. Above that, each degree brings about four units.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Was it worth the effort? The straight-line model explains sixty-one percent. The additive one: seventy-four percent. But we know: more freedom always explains more.",
+   "pause": 0.55,
+   "chapter": "Worth it"
+  },
+  {
+   "id": "s4l2",
+   "text": "So the honest numbers. The typical miss, with a fair price for the freedom: it falls from twenty-one to under eighteen. And also the estimate for new days: from twenty-two to about eighteen and a half. So the curves are real.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And it cost only five additional parameters. That's the strength of this model: it's in the middle. On the left the straight line: easy to understand, but stiff. On the right the black boxes, forests and neural networks: flexible, but hard to explain. The additive model is almost as flexible, and you can still draw everything on one page. In medicine, ecology, and energy, it's a favourite.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Where can it fool you? First: additive means, no interactions. Heat and calm air together could be worse than the sum of both. If you suspect that, add a surface for the two together.",
+   "pause": 0.55,
+   "chapter": "Fooled"
+  },
+  {
+   "id": "s5l2",
+   "text": "Second: relatives. If one variable is a curve of another, for example temperature and day of the year, then they fight for the same effect. That's collinearity in a new form. It's called concurvity.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Third: our days come one after the other. Today's ozone resembles yesterday's. Then the bands are too narrow, and the curves a bit too wild. You know the remedies. And fourth, as always: curve or not, it's still a comparison, and not an experiment. In code: g a m, with an s around each variable. That's really all.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The curve of a variable has an e d f of one. What does it look like?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Average forty, curves: plus ten, minus five, plus twenty. The prediction?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Heat is only bad when there's no wind. Does the additive model see it?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: a straight line.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: sixty-five.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. It needs an interaction.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "One smooth curve per variable, and then just add. You can draw the whole model.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

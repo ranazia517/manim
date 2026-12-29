@@ -1,0 +1,178 @@
+{
+ "title": "14.3 Cross-validation",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Cross-Validation Explained: K-Fold, Leave-One-Out and Leaks | Statistics 14.3",
+  "about": "Few data, and still an honest error: in cross-validation every row takes its turn as the examiner. We go through the five folds, choose the degree of our curve with leave-one-out, and see the most famous trap of all: pure noise that looks 91 percent predictable.",
+  "learn": [
+   "Everyone takes a turn",
+   "Choosing the curve",
+   "How many folds?",
+   "One at a time",
+   "The famous leak",
+   "Done right"
+  ],
+  "references": [
+   "Ambroise and McLachlan, Selection bias in gene extraction on the basis of microarray gene-expression data, 2002: https://doi.org/10.1073/pnas.102102699",
+   "scikit-learn, Cross-validation: https://scikit-learn.org/stable/modules/cross_validation.html",
+   "Arlot and Celisse, A survey of cross-validation procedures for model selection, 2010: https://doi.org/10.1214/09-SS054"
+  ],
+  "tags": [
+   "cross-validation",
+   "k-fold",
+   "leave one out",
+   "data leakage",
+   "nested cross-validation",
+   "model selection"
+  ],
+  "next": "14.4 AIC and BIC"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "You only have a hundred rows. Putting forty away would hurt. So let them take turns! Shuffle the rows, and cut them into five folds.",
+   "pause": 0.55,
+   "chapter": "Take turns"
+  },
+  {
+   "id": "s0l2",
+   "text": "Round one: the first fold is the examiner, the other four learn. Fit the model, measure the error on the first fold. Round two: now the second one examines. And so on, five times.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "At the end, every row has examined exactly once, and learned four times. And it was always examined by a model that had never seen it! The mean of the five errors is your estimate. That's called five-fold cross-validation. It costs you nothing but computing time.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Back to our temperatures: which degree is the right one? On the old data, fourteen would win. Now cross-validation decides.",
+   "pause": 0.55,
+   "chapter": "The curve"
+  },
+  {
+   "id": "s1l2",
+   "text": "The straight line: one point nine degrees of error. Degree two is no better. And three: one point three! That's the bottom.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Then it goes up again. Five: two point six. And degree six: over six degrees of error! The wild curve gets really embarrassed as soon as a point is missing. So three wins. And that's correct, because we drew the points from a gentle curve like that. Notice: nobody told the method the truth. It found out from fifteen points alone. In code, it's one single line.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "How many folds? With two, each model learns from only half of the rows. Then it's worse than the final one will be, and your error is too pessimistic.",
+   "pause": 0.55,
+   "chapter": "How many"
+  },
+  {
+   "id": "s2l2",
+   "text": "With as many folds as rows, each one learns from almost everything. But then you have to fit the model a hundred times, or a million times. Five or ten is a good compromise, and that's what almost everyone uses.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "One more thing: the split is random. Shuffle differently, and you get a slightly different error. So repeat the whole thing ten times, and take the average. And if two models are almost equally good, take the simpler one. A popular rule for it: the simplest model whose error lies within one standard error of the best one.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "The extreme case is called leave-one-out: one row examines, all the others learn. With fifteen points, that's fifteen curves.",
+   "pause": 0.55,
+   "chapter": "One at a time"
+  },
+  {
+   "id": "s3l2",
+   "text": "For linear models there's a little miracle: you don't have to fit fifteen times at all! Once is enough. You divide each residual by one minus its leverage. That's exactly the miss that the point would have had, if it hadn't been there.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "You remember the leverage: how strongly a point pulls the line to itself. A point with a leverage of zero point nine has a tiny residual. Divided by zero point one, it becomes ten times as large. That's how the trick is exposed! At degree fourteen, all the leverages are one, and you'd divide by zero: the curve only knows what you've told it.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "And now the most famous trap. Fifty patients, half of them ill. And five thousand genes. But all of it is pure noise, we've rolled the dice. The honest answer is: fifty percent, like a coin.",
+   "pause": 0.55,
+   "chapter": "The leak"
+  },
+  {
+   "id": "s4l2",
+   "text": "Now somebody does the following: first, search among all fifty patients for the twenty genes that fit the illness best. Then cross-validate, very neatly, with these twenty. Result in our simulation: ninety-one percent correct! From dice!",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "What went wrong? The choice of the genes had already seen all the patients, also the examiners. Done right, you choose the genes again in each round, only with the learners. Then: forty-eight percent. A coin. In real gene studies, exactly this mistake was found in two thousand and two, in published papers.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So the rule is: everything that looks at the answer belongs inside. Choosing variables, setting a parameter, removing outliers. The whole recipe is repeated in every round.",
+   "pause": 0.55,
+   "chapter": "Done right"
+  },
+  {
+   "id": "s5l2",
+   "text": "And if you also choose with cross-validation, for example between fifty settings, then the winner is again a little bit lucky. For the final number, you need another loop around it. Inside you choose, outside you examine. That's called nested cross-validation.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And again: if rows belong together, then whole groups go into one fold. With time, there's a rolling window: learn until March, examine April. Learn until April, examine May. Cross-validation doesn't make a model better. But it's the most honest mirror that you can build from your own data.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Ten folds, two hundred rows. How many rows does each model learn from?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. A residual is one, the leverage zero point five. The leave-one-out miss?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. You remove outliers from the whole table, and then cross-validate. A leak?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: one hundred and eighty.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: two.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: yes, if you've looked at the answer.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Every row examines once. And everything that learns belongs inside the loop.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}
