@@ -1,0 +1,178 @@
+{
+ "title": "15.8 Counts that vary too much",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Overdispersion: Quasi-Poisson and Negative Binomial Regression | Statistics 15.8",
+  "about": "Real counts almost never behave as nicely as Poisson promises. With the papers written by 915 doctoral students, we see variance twice the mean, find out why it happens, and repair it in two ways: quasi-Poisson and the negative binomial. One finding loses its shine on the way.",
+  "learn": [
+   "The promise of Poisson",
+   "Measuring it",
+   "Where does it come from?",
+   "Repair one: quasi-Poisson",
+   "Repair two: negative binomial",
+   "What to do"
+  ],
+  "references": [
+   "Long, The Origins of Sex Differences in Science, 1990: https://doi.org/10.2307/2579146",
+   "Ver Hoef and Boveng, Quasi-Poisson vs. negative binomial regression, 2007: https://doi.org/10.1890/07-0043.1",
+   "Data bioChemists, package pscl in R: https://vincentarelbundock.github.io/Rdatasets/doc/pscl/bioChemists.html"
+  ],
+  "tags": [
+   "overdispersion",
+   "negative binomial",
+   "quasi-poisson",
+   "count data",
+   "poisson regression",
+   "gamma poisson"
+  ],
+  "next": "15.9 Too many zeros"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Poisson makes a strong promise: the variance is exactly as large as the mean. One number for both.",
+   "pause": 0.55,
+   "chapter": "The promise"
+  },
+  {
+   "id": "s0l2",
+   "text": "Nine hundred fifteen doctoral students of biochemistry. How many papers did each write in three years? On average one point seven. The variance would have to be one point seven, too. It's three point seven!",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Look at the picture: gold is what Poisson expects. In reality, there are many more with none at all. And on the right, a few with ten, twelve, even nineteen. Under Poisson, nineteen would be impossible. This is called overdispersion. And it's not the exception. With real counts, it's the normal case.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "How do you notice it in a regression? Because of course the variables explain a part of the spread. So first fit the Poisson model: with sex, marriage, small children, and the papers of the supervisor.",
+   "pause": 0.55,
+   "chapter": "Measuring"
+  },
+  {
+   "id": "s1l2",
+   "text": "Then take the Pearson residuals: how far off is each count, measured in the spread that Poisson allows? Square them, add them up, divide by the degrees of freedom. If Poisson's right, the result is about one. Here, it's one point eight three. So the variance is almost twice as large as promised.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "And why's that bad? The slopes are hardly affected. But the standard errors are too small, by the square root of it, so by thirty-five percent. Your intervals are too narrow, your p-values too beautiful. You're finding things that aren't there.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Where does the extra spread come from? Poisson thinks: everybody with the same values has the same rate. But they don't. One is more talented, has a better lab, or more luck.",
+   "pause": 0.55,
+   "chapter": "Where from?"
+  },
+  {
+   "id": "s2l2",
+   "text": "Look: here everyone has their own rate. A few have a very high one, many a low one. And each of them writes papers, by Poisson, with their own rate. Mix them all together, and the hill gets wider. More zeros, and a longer tail on the right. Exactly what we saw.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "The second reason is contagion: one success attracts the next. And third, something simple: an important variable is missing, or there are a few outliers, or the curve is wrong. So always look for that first. Because no formula can repair a wrong model.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Repair number one is quick. You keep the slopes, and multiply all the standard errors by the square root of the factor: times one point three five. That's called quasi-Poisson.",
+   "pause": 0.55,
+   "chapter": "Quasi"
+  },
+  {
+   "id": "s3l2",
+   "text": "Watch the women: the model says they published twenty percent fewer papers, at the same number of children, and so on. Under Poisson: z equals minus four point one. Honestly calculated: minus three point zero. Still clear. But marriage: two point five becomes one point nine. And suddenly it's no longer below five percent.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "What's quasi about it? There's no real probability distribution behind it, only a rule: the variance is the mean times a factor. So there's no likelihood, no AIC, and you can't simulate from it. For honest intervals, though, it's often all you need.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Repair number two takes the reason seriously. Everyone has their own rate, and the rates follow a gamma distribution. Mix Poisson with gamma, and you get a real distribution with a strange name: the negative binomial.",
+   "pause": 0.55,
+   "chapter": "Negative binomial"
+  },
+  {
+   "id": "s4l2",
+   "text": "Its variance has an extra term: the mean, plus the mean squared, divided by theta. Theta small: huge differences between people. Theta infinite: Poisson again. For our students, theta is two point three.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And look how it fits. Zeros expected: two hundred seventy-eight. Real: two hundred seventy-five. Poisson had only expected one hundred ninety-one. The AIC falls from three thousand three hundred fourteen to three thousand one hundred thirty-six. That's a landslide. And the result for women stays: about twenty percent fewer papers. Only that the model says how sure it is, honestly.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So what's the rule for everyday work? With counts, begin with Poisson, and calculate the dispersion. If it's near one: good. If it's clearly larger: first look for a missing variable, a bend, an outlier.",
+   "pause": 0.55,
+   "chapter": "What to do"
+  },
+  {
+   "id": "s5l2",
+   "text": "And then take the negative binomial. It has a likelihood, you can compare, simulate and predict. Or quasi-Poisson, if you only need honest intervals. The two weight large and small counts a little differently. If they disagree, look at which groups are the reason.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Can it also be the other way round, less spread than Poisson? Yes, but rarely: with things that keep their distance, like buses on a schedule. And with yes and no answers in groups, exactly the same happens. There, it's called beta-binomial. In code, it's one single word that you change. In the next lesson: when there are even too many zeros for this.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The mean is four, the variance is twelve. Poisson?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The dispersion is four. By what factor do the standard errors grow?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. In the negative binomial, theta is enormous. What does it look like?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: no. Three times too much spread.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: two.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: like Poisson.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Real counts vary more than Poisson promises. Measure it, and say so.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

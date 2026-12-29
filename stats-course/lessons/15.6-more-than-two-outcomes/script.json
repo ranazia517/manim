@@ -1,0 +1,178 @@
+{
+ "title": "15.6 More than two outcomes",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Multinomial and Ordinal Logistic Regression Explained | Statistics 15.6",
+  "about": "Yes or no is not always enough. We guess the species of a penguin from its beak with multinomial regression, then rate wine from one to five with an ordinal model: one hidden scale, four thresholds, and a single odds ratio that holds at every step, if you check that it does.",
+  "learn": [
+   "More than two answers",
+   "One score for each",
+   "Penguins",
+   "Answers with an order",
+   "One slope, four thresholds",
+   "Which one should I take?"
+  ],
+  "references": [
+   "McCullagh, Regression models for ordinal data, 1980: https://doi.org/10.1111/j.2517-6161.1980.tb01109.x",
+   "Palmer penguins data: https://allisonhorst.github.io/palmerpenguins/",
+   "Wine data, package ordinal in R: https://vincentarelbundock.github.io/Rdatasets/doc/ordinal/wine.html"
+  ],
+  "tags": [
+   "multinomial regression",
+   "ordinal regression",
+   "proportional odds",
+   "softmax",
+   "penguins",
+   "likert scale"
+  ],
+  "next": "15.7 Poisson regression"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Bus, car or bicycle? Which party? Which species? Some answers have more than two possibilities. And no order.",
+   "pause": 0.55,
+   "chapter": "More than two"
+  },
+  {
+   "id": "s0l2",
+   "text": "Your first idea: number them. Bus one, car two, bicycle three. Then ordinary regression. But that says the car lies exactly in the middle between bus and bicycle. And two buses and two bicycles make four cars on average. Nonsense.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Second idea: three separate logistic regressions. Bus or not, car or not, bicycle or not. That works, more or less. But the three probabilities don't add up to one hundred. Fifty, forty, and thirty: that's one hundred twenty percent. We want one model that divides up a single cake.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The solution is easy to remember. Every possibility gets a score: its own straight line. Then e to the power of the score, and everything's positive. Then divide by the sum. Done: the cake's divided.",
+   "pause": 0.55,
+   "chapter": "Scores"
+  },
+  {
+   "id": "s1l2",
+   "text": "This formula is called softmax. Perhaps you know the name from artificial intelligence. Every language model that chooses its next word does exactly that. With a hundred thousand possibilities instead of three.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "One small thing. If you add the same number to all the scores, nothing changes. So you may set one possibility to zero. It becomes the reference, just like with groups. And every slope then says: how does the ratio to the reference change? With two possibilities, that's exactly logistic regression again.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Our penguins from Antarctica: three species, three hundred forty-two animals. You only measure the length of the beak. Which species is it?",
+   "pause": 0.55,
+   "chapter": "Penguins"
+  },
+  {
+   "id": "s2l2",
+   "text": "Below, the beak in millimetres. The height shows how the probability is divided. At thirty-six: Adelie, one hundred percent. At forty-two: seventy-four Adelie, twenty-one Gentoo, five Chinstrap. At forty-eight, the Adelie is gone: two thirds Gentoo, one third Chinstrap. At fifty-five it's almost a coin toss between the two.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "If you always guess the most probable, you're right in seventy-six percent of the cases. The beak length alone can't separate Gentoo and Chinstrap. But with the depth of the beak added, it's almost perfect. And as always: measure that on new animals, not on the old ones.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Now other answers: bad, okay, good, very good. Or pain from zero to ten. Or one to five stars. There's an order here. Multinomial regression would throw it away. And the mean of the stars pretends that all the steps are equally large.",
+   "pause": 0.55,
+   "chapter": "With an order"
+  },
+  {
+   "id": "s3l2",
+   "text": "The idea for this is beautiful. Behind the answers, imagine a hidden, continuous scale: how bitter a wine tastes to someone. You never see it. What you see is only which box it falls into. Between the boxes are thresholds.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And whatever makes the wine more bitter simply pushes the hill to the right. The thresholds stay where they are. But now more of the hill lies in the upper boxes. One push, five probabilities. That's all there is to it.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "A real data set: seventy-two wine tastings. Nine judges, a bitterness from one to five. Half of the wines were pressed cold, half warm.",
+   "pause": 0.55,
+   "chapter": "Five from one"
+  },
+  {
+   "id": "s4l2",
+   "text": "The model finds: warm pushes by two point five on the log-odds scale. So the odds of a higher rating are twelve times as large. And now the special thing: these twelve hold at every threshold. More than one against one. More than two against two or less. More than three. Always times twelve. That's why it's called the proportional odds model.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "One number instead of four: that saves a lot of data. But it's an assumption. You can check it: draw a separate logistic regression at each threshold, and see if the slopes are about the same. If they aren't, let the variable have its own slopes. That's allowed for single variables.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So when do you take which? No order: multinomial. An order: ordinal. Only two answers: plain logistic.",
+   "pause": 0.55,
+   "chapter": "Which one?"
+  },
+  {
+   "id": "s5l2",
+   "text": "And please don't cut five answers into two boxes, just because logistic regression is more familiar. Good or not good: you're throwing away a lot of information. Studies with an ordinal model often need clearly fewer people.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And the mean of the stars? With many people and the same shape everywhere, the ordinary regression often gives a similar conclusion. But it can predict five point three stars, and it doesn't see if half are thrilled and half horrified. Report it as probabilities: with warm pressing, twenty-eight percent give four or five points. With cold, three percent. Everyone understands that. Next, we'll count things that have no upper limit.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Blood group A, B, AB or zero. Which model?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The scores are zero, zero and zero. How large are the probabilities?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Pain: none, mild, severe. The odds ratio is two. For which threshold?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: multinomial. There's no order.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: a third each.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: for both.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "No order: one score for each. An order: one push along a hidden scale.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

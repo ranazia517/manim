@@ -572,7 +572,7 @@ lesson({
       "In Python, the four dice are three [z]lines. Make a random generator, with a [a]seed. Roll a table with a hundred thousand rows and four [b]columns. Then ask: is there any six in the row? And take the [c]mean.",
       "In R, it fits in one [d]line. Read it from the inside. Take four numbers from one to six. Is any of them a [e]six? Repeat it many times. And the mean of true and false is the [f]share.",
       "With this, you can check every single answer of this [g]module. And later, when a formula makes promises, you can always ask the computer: is that [h]true? Now we know the rules of chance. In the next module, we meet the shapes that chance likes [i]best."],
-      draw: (s) => { s.fill("In Python", 4.4, 4);
+      draw: (s) => { s.fill("In Python", 3.3, 4);
         s.t(200, 150, "Python", 62, { a: "l", c: "b" }).in(0.2); s.code(200, 245, [["rng = np.random.{b:default_rng}(1)", "a-1.6"], ["rolls = rng.{e:integers}(1, 7, (100_000, 4))", "b-2.4"], ["(rolls == 6).{o:any}(axis=1).{o:mean}()", "c-1.8"]], 50, { w: 1500 }); s.t(200, 560, "R", 62, { a: "l", c: "e" }).in("2+0.1"); s.code(200, 655, [["mean(replicate(1e5, any(sample(6, 4, TRUE) == 6)))", "d-0.6"]], 50, { w: 1640 }); s.t(960, 820, "≈ 0.518", 120, { c: "o" }).in("f-1"); s.t(960, 970, "ask the computer: is that true?", 76, { i: true }).in("h-1.8");
       } },
   ],

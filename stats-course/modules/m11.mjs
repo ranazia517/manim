@@ -672,7 +672,7 @@ lesson({
       "One more trick for money: cut off extreme [z]values. One customer who buys for fifty thousand euros can make a whole test [a]blind. So decide in advance: everything above a certain limit counts as the [b]limit.",
       "And now you have the whole toolbox for [c]experiments. The coin makes it true. Blocks, baselines and pairs make it [d]sharp. ANOVA reads many groups at once, and factorial designs ask several questions at [e]once. And a plan protects you from [f]yourself.",
       "Until now we have mostly compared groups. In the next module, we go one step [g]further. Not: is A higher than B? But: how does one thing grow with [h]another? Welcome to regression."],
-      draw: (s) => {
+      draw: (s) => { s.fill("One giant customer", 10.3, 4, 0, { y: 400 });
         s.box(960, 235, 1300, 130, "r", { fill: "w", r: 28, sw: 7 }).in("z-1"); s.t(960, 235, "€50,000 → counts as the limit, €1,000", 70).in("b-2.4"); [["the coin", "makes it true", "g", "c+0.4"], ["blocks, baselines, pairs", "make it sharp", "e", "d-2.4"], ["ANOVA, factorial designs", "ask more at once", "b", "e-3.6"], ["a plan", "protects you from yourself", "o", "f-1.6"]].forEach(([a, b, c, m], i) => { const y = 400 + i * 115; s.t(880, y, a, 72, { a: "r", c }).in(m); s.arr(920, y, 1010, y, "q", 9).in(m); s.t(1050, y, b, 68, { a: "l" }).in(m); }); s.ln([[640, 1010], [1280, 880]], "g", 11).in("h-1.4"); [[700, 975], [790, 1000], [860, 950], [960, 960], [1040, 905], [1130, 930], [1220, 880]].forEach((p, i) => s.dot(p[0], p[1], 14, "b", { sw: 0 }).in(`g+${(0.4 + i * 0.12).toFixed(2)}`)); s.t(1340, 950, "next: regression", 64, { i: true, c: "g", a: "l" }).in("h");
       } },
   ],
