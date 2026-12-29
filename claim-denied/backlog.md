@@ -108,6 +108,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 101 The penguin jumpers, Phillip Island, 2014. Verdict "Close knit". `5xYZ1lWIfwM`, 30 Dec 20:00
 - 102 The shortest flight in the world, since 1967. Verdict "Time flies". `pITdf055Dvk`, 30 Dec 21:00
 - 103 The police goose chase, Dunedin, 2018. Verdict "Goose loose". `zottT9x71Vs`, 30 Dec 22:00
+- 104 Hide and seek for 32,000 people, Eindhoven, 2015. Verdict "No hiding". `xyks7hpe3m0`, 31 Dec 00:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
