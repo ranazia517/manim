@@ -88,6 +88,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 079 The farmer who moved the border of France, 2021. Verdict "Borderline". `079-border/079-border.mp4`
 - 080 The train that left 20 seconds early, 2017. Verdict "Too soon". `080-train/080-train.mp4`
 - 081 The ducks that stopped an Olympic race, 1928. Verdict "Just ducky". `081-race/081-race.mp4`
+- 082 The TV show that was a fire for eight hours, 2013. Verdict "On fire". `082-fire/082-fire.mp4`
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
