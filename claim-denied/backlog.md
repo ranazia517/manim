@@ -87,6 +87,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 080 The train that left 20 seconds early, 2017. Verdict "Too soon". `48fwslZ-qKE`, 29 Dec 22:00
 - 081 The ducks that stopped an Olympic race, 1928. Verdict "Just ducky". `de1MLuFaNc8`, 30 Dec 00:00
 - 082 The TV show that was a fire for eight hours, 2013. Verdict "On fire". `cmJ93ZamO54`, 30 Dec 02:00
+- 083 The sheep that hid from haircuts for six years, 2004. Verdict "Shear luck". `0-JEoGISKZw`, 30 Dec 04:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
