@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>1.3 Populations and samples</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","soup",1],"b":["s0l1","out",1],"c":["s0l1","spoon",1],"d":["s0l2","enough",1],"e":["s0l2","statistics",1]},"1":{"a":["s1l1","population",1],"b":["s1l1","people",1],"c":["s1l1","sample",1],"d":["s1l2","work",1],"e":["s1l2","percent",1],"f":["s1l2","parameter",1],"g":["s1l3","percent",1],"h":["s1l3","statistic",1],"i":["s1l3","s",2]},"2":{"a":["s2l1","no",1],"b":["s2l1","percent",1],"c":["s2l1","percent",2],"d":["s2l2","samples",1],"e":["s2l2","forty",1],"f":["s2l2","error",1]},"3":{"a":["s3l1","perhaps",1],"b":["s3l1","pot",1],"c":["s3l2","thousand",1],"d":["s3l2","million",1],"e":["s3l2","truth",1],"f":["s3l2","difference",1],"g":["s3l3","sample",1],"h":["s3l3","one",3]},"4":{"a":["s4l1","stirred",1],"b":["s4l1","nothing",1],"c":["s4l2","centre",1],"d":["s4l2","far",1],"e":["s4l2","forty-two",1],"f":["s4l3","chosen",1],"g":["s4l3","sample",1]},"5":{"a":["s5l1","from",1],"b":["s5l1","in",1],"c":["s5l1","chosen",1],"d":["s5l2","frame",1],"e":["s5l2","live",1]},"6":{},"7":{}};</script>
+<script src="../../shared/paper.js"></script>
+<script src="../../shared/stats.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="271.89" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="270.69" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "1.3", title: "Populations and samples", label: "Statistics for data analysis, from zero to expert", thumb: {"scene":0,"at":"c+0.4","words":"One spoon is enough","c":"e","view":[240,110,1500]}, scenes: [
+{ draw: (s) => {
+        const u = s.rng(5), C = ["r", "g", "e"]; s.pot(960, 330, 860, 560).in(0.1); s.ln([[545, 400], [1375, 400]], "o", 8).in(0.3);
+        const pts = Array.from({ length: 150 }, () => [570 + u() * 780, 440 + u() * 410]); C.forEach((c, k) => s.cloud(pts.filter((_, i) => i % 3 === k), c, 13, 0.85).in(0.3 + k * 0.3).fn((v, t) => { v.x += 7 * Math.sin(t * 0.9 + k * 2); v.y += 5 * Math.cos(t * 0.7 + k); }));
+        const sp = s.spoon(960, 560, 1.15).in("c-0.6").mv("c+0.3", 1180, 215, 1.1); const bits = C.map((c, k) => s.dot(960 + (k - 1) * 34, 552, 12, c).in("c-0.4").mv("c+0.3", 1180 + (k - 1) * 34, 207, 1.1));
+        s.t(560, 200, "enough salt?", 84, { c: "o", i: true }).in("b-1.2"); s.t(960, 985, "one spoon, hundreds in the pot", 66, { c: "q" }).in("d-1.6");
+      } },
+{ draw: (s) => {
+        const pts = s.rows(600, 520, 40, 25, 26, 32), u = s.rng(9), cy = new Set(s.pick(u, 1000, 400)), yes = [...cy], no = pts.map((_, i) => i).filter((i) => !cy.has(i)), S = [...yes.slice(0, 18), ...no.sort((a, b) => ((a * 7919) % 997) - ((b * 7919) % 997)).slice(0, 32)], In = new Map(S.map((i, k) => [i, k])), slot = s.rows(1540, 520, 10, 5, 62, 86);
+        s.people(pts, 26, "q").in("a-0.2", 1.4).color("d", (i) => (cy.has(i) ? "e" : "q"), 1);
+        s.people(S.map((i) => pts[i]), 26, "o").in("c-0.2", 0.3).move("c+0.4", (k) => slot[k], 1.2, 0.5).out("c+2", 0.3); s.people(slot, 62, "o").in("c+1.9", 0.1).color("3+0.2", (k) => (k < 18 ? "e" : "o"), 0.8);
+        s.box(1540, 520, 660, 470, "o", { o: 0.05 }).in("c+0.4", "fade"); s.t(600, 985, "{b:population}: 1,000 people", 60).in("b-0.4").out("e-0.4"); s.t(1540, 215, "{o:sample}: 50 people", 60).in("c+0.6");
+        s.t(600, 985, "{b:parameter}: 40%, unknown", 66).in("f-0.4"); s.t(600, 985, "true share: 40%", 66, { c: "e" }).in("e-0.3").out("f-0.6"); s.t(1540, 830, "18 of 50 = 36%", 76, { c: "e" }).in("g-0.8"); s.t(1540, 985, "{o:statistic}: 36%, known", 66).in("h-0.4");
+      } },
+{ draw: (s) => {
+        const u = s.rng(9); [[36, "0.1"], [44, "b-0.8"], [38, "c-0.8"]].forEach(([v, m], k) => { const x = 420 + k * 540, at = m === "0.1" ? 0.1 : m, n = v / 2, ord = s.pick(s.rng(k + 3), 50, 50), set = new Set(ord.slice(0, n)); s.off("2-0.1", s.box(x, 470, 480, 470, "l", { fill: "w", r: 24, sw: 4 }).in(at, "fade"), s.people(s.rows(x, 450, 10, 5, 42, 78), 60, (i) => (set.has(i) ? "e" : "q")).in(at, 0.7), s.t(x, 790, `${v}%`, 120, { c: "e" }).in(m === "0.1" ? 0.5 : m)); });
+        s.t(960, 950, "the truth: 40%", 66, { c: "b" }).in("a-2").out("2-0.1");
+        const P = s.plane({ x: [14, 66], y: [0, 0.185], box: [240, 170, 1440, 690], step: [10, 0], ticks: true, grid: false, names: ["percent in the sample", ""], nx: -260, size: 48 }).in("2+0.1"), g = s.rng(31), D = Array.from({ length: 2000 }, () => { let k = 0; for (let i = 0; i < 50; i++) k += g() < 0.4; return k * 2; }), n = s.track(30, ["d+0.2", 3.4, 2000]);
+        s.drops(P, D.slice(0, 30), { from: 13, w: 2, r: 13, at: "2+0.2", d: 1.6 }).out("d-0.4", 0.5); s.hist(P, D, n, { from: 13, w: 2, bins: 27, c: "e" }).in("d-0.4"); s.num(1460, 230, () => `${Math.round(n()).toLocaleString("en-US")} samples`, 64, { c: "e" }).in("2+0.3");
+        s.ln([[P.X(40), 150], [P.X(40), 858]], "b", 7).in("e-0.4"); s.t(P.X(40) - 30, 190, "truth: 40", 58, { c: "b", a: "r" }).in("e-0.3"); s.arr(P.X(40), 990, P.X(52), 990, "o", 10).in("f-0.4"); s.t(P.X(53), 990, "sampling error", 54, { c: "o", a: "l" }).in("f-0.4");
+      } },
+{ draw: (s) => {
+        const pot = (x, y, w, h) => { const a = s.pot(x, y, w, h).in(0.2), b = s.ln([[x - w / 2 + 6, y + h * 0.15], [x + w / 2 - 6, y + h * 0.15]], "o", 7).in(0.3); const u = s.rng(w), f = s.cloud(Array.from({ length: Math.round((w * h) / 2300) }, () => [x - w / 2 + 24 + u() * (w - 48), y + h * 0.22 + u() * h * 0.68]), "g", 10, 0.75).in(0.3); s.off("2-0.1", a, b, f); }; pot(500, 520, 300, 230); pot(1320, 330, 720, 480);
+        s.off("2-0.1", s.spoon(500, 420, 0.62, "e").in("b-0.8"), s.spoon(1250, 240, 0.62, "e").in("b-0.8"), s.t(960, 950, "same spoon", 90, { c: "e" }).in("b"));
+        [[500, "town", "100,000", "2+0.6", 300], [1420, "country", "100,000,000", "c+0.8", 720]].forEach(([x, w, n, m, d], k) => { const u = s.rng(k + 2), R0 = d === 300 ? 130 : 270, pts = Array.from({ length: d }, () => { const a = u() * 6.283, r = R0 * Math.sqrt(u()); return [x + r * Math.cos(a) * 1.25, 480 + r * Math.sin(a)]; }); s.off("3-0.1", s.t(x, 160, `${w}: ${n}`, 66).in(m), s.cloud(pts, "b", 6, 0.55).in(m), s.t(x, 835, "ask {e:1,000}", 66).in("e-4.5"), s.t(x, 935, "within about {e:3 points}", 70).in("e-1")); });
+        const V = [["100", 9.8, "±10"], ["1,000", 3.1, "±3"], ["10,000", 0.98, "±1"]]; s.ln([[960, 200], [960, 820]], "b", 6, { dash: "12 12" }).in("3+0.2"); s.t(960, 150, "truth", 56, { c: "b" }).in("3+0.2");
+        V.forEach(([n, e, w], k) => { const y = 310 + k * 210, W = e * 45, at = ["g+0.4", "g+3", "h-1.2"][k]; s.t(150, y, `${n} people`, 62, { a: "l" }).in(at); s.box(960, y, 2 * W, 90, "e", { r: 12, o: 0.5 }).in(at, "fade"); s.t(1500, y, `${w} points`, 72, { c: "e", a: "l" }).in(at); });
+        s.t(960, 930, "what counts: how many people you ask", 66, { c: "o" }).in("3+0.6").out("h+0.2"); s.t(960, 930, "ten times more people: about three times closer", 60, { i: true, c: "q" }).in("h+0.4");
+      } },
+{ draw: (s) => {
+        const u = s.rng(14); s.off("2-0.1", s.pot(960, 330, 860, 540).in(0.1), s.ln([[545, 400], [1375, 400]], "o", 8).in(0.2), s.t(960, 200, "salt at the bottom", 70, { c: "k", i: true }).in("a+0.4"), s.cloud(Array.from({ length: 220 }, () => [580 + u() * 760, 760 + u() * 90]), "k", 7, 0.9).in(0.3), s.spoon(1000, 440, 1, "r").in("b-1.4"), s.t(960, 970, "a spoon from the top: no salt", 66, { c: "r" }).in("b-0.4"));
+        const pts = s.rows(620, 540, 34, 20, 29, 39), ctr = [620, 540], dist = (i) => Math.hypot((pts[i][0] - ctr[0]) / 1.25, pts[i][1] - ctr[1]), g = s.rng(6), cy = pts.map((_, i) => g() < (dist(i) < 185 ? 0.76 : 0.27)), near = pts.map((_, i) => i).filter((i) => dist(i) < 130), take = (pool, k, seed) => { const o = s.pick(s.rng(seed), pool.length, pool.length).map((j) => pool[j]); return [...o.filter((i) => cy[i]).slice(0, k), ...o.filter((i) => !cy[i]).slice(0, 50 - k)]; };
+        const A = new Set(take(near, 38, 2)), B = new Set(take(pts.map((_, i) => i), 21, 8));
+        s.people(pts, 34, (i) => (cy[i] ? "e" : "q")).in("2+0.1", 0.8); s.ln(ring(...ctr, 178, 142), "o", 8).in("c+0.4").out("e-2.6");
+        const mark = (S, a, b) => { const n = s.cloud([...S].map((i) => pts[i]), "o", 19, 0.32).in(a); if (b) n.out(b); }; mark(A, "c+1.4", "e-2.6"); mark(B, "e-1.8");
+        s.t(1500, 330, "asked in the centre", 60, { c: "o" }).in("c+0.8"); s.t(1500, 450, "76%", 130, { c: "r" }).in("d-1.4"); s.t(1500, 640, "chosen by lot", 60, { c: "o" }).in("e-1.6"); s.t(1500, 760, "42%", 130, { c: "e" }).in("e-0.2"); s.t(1500, 930, "a random sample", 72, { c: "o", i: true }).in("g-0.6"); s.t(1500, 180, "truth: 40%", 60, { c: "b" }).in("2+0.6");
+      } },
+{ draw: (s) => {
+        s.ln(ring(820, 540, 620, 380), "b", 8, { fill: "b", o: 0.08 }).in(0.1, "fade"); s.t(820, 225, "the population you mean", 60, { c: "b" }).in(0.3); s.ln(ring(960, 610, 400, 260), "o", 8, { fill: "o", o: 0.12 }).in("a-0.8", "fade"); s.t(960, 420, "the list you draw from", 56, { c: "o" }).in("a-0.4");
+        const u = s.rng(3), pts = []; while (pts.length < 170) { const x = 230 + u() * 1180, y = 280 + u() * 620, a = Math.hypot((x - 820) / 620, (y - 540) / 380), b = Math.hypot((x - 960) / 400, (y - 610) / 260); if (a < 0.9 && Math.abs(b - 1) > 0.09 && !(y < 290) && !(Math.abs(y - 420) < 60 && Math.abs(x - 960) < 330) && pts.every(([p, q]) => Math.hypot(p - x, q - y) > 38)) pts.push([x, y]); } const inn = pts.map(([x, y]) => Math.hypot((x - 960) / 400, (y - 610) / 260) < 1);
+        s.people(pts, 44, (i) => (inn[i] ? "o" : "b")).in(0.2, 1.2).color("e-1.4", (i) => (inn[i] ? "o" : "r"), 0.5);
+        s.t(1690, 420, "sampling\nframe", 74, { c: "o" }).in("d-0.4"); s.t(1690, 700, "never\nasked", 74, { c: "r" }).in("e-1.2");
+      } },
+{ draw: (s) => { const Q = [["A factory tests 50 lamps out of 10,000. Population? Sample?","Population: 10,000 lamps. Sample: the 50 tested"],["Mean height of all pupils of a school. Parameter or statistic?","A parameter: nobody was left out"],["A town and a country 100 times larger each ask 1,000 by lot. Which is more exact?","About the same: the sample size counts"]], C = ["e", "b", "r"]; s.t(960, 130, "Your turn", 72, { c: "r" }).in(0.1);
+    Q.forEach(([q, a], i) => { const y = 310 + i * 245, m = String(i + 2); s.box(960, y, 1640, 215, "l", { fill: "w", r: 22, sw: 4 }).in(m, "fade"); s.dot(200, y, 46, C[i], { t: String(i + 1), size: 58, tc: "d" }).in(m); s.t(285, y, q, 50, { a: "l", w: 860 }).in(m, "fade"); s.ln([[1190, y - 78], [1190, y + 78]], "l", 4).in(m, "fade"); s.t(1480, y, "?", 110, { c: "l" }).in(m, "fade").out(String(i + 6) + "-0.2"); s.t(1480, y, a, 48, { c: C[i], w: 520 }).in(String(i + 6), "fade"); });
+    const a = s.R("5.end"), b = s.R("6") - 0.2, n = s.box(960, 960, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("5.end-0.2", "fade").out("6-0.2"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); } },
+{ draw: (s) => { s.t(960, 470, "A small {o:sample} can speak\nfor a large {b:population}, if you stir first", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Where data comes from", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>
