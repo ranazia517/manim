@@ -99,6 +99,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 092 The beer pipe under Bruges, 2016. Verdict "Pipe dream". `v1XVpDdEyRQ`, 30 Dec 08:00
 - 093 The statue of the wrong man, 1977. Verdict "No match". `8t2cYgJwYM4`, 30 Dec 09:00
 - 094 Fire alarms in the hotel made of ice, 2013. Verdict "Keep cool". `d5p4T-rMSqs`, 30 Dec 10:00
+- 095 The doorbell for fish, since 2021. Verdict "Rings a bell". `Oh8zwea7XyU`, 30 Dec 12:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
