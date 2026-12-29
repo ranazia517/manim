@@ -84,6 +84,18 @@ window.STATS = (s, { svg, put, node, G, col, R, go, mix, clamp, COL }) => {
   s.car = (x, y, z = 1, c = "r") => art(x, y, z, [["M-120 20C-120 -10 -96 -14 -70 -18L-40 -58H40L76 -18C104 -14 120 -6 120 20V40H-120Z", c], ["M-52 -18L-30 -46H-6V-18ZM8 -18V-46H34L56 -18Z", "#bfe0ff"], ["M-94 40a26 26 0 1 0 52 0a26 26 0 1 0 -52 0ZM42 40a26 26 0 1 0 52 0a26 26 0 1 0 -52 0Z", "d", "q", 6]]);
   // A tree of chances. X: the x of each level; root { y, kids: [{ y, t, p, c, in, w, kids }] }; p is the chance written on the branch.
   s.tree = (X, root, o = {}) => { const walk = (n, d, w0) => (n.kids || []).forEach((k) => { const x = X[d + 1], w = k.w || o.w || 270, x0 = X[d] + w0, x1 = x - w / 2 - 8; s.ln([[x0, n.y], [x1, k.y]], k.c || "q", k.sw || 7).in(k.in); if (k.p) s.t(s.mix(x0, x1, 0.5), s.mix(n.y, k.y, 0.5) + (k.y > n.y ? 46 : -46), k.p, o.ps || 52, { c: k.c || "q" }).in(k.in); s.box(x, k.y, w, o.h || 96, k.c || "b", { t: k.t, size: o.size || 54, fill: "w" }).in(k.in); walk(k, d + 1, w / 2 + 8); }); if (root.t) s.box(X[0], root.y, root.w || 270, o.h || 96, root.c || "k", { t: root.t, size: o.size || 54, fill: "w" }).in(root.in ?? 0.2); else s.dot(X[0], root.y, 16, "k").in(root.in ?? 0.2); walk(root, 0, root.t ? (root.w || 270) / 2 + 8 : 18); };
+  // Distributions: s.choose(n, k), s.binom(n, k, p), s.pois(l, k), s.Phi(z), s.lgam(x) (log of the gamma function), s.gam(x, shape, rate), s.beta(x, a, b), s.weib(x, shape, scale), s.logn(x, mu, sd).
+  s.lgam = (x) => { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5]; let y = x, t = x + 5.5, r = 1.000000000190015; t -= (x + 0.5) * Math.log(t); c.forEach((v) => { r += v / ++y; }); return -t + Math.log((2.5066282746310005 * r) / x); };
+  s.choose = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return r; };
+  s.binom = (n, k, p) => (k < 0 || k > n ? 0 : s.choose(n, k) * p ** k * (1 - p) ** (n - k));
+  s.pois = (l, k) => Math.exp(-l + k * Math.log(l) - s.lgam(k + 1));
+  s.Phi = (z) => { if (z < -8) return 0; if (z > 8) return 1; let t = z, q = z; for (let i = 1; Math.abs(q) > 1e-12 && i < 300; i++) { q *= (z * z) / (2 * i + 1); t += q; } return 0.5 + t * Math.exp((-z * z) / 2) / Math.sqrt(2 * Math.PI); };
+  s.gam = (x, a, r = 1) => (x <= 0 ? 0 : Math.exp(a * Math.log(r) + (a - 1) * Math.log(x) - r * x - s.lgam(a)));
+  s.beta = (x, a, b) => (x <= 0 || x >= 1 ? 0 : Math.exp(s.lgam(a + b) - s.lgam(a) - s.lgam(b) + (a - 1) * Math.log(x) + (b - 1) * Math.log(1 - x)));
+  s.weib = (x, k, l = 1) => (x <= 0 ? 0 : (k / l) * (x / l) ** (k - 1) * Math.exp(-((x / l) ** k)));
+  s.logn = (x, m, d) => (x <= 0 ? 0 : s.bell(Math.log(x), m, d) / x);
+  // Bars of a distribution that can move: f(k) reads tracks, k from a to b, on the plane P. o: w (width in pixels), c (colour or k => colour), op
+  s.pmf = (P, f, a, b, o = {}) => { const n = node(G(), 0, 0, "fade"), w = o.w || 60, y0 = P.Y(0), B = []; for (let k = a; k <= b; k++) B.push([k, svg("rect", { x: (P.X(k) - w / 2).toFixed(1), width: w, rx: 5, "fill-opacity": o.op ?? 0.9 }, n.e)]); n.draws.push(() => B.forEach(([k, e]) => { const h = Math.max(0, y0 - P.Y(f(k))); put(e, "y", (y0 - h).toFixed(1)); put(e, "height", h.toFixed(1)); put(e, "fill", col(typeof o.c === "function" ? o.c(k) : o.c || "b")); })); return n; };
   // Shuffle test: K of N got better, n of N are in the first group; reps differences "first minus second".
   s.shuffles = (seed, N, K, n, reps) => { const u = s.rng(seed); return Array.from({ length: reps }, () => { let left = K, x = 0; for (let i = 0; i < n; i++) if (u() < left / (N - i)) { left--; x++; } return x - (K - x); }); };
 };
