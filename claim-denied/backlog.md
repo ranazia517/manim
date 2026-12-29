@@ -86,6 +86,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 077 The bridge that did not meet in the middle, 2003. Verdict "Mind the gap". `077-bridge/077-bridge.mp4`
 - 078 The railway that patented a flying saucer, 1970. Verdict "Delayed". `078-saucer/078-saucer.mp4`
 - 079 The farmer who moved the border of France, 2021. Verdict "Borderline". `079-border/079-border.mp4`
+- 080 The train that left 20 seconds early, 2017. Verdict "Too soon". `080-train/080-train.mp4`
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
