@@ -1,0 +1,20 @@
+import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "kit"))
+from sound import *
+e = Episode(__file__, dict(l1=.1, a1=.6, l2=.5, b1=.8, a2=.8, l3=.5, b2=.8, a3=.8, l4=.5, b3=.8, a4=.8, l5=.5, b4=.8, a5=1.8, b5=1.6, a6=.7), tail=5.2)
+at, end = e.at, e.end; W = {c["id"]: c["words"] for c in e.cues}
+e.EV = dict(late=W["l1"][4] - .1, year=W["l2"][-2] - .1, house=W["l3"][-4] - .1, back=W["l4"][-3] - .1, none=W["l5"][0] - .05, stamp=W["a5"][-1] - .05, ring=end["a5"] + .5, last=end["a6"] + .1); B = e.EV
+def boo(f=520, d=.7): s = T(d); u = s / d; ph = 2 * np.pi * np.cumsum(f * (1 + .3 * np.sin(np.pi * u) + .02 * np.sin(2 * np.pi * 6 * s))) / SR; return np.sin(ph) * .2 * np.sin(np.pi * u)
+e.put(.02, thump(80, .3), .7); e.put(.05, rustle(), .5)
+for k in range(12): e.put(B["late"] + k * .07, tick(), .35)
+e.put(B["late"] + .9, ding(1319), .35); e.put(B["year"], pluck(330, .4), .3)
+for i in ("b1", "b2", "b3", "b4"): e.put(at[i] - .45, boo(480 + 40 * int(i[1])), .5)
+e.put(end["b1"] + .1, rustle(), .5); e.put(B["house"], creak(.4), .5); e.put(end["b2"] + .05, tuba(82, .5), .25)
+for k in range(5): e.put(B["back"] + k * .11, click(), .4)
+e.put(B["back"] + .6, thump(90, .25), .7); e.put(end["b3"] + .05, rustle(), .5)
+e.put(at["a4"] - .1, ding(1568), .2); e.put(B["none"], pop(260), .6)
+for k in range(3): e.put(end["b4"] - .2 + k * .12, thump(110, .15), .5)
+e.put(at["a5"] - .14, rustle(), .3); e.put(B["stamp"], thump(95, .35), .9); e.put(B["stamp"] + .25, ding(1047), .35)
+e.put(end["b5"] - .2, whoosh(.3), .4)
+for k in range(16): e.put(B["last"] + .5 + k * .1, tick(), .3)
+e.put(B["last"] + 2.2, creak(.4), .3); e.put(B["last"] + 3.1, boo(600, .6), .5); e.put(B["last"] + 3.7, pop(420), .5); e.put(B["last"] + 3.85, ding(1568), .3)
+e.finish([98, 392, 493.9, 587.3, 82.4, 392, 493.9, 659.3, 130.8, 392, 523.3, 659.3, 146.8, 440, 587.3, 740, 98, 493.9, 587.3, 784, 146.8, 440, 523.3, 740], 200, [(at[i] - .5, end[i] + .35) for i in ("b1", "b2", "b3", "b4")] + [(B["stamp"] - .2, B["stamp"] + .8), (at["a6"] - .3, B["last"] + .4)], sound=harpsi, hat=.08)
