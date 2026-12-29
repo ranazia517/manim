@@ -1,0 +1,179 @@
+{
+ "title": "13.10 Errors that are linked",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Autocorrelation and Clustered Standard Errors Explained | Statistics 13.10",
+  "about": "Today looks like yesterday, and children in one class resemble each other. Then a thousand rows are not a thousand pieces of information. We see how linked errors create false discoveries, measure them with Durbin-Watson and the design effect, and repair them with clustered errors, Newey-West and GLS.",
+  "learn": [
+   "Yesterday is still here",
+   "Two walks, one coincidence",
+   "Classes and houses",
+   "Clustered errors",
+   "Time: Newey-West and GLS",
+   "How to recognise it"
+  ],
+  "references": [
+   "Newey and West, A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix, 1987: https://doi.org/10.2307/1913610",
+   "Cameron and Miller, A Practitioner's Guide to Cluster-Robust Inference, 2015: https://doi.org/10.3368/jhr.50.2.317",
+   "Granger and Newbold, Spurious regressions in econometrics, 1974: https://doi.org/10.1016/0304-4076(74)90034-7"
+  ],
+  "tags": [
+   "autocorrelation",
+   "clustered standard errors",
+   "durbin watson",
+   "newey west",
+   "gls",
+   "design effect",
+   "spurious regression"
+  ],
+  "next": "13.11 The variable you left out"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "You ask one person the same question a hundred times. Do you then have a hundred opinions? No. One opinion, a hundred times. That sounds silly. But it happens in data every day.",
+   "pause": 0.55,
+   "chapter": "Yesterday"
+  },
+  {
+   "id": "s0l2",
+   "text": "Temperature: if today is warmer than normal, then tomorrow will probably be too. So the misses of a model aren't mixed up at random. They come in waves: ten times in a row above the line, then ten times below.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "That's called autocorrelation: the residuals are related to their own past. For the line, it's not too bad. But for the standard error, it's poison. Because it counts rows. And a hundred related rows don't bring as much news as a hundred strange ones.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "How bad can that get? We let two lines wander through time. Each one stays close to its own yesterday. But they have nothing to do with each other. Nothing at all!",
+   "pause": 0.55,
+   "chapter": "Two walks"
+  },
+  {
+   "id": "s1l2",
+   "text": "And then we ask the regression: is there a connection? A hundred days, one test. Promised: five percent false alarms. In our simulation: thirty-four percent. Every third time, the computer finds something that doesn't exist.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Why? Because two slow waves almost always go up or down together for a while. That's how all those funny pictures come about: cheese consumption, and the number of doctoral degrees. With real trends it gets even worse. Granger and Newbold already warned about that in nineteen seventy-four: spurious regression.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "It's the same without time. Forty school classes, twenty-five children each. Half of the classes get a new book. That's one thousand children! Or not?",
+   "pause": 0.55,
+   "chapter": "Classes"
+  },
+  {
+   "id": "s2l2",
+   "text": "Children of one class share the teacher, the room, the noisy neighbour. So they resemble each other. How much, is measured by the intraclass correlation. Here: zero point two. That sounds like little.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "But look at the design effect: one plus group size minus one, times zero point two. Five point eight! So your thousand children are worth only as much as one hundred seventy-two independent ones. If you ignore that, you get false alarms not in five, but in forty-two percent of the cases.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "The remedy is related to the sandwich. Instead of putting every single dot into the filling, you first add up all the misses of a class. If they're related, they push in the same direction, and the sum gets large. If they're strangers, they cancel each other out.",
+   "pause": 0.55,
+   "chapter": "Clustered"
+  },
+  {
+   "id": "s3l2",
+   "text": "These are clustered standard errors. In our simulation, the forty-two percent of false alarms become five. Repaired!",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "But now what counts is the number of classes, and no longer the number of children. With forty or fifty groups it works well. With six, it doesn't. Then you need special corrections, or you simply calculate with the six averages. And where do you cluster? On the level where the treatment was given out. Whole classes got the book, so: by class.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "And with time? First a measure: the Durbin-Watson number. It compares each residual with the one before. Two means: no connection. Far below two: they stick together. In our simulation: zero point five.",
+   "pause": 0.55,
+   "chapter": "Time"
+  },
+  {
+   "id": "s4l2",
+   "text": "Repair number one: Newey-West. Again a sandwich, which also takes the neighbours in time into the filling. The false alarms fall from thirty-four to eighteen percent. Better, but not good, because a hundred days are few for such slow waves.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Repair number two: generalised least squares, GLS. You model the memory itself. If eighty percent of yesterday remains, then subtract eighty percent of yesterday from every value. What's left, is only the news of the day. And that's independent again! False alarms: five and a half percent. If you know the memory, use it.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "How do you recognise it? Not from the numbers. But with one question: how were the data made?",
+   "pause": 0.55,
+   "chapter": "Recognise it"
+  },
+  {
+   "id": "s5l2",
+   "text": "Are there several rows per person, class, house, or country? Is there a time order? Are places close to each other, so that neighbours resemble one another? If one of these is true, then your rows are linked.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Then you have three ways: robust errors for groups or time. A model for the connection itself, as with GLS, or mixed models, which come later. Or make it simple: one average per group. That's almost always allowed, and everyone understands it. The most dangerous sentence in statistics is: I have a lot of rows.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Twenty children per class, intraclass correlation zero point one. The design effect?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Durbin-Watson is one point nine. Do you worry?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Ten villages, half of them get a well, a thousand people are asked. On which level do you cluster?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: two point nine.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: no. Two means no connection.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: by village. And ten are really few.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Linked rows are fewer than they look. Count independent groups, not rows.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

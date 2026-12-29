@@ -1,0 +1,178 @@
+{
+ "title": "13.3 Categories in a regression",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Dummy Variables: Categories in a Regression | Statistics 13.3",
+  "about": "Centre, river, outskirts: a regression can't multiply by a word. We turn categories into columns of zeros and ones, see why one group must stay at home, read the coefficients as distances between parallel lines, and test the whole category at once.",
+  "learn": [
+   "Words are not numbers",
+   "Zeros and ones",
+   "Parallel lines",
+   "The reference group",
+   "One too many",
+   "Test them together"
+  ],
+  "references": [
+   "Cetinkaya-Rundel and Hardin, Introduction to Modern Statistics (free): https://openintro-ims.netlify.app/",
+   "patsy, Coding categorical data: https://patsy.readthedocs.io/en/latest/categorical-coding.html",
+   "statsmodels, Fitting models using R-style formulas: https://www.statsmodels.org/stable/example_formulas.html"
+  ],
+  "tags": [
+   "dummy variables",
+   "categorical variables",
+   "reference group",
+   "dummy variable trap",
+   "one-hot encoding",
+   "regression"
+  ],
+  "next": "13.4 Interactions"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "The rent also depends on the district: outskirts, river, or centre. But how do you multiply a word by a slope?",
+   "pause": 0.55,
+   "chapter": "Words"
+  },
+  {
+   "id": "s0l2",
+   "text": "The first idea is usually this: outskirts is one, river is two, centre is three. Looks clever, and it's wrong! Because now you're claiming two things. That there's an order. And that the step from outskirts to river is exactly as large as the one from river to centre.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "With three districts, maybe you're lucky. But with countries? Germany one, Japan two, Brazil three. Is Brazil then three times Germany? A code number is a name, not an amount. The computer doesn't notice. It calculates without complaint, and gives you nonsense with three decimal places.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The right way: ask yes or no questions. One column asks: is it at the river? One is yes, zero is no. Another column asks: is it in the centre?",
+   "pause": 0.55,
+   "chapter": "Zeros and ones"
+  },
+  {
+   "id": "s1l2",
+   "text": "Look at the table. The flat at the river: one, zero. The flat in the centre: zero, one. And the flat on the outskirts? Zero, zero. Neither the one nor the other.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "You see: for three districts, two columns are enough. The third is clear without being said. Such columns are called dummy variables, or indicators. They're nothing but switches: on or off.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now we put these switches into the regression, together with the size. The result: four hundred, plus nine per square metre, plus one hundred twenty for the river, plus two hundred fifty for the centre.",
+   "pause": 0.55,
+   "chapter": "Parallel lines"
+  },
+  {
+   "id": "s2l2",
+   "text": "For the outskirts, both switches are off. What's left is four hundred plus nine times size. That's a normal line. At the river, the first switch goes on: the whole line jumps up by one hundred twenty. In the centre, by two hundred fifty.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Three parallel lines! The slope is shared, only the height differs. So the coefficient of a switch is a distance: at the same size, a flat in the centre costs two hundred fifty euros more than one on the outskirts. A step up, and not a slope.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "The group without its own switch is called the reference group. Everything is measured against it. So choose it wisely: a large group, or the normal case, or the old treatment.",
+   "pause": 0.55,
+   "chapter": "Reference group"
+  },
+  {
+   "id": "s3l2",
+   "text": "What happens if we take the centre instead? Then suddenly the numbers are minus two hundred fifty for the outskirts, and minus one hundred thirty for the river. Everything looks different! But the three lines are exactly where they were before. Not a single prediction has changed.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "So don't be frightened if a colleague gets other numbers. Ask first: what's your reference? And be careful with the p-values. River against outskirts: clear. River against centre is a different question. The software only shows comparisons with the reference. The others you have to request yourself.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Why not simply three switches, one for each district? Try it. In every row, exactly one of them is on. So the three columns always add up to one.",
+   "pause": 0.55,
+   "chapter": "One too many"
+  },
+  {
+   "id": "s4l2",
+   "text": "But that column exists already! It's the column of ones for the intercept. So the same information is there twice, and infinitely many solutions are equally good. You can add a hundred to the intercept, and take a hundred away from all three districts. Nothing changes.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "This is called the dummy variable trap. Good software notices it, and throws out one column. In machine learning, it's called one-hot encoding, and there you often keep all columns. That works if the model has no intercept, or if it's pulled towards zero. We'll see that with ridge.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "One last question: does the district matter at all? You have two coefficients and two p-values. Which one counts? Neither! The category is one single question with several numbers.",
+   "pause": 0.55,
+   "chapter": "Together"
+  },
+  {
+   "id": "s5l2",
+   "text": "So you test them together, with an F-test: the model with the district against the one without. It has two degrees of freedom, one for each switch. How that works in detail, comes at the end of this module.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "In Python, you write a big C around the variable, then everything happens by itself. In R, a factor is enough. And watch out for codes that look like numbers: postcodes, months, school grades as one, two, three. If you forget the C there, the computer calculates with your postcode.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Seven weekdays in a model with intercept. How many switches?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The reference is tea. Coffee has the coefficient plus three. What does it say?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. You change the reference group. Do the predictions change?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: six.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: coffee lies three above tea, everything else being equal.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. Only the numbers in the table.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "One switch less than groups. Each number is a distance from the reference group.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

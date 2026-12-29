@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>13.3 Categories in a regression</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"z":["s0l1","district",1],"a":["s0l1","word",1],"b":["s0l2","three",1],"c":["s0l2","wrong",1],"d":["s0l2","centre",2],"e":["s0l3","three",2],"f":["s0l3","amount",1],"g":["s0l3","complaint",1],"h":["s0l3","places",1]},"1":{"z":["s1l1","questions",1],"a":["s1l1","no",2],"b":["s1l1","centre",1],"c":["s1l2","zero",1],"d":["s1l2","one",2],"e":["s1l2","other",1],"f":["s1l3","enough",1],"g":["s1l3","indicators",1],"h":["s1l3","off",1]},"2":{"z":["s2l1","size",1],"a":["s2l1","centre",1],"b":["s2l2","size",1],"c":["s2l2","twenty",1],"d":["s2l2","fifty",1],"e":["s2l3","lines",1],"f":["s2l3","distance",1],"g":["s2l3","outskirts",1],"h":["s2l3","slope",2]},"3":{"z":["s3l1","reference",1],"a":["s3l1","it",1],"b":["s3l1","treatment",1],"c":["s3l2","river",1],"d":["s3l2","before",1],"e":["s3l3","reference",1],"f":["s3l3","question",1],"g":["s3l3","reference",2],"h":["s3l3","yourself",1]},"4":{"z":["s4l1","district",1],"a":["s4l1","on",1],"b":["s4l1","one",3],"c":["s4l2","intercept",1],"d":["s4l2","good",1],"e":["s4l2","changes",1],"f":["s4l3","trap",1],"g":["s4l3","all",1],"h":["s4l3","zero",1]},"5":{"z":["s5l1","question",1],"a":["s5l1","counts",1],"b":["s5l1","numbers",1],"c":["s5l2","without",1],"d":["s5l2","module",1],"e":["s5l3","variable",1],"f":["s5l3","enough",1],"g":["s5l3","three",1],"h":["s5l3","postcode",1]},"6":{},"7":{}};</script>
+<script src="../../shared/paper.js"></script>
+<script src="../../shared/stats.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="387.222" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="386.02" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "13.3", title: "Categories in a regression", label: "Statistics for data analysis, from zero to expert", thumb: {"scene":2,"at":"f","words":"Words to numbers","c":"e","view":[90,90,1740]}, scenes: [
+{ name: "Words", draw: (s) => {
+        const N = [["outskirts", "e", 380], ["river", "b", 960], ["centre", "o", 1540]]; N.forEach(([t, c, x], i) => { s.city(x, 400, [0.45, 0.6, 0.85][i], c).in(`z+${(-0.4 + i * 0.5).toFixed(1)}`.replace("+-", "-")); s.t(x, 480, t, 72, { c }).in(`z+${(-0.4 + i * 0.5).toFixed(1)}`.replace("+-", "-")); s.t(x, 600, String(i + 1), 110).in(`b-${(2.6 - i * 1).toFixed(1)}`); }); s.ln([[180, 600], [1740, 600]], "r", 12).in("c-0.2"); s.arr(470, 700, 870, 700, "r", 9).in("d-2.4"); s.arr(1050, 700, 1450, 700, "r", 9).in("d-0.8"); s.t(960, 760, "the same step?", 62, { c: "r", i: true }).in("d-0.6"); s.t(960, 890, "Germany 1, Japan 2, Brazil 3 …", 76, { c: "q" }).in("e-2.4"); s.t(960, 1010, "a code number is a {g:name}, not an amount", 74).in("f-1.4");
+      } },
+{ name: "Zeros and ones", draw: (s) => {
+        const X = [420, 800, 1180, 1560]; ["district", "rent", "river?", "centre?"].forEach((t, i) => s.t(X[i], 200, t, 68, { c: ["q", "q", "b", "o"][i] }).in([0.3, 0.4, "z+0.4", "b-0.6"][i])); s.ln([[230, 255], [1720, 255]], "q", 4).in(0.4); [["river", "890", 1, 0, "b", "c"], ["centre", "1,120", 0, 1, "o", "d"], ["outskirts", "760", 0, 0, "e", "e"], ["centre", "1,040", 0, 1, "o", "e+1.2"], ["outskirts", "690", 0, 0, "e", "e+1.6"]].forEach((r, k) => { const y = 335 + k * 105, m = k < 3 ? `${r[5]}-1.4` : r[5]; s.t(X[0], y, r[0], 70, { c: r[4] }).in(0.4 + k * 0.15); s.t(X[1], y, r[1], 70).in(0.5 + k * 0.15); [2, 3].forEach((j) => { const on = r[j] === 1; s.box(X[j], y, 120, 84, on ? r[4] : "q", { fill: on ? r[4] : "w", r: 42, sw: 6 }).in(m); s.t(X[j], y, String(r[j]), 64, { c: on ? "d" : "q" }).in(m); }); }); s.t(960, 910, "3 groups, {g:2} switches", 88).in("f-1.4"); s.t(960, 1020, "dummy variables: on or off", 62, { i: true, c: "q" }).in("g-1.2");
+      } },
+{ name: "Parallel lines", draw: (s) => {
+        s.f(960, 190, R`400+9\cdot\text{size}+\p{r}{120}\cdot\text{river}+\p{c}{250}\cdot\text{centre}`, 80).in("a-4.6").hl("r", "a-2.4", "b").hl("c", "a-1", "o"); const X = (v) => 300 + (v - 30) * 18, Y = (r) => 830 - (r - 600) * 0.64, u = s.rng(44); s.ln([[290, 280], [290, 830], [1330, 830]], "k", 5).in("a"); s.t(1320, 885, "size", 56, { c: "q", a: "r" }).in("a"); [[0, "e", "outskirts", "b-1.6"], [120, "b", "river", "c-1.4"], [250, "o", "centre", "d-0.8"]].forEach(([d, c, t, m]) => { const j = s.track(0, [m, 1, d]), f = (x) => 400 + 9 * x + j(); s.live(c, 10, () => s.path([[X(32), Y(f(32))], [X(86), Y(f(86))]]), m); for (let i = 0; i < 14; i++) { const x = 34 + i * 3.7 + u() * 2, e = Math.max(-1.7, Math.min(1.7, u.g())) * 24; s.dot(0, 0, 10, c, { sw: 0, o: 0.85 }).fn((v) => { v.x = X(x); v.y = Y(f(x) + e); }).in(m); } s.t(X(86) + 24, Y(400 + 9 * 86 + d), t, 62, { c, a: "l" }).in(m.replace(/-.*/, "+0.2")); }); s.ln([[X(56), Y(904) - 10], [X(56), Y(1154) + 10]], "g", 11).in("f-0.4"); s.t(1560, 640, "+250", 84, { c: "g" }).in("f-0.2"); s.t(960, 985, "the same slope, a different {g:height}", 80).in("e+0.6");
+      } },
+{ name: "Reference group", draw: (s) => {
+        const k = s.track(0, ["c-3.4", 1.4, 1]), Y = [700, 484, 250], N = [["outskirts", "e"], ["river", "b"], ["centre", "o"]], V = [0, 120, 250]; N.forEach(([t, c], i) => { s.ln([[520, Y[i]], [1080, Y[i] - 70]], c, 12).in(0.3 + i * 0.2); s.t(480, Y[i] - 10, t, 70, { c, a: "r" }).in(0.3 + i * 0.2); s.num(1300, Y[i] - 40, () => { const v = Math.round(V[i] - 250 * k()); return v === 0 ? "{q:reference}" : (v > 0 ? "+" : "−") + Math.abs(v); }, 92, { c }).in("a-0.4"); }); s.t(1300, 815, "different numbers", 62, { c: "q" }).in("c+0.4"); s.t(780, 815, "the same lines", 62, { c: "q" }).in("d-0.8"); s.t(960, 930, "ask first: what is your {g:reference}?", 84).in("e-1.6"); s.t(960, 1030, "the other comparisons you must request yourself", 60, { i: true, c: "q" }).in("g+0.6");
+      } },
+{ name: "One too many", draw: (s) => {
+        const X = [420, 760, 1100, 1500], C = ["e", "b", "o", "g"], H = ["outskirts", "river", "centre", "intercept"]; H.forEach((t, i) => s.t(X[i], 200, t, 64, { c: C[i] }).in(i < 3 ? 0.3 + i * 0.3 : "c-1.4")); s.ln([[250, 255], [1660, 255]], "q", 4).in(0.4); [[0, 1, 0], [0, 0, 1], [1, 0, 0], [0, 0, 1]].forEach((r, k) => { const y = 335 + k * 100; r.forEach((v, j) => s.t(X[j], y, String(v), 78, { c: v ? C[j] : "q" }).in(0.5 + k * 0.2 + j * 0.05)); s.t(1300, y, "=", 78, { c: "q" }).in(`b-${(1.2 - k * 0.2).toFixed(1)}`); s.t(X[3], y, "1", 78, { c: "g" }).in(`b-${(1 - k * 0.2).toFixed(1)}`); [0, 1].forEach((j) => s.t((X[j] + X[j + 1]) / 2, y, "+", 60, { c: "q" }).in(`b-${(1.4 - k * 0.2).toFixed(1)}`)); }); s.t(960, 780, "400 + 0 = {g:500} − {r:100}", 84).in("d+0.8"); s.t(960, 895, "infinitely many equally good solutions", 70).in("d-1.4"); s.t(960, 1010, "with an intercept: one switch {g:less}", 74).in("f+0.6");
+      } },
+{ name: "Together", draw: (s) => {
+        s.box(560, 290, 600, 200, "b", { fill: "w", r: 34, sw: 7 }).in("a-1.4"); s.t(560, 250, "river: +120", 72, { c: "b" }).in("a-1.2"); s.t(560, 335, "p = ?", 60, { c: "q" }).in("a-1.2"); s.box(1360, 290, 600, 200, "o", { fill: "w", r: 34, sw: 7 }).in("a-0.8"); s.t(1360, 250, "centre: +250", 72, { c: "o" }).in("a-0.6"); s.t(1360, 335, "p = ?", 60, { c: "q" }).in("a-0.6"); s.ln("M560 400C560 480 960 440 960 510", "g", 9).in("b-1.2"); s.ln("M1360 400C1360 480 960 440 960 510", "g", 9).in("b-1.2"); s.t(960, 560, "one question: {g:does the district matter?}", 78).in("b-0.6"); s.t(960, 660, "F-test with 2 degrees of freedom", 64, { c: "q" }).in("c+0.6"); s.code(210, 770, [["smf.ols(\"rent ~ size + {g:C(district)}\", d).fit()   {q:# Python}", "e-1.4"], ["lm(rent ~ size + {g:factor(district)}, d)           {q:# R}", "f-0.8"]], 44, { w: 1540 }); s.t(960, 975, "don't calculate with a {r:postcode}", 78).in("g");
+      } },
+{ name: "Your turn", draw: (s) => { const Q = [["7 weekdays, with intercept. How many switches?","$7-1=6$"],["Reference: tea. Coffee: +3. What does it say?","Coffee is 3 above tea, others equal"],["You change the reference. Do the predictions change?","No, only the table"]], C = ["e", "b", "r"]; s.t(960, 130, "Your turn", 72, { c: "r" }).in(0.1);
+    Q.forEach(([q, a], i) => { const y = 310 + i * 245, m = String(i + 2); s.box(960, y, 1640, 215, "l", { fill: "w", r: 22, sw: 4 }).in(m, "fade"); s.dot(200, y, 46, C[i], { t: String(i + 1), size: 58, tc: "d" }).in(m); s.t(285, y, q, 50, { a: "l", w: 860 }).in(m, "fade"); s.ln([[1190, y - 78], [1190, y + 78]], "l", 4).in(m, "fade"); s.t(1480, y, "?", 110, { c: "l" }).in(m, "fade").out(String(i + 6) + "-0.2"); s.t(1480, y, a, 48, { c: C[i], w: 520 }).in(String(i + 6), "fade"); });
+    const a = s.R("5.end"), b = s.R("6") - 0.2, n = s.box(960, 960, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("5.end-0.2", "fade").out("6-0.2"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); } },
+{ name: "Remember", draw: (s) => { s.t(960, 470, "One {b:switch} less than groups.\nEach number: a distance from the {g:reference}", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Interactions", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

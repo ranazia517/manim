@@ -1,0 +1,178 @@
+{
+ "title": "13.12 Comparing nested models",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Partial F-Test: Comparing Nested Regression Models | Statistics 13.12",
+  "about": "Three new variables, and R squared goes up. Of course it does: it always goes up. Were they worth it? The partial F-test compares a small model with a large one and gives a fair answer. We calculate one by hand, see why three weak p-values can hide a strong group, and when the test is not allowed.",
+  "learn": [
+   "It always goes up",
+   "The idea of F",
+   "Calculated by hand",
+   "Strong together",
+   "Only nested models",
+   "What it is good for"
+  ],
+  "references": [
+   "Cetinkaya-Rundel and Hardin, Introduction to Modern Statistics (free): https://openintro-ims.netlify.app/",
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/",
+   "statsmodels, compare_f_test: https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.RegressionResults.compare_f_test.html"
+  ],
+  "tags": [
+   "partial f-test",
+   "nested models",
+   "adjusted r squared",
+   "model comparison",
+   "anova",
+   "regression"
+  ],
+  "next": "13.13 A full regression analysis"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Your model explains ninety percent. Now you add the shoe size of the landlord. And R squared goes up! Only a little. But up.",
+   "pause": 0.55,
+   "chapter": "Always up"
+  },
+  {
+   "id": "s0l2",
+   "text": "Next, the last digit of the phone number. Up again! Why? Because the computer can always use a new column to press the residuals down a tiny bit. In the worst case, it sets the coefficient to zero. So it can never get worse.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "With as many columns as rows, you reach one hundred percent. Congratulations, you've learned the data by heart, and understood nothing. So the question isn't: did it get better? But: did it get better than with pure nonsense?",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The idea is a fair comparison. You have a small model, with size and distance. And a large one, with three more columns: age, balcony, floor.",
+   "pause": 0.55,
+   "chapter": "The idea"
+  },
+  {
+   "id": "s1l2",
+   "text": "The large one has a smaller rest, of course. The question is: how much does each new column save, on average? And we compare that with something: with what a column of pure nonsense would save. And that is simply the normal noise: the rest of the large model, divided by its degrees of freedom.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "So F is a fraction. On top: saving per new column. Below: noise per degree of freedom. If the new columns are nonsense, F is about one. If F is much larger, then they've found something. You know that from the analysis of variance. It's the same F.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Let's calculate it. Sixty flats. The small model leaves a rest of two hundred five thousand two hundred. The large one: one hundred sixty-two thousand.",
+   "pause": 0.55,
+   "chapter": "By hand"
+  },
+  {
+   "id": "s2l2",
+   "text": "Saved: forty-three thousand two hundred. By three columns, so fourteen thousand four hundred each. The noise: one hundred sixty-two thousand, divided by sixty minus six, so fifty-four degrees of freedom. That's three thousand.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Fourteen thousand four hundred over three thousand: F equals four point eight. Each new column has saved almost five times as much as nonsense. With three and fifty-four degrees of freedom, p is zero point zero zero five. So the three were worth it. As a group.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Now something surprising can happen. You look at the three single p-values: zero point one two, zero point two one, zero point one five. None of them significant. And yet the F-test says: together, clearly yes!",
+   "pause": 0.55,
+   "chapter": "Strong together"
+  },
+  {
+   "id": "s3l2",
+   "text": "Is that a contradiction? No. Think of the two people with the piano. If the three overlap, then each single one is replaceable, as long as the others stay. Its own p-value only asks: can I do without you, if all the others are there?",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "The F-test asks: can I do without all of you at once? That's a different question. So never throw out three variables because three p-values are large. First test the group. And with switches of a category, the F-test is the only right one anyway.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "One condition: the small model has to be inside the large one, like a Russian doll. All its columns must also be in the large one. That's called nested.",
+   "pause": 0.55,
+   "chapter": "Nested"
+  },
+  {
+   "id": "s4l2",
+   "text": "Size, against size plus age: nested. Size, against age: not nested. There, F isn't allowed. For that, there are other tools: AIC, or cross-validation, and they come in the next module.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And both models must use exactly the same rows. That's a popular trap. If the new variable has missing values, the software silently throws out these rows. Then you're comparing sixty flats with fifty-two. The rest gets smaller, simply because there are fewer flats! So first remove the incomplete rows, then fit both models.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "This one test hides behind almost everything you've seen so far. The F at the bottom of each regression table: your model, against the empty one. The t-test of a coefficient: with this column, against without. There, F is simply t squared.",
+   "pause": 0.55,
+   "chapter": "What for"
+  },
+  {
+   "id": "s5l2",
+   "text": "The analysis of variance: switches against no switches. Does the curve need a square? With, against without. Is there an interaction? With, against without. It's always the same question.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And for a quick look without a test, there's the adjusted R squared. It charges a fee for each column. For our example it rises, from eighty-nine to ninety-one percent. With nonsense, it would usually fall. In code: anova, with both models. But please don't test twenty groups, and then only report the best one.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The rest falls from one hundred to eighty with two new columns. The noise is five. How large is F?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. One coefficient has t equal to three. How large is the F for the same question?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Model A has size and age, model B has size and distance. F-test?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: two.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: nine.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. They aren't nested.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "R squared always goes up. The F-test asks: more than with nonsense?",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}
