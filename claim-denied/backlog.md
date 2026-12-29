@@ -78,17 +78,17 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 071 The suitcase of pepperoni and the hotel ban, 2001. Verdict "Gull-ty". `E49LuyjFays`, 28 Dec 22:00
 - 072 The town that put mirrors on its mountain, 1913 to 2013. Verdict "Bright idea". `N7RNuNpiE-c`, 29 Dec 04:00
 - 073 The road sign that was out of the office, 2008. Verdict "Out of office". `R0B9pkZnSHA`, 29 Dec 06:00
+- 074 The art students' fake holiday, 1998. Verdict "First class". `cTgbMjYduro`, 29 Dec 10:00
+- 075 The world's worst orchestra, 1970. Verdict "Noteworthy". `ESkHtVgrxro`, 29 Dec 12:00
+- 076 The coffee pot that got the first webcam, 1991. Verdict "Good grounds". `hdgWXzSTpmc`, 29 Dec 14:00
+- 077 The bridge that did not meet in the middle, 2003. Verdict "Mind the gap". `6A1aommRQHI`, 29 Dec 16:00
+- 078 The railway that patented a flying saucer, 1970. Verdict "Delayed". `yEsYshNNwmc`, 29 Dec 18:00
+- 079 The farmer who moved the border of France, 2021. Verdict "Borderline". `ltotllADG_4`, 29 Dec 20:00
+- 080 The train that left 20 seconds early, 2017. Verdict "Too soon". `48fwslZ-qKE`, 29 Dec 22:00
+- 081 The ducks that stopped an Olympic race, 1928. Verdict "Just ducky". `de1MLuFaNc8`, 30 Dec 00:00
+- 082 The TV show that was a fire for eight hours, 2013. Verdict "On fire". `cmJ93ZamO54`, 30 Dec 02:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
-- 074 The art students' fake holiday, 1998. Verdict "First class". `074-holiday/074-holiday.mp4`
-- 075 The world's worst orchestra, 1970. Verdict "Noteworthy". `075-orchestra/075-orchestra.mp4`
-- 076 The coffee pot that got the first webcam, 1991. Verdict "Good grounds". `076-coffee/076-coffee.mp4`
-- 077 The bridge that did not meet in the middle, 2003. Verdict "Mind the gap". `077-bridge/077-bridge.mp4`
-- 078 The railway that patented a flying saucer, 1970. Verdict "Delayed". `078-saucer/078-saucer.mp4`
-- 079 The farmer who moved the border of France, 2021. Verdict "Borderline". `079-border/079-border.mp4`
-- 080 The train that left 20 seconds early, 2017. Verdict "Too soon". `080-train/080-train.mp4`
-- 081 The ducks that stopped an Olympic race, 1928. Verdict "Just ducky". `081-race/081-race.mp4`
-- 082 The TV show that was a fire for eight hours, 2013. Verdict "On fire". `082-fire/082-fire.mp4`
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
