@@ -90,6 +90,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 083 The sheep that hid from haircuts for six years, 2004. Verdict "Shear luck". `0-JEoGISKZw`, 30 Dec 04:00
 - 084 The tourist who joined the search for herself, 2012. Verdict "Self help". `XS4FugVeE5g`, 29 Dec 13:00
 - 085 The parrot that goes shopping with a smart speaker, 2018. Verdict "Fowl play". `lO3nQJ1__TI`, 29 Dec 17:00
+- 086 The dog that reversed a car in circles, 2019. Verdict "Bark and ride". `ru_Ps7cme1M`, 29 Dec 21:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
