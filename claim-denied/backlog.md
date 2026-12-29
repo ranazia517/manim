@@ -116,6 +116,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 109 Christchurch's official wizard. Verdict "Out of magic". `mS42Zpbainc`, 31 Dec 05:00
 - 110 The stolen Big Mango, Bowen, 2014. Verdict "Overripe". `Ec2VlA0GWEs`, 31 Dec 06:00
 - 111 The owl in the Rockefeller Christmas tree, 2020. Verdict "Owl right". `7gsD-AVXtLU`, 31 Dec 07:00
+- 112 The 121,000 euro speeding ticket, Finland, 2023. Verdict "Fine is fine". `Xij_iWnqtZQ`, 31 Dec 08:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
