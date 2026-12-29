@@ -8,6 +8,7 @@ export const slugs = (ids) => { const all = readdirSync(join(HOME, "lessons")); 
 export const open = async (browser, slug, scale = 1, size = { width: 1920, height: 1080 }) => {
   const page = await browser.newPage({ viewport: size, deviceScaleFactor: scale }), bad = [];
   page.on("pageerror", (e) => bad.push(e.message));
+  page.on("console", (m) => { if (m.type() === "error" && m.text().startsWith("histogram")) bad.push(m.text()); });
   await page.goto(`file://${HOME}/lessons/${slug}/index.html`);
   try { await page.evaluate(() => window.READY); } catch (e) { bad.push(e.message.split("\n")[0]); }
   return [page, bad];

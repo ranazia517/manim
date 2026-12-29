@@ -130,7 +130,7 @@
     s.link = link;
     // Axes: s.plane({ x: [0, 5], y: [0, 3], box: [l, t, w, h], step: [1, 1], ticks: true, names: ["x", "y"] })
     s.plane = (o) => {
-      const [x0, x1] = o.x, [y0, y1] = o.y, [l, t, w, h] = o.box, P = { X: (x) => l + ((x - x0) / (x1 - x0)) * w, Y: (y) => t + h - ((y - y0) / (y1 - y0)) * h, all: [] }, g = G(), n = node(g, 0, 0, "fade"), ax = clamp(0, x0, x1), ay = clamp(0, y0, y1); P.n = n; P.all.push(n);
+      const [x0, x1] = o.x, [y0, y1] = o.y, [l, t, w, h] = o.box, P = { X: (x) => l + ((x - x0) / (x1 - x0)) * w, Y: (y) => t + h - ((y - y0) / (y1 - y0)) * h, max: y1, all: [] }, g = G(), n = node(g, 0, 0, "fade"), ax = clamp(0, x0, x1), ay = clamp(0, y0, y1); P.n = n; P.all.push(n);
       const rule = (a, main) => svg("line", { ...a, stroke: main ? COL.k : COL.l, "stroke-width": main ? 5 : 3, "stroke-linecap": "round" }, g), lab = (x, y, v, c = "q") => P.all.push(s.t(x, y, v, o.size || 40, { c, kind: "fade" }));
       if (o.step?.[0]) for (let k = Math.ceil(x0 / o.step[0] - 1e-9); k * o.step[0] <= x1 + 1e-9; k++) { const v = k * o.step[0]; if (o.grid !== false) rule({ x1: P.X(v), x2: P.X(v), y1: t, y2: t + h }); if (o.ticks) lab(P.X(v), P.Y(ay) + 40, "$" + +v.toFixed(3) + "$"); }
       if (o.step?.[1]) for (let k = Math.ceil(y0 / o.step[1] - 1e-9); k * o.step[1] <= y1 + 1e-9; k++) { const v = k * o.step[1]; if (o.grid !== false) rule({ y1: P.Y(v), y2: P.Y(v), x1: l, x2: l + w }); if (o.ticks && Math.abs(v - ay) > 1e-9) lab(P.X(ax) - 48, P.Y(v), "$" + +v.toFixed(3) + "$"); }

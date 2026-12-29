@@ -115,3 +115,108 @@ lesson({
   ],
   keep: ["Statistics tells a signal from noise, and it says how sure we can be.", "Statistics tells a {b:signal} from {r:noise},\nand says how sure we can be"],
 });
+
+lesson({
+  id: "1.2", yt: "Rows, Columns and the 4 Kinds of Variable", thumb: { scene: 5, at: "c+0.8", words: "Table 7.6 ?", c: "b", view: [60, 70, 1800], keep: true },
+  about: "A café writes down its orders. We turn the messy note into a table, ask what one row is, and sort the columns into four kinds: nominal, ordinal, discrete and continuous. The kind tells you what you may do with a column, and one column of numbers turns out not to be numbers at all.",
+  learn: ["What a row, a column and a cell stand for", "Categorical against numerical variables", "Nominal, ordinal, discrete and continuous", "Which sums and pictures fit which kind", "What a tidy table is"],
+  refs: ["os", "ims", "Hadley Wickham, Tidy Data, Journal of Statistical Software 59(10), 2014: https://www.jstatsoft.org/article/view/v059i10", "S. S. Stevens, On the Theory of Scales of Measurement, Science 103, 1946: https://doi.org/10.1126/science.103.2684.677"],
+  tags: ["types of variables", "nominal ordinal discrete continuous", "tidy data", "categorical and numerical"],
+  scenes: [
+    { name: "A messy note", say: [
+      "A small café writes its orders on a piece of paper. [a]Ana: a large latte, two cups. She waited four and a half minutes, at table twelve. Ben, table four, a small tea. And so on.",
+      "Now somebody asks: how long do people wait? Which drink sells best? The answers are on the paper. But they are hard to [b]find.",
+      ["So we give every fact its own [c]place. The same facts, in a [d]table. Now such questions are easy. And yet, one column in this table will [e]fool you. Can you see which one?", 1.8]],
+      draw: (s) => {
+        const N = [["Ana", "latte", "large", "2 cups", "4.5 min", "table 12"], ["Ben", "tea", "small", "1 cup", "2 min", "table 4"], ["Cem", "latte", "medium", "1 cup", "3.2 min", "table 7"], ["Dia", "mocha", "large", "3 cups", "6.1 min", "table 12"], ["Eli", "tea", "medium", "1 cup", "2.4 min", "table 3"]], V = CAFE.slice(1);
+        const X = [340, 600, 860, 1090, 1330, 1580], ord = [[0, 2, 1, 3, 4, 5], [0, 5, 2, 1, 4, 3], [1, 0, 4, 2, 5, 3], [5, 0, 3, 1, 2, 4], [4, 1, 0, 5, 3, 2]], u = s.rng(21), sheet = s.box(960, 530, 1640, 860, "l", { fill: "#f7f1df", r: 10, sw: 2 }).in(0.1, "fade").out("c-0.3", 0.8);
+        [["r", 700], ["b", 960], ["e", 1220]].forEach(([c, x], k) => s.cup(x, 480, 2, c).in(0.3 + k * 0.25).out("a-0.6")); s.t(960, 720, "today's orders", 100, { c: "#22314f", i: true }).in(0.9).out("a-0.6");
+        N.forEach((r, k) => ord[k].forEach((j, q) => { const x = 330 + q * 252 + (u() - 0.5) * 24, y = 210 + k * 160 + (u() - 0.5) * 50, at = k ? `a+${(3.5 + k * 1.1 + q * 0.12).toFixed(2)}` : `a+${(q * 0.55).toFixed(2)}`, go = `c+${(k * 0.22 + j * 0.02).toFixed(2)}`, tx = X[j], ty = 300 + (k + 1) * 110;
+          s.t(x, y, r[j], 60, { c: "#22314f", i: true }).in(at).mv(go, tx, ty, 1).out(`c+${(0.35 + k * 0.22).toFixed(2)}`, 0.3); s.t(x, y, V[k][j], 60, { kind: "fade" }).in(`c+${(0.35 + k * 0.22).toFixed(2)}`, "fade", 0.3).mv(go, tx, ty, 1); }));
+        s.t(960, 1010, "How long do people wait?   Which drink sells best?", 56, { c: "o", i: true }).in("2+0.3").out("c-0.3");
+        CAFE[0].forEach((h, j) => s.t(X[j], 300, h, 52, { c: "q" }).in(`d+${j * 0.08}`)); s.ln([[210, 356], [1710, 356]], "k", 5).in("d"); [1, 2, 3, 4, 5].forEach((k) => s.ln([[210, 356 + k * 110], [1710, 356 + k * 110]], "l", 3).in("d+0.3"));
+        s.t(960, 160, "one of these columns will fool you", 72, { c: "r", i: true }).in("e-0.4");
+      } },
+    { name: "Rows, columns, cells", say: [
+      "Read a table like this. Each [a]row is one observation: here, one order, with everything we know about it. Each [b]column is one variable: one thing that we wrote down for every order. And in each [c]cell sits one value.",
+      "A variable is simply something that can change from row to row. Now, the first question to ask of any table is: what is one [d]row? One order? One customer? One [e]day? Suppose Ana comes back tomorrow. Then she fills two rows, and counting rows no longer counts [f]people."],
+      draw: (s) => {
+        const X = [340, 600, 860, 1090, 1330, 1580], T = s.table(960, 520, CAFE, { cw: CW, rh: 100, size: 58 }); T.in(0.1); const y = (k) => T.y(k);
+        s.box(960, y(3), 1530, 92, "b", { sw: 7 }).in("a-0.3", "fade").out("2"); s.t(960, 905, "{b:row}: one observation", 74).in("a").out("b-0.3");
+        s.box(X[4], 520, 250, 610, "e", { sw: 7 }).in("b-0.3", "fade").out("2"); s.t(960, 905, "{e:column}: one variable", 74).in("b").out("c-0.4");
+        s.box(X[4], y(3), 240, 88, "o", { sw: 9, o: 0.4 }).in("c-0.2").out("2"); s.t(960, 905, "{o:cell}: one value", 74).in("c").out("2");
+        s.t(960, 905, "What is one row?", 96, { c: "o" }).in("d-0.6", "pop").out("f-3.2"); s.box(960, y(1), 1530, 92, "p", { sw: 7 }).in("e+0.8", "fade");
+        const nw = ["Ana", "latte", "small", "1", "3.0", "4"]; nw.forEach((v, j) => s.t(X[j], y(6), v, 58, { c: "p" }).in(`e+${(2.6 + j * 0.1).toFixed(1)}`)); s.box(960, y(6), 1530, 92, "p", { sw: 7 }).in("e+2.6", "fade");
+        s.t(960, 960, "6 rows, but only 5 people", 80, { c: "p" }).in("f-2");
+      } },
+    { name: "Four kinds of variable", say: [
+      "Now the columns. Variables come in two families. Some put things into [a]groups. They are called categorical. Others [b]count or measure. They are called numerical.",
+      "Groups without an order are [c]nominal. Latte, tea, mocha: no drink stands above another. Groups with an order are [d]ordinal. Small, medium, large.",
+      "Numbers that you count are [e]discrete. One cup, two cups, never one and a half. Numbers that you measure are [f]continuous. Four minutes, four point five, four point five two. You can always look closer."],
+      draw: (s) => {
+        s.t(960, 170, "variables", 80, { c: "q" }).in(0.1); CAFE[0].forEach((h, j) => { const x = 285 + j * 270; s.box(x, 640, 240, 120, "l", { fill: "w", sw: 4, r: 20 }).in(0.15 + j * 0.12).out("c-1.1"); s.t(x, 640, h, 54).in(0.15 + j * 0.12).col(j < 3 ? "a-0.3" : "b-0.3", j < 3 ? "p" : j < 5 ? "o" : "k").out("c-1.1"); if (j === 5) s.t(x, 760, "?", 90, { c: "r" }).in("b+0.6").out("c-1.1"); }); const X = [270, 730, 1190, 1650];
+        [[500, "categorical", "p", "a"], [1420, "numerical", "o", "b"]].forEach(([x, w, c, m]) => { s.ln([[960, 220], [x, 292]], "l", 6).in(`${m}-0.6`); s.box(x, 340, 420, 100, c, { t: w, size: 66, r: 24 }).in(`${m}-0.3`); });
+        [["nominal", "p", "c", "groups, no order"], ["ordinal", "p", "d", "groups in order"], ["discrete", "o", "e", "counted"], ["continuous", "o", "f", "measured"]].forEach(([w, c, m, d], i) => { s.ln([[i < 2 ? 500 : 1420, 394], [X[i], 466]], "l", 6).in(`${m}-0.7`); s.box(X[i], 720, 420, 500, "l", { fill: "w", r: 26, sw: 4 }).in(`${m}-0.6`, "fade"); s.t(X[i], 540, w, 74, { c }).in(`${m}-0.4`); s.t(X[i], 920, d, 48, { c: "q", i: true }).in(`${m}+0.4`); });
+        [["r", "latte"], ["e", "tea"], ["b", "mocha"]].forEach(([c, w], k) => { s.cup(X[0] - 130 + k * 130, 700, 0.8, c).in(`c+${1 + k * 0.45}`); s.t(X[0] - 130 + k * 130, 800, w, 42).in(`c+${1 + k * 0.45}`); });
+        [["S", 0.6], ["M", 0.85], ["L", 1.1]].forEach(([w, z], k) => { s.cup(X[1] - 130 + k * 128, 748 - 46 * z, z, "p").in(`d+${0.8 + k * 0.45}`); s.t(X[1] - 130 + k * 128, 800, w, 48).in(`d+${0.8 + k * 0.45}`); });
+        [1, 2, 3].forEach((n, k) => { const x = X[2] - 130 + k * 130; for (let q = 0; q < n; q++) s.dot(x, 730 - q * 48, 20, "o").in(`e+${1 + k * 0.6}`); s.t(x, 800, String(n), 50).in(`e+${1 + k * 0.6}`); });
+        s.ln([[X[3] - 170, 740], [X[3] + 170, 740]], "k", 5).in("f"); for (let k = 0; k <= 20; k++) s.ln([[X[3] - 160 + k * 16, 740], [X[3] - 160 + k * 16, 740 - (k % 10 ? 18 : 44)]], "q", 3).in("f+0.2"); s.t(X[3] - 160, 795, "4", 44).in("f+0.2"); s.t(X[3], 795, "5", 44).in("f+0.2"); s.t(X[3] + 160, 795, "6", 44).in("f+0.2");
+        s.arr(X[3] - 160, 620, X[3] - 160, 690, "r", 9).in("f+0.8").mv("f+2", 80, 0, 0.8).mv("f+3.4", 83, 0, 0.8);
+      } },
+    { name: "Order and distance", say: [
+      "Look closer at the [a]sizes. Large is more than medium, and medium is more than small. But how much more? The words do not [b]say. The steps can be uneven. With minutes, every step has the same [c]length.",
+      "And between four and five minutes, there is always [d]more. Zoom in, and you find four point five. Zoom in [e]again, and you find four point five two. It never ends. Between two cups and three cups, there is [f]nothing."],
+      draw: (s) => {
+        [[430, 0.9, "small"], [760, 1.25, "medium"], [1480, 1.7, "large"]].forEach(([x, z, w], k) => { s.cup(x, 400 - 56 * z, z, "p").in(0.2 + k * 0.3).out("2-0.1"); s.t(x, 470, w, 60).in(0.2 + k * 0.3).out("2-0.1"); });
+        s.ln([[300, 416], [1620, 416]], "l", 5).in(0.2).out("2-0.1"); s.brace(430, 755, 530, "?", "r", { size: 80 }).in("b-0.8").out("2-0.1"); s.brace(765, 1480, 530, "?", "r", { size: 80 }).in("b-0.5").out("2-0.1");
+        const M = s.line(0, 8, 810, { size: 52 }); M.in("c-2.2"); M.out("2-0.1"); s.t(960, 940, "minutes: every step the same", 62, { c: "o" }).in("c-0.8").out("2-0.1"); for (let k = 0; k < 8; k++) s.bend(M.X(k) + 8, 780, M.X(k + 1) - 8, 780, 44, "o", 5).in(`c+${-0.8 + k * 0.14}`).out("2-0.1");
+        const rows = [[0, 8, 1, 190, "2+0.1", 4, 5], [4, 5, 0.1, 440, "d-0.2", 4.5, 4.6], [4.5, 4.6, 0.01, 690, "e-0.3", null]];
+        rows.forEach(([a, b, st, y, m, p, q], i) => { const L = s.line(a, b, y, { step: st, size: 44, f: (v) => v.toFixed([0, 1, 2][i]) }); L.in(m); if (p !== null) { const nx = rows[i + 1], [x1, x2] = [L.X(p), L.X(q)]; s.ln([[x1, y + 82], [x2, y + 82], [1660, nx[3] - 24], [260, nx[3] - 24]], "n", 0, { fill: "o", o: 0.16, close: true }).in(nx[4], "fade"); s.ln([[x1, y], [x2, y]], "o", 14).in(nx[4], "fade"); } if (i) s.dot(L.X(i === 1 ? 4.5 : 4.52), y, 17, "r").in(`${m.slice(0, 1)}+${i === 1 ? 1 : 1.2}`); });
+        const C = s.line(1, 4, 910, { l: 460, w: 1000, size: 50 }); C.in("f-2.4"); [1, 2, 3, 4].forEach((v) => s.dot(C.X(v), 910, 22, "b").in("f-2.2")); s.t(300, 910, "cups", 60, { c: "b" }).in("f-2.4"); s.t(C.X(2.5), 850, "nothing", 58, { c: "b", i: true }).in("f-0.3");
+      } },
+    { name: "What you may do", say: [
+      "The kind of a variable tells you what you may do with [z]it. Nominal values, you can [a]count. Two lattes, two teas, one mocha. Ordinal values, you can also put in [b]order, and find the one in the middle. And with numbers, you can [c]add, and take an average. The mean wait is three point six four [d]minutes.",
+      "The picture follows the kind as well. For groups, we draw one [e]bar for each group, with gaps between them. For measured numbers, we cut the number line into pieces, and pile up the values. That is a [f]histogram. The next module is full of them."],
+      draw: (s) => {
+        const X = [760, 1040, 1320, 1620], K = [["nominal", "p"], ["ordinal", "p"], ["discrete", "o"], ["continuous", "o"]], Y = [350, 500, 650], W = ["count", "order", "average"], ok = [[1, 1, 1, 1], [0, 1, 1, 1], [0, 0, 1, 1]], M = ["a", "b", "c"];
+        K.forEach(([w, c], j) => s.t(X[j], 200, w, 64, { c }).in(0.1 + j * 0.15).out("2-0.1")); s.ln([[250, 260], [1760, 260]], "k", 5).in(0.2).out("2-0.1");
+        W.forEach((w, k) => { s.t(300, Y[k], w, 74, { a: "l" }).in(k ? `${M[k]}-0.6` : "z").out("2-0.1"); s.ln([[250, Y[k] + 75], [1760, Y[k] + 75]], "l", 3).in(k ? `${M[k]}-0.6` : "z").out("2-0.1"); ok[k].forEach((v, j) => { const x = X[j], y = Y[k], at = `${M[k]}+${(j * 0.18).toFixed(2)}`; if (v) s.ln([[x - 34, y], [x - 8, y + 28], [x + 38, y - 34]], "e", 13).in(at).out("2-0.1"); else s.ln([[x - 22, y], [x + 22, y]], "l", 11).in(at).out("2-0.1"); }); });
+        s.t(960, 860, "latte 2,  tea 2,  mocha 1", 68, { c: "p" }).in("a+0.8").out("b-1"); s.t(960, 860, "small,  medium,  {o:medium},  large,  large", 68, { c: "p" }).in("b+0.3").out("c-1"); s.t(960, 860, "$\\dfrac{4.5+2+3.2+6.1+2.4}{5}=\\dfrac{18.2}{5}=3.64$ minutes", 60, { c: "o" }).in("c+1.2").out("2-0.1");
+        const B = s.bars(300, 820, [0.8, 0.8, 0.4], { w: 150, gap: 70, h: 620, c: ["r", "e", "b"], labels: ["latte", "tea", "mocha"], ls: 54, ly: 44, f: (v) => String(Math.round(v * 2.5)), size: 56 }); B.in("2+0.5"); s.t(520, 960, "bar chart: gaps between groups", 54, { c: "p", i: true }).in("e+0.4");
+        const P = s.plane({ x: [0, 10], y: [0, 0.34], box: [1000, 220, 760, 600], step: [2, 0], ticks: true, grid: false, size: 46 }); P.in("f-4.6"); const u = s.rng(77), D = Array.from({ length: 400 }, () => { let g = 0; for (let k = 0; k < 5; k++) g -= Math.log(1 - u()) * 0.75; return g; }), n = s.track(40, ["f-3.4", 4, 400]);
+        s.hist(P, D, n, { from: 0, w: 1, bins: 10, c: "o" }).in("f-4"); s.t(1380, 160, "400 waits, in minutes", 54).in("f-4"); s.t(1380, 960, "histogram: no gaps", 54, { c: "o", i: true }).in("f-0.2");
+      } },
+    { name: "Numbers that are names", say: [
+      "Now, the column that fools [z]people. The table [a]number. It looks like a number. So the computer happily takes the average: seven point [b]six. And where is table seven point six? [c]Nowhere. A table number is a name, written in digits. It is [d]nominal.",
+      "Postcodes and phone numbers are the same. So are codes, like one for yes, and two for [e]no. Here is a test. Would it mean anything to [f]add two of them? If not, it is a name.",
+      "Some cases are open to [g]debate. Stars, from one to five, have an order. But is the step from one star to two as big as the step from four to five? Many people average stars anyway. If you do, say [h]so."],
+      draw: (s) => {
+        const at = (k) => [390 + ((k - 1) % 5) * 285, 330 + Math.floor((k - 1) / 5) * 245], us = new Set([3, 4, 7, 12]), z = (n) => n.out("2-0.1");
+        z(s.box(960, 575, 1500, 740, "l", { fill: "w", r: 20, sw: 5 }).in(0.05, "fade"));
+        for (let k = 1; k <= 15; k++) { const [x, y] = at(k), hot = us.has(k); z(s.dot(x, y, 78, hot ? "o" : "l", { o: hot ? 0.95 : 0.55, t: String(k), size: 74, tc: hot ? "d" : "q" }).in(0.1 + k * 0.06)); }
+        z(s.t(960, 145, "(12 + 4 + 7 + 12 + 3) / 5 = {r:7.6}", 76).in("b-1.6")); const [x7, y7] = at(7), [x8] = at(8), g = (x7 + x8) / 2; z(s.ln(ring(g, y7 + 10, 62), "r", 8, { dash: "8 7" }).in("b+0.6", "fade")); z(s.t(g, y7 + 10, "7.6", 58, { c: "r" }).in("b+0.6", "pop"));
+        z(s.t(960, 1000, "a table number is a name: {p:nominal}", 70).in("d-0.6"));
+        const y = (n) => n.out("3-0.1"); [["postcode", "10115"], ["phone", "555 0142"], ["1 = yes, 2 = no", "2"]].forEach(([w, v], i) => { const x = 380 + i * 580, m = ["2+0.2", "2+1.2", "e-1.6"][i]; y(s.box(x, 370, 500, 300, "l", { fill: "w", r: 26, sw: 4 }).in(m, "fade")); y(s.t(x, 295, w, 56, { c: "q" }).in(m)); y(s.t(x, 410, v, 100, { c: "p" }).in(m)); });
+        y(s.t(960, 680, "10115 + 555 0142 = ?", 110, { c: "r" }).in("f-0.4", "pop")); y(s.t(960, 850, "adding means nothing, so it is a name", 70, { i: true }).in("f+1.2"));
+        const St = (x, y0, r) => Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? r * 0.42 : r; return [x + q * Math.cos(a), y0 + q * Math.sin(a)]; }), SX = [300, 480, 900, 1240, 1640];
+        SX.forEach((x, i) => { s.ln(St(x, 390, 92), "o", 5, { fill: "o", o: 0.85, close: true }).in(`3+${(0.2 + i * 0.2).toFixed(1)}`, "fade"); s.t(x, 540, String(i + 1), 70).in(`3+${(0.2 + i * 0.2).toFixed(1)}`); });
+        s.brace(300, 480, 610, "this step", "r", { size: 58 }).in("g+4"); s.brace(1240, 1640, 610, "as big as this one?", "r", { size: 58 }).in("g+6"); s.t(960, 880, "ordinal, often averaged: say so", 74, { c: "p" }).in("h-1.2");
+      } },
+    { name: "A tidy table", say: [
+      "Last, the shape of a [z]table. This one is very common. Each drink has a row, and each [a]day has a column. It is nice to read. But the day is a variable too, and it is hiding in the [b]headings.",
+      "So we turn the table. One row for each drink on each [c]day, and three columns: drink, day, and cups sold. Every column is one variable. Every row is one observation. Every cell is one value. This is called a [d]tidy table, and most tools in this course want their data in this shape."],
+      draw: (s) => {
+        const D = ["Mon", "Tue", "Wed"], K = ["latte", "tea"], V = [[31, 28, 35], [22, 25, 19]], X = [500, 860, 1160, 1460], Y = [360, 520, 680], LX = [600, 960, 1320], ly = (r) => 250 + (r + 1) * 108, out = (n) => n.out("c-1", 0.4);
+        s.ln([[360, 430], [1600, 430]], "k", 5).in(0.1).out("c-1", 0.4); s.ln([[360, 600], [1600, 600]], "l", 3).in(0.1).out("c-1", 0.4); const hb = s.box(1160, 360, 880, 110, "r", { sw: 7 }).in("b-0.4", "fade"); out(hb); out(s.t(1160, 235, "day: a hidden variable", 70, { c: "r" }).in("b-0.2"));
+        K.forEach((w, i) => D.forEach((d, j) => { const r = i * 3 + j, m = `c+${(-0.8 + r * 0.12).toFixed(2)}`; const a = s.t(X[0], Y[i + 1], w, 80, { c: "p", kind: "fade" }).mv(m, LX[0], ly(r), 1), b = s.t(X[j + 1], Y[0], d, 80, { c: "e", kind: "fade" }).mv(m, LX[1], ly(r), 1); if (j) a.in("c-0.85", "fade", 0.05); else a.in(0.1, "fade"); if (i) b.in("c-0.85", "fade", 0.05); else b.in(0.1, "fade"); s.t(X[j + 1], Y[i + 1], String(V[i][j]), 80, { c: "o", kind: "fade" }).in(0.1, "fade").mv(m, LX[2], ly(r), 1); s.ln([[420, ly(r) + 54], [1500, ly(r) + 54]], "l", 3).in(`c+${(0.4 + r * 0.1).toFixed(1)}`, "fade"); }));
+        ["drink", "day", "cups sold"].forEach((h, j) => s.t(LX[j], 250, h, 62, { c: "q" }).in("c+0.4")); s.ln([[420, 304], [1500, 304]], "k", 5).in("c+0.4");
+        s.t(960, 1000, "tidy: {e:column} = variable, {b:row} = observation, {o:cell} = value", 60).in("d-0.4");
+      } },
+  ],
+  turn: [
+    ["One. A hospital writes down the blood group of each patient. What kind of variable is that?", "Blood group: A, B, AB or O. What kind of variable?", "One: nominal. The groups have names, and no order.", "Nominal: names without an order"],
+    ["Two. And the number of children in a family?", "Number of children in a family. What kind?", "Two: discrete. You count them, and there is no child and a half.", "Discrete: you count it"],
+    ["Three. In a survey, one means single, two means married, three means divorced. The average is one point eight. What does it tell you?", "1 = single, 2 = married, 3 = divorced. The average is 1.8. What does it tell you?", "Three: nothing. The numbers are only names. Give the share of each group instead.", "Nothing: they are names. Give shares instead"],
+  ],
+  keep: ["Know what one row is, and know the kind of each column. Then you know what you may do.", "Know what {b:one row} is,\nand know the {o:kind} of each column"],
+});

@@ -18,6 +18,8 @@ for (const slug of slugs(process.argv.slice(2))) {
     }
     return out;
   });
+  // Histograms grow between the lines too, so step through the whole lesson.
+  await page.evaluate(() => { for (let t = 0; t < TOTAL; t += 0.25) seek(t); }); for (const b of new Set(bad)) found.push(["", b]);
   for (const [k, b] of found) if (!said.has(b)) { said.add(b); console.log(id, k, b); }
   total += said.size; if (!said.size) console.log(id, "ok"); await page.close();
 }

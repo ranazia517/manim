@@ -25,6 +25,7 @@ window.STATS = (s, { svg, put, node, G, col, R, go, mix, clamp, COL }) => {
     n.draws.push(() => {
       const k = Math.max(1, Math.min(data.length, Math.round(m())));
       if (k !== last) { last = k; cnt.fill(0); for (let i = 0; i < k; i++) if (idx[i] >= 0 && idx[i] < bins) cnt[idx[i]]++; bars.forEach((b, i) => { const y = P.Y(o.count ? cnt[i] : cnt[i] / k), x = P.X(from + i * w), W = P.X(from + (i + 1) * w) - x; put(b, "x", (x + gap / 2).toFixed(1)); put(b, "width", (W - gap).toFixed(1)); put(b, "y", y.toFixed(1)); put(b, "height", Math.max(0, P.Y(0) - y).toFixed(1)); }); }
+      if (P.max && k >= 30 && Math.max(...cnt) / (o.count ? 1 : k) > P.max * 1.1) console.error(`histogram higher than its axes at ${k} values`);
       const lit = s.now() >= at; bars.forEach((b, i) => put(b, "fill", col(hot && lit && hot(from + (i + 0.5) * w) ? hc : c)));
     });
     return n;
@@ -38,8 +39,12 @@ window.STATS = (s, { svg, put, node, G, col, R, go, mix, clamp, COL }) => {
   };
   // A two-coloured tablet.
   s.pill = (x, y, z = 1, c = "r") => { const n = node(G(), x, y, "pop"), g = svg("g", { transform: "rotate(-28)" }, n.e); svg("path", { d: `M0 ${-34 * z}H${-62 * z}a${34 * z} ${34 * z} 0 0 0 0 ${68 * z}H0Z`, fill: col(c) }, g); svg("path", { d: `M0 ${-34 * z}H${62 * z}a${34 * z} ${34 * z} 0 0 1 0 ${68 * z}H0Z`, fill: "#fffdf8" }, g); svg("rect", { x: -96 * z, y: -34 * z, width: 192 * z, height: 68 * z, rx: 34 * z, fill: "none", stroke: "#fffdf8", "stroke-width": 5 }, g); return n; };
+  // A cup seen from the side, about 120 z high, centred on x, y.
+  s.cup = (x, y, z = 1, c = "r") => { const n = node(G(), x, y, "pop"), g = svg("g", { transform: `scale(${z})` }, n.e); svg("path", { d: "M34 -26h16a22 22 0 0 1 0 46h-20", fill: "none", stroke: col(c), "stroke-width": 9 }, g); svg("path", { d: "M-44 -46H44L34 46a10 10 0 0 1 -10 9H-24a10 10 0 0 1 -10 -9Z", fill: col(c) }, g); svg("path", { d: "M-44 -46H44L42.5 -32H-42.5Z", fill: "#fffdf8", "fill-opacity": 0.85 }, g); return n; };
   // Take m of 0..n-1 at random, with the generator u.
   s.pick = (u, n, m) => { const a = Array.from({ length: n }, (_, i) => i); for (let i = 0; i < m; i++) { const j = i + Math.floor(u() * (n - i)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, m); };
   // Shuffle test: K of N got better, n of N are in the first group; reps differences "first minus second".
   s.shuffles = (seed, N, K, n, reps) => { const u = s.rng(seed); return Array.from({ length: reps }, () => { let left = K, x = 0; for (let i = 0; i < n; i++) if (u() < left / (N - i)) { left--; x++; } return x - (K - x); }); };
 };
+window.CAFE = [["customer", "drink", "size", "cups", "minutes", "table"], ["Ana", "latte", "large", "2", "4.5", "12"], ["Ben", "tea", "small", "1", "2.0", "4"], ["Cem", "latte", "medium", "1", "3.2", "7"], ["Dia", "mocha", "large", "3", "6.1", "12"], ["Eli", "tea", "medium", "1", "2.4", "3"]];
+window.CW = [260, 260, 260, 200, 280, 220];
