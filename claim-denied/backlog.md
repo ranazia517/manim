@@ -113,6 +113,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 106 Doug, the biggest potato that was not a potato, 2022. Verdict "Sorry, spud". `lisuVF2VczA`, 31 Dec 02:00
 - 107 Rent a friend for your guinea pig, Switzerland, since 2008. Verdict "Pig deal". `h25kDIZnp8o`, 31 Dec 03:00
 - 108 The village that banned flying saucers, 1954. Verdict "No space". `PP2sxcKb3_Q`, 31 Dec 04:00
+- 109 Christchurch's official wizard. Verdict "Out of magic". `mS42Zpbainc`, 31 Dec 05:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
