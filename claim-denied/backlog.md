@@ -106,6 +106,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 099 The drone-catching eagles, Netherlands, 2016. Verdict "Will not fly". `4c9-e11B0i0`, 30 Dec 17:00
 - 100 The trains too wide for France's stations, 2014. Verdict "Mind the gap". `U6Aze6NJxXc`, 30 Dec 18:00
 - 101 The penguin jumpers, Phillip Island, 2014. Verdict "Close knit". `5xYZ1lWIfwM`, 30 Dec 20:00
+- 102 The shortest flight in the world, since 1967. Verdict "Time flies". `pITdf055Dvk`, 30 Dec 21:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
