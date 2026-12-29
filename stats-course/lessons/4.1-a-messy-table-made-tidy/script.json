@@ -1,0 +1,178 @@
+{
+ "title": "4.1 A messy table made tidy",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Tidy Data: How to Reshape a Messy Table | Statistics 4.1",
+  "about": "Most of the time in a data analysis goes into the table, long before the first statistic. This lesson takes a table that looks nice to a person, and turns it into one that a computer can use. Three rules, one reshaping, and then the small traps: two values in one cell, numbers that are text, gene names that become dates, and a spacecraft that was lost because of a unit.",
+  "learn": [
+   "Why a pretty table is hard to analyse",
+   "The three rules of tidy data",
+   "From wide to long",
+   "One cell, one value",
+   "Numbers, text and codes",
+   "Units and dates that nobody can misread"
+  ],
+  "references": [
+   "Hadley Wickham, Tidy Data, Journal of Statistical Software 59(10), 2014: https://vita.had.co.nz/papers/tidy-data.html",
+   "Karl Broman and Kara Woo, Data Organization in Spreadsheets, The American Statistician 72(1), 2018: https://doi.org/10.1080/00031305.2017.1375989",
+   "Mandhri Abeysooriya and others, Gene name errors: Lessons not learned, PLoS Computational Biology 17(7), 2021: https://pmc.ncbi.nlm.nih.gov/articles/PMC8357140",
+   "NASA, Mars Climate Orbiter team finds likely cause of loss, 1999: https://www.jpl.nasa.gov/news/mars-climate-orbiter-team-finds-likely-cause-of-loss/"
+  ],
+  "tags": [
+   "tidy data",
+   "data cleaning",
+   "wide to long",
+   "pivot",
+   "ISO 8601"
+  ],
+  "next": "4.2 Errors, duplicates and impossible values"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Here is a table from a small shop. It has a title, months next to each other, a yellow cell, and a sum at the bottom. A person reads it in a second.",
+   "pause": 0.55,
+   "chapter": "A table made for people"
+  },
+  {
+   "id": "s0l2",
+   "text": "Now ask the computer a simple question. What is the average number of cups per month? It takes the column, and adds the sum row as if it were one more drink. The yellow cell means, not final yet. The computer does not see colours at all.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "This table was made for the eye. For an analysis, we need another shape. It may look boring, but every tool in the world can work with it.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The shape we want is called tidy. Hadley Wickham described it in twenty fourteen, with three rules.",
+   "pause": 0.55,
+   "chapter": "Three rules"
+  },
+  {
+   "id": "s1l2",
+   "text": "One. Every variable has its own column. Month is a variable, so it needs a column. Two. Every observation has its own row. Here, one drink in one month. Three. Every cell holds one single value.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "So before you touch the data, ask: what is one row? If you can say it in five words, the rest is easy. One drink in one month.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now we reshape our table. On the left, the wide one. Three months sit side by side in the header, although they are values.",
+   "pause": 0.55,
+   "chapter": "From wide to long"
+  },
+  {
+   "id": "s2l2",
+   "text": "Take the first number. A hundred and twenty. It belongs to tea, and to January. So it becomes one row: January, tea, one hundred and twenty. The next number, the next row. And so on, until all nine have moved.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Three rows with three months became nine rows with three columns. This is called going from wide to long. In Python the word is melt, in R it is pivot longer. And there is a way back, for the day when you print a table for people.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "The third rule is broken most often. A blood pressure of a hundred and twenty over eighty. Those are two numbers in one cell. Split them into two columns.",
+   "pause": 0.55,
+   "chapter": "One cell, one value"
+  },
+  {
+   "id": "s3l2",
+   "text": "Five kilograms, with the letters k and g in the cell. For the computer that is a word, and you cannot average words. The unit belongs in the name of the column.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Latte, large. That is two facts again. And what about, about seven? Or seven with a question mark? Write the seven, and put the doubt into a second column, called note. Nothing is lost, and the numbers stay numbers.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Some things look like numbers, and are not. A postcode, a phone number, a customer called zero zero seven. Read them as numbers, and the zeros in front are gone. These are names. Keep them as text.",
+   "pause": 0.55,
+   "chapter": "Numbers that are not numbers"
+  },
+  {
+   "id": "s4l2",
+   "text": "And some things are changed behind your back. A gene has the name SEPT two. You type it into a spreadsheet, and it becomes the second of September.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "That is not a small joke. A study from twenty twenty-one looked at eleven thousand papers with gene lists. Almost thirty-one percent had such errors. So tell the program the type of every column, and never let it guess.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Two last traps. In nineteen ninety-nine, a spacecraft reached Mars. One program had written its numbers in pounds of force. The other one read them as newtons. Nobody had written down the unit. The probe flew too low, and was lost.",
+   "pause": 0.55,
+   "chapter": "Units and dates"
+  },
+  {
+   "id": "s5l2",
+   "text": "And here is a date. Three, four, twenty twenty-five. Is that the third of April, or the fourth of March? It depends on the country of the reader.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "So write the year first, then the month, then the day. This is the international standard, and it even sorts itself correctly. A unit in every name, and dates that cannot be misread. That costs a minute, and saves a mission.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. A table has a column for each year, from twenty twenty to twenty twenty-five. Is it tidy?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The column pay contains, fifty thousand dollars, with the dollar sign. What do you do?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Write the fifth of June, twenty twenty-six, so that nobody can misread it.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: no. The year is a variable. It needs its own column, so make the table long.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: keep only the number, and put the unit into the name, like pay in dollars.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: twenty twenty-six, zero six, zero five.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "One variable, one column. One observation, one row. One value, one cell.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "title": "4.5 Joining tables safely",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Joining Tables Safely: Inner, Left and Full Joins | Statistics 4.5",
+  "about": "The answer to a question is often split between two tables. To bring them together, you need a key. We join two small tables row by row, compare the inner, the left and the full join, and then look at the two accidents that happen every day: rows that vanish, and rows that multiply. At the end you get four checks that catch both.",
+  "learn": [
+   "Why data live in more than one table",
+   "The key",
+   "Inner, left and full join",
+   "Rows that silently vanish",
+   "Rows that multiply, and money that doubles",
+   "Four checks, and the code in Python and R"
+  ],
+  "references": [
+   "Hadley Wickham, Mine Çetinkaya-Rundel and Garrett Grolemund, R for Data Science, chapter Joins (free): https://r4ds.hadley.nz/joins.html",
+   "pandas documentation, merge: https://pandas.pydata.org/docs/reference/api/pandas.merge.html",
+   "Edgar Codd, A Relational Model of Data for Large Shared Data Banks, Communications of the ACM 13(6), 1970: https://doi.org/10.1145/362384.362685"
+  ],
+  "tags": [
+   "join tables",
+   "inner join",
+   "left join",
+   "pandas merge",
+   "dplyr join"
+  ],
+  "next": "4.6 Group, summarise, compare"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "In which city do we sell the most coffee? The orders are in one table. But the city is in another one, together with the customers.",
+   "pause": 0.55,
+   "chapter": "Two tables, one question"
+  },
+  {
+   "id": "s0l2",
+   "text": "Why not one big table? Because Ana orders often. We would write her city again and again, and one day we would write it wrong. So every fact lives in one place.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "The bridge between the two is a key. Here, it is the number of the customer. In the table of customers, each number appears once. In the table of orders, it may appear many times.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Now take each order, and look up its customer. Order five hundred and one: Ana, Berlin. The next one: Ana again. Then Ben. And order five hundred and four belongs to number nine. There is no number nine.",
+   "pause": 0.55,
+   "chapter": "Three ways to join"
+  },
+  {
+   "id": "s1l2",
+   "text": "An inner join keeps only what has a partner. Three rows. The left join keeps every order, and where it finds nobody, it writes missing. Four rows.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "And the full join keeps everybody. Also Cem, who never ordered anything. Five rows. For most analyses, take the left join: start from the table that has your rows, and add information to it.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "The first accident is silent. You start with one thousand orders. After an inner join, there are eight hundred and seventy. And no error message at all.",
+   "pause": 0.55,
+   "chapter": "Rows that vanish"
+  },
+  {
+   "id": "s2l2",
+   "text": "Why? The keys do not look the same. In one table, the number is a seven. In the other one, it is zero seven, as text. Or there is a space behind it. For the computer, these are different people.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "The missing rows are never a random sample. Maybe they all come from one shop with an old system. So its customers are gone from your result, and you don't even know. Always ask: who found no partner?",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "The second accident is the opposite. Somebody has entered Ana twice in the list of customers. Watch what the join does with it.",
+   "pause": 0.55,
+   "chapter": "Rows that multiply"
+  },
+  {
+   "id": "s3l2",
+   "text": "Order five hundred and one finds two Anas. So it is written twice. The same with the next order. Our four orders have become six rows.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And now we add up the money. Before, it was fifteen euros. Now it is twenty-three. We have invented eight euros, with one single duplicate. If the key is repeated on both sides, a small table can explode into millions of rows.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Four small checks catch both accidents. One. Before the join: is the key really unique in the table that you look things up in? Two. Count the rows. After a left join, there must be exactly as many as before.",
+   "pause": 0.55,
+   "chapter": "Four checks"
+  },
+  {
+   "id": "s4l2",
+   "text": "Three. Add up one important number, before and after. The money, for example. It must not change. Four. List all the rows that found no partner, and read some of them with your own eyes.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "That takes two minutes. I know no better use of two minutes in the whole analysis.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Here it is in code. In Python, the join is called merge. Say which column is the key, and how to join. And then a small word that hardly anybody knows: validate, many to one. If the key is repeated, the program stops with an error.",
+   "pause": 0.55,
+   "chapter": "In Python and R"
+  },
+  {
+   "id": "s5l2",
+   "text": "The indicator adds a column that says where each row was found. In R, the same thing is called left join. You can state the relationship there, too. And the anti join gives you exactly the rows without a partner.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "So let the computer guard the join for you. It never gets tired, and it never thinks: that will be fine.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. A left join from a table with five hundred rows gives five hundred and twelve rows. What happened?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. You want all customers, also those without an order. Which table do you start from?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. An inner join has lost a third of the rows. What do you do first?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: the key is not unique in the second table. Some rows were copied.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: the customers. A left join keeps every row of the left table.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: look at the rows that found no partner. Very often, the keys are written differently.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Before and after every join, count your rows, and count your money.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}
