@@ -94,6 +94,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 087 The Friday that never happened in Samoa, 2011. Verdict "TGI Saturday". `In6uVuzA5wI`, 30 Dec 01:00
 - 088 The pub snowed in with a band for three nights, 2021. Verdict "Snow problem". `MAznrkqsA9I`, 30 Dec 03:00
 - 089 The clock that runs backwards on purpose, 2014. Verdict "Back in time". `oXrNy8v6BWg`, 30 Dec 05:00
+- 090 The swan who fell in love with a pedal boat, 2006. Verdict "Boat in love". `yee3WlsbhUM`, 30 Dec 06:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
