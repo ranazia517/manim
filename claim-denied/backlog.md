@@ -85,6 +85,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 076 The coffee pot that got the first webcam, 1991. Verdict "Good grounds". `076-coffee/076-coffee.mp4`
 - 077 The bridge that did not meet in the middle, 2003. Verdict "Mind the gap". `077-bridge/077-bridge.mp4`
 - 078 The railway that patented a flying saucer, 1970. Verdict "Delayed". `078-saucer/078-saucer.mp4`
+- 079 The farmer who moved the border of France, 2021. Verdict "Borderline". `079-border/079-border.mp4`
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
