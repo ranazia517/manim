@@ -3,7 +3,7 @@ lesson({
   about: "Where is a cubic above a line, and where below? You will read solution sets from a graph, solve cubic inequalities from the factors, and deal with a squared bracket, which hides a trap.",
   learn: ["How to read f(x) > 0 and f(x) < d from a graph", "How to solve a cubic inequality from its factors", "What a repeated root does to the answer", "How to write solution sets with several parts"],
   tags: ["cubic inequalities", "inequalities from graphs", "solution sets", "sign of a cubic"],
-  thumb: { scene: 1, at: "c", words: ["Above or", "BELOW?"], view: [60, 110, 1500] },
+  thumb: { words: ["Above or", "BELOW?"], draw: (s) => { const P = s.ax({ x: [-5, 6, 1], y: [-9, 9, 3], box: [150, 130, 1000, 860], size: 40, ticks: false }), f = (x) => 0.32 * (x + 3) * (x - 1) * (x - 4), F = (c, a, b) => { P.curve((x) => (x >= a && x <= b ? f(x) : NaN), c, { w: 18 }).in(0.1); P.seg([[a, 0], [b, 0]], c, 20).in(0.1); }; F("r", -5, -3); F("e", -3, 1); F("r", 1, 4); F("e", 4, 6); [-3, 1, 4].forEach((x) => P.pt(x, 0, "ink", 16).in(0.1)); } },
   scenes: [
     { k: "hook", chapter: "When is the water too high?",
       say: ["The water in a harbour goes up and down. A big ship can enter only when the water is higher than a certain [a]level.", "The captain has no equation. The captain has a [b]graph, and a horizontal line. When is the curve above the line? From here to here, and again from [c!ding*0.4]here.", "That is an inequality, solved with a picture. In your syllabus, you do exactly this with [d]cubic graphs. The curve is given, or you draw it from three brackets. Then you read the answer."],
