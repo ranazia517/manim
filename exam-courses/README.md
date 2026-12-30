@@ -12,7 +12,7 @@ AM (A Level Mathematics 9709), AP (A Level Physics 9702). `plan.txt` is the sour
     ./t shots AM1.2 /tmp/x.jpg s3l2.end s0l1+4    # single moments
     ./t make AM1.2 AM1.3 ...       # voice, build, check, thumbnail, video, copy to $OUT; about 4 minutes each. Run in the background.
 
-Google Drive: `python3 drive.py list AM1.2 ...`, the batch action of the Drive connector, `python3 drive.py put answer.txt AM` (see drive.py).
+Google Drive: `python3 drive.py list AM1.2 ...`, the batch action of the Drive connector, `python3 drive.py put ids.txt AM1.2 ...` (see drive.py).
 
 Voices and videos each take a lock, so only one of each runs at a time. Then look at frames of the finished video: `./frames.sh AM1.2`.
 
@@ -27,9 +27,9 @@ About 1,100 to 1,500 words, 7 to 12 minutes; the last lesson of a unit works thr
   (names in ../age-course/sounds.py). `["Pause the video.", 8]` waits 8 seconds and shows a clock.
 - Moments in drawings: `"a"`, `"a+0.5"`, `"3"` (third line), `"3+1.2"`, `"3.end"`, a number (seconds of the scene).
 - `q`, `marks`: the question card. `work: [[moment, tex, "M1", note], ...]`: the solution; tex starting with `!` is a
-  highlighted answer, `#` is plain words. `lay: { size, gap }` when it gets long. `points`, `wrong`, `right`.
+  highlighted answer, `#` is plain words. `lay: { size, gap }` when it gets long. `points`, `wrong`, `right`. `traps: [[moment, wrong tex, moment, right tex], ...]` for the trap scene.
 - `draw: (s) => {...}`: x 0 to 1920, y 0 to 1080. Beside `work`, stay right of x = 1200. Used most: `s.t` text, `s.f` formula with
-  `\p{name}{}` parts (`.hl .show .note`), `s.ax` graph (`.curve .live .area .pt .run .seg .vec .t`), `s.val` moving value,
+  `\p{name}{}` parts (`.hl .show .note`), `s.ax` graph (`.curve .live .area .pt .run .seg .vec .t .circ .corner`; `eq: true` for the same scale on both axes), `s.val` moving value,
   `s.box .dot .ln .arr .poly .ang .seg .vec .card .tree .num .g`. Every thing takes `.in(moment)`, `.out`, `.mv`, `.fd`, `.pulse`.
 - TeX macros: `\u{kg}` unit, `\d`, `\dd{}`, `\v{}` bold vector, `\vv{AB}`, `\col{}`, `\so`, `\E`, `\P`, `\Var`.
 - g is 9.8 in OP, 9.81 in AP, 10 in the mechanics of AM.
