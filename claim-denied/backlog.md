@@ -141,6 +141,8 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 132 The lost property office, London, 2015. Verdict "Not keepers". For 2 Jan 00:00 UTC.
 - 133 The 639-year concert, Halberstadt, since 2001. Verdict "No rush". For 2 Jan 02:00 UTC.
 - 134 The pitch drop nobody saw fall, Brisbane, since 1927. Verdict "Perfect pitch". For 2 Jan 04:00 UTC.
+- 135 The front door in two countries, Baarle. Verdict "Open and shut". For 2 Jan 06:00 UTC. Drive copy still to do.
+- 136 The rat with a gold medal, Cambodia, 2020. Verdict "By a nose". For 2 Jan 08:00 UTC. Drive copy still to do.
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
