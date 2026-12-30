@@ -9,6 +9,13 @@ const CARD = { OM: ["O Level", "Mathematics", "4024", "O Level Maths 4024"], OA:
 const PDF = { OM: "744869-2028-2030", OA: "744873-2028-2030", OP: "764158-2029", AM: "744634-2028-2030", AP: "744626-2028-2030" };
 const plain = (s) => s.replace(/</g, "＜").replace(/>/g, "＞"), slugOf = (l) => `${l.id}-${l.title.normalize("NFD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 globalThis.r = String.raw;
+// The voice reads a lone "a" as the article, "uh". Where it is a letter (a variable, point A), say "eigh"; captions keep the a.
+// Write a~ in a lesson to force the letter where these rules miss it.
+const NEXT = /^(plus|minus|times|is|are|and|or|to|equals|over|squared|cubed|must|can|has|goes|cannot|lies|on|in|[b-zB-Z])[,.:;?!]?$/;
+const letterA = (s) => { const w = s.split(" "); return w.map((x, i) => {
+  const m = /^(["(]?)([aA])(~?)([,.:;?!)]*)$/.exec(x); if (!m) return x;
+  const first = !i || /[.?!:]$/.test(w[i - 1]), n = w[i + 1] || "", sign = /^(plus|minus|times)[,.]?$/.test(n) && (/^(sign|signs|in)\b/.test(w[i + 2] || "") || /[.,]$/.test(n));
+  return m[3] || m[4] || (m[2] === "A" && !first) || (NEXT.test(n) && !sign) ? `${m[1]}eigh${m[4]}` : x; }).join(" "); };
 let id;
 globalThis.lesson = (o) => {
   const L = ALL.find((l) => l.id === id); if (!L) throw new Error(`${id} is not in the plan`);
@@ -25,7 +32,7 @@ globalThis.lesson = (o) => {
       }).join(" ");
       const line = { id: key, text, pause: stop ?? (last ? 1.4 : 0.8) };
       if (stop >= 4) { z.clocks.push([j + 1, stop - 0.4]); for (let q = 1; q < stop; q++) sounds.push([`${key}.end+${q}`, "click", 0.16]); }
-      let say = text; for (const [a, b] of Object.entries(o.say || {})) say = say.replaceAll(a, b); if (say !== text) line.say = say;
+      line.text = text.replace(/~/g, ""); let say = text; for (const [a, b] of Object.entries(o.say || {})) say = say.replaceAll(a, b); say = letterA(say); if (say !== line.text) line.say = say;
       if (!j) line.chapter = z.chapter || z.tag || { hook: "Why this matters", ex: "Worked example", exam: "Exam question", trap: "Common mistakes", recap: "Summary" }[z.k] || L.title;
       lines.push(line);
     });
