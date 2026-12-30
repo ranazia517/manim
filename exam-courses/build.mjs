@@ -83,7 +83,7 @@ window.READY = Promise.all(FACES.map((f) => document.fonts.load(f, "aπ×²"))).
 </body>
 </html>
 `);
-  writeFileSync(join(dir, "thumb.json"), J({ course: code, name, ...o.thumb }) + "\n");
+  writeFileSync(join(dir, "thumb.json"), J({ course: code, name, ...o.thumb, ...(o.thumb?.draw ? { draw: String(o.thumb.draw) } : {}) }) + "\n");
   const n = lines.reduce((a, l) => a + l.text.split(" ").length, 0), wait = lines.reduce((a, l) => a + l.pause, 0);
   console.log(slug, n, "words, about", (n / 135 + wait / 60).toFixed(1), "min");
 };
