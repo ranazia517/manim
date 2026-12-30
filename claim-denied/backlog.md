@@ -135,6 +135,8 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 - 126 The man who beat a horse, Wales, 2004. Verdict "Giddy up". For 1 Jan 12:00 UTC.
 - 127 The fake town that became real, New York, around 1930. Verdict "On the map". For 1 Jan 14:00 UTC.
+- 129 The bank sent by post, Vernal, Utah, 1916. Verdict "Heavy mail". For 1 Jan 18:00 UTC.
+- 130 The village painted blue, Juzcar, Spain, 2011. Verdict "True blue". For 1 Jan 20:00 UTC.
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
