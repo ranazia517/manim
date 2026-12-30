@@ -1,0 +1,178 @@
+{
+ "title": "23.2 Why simple fixes fail",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Why Simple Fixes for Missing Data Fail | Statistics 23.2",
+  "about": "Delete the row. Put in the average. Carry the last value forward. Everybody has done it, and most programs do it for you. With people whose real weight we know, we test five popular quick fixes and see exactly what each of them breaks.",
+  "learn": [
+   "Throwing out rows",
+   "Filling in the average",
+   "Filling in the line",
+   "Carrying the last value forward",
+   "An extra box for “unknown”",
+   "The common mistake"
+  ],
+  "references": [
+   "Sterne et al., Multiple imputation for missing data: potential and pitfalls, 2009: https://doi.org/10.1136/bmj.b2393",
+   "Little et al., The prevention and treatment of missing data in clinical trials, 2012: https://doi.org/10.1056/NEJMsr1203730",
+   "van Buuren, Flexible Imputation of Missing Data: https://stefvanbuuren.name/fimd/"
+  ],
+  "tags": [
+   "missing data",
+   "complete case analysis",
+   "mean imputation",
+   "LOCF",
+   "listwise deletion",
+   "imputation"
+  ],
+  "next": "23.3 Multiple imputation"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Same people as last time, and the second world: tall people are more often missing. The true average's seventy-seven point eight. Quick fix number one: delete every row with a hole. That's called complete case analysis. It's the default in nearly every program.",
+   "pause": 0.55,
+   "chapter": "Throwing out"
+  },
+  {
+   "id": "s0l2",
+   "text": "Result: seventy-four point four. Wrong. And the interval around it doesn't even contain the truth, although we calculated everything correctly. With a larger sample, it'd only be more certain, and just as wrong.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "But let's be fair. There are cases where it's all right. If the holes come from pure chance, and there are only a few. And there's a less well-known one: if you want a regression, and whether a row's missing depends only on the X variables, not on Y, then the line stays right! You've got fewer tall people, but the ones who are there tell you the truth about tall people. So deleting isn't always bad. It's only bad when you do it without thinking. If you do it, say how many, and compare those you've kept with those you've lost.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Quick fix number two, and it's everywhere: put the average into every hole. It looks so nice. No holes left! Now watch what it does to the picture. All five hundred six missing people now weigh exactly seventy-four point four. A dead straight row of identical twins.",
+   "pause": 0.55,
+   "chapter": "The average"
+  },
+  {
+   "id": "s1l2",
+   "text": "The average hasn't got any better. It's still wrong. But everything else is now broken as well. The spread: sixteen point six kilos in truth, eleven point nine here. The correlation with height: zero point four five in truth, zero point two two here. Halved! Because the twins don't care how tall they are.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "And the worst thing: the software believes that you've got one thousand two hundred fifty-seven real measurements. It gives you a standard error of zero point three four. But even with all the real data, it'd be zero point four seven. So you've deleted information, and got more precise. That's magic, and in statistics, magic's always a mistake. Filling in the average is about the only method you can simply forbid.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Number three's cleverer: use what you know. Draw the line through the complete people, and put each missing one on it, according to their height. That's called regression imputation. The average's nearly right now: seventy-seven point four.",
+   "pause": 0.55,
+   "chapter": "The line"
+  },
+  {
+   "id": "s2l2",
+   "text": "But look at the picture. The red ones lie on the line like pearls on a string. Real people don't do that! Real people are above and below. So now, the spread's too small, thirteen instead of seventeen, and the correlation's too high. Everything looks tidier than the world is. Machine learning people do this all the time, with ever better forecasts. The better the forecast, the prettier the pearls.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "The repair suggests itself: add some noise. Each person gets their place on the line, plus a random push, as large as the real spread around the line. Now the red ones look like real ones. Spread: fifteen point eight. Correlation: point four one. That's called stochastic imputation, and the picture's right at last. Only one mistake's still in there. The software still thinks that all the numbers are genuine. We'll solve that in the next lesson.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Number four comes from medicine. A study over eight weeks, and someone leaves after week three. What do you enter for the end? The last value that you've got. It's simply carried forward, L O C F: last observation carried forward. For decades, that was the standard in drug studies.",
+   "pause": 0.55,
+   "chapter": "Last value"
+  },
+  {
+   "id": "s3l2",
+   "text": "It sounds careful, but it isn't. Here's a depression score, high's bad. Most people get better by themselves over time. If you freeze someone at week three, you're saying: from here on, nothing changed. For a person who's improving, that's too bad. In a disease that gets worse, like dementia, it's far too good! Whoever leaves early is preserved at their best. If more people leave the drug group because of side effects, the drug seems to protect the brain.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "So the direction of the mistake depends on the illness, and on who leaves. That's not careful. It's just unknown. A panel of experts for the American drug authority advised against it in twenty ten. If you see it in an old study, be suspicious.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Number five looks honest: make an extra box. Income: low, middle, high, unknown. For a table that describes your data, that's fine. That's how it should be. But in a regression, as a control variable, it's treacherous.",
+   "pause": 0.55,
+   "chapter": "Unknown"
+  },
+  {
+   "id": "s4l2",
+   "text": "Why? In the group unknown, there are rich and poor people, all mixed. For them, you haven't controlled for income at all! If income's a confounder, the old bias is back in this part. And your slope's a mixture of a clean one and a dirty one. The same goes for the trick with the zero: put zero into the holes, and a column next to it that says, here was a hole. That's biased as well, even when the holes come from pure chance.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "There's one exception. In a forecast, you only care about whether it works. Then the fact that somebody hasn't answered can be a useful signal. A loan applicant who leaves the income box empty tells you something. And in a randomized experiment, you may do it for a value from before the start. For everything else: hands off.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Five quick fixes. Let's line them up. Deleting: the average's wrong as soon as the holes aren't pure chance. The average: breaks everything. The line: too tidy. The last value: unknown. The extra box: bad for causes. The noisy line: the picture's right, only the certainty isn't.",
+   "pause": 0.55,
+   "chapter": "Common mistake"
+  },
+  {
+   "id": "s5l2",
+   "text": "And what do they have in common? Every one of them invents one number for every hole, and then forgets that it was invented. But a number that you don't know is not a number. It's a whole range of possible numbers. Some more likely, some less.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "If you take that seriously, the solution's nearly there already. Don't fill in once, but several times. Every time a bit differently, as widely as you really don't know. Then do your analysis on every one of these tables, and see how much the results differ. If they're all the same, then the holes don't matter. If they jump, then you know how much you don't know. It's an idea by Donald Rubin, and it's called multiple imputation.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. You fill in the average for half the people. What happens to the correlation?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Your program fills the holes with a very good forecast. What's still wrong?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Someone with worsening dementia leaves the study early. Is the last value careful?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: it shrinks. The filled-in ones don't follow the pattern.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: the noise is missing. Everything looks too tidy and too certain.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. It keeps them at their best.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "One invented number for a hole is always too certain. A missing value isn't a number, it's a range.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

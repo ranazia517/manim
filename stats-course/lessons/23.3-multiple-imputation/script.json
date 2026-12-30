@@ -1,0 +1,178 @@
+{
+ "title": "23.3 Multiple imputation",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Multiple Imputation and Rubin's Rules | Statistics 23.3",
+  "about": "The best general answer to holes in a table: fill them in several times, analyse every version, and put the results together with two simple rules. Step by step with 1,257 people, up to a real question: how many Dutch adults are obese, when they only tell you their weight?",
+  "learn": [
+   "Three steps",
+   "How to fill in properly",
+   "Rubin's rules",
+   "Better helpers",
+   "Many columns with holes",
+   "A real application"
+  ],
+  "references": [
+   "Rubin, Multiple Imputation for Nonresponse in Surveys, 1987: https://doi.org/10.1002/9780470316696",
+   "van Buuren and Groothuis-Oudshoorn, mice, 2011: https://doi.org/10.18637/jss.v045.i03",
+   "Sterne et al., 2009: https://doi.org/10.1136/bmj.b2393"
+  ],
+  "tags": [
+   "multiple imputation",
+   "rubin's rules",
+   "mice",
+   "chained equations",
+   "missing data",
+   "fraction of missing information"
+  ],
+  "next": "23.4 Likelihood and weighting for missing data"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Three steps. First: make several complete tables out of one table with holes. In each one, the holes are filled a bit differently. The real numbers stay the same everywhere. Second: do your analysis in each table, exactly as if nothing had ever been missing. An average, a regression, whatever you want. Third: put the results together.",
+   "pause": 0.55,
+   "chapter": "Three steps"
+  },
+  {
+   "id": "s0l2",
+   "text": "The beauty of it's the division of labour. You solve the problem of the holes once, at the beginning. After that, you can use every ordinary method you know. You only have to do it several times.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "And a misunderstanding to clear up at once: this isn't inventing data. Nobody claims to know what this person weighs. The filled-in numbers aren't the goal. They're a tool, to calculate how uncertain you are. If you want to guess single values, take the best forecast. If you want to know what's true about the whole group, and how sure you can be, then you need the noise, and you need it more than once.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "How do you fill in properly? Take a person, one metre ninety tall, weight unknown. The line through the complete ones says: about eighty-seven kilos. Then you add a random push, because people of the same height vary. That's what we had already. But something's still missing.",
+   "pause": 0.55,
+   "chapter": "Filling in"
+  },
+  {
+   "id": "s1l2",
+   "text": "The line itself isn't certain! It was drawn from only seven hundred fifty-one people. Other people, another line. So for every table, you first draw a new line, from the cloud of possible lines. And then the push. Two kinds of not knowing: where's the line, and where's the person around it?",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "If you leave out the first one, your results are a bit too certain. A Bayesian will nod: that's a draw from the posterior, and then from the prediction. Exactly right. And if the data are skewed, there's a neat trick: predictive mean matching. Look for a few real people with nearly the same forecast, pick one of them at random, and copy their real number. Then nobody'll ever weigh minus three kilos, or have two and a half children.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now we've got twenty tables, and twenty averages. Here they are: seventy-seven point eight, seventy-eight point one, seventy-seven point four. The answer's simply their mean: seventy-seven point six. The truth was seventy-seven point eight. Rule one.",
+   "pause": 0.55,
+   "chapter": "Rubin's rules"
+  },
+  {
+   "id": "s2l2",
+   "text": "Rule two's for the uncertainty. It comes from two sources. Within: how uncertain is each table by itself? That's the ordinary standard error. Between: how much do the twenty results differ from one another? That's the price of the holes. You add up the variances. Within, plus between, and a little extra, because twenty isn't infinite.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Point four five squared, plus point four three squared, gives point six three. The full data would've given point four seven. So we're less certain than with all the numbers, exactly as it should be! And from the two parts, you get something very useful. What share of the uncertainty comes from the holes? Here, forty-nine percent. That's called the fraction of missing information. It's the honest answer to the question of how much the holes hurt you. Not the share of empty boxes.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Forty-nine percent's a lot. Can we do better? Yes, with better helpers. In our table, there's another column: what people themselves say they weigh. That's not quite true, but it's close. Its correlation with the measured weight's zero point nine eight.",
+   "pause": 0.55,
+   "chapter": "Helpers"
+  },
+  {
+   "id": "s3l2",
+   "text": "If we use it for the filling in, the picture changes completely. The answer: seventy-seven point eight. The standard error: point four eight, practically as with all the data. The holes now cost three percent of the information instead of forty-nine. Although just as many boxes are empty!",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "So collect helpers. And put them all in: everything that explains why something's missing, and everything that resembles the missing value. In particular, put in the outcome. That feels forbidden, but it's a must. If you leave out Y when filling in X, you're saying: X has nothing to do with Y. And then your result shows exactly that: too little. The rule: everything that appears in your analysis later has to be in the filling in. Rather one too many than one too few.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "In real life, there aren't holes in one column but in all of them. Age is missing here, income there, blood pressure somewhere else. Then you go round in circles. Start with rough guesses in all the holes. Then take the first column, forget its guesses, and fill it in from all the others. Then the second. Then the third.",
+   "pause": 0.55,
+   "chapter": "Chained"
+  },
+  {
+   "id": "s4l2",
+   "text": "And again from the start. After ten rounds or so, everything has settled down. That's called chained equations, and the famous R package for it's called mice. Each column gets the model that suits it: a line for weight, a logistic curve for yes and no, and so on. You do the whole thing twenty times, and you've got twenty tables.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "How many tables do you need? In the old days, people said five. Today, a rule of thumb's: as many as you've got percent of missing data. Forty percent, forty tables. It only costs computing time. And look at the result! Draw the filled-in values next to the real ones. They needn't be the same, but you should be able to explain why they're different.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "And now a real question, not a game. How many adults in the Netherlands are obese? Eight hundred three people were asked for their height and their weight. According to their own words: fifteen point two percent.",
+   "pause": 0.55,
+   "chapter": "For real"
+  },
+  {
+   "id": "s5l2",
+   "text": "But we know from the other study, with both numbers, that people cheat a bit. A little taller, a little lighter. In the eight hundred three, the true weight's missing for everybody. One hundred percent holes! Can you fill that in? Yes. Because in the other study we've seen how what people say goes with what's true.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Fifty times filled in, with sex, age and reported numbers. The result: nineteen point eight percent, plus or minus three. Nearly a third more than people admit. That's multiple imputation at its best: one small expensive study teaches you how to correct a large cheap one. The assumption's out in the open: that people in both studies fib in the same way. And it fails, like everything built on M A R, when the reason for the hole's hidden in the hole itself. There's another road to the same goal, without filling in anything at all. That's next.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. All twenty tables give exactly the same result. What does that tell you?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Should the outcome be used when you fill in the explaining variables?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Can you average the twenty tables into one, and then do the analysis?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: the holes don't matter for this question.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: yes, always. Otherwise the connection gets too weak.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. Then you're back to the pearls on a string. First analyse, then combine.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Fill in several times, analyse every table, combine at the end. The differences between the tables are the price of the holes.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}
