@@ -1,0 +1,422 @@
+1
+00:00:02,300 --> 00:00:07,380
+There are two ways to shut a back door.
+Way one: a model for the outcome.
+
+2
+00:00:07,460 --> 00:00:12,340
+What would this person earn, given
+their age, their education, their past?
+
+3
+00:00:12,420 --> 00:00:15,990
+Then predict for every participant what
+they'd have got without the training,
+
+4
+00:00:16,070 --> 00:00:19,943
+and subtract. That bets on
+the outcome model being right.
+
+5
+00:00:20,493 --> 00:00:25,780
+Way two: a model for the treatment. The
+propensity score, from the last lesson.
+
+6
+00:00:25,860 --> 00:00:29,474
+It bets on that one being right.
+Two completely different bets!
+
+7
+00:00:30,024 --> 00:00:34,920
+And in practice, you never know which
+one's right. Both are simplifications.
+
+8
+00:00:35,000 --> 00:00:39,170
+If your curve's bent and you draw
+a straight line, way one's biased.
+
+9
+00:00:39,250 --> 00:00:42,850
+If you've forgotten an interaction
+in the score, way two's biased.
+
+10
+00:00:42,930 --> 00:00:47,050
+So do we have to choose? No.
+There's a formula that uses both,
+
+11
+00:00:47,130 --> 00:00:50,547
+and it's right if at least one of
+them is right. No matter which.
+
+12
+00:00:51,547 --> 00:00:54,440
+The idea's as simple
+as good craftsmanship.
+
+13
+00:00:54,520 --> 00:00:58,651
+First predict. Then look at how
+wrong you were, and correct by that.
+
+14
+00:00:59,201 --> 00:01:02,910
+Step one: the outcome model
+gives a prediction for everybody,
+
+15
+00:01:02,990 --> 00:01:08,100
+once with and once without the treatment.
+The average difference is the first guess.
+
+16
+00:01:08,180 --> 00:01:12,870
+Step two: for the people we've really
+seen, we know the error of the prediction,
+
+17
+00:01:12,950 --> 00:01:18,140
+the residual. Average these residuals,
+weighted with the propensity score.
+
+18
+00:01:18,220 --> 00:01:19,894
+And add that to the first guess.
+
+19
+00:01:20,444 --> 00:01:23,220
+This is called the augmented
+estimator, A I P W.
+
+20
+00:01:23,300 --> 00:01:28,810
+The formula looks bad, but read it in
+two parts. On the left, the prediction.
+
+21
+00:01:28,890 --> 00:01:32,850
+On the right, the weighted error.
+If the predictions are perfect,
+
+22
+00:01:32,930 --> 00:01:36,145
+the right part's zero,
+and there's nothing to correct.
+
+23
+00:01:37,145 --> 00:01:38,990
+Now let's try to break it.
+
+24
+00:01:39,070 --> 00:01:43,170
+Case one: the outcome model's
+wrong, but the score's right.
+
+25
+00:01:43,250 --> 00:01:45,200
+Then the predictions are off.
+
+26
+00:01:45,280 --> 00:01:48,420
+But the weighted errors
+measure exactly by how much,
+
+27
+00:01:48,500 --> 00:01:51,760
+because the weights make the
+treated look like everybody.
+
+28
+00:01:51,840 --> 00:01:53,295
+The correction puts it right.
+
+29
+00:01:53,845 --> 00:01:57,620
+Case two: the score's wrong,
+but the outcome model's right.
+
+30
+00:01:57,700 --> 00:02:01,460
+Then the residuals are pure
+chance, with a mean of zero.
+
+31
+00:02:01,540 --> 00:02:05,850
+And if you weight pure chance with
+wrong weights, zero's still zero.
+
+32
+00:02:05,930 --> 00:02:07,498
+The correction does no harm.
+
+33
+00:02:08,048 --> 00:02:12,050
+Case three: both are wrong.
+Then it's wrong, too.
+
+34
+00:02:12,130 --> 00:02:14,420
+Sometimes even worse than
+either of them alone.
+
+35
+00:02:14,500 --> 00:02:18,270
+So two chances, not a guarantee.
+In the simulation,
+
+36
+00:02:18,350 --> 00:02:22,896
+you can see it: three mountains sit on the
+truth, and only the fourth's beside it.
+
+37
+00:02:23,896 --> 00:02:28,650
+Back to LaLonde. Three estimates
+for the effect on the participants.
+
+38
+00:02:28,730 --> 00:02:33,110
+The outcome model alone: plus one
+thousand six hundred forty-eight.
+
+39
+00:02:33,190 --> 00:02:36,690
+The weights alone: one thousand
+two hundred and fourteen.
+
+40
+00:02:36,770 --> 00:02:39,970
+Doubly robust: one thousand
+two hundred and thirty-one.
+
+41
+00:02:40,050 --> 00:02:44,632
+The truth, from the experiment:
+one thousand seven hundred ninety-four.
+
+42
+00:02:45,182 --> 00:02:49,980
+All three are miles away from the
+naive minus six hundred thirty-five.
+
+43
+00:02:50,060 --> 00:02:52,620
+And all are well within
+their margin of error,
+
+44
+00:02:52,700 --> 00:02:55,020
+which is almost eight hundred dollars.
+
+45
+00:02:55,100 --> 00:03:00,627
+So here, double didn't bring us closer.
+It's no magic trick for a single data set.
+
+46
+00:03:01,177 --> 00:03:03,340
+What it brings is insurance.
+
+47
+00:03:03,420 --> 00:03:07,730
+If both ways give similar answers,
+you can sleep more peacefully.
+
+48
+00:03:07,810 --> 00:03:12,510
+If they contradict each other wildly,
+then at least one of the models is wrong,
+
+49
+00:03:12,590 --> 00:03:16,452
+and you should look for the reason.
+So always report all three.
+
+50
+00:03:17,452 --> 00:03:21,840
+Doubly robust has a second gift,
+and today it may be the bigger one.
+
+51
+00:03:21,920 --> 00:03:24,680
+You can use machine
+learning for both parts!
+
+52
+00:03:24,760 --> 00:03:29,220
+Random forests, boosting,
+whatever you like, from module fourteen.
+
+53
+00:03:29,300 --> 00:03:33,089
+Because curves and interactions,
+a machine finds on its own.
+
+54
+00:03:33,639 --> 00:03:36,380
+With a single model, that'd be dangerous.
+
+55
+00:03:36,460 --> 00:03:41,060
+These methods shrink, and so they
+bring a small bias into your effect.
+
+56
+00:03:41,140 --> 00:03:45,380
+In the doubly robust formula,
+the two errors are multiplied.
+
+57
+00:03:45,460 --> 00:03:48,730
+Ten percent times ten
+percent makes one percent.
+
+58
+00:03:48,810 --> 00:03:51,346
+So two mediocre models give a good answer.
+
+59
+00:03:51,896 --> 00:03:53,340
+There's one more rule:
+
+60
+00:03:53,420 --> 00:03:56,630
+never judge a person with a
+model that's seen them before.
+
+61
+00:03:56,710 --> 00:04:01,920
+So split the data into five parts. Fit on
+four, predict for the fifth, and go round.
+
+62
+00:04:02,000 --> 00:04:07,190
+That's called cross-fitting, and the whole
+thing's called double machine learning.
+
+63
+00:04:07,270 --> 00:04:10,190
+The machine does the boring
+part, the prediction.
+
+64
+00:04:10,270 --> 00:04:12,205
+The causal question stays with you.
+
+65
+00:04:13,205 --> 00:04:16,620
+And what can't it do?
+A hidden cause remains hidden.
+
+66
+00:04:16,700 --> 00:04:21,390
+Doubly robust means: robust against
+a wrong shape of the models.
+
+67
+00:04:21,470 --> 00:04:25,216
+Not against missing columns!
+That's confused all the time.
+
+68
+00:04:25,766 --> 00:04:28,260
+Nor does it help if there's no overlap.
+
+69
+00:04:28,340 --> 00:04:32,490
+If scores close to zero turn up,
+the weights explode again.
+
+70
+00:04:32,570 --> 00:04:35,960
+And it doesn't tell you which
+variables are bad controls.
+
+71
+00:04:36,040 --> 00:04:40,465
+Throw a collider into a clever machine,
+and you'll get a cleverly wrong answer.
+
+72
+00:04:41,015 --> 00:04:43,580
+So far in this module,
+we've always assumed:
+
+73
+00:04:43,660 --> 00:04:45,560
+we've measured all the back doors.
+
+74
+00:04:45,640 --> 00:04:50,360
+That's a brave sentence. Often nobody
+believes it, not even the author.
+
+75
+00:04:50,440 --> 00:04:53,610
+In the next five lessons,
+we'll do without it. We'll look
+
+76
+00:04:53,690 --> 00:04:57,740
+for situations in which the world itself
+has made something like an experiment.
+
+77
+00:04:57,820 --> 00:05:01,310
+A law that applies on one side of
+a border, and not on the other.
+
+78
+00:05:01,390 --> 00:05:06,487
+A birthday. A drawn number. We start with
+two states and a hamburger restaurant.
+
+79
+00:05:07,487 --> 00:05:09,663
+Your turn. Here are three problems.
+
+80
+00:05:10,213 --> 00:05:13,980
+One. The score model's wrong,
+the outcome model's right.
+
+81
+00:05:14,060 --> 00:05:16,485
+Is the doubly robust estimate biased?
+
+82
+00:05:17,285 --> 00:05:21,125
+Two. You haven't measured motivation.
+Does doubly robust help?
+
+83
+00:05:21,925 --> 00:05:25,317
+Three. Why do you predict for
+people whom the model hasn't seen?
+
+84
+00:05:26,017 --> 00:05:27,809
+Stop the video, and try them.
+
+85
+00:05:33,809 --> 00:05:35,009
+One: no.
+
+86
+00:05:35,490 --> 00:05:38,199
+Two: no. That's not what
+it's robust against.
+
+87
+00:05:38,899 --> 00:05:41,843
+Three: otherwise,
+its errors look too small.
+
+88
+00:05:42,943 --> 00:05:47,509
+Predict the outcome, correct with the
+weights. Then one right model is enough.
