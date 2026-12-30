@@ -3,7 +3,7 @@ lesson({
   about: "Sine and cosine do not stop at 90 degrees. You will read them from a circle for every angle, meet secant, cosecant and cotangent, and find exact values without a calculator.",
   learn: ["What sine, cosine and tangent mean for any angle", "How to find the sign in each quarter of the circle", "What sec, cosec and cot are", "How to find exact values without a calculator"],
   tags: ["secant cosecant cotangent", "unit circle", "exact values", "trigonometry any angle"],
-  thumb: { scene: 1, at: "d", words: ["sin 210°?", "Use a CIRCLE"], view: [80, 90, 1700] },
+  thumb: { words: ["sin 210°?", "Use a CIRCLE"], draw: (s) => { const C = [660, 510], R = 360, p = s.on(C, R, 210); s.ln([[230, 510], [1090, 510]], "ink", 7).in(0.1); s.ln([[660, 90], [660, 930]], "ink", 7).in(0.1); s.circ(C, R, "b", 14).in(0.1); s.ln(s.arcd(C, 110, 0, 210), "e", 14).in(0.1); s.ln([C, p], "b", 16).in(0.1); s.ln([[p[0], 510], p], "r", 22).in(0.1); s.dot(p[0], p[1], 28, "o", { st: "ink" }).in(0.1); s.t(780, 360, "210°", 100, { c: "e", w: 280 }).in(0.1); s.t(p[0] + 150, 760, "−½", 90, { c: "r", w: 160 }).in(0.1); } },
   scenes: [
     { k: "hook", chapter: "The big wheel",
       say: ["You sit in a big wheel, and it starts to [a]turn. How high are you above the middle?", "For the first quarter turn, a right-angled triangle gives the answer. But the wheel does not stop at ninety [b]degrees. It goes to one hundred and fifty, to two hundred, all the way [c]round.", "So sine must work for every angle. The height above the middle, that is [d!ding*0.4]sine."],
