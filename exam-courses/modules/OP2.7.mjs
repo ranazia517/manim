@@ -4,7 +4,7 @@ lesson({
   about: "A metal spoon and a wooden spoon at the same temperature, but one feels cold. You will learn how lattice vibrations and free electrons carry thermal energy through a solid, why liquids and gases are poor conductors, and how density changes drive a convection current.",
   learn: ["Good and bad thermal conductors, and an experiment to compare them", "Conduction: lattice vibrations and free electrons", "Why gases and liquids conduct badly", "Convection currents, explained with density"],
   tags: ["conduction", "convection", "convection current", "free electrons", "thermal conductor", "insulator"],
-  thumb: { scene: 0, at: "b+0.5", words: ["Same temperature,", "WHY COLDER?"], view: [60, 100, 1800], size: 100, y: 500 },
+  thumb: { words: ["Same temperature,", "WHY COLDER?"], draw: (s) => { [[250, "metal", "#aab3c2"], [680, "wood", "#b98548"]].forEach(([x, n, c]) => { s.box(x, 500, 46, 480, c, { st: "ink", sw: 10, r: 20 }).in(0.1); s.ln("M" + (x - 100) + " 190a100 140 0 1 0 200 0a100 140 0 1 0 -200 0Z", "ink", 10, { fill: c, o: 1 }).in(0.1); s.t(x, 800, n, 84, { w: 320 }).in(0.1); s.t(x + 150, 480, "20 °C", 78, { c: "b", w: 260 }).in(0.1); }); } },
   js: KIT + String.raw`
   // A pot of water, middle x, foot y.
   window.TANK = (s, x, y, w, h, when) => { s.box(x, y - h * 0.45, w - 20, h * 0.86, "#a9d2ea", { o: 0.85, r: 4 }).in(when, "fade"); s.ln([[x - w / 2, y - h], [x - w / 2, y], [x + w / 2, y], [x + w / 2, y - h]], "ink", 9).in(when, "fade"); };`,

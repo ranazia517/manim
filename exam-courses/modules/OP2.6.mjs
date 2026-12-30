@@ -4,7 +4,7 @@ lesson({
   about: "Heat a glass of ice, and for minutes the thermometer does not move. You will learn where that energy goes, read a heating curve, compare boiling with evaporation, and explain why sweating keeps you alive.",
   learn: ["Why temperature stays constant during a change of state", "Latent heat explained with particles", "The differences between boiling and evaporation", "What makes evaporation faster, and why it cools"],
   tags: ["latent heat", "evaporation", "boiling", "melting", "heating curve"],
-  thumb: { scene: 1, at: "4.end", words: ["Heating, but", "NOT HOTTER?"], view: [60, 130, 1840], size: 108, y: 500 },
+  thumb: { words: ["Heating, but", "NOT HOTTER?"], draw: (s) => { s.arr(110, 780, 110, 60, "ink", 11).in(0.1); s.arr(110, 780, 900, 780, "ink", 11).in(0.1); s.ln([[130, 720], [210, 600], [390, 600], [530, 280], [790, 280], [860, 150]], "r", 20).in(0.1); s.t(310, 670, "melting", 72, { c: "b", w: 320 }).in(0.1); s.t(660, 215, "boiling", 72, { c: "b", w: 320 }).in(0.1); s.t(260, 110, "°C", 80, { c: "ink", w: 160 }).in(0.1); s.t(800, 835, "time", 64, { c: "ink", w: 200 }).in(0.1); } },
   js: KIT + String.raw`
   // Temperature of heated ice after u of the way (0 to 1).
   window.HEAT = (u) => { const P = [[0, -20], [0.04, 0], [0.13, 0], [0.27, 100], [0.9, 100], [1, 130]]; for (let i = 1; i < P.length; i++) if (u <= P[i][0]) { const [a, b] = P[i - 1], [c, d] = P[i]; return b + ((d - b) * (u - a)) / (c - a); } return 130; };`,
