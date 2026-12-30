@@ -4,7 +4,7 @@ lesson({
   about: "A wave crosses the whole ocean, but the water does not. You will learn what a wave carries, the words wavelength, frequency, amplitude, crest and wavefront, the difference between transverse and longitudinal waves, and how to use wave speed = frequency × wavelength.",
   learn: ["Waves transfer energy without transferring matter", "Wavelength, frequency, amplitude, crest, trough, wavefront", "Transverse and longitudinal waves, with examples", "How to use v = fλ"],
   tags: ["waves", "transverse wave", "longitudinal wave", "wavelength", "frequency", "wave equation"],
-  thumb: { scene: 0, at: "c+1", words: ["The wave moves.", "THE DUCK DOESN'T"], view: [60, 120, 1800], size: 88, y: 505 },
+  thumb: { scene: 0, at: "c+1", words: ["The wave moves.", "THE DUCK DOESN'T"], focus: [0, 380, 1920, 700] },
   js: KIT + String.raw`
   // A longitudinal wave: vertical coils of a slinky from x0 to x1.
   window.SLINK = (s, y, x0, x1, when, { A = 30, L = 420, v = 260, n = 60, h = 70, c = "b", mark } = {}) => { for (let i = 0; i <= n; i++) { const X = x0 + ((x1 - x0) * i) / n; s.ln([[0, -h], [0, h]], i === mark ? "red" : c, i === mark ? 13 : 7).in(when, "fade").fn((q) => { q.x = X + A * Math.sin((2 * Math.PI * (X - v * s.now())) / L); q.y = y; }); } };`,

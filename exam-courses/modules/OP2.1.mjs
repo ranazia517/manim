@@ -4,7 +4,7 @@ lesson({
   about: "Ice, water and steam are made of exactly the same particles. Only their arrangement and their motion are different. You will learn to describe the three states, draw them correctly, and explain every property with particles and the forces between them.",
   learn: ["The properties of solids, liquids and gases", "How the particles are arranged and how they move", "The names of the changes of state", "How to explain a property with particles, for full marks"],
   tags: ["states of matter", "particle model", "solids liquids gases", "changes of state", "kinetic particle model"],
-  thumb: { scene: 2, at: "c+1", words: ["Same stuff,", "3 STATES"], view: [60, 150, 1800], size: 92, y: 520 },
+  thumb: { words: ["Same stuff,", "3 STATES"], draw: (s) => { [["solid", "b"], ["liquid", "e"], ["gas", "r"]].forEach(([n, c], k) => { const x = 200 + 330 * k; s.ln([[x - 140, 250], [x - 140, 800], [x + 140, 800], [x + 140, 250]], "ink", 9).in(0.1); s.t(x, 170, n, 84, { c, w: 330 }).in(0.1); const P = []; if (k < 2) for (let i = 0; i < 5; i++) for (let j = 0; j < 7; j++) P.push([x - 108 + 54 * i + (k ? 14 * Math.sin(i * 5 + j * 3) : 0), 770 - 54 * j + (k ? 10 * Math.cos(i * 3 + j * 7) : 0)]); else P.push([780, 330], [930, 420], [820, 520], [960, 620], [790, 700], [880, 760]); P.forEach(([a, b]) => s.dot(a, b, 25, c, { st: "ink", sw: 4 }).in(0.1)); }); } },
   js: KIT + String.raw`
   window.JAR = (s, x, y, w, h, when) => s.ln([[x - w / 2, y - h / 2], [x - w / 2, y + h / 2], [x + w / 2, y + h / 2], [x + w / 2, y - h / 2]], "ink", 9).in(when, "fade");`,
   scenes: [

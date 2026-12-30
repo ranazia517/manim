@@ -4,7 +4,7 @@ lesson({
   about: "The Eiffel Tower is about fifteen centimetres taller in summer. You will learn why hot things grow, which grow most, where expansion is a danger and where it helps, how a liquid-in-glass thermometer works, and how to change degrees Celsius into kelvin.",
   learn: ["Expansion explained with particles", "Why gases expand most and solids least", "Uses and problems of thermal expansion", "Converting between °C and K"],
   tags: ["thermal expansion", "thermometer", "kelvin", "temperature", "expansion of solids"],
-  thumb: { scene: 0, at: "a+1", words: ["Taller in", "SUMMER?"], view: [120, 130, 1700], size: 96, y: 515 },
+  thumb: { words: ["Taller in", "SUMMER?"], draw: (s) => { s.ln([[20, 860], [960, 860]], "ink", 9).in(0.1); EIFFEL(s, 250, 856, 560, 0.1); EIFFEL(s, 690, 856, 560, 0.1, () => 0.1); s.t(250, 940, "winter", 88, { c: "b" }).in(0.1); s.t(690, 940, "summer", 88, { c: "r" }).in(0.1); s.sun(890, 330, 70).in(0.1); s.ln([[190, 278], [780, 278]], "q", 6, { dash: "18 14" }).in(0.1); } },
   js: KIT + String.raw`
   window.EIFFEL = (s, x, y, h, when, f = () => 0) => s.g(x, y, (g) => { const k = h / 600, P = (l) => l.map(([a, b]) => [a * k, b * k]); g.ln(P([[-170, 0], [-90, -190], [-40, -400], [-8, -560], [8, -560], [40, -400], [90, -190], [170, 0], [110, 0], [60, -120], [0, -150], [-60, -120], [-110, 0]]), "ink", 5, { close: true, fill: "#a58a6c", o: 1 }); g.box(0, -190 * k, 210 * k, 18 * k, "#7a6149", { st: "ink", sw: 3, r: 2 }); g.box(0, -400 * k, 110 * k, 14 * k, "#7a6149", { st: "ink", sw: 3, r: 2 }); g.ln(P([[0, -560], [0, -620]]), "ink", 6); g.ln(P([[-90, -190], [40, -400]]), "#7a6149", 4); g.ln(P([[90, -190], [-40, -400]]), "#7a6149", 4); }).in(when, "fade").fn((v) => { v.sy = 1 + f(); });`,
   scenes: [

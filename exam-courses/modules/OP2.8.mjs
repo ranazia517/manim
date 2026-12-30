@@ -4,7 +4,7 @@ lesson({
   about: "The Sun warms your face through 150 million kilometres of empty space. You will learn what infrared radiation is, which surfaces emit and absorb it best, the two experiments you must know, and how pans, houses and a vacuum flask control all three kinds of energy transfer.",
   learn: ["Infrared radiation needs no medium", "How colour and texture change emission, absorption and reflection", "Experiments for good emitters and good absorbers", "Everyday uses: vacuum flask, houses, infrared thermometer"],
   tags: ["thermal radiation", "infrared", "emitter and absorber", "vacuum flask", "insulation", "thermal energy transfer"],
-  thumb: { scene: 6, at: "4+2", words: ["How does it", "STAY HOT?"], view: [40, 150, 1840], size: 112, y: 500 },
+  thumb: { words: ["How does it", "STAY HOT?"], draw: (s) => { s.g(560, 590, (g) => { g.ln("M-210 -250V330Q-210 390 -150 390H150Q210 390 210 330V-250Q210 -300 110 -310H-110Q-210 -300 -210 -250Z", "ink", 9, { fill: "#8b97a5", o: 1 }); g.ln("M-160 -230V290Q-160 340 -110 340H110Q160 340 160 290V-230L100 -290H-100Z", "ink", 5, { fill: "#fffdf7", o: 1 }); g.ln("M-118 -200V250Q-118 296 -80 296H80Q118 296 118 250V-200L88 -290H-88Z", "ink", 5, { fill: "#fffdf7", o: 1 }); g.ln("M-110 -150V250Q-110 288 -80 288H80Q110 288 110 250V-150Z", "none", 0, { fill: "#b8743a", o: 1 }); }).in(0.1); s.box(560, 270, 170, 120, "#c79a5f", { st: "ink", sw: 7, r: 10 }).in(0.1);  [470, 560, 650].forEach((x) => s.ln(`M${x} 170q-26 -36 0 -72t0 -72`, "q", 11).in(0.1)); } },
   js: KIT,
   scenes: [
     { k: "hook", chapter: "Through empty space",

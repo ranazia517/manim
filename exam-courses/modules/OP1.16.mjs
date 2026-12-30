@@ -4,7 +4,7 @@ lesson({
   about: "Why does a car crush itself on purpose in a crash? Momentum knows the answer. You will use p = mv, find speeds after collisions with conservation of momentum, and see how a longer time makes a force small enough to survive.",
   learn: ["Momentum p = mv, and why its direction matters", "Conservation of momentum in one dimension", "Impulse = force × time = change in momentum", "Why airbags and crumple zones save lives"],
   tags: ["momentum", "impulse", "conservation of momentum", "crumple zones", "collision problems"],
-  thumb: { scene: 6, at: "c", words: ["Crush the car,", "SAVE THE DRIVER"], view: [60, 280, 1800], size: 92, y: 500 },
+  thumb: { words: ["Crush the car,", "SAVE THE DRIVER"], draw: (s) => { s.box(1040, 600, 90, 740, "#9aa3ae", { st: "ink", sw: 8, r: 4 }).in(0.1); s.ln([[40, 973], [1000, 973]], "ink", 9).in(0.1); s.car(520, 790, 3.1, "#1f5fa8").in(0.1); s.poly([[990, 700], [900, 590], [905, 690], [810, 670], [880, 750], [820, 810], [990, 810]], "#ffd257", { o: 1, st: "r", sw: 8 }).in(0.1); s.f(420, 280, "F = \\frac{\\Delta p}{\\Delta t}", 150).in(0.1); } },
   js: KIT + String.raw`
   // A trolley, wheels on y; w wide; t is written on it.
   window.TRO = (s, x, y, w, c, t, when, { h = 90, tc = "w", size = 50 } = {}) => s.g(0, y, (g) => { g.box(0, -h / 2 - 26, w, h, c, { st: "ink", sw: 6, r: 8 }); [-w * 0.3, w * 0.3].forEach((p) => { g.dot(p, -22, 22, "ink"); g.dot(p, -22, 8, "#c3cad2"); }); g.t(0, -h / 2 - 28, t, size, { c: tc, w: 400 }); }).in(when, "fade").fn((v) => { v.x = x(); });`,
