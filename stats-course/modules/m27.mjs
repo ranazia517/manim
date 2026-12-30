@@ -90,7 +90,7 @@ lesson({
   keep: ["One function carries the whole distribution. And sums of random variables turn into simple products.", "One function, {g:the whole distribution}.\n{b:Sums} become {o:products}"],
 });
 lesson({
-  id: "27.3", yt: "Transforming Random Variables: The Jacobian as Stretching", thumb: { scene: 1, at: "end", words: "Stretched means thinner", c: "g", view: [40, 110, 1840], keep: true },
+  id: "27.3", yt: "Transforming Random Variables: The Jacobian as Stretching", thumb: { scene: 1, at: "end", words: "Stretched means thinner", c: "g", view: [0, 70, 1920], keep: true },
   about: "What happens to a density if you square, take logs, or bend the whole plane? One idea is enough: where the axis is stretched, the density gets thinner. With it, you get the log-normal, chi-square, and a machine that produces bell curves.",
   learn: ["The factory's riddle", "The rubber band", "Logs and incomes", "Two ways back", "The bent plane", "One machine for everything"],
   refs: ["Box and Muller, 1958: https://doi.org/10.1214/aoms/1177706645", "Durrett, Probability: Theory and Examples: https://services.math.duke.edu/~rtd/PTE/pte.html", "nist"],

@@ -90,7 +90,7 @@ lesson({
   keep: ["Slice it, project it, mix it: the multivariate normal always gives you another bell.", "Slice it, squash it, mix it:\n{g:always another bell}"],
 });
 lesson({
-  id: "22.3", yt: "Mahalanobis Distance and Hotelling's Test", thumb: { scene: 0, at: "e", words: "Who is further out?", c: "r", view: [40, 110, 1840], keep: true },
+  id: "22.3", yt: "Mahalanobis Distance and Hotelling's Test", thumb: { scene: 0, at: "e", words: "Who is further out?", c: "r", view: [0, 70, 1920], keep: true },
   about: "Two points, equally far from the centre. One's perfectly normal, the other's a forgery. A ruler alone can't tell them apart, you need one that knows the shape of the cloud. With two hundred Swiss banknotes we catch counterfeits, and test six averages with one single test.",
   learn: ["The ruler is wrong", "Making the cloud round", "Six measurements, one number", "Hotelling's test", "Why not six t-tests?", "Outliers that hide themselves"],
   refs: ["Hotelling, The generalization of Student's ratio, 1931: https://doi.org/10.1214/aoms/1177732979", "Swiss banknote data (Flury and Riedwyl, 1988), R package mclust: https://cran.r-project.org/package=mclust", "nist"],
@@ -135,7 +135,7 @@ lesson({
   keep: ["Don't measure distance with a ruler. Measure it with the shape of the cloud.", "Measure distance with\n{o:the shape of the cloud}"],
 });
 lesson({
-  id: "22.4", yt: "Principal Component Analysis: The Best Shadow", thumb: { scene: 0, at: "c", words: "The best shadow", c: "o", view: [40, 110, 1840], keep: true },
+  id: "22.4", yt: "Principal Component Analysis: The Best Shadow", thumb: { scene: 0, at: "c", words: "The best shadow", c: "o", view: [20, 155, 1880], keep: true },
   about: "Hold your hand in front of a lamp: from one side the shadow shows five fingers, from the other just a stick. Principal component analysis looks for the side from which you see the most. We turn the cloud, read the decathlon, choose the number of components and draw digits from their shadows.",
   learn: ["Good and bad shadows", "Most spread, least loss", "Reading the loadings", "The map of the athletes", "How many components?", "Digits from shadows"],
   refs: ["Pearson, On lines and planes of closest fit, 1901: https://doi.org/10.1080/14786440109462720", "Hotelling, 1933: https://doi.org/10.1037/h0071325", "Decathlon data, R package FactoMineR: https://cran.r-project.org/package=FactoMineR"],
@@ -225,7 +225,7 @@ lesson({
   keep: ["Factor analysis asks: which few hidden things could make these many answers go together?", "Which {p:few hidden things} could make\nthese many answers go together?"],
 });
 lesson({
-  id: "22.6", yt: "Structural Equation Models: Paths Between Hidden Things", thumb: { scene: 0, at: "d", words: "Arrows you can test", c: "o", view: [40, 110, 1840], keep: true },
+  id: "22.6", yt: "Structural Equation Models: Paths Between Hidden Things", thumb: { scene: 0, at: "d", words: "Arrows you can test", c: "o", view: [0, 110, 1920], keep: true },
   about: "Regression can't handle things you only measure badly, and factor analysis has no arrows between its factors. Structural equation models do both. You draw a picture, the computer turns it into a covariance matrix, and compares it with yours. With school tests, and with democracy in 75 countries.",
   learn: ["Reading the picture", "From picture to table", "Does it fit?", "Repairing without cheating", "Paths between hidden things", "What the arrows don't prove"],
   refs: ["Jöreskog, Confirmatory factor analysis, 1969: https://doi.org/10.1007/BF02289343", "Hu and Bentler, Cutoff criteria for fit indexes, 1999: https://doi.org/10.1080/10705519909540118", "lavaan tutorial and data: https://lavaan.ugent.be/tutorial/cfa.html"],
@@ -270,7 +270,7 @@ lesson({
   keep: ["In a structural equation model, the missing arrows are the theory. And a good fit isn't a proof.", "The {r:missing arrows} are the theory.\nA good fit isn't a proof"],
 });
 lesson({
-  id: "22.7", yt: "Clustering: k-Means, Trees, and How Many Groups", thumb: { scene: 0, at: "d", words: "Groups without names", c: "g", view: [40, 110, 1840], keep: true },
+  id: "22.7", yt: "Clustering: k-Means, Trees, and How Many Groups", thumb: { scene: 0, at: "d", words: "Groups without names", c: "g", view: [0, 100, 1920], keep: true },
   about: "Nobody has told the computer which penguin belongs to which species. Can it find the groups by itself? We watch k-means at work, draw a family tree of cities, ask how many groups there are, and see why every clustering finds something, even in pure noise.",
   learn: ["k-means, step by step", "Good and bad starts", "How many groups?", "The family tree", "When it goes wrong", "Groups in the noise"],
   refs: ["Rousseeuw, Silhouettes, 1987: https://doi.org/10.1016/0377-0427(87)90125-7", "Ward, Hierarchical grouping, 1963: https://doi.org/10.1080/01621459.1963.10500845", "Palmer penguins data: https://allisonhorst.github.io/palmerpenguins/", "isl"],

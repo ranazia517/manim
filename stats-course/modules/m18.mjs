@@ -180,7 +180,7 @@ lesson({
   keep: ["Draw from what's easy. Then throw away, or give out weights.", "Draw from what's {g:easy}.\nThen {r:throw away}, or {o:weigh}"],
 });
 lesson({
-  id: "18.5", yt: "Metropolis-Hastings: The Random Walk That Changed Statistics", thumb: { scene: 1, at: "e", words: "Uphill: always. Downhill: maybe", c: "e", view: [40, 110, 1840], keep: true },
+  id: "18.5", yt: "Metropolis-Hastings: The Random Walk That Changed Statistics", thumb: { scene: 1, at: "e", words: "Uphill: always. Downhill: maybe", c: "e", view: [0, 185, 1920], keep: true },
   about: "A traveller hops between seven islands. They only know how many people live on the next one, and they want to spend their days in proportion to the population. Their simple rule is the algorithm that opened up Bayesian statistics. We build it, send it over a real posterior, and tune its step size.",
   learn: ["Seven islands", "The rule", "Why the area cancels", "Over the beetles' hill", "The right step", "What came of it"],
   refs: ["Metropolis, Rosenbluth, Rosenbluth, Teller and Teller, 1953: https://doi.org/10.1063/1.1699114", "Hastings, 1970: https://doi.org/10.1093/biomet/57.1.97", "Watch samplers run in your browser: https://chi-feng.github.io/mcmc-demo/"],
@@ -225,7 +225,7 @@ lesson({
   keep: ["Uphill always. Downhill sometimes. And write down where you stand.", "{e:Uphill} always, {o:downhill} sometimes,\nand write down where you stand"],
 });
 lesson({
-  id: "18.6", yt: "Gibbs Sampling: One Variable at a Time", thumb: { scene: 0, at: "e", words: "When did it change?", c: "r", view: [40, 110, 1840], keep: true },
+  id: "18.6", yt: "Gibbs Sampling: One Variable at a Time", thumb: { scene: 0, at: "e", words: "When did it change?", c: "r", view: [20, 155, 1880], keep: true },
   about: "British coal mines, 1851 to 1962: 191 disasters. At some point the rate dropped, but when? Three unknowns at once are hard. Each one alone is easy. Gibbs sampling takes them in turn. We build it, read the answer, and see when it gets stuck.",
   learn: ["191 disasters", "One at a time", "The loop", "The answer", "The narrow valley", "Where it came from"],
   refs: ["Carlin, Gelfand and Smith, Changepoint problems, 1992: https://doi.org/10.2307/2347570", "Jarrett, the coal-mining data, 1979: https://doi.org/10.1093/biomet/66.1.191", "Geman and Geman, 1984: https://doi.org/10.1109/TPAMI.1984.4767596", "Casella and George, Explaining the Gibbs Sampler, 1992: https://doi.org/10.1080/00031305.1992.10475878"],
@@ -360,7 +360,7 @@ lesson({
   keep: ["First ask the chains, then the results.", "First check the {r:chains},\nthen read the {e:results}"],
 });
 lesson({
-  id: "18.9", yt: "Variational Inference: Trading Exactness for Speed", thumb: { scene: 2, at: "d", words: "Too sure of itself", c: "r", view: [40, 110, 1840], keep: true },
+  id: "18.9", yt: "Variational Inference: Trading Exactness for Speed", thumb: { scene: 2, at: "d", words: "Too sure of itself", c: "r", view: [0, 70, 1920], keep: true },
   about: "Ten million rows, and the sampler would run for weeks. Variational inference turns the problem around: don't sample the posterior, fit a simple shape to it. We see how that works without knowing the posterior, why the result is usually too confident, and when you can still use it. Then we look back at the whole module.",
   learn: ["Fit instead of sample", "The ELBO", "Too narrow", "Only one mountain", "In practice", "Which tool when?"],
   refs: ["Blei, Kucukelbir and McAuliffe, Variational Inference: A Review for Statisticians, 2017: https://arxiv.org/abs/1601.00670", "Yao, Vehtari, Simpson and Gelman, Yes, but Did It Work?, 2018: https://arxiv.org/abs/1802.02538", "Bayesian Data Analysis, free online: https://sites.stat.columbia.edu/gelman/book/"],

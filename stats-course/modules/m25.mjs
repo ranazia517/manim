@@ -1,6 +1,6 @@
 // Module 25: Health, risk and pooled evidence
 lesson({
-  id: "25.1", yt: "Risk, Rate and Odds: What Does \"Halves Your Risk\" Mean?", thumb: { scene: 0, at: "c", words: "Halves your risk?", c: "g", view: [40, 110, 1840], keep: true },
+  id: "25.1", yt: "Risk, Rate and Odds: What Does \"Halves Your Risk\" Mean?", thumb: { scene: 0, at: "c", words: "Halves your risk?", c: "g", view: [0, 70, 1920], keep: true },
   about: "One trial, five ways to report it. The risk's nearly halved, it falls by eight points, you have to treat thirteen. All of them are true, and each one sounds different. We take a real trial with 602 patients, and learn to translate between all of them.",
   learn: ["Two risks", "Relative or absolute?", "How many to treat?", "What are odds?", "Rates need time", "How to report it"],
   refs: ["Data, Elmunzer and others, 2012: https://doi.org/10.1056/NEJMoa1111103", "Cook and Sackett, The number needed to treat, 1995: https://doi.org/10.1136/bmj.310.6977.452", "Doctors and smoking: https://vincentarelbundock.github.io/Rdatasets/doc/boot/breslow.html"],
@@ -45,7 +45,7 @@ lesson({
   keep: ["Always ask for both risks. The ratio carries over to others, but the difference is what a patient gets.", "Ask for {g:both risks}.\nThe {b:difference} is what a patient gets"],
 });
 lesson({
-  id: "25.2", yt: "Cohort, Case-Control or Cross-Sectional Study?", thumb: { scene: 2, at: "c", words: "Start from the end", c: "o", view: [40, 110, 1840], keep: true },
+  id: "25.2", yt: "Cohort, Case-Control or Cross-Sectional Study?", thumb: { scene: 2, at: "c", words: "Start from the end", c: "o", view: [0, 100, 1920], keep: true },
   about: "Does alcohol cause cancer of the gullet? You can't draw lots for that. But you can watch, look back, or take a snapshot. Three designs, three directions in time, and each can only answer certain questions. With 975 real people from Brittany.",
   learn: ["Three directions", "Forwards: the cohort", "Backwards: case-control", "Why the odds ratio works", "The snapshot", "Which one, when?"],
   refs: ["Data, oesophageal cancer in Ille-et-Vilaine: https://vincentarelbundock.github.io/Rdatasets/doc/datasets/esoph.html", "Doll and Hill, Smoking and carcinoma of the lung, 1950: https://doi.org/10.1136/bmj.2.4682.739"],
@@ -90,7 +90,7 @@ lesson({
   keep: ["Ask how the people got into the study. The direction in time tells you what you can work out, and where the mistake's hiding.", "How did people {g:get in}?\nThe direction decides"],
 });
 lesson({
-  id: "25.3", yt: "Confounding and Standardising: Why the Vaccinated Died More Often", thumb: { scene: 0, at: "c", words: "Vaccinated die more?", c: "r", view: [40, 110, 1840], keep: true },
+  id: "25.3", yt: "Confounding and Standardising: Why the Vaccinated Died More Often", thumb: { scene: 0, at: "c", words: "Vaccinated die more?", c: "r", view: [0, 115, 1920], keep: true },
   about: "In real data on 268,000 Covid cases, the vaccinated died two and a half times as often. In both age groups, they died less often. That's no trick, that's confounding. We take it apart, standardise it, and learn the formula by Mantel and Haenszel.",
   learn: ["An alarming number", "The third variable", "The same yardstick", "Mantel and Haenszel", "Is the effect the same?", "What remains"],
   refs: ["Data, Public Health England, technical briefing 20: https://vincentarelbundock.github.io/Rdatasets/doc/openintro/simpsons_paradox_covid.html", "British doctors: https://vincentarelbundock.github.io/Rdatasets/doc/boot/breslow.html", "Mantel and Haenszel, 1959: https://doi.org/10.1093/jnci/22.4.719"],

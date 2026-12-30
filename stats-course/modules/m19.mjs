@@ -45,7 +45,7 @@ lesson({
   keep: ["An effect is the difference between two worlds. And you only ever see one.", "An effect is the difference between\n{e:two worlds}, and you see {r:one}"],
 });
 lesson({
-  id: "19.2", yt: "Causal Diagrams: Forks, Chains and Colliders", thumb: { scene: 3, at: "d", words: "The collider trap", c: "r", view: [40, 110, 1840], keep: true },
+  id: "19.2", yt: "Causal Diagrams: Forks, Chains and Colliders", thumb: { scene: 3, at: "d", words: "The collider trap", c: "r", view: [0, 100, 1920], keep: true },
   about: "Three little patterns of arrows explain nearly every trap in data analysis. The fork makes false connections. The chain carries the effect. And the collider creates a connection out of nothing, if you look at the wrong group. With these three, you can read any causal diagram.",
   learn: ["Draw what you believe", "The fork", "The chain", "The collider", "Roads, open and closed", "A diagram can be tested"],
   refs: ["Greenland, Pearl and Robins, Causal Diagrams for Epidemiologic Research, 1999: https://doi.org/10.1097/00001648-199901000-00008", "Cunningham, The Mixtape, chapter on diagrams: https://mixtape.scunning.com/", "DAGitty, draw and analyse diagrams in the browser: https://www.dagitty.net/"],
@@ -180,7 +180,7 @@ lesson({
   keep: ["Compare like with like. And check that they're alike, before you look at the outcome.", "Compare like with like,\nand check it {g:before} you see the outcome"],
 });
 lesson({
-  id: "19.5", yt: "Propensity Scores: Weighting and Overlap", thumb: { scene: 1, at: "d", words: "8 columns, 1 number", c: "g", view: [40, 110, 1840], keep: true },
+  id: "19.5", yt: "Propensity Scores: Weighting and Overlap", thumb: { scene: 1, at: "d", words: "8 columns, 1 number", c: "g", view: [0, 120, 1920], keep: true },
   about: "How likely was it that this person would take part? This one number can stand in for a whole list of characteristics. We calculate it for LaLonde's data, use it as a weight, look at where the two groups overlap, and learn how a single person can suddenly count for a thousand.",
   learn: ["One number for all", "Calculate it", "Weights build a new world", "Overlap", "Extreme weights", "The routine"],
   refs: ["Rosenbaum and Rubin, The Central Role of the Propensity Score, 1983: https://doi.org/10.1093/biomet/70.1.41", "Dehejia and Wahba, 2002: https://doi.org/10.1162/003465302317331982", "Cunningham, The Mixtape: https://mixtape.scunning.com/"],
@@ -315,7 +315,7 @@ lesson({
   keep: ["Subtract what was always different, and what changed for everybody. The rest is the effect, if the trends were parallel.", "Subtract twice. The rest is the effect,\n{o:if} the trends were {g:parallel}"],
 });
 lesson({
-  id: "19.8", yt: "Regression Discontinuity: What Happens at 21", thumb: { scene: 1, at: "c", words: "A jump at 21", c: "r", view: [40, 110, 1840], keep: true },
+  id: "19.8", yt: "Regression Discontinuity: What Happens at 21", thumb: { scene: 1, at: "c", words: "A jump at 21", c: "r", view: [20, 155, 1880], keep: true },
   about: "In the United States, you may drink alcohol from your twenty-first birthday. One day before, you may not. Nothing else changes that day. So if the death rate jumps exactly there, we know why. Real data, 48 points, and one of the most convincing methods without a lottery.",
   learn: ["A sharp line", "The jump", "Why it works", "How wide a window?", "Attacks on the jump", "What it doesn't tell you"],
   refs: ["Carpenter and Dobkin, 2009: https://doi.org/10.1257/app.1.1.164", "Imbens and Lemieux, a guide to practice, 2008: https://doi.org/10.1016/j.jeconom.2007.05.001", "Lee and Lemieux, 2010: https://doi.org/10.1257/jel.48.2.281"],
@@ -360,7 +360,7 @@ lesson({
   keep: ["Just left and just right of a line, there are the same people. If something jumps there, it was the line.", "Left and right of a line: {g:the same people}.\nA jump there comes from {r:the line}"],
 });
 lesson({
-  id: "19.9", yt: "Instrumental Variables: The Gentle Nudge", thumb: { scene: 1, at: "d", words: "A gentle nudge", c: "g", view: [40, 110, 1840], keep: true },
+  id: "19.9", yt: "Instrumental Variables: The Gentle Nudge", thumb: { scene: 1, at: "d", words: "A gentle nudge", c: "g", view: [0, 30, 1920], keep: true },
   about: "You can draw lots for who's offered a vitamin capsule, but not for who swallows it. How do you still find the effect of the capsule? With an instrument. We calculate it with twenty-three thousand children, meet the four kinds of people, and see why a weak instrument is worse than none.",
   learn: ["The offer isn't the capsule", "Divide by the push", "Three rules", "For whom does it hold?", "Education and pay", "Weak instruments"],
   refs: ["Angrist, Imbens and Rubin, 1996: https://doi.org/10.1080/01621459.1996.10476902", "Cunningham, The Mixtape: https://mixtape.scunning.com/", "Huntington-Klein, The Effect: https://theeffectbook.net/"],
@@ -495,7 +495,7 @@ lesson({
   keep: ["The lottery protects the beginning, not the middle. Mediation needs more trust than you'd think.", "Lots protect {g:the beginning},\nnot {r:the middle}"],
 });
 lesson({
-  id: "19.12", yt: "How Strong Must a Hidden Cause Be? The E-Value", thumb: { scene: 1, at: "d", words: "Smoking or genes?", c: "r", view: [40, 110, 1840], keep: true },
+  id: "19.12", yt: "How Strong Must a Hidden Cause Be? The E-Value", thumb: { scene: 1, at: "d", words: "Smoking or genes?", c: "r", view: [0, 120, 1920], keep: true },
   about: "There could always be something you haven't measured. True, but how strong would it have to be? In the 1950s, this question settled the fight about smoking and lung cancer. Today, one small formula answers it: the E-value. We calculate it, draw it, and learn where it misleads.",
   learn: ["The eternal objection", "Smoking and the gene", "The E-value", "A map of excuses", "Compare with what you know", "Use it honestly"],
   refs: ["VanderWeele and Ding, Introducing the E-Value, 2017: https://doi.org/10.7326/M16-2607", "Cornfield and colleagues, 1959, reprinted: https://doi.org/10.1093/ije/dyp289", "Cinelli and Hazlett, 2020: https://doi.org/10.1111/rssb.12348", "A calculator: https://www.evalue-calculator.com/"],

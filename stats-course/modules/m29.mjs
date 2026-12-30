@@ -135,7 +135,7 @@ lesson({
   keep: ["How much height do you lose if you follow the hypothesis? Times two, and the table's chi-square.", "How much height does the hypothesis cost?\nTimes two: {g:chi-square}"],
 });
 lesson({
-  id: "29.4", yt: "Wald, Score and Likelihood Ratio Tests: Three Tests, One Curve", thumb: { scene: 0, at: "a", words: "Three tests, one curve", c: "g", view: [40, 110, 1840], keep: true },
+  id: "29.4", yt: "Wald, Score and Likelihood Ratio Tests: Three Tests, One Curve", thumb: { scene: 0, at: "a", words: "Three tests, one curve", c: "g", view: [20, 155, 1880], keep: true },
   about: "Your software prints a Wald p-value, the textbook recommends the likelihood ratio, and genetics uses the score. They all look at the same curve, from three different places. And sometimes, one of them goes badly wrong.",
   learn: ["Three ways to measure", "Wald: from the summit", "When Wald collapses", "It depends on the unit", "Score: without climbing", "Which one to take"],
   refs: ["Wald, 1943: https://doi.org/10.1090/S0002-9947-1943-0012401-3", "Rao, 1948: https://doi.org/10.1017/S0305004100023987", "Wilks, 1938: https://doi.org/10.1214/aoms/1177732360", "Lehmann and Romano, Testing Statistical Hypotheses: https://doi.org/10.1007/0-387-27605-X"],
@@ -270,7 +270,7 @@ lesson({
   keep: ["A confidence interval's the list of all the hypotheses that your data can live with.", "An interval lists all the {g:hypotheses}\nyour data {e:can live with}"],
 });
 lesson({
-  id: "29.7", yt: "Large-Scale Testing: Local False Discovery Rate and the Empirical Null", thumb: { scene: 1, at: "a", words: "6,033 tests at once", c: "g", view: [40, 110, 1840], keep: true },
+  id: "29.7", yt: "Large-Scale Testing: Local False Discovery Rate and the Empirical Null", thumb: { scene: 1, at: "a", words: "6,033 tests at once", c: "g", view: [20, 155, 1880], keep: true },
   about: "If you test six thousand genes at once, it isn't only a problem, it's also a gift: the data themselves tell you what chance looks like. With two real cancer data sets, and a surprise in the second one.",
   learn: ["Six thousand genes", "Two groups in one heap", "The local false discovery rate", "A heap that's too wide", "The empirical null", "What you're assuming"],
   refs: ["Efron, Microarrays, empirical Bayes and the two-groups model: https://doi.org/10.1214/07-STS236", "Efron, 2004, the empirical null: https://doi.org/10.1198/016214504000000089", "Benjamini and Hochberg, 1995: https://doi.org/10.1111/j.2517-6161.1995.tb02031.x", "Data: Singh et al., 2002: https://doi.org/10.1016/S1535-6108(02)00030-2 and Golub et al., 1999: https://doi.org/10.1126/science.286.5439.531"],

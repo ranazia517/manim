@@ -270,7 +270,7 @@ lesson({
   keep: ["Let the model dream. If the real data don't look like its dreams, change it.", "Let the model {e:dream}. If reality looks\ndifferent, {o:change} the model"],
 });
 lesson({
-  id: "17.7", yt: "Bayesian Linear Regression Explained Visually", thumb: { scene: 1, at: "end", words: "Not one line", c: "b", view: [40, 110, 1840], keep: true },
+  id: "17.7", yt: "Bayesian Linear Regression Explained Visually", thumb: { scene: 1, at: "end", words: "Not one line", c: "b", view: [0, 120, 1920], keep: true },
   about: "Least squares gives you one line. Bayes gives you all the lines that are still possible, and how probable each one is. We watch them gather as the data come in, answer questions directly from the draws, and find ridge and lasso hidden in the priors.",
   learn: ["One line or many?", "Lines that gather", "Questions to the draws", "Two bands", "Ridge and lasso are priors", "In code"],
   refs: ["Gelman, Hill and Vehtari, Regression and Other Stories, free online: https://avehtari.github.io/ROS-Examples/", "Bayesian Data Analysis, free online: https://sites.stat.columbia.edu/gelman/book/", "Cars data, R datasets: https://vincentarelbundock.github.io/Rdatasets/doc/datasets/cars.html"],
@@ -405,7 +405,7 @@ lesson({
   keep: ["Who predicted the data better? And with which prior? Always say both.", "Who {g:predicted} the data better,\nand with which {b:prior}? Say both"],
 });
 lesson({
-  id: "17.10", yt: "WAIC and LOO: Compare Bayesian Models by Prediction", thumb: { scene: 2, at: "e", words: "Leave one out", c: "g", view: [40, 110, 1840], keep: true },
+  id: "17.10", yt: "WAIC and LOO: Compare Bayesian Models by Prediction", thumb: { scene: 2, at: "e", words: "Leave one out", c: "g", view: [0, 120, 1920], keep: true },
   about: "The best model isn't the one that explains yesterday, but the one that's least surprised by tomorrow. We measure surprise with the log score, leave out one car at a time, see why the parable of ever more complex curves ends badly, and read a comparison table correctly.",
   learn: ["How surprised are you?", "Yesterday flatters", "Leave one out", "WAIC", "Reading the table", "Don't choose, mix"],
   refs: ["Vehtari, Gelman and Gabry, Practical Bayesian model evaluation, 2017: https://doi.org/10.1007/s11222-016-9696-4", "Bayesian Workflow, 2026: https://doi.org/10.1201/9781003044024", "isl"],

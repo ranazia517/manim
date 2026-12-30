@@ -45,7 +45,7 @@ lesson({
   keep: ["A small hill on every point, and add them up. The width decides what you'll see.", "A hill on every point.\n{g:The width} decides"],
 });
 lesson({
-  id: "26.2", yt: "LOESS: A Curve That Follows the Data", thumb: { scene: 1, at: "a", words: "A sliding window", c: "o", view: [40, 110, 1840], keep: true },
+  id: "26.2", yt: "LOESS: A Curve That Follows the Data", thumb: { scene: 1, at: "a", words: "A sliding window", c: "o", view: [20, 155, 1880], keep: true },
   about: "An engine, 88 measurements, and a curve that no straight line can follow. LOESS slides a window over the data and draws a tiny regression in each one. We build it by hand, choose the span with cross-validation, and find out what it can't do.",
   learn: ["An engine", "The sliding window", "The span", "Choosing it", "Stubborn outliers", "Where it ends"],
   refs: ["Cleveland, 1979: https://doi.org/10.1080/01621459.1979.10481038", "Cleveland and Devlin, 1988: https://doi.org/10.1080/01621459.1988.10478639", "Data, ethanol engine: https://vincentarelbundock.github.io/Rdatasets/doc/lattice/ethanol.html"],
@@ -135,7 +135,7 @@ lesson({
   keep: ["Keep all the curves that fit. Where they fan out, you know little.", "Keep {g:all the curves} that fit.\nThe fan shows what you don't know"],
 });
 lesson({
-  id: "26.4", yt: "Data on a Map: Spatial Autocorrelation and Moran's I", thumb: { scene: 1, at: "c", words: "Is it a cluster?", c: "r", view: [40, 110, 1840], keep: true },
+  id: "26.4", yt: "Data on a Map: Spatial Autocorrelation and Moran's I", thumb: { scene: 1, at: "c", words: "Is it a cluster?", c: "r", view: [20, 155, 1880], keep: true },
   about: "A map with red spots, and everyone asks: is there something there? Our eyes see clusters even in pure chance. With a hundred counties in North Carolina and a famous data set on sudden infant deaths, we learn to measure whether neighbours really are alike.",
   learn: ["The eye sees clusters", "Who's a neighbour?", "Moran's I", "Shuffling the map", "Hot spots", "What it does to regressions"],
   refs: ["Moran, 1950: https://doi.org/10.1093/biomet/37.1-2.17", "Anselin, 1995, local indicators: https://doi.org/10.1111/j.1538-4632.1995.tb00338.x", "Data, North Carolina: https://r-spatial.github.io/spdep/articles/sids.html"],
@@ -180,7 +180,7 @@ lesson({
   keep: ["Your eye sees clusters everywhere. Shuffle the map, and you'll know.", "The eye sees clusters {r:everywhere}.\nShuffle the map"],
 });
 lesson({
-  id: "26.5", yt: "Kriging: Predicting Where Nobody Measured", thumb: { scene: 3, at: "c", words: "What's in between?", c: "o", view: [40, 110, 1840], keep: true },
+  id: "26.5", yt: "Kriging: Predicting Where Nobody Measured", thumb: { scene: 3, at: "c", words: "What's in between?", c: "o", view: [0, 70, 1920], keep: true },
   about: "A river in the Netherlands, 155 soil samples, and zinc in the ground. What's the value under your garden, where nobody has drilled? Kriging draws the whole map, and a second one that shows how much it can be trusted.",
   learn: ["155 holes", "The variogram", "Fitting it", "The best mixture", "The second map", "Traps"],
   refs: ["Matheron, 1963: https://doi.org/10.2113/gsecongeo.58.8.1246", "Data, the river Meuse: https://rsbivand.github.io/sp/reference/meuse.html", "Pebesma and Bivand, Spatial Data Science (free book): https://r-spatial.org/book/"],
@@ -225,7 +225,7 @@ lesson({
   keep: ["Ask the data how far resemblance reaches. Then mix the neighbours, and show where you don't know.", "How far does {g:resemblance} reach?\nThen mix the neighbours"],
 });
 lesson({
-  id: "26.6", yt: "Disease Maps and Small Numbers: Why the Extremes Are Always Small", thumb: { scene: 0, at: "c", words: "Worst AND best", c: "r", view: [40, 110, 1840], keep: true },
+  id: "26.6", yt: "Disease Maps and Small Numbers: Why the Extremes Are Always Small", thumb: { scene: 0, at: "c", words: "Worst AND best", c: "r", view: [20, 155, 1880], keep: true },
   about: "Which counties have the highest rate? The small ones. And the lowest? Also the small ones! We find out why, put it right with a pinch of borrowed strength, and check with later data whether it really works.",
   learn: ["Worst and best", "The funnel", "Borrowing", "Did it work?", "Asking the neighbours", "An honest map"],
   refs: ["Clayton and Kaldor, 1987: https://doi.org/10.2307/2532003", "Besag, York and Mollié, 1991: https://doi.org/10.1007/BF00116466", "Data, North Carolina: https://r-spatial.github.io/spdep/articles/sids.html"],
@@ -270,7 +270,7 @@ lesson({
   keep: ["Small places have the most extreme rates, at both ends. Let them borrow some strength.", "The extremes are {r:small}.\nLet them {g:borrow strength}"],
 });
 lesson({
-  id: "26.7", yt: "Point Patterns: Clustered, Random or Regular?", thumb: { scene: 2, at: "a", words: "Which one is random?", c: "g", view: [40, 110, 1840], keep: true },
+  id: "26.7", yt: "Point Patterns: Clustered, Random or Regular?", thumb: { scene: 2, at: "a", words: "Which one is random?", c: "g", view: [20, 155, 1880], keep: true },
   about: "Trees, cells, and the dead of Soho in 1854. When the data are the places themselves, we ask: do they attract each other, avoid each other, or is it chance? Three pictures, three answers, and John Snow's famous pump.",
   learn: ["The pump", "Three patterns", "Counting boxes", "Ripley's K", "Why are they together?", "Cases need people"],
   refs: ["Ripley, 1977: https://doi.org/10.1111/j.2517-6161.1977.tb01615.x", "Data, John Snow's map: https://vincentarelbundock.github.io/Rdatasets/doc/HistData/Snow.deaths.html", "Data, pines, seedlings and cells: https://cran.r-project.org/package=spatstat.data"],

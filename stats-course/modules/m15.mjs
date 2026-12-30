@@ -57,7 +57,7 @@ lesson({
   keep: ["Keep the line, and build a bridge to the mean. That's a generalised linear model.", "Keep the {b:line}, and build a {g:bridge}\nto the mean"],
 });
 lesson({
-  id: "15.2", yt: "Logistic Regression Explained: Odds, Log-Odds and the S Curve", thumb: { scene: 3, at: "end", words: "The S curve", c: "b", view: [40, 110, 1840], keep: true },
+  id: "15.2", yt: "Logistic Regression Explained: Odds, Log-Odds and the S Curve", thumb: { scene: 3, at: "end", words: "The S curve", c: "b", view: [20, 155, 1880], keep: true },
   about: "From probability to odds, from odds to log-odds, and suddenly a straight line fits. We build the logistic curve step by step, fit it to the 23 shuttle flights before Challenger, read the slope in three ways, and see what the data would have said about that icy morning.",
   learn: ["From probability to odds", "And then the logarithm", "The S curve", "Challenger", "Reading the slope", "What it can't do"],
   refs: ["Dalal, Fowlkes and Hoadley, Risk Analysis of the Space Shuttle, 1989: https://doi.org/10.2307/2290069", "isl", "ims"],
@@ -114,7 +114,7 @@ lesson({
   keep: ["The log-odds are a straight line. The probability is an S.", "The {p:log-odds} are a straight line.\nThe {b:probability} is an S"],
 });
 lesson({
-  id: "15.3", yt: "Odds Ratios Explained: How to Read Logistic Regression Output", thumb: { scene: 1, at: "f", words: "11 times?", c: "o", view: [40, 110, 1840], keep: true },
+  id: "15.3", yt: "Odds Ratios Explained: How to Read Logistic Regression Output", thumb: { scene: 1, at: "f", words: "11 times?", c: "o", view: [0, 100, 1920], keep: true },
   about: "On the Titanic, women had odds of survival 11 times those of men. But were they 11 times as likely to survive? No, 3.8 times. With real passenger data we separate risk, odds and their ratios, read a full logistic table, turn it into probabilities, and collect the mistakes that even good papers make.",
   learn: ["Four numbers", "Odds ratio is not risk ratio", "Reading the table", "Back to probabilities", "The same ratio, other effects", "Reporting it well"],
   refs: ["Norton and Dowd, Log Odds and the Interpretation of Logit Models, 2017: https://doi.org/10.1111/1475-6773.12712", "Titanic passenger data, TitanicSurvival in the R package carData: https://vincentarelbundock.github.io/Rdatasets/doc/carData/TitanicSurvival.html", "ims"],
@@ -399,7 +399,7 @@ lesson({
   keep: ["Count, but compare rates: the time goes in as an offset.", "Count, but compare {g:rates}:\nthe time goes in as an {o:offset}"],
 });
 lesson({
-  id: "15.8", yt: "Overdispersion: Quasi-Poisson and Negative Binomial Regression", thumb: { scene: 1, at: "c", words: "Too much spread", c: "o", view: [40, 110, 1840], keep: true },
+  id: "15.8", yt: "Overdispersion: Quasi-Poisson and Negative Binomial Regression", thumb: { scene: 1, at: "c", words: "Too much spread", c: "o", view: [0, 70, 1920], keep: true },
   about: "Real counts almost never behave as nicely as Poisson promises. With the papers written by 915 doctoral students, we see variance twice the mean, find out why it happens, and repair it in two ways: quasi-Poisson and the negative binomial. One finding loses its shine on the way.",
   learn: ["The promise of Poisson", "Measuring it", "Where does it come from?", "Repair one: quasi-Poisson", "Repair two: negative binomial", "What to do"],
   refs: ["Long, The Origins of Sex Differences in Science, 1990: https://doi.org/10.2307/2579146", "Ver Hoef and Boveng, Quasi-Poisson vs. negative binomial regression, 2007: https://doi.org/10.1890/07-0043.1", "Data bioChemists, package pscl in R: https://vincentarelbundock.github.io/Rdatasets/doc/pscl/bioChemists.html"],

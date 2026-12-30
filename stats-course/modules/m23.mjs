@@ -270,7 +270,7 @@ lesson({
   keep: ["Noise in Y costs you precision. Noise in X costs you the truth.", "Noise in Y costs precision.\n{r:Noise in X costs the truth}"],
 });
 lesson({
-  id: "23.7", yt: "Do They Agree? Kappa, ICC and Bland-Altman", thumb: { scene: 1, at: "b", words: "r = 0.99 isn't enough", c: "o", view: [40, 110, 1840], keep: true },
+  id: "23.7", yt: "Do They Agree? Kappa, ICC and Bland-Altman", thumb: { scene: 1, at: "b", words: "r = 0.99 isn't enough", c: "o", view: [0, 100, 1920], keep: true },
   about: "Two doctors, one machine, six psychiatrists. Do they measure the same thing? The correlation is the wrong answer, and the plain percentage flatters. Three tools that do it properly: the Bland-Altman picture, Cohen's kappa and the intraclass correlation.",
   learn: ["Correlation isn't agreement", "The Bland-Altman picture", "Against the machine", "Agreeing by luck: kappa", "The trap of rare things", "The intraclass correlation"],
   refs: ["Bland and Altman, Statistical methods for assessing agreement, 1986: https://doi.org/10.1016/S0140-6736(86)90837-8", "Fleiss, Measuring nominal scale agreement among many raters, 1971: https://doi.org/10.1037/h0031619", "Shrout and Fleiss, Intraclass correlations, 1979: https://doi.org/10.1037/0033-2909.86.2.420"],
@@ -315,7 +315,7 @@ lesson({
   keep: ["Don't ask whether two measurements go together. Ask how far apart they are.", "Not “do they go together?”\nbut {g:“how far apart are they?”}"],
 });
 lesson({
-  id: "23.8", yt: "Cronbach's Alpha, Omega and How to Build a Scale", thumb: { scene: 1, at: "b", words: "What alpha hides", c: "p", view: [40, 110, 1840], keep: true },
+  id: "23.8", yt: "Cronbach's Alpha, Omega and How to Build a Scale", thumb: { scene: 1, at: "b", words: "What alpha hides", c: "p", view: [20, 155, 1880], keep: true },
   about: "How do you measure something nobody can see, like anxiety or trust? With several questions that all ask about the same thing. We build a scale from 2,436 people, calculate how reliable it is, and find out what the most famous number of all doesn't tell you.",
   learn: ["Why one question isn't enough", "What alpha is", "Good and bad questions", "What alpha doesn't say", "Omega", "From idea to scale"],
   refs: ["Cronbach, Coefficient alpha and the internal structure of tests, 1951: https://doi.org/10.1007/BF02310555", "Sijtsma, On the use, the misuse, and the very limited usefulness of Cronbach's alpha, 2009: https://doi.org/10.1007/s11336-008-9101-0", "Data: 25 personality items (bfi), R package psych: https://vincentarelbundock.github.io/Rdatasets/doc/psych/bfi.html"],

@@ -90,7 +90,7 @@ lesson({
   keep: ["Every mistake has three parts: noise, bias and variance. You can't do anything about the first. The art's in balancing the other two.", "Mistake = noise + {o:bias²} + {r:variance}.\nThe art is the balance"],
 });
 lesson({
-  id: "24.3", yt: "Decision Trees: Questions That Split the Data", thumb: { scene: 0, at: "c", words: "Three questions", c: "e", view: [40, 110, 1840], keep: true },
+  id: "24.3", yt: "Decision Trees: Questions That Split the Data", thumb: { scene: 0, at: "c", words: "Three questions", c: "e", view: [0, 100, 1920], keep: true },
   about: "Three simple questions tell apart 330 of 342 penguins. That's a decision tree. We see how the computer finds the best question, how a tree guesses house prices, why it learns everything by heart if you let it, and what its real weakness is.",
   learn: ["Twenty questions", "Finding the best question", "A tree for numbers", "When to stop", "Why trees are shaky", "When to use one"],
   refs: ["isl", "Hastie, Tibshirani and Friedman, The Elements of Statistical Learning: https://hastie.su.domains/ElemStatLearn/", "Data: De Cock, Ames, Iowa, 2011: https://doi.org/10.1080/10691898.2011.11889627"],
@@ -180,7 +180,7 @@ lesson({
   keep: ["Many shaky trees make one calm forest. But only if they're different.", "Many shaky trees, one calm forest.\n{g:If they are different}"],
 });
 lesson({
-  id: "24.5", yt: "Boosting: Learning from Mistakes", thumb: { scene: 0, at: "b", words: "Fix what's left", c: "o", view: [40, 110, 1840], keep: true },
+  id: "24.5", yt: "Boosting: Learning from Mistakes", thumb: { scene: 0, at: "b", words: "Fix what's left", c: "o", view: [0, 120, 1920], keep: true },
   about: "A forest asks everybody at once. Boosting asks one after the other, and everyone only repairs what the ones before have got wrong. Small steps, tiny trees, and a brake: that's how the method works that has won so many forecasting competitions on tables.",
   learn: ["One repairs the other", "Small steps", "How deep?", "Stop in time", "Any loss you like", "Forest or boosting?"],
   refs: ["Friedman, Greedy function approximation: a gradient boosting machine, 2001: https://doi.org/10.1214/aos/1013203451", "Hastie, Tibshirani and Friedman, The Elements of Statistical Learning: https://hastie.su.domains/ElemStatLearn/", "isl"],
@@ -225,7 +225,7 @@ lesson({
   keep: ["Boosting means: look at what's left, repair a little of it, and stop in time.", "Look at {o:what's left}.\nRepair a little. {r:Stop in time}"],
 });
 lesson({
-  id: "24.6", yt: "Nearest Neighbours, Kernels and the Curse of Dimensionality", thumb: { scene: 0, at: "c", words: "Ask the neighbours", c: "b", view: [40, 110, 1840], keep: true },
+  id: "24.6", yt: "Nearest Neighbours, Kernels and the Curse of Dimensionality", thumb: { scene: 0, at: "c", words: "Ask the neighbours", c: "b", view: [20, 155, 1880], keep: true },
   about: "The simplest idea in all of forecasting: look who's similar, and see how they did. It needs no formula at all. But what does near mean? And why does the idea fall apart in high dimensions? With 1,600 houses on a map and a needle in an empty room.",
   learn: ["Ask the neighbours", "How many?", "What does near mean?", "Weights that fade", "The curse of dimensions", "Where it lives on"],
   refs: ["Cover and Hart, Nearest neighbor pattern classification, 1967: https://doi.org/10.1109/TIT.1967.1053964", "Hastie, Tibshirani and Friedman, The Elements of Statistical Learning: https://hastie.su.domains/ElemStatLearn/", "isl"],
@@ -270,7 +270,7 @@ lesson({
   keep: ["Asking the neighbours nearly always works. If you know what near means, and if there are any neighbours at all.", "Ask the neighbours.\nBut {g:what does near mean}?"],
 });
 lesson({
-  id: "24.7", yt: "Support Vector Machines: The Widest Street", thumb: { scene: 0, at: "c", words: "The widest street", c: "g", view: [40, 110, 1840], keep: true },
+  id: "24.7", yt: "Support Vector Machines: The Widest Street", thumb: { scene: 0, at: "c", words: "The widest street", c: "g", view: [0, 100, 1920], keep: true },
   about: "Two groups of penguins, countless lines that separate them. Which one's the best? The one with the widest empty street beside it. Only three penguins decide where it runs. And with one elegant trick, the straight street becomes a circle.",
   learn: ["The widest street", "Only the border counts", "When it doesn't fit", "Lift it up", "The kernel trick", "SVM or logistic regression?"],
   refs: ["Cortes and Vapnik, Support-vector networks, 1995: https://doi.org/10.1007/BF00994018", "Hastie, Tibshirani and Friedman, The Elements of Statistical Learning: https://hastie.su.domains/ElemStatLearn/", "isl"],
@@ -315,7 +315,7 @@ lesson({
   keep: ["Lay the widest street between the groups. Only those at its edge decide where it runs.", "The widest street.\n{r:Only the edge} decides"],
 });
 lesson({
-  id: "24.8", yt: "Neural Networks Explained by a Statistician", thumb: { scene: 1, at: "c", words: "Stacked regressions", c: "p", view: [40, 110, 1840], keep: true },
+  id: "24.8", yt: "Neural Networks Explained by a Statistician", thumb: { scene: 1, at: "c", words: "Stacked regressions", c: "p", view: [20, 155, 1880], keep: true },
   about: "Neural networks sound like brains. In fact, you know all the parts already: a weighted sum, a bend, maximum likelihood, and a penalty. We build one from eight little curves, teach it handwritten digits, and see when it's worth it, and when it isn't.",
   learn: ["One neuron", "A layer of bends", "Learning downhill", "Handwritten digits", "How to hold it back", "When it's worth it"],
   refs: ["Rumelhart, Hinton and Williams, Learning representations by back-propagating errors, 1986: https://doi.org/10.1038/323533a0", "Cybenko, Approximation by superpositions of a sigmoidal function, 1989: https://doi.org/10.1007/BF02551274", "Belkin and others, Reconciling modern machine learning practice and the bias-variance trade-off, 2019: https://doi.org/10.1073/pnas.1903070116"],

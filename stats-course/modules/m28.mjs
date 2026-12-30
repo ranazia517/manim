@@ -360,7 +360,7 @@ lesson({
   keep: ["An estimate is a balance of forces. You choose how hard an error pulls.", "An estimate is {g:a balance of forces}.\nYou choose {o:how hard an error pulls}"],
 });
 lesson({
-  id: "28.9", yt: "Influence Functions: What Can a Single Data Point Do?", thumb: { scene: 1, at: "a", words: "One point too many", c: "r", view: [40, 110, 1840], keep: true },
+  id: "28.9", yt: "Influence Functions: What Can a Single Data Point Do?", thumb: { scene: 1, at: "a", words: "One point too many", c: "r", view: [0, 70, 1920], keep: true },
   about: "Move a single point through your data and watch what the estimate does. That curve is the influence function: it tells you who's robust, how large the standard error is, and which case is steering your regression.",
   learn: ["One extra point", "The curves of the estimators", "How many bad points?", "Where the standard error hides", "Levers in regression", "When outliers are the news"],
   refs: ["Hampel, 1974: https://doi.org/10.1080/01621459.1974.10482962", "Huber and Ronchetti, Robust Statistics: https://doi.org/10.1002/9780470434697", "Rousseeuw and Leroy, Robust Regression and Outlier Detection: https://doi.org/10.1002/0471725382"],

@@ -180,7 +180,7 @@ lesson({
   keep: ["Keep your old view, and correct it by a part of the mistake.", "Keep your old view,\nand correct it by {o:a part of the mistake}"],
 });
 lesson({
-  id: "20.5", yt: "AR, MA and ARMA: Shocks That Echo", thumb: { scene: 1, at: "c", words: "Peas at a pendulum", c: "b", view: [40, 110, 1840], keep: true },
+  id: "20.5", yt: "AR, MA and ARMA: Shocks That Echo", thumb: { scene: 1, at: "c", words: "Peas at a pendulum", c: "b", view: [0, 120, 1920], keep: true },
   about: "A pendulum swings, and boys shoot peas at it. With this picture, Udny Yule explained the sunspots in 1927, and invented modern time series analysis on the way. We build the two basic models, AR and MA, listen to their echoes, and learn how to recognize them by their bars.",
   learn: ["Yule's pendulum", "AR: the past itself", "Two lags can swing", "MA: old shocks", "Recognize them", "Fit and check"],
   refs: ["Yule, 1927: https://doi.org/10.1098/rsta.1927.0007", "Hyndman and Athanasopoulos: https://otexts.com/fpp3/", "nist"],
@@ -225,7 +225,7 @@ lesson({
   keep: ["A mechanism, plus shocks. AR lets them fade, MA lets them stop.", "A mechanism plus shocks.\n{o:AR} lets them fade, {e:MA} lets them stop"],
 });
 lesson({
-  id: "20.6", yt: "ARIMA and Seasonal ARIMA, Step by Step", thumb: { scene: 4, at: "c", words: "Two years ahead", c: "o", view: [40, 110, 1840], keep: true },
+  id: "20.6", yt: "ARIMA and Seasonal ARIMA, Step by Step", thumb: { scene: 4, at: "c", words: "Two years ahead", c: "o", view: [0, 100, 1920], keep: true },
   about: "The most famous model in forecasting has a name like a password: ARIMA (0,1,1)(0,1,1) 12. We decode it, build it by hand for the airline passengers, check what's left over, and let it look two years into the future, with honest intervals.",
   learn: ["Read the name", "Make it calm", "Read the bars", "The airline model", "Look ahead", "Automatic, but awake"],
   refs: ["Hyndman and Athanasopoulos, ARIMA models: https://otexts.com/fpp3/", "nist", "ims"],
@@ -270,7 +270,7 @@ lesson({
   keep: ["Make it calm, read the bars, fit it small, check what's left. Then look ahead, with a band.", "Calm it, read it, fit it small, check it.\nThen look ahead, {g:with a band}"],
 });
 lesson({
-  id: "20.7", yt: "Forecasting Honestly: Beat the Simple Ones First", thumb: { scene: 2, at: "d", words: "49 races", c: "g", view: [40, 110, 1840], keep: true },
+  id: "20.7", yt: "Forecasting Honestly: Beat the Simple Ones First", thumb: { scene: 2, at: "d", words: "49 races", c: "g", view: [0, 140, 1920], keep: true },
   about: "Everyone can fit the past. Who can really predict? We send four methods into 49 races, from a trivial rule to ARIMA. We learn why you must never shuffle time series, which error measure is fair, what a band is worth, and what a competition with 100,000 series found out.",
   learn: ["The simplest opponents", "Never shuffle", "49 races", "Measure the error", "Is the band honest?", "What competitions teach"],
   refs: ["Makridakis and colleagues, The M4 Competition: https://doi.org/10.1016/j.ijforecast.2019.04.014", "Hyndman and Koehler, Forecast accuracy, 2006: https://doi.org/10.1016/j.ijforecast.2006.03.001", "Hyndman and Athanasopoulos: https://otexts.com/fpp3/"],
@@ -315,7 +315,7 @@ lesson({
   keep: ["First beat the simple rule. In many races, and only with what you knew on that day.", "First beat {g:the simple rule},\nwith only what you knew {o:that day}"],
 });
 lesson({
-  id: "20.8", yt: "Chickens, Eggs and a Drunk with a Dog", thumb: { scene: 1, at: "e", words: "Which came first?", c: "g", view: [40, 110, 1840], keep: true },
+  id: "20.8", yt: "Chickens, Eggs and a Drunk with a Dog", thumb: { scene: 1, at: "e", words: "Which came first?", c: "g", view: [0, 120, 1920], keep: true },
   about: "Which came first, the chicken or the egg? Two economists asked the data, and got an answer. This lesson is about several series at once: how one helps to predict the other, what Granger causality really means, and why a drunk and a dog on a lead can wander off together and never lose each other.",
   learn: ["The oldest question", "Everyone predicts everyone", "Granger's test", "What it isn't", "The drunk and the dog", "Pulled back together"],
   refs: ["Thurman and Fisher, Chickens, Eggs, and Causality, 1988: https://doi.org/10.2307/1242062", "Granger, 1969: https://doi.org/10.2307/1912791", "Murray, A Drunk and Her Dog, 1994: https://doi.org/10.1080/00031305.1994.10476017", "Engle and Granger, 1987: https://doi.org/10.2307/1913236"],
@@ -360,7 +360,7 @@ lesson({
   keep: ["Ask whose past helps whom. And before you take differences, look for the lead.", "Ask {g:whose past} helps whom.\nAnd look for {o:the lead}"],
 });
 lesson({
-  id: "20.9", yt: "ARCH and GARCH: Storms on the Stock Exchange", thumb: { scene: 1, at: "d", words: "Calm, then storm", c: "r", view: [40, 110, 1840], keep: true },
+  id: "20.9", yt: "ARCH and GARCH: Storms on the Stock Exchange", thumb: { scene: 1, at: "d", words: "Calm, then storm", c: "r", view: [0, 135, 1920], keep: true },
   about: "Whether shares go up or down tomorrow, nobody can say. But whether it'll be a calm or a stormy day, you can forecast that surprisingly well. We look at seven years of the German share index, find the memory where nobody had looked, and build the model that won Robert Engle a Nobel Prize.",
   learn: ["Calm days, wild days", "Hidden memory", "ARCH", "GARCH", "Bands that breathe", "Where it's used"],
   refs: ["Engle, ARCH, 1982: https://doi.org/10.2307/1912773", "Bollerslev, GARCH, 1986: https://doi.org/10.1016/0304-4076(86)90063-1", "nist"],

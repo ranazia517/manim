@@ -180,7 +180,7 @@ lesson({
   keep: ["At every event, ask: who was still there, and who should it have hit? Then add it all up.", "Who was {b:still there}?\nWho {r:should} it have hit? Add it up"],
 });
 lesson({
-  id: "21.5", yt: "Exponential, Weibull, AFT: Parametric Survival Models", thumb: { scene: 1, at: "d", words: "Time runs slower", c: "g", view: [40, 110, 1840], keep: true },
+  id: "21.5", yt: "Exponential, Weibull, AFT: Parametric Survival Models", thumb: { scene: 1, at: "d", words: "Time runs slower", c: "g", view: [0, 120, 1920], keep: true },
   about: "The staircase ends where the data end. If you need a forecast, a warranty or a clean formula, you need a curve. We meet the exponential and the Weibull model, check them with a straight line, and find the most human way to describe an effect: time runs slower.",
   learn: ["Why a curve?", "One dial: exponential", "Two dials: Weibull", "Time runs slower", "Which one fits?", "Beyond the data"],
   refs: ["Weibull, 1951: https://doi.org/10.1115/1.4010337", "Wei, The accelerated failure time model, 1992: https://doi.org/10.1002/sim.4780111409", "nist"],
@@ -225,7 +225,7 @@ lesson({
   keep: ["A curve can speak where the staircase is silent. But beyond the data, it's a belief.", "A curve speaks where the staircase is {q:silent}.\nBeyond the data, it's {r:a belief}"],
 });
 lesson({
-  id: "21.6", yt: "Cox Regression: Hazard Ratios Without a Baseline", thumb: { scene: 1, at: "d", words: "Who is next?", c: "p", view: [40, 110, 1840], keep: true },
+  id: "21.6", yt: "Cox Regression: Hazard Ratios Without a Baseline", thumb: { scene: 1, at: "d", words: "Who is next?", c: "p", view: [0, 70, 1920], keep: true },
   about: "In 1972, David Cox found that you can measure what changes the risk without ever knowing the risk itself. We build the trick as a lottery, calculate two real studies, and learn to say what a hazard ratio means.",
   learn: ["A risk times a factor", "The lottery", "One number", "Several at once", "What it means", "Good practice"],
   refs: ["Cox, Regression Models and Life-Tables, 1972: https://doi.org/10.1111/j.2517-6161.1972.tb00899.x", "Loprinzi et al., lung cancer study, 1994: https://doi.org/10.1200/JCO.1994.12.3.601", "Efron, 1977: https://doi.org/10.1080/01621459.1977.10480613"],
@@ -315,7 +315,7 @@ lesson({
   keep: ["One hazard ratio is one claim: the same factor from the first day to the last. Look whether it's true.", "One hazard ratio claims: {o:the same factor}\nfrom the first day to the last. {g:Look!}"],
 });
 lesson({
-  id: "21.8", yt: "Immortal Time Bias: Do Oscar Winners Live Longer?", thumb: { scene: 1, at: "d", words: "Immortal time", c: "g", view: [40, 110, 1840], keep: true },
+  id: "21.8", yt: "Immortal Time Bias: Do Oscar Winners Live Longer?", thumb: { scene: 1, at: "d", words: "Immortal time", c: "g", view: [0, 110, 1920], keep: true },
   about: "A heart transplant seems to cut the risk of dying by three quarters. An Oscar seems to give you four years of life. Both results come from the same mistake: people were counted as treated at a time when they couldn't die yet. We expose it with a fake treatment and repair it with one line of data.",
   learn: ["A miracle from Stanford", "The immortal days", "A treatment that does nothing", "The repair", "The Oscar", "When things change"],
   refs: ["Suissa, Immortal time bias, 2008: https://doi.org/10.1093/aje/kwm324", "Sylvestre, Huszti and Hanley, Oscar winners, 2006: https://doi.org/10.7326/0003-4819-145-5-200609050-00009", "Redelmeier and Singh, 2001: https://doi.org/10.7326/0003-4819-134-10-200105150-00001"],

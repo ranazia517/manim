@@ -456,7 +456,7 @@ lesson({
   keep: ["One person's effect and the population's effect are two different numbers.", "The effect for {b:one person} and for\nthe {r:population} are two numbers"],
 });
 lesson({
-  id: "16.9", yt: "GEE Explained: Population Averages and Robust Standard Errors", thumb: { scene: 2, at: "e", words: "The sandwich", c: "g", view: [40, 110, 1840], keep: true },
+  id: "16.9", yt: "GEE Explained: Population Averages and Robust Standard Errors", thumb: { scene: 2, at: "e", words: "The sandwich", c: "g", view: [20, 155, 1880], keep: true },
   about: "Sometimes you only want the average effect in the population, with an honest standard error. Generalised estimating equations do just that. You make a guess about the correlation, and the sandwich estimator repairs the error if the guess was wrong. We see how, and when it fails.",
   learn: ["Only the average", "A working guess", "The sandwich", "Wrong guess, right answer", "The limits", "GEE or mixed model?"],
   refs: ["Liang and Zeger, Longitudinal data analysis using generalized linear models, 1986: https://doi.org/10.1093/biomet/73.1.13", "Bacteria data, R package MASS: https://vincentarelbundock.github.io/Rdatasets/doc/MASS/bacteria.html", "nist"],

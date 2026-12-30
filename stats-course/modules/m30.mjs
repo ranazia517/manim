@@ -90,7 +90,7 @@ lesson({
   keep: ["Choose your way before you enter the garden, and be open about every detour.", "Choose your way {g:before} the garden,\nand be open about {o:every detour}"],
 });
 lesson({
-  id: "30.3", yt: "Power by Simulation: How Many Do You Need, for Any Design?", thumb: { scene: 1, at: "a", words: "Run it 1,000 times first", c: "e", view: [40, 110, 1840], keep: true },
+  id: "30.3", yt: "Power by Simulation: How Many Do You Need, for Any Design?", thumb: { scene: 1, at: "a", words: "Run it 1,000 times first", c: "e", view: [0, 120, 1920], keep: true },
   about: "There are formulas for the power of a t test. For your real study, with clinics, dropouts and skewed data, there usually aren't. So run the study a thousand times on the computer before you spend any money.",
   learn: ["Formulas run out", "The recipe", "Clinics, not patients", "Everything that goes wrong", "Where do the assumptions come from?", "Simulation as a test of yourself"],
   refs: ["Morris, White and Crowther, Using simulation studies: https://doi.org/10.1002/sim.8086", "Button et al., Power failure: https://doi.org/10.1038/nrn3475", "Chalmers and Glasziou, Avoidable waste in research: https://doi.org/10.1016/S0140-6736(09)60329-9"],
