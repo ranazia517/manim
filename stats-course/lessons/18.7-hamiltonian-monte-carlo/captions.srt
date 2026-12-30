@@ -1,0 +1,427 @@
+1
+00:00:02,300 --> 00:00:05,790
+A model with a hundred
+parameters isn't unusual.
+
+2
+00:00:05,870 --> 00:00:09,500
+A hierarchical model with
+fifty clinics has that quickly.
+
+3
+00:00:09,580 --> 00:00:14,660
+What does our blind walker do there?
+It proposes a step in a random direction.
+
+4
+00:00:14,740 --> 00:00:19,004
+But in a hundred dimensions,
+nearly every random direction leads down.
+
+5
+00:00:19,554 --> 00:00:21,580
+So it has to make tiny steps.
+
+6
+00:00:21,660 --> 00:00:25,690
+We tried it: a hundred parameters,
+two of them strongly tied.
+
+7
+00:00:25,770 --> 00:00:29,880
+Twenty-four thousand steps,
+with the best step size that we found.
+
+8
+00:00:29,960 --> 00:00:34,090
+The yield for the hardest parameter:
+thirty-seven real draws.
+
+9
+00:00:34,170 --> 00:00:36,493
+Thirty-seven, out of twenty-four thousand!
+
+10
+00:00:37,043 --> 00:00:42,010
+It's the walk of a drunk: after a hundred
+steps, you're only ten steps away.
+
+11
+00:00:42,090 --> 00:00:45,180
+Because you forget each time
+where you've just been going.
+
+12
+00:00:45,260 --> 00:00:49,480
+What we need is momentum. And a
+feeling for which way the valley runs.
+
+13
+00:00:50,480 --> 00:00:54,830
+The idea comes from physics.
+Turn the mountain upside down.
+
+14
+00:00:54,910 --> 00:01:00,130
+The summit becomes the lowest point of a
+bowl, and steep slopes become steep walls.
+
+15
+00:01:00,210 --> 00:01:03,728
+Exactly: minus the
+logarithm of the posterior.
+
+16
+00:01:04,278 --> 00:01:07,470
+Now put a skateboarder in,
+and give a random push.
+
+17
+00:01:07,550 --> 00:01:11,420
+Any direction, any strength.
+Then let them roll for a while.
+
+18
+00:01:11,500 --> 00:01:15,070
+They swing through the valley,
+up the other side, and round the curve.
+
+19
+00:01:15,150 --> 00:01:17,880
+The bowl steers them, all by itself.
+
+20
+00:01:17,960 --> 00:01:21,195
+After some time, say stop,
+and write down the place.
+
+21
+00:01:21,745 --> 00:01:25,570
+New push. Roll. Stop.
+Write down. Each time,
+
+22
+00:01:25,650 --> 00:01:30,660
+they end up far away from where they
+started, and still in the good region.
+
+23
+00:01:30,740 --> 00:01:35,450
+No friction, so no energy's lost.
+The push isn't part of the answer.
+
+24
+00:01:35,530 --> 00:01:38,620
+It's only borrowed, and it's
+forgotten after each ride.
+
+25
+00:01:39,620 --> 00:01:43,610
+The computer can't roll smoothly.
+It calculates in small steps.
+
+26
+00:01:43,690 --> 00:01:49,070
+Half a kick, a glide, a whole kick, a
+glide. That's called the leapfrog method.
+
+27
+00:01:49,150 --> 00:01:53,900
+Each kick needs the slope at the place
+where you're standing, the gradient.
+
+28
+00:01:53,980 --> 00:01:56,217
+So we're back to the
+arrow from lesson one.
+
+29
+00:01:56,767 --> 00:01:59,230
+And the slope for a hundred parameters?
+
+30
+00:01:59,310 --> 00:02:03,530
+The computer finds it itself,
+by automatic differentiation.
+
+31
+00:02:03,610 --> 00:02:06,330
+That's the same technique
+that trains neural networks.
+
+32
+00:02:06,410 --> 00:02:08,671
+You only write down the model.
+
+33
+00:02:09,221 --> 00:02:12,730
+Because of the steps, there's
+a small error in the energy.
+
+34
+00:02:12,810 --> 00:02:16,510
+So at the end of the ride,
+the old Metropolis rule comes back:
+
+35
+00:02:16,590 --> 00:02:20,500
+accept, with a probability that
+depends on the energy error.
+
+36
+00:02:20,580 --> 00:02:22,110
+If the steps are small enough,
+
+37
+00:02:22,190 --> 00:02:26,110
+nearly everything's accepted,
+eighty to ninety-five percent.
+
+38
+00:02:26,190 --> 00:02:30,290
+And if the energy explodes,
+that's an alarm: a divergence.
+
+39
+00:02:30,370 --> 00:02:31,984
+We'll need it in the next lesson.
+
+40
+00:02:32,984 --> 00:02:36,950
+Is the effort worth it?
+Same problem, a hundred parameters.
+
+41
+00:02:37,030 --> 00:02:42,540
+Two thousand rides, of twelve steps each.
+That's again twenty-four thousand slopes.
+
+42
+00:02:42,620 --> 00:02:46,787
+But a slope costs more than a height,
+perhaps two to four times as much.
+
+43
+00:02:47,337 --> 00:02:51,180
+The yield: twelve hundred real
+draws for the hardest parameter,
+
+44
+00:02:51,260 --> 00:02:54,830
+instead of thirty-seven.
+Thirty times as many!
+
+45
+00:02:54,910 --> 00:02:58,601
+For the others, practically
+each ride's an independent draw.
+
+46
+00:02:59,151 --> 00:03:01,780
+And the lead grows with
+the number of parameters.
+
+47
+00:03:01,860 --> 00:03:05,630
+With the walker, the work per
+real draw grows about like d.
+
+48
+00:03:05,710 --> 00:03:08,930
+With the skateboard,
+only like the fourth root of d.
+
+49
+00:03:09,010 --> 00:03:12,900
+That's why models with thousands
+of parameters are possible today.
+
+50
+00:03:12,980 --> 00:03:16,370
+Models that Gelfand and
+Smith could only dream of.
+
+51
+00:03:16,450 --> 00:03:20,260
+The method's from nineteen eighty-seven,
+from particle physics.
+
+52
+00:03:20,340 --> 00:03:23,983
+It reached statistics with the
+program Stan, in twenty twelve.
+
+53
+00:03:24,983 --> 00:03:29,550
+How long should a ride be? Too short,
+and it's a blind walker again.
+
+54
+00:03:29,630 --> 00:03:32,470
+Too long, and the skateboarder
+comes back in a circle,
+
+55
+00:03:32,550 --> 00:03:35,009
+and all the calculation was for nothing.
+
+56
+00:03:35,559 --> 00:03:40,760
+Hoffman and Gelman had a lovely idea:
+let them ride until they turn round.
+
+57
+00:03:40,840 --> 00:03:45,280
+As soon as the distance from the
+start would shrink again, stop.
+
+58
+00:03:45,360 --> 00:03:47,660
+The No-U-Turn sampler, NUTS for short.
+
+59
+00:03:47,740 --> 00:03:52,114
+It's the default in Stan,
+in PyMC, and in brms.
+
+60
+00:03:52,664 --> 00:03:56,220
+Two other settings are found
+by the program during warm-up.
+
+61
+00:03:56,300 --> 00:03:59,690
+The step size, so that about
+eighty percent's accepted,
+
+62
+00:03:59,770 --> 00:04:03,110
+and the shape of the valley,
+so that long directions get long steps.
+
+63
+00:04:03,190 --> 00:04:08,280
+That's what the first thousand iterations
+are for, and why you mustn't use them.
+
+64
+00:04:08,360 --> 00:04:11,640
+So in the end, there's
+nothing left for you to turn.
+
+65
+00:04:11,720 --> 00:04:14,723
+You write the model, press start,
+and read the warnings.
+
+66
+00:04:15,723 --> 00:04:20,900
+Where does it fail? First: with discrete
+unknowns, like the year in the coal mines.
+
+67
+00:04:20,980 --> 00:04:23,573
+There's no slope there.
+You have to sum them out.
+
+68
+00:04:24,123 --> 00:04:26,640
+Second: with several separate mountains.
+
+69
+00:04:26,720 --> 00:04:30,630
+No push is strong enough to
+get over the plain between.
+
+70
+00:04:30,710 --> 00:04:34,630
+And third: the funnel, which we
+know from the hierarchical model.
+
+71
+00:04:34,710 --> 00:04:38,790
+At the top, wide and gentle.
+At the bottom, narrow and steep.
+
+72
+00:04:38,870 --> 00:04:42,491
+A step size that suits the top
+is far too big for the neck.
+
+73
+00:04:43,041 --> 00:04:45,010
+The skateboarder flies off the track.
+
+74
+00:04:45,090 --> 00:04:49,940
+We tried it: about nine percent of the
+true distribution lies deep in the neck.
+
+75
+00:04:50,020 --> 00:04:53,060
+The sampler only finds
+six to seven percent.
+
+76
+00:04:53,140 --> 00:04:56,770
+And the effect of the clinics that
+hardly differ is underestimated,
+
+77
+00:04:56,850 --> 00:04:58,970
+without any visible mistake.
+
+78
+00:04:59,050 --> 00:05:04,010
+Except for one: the divergences. So
+this method tells you when it's failing.
+
+79
+00:05:04,090 --> 00:05:06,270
+That's perhaps its greatest quality.
+
+80
+00:05:06,350 --> 00:05:09,345
+How do you recognise all this?
+That's the next lesson.
+
+81
+00:05:10,345 --> 00:05:12,521
+Your turn. Here are three problems.
+
+82
+00:05:13,071 --> 00:05:16,591
+One. What does the skateboard need
+that the blind walker doesn't?
+
+83
+00:05:17,391 --> 00:05:22,298
+Two. Your model has a discrete unknown,
+and Stan refuses. What do you do?
+
+84
+00:05:23,098 --> 00:05:27,919
+Three. Four thousand rides, thirty
+divergences. Can you just ignore them?
+
+85
+00:05:28,619 --> 00:05:30,411
+Stop the video, and try them.
+
+86
+00:05:36,411 --> 00:05:38,310
+One: the slope, the gradient.
+
+87
+00:05:39,010 --> 00:05:41,058
+Two: sum over all its values.
+
+88
+00:05:41,758 --> 00:05:44,723
+Three: no. A part of the
+posterior's being missed.
+
+89
+00:05:45,823 --> 00:05:50,175
+Don't stumble. Take a push, follow
+the slope, and get far in one ride.
