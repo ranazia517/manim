@@ -46,6 +46,12 @@ window.RT = (s, A, V, B, when, z = 34, c = "ink") => { const u = (P) => { const 
 window.LAB = (s, P, Q, str, when, { off = 42, z = 52, c = "k", at = 0.5 } = {}) => { const l = Math.hypot(Q[0] - P[0], Q[1] - P[1]), x = P[0] + (Q[0] - P[0]) * at + (Q[1] - P[1]) / l * off, y = P[1] + (Q[1] - P[1]) * at - (Q[0] - P[0]) / l * off; return (str[0] === "$" ? s.f(x, y, str.slice(1), z, { c }) : s.t(x, y, str, z, { b: 1, c })).in(when); };
 // Points in space for a picture seen from the front, a little from above: P3(X, Y, u)(x, depth, height), u pixels for one unit.
 window.P3 = (X, Y, u, kx = 0.5, ky = 0.36) => (x, y, z) => [X + (x + y * kx) * u, Y - (z + y * ky) * u];
+// Shapes that move on a graph A: SHP draws the corners f (or f() when they move). TURNP(C, deg), FLIP(a point, a direction) and ENL(C) give a mover: m(corners, how far) (deg, 1 to -1, scale factor).
+window.SHP = (s, A, f, c, when, { o = 0.3, w = 8 } = {}) => s.path(() => "M" + (typeof f === "function" ? f() : f).map(([x, y]) => A.X(x).toFixed(1) + " " + A.Y(y).toFixed(1)).join("L") + "Z", c, w, { fill: c, o }).in(when);
+window.TURNP = ([a, b]) => (P, deg) => { const q = deg * Math.PI / 180, C = Math.cos(q), S = Math.sin(q); return P.map(([x, y]) => [a + (x - a) * C - (y - b) * S, b + (x - a) * S + (y - b) * C]); };
+window.FLIP = ([a, b], [u, v]) => (P, k) => P.map(([x, y]) => { const t = ((x - a) * u + (y - b) * v) / (u * u + v * v), X = a + t * u, Y = b + t * v; return [X + k * (x - X), Y + k * (y - Y)]; });
+window.ENL = ([a, b]) => (P, k) => P.map(([x, y]) => [a + k * (x - a), b + k * (y - b)]);
+window.SLID = ([u, v]) => (P, k) => P.map(([x, y]) => [x + k * u, y + k * v]);
 // A solid seen from the front and a little from above: cuboid, prism, cylinder, cone, sphere, half, pyramid, tetra; w wide, h high. SOL.off(w, h) is the step to the back.
 window.SOL = (s, kind, x, y, w, h, c = "blue", { d, o = 0.22, k = 7 } = {}) => s.g(x, y, (g) => {
   const D = d ?? Math.min(w, h) * 0.42, a = D, b = -D * 0.62, W = w / 2, H = h / 2, L = (p) => g.ln(p, "ink", k), Q = (p) => g.ln(p, "#8b8678", k * 0.7, { dash: "14 12" }), F = (p, u = o) => g.poly(p, c, { o: u, st: "ink", sw: k }), R = W, r = W * 0.27, E = (yy, low) => ("M" + (-R) + " " + (yy) + "A" + (R) + " " + (r) + " 0 0 " + (low ? 0 : 1) + " " + (R) + " " + (yy));
