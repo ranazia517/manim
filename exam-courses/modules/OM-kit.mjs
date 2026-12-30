@@ -1,0 +1,41 @@
+// Drawings that several O Level Mathematics lessons share; a lesson takes them with js: OM (+ its own).
+export const OM = String.raw`
+["40px KaTeX_Script", "40px KaTeX_Caligraphic", "40px KaTeX_Fraktur"].forEach((f) => document.fonts.load(f));
+// Moves a moment: UP("a-0.4", 1) is "a+0.6"
+window.UP = (ref, d) => { if (typeof ref === "number") return ref + d; const m = /^(.*?)([+-][\d.]+)?$/.exec(ref), v = +(m[2] || 0) + d; return m[1] + (v < 0 ? "" : "+") + v.toFixed(2); };
+// Words (starting with #) or a formula, made smaller until it fits into w.
+window.FIT = (s, x, y, str, z, w, o = {}) => { const n = str[0] === "#" ? s.t(x, y, str.slice(1), z, { w: 1900, lh: 1.15, ...o }) : s.f(x, y, str, z, { w: 1900, ...o }), k = s.size(n).width; if (k > w) n.d.style.fontSize = z * w / k + "px"; return n; };
+// Rows of a common mistake and what is right: [moment, wrong, moment, right, a question above].
+window.TRAP = (s, rows, z = 68) => { const N = rows.length, H = N > 3 ? 160 : 180, gap = N > 3 ? 205 : N > 2 ? 250 : 320, y0 = 590 - gap * (N - 1) / 2; rows.forEach(([m, a, k, b, q], i) => { const y = y0 + i * gap; if (q) s.t(110, y - H / 2 - 40, q, 50, { a: "left", c: "p", w: 1500 }).in(UP(m, -0.8)); s.box(500, y, 800, H, "#fdeae6", { st: "r", r: 26 }).in(m, "fade"); FIT(s, 550, y, a, z, 610).in(m); s.no(170, y, 0.7).in(m); s.box(1410, y, 840, H, "#edf6ea", { st: "e", r: 26 }).in(k, "fade"); FIT(s, 1462, y, b, z, 670).in(k); s.yes(1055, y, 0.7).in(k); }); };
+// A factor tree: [number, moment of its branches, left, right]; a plain number is a prime.
+window.FTREE = (s, x, y, nd, dx, dy, when, z = 76) => { if (!Array.isArray(nd)) { s.dot(x, y, z * 0.68, "#f3cf6b", { st: "g", t: String(nd), size: z, tc: "k" }).in(when); return; } const [n, ref, L, Q] = nd; s.t(x, y, String(n), z).in(when); [[L, -1], [Q, 1]].forEach(([c, d]) => { s.ln([[x + d * z * 0.3, y + z * 0.55], [x + d * dx * 0.86, y + dy - z * 0.72]], "k", 6).in(ref); FTREE(s, x + d * dx, y + dy, c, dx * 0.56, dy, UP(ref, 0.3), z); }); };
+// Two or three circles in a frame: V.a V.b V.c are [x, y]; V.fill(ref, test, colour) shades where test(inA, inB, inC) holds.
+window.VENN = (s, x, y, r, { three = false, names = ["A", "B", "C"], frame = true, when = 0.3, size = 66, gap = 0.58, cols = ["b", "r", "e"], pad = [1.0, 0.45] } = {}) => {
+  const d = r * gap, P = three ? [[x - d, y - d * 0.62], [x + d, y - d * 0.62], [x, y + d * 0.98]] : [[x - d, y], [x + d, y]], W = 2 * (d + r + r * pad[0] * 0.6), y0 = (three ? y - d * 0.62 : y) - r * (1 + pad[1]), y1 = (three ? y + d * 0.98 : y) + r * (1 + pad[1] * 0.7);
+  const V = { P, fr: [x - W / 2, y0, x + W / 2, y1] }, cells = [], N = 150, h = (y1 - y0) / N;
+  V.fill = (ref, test, c = "g", o = 0.4) => { let p = ""; for (let j = 0; j < N * 2; j++) { const v = y0 + (j + 0.5) * h / 2, cut = [x - W / 2, x + W / 2]; P.forEach(([a, b]) => { const q = r * r - (v - b) ** 2; if (q > 0) cut.push(a - Math.sqrt(q), a + Math.sqrt(q)); }); cut.sort((a, b) => a - b); for (let i = 0; i < cut.length - 1; i++) { const m = (cut[i] + cut[i + 1]) / 2, I = P.map(([a, b]) => Math.hypot(m - a, v - b) < r); if (cut[i + 1] - cut[i] > 0.5 && test(...I)) p += "M" + cut[i].toFixed(1) + " " + (v - h / 4).toFixed(1) + "H" + cut[i + 1].toFixed(1) + "v" + (h / 2 + 0.4).toFixed(2) + "H" + cut[i].toFixed(1) + "Z"; } } const n = s.ln(p, "none", 0.01, { fill: s.C[c] || { r: "#c8381a", b: "#1f5fa8", g: "#e2a413", e: "#2f7a3b", p: "#7a4a9c" }[c] || c, o }).in(ref, "fade"); n.pen = 0; n.e.parentNode.insertBefore(n.e, V.first); return n; };
+  const F = s.box(x, (y0 + y1) / 2, W, y1 - y0, "#fffdf7", { st: "ink", r: 14, sw: 6, o: frame ? 0.6 : 0 }).in(when, "fade"); if (!frame) F.fd(0, 0); V.first = F.e.nextSibling; const rings = P.map(([a, b], i) => s.ring(a, b, r, r, cols[i], 9).in(when)); V.first = rings[0].e;
+  if (frame) s.f(x - W / 2 + 50, y0 + 42, "\\mathscr{E}", size * 0.9).in(when);
+  P.forEach(([a, b], i) => { const low = three && i === 2, k = i ? 1 : -1; s.f(low ? a + r * 0.92 : a + k * r * 0.72, low ? b + r * 0.78 : b - r * 0.98, names[i], size, { c: cols[i] }).in(when); });
+  V.at = three ? { a: [x - d * 1.65, y - d], b: [x + d * 1.65, y - d], c: [x, y + d * 1.75], ab: [x, y - d * 1.15], ac: [x - d * 0.88, y + d * 0.42], bc: [x + d * 0.88, y + d * 0.42], abc: [x, y - d * 0.05], out: [x + W / 2 - 80, y1 - 56] } : { a: [x - r, y], b: [x + r, y], ab: [x, y], out: [x + W / 2 - 80, y1 - 56] };
+  V.put = (k, str, ref, z = size, o = {}) => s.f(V.at[k][0] + (o.dx || 0), V.at[k][1] + (o.dy || 0), str, z, { w: 700, ...o }).in(ref);
+  return V; };
+// A clock face with an hour hand and a minute hand; T(t) is the time in hours, like 15.667.
+window.CLOCK = (s, x, y, r, T) => {
+  return s.g(x, y, (g) => {
+    g.dot(0, 0, r, "#fffdf7", { st: "#2b3350", sw: r * 0.08 });
+    for (let i = 0; i < 12; i++) g.ln([s.on([0, 0], r * 0.78, i * 30), s.on([0, 0], r * 0.88, i * 30)], "#2b3350", r * 0.05);
+    g.g(0, 0, (q) => q.ln([[0, r * 0.1], [0, -r * 0.46]], "#2b3350", r * 0.1)).fn((v, t) => { v.a = 30 * T(t); });
+    g.g(0, 0, (q) => q.ln([[0, r * 0.14], [0, -r * 0.72]], "#d8432a", r * 0.07)).fn((v, t) => { v.a = 360 * T(t); });
+    g.dot(0, 0, r * 0.08, "#2b3350");
+  });
+};
+`;
+// lesson() with the shared drawings. In the spoken lines, A~ or AB~ is shown as A or AB and spoken letter by letter (the voice reads a single A as "uh").
+export const om = (o) => {
+  const say = { ...(o.say || {}) }, bare = (s) => s.trim().split(/\s+/).map((w) => w.replace(/^((?:\[[^\]]*\])*)/, "")).join(" "), one = (s) => {
+    if (/[^\s(]\[[a-z]/.test(s)) throw new Error("a mark inside a word: " + s.slice(0, 60));
+    const shown = s.replace(/~/g, ""), spoken = s.replace(/([A-Za-z]+)~/g, (_, w) => [...w].map((c) => (/a/i.test(c) ? "eigh" : c)).join(" ")); if (bare(shown) !== bare(spoken)) say[bare(shown)] = bare(spoken); return shown; };
+  const scenes = o.scenes.map((z) => ({ ...z, say: z.say.map((l) => (Array.isArray(l) ? [one(l[0]), l[1]] : one(l))) }));
+  lesson({ ...o, js: OM + (o.js || ""), scenes, say });
+};
