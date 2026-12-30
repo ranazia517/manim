@@ -30,6 +30,9 @@ window.CLOCK = (s, x, y, r, T) => {
     g.dot(0, 0, r * 0.08, "#2b3350");
   });
 };
+// A product as an area: cols and rows are [label, size in pixels]; cells[j][i] = [formula, moment, fill colour]; x, y is the top left corner.
+window.AREA = (s, x, y, cols, rows, cells, { size = 76, when = 0.4, cc = "b", rc = "r", out = 60 } = {}) => {
+  const boxes = []; let yy = y; rows.forEach(([rl, h], j) => { let xx = x; cols.forEach(([cl, w], i) => { const [t, ref, c] = cells[j][i]; boxes.push(s.box(xx + w / 2, yy + h / 2, w, h, c || "#fffdf7", { st: "ink", sw: 6, r: 0 }).in(when, "fade")); if (t) FIT(s, xx + w / 2, yy + h / 2, t, size, w - 24).in(ref); if (!j && cl) s.f(xx + w / 2, y - out, cl, size, { c: cc }).in(when); xx += w; }); if (rl) s.f(x - out - 14 * (rl.length > 1 ? Math.min(rl.length, 4) : 0), yy + h / 2, rl, size, { c: rc }).in(when); yy += h; }); return boxes; };
 `;
 // lesson() with the shared drawings. In the spoken lines, A~ or AB~ is shown as A or AB and spoken letter by letter (the voice reads a single A as "uh").
 export const om = (o) => {
