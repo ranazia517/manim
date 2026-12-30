@@ -1,0 +1,178 @@
+{
+ "title": "29.3 Likelihood ratio tests",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "The Likelihood Ratio Test and Wilks' Theorem: Where It Works, Where It Breaks | Statistics 29.3",
+  "about": "Compare the highest point on the whole mountain with the highest point on the path your hypothesis allows. This one recipe gives you half of statistics. And you should know when its table's wrong.",
+  "learn": [
+   "Comparing two summits",
+   "Wilks' theorem",
+   "One recipe, many tests",
+   "Where the chi-square comes from",
+   "At the edge",
+   "Too many parameters"
+  ],
+  "references": [
+   "Wilks, 1938: https://doi.org/10.1214/aoms/1177732360",
+   "Self and Liang, 1987, at the boundary: https://doi.org/10.1080/01621459.1987.10478472",
+   "Sur, Chen and Candès, likelihood ratio in high dimensions: https://doi.org/10.1007/s00440-018-00896-9"
+  ],
+  "tags": [
+   "likelihood ratio test",
+   "wilks theorem",
+   "chi-square",
+   "deviance",
+   "nested models",
+   "parametric bootstrap"
+  ],
+  "next": "29.4 Wald and score tests"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Neyman and Pearson compare two points. In practice, you've usually got a whole range on both sides. The trick: on each side, take the best point. First, the summit of the entire likelihood mountain. That's as good as your model can get.",
+   "pause": 0.55,
+   "chapter": "Two summits"
+  },
+  {
+   "id": "s0l2",
+   "text": "Then the best that your hypothesis still allows. 'The coin's fair' allows only one point. 'Both groups are the same' allows a path across the mountain, and you look for its highest place. If the hypothesis is true, the path passes close to the summit. If it's false, you lose a lot of height.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "The difference in height, on the log scale, times two: that's the test statistic. An example. Sixty heads in a hundred throws. Is it fair? The summit's at sixty percent, the hypothesis stands at fifty. You lose about two units. Times two gives four point zero three. Is that a lot? For that, we need a ruler.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "In nineteen thirty-eight, Samuel Wilks found the ruler. And it's astonishingly universal. If the hypothesis is true, and there's enough data, this number always follows a chi-square distribution. No matter whether it's coins, waiting times or genes. No matter how complicated the model.",
+   "pause": 0.55,
+   "chapter": "Wilks"
+  },
+  {
+   "id": "s1l2",
+   "text": "You only have to count: how many parameters does your hypothesis fix? That's the degrees of freedom. Fair coin: one number fixed, one degree of freedom. The five percent limit's at three point eight four. We've got four point zero three, so p's about four and a half percent.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Three slopes set to zero: three degrees of freedom, limit seven point eight one. Ten: eighteen point three. Notice how generous this is. You don't have to know the model's distribution, you don't have to work out standard errors. Climb twice, take the difference, look it up in one single table. That's why it's the first tool that a statistician reaches for when there's nothing ready-made.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now look at how much of what you know hides in this one recipe. Two groups with the same bell curve: the likelihood ratio gives you the t test, exactly. Several groups: the F test. Two regression models, one inside the other: F again.",
+   "pause": 0.55,
+   "chapter": "One recipe"
+  },
+  {
+   "id": "s2l2",
+   "text": "A frequency table: the G test, a twin of Pearson's chi-square. Logistic regression and Poisson: the difference in deviance. Survival: the likelihood ratio in the Cox model. Mixed models, factor analysis, time series: always the same. In R it's called anova, with two models inside the brackets.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "There's one condition: the small model has to be nested in the large one. You must be able to get it by fixing something. Model with age, against model with age and income: fine. Model with age against model with income: not nested. Then the path doesn't run over the same mountain, and there's no Wilks for it. Take cross-validation, A I C or Vuong's test instead.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Why does a chi-square always come out? You know the reason from the last module. Near the top, every likelihood's a parabola. And the summit's position is random, distributed like a bell curve around the truth.",
+   "pause": 0.55,
+   "chapter": "Why"
+  },
+  {
+   "id": "s3l2",
+   "text": "The height you lose is the square of the distance, divided by its variance. So it's a standard normal number, squared. And that's precisely the definition of chi-square with one degree of freedom. With k fixed parameters, you walk away in k directions: k squares, added up.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Here's a simulation: a fair coin, a hundred throws, and the statistic, ten thousand times over. The bars, and the curve. It fits nicely. But look at what went into it: a parabola, a bell curve, a summit with room on all sides. Every one of these can go wrong. And a good statistician knows where.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Case one: the hypothesis sits at the edge. A mixed model: is there any variation between the schools? The hypothesis says, the variance is zero. But a variance can't be negative! Half the time, the summit would like to be on the forbidden side. Then it stops at the edge, and the statistic's exactly zero.",
+   "pause": 0.55,
+   "chapter": "Edge"
+  },
+  {
+   "id": "s4l2",
+   "text": "So the distribution's half a heap at zero, half chi-square. The five percent limit isn't three point eight four any longer, but two point seven one. Whoever uses the ordinary table gets p-values that are twice as large as they should be, and overlooks real differences.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Case two: a mixture. One group, or two? If there's really only one, then the second group's position means nothing at all: it can be anywhere. There's no parabola, and no Wilks. Case three: the uniform distribution, with a kink at its summit. In all these cases, there's a way out that always works: simulate the hypothesis yourself. A thousand data sets from the small model, fit both, and you've got your own table.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Case four is modern, and it's treacherous. Wilks assumes a lot of data for each parameter. But what if you've got a thousand patients and three hundred variables? Every program will still print the usual p-value, without a warning.",
+   "pause": 0.55,
+   "chapter": "Too many"
+  },
+  {
+   "id": "s5l2",
+   "text": "In two thousand and seventeen, Pragya Sur, Yuxin Chen and Emmanuel Candès worked it out for logistic regression. With three hundred variables per thousand cases, the statistic's about one and a half times too large. The curve's stretched. The p-values come out far too small. You find effects that don't exist. There's a rescaled chi-square with which it's right again.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Take this with you: compare two summits, times two, look it up in the chi-square table with as many degrees of freedom as you've fixed parameters. It works nearly always. Not at the edge, not with mixtures, and not with too many parameters. When in doubt, simulate. But climbing two mountains takes time. Can you do with one?",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The large model has seven parameters, the small one four. How many degrees of freedom?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. You compare a model with height against a model with weight. May you use the likelihood ratio test?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Is there a variance between clinics? The program says p is point zero eight, with the ordinary table. What's the better value?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: three.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: no. They aren't nested.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: half of that, point zero four.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "How much height do you lose if you follow the hypothesis? Times two, and the table's chi-square.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

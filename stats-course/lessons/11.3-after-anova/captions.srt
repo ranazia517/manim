@@ -1,0 +1,107 @@
+1
+00:00:02,300 --> 00:00:11,409
+Our tomato plants again: water, fertiliser A, fertiliser B. ANOVA rang. So they are not all the same. But where is the difference?
+
+2
+00:00:11,959 --> 00:00:21,858
+The simplest idea: compare every pair with a t-test. With three groups, that's three pairs. With five groups, already ten. With ten groups, forty-five.
+
+3
+00:00:22,408 --> 00:00:39,005
+And now suppose that in truth, nothing works at all. Then with three groups, the chance of at least one false alarm is not five, but twelve percent. With five groups, twenty-nine. With ten groups, sixty-three. So we need tests that know how many questions you ask.
+
+4
+00:00:40,005 --> 00:00:48,624
+The first way is Tukey's method. It compares every pair with every other pair, and it keeps the promise of five percent for all of them together.
+
+5
+00:00:49,174 --> 00:01:11,275
+The idea: if you take three averages from the same soil, how far apart do the largest and the smallest one lie, just by chance? There is a table for this. For three groups and twelve degrees of freedom, the number is three point eight. Times the noise of one average, that is two point seven centimetres. Only a gap larger than this one counts.
+
+6
+00:01:11,825 --> 00:01:26,609
+And now we look. Water and A: five centimetres apart. Real. A and B: three. Also real, but only just. Water and B: two. Too little. So A beats both of the others. For B, we can't prove anything yet.
+
+7
+00:01:27,609 --> 00:01:34,116
+But maybe you don't care whether A is better than B. You only want to know: is a fertiliser better than plain water?
+
+8
+00:01:34,666 --> 00:01:48,789
+Then you have only two questions, instead of three. And whoever asks less, pays less. That is Dunnett's test: everything against one control group. The limit drops from two point seven to two point five centimetres.
+
+9
+00:01:49,339 --> 00:02:04,763
+A against water: five. Clear. B against water: two. Still too little. With three groups, the gain is small. But with six medicines against one placebo, there are only six comparisons instead of twenty-one. There you really feel it.
+
+10
+00:02:05,763 --> 00:02:15,256
+The third way is the most elegant. You ask exactly one question. But a clever one. For example: does fertiliser help at all, no matter which?
+
+11
+00:02:15,806 --> 00:02:30,782
+For this, we take the average of A and B together: twenty-four point five. Minus water: twenty-one. That makes three point five. We write it with weights: minus one, plus a half, plus a half. The weights always add up to zero.
+
+12
+00:02:31,332 --> 00:02:47,609
+The noise of this number is zero point eight seven. So t is four, and p is zero point zero zero two. One question, no penalty, and all fifteen plants help. But there is one condition: you wrote the question down before you saw the data.
+
+13
+00:02:48,609 --> 00:02:52,001
+So which one do you take? It depends only on your question.
+
+14
+00:02:52,551 --> 00:03:10,941
+You want to know everything about everyone? Tukey. There is one control group, and everything is measured against it? Dunnett. You have one or two precise questions, planned in advance? Contrasts. And if the spreads are very different: Games Howell. That is Tukey, with the idea of Welch.
+
+15
+00:03:11,491 --> 00:03:32,483
+By the way: must ANOVA ring first, before you're allowed to use Tukey? Many books say so. But Tukey keeps his five percent promise all by himself. What is really forbidden is something else: to look at all the dots, pick the largest gap, and test exactly this one, as if you had planned it. That is not a test. That is a search party.
+
+16
+00:03:33,483 --> 00:03:45,771
+In Python: tukey, and all groups inside. Dunnett needs to know who the control group is. In R, Tukey takes the ANOVA model directly, and the package emmeans can do all the rest.
+
+17
+00:03:46,321 --> 00:03:57,542
+In words: plants with fertiliser A were five centimetres taller than with water. The interval, already corrected with Tukey, goes from two point three to seven point seven.
+
+18
+00:03:58,092 --> 00:04:15,393
+Notice: we say how big, and how sure, for every pair. Not only a little star. And if you find a table full of stars somewhere, ask your three questions: how many comparisons were made? Were they corrected? And were they planned before? Then you already read research better than many.
+
+19
+00:04:16,393 --> 00:04:18,569
+Your turn. Here are three problems.
+
+20
+00:04:19,119 --> 00:04:25,178
+One. Five new batteries, and one old one. You want to know which new ones beat the old one. Which test?
+
+21
+00:04:25,978 --> 00:04:28,474
+Two. Four groups. How many pairs are there?
+
+22
+00:04:29,274 --> 00:04:34,309
+Three. The Tukey interval goes from minus one to plus four. Is there a difference?
+
+23
+00:04:35,009 --> 00:04:36,801
+Stop the video, and try them.
+
+24
+00:04:42,801 --> 00:04:45,937
+One: Dunnett. Everything against one control group.
+
+25
+00:04:46,637 --> 00:04:47,703
+Two: six.
+
+26
+00:04:48,403 --> 00:04:51,113
+Three: not proven. Zero is inside.
+
+27
+00:04:52,213 --> 00:04:59,999
+First decide on the questions, then on the test: Tukey for all pairs, Dunnett against a control, contrasts for one plan.

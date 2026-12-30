@@ -1,0 +1,179 @@
+{
+ "title": "29.4 Wald and score tests",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Wald, Score and Likelihood Ratio Tests: Three Tests, One Curve | Statistics 29.4",
+  "about": "Your software prints a Wald p-value, the textbook recommends the likelihood ratio, and genetics uses the score. They all look at the same curve, from three different places. And sometimes, one of them goes badly wrong.",
+  "learn": [
+   "Three ways to measure",
+   "Wald: from the summit",
+   "When Wald collapses",
+   "It depends on the unit",
+   "Score: without climbing",
+   "Which one to take"
+  ],
+  "references": [
+   "Wald, 1943: https://doi.org/10.1090/S0002-9947-1943-0012401-3",
+   "Rao, 1948: https://doi.org/10.1017/S0305004100023987",
+   "Wilks, 1938: https://doi.org/10.1214/aoms/1177732360",
+   "Lehmann and Romano, Testing Statistical Hypotheses: https://doi.org/10.1007/0-387-27605-X"
+  ],
+  "tags": [
+   "wald test",
+   "score test",
+   "likelihood ratio",
+   "hauck-donner effect",
+   "logistic regression",
+   "large sample tests"
+  ],
+  "next": "29.5 Exact and conditional tests"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "You're standing somewhere on a hill in the fog, and you wonder how far you are from the summit. There are three ways of finding out. How much higher is it? How far away is it, horizontally? Or: how steep's the ground right under your feet?",
+   "pause": 0.55,
+   "chapter": "Three ways"
+  },
+  {
+   "id": "s0l2",
+   "text": "The same goes for the likelihood. The hypothesis is one point on the curve, the summit another. The difference in height: that's the likelihood ratio. The horizontal distance: that's the Wald test. The slope at the hypothesis: that's the score test. Wilks, Wald, Rao. Statisticians call them the holy trinity.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Let's take our coin: sixty heads in a hundred, is it fair? Likelihood ratio: four point zero three. Wald: four point one seven. Score: exactly four. Practically the same! With large samples, all three are equivalent, since the curve's a parabola, and with a parabola, height, distance and slope tell you the same thing. But only then.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The Wald test's the simplest. Climb to the summit, once. Read off the estimate, and from the curvature there, the standard error. Divide one by the other: that's z. Everything you find in a regression table is Wald. Coefficient, standard error, z value, p-value, and the interval: estimate plus or minus one point nine six standard errors.",
+   "pause": 0.55,
+   "chapter": "Wald"
+  },
+  {
+   "id": "s1l2",
+   "text": "Its great advantage: you fit the model once, and can test fifty coefficients, without ever fitting a small model. It also works when you don't have a likelihood at all, only an estimate and a standard error. Robust standard errors, clusters, bootstrap: all that's Wald.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "And its weakness: it measures everything from the summit. It assumes that the curvature there is the same everywhere. It never looks at how things are where the hypothesis stands. If the curve's a good parabola, no problem. If it's lopsided, it says one thing, and the data say another. And now I'll show you how badly that can end.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "A hundred patients, and nearly everybody recovers. Is the chance of recovery different from fifty percent? The more recover, the clearer the case should be. Eighty out of a hundred: on the log odds scale, Wald gives a z of five point five. Ninety: six point six.",
+   "pause": 0.55,
+   "chapter": "Collapse"
+  },
+  {
+   "id": "s2l2",
+   "text": "And ninety-nine out of a hundred? Four point six! It falls! The evidence gets stronger, and the test gets weaker. That's the Hauck-Donner effect. The log odds go up, but their standard error shoots up faster still. At a hundred out of a hundred, the coefficient's infinite, the standard error too, and the p-value's practically one.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "The likelihood ratio's root rises properly: at ninety-nine, it's at eleven point three. So if you ever see a huge coefficient with a huge standard error and a p-value of point nine in a logistic regression, don't believe it! It isn't 'no effect'. It's the largest effect possible. Look at the table, and use the likelihood ratio.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Second weakness: Wald depends on how you write down the question. Is the coin fair? You can ask whether p is one half. Or whether the odds are one. Or whether the log odds are zero. It's the same question, isn't it?",
+   "pause": 0.55,
+   "chapter": "Unit"
+  },
+  {
+   "id": "s3l2",
+   "text": "For sixty out of a hundred, Wald gives z of two point zero four on the scale of p. On the log odds scale, one point nine nine. On the scale of odds, one point six three. The same data, the same question, and once it's significant and once it isn't! With the likelihood ratio and the score, exactly the same comes out every time, whatever you call the thing.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "So if you have to use Wald, take a scale on which the curve's symmetrical. Odds ratios on the log scale, correlations with Fisher's z, variances as logarithms. That's why the interval for an odds ratio's always computed on the logs, and then transformed back. It's not a cosmetic matter. You're looking for the scale on which the mountain looks like a parabola.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "The score test turns things round. It doesn't climb at all. It stands at the hypothesis and asks: is the ground level here? If the hypothesis were true, we'd be practically at the top, and the slope would be nearly zero. If it's steep, we're in the wrong place.",
+   "pause": 0.55,
+   "chapter": "Score"
+  },
+  {
+   "id": "s4l2",
+   "text": "Where's that good? In genetics, for instance. A million places in the genome, and one logistic regression for each: that takes ages. With the score test, you fit the small model once, with age and sex and no gene. Then you only ask a million times: would this gene pull us uphill? That's one multiplication each.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And you've known score tests for a long time without knowing it: Pearson's chi-square's one. So is McNemar's. So is the log-rank test for survival, and the trend test for proportions. Wilson's interval's one too. They all only need what's to be expected under the hypothesis. That's why they're so well-behaved with small numbers: no infinite coefficients, no collapsing standard errors.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So which one do you take? The likelihood ratio, if you can afford to fit both models. It's the most reliable, it doesn't care about the scale, and it notices when the curve's lopsided.",
+   "pause": 0.55,
+   "chapter": "Which"
+  },
+  {
+   "id": "s5l2",
+   "text": "Wald for the quick overview, and when all you've got is estimates and standard errors. The score, if you've got to test huge numbers of times, or if the large model's hard to fit. And if all three say nearly the same, you can be satisfied. If they contradict each other, that's not a nuisance, it's a message: the curve's no parabola. Your sample's too small for the approximation.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Take this with you: likelihood ratio, Wald and score measure the same curve. Height, distance, slope. For large samples, they agree. For small ones, trust the height. But all three only hold approximately. What do you do with eight patients? With ten throws? Then you need tests that are right for every sample size. They exist.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Coefficient fourteen, standard error nine hundred, p nought point nine nine. What's going on?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Which of the three tests doesn't need the large model at all?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Which one changes if you compute with the logarithm of the parameter?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: Wald's collapsed. The effect's probably huge.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: the score test.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: Wald.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Height, distance, slope: three ways of measuring how far the hypothesis is from the summit.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}
