@@ -147,6 +147,10 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 140 The man who smells things for space, NASA. Verdict "Makes scents". `M-0hbQurlJI`, 2 Jan 16:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
+- 141 The cat that is the author of a physics paper, Michigan, 1975. Verdict "Fur real". For 2 Jan 18:00 UTC.
+- 142 The hotel that fired its robots, Nagasaki, 2019. Verdict "Checked out". For 2 Jan 20:00 UTC.
+- 143 The animal that makes square poo, Australia. Verdict "Fair & square". For 2 Jan 22:00 UTC.
+- 144 Golf on the Moon, Apollo 14, 1971. Verdict "Moonshot". For 3 Jan 00:00 UTC.
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
