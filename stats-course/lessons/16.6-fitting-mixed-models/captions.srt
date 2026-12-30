@@ -1,0 +1,404 @@
+1
+00:00:02,300 --> 00:00:07,380
+How does the computer find tau, the
+standard deviation between the drivers?
+
+2
+00:00:07,460 --> 00:00:10,020
+The least squares formula no longer helps,
+
+3
+00:00:10,100 --> 00:00:12,647
+because now we've two
+sources of randomness.
+
+4
+00:00:13,197 --> 00:00:18,420
+So it uses likelihood, as you know it.
+Try a value: tau equals fifteen.
+
+5
+00:00:18,500 --> 00:00:23,090
+How probable would our data be then?
+Not very. Thirty? Much better.
+
+6
+00:00:23,170 --> 00:00:28,151
+Eighty? Worse again. That gives a hill,
+and the peak's at thirty-six milliseconds.
+
+7
+00:00:28,701 --> 00:00:33,700
+The clever part is: for every tau,
+the best line can be calculated directly.
+
+8
+00:00:33,780 --> 00:00:37,210
+So the computer only has to
+search over the variances.
+
+9
+00:00:37,290 --> 00:00:40,300
+For one random intercept,
+that's a single number.
+
+10
+00:00:40,380 --> 00:00:43,670
+For intercept, slope and
+correlation, it's three.
+
+11
+00:00:43,750 --> 00:00:47,340
+For big models, it's a mountain
+range in ten dimensions.
+
+12
+00:00:47,420 --> 00:00:51,635
+Remember this picture: when a warning
+comes later, it's about this climb.
+
+13
+00:00:52,635 --> 00:00:55,660
+But maximum likelihood has a small flaw.
+
+14
+00:00:55,740 --> 00:00:59,510
+Do you remember why a variance is
+divided by n minus one, and not by n?
+
+15
+00:00:59,590 --> 00:01:03,610
+Because you measure the distances
+from the sample's own mean.
+
+16
+00:01:03,690 --> 00:01:07,056
+And that's always a bit
+too close to the points.
+
+17
+00:01:07,606 --> 00:01:11,020
+The same happens here,
+with every fixed effect.
+
+18
+00:01:11,100 --> 00:01:14,730
+The model treats the estimated
+line as if it were the truth.
+
+19
+00:01:14,810 --> 00:01:17,355
+So the variances come
+out a little too small.
+
+20
+00:01:17,905 --> 00:01:21,950
+The solution is called REML,
+restricted maximum likelihood.
+
+21
+00:01:22,030 --> 00:01:24,670
+It first removes the fixed
+effects from the data,
+
+22
+00:01:24,750 --> 00:01:29,180
+and then estimates the variances from
+what's left over. For the drivers:
+
+23
+00:01:29,260 --> 00:01:33,190
+levels, twenty-three point eight
+becomes twenty-four point seven.
+
+24
+00:01:33,270 --> 00:01:36,090
+Slopes: five point seven
+becomes five point nine.
+
+25
+00:01:36,170 --> 00:01:42,055
+With eighteen groups, little happens. With
+six groups and several predictors, a lot.
+
+26
+00:01:43,055 --> 00:01:48,180
+So always REML? Almost. There's
+one trap, when you compare models.
+
+27
+00:01:48,260 --> 00:01:51,150
+REML removes the fixed
+effects from the data first.
+
+28
+00:01:51,230 --> 00:01:53,550
+If two models have
+different fixed effects,
+
+29
+00:01:53,630 --> 00:01:56,495
+then they've each looked
+at different leftovers.
+
+30
+00:01:57,045 --> 00:01:59,900
+So their REML likelihoods
+can't be compared.
+
+31
+00:01:59,980 --> 00:02:04,530
+The rule is easy: if you
+compare fixed effects, use ML.
+
+32
+00:02:04,610 --> 00:02:08,810
+If you compare random effects with
+the same fixed part, use REML.
+
+33
+00:02:08,890 --> 00:02:11,786
+And the final model you
+report is fitted with REML.
+
+34
+00:02:12,336 --> 00:02:17,950
+In R, the anova command refits the models
+with ML by itself, and tells you so.
+
+35
+00:02:18,030 --> 00:02:21,210
+In other programs, you've
+got to think of it yourself.
+
+36
+00:02:21,290 --> 00:02:24,370
+And one more:
+a variance can't be negative.
+
+37
+00:02:24,450 --> 00:02:28,200
+If you test whether tau is zero,
+zero lies at the edge,
+
+38
+00:02:28,280 --> 00:02:33,435
+and the usual p-value is too large. Often
+about twice as large as it should be.
+
+39
+00:02:34,435 --> 00:02:39,640
+Many people get a shock when they first
+look at the output of l m e four in R.
+
+40
+00:02:39,720 --> 00:02:45,165
+There's a t, but no p-value. That's not
+a bug. The author left it out on purpose.
+
+41
+00:02:45,715 --> 00:02:48,800
+Because for a t-test,
+you need degrees of freedom.
+
+42
+00:02:48,880 --> 00:02:51,990
+And how many are there?
+A hundred eighty measurements?
+
+43
+00:02:52,070 --> 00:02:56,403
+Or eighteen people? With grouped data,
+there's often no exact answer.
+
+44
+00:02:56,953 --> 00:02:59,690
+There are good approximations, though.
+
+45
+00:02:59,770 --> 00:03:03,100
+Satterthwaite and Kenward-Roger
+calculate fitting degrees of freedom.
+
+46
+00:03:03,180 --> 00:03:07,870
+For our drivers, it's seventeen:
+eighteen people, minus one.
+
+47
+00:03:07,950 --> 00:03:10,670
+The t is six point eight,
+so p is tiny anyway.
+
+48
+00:03:10,750 --> 00:03:14,130
+In R, you just load the
+package l m e r Test.
+
+49
+00:03:14,210 --> 00:03:18,750
+Or you use the bootstrap: simulate
+from the model, again and again.
+
+50
+00:03:18,830 --> 00:03:21,636
+With many groups, all the
+ways give the same result.
+
+51
+00:03:22,636 --> 00:03:27,800
+Sooner or later, you'll see this message
+in red: the model failed to converge.
+
+52
+00:03:27,880 --> 00:03:32,220
+The climber on the hill gave up.
+That usually has a simple reason:
+
+53
+00:03:32,300 --> 00:03:35,863
+the hill's almost flat,
+or long and narrow like a ridge.
+
+54
+00:03:36,413 --> 00:03:41,630
+First, scale your variables: a predictor
+in millions next to one in thousandths,
+
+55
+00:03:41,710 --> 00:03:45,740
+nobody can climb that.
+Then try another optimizer.
+
+56
+00:03:45,820 --> 00:03:49,149
+If they all come to the same
+answer, it's a false alarm.
+
+57
+00:03:49,699 --> 00:03:52,650
+The second message says: singular fit.
+
+58
+00:03:52,730 --> 00:03:57,250
+Then one variance is exactly zero, or a
+correlation's exactly plus or minus one.
+
+59
+00:03:57,330 --> 00:04:02,550
+The model's telling you:
+there isn't enough data for this part.
+
+60
+00:04:02,630 --> 00:04:05,100
+It's not a catastrophe, but a hint.
+
+61
+00:04:05,180 --> 00:04:10,220
+Take the superfluous part out, or go
+the Bayesian way, with a gentle prior.
+
+62
+00:04:10,300 --> 00:04:12,248
+That's coming in module seventeen.
+
+63
+00:04:13,248 --> 00:04:18,500
+And at the end, you check a mixed model
+just like any other, only on two levels.
+
+64
+00:04:18,580 --> 00:04:23,211
+First the residuals: against the fitted
+values, and against the normal line.
+
+65
+00:04:23,761 --> 00:04:27,690
+Here with the drivers,
+most points lie nicely in the band.
+
+66
+00:04:27,770 --> 00:04:31,530
+But a few are far outside:
+a hundred milliseconds or more!
+
+67
+00:04:31,610 --> 00:04:34,520
+Three hundred thirty-two
+had one terrible day.
+
+68
+00:04:34,600 --> 00:04:37,563
+Look at such points.
+Fit with and without them.
+
+69
+00:04:38,113 --> 00:04:43,000
+Then the second level: do the random
+effects look roughly like a bell curve?
+
+70
+00:04:43,080 --> 00:04:46,270
+With eighteen groups,
+you only notice rough things.
+
+71
+00:04:46,350 --> 00:04:49,700
+The fixed effects are robust
+against that, luckily.
+
+72
+00:04:49,780 --> 00:04:53,810
+What hurts much more is a forgotten slope,
+or a forgotten group. So better
+
+73
+00:04:53,890 --> 00:04:58,017
+to think long about the structure
+than about the last decimal place.
+
+74
+00:04:59,017 --> 00:05:01,193
+Your turn. Here are three problems.
+
+75
+00:05:01,743 --> 00:05:06,330
+One. You compare two models with
+different predictors. ML or REML?
+
+76
+00:05:07,130 --> 00:05:11,695
+Two. The output says: correlation,
+exactly one. What does that mean?
+
+77
+00:05:12,495 --> 00:05:16,820
+Three. Ten schools, three hundred
+pupils, a predictor per school.
+
+78
+00:05:16,900 --> 00:05:18,810
+Roughly how many degrees of freedom?
+
+79
+00:05:19,510 --> 00:05:21,302
+Stop the video, and try them.
+
+80
+00:05:27,302 --> 00:05:28,582
+One: ML.
+
+81
+00:05:29,282 --> 00:05:32,717
+Two: a singular fit.
+The model's too rich for the data.
+
+82
+00:05:33,417 --> 00:05:36,211
+Three: about eight,
+not two hundred ninety-eight.
+
+83
+00:05:37,311 --> 00:05:40,767
+REML for the variances,
+ML to compare fixed effects.

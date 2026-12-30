@@ -1,0 +1,369 @@
+1
+00:00:02,300 --> 00:00:04,720
+A mixed model tells a whole story:
+
+2
+00:00:04,800 --> 00:00:08,910
+every child has a level, the levels
+come from a bell curve, and so on.
+
+3
+00:00:08,990 --> 00:00:11,516
+But what if you don't
+need this story at all?
+
+4
+00:00:12,066 --> 00:00:17,440
+You only want to know: how much does the
+drug lower the average in the population?
+
+5
+00:00:17,520 --> 00:00:20,400
+And you want a standard
+error that you can trust,
+
+6
+00:00:20,480 --> 00:00:23,074
+although the tests of one
+child belong together.
+
+7
+00:00:23,624 --> 00:00:27,350
+For that, there are generalised
+estimating equations, GEE.
+
+8
+00:00:27,430 --> 00:00:32,710
+Liang and Zeger published them in
+nineteen eighty-six. The idea is modest.
+
+9
+00:00:32,790 --> 00:00:38,540
+Model only the mean, just like in a GLM.
+Treat the correlation as a nuisance.
+
+10
+00:00:38,620 --> 00:00:42,560
+And calculate the uncertainty in
+such a way that it's right anyway.
+
+11
+00:00:42,640 --> 00:00:45,875
+No random effects,
+no bell curve, no integral.
+
+12
+00:00:46,875 --> 00:00:51,390
+GEE needs a guess of how the
+measurements of a child belong together.
+
+13
+00:00:51,470 --> 00:00:55,920
+It's called the working correlation.
+You know the menu from the growth lesson.
+
+14
+00:00:56,470 --> 00:00:59,340
+Independent: they've nothing
+to do with each other.
+
+15
+00:00:59,420 --> 00:01:04,780
+Exchangeable: all pairs are equally
+similar, which fits siblings or classes.
+
+16
+00:01:04,860 --> 00:01:08,470
+Autoregressive: neighbours
+in time are more similar.
+
+17
+00:01:08,550 --> 00:01:10,721
+Unstructured: everything's free.
+
+18
+00:01:11,271 --> 00:01:16,050
+Then the method goes round in a circle:
+fit the mean, look at the residuals,
+
+19
+00:01:16,130 --> 00:01:20,710
+estimate the correlation from them,
+use it as weights for a better mean.
+
+20
+00:01:20,790 --> 00:01:23,770
+And again, until nothing moves any more.
+
+21
+00:01:23,850 --> 00:01:28,764
+In our data, the exchangeable correlation
+comes out as zero point one four.
+
+22
+00:01:29,764 --> 00:01:31,490
+But what if your guess is wrong?
+
+23
+00:01:31,570 --> 00:01:35,980
+This is where the best idea comes in:
+the sandwich. The slices
+
+24
+00:01:36,060 --> 00:01:40,601
+of bread on the outside are what the
+model believes about the uncertainty.
+
+25
+00:01:41,151 --> 00:01:46,750
+And the filling comes from the data: the
+real residuals, collected child by child.
+
+26
+00:01:46,830 --> 00:01:50,130
+If the errors of a child all
+point in the same direction,
+
+27
+00:01:50,210 --> 00:01:53,020
+they add up, and the filling gets thick.
+
+28
+00:01:53,100 --> 00:01:58,026
+If they're really independent, they cancel
+out, and it's just the usual formula.
+
+29
+00:01:58,576 --> 00:02:02,560
+That's all. You don't need to know
+why the residuals hang together.
+
+30
+00:02:02,640 --> 00:02:05,330
+You only need to know
+who belongs together.
+
+31
+00:02:05,410 --> 00:02:08,760
+This robust standard error
+exists for ordinary regression,
+
+32
+00:02:08,840 --> 00:02:12,280
+too: then it's called
+clustered standard errors,
+
+33
+00:02:12,360 --> 00:02:14,896
+and economists use it almost every day.
+
+34
+00:02:15,896 --> 00:02:21,220
+Let's try it out on the children.
+First, the ordinary logistic regression,
+
+35
+00:02:21,300 --> 00:02:26,520
+as if all the tests were independent: a
+standard error of zero point three eight.
+
+36
+00:02:27,070 --> 00:02:30,990
+Now GEE with the sandwich:
+zero point five.
+
+37
+00:02:31,070 --> 00:02:35,150
+The estimate's the same,
+minus zero point eight eight.
+
+38
+00:02:35,230 --> 00:02:40,030
+But the interval becomes wider,
+and now it reaches just beyond zero.
+
+39
+00:02:40,110 --> 00:02:43,091
+A significant result has
+become an uncertain one!
+
+40
+00:02:43,641 --> 00:02:47,670
+And the beautiful thing is:
+even if the working correlation's wrong,
+
+41
+00:02:47,750 --> 00:02:53,470
+the estimate stays right in large samples,
+and so does the robust standard error.
+
+42
+00:02:53,550 --> 00:02:56,280
+As long as the model
+for the mean is right.
+
+43
+00:02:56,360 --> 00:02:59,040
+A good guess only makes
+you more efficient.
+
+44
+00:02:59,120 --> 00:03:01,250
+That's a rare gift in statistics:
+
+45
+00:03:01,330 --> 00:03:04,889
+you may be wrong about one half,
+and the other half still holds.
+
+46
+00:03:05,889 --> 00:03:09,970
+So why not always GEE?
+Because the gift has conditions.
+
+47
+00:03:10,050 --> 00:03:13,770
+The sandwich needs many groups.
+The filling's estimated from the groups,
+
+48
+00:03:13,850 --> 00:03:18,220
+and with ten of them, that's
+very shaky: usually too small.
+
+49
+00:03:18,300 --> 00:03:22,700
+A rule of thumb: forty or more.
+With fewer, there are corrections.
+
+50
+00:03:23,250 --> 00:03:26,890
+Second: missing values.
+The mixed model gets along
+
+51
+00:03:26,970 --> 00:03:32,830
+when somebody stays away because of an
+earlier bad value. The simple GEE doesn't.
+
+52
+00:03:32,910 --> 00:03:37,181
+It needs people to be missing purely
+by chance, or additional weights.
+
+53
+00:03:37,731 --> 00:03:41,180
+Third: GEE says nothing
+about the individual.
+
+54
+00:03:41,260 --> 00:03:45,000
+No levels, no shrinkage,
+no spread between the children.
+
+55
+00:03:45,080 --> 00:03:47,140
+You can't predict for one child.
+
+56
+00:03:47,220 --> 00:03:52,984
+And there's no real likelihood, so no AIC.
+There's a substitute, called QIC.
+
+57
+00:03:53,984 --> 00:03:58,450
+So here's the decision. You're interested
+in the average of the population,
+
+58
+00:03:58,530 --> 00:04:03,800
+you've many groups and few missing values:
+GEE. You're interested in single people,
+
+59
+00:04:03,880 --> 00:04:07,637
+in the spread, or in several
+levels: the mixed model.
+
+60
+00:04:08,187 --> 00:04:12,570
+With a normal outcome and a straight
+line, both answer the same question,
+
+61
+00:04:12,650 --> 00:04:17,580
+and mostly say the same. With yes
+or no, they answer different ones.
+
+62
+00:04:17,660 --> 00:04:22,310
+You've seen that: zero point three
+four against zero point four two.
+
+63
+00:04:22,860 --> 00:04:26,250
+In R, it's called geeglm,
+from the package geepack.
+
+64
+00:04:26,330 --> 00:04:29,630
+Important: sort the rows by child first.
+
+65
+00:04:29,710 --> 00:04:35,080
+In Python, it's in statsmodels, under GEE.
+And now one last question is open,
+
+66
+00:04:35,160 --> 00:04:39,720
+over which whole disciplines have been
+quarrelling for decades: fixed or random?
+
+67
+00:04:39,800 --> 00:04:43,489
+It's waiting in the last
+lesson of this module.
+
+68
+00:04:44,489 --> 00:04:46,665
+Your turn. Here are three problems.
+
+69
+00:04:47,215 --> 00:04:51,333
+One. Eight clinics, two thousand
+patients. Is the sandwich enough?
+
+70
+00:04:52,133 --> 00:04:56,207
+Two. The working correlation is wrong.
+Is the estimate wrong, too?
+
+71
+00:04:57,007 --> 00:05:01,573
+Three. You want a forecast for
+one patient. GEE or mixed model?
+
+72
+00:05:02,273 --> 00:05:04,065
+Stop the video, and try them.
+
+73
+00:05:10,065 --> 00:05:11,878
+One: no. Too few groups.
+
+74
+00:05:12,578 --> 00:05:14,989
+Two: no, as long as the mean is right.
+
+75
+00:05:15,689 --> 00:05:17,267
+Three: the mixed model.
+
+76
+00:05:18,367 --> 00:05:20,060
+If you only want the average,
+
+77
+00:05:20,140 --> 00:05:23,210
+guess the correlation,
+and let the sandwich repair it.
