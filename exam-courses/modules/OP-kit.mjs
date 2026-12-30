@@ -70,3 +70,19 @@ export const EL = String.raw`
 // Questions: a number and its unit stay on one line.
 const make = globalThis.lesson;
 globalThis.lesson = (o) => { for (const z of o.scenes) if (z.q) z.q = z.q.replace(/(\d) (?=(?:m|s|N|kg|g|J|kJ|MJ|W|kW|MW|V|A|mA|C|cm|mm|km|h|min|Pa|kPa|Hz|kHz|MHz|Ω|kΩ|°C|K|cm³|m³|days|years|minutes|hours|turns)(?![A-Za-z]))/g, "$1\u00a0"); return make(o); };
+
+// Nuclear physics: nuclei, atoms, Geiger tube, particle tracks
+export const NU = String.raw`
+  // A nucleus with Z protons (red) and N neutrons (grey), balls of radius r; returns the group
+  window.NUCL = (s, x, y, Z, N, when, r = 24, kind = "fade") => { const A = Z + N, L = [], S = new Set([...Array(A).keys()].sort((p, q) => rnd(p, 9) - rnd(q, 9)).slice(0, Z)); for (let i = 0; i < A; i++) { const a = i * 2.39996, d = A < 2 ? 0 : A === 2 ? r * 0.85 : A < 5 ? r * 1.05 : r * 1.12 * Math.sqrt(i + 0.3), b = A < 5 ? (i * 2 * Math.PI) / A : a; L.push([d * Math.cos(b), d * Math.sin(b), A < 5 ? Math.floor(((i + 1) * Z) / A + 1e-9) > Math.floor((i * Z) / A + 1e-9) : S.has(i), d]); } L.sort((p, q) => q[3] - p[3]); return s.g(x, y, (g) => L.forEach(([u, v, p]) => g.dot(u, v, r, p ? "#d8452a" : "#a9b1bc", { st: "ink", sw: Math.max(2, r * 0.13) }))).in(when, kind); };
+  // Electrons on circles around x, y: shells = [[radius, how many], ...]
+  window.ELEC = (s, x, y, shells, when, r = 15, v = 60) => shells.forEach(([R, n, slots], k) => { s.ring(x, y, R, R, "q", 3).in(when, "fade"); for (let i = 0; i < n; i++) s.dot(x + R, y, r, "#2f78c4", { st: "ink", sw: 4 }).in(when, "fade").fn((q) => { const a = ((s.now() * (v / (k + 1)) + (360 * i) / (slots || n)) * Math.PI) / 180; q.x = x + R * Math.cos(a); q.y = y + R * Math.sin(a); }); });
+  // Geiger-Mueller tube with its window at x, y (tube to the right) and a counter that shows f()
+  window.GMT = (s, x, y, f, when, unit = "counts") => { s.box(x + 130, y, 260, 100, "#aab2bd", { st: "ink", sw: 7, r: 12 }).in(when, "fade"); s.box(x + 6, y, 18, 84, "#e8d9b0", { st: "ink", sw: 5, r: 4 }).in(when, "fade"); s.ln("M" + (x + 260) + " " + y + "C" + (x + 330) + " " + y + " " + (x + 300) + " " + (y + 130) + " " + (x + 370) + " " + (y + 130), "ink", 8).in(when, "fade"); s.box(x + 480, y + 130, 230, 150, "#3b4350", { st: "ink", sw: 7, r: 14 }).in(when, "fade"); s.box(x + 480, y + 108, 184, 76, "#15301f", { r: 6 }).in(when, "fade"); s.num(x + 480, y + 108, f, 62, { c: "#8df08a", w: 180 }).in(when); s.t(x + 480, y + 176, unit, 30, { c: "w", w: 220 }).in(when); };
+  // Flying particles: kind "a", "b" or "g"; P = path function u (0..1) -> [x, y]; n at a time, period T
+  window.FLY = (s, kind, P, when, { n = 3, T = 2, out, z = 1 } = {}) => { for (let i = 0; i < n; i++) { const q = kind === "a" ? NUCL(s, 0, 0, 2, 2, when, 13 * z) : kind === "b" ? s.g(0, 0, (g) => { g.dot(0, 0, 13 * z, "#2f78c4", { st: "ink", sw: 4 }); g.ln([[-6 * z, 0], [6 * z, 0]], "#fffdf7", 4); }).in(when, "fade") : s.g(0, 0, (g) => { let d = "M-48 0"; for (let k = 1; k <= 48; k++) d += "L" + (-48 + 2 * k) + " " + (15 * Math.sin(k * 0.62) * Math.sin((k / 48) * Math.PI)).toFixed(1); g.ln(d, "#8a4fc0", 6); }).in(when, "fade"); if (out) q.out(out); q.fn((v) => { const u = (s.now() / T + i / n) % 1, a = P(u), b = P(Math.min(1, u + 0.01)); v.x = a[0]; v.y = a[1]; if (kind === "g") v.a = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI; v.o *= Math.min(1, 12 * u, 12 * (1 - u)); }); } };
+  // Straight path from p to q
+  window.LINP = (p, q) => (u) => [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
+  // Nuclide symbol for a formula: NZ("14", "6", "C")
+  window.NZ = (A, Z, X) => { const w = Math.max(A.length, Z.length), f = (t) => (t.length < w ? "\\phantom{" + "0".repeat(w - t.length) + "}" : "") + t; return "{}^{" + f(A) + "}_{" + f(Z) + "}\\text{" + X + "}"; };
+`;

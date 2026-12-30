@@ -4,7 +4,7 @@ lesson({
   about: "Almost every power station on Earth does the same thing: it turns a shaft. You will follow the energy from the resource to the socket, see which stations need a boiler, a turbine and a generator, and compare the resources the way the exam wants it: renewable, available, effect on the environment.",
   learn: ["What a boiler, a turbine and a generator do", "How each energy resource is used to produce electricity", "Which resources are renewable", "How to compare resources for full marks"],
   tags: ["energy resources", "renewable energy", "power station", "turbine and generator", "nuclear power"],
-  thumb: { scene: 1, at: "4.end", words: ["One idea makes", "ALL OUR POWER"], view: [20, 130, 1880], size: 96, y: 510 },
+  thumb: { words: ["One idea makes", "ALL OUR POWER"], draw: (s) => { TG(s, 245, 300, 0.1, 0.1, 1.55); [[130, 0], [245, 1], [360, 2]].forEach(([x]) => s.arr(x, 600, x, 505, "b", 16).in(0.1)); FIRE(s, 245, 845, 0.1, 2.1); s.arr(751, 450, 751, 600, "g", 18).in(0.1); s.g(751, 730, (g) => { g.dot(0, -30, 90, "#ffe28a", { st: "ink", sw: 8 }); g.box(0, 86, 76, 60, "#8b97a5", { st: "ink", sw: 8, r: 6 }); }).in(0.1); } },
   js: KIT + String.raw`
   // Blades that turn: n blades of length r.
   window.SPIN = (s, x, y, r, n, when, rate = 90, c = "#8b97a5", hub = 14) => s.g(x, y, (g) => { for (let i = 0; i < n; i++) { const a = (i * 2 * Math.PI) / n, p = (k, d) => [r * k * Math.cos(a + d), r * k * Math.sin(a + d)]; g.poly([[0, 0], p(0.35, 0.28), p(1, 0.05), p(1, -0.05)], c, { o: 1, st: "ink", sw: 4 }); } g.dot(0, 0, hub, "ink"); }).in(when, "fade").fn((v) => { v.a = rate * s.now(); });
