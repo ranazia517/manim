@@ -151,6 +151,10 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 142 The hotel that fired its robots, Nagasaki, 2019. Verdict "Checked out". For 2 Jan 20:00 UTC.
 - 143 The animal that makes square poo, Australia. Verdict "Fair & square". For 2 Jan 22:00 UTC.
 - 144 Golf on the Moon, Apollo 14, 1971. Verdict "Moonshot". For 3 Jan 00:00 UTC.
+- 145 The birds that made Big Ben late, London, 1949. Verdict "Late birds". For 3 Jan 02:00 UTC.
+- 146 The library of dough, St. Vith, Belgium. Verdict "On the rise". For 3 Jan 04:00 UTC.
+- 147 The village called Hell that freezes, Norway. Verdict "Hot spot". For 3 Jan 06:00 UTC.
+- 148 The toe wrestling championship, Derbyshire, since 1976. Verdict "Best foot". For 3 Jan 08:00 UTC.
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
