@@ -4,7 +4,7 @@ lesson({
   about: "The Sun warms your face through 150 million kilometres of empty space. You will learn what infrared radiation is, which surfaces emit and absorb it best, the two experiments you must know, and how pans, houses and a vacuum flask control all three kinds of energy transfer.",
   learn: ["Infrared radiation needs no medium", "How colour and texture change emission, absorption and reflection", "Experiments for good emitters and good absorbers", "Everyday uses: vacuum flask, houses, infrared thermometer"],
   tags: ["thermal radiation", "infrared", "emitter and absorber", "vacuum flask", "insulation", "thermal energy transfer"],
-  thumb: { scene: 6, at: "e", words: ["How does it", "STAY HOT?"], view: [40, 150, 1840], size: 112, y: 500 },
+  thumb: { scene: 6, at: "4+2", words: ["How does it", "STAY HOT?"], view: [40, 150, 1840], size: 112, y: 500 },
   js: KIT,
   scenes: [
     { k: "hook", chapter: "Through empty space",

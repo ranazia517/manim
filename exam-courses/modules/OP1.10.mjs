@@ -4,7 +4,7 @@ lesson({
   about: "Jump from four kilometres, and without air you would land at a thousand kilometres an hour. Air saves you. You will follow a skydiver second by second, with forces and graph side by side, and learn to explain terminal velocity in the words that earn marks.",
   learn: ["What friction does: it impedes motion and heats things", "Why drag grows with speed", "How a falling object reaches terminal velocity", "The complete speed-time graph of a parachute jump"],
   tags: ["terminal velocity", "parachute jump graph", "air resistance", "friction and drag", "skydiver forces"],
-  thumb: { scene: 3, at: "d+2", words: ["TERMINAL", "VELOCITY"], view: [60, 110, 1240], size: 118 },
+  thumb: { scene: 3, at: "d+2", words: ["TERMINAL", "VELOCITY"], view: [60, 100, 1500], size: 104, y: 500 },
   js: KIT + String.raw`
   // A skydiver, arms out; and the same person hanging under a parachute that opens with k from 0 to 1.
   window.DIVER = (s, z = 1) => s.g(0, 0, (g) => { g.ln([[-84, -34], [-46, 4], [46, 4], [84, -34]], "#c8381a", 24); g.ln([[-44, 62], [-30, 20], [30, 20], [44, 62]], "ink", 24); g.box(0, 6, 78, 62, "#c8381a", { st: "ink", sw: 5, r: 18 }); g.dot(0, -40, 26, "#d9a176", { st: "ink", sw: 5 }); g.box(0, -46, 46, 14, "#5aa9d6", { st: "ink", sw: 4, r: 7 }); }).fn((v) => { v.s *= z; });

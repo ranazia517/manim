@@ -4,7 +4,7 @@ lesson({
   about: "Seven exam-style questions on the whole first unit, with the marks. You pause, you try, and then we work through each one together: a speed-time graph, resultant force, density, moments, momentum, energy and pressure.",
   learn: ["How to read what a question really asks", "Which equation to choose, and how to show your working", "Where each mark comes from", "How the topics of unit 1 fit together"],
   tags: ["physics exam questions", "forces exam questions", "energy exam questions", "moments", "momentum"],
-  thumb: { scene: 0, at: "a+0.5", words: ["Can you get", "FULL MARKS?"], view: [60, 170, 1800], size: 112, y: 490 },
+  thumb: { scene: 0, at: "a+3", words: ["Can you get", "FULL MARKS?"], view: [60, 140, 1800], size: 112, y: 490 },
   js: KIT,
   scenes: [
     { k: "hook", chapter: "How to use this lesson",

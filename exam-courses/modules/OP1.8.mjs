@@ -4,7 +4,7 @@ lesson({
   about: "A force is a push or a pull, but which forces act here, and what do they do together? You will name every kind of force in the syllabus, draw free-body diagrams that earn full marks, find a resultant, and understand Newton's first law.",
   learn: ["The kinds of force you must be able to name", "How to draw a free-body diagram", "How to find the resultant of forces along one line", "Newton's first law, word by word"],
   tags: ["forces", "free body diagram", "newton's first law", "resultant force", "balanced forces"],
-  thumb: { scene: 3, at: "d+1", words: ["Draw every", "FORCE"], view: [60, 130, 1200], size: 116 },
+  thumb: { scene: 3, at: "d+1", words: ["Draw every", "FORCE"], view: [60, 150, 1700], size: 100, y: 505 },
   js: KIT,
   scenes: [
     { k: "hook", chapter: "The tablecloth trick",

@@ -4,7 +4,7 @@ lesson({
   about: "Holding a heavy bag for an hour is hard, but in physics you do no work at all. You will learn what work means, how power adds time, and how to calculate the efficiency of a motor, a lamp or yourself on the stairs.",
   learn: ["Work done = force × distance in the direction of the force", "Power as work done, or energy transferred, per unit time", "Efficiency from energy or from power", "How to solve problems with a motor that lifts a load"],
   tags: ["work done", "power physics", "efficiency", "w = fd", "electric motor efficiency"],
-  thumb: { scene: 0, at: "c", words: ["Hard work?", "0 JOULES"], view: [60, 120, 1500], size: 122 },
+  thumb: { scene: 0, at: "c", words: ["Hard work?", "0 JOULES"], view: [60, 120, 1840], size: 100, y: 500 },
   js: KIT,
   scenes: [
     { k: "hook", chapter: "An hour of hard work, zero joules",

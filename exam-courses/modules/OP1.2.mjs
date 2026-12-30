@@ -4,7 +4,7 @@ lesson({
   about: "Some quantities need only a size. Others also need a direction. You will learn which is which, draw vectors as arrows, and find the resultant of two vectors at right angles in both ways the exam accepts: with Pythagoras and with a scale drawing.",
   learn: ["What makes a quantity a scalar or a vector", "The lists of scalars and vectors you must know", "Why distance and displacement are different", "How to find a resultant by calculation and by scale drawing"],
   tags: ["scalars and vectors", "resultant force", "vector addition", "displacement and distance", "o level physics vectors"],
-  thumb: { scene: 4, at: "e+1", words: ["Two forces,", "ONE RESULT"], view: [60, 260, 1500], size: 108 },
+  thumb: { scene: 4, at: "e+1", words: ["Two forces,", "ONE RESULT"], view: [0, 240, 1760], size: 100, y: 500 },
   js: KIT,
   scenes: [
     { k: "hook", chapter: "Five kilometres, but where to?",

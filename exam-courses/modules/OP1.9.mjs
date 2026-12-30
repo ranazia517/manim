@@ -4,7 +4,7 @@ lesson({
   about: "A fly hits a truck. Which one feels the bigger force? You will learn to use F = ma with the resultant force, and to find the real pairs of Newton's third law, the part of this topic that students mix up most.",
   learn: ["F = ma, and why F must be the resultant force", "How force and mass change the acceleration", "Newton's third law in the words of the syllabus", "How to tell a third law pair from two balanced forces"],
   tags: ["newton's second law", "f = ma", "newton's third law", "action reaction pairs", "resultant force"],
-  thumb: { scene: 0, at: "b+2", words: ["Who feels", "MORE FORCE?"], view: [260, 40, 1400], size: 100, y: 170 },
+  thumb: { scene: 0, at: "b+2", words: ["Who feels", "MORE FORCE?"], view: [160, -20, 1700], size: 96, y: 160 },
   js: KIT + String.raw`
   window.TRUCK = (s, x, y, z = 1, c = "#1f5fa8") => s.g(x, y, (g) => { g.box(-90, -120, 480, 240, "#fffdf7", { st: "ink", sw: 7, r: 8 }); g.ln("M160 0V-170H250Q300 -165 320 -80L340 -50V0Z", "ink", 7, { fill: c, o: 1 }); g.poly([[205, -90], [205, -145], [245, -145], [285, -90]], "#d5e8f5", { o: 1, st: "ink", sw: 5 }); [-240, -120, 240].forEach((p) => { g.dot(p, 12, 48, "ink"); g.dot(p, 12, 20, "#c3cad2"); }); }).fn((v) => { v.s *= z; });
   window.FLYB = (s, x, y, z = 1) => s.g(x, y, (g) => { g.poly([[0, -8], [30, -60], [56, -44], [14, -2]], "#dfeaf2", { o: 0.9, st: "ink", sw: 3 }); g.box(10, 6, 66, 32, "ink", { r: 16 }); g.dot(-28, 2, 17, "red", { st: "ink", sw: 4 }); [-8, 8, 24].forEach((k) => g.ln([[k, 18], [k - 8, 36]], "ink", 4)); }).fn((v) => { v.s *= z; });`,

@@ -4,7 +4,7 @@ lesson({
   about: "At twice the speed, a car does not need twice the distance to stop. It needs far more. You will split every stop into thinking and braking, learn what changes each part, and read both from a speed-time graph.",
   learn: ["The definitions of thinking, braking and stopping distance", "What changes the thinking distance", "What changes the braking distance", "How to read both distances from a speed-time graph"],
   tags: ["stopping distance", "thinking distance", "braking distance", "reaction time", "speed time graph braking"],
-  thumb: { scene: 2, at: "c+3", words: ["Twice as fast,", "HOW MUCH FARTHER?"], view: [60, 120, 1500], size: 92 },
+  thumb: { scene: 2, at: "c+3", words: ["Twice as fast,", "HOW MUCH FARTHER?"], view: [40, 130, 2450], size: 88, y: 510 },
   js: KIT + String.raw`
   // A stop: a road from x0, k pixels a metre; speed v, thinking time tr, deceleration dc; starts at the moment m.
   window.STOP = (s, x0, y, k, v, tr, dc, m, c, z = 0.5, slow = 1) => { const A = s.at(m), T = v / dc, D = (u) => (u < 0 ? 0 : u < tr ? v * u : v * tr + v * Math.min(T, u - tr) - 0.5 * dc * Math.min(T, u - tr) ** 2), f = () => D((s.now() - A) / slow), think = v * tr; s.vec(() => { const d = Math.min(f(), think); return [x0, y + 44, x0 + Math.max(0.1, d * k), y + 44]; }, "g", 14).in(m, "fade"); const b = s.box(0, y + 44, 10, 14, "r", { r: 0 }).in(m, "fade"); b.fn((q) => { const d = Math.max(0.01, f() - think); q.x = x0 + (think + d / 2) * k; q.sx = (d * k) / 10; }); s.car(0, y, z, c).in(m + "-1").fn((q) => { q.x = x0 + f() * k - 150 * z; }); return { think, brake: (v * v) / 2 / dc, f }; };`,

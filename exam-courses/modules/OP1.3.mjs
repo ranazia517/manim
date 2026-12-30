@@ -4,7 +4,7 @@ lesson({
   about: "How fast, in which direction, and how quickly is that changing? You will define speed, velocity and acceleration in the words the exam wants, use the three equations with the right units, and handle average speed and deceleration without mistakes.",
   learn: ["The definitions of speed, velocity and acceleration", "Average speed, and why you must not average the speeds", "How to convert km/h into m/s", "How to calculate an acceleration or a deceleration"],
   tags: ["speed velocity acceleration", "average speed", "deceleration", "km/h to m/s", "acceleration formula"],
-  thumb: { scene: 5, at: "d", words: ["What is", "ACCELERATION?"], view: [40, 130, 1500], size: 104 },
+  thumb: { scene: 5, at: "d", words: ["What is", "ACCELERATION?"], view: [0, 60, 1920], size: 100, y: 505 },
   js: KIT,
   scenes: [
     { k: "hook", chapter: "A race with a surprise",

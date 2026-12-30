@@ -4,7 +4,7 @@ lesson({
   about: "Why does a steel nail sink while a huge wooden log floats? Density decides. You will define it, use ρ = m/V, convert g/cm³ to kg/m³, and learn the three experiments the syllabus asks for: a liquid, a regular solid and an irregular solid.",
   learn: ["What density means, and the equation ρ = m/V", "How to convert between g/cm³ and kg/m³", "How to measure the density of a liquid, a block and a stone", "How to write the method so that it earns full marks"],
   tags: ["density", "density of irregular solid", "density of a liquid experiment", "displacement method", "g/cm3 to kg/m3"],
-  thumb: { scene: 4, at: "d+1", words: ["Density of", "A STONE"], view: [400, 260, 1300], size: 110 },
+  thumb: { scene: 4, at: "d+1", words: ["Density of", "A STONE"], view: [330, 170, 1590], size: 100, y: 500 },
   js: KIT + String.raw`
   // A balance with a changing number: f() in grams. Things stand on it at y - 80.
   window.SCALE = (s, x, y, f, when, out) => { const a = s.g(x, y, (g) => { g.box(0, 0, 340, 110, "#dfe3e8", { st: "ink", sw: 6, r: 14 }); g.box(0, -70, 290, 20, "#8b97a5", { st: "ink", sw: 5, r: 6 }); g.box(0, 6, 210, 66, "#22252b", { r: 8 }); }).in(when, "fade"), b = s.num(x, y + 4, () => "{w:" + f().toFixed(1) + " g}", 46, { w: 300 }).in(when, "fade"); if (out) { a.out(out); b.out(out); } };
