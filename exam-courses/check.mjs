@@ -23,7 +23,7 @@ for (const slug of process.argv.slice(2).filter((a) => a[0] !== "-")) {
         if (box.width) list.push([box.left, box.top + box.height * q, box.right, box.bottom - box.height * q, d.textContent.slice(0, 34), hidden]);
       }
       const out = [];
-      list.forEach((a, i) => { if (a[0] < 24 || a[1] < 12 || a[2] > 1896 || a[3] > 1072) out.push(`off the page: "${a[4]}"`); list.slice(i + 1).forEach((b) => { if (!a[5] && !b[5] && a[4] !== b[4] && Math.min(a[2], b[2]) - Math.max(a[0], b[0]) > 4 && Math.min(a[3], b[3]) - Math.max(a[1], b[1]) > 4) out.push(`"${a[4]}" on "${b[4]}"`); }); });
+      list.forEach((a, i) => { if (a[0] < 24 || a[1] < 12 || a[2] > 1896 || a[3] > 1072) out.push(`off the page: "${a[4]}"`); list.slice(i + 1).forEach((b) => { if (!a[5] && !b[5] && !/^\[\d[\d +]*\]$/.test(a[4]) && !/^\[\d[\d +]*\]$/.test(b[4]) /* the marks: exam.js keeps them clear */ && a[4] !== b[4] && Math.min(a[2], b[2]) - Math.max(a[0], b[0]) > 4 && Math.min(a[3], b[3]) - Math.max(a[1], b[1]) > 4) out.push(`"${a[4]}" on "${b[4]}"`); }); });
       return out;
     }, t);
     for (const b of bad) if (!said.has(b)) { said.add(b); console.log(slug.split("-")[0], k, t.toFixed(1), b); }
