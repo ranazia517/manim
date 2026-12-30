@@ -1,6 +1,6 @@
 # O Level and A Level courses (Cambridge)
 
-Five courses, 439 lessons: OM (Mathematics 4024), OA (Additional Mathematics 4037), OP (Physics 5054),
+Five courses, 440 lessons: OM (Mathematics 4024), OA (Additional Mathematics 4037), OP (Physics 5054),
 AM (A Level Mathematics 9709), AP (A Level Physics 9702). `plan.txt` is the source of the lesson list;
 `python3 plan.py` turns it into `plan.json`.
 
