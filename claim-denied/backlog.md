@@ -128,6 +128,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 121 The library book 288 years late, Cambridge, 1956. Verdict "Booked in". `d7WSw0pAl-g`, 1 Jan 02:00
 - 122 Seven hours of a train on TV, Norway, 2009. Verdict "On track". `iilbBolF_uM`, 1 Jan 04:00
 - 123 The thousand ducks that work on a wine farm, South Africa. Verdict "In a row". `fY6LV9W5o7k`, 1 Jan 06:00
+- 124 The wife carrying championship, Finland, since 1992. Verdict "Carried". `wISNUbWFVdM`, 1 Jan 08:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 - 115 The ball of twine that keeps growing, since 1953. Verdict "No strings". For 31 Dec 14:00 UTC.
