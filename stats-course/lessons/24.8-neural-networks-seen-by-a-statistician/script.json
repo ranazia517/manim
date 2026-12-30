@@ -1,0 +1,178 @@
+{
+ "title": "24.8 Neural networks, seen by a statistician",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Neural Networks Explained by a Statistician | Statistics 24.8",
+  "about": "Neural networks sound like brains. In fact, you know all the parts already: a weighted sum, a bend, maximum likelihood, and a penalty. We build one from eight little curves, teach it handwritten digits, and see when it's worth it, and when it isn't.",
+  "learn": [
+   "One neuron",
+   "A layer of bends",
+   "Learning downhill",
+   "Handwritten digits",
+   "How to hold it back",
+   "When it's worth it"
+  ],
+  "references": [
+   "Rumelhart, Hinton and Williams, Learning representations by back-propagating errors, 1986: https://doi.org/10.1038/323533a0",
+   "Cybenko, Approximation by superpositions of a sigmoidal function, 1989: https://doi.org/10.1007/BF02551274",
+   "Belkin and others, Reconciling modern machine learning practice and the bias-variance trade-off, 2019: https://doi.org/10.1073/pnas.1903070116"
+  ],
+  "tags": [
+   "neural networks",
+   "deep learning",
+   "backpropagation",
+   "gradient descent",
+   "machine learning",
+   "logistic regression"
+  ],
+  "next": "24.9 Explaining a black box"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "What does an artificial neuron do? It takes several numbers. It multiplies each one by a weight, adds them all up, and adds a constant. Then it sends the sum through a curve. You've seen this before! That's logistic regression. The weights are the coefficients, the constant's the intercept, and the curve's the inverse link.",
+   "pause": 0.55,
+   "chapter": "One neuron"
+  },
+  {
+   "id": "s0l2",
+   "text": "So the big word neural network begins with something from module fourteen. Only the names are different. Coefficients are called weights. The intercept's called bias, which has nothing to do with our bias. Estimating's called training. And the curve's called the activation.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "There are various curves. The S from zero to one. The S from minus one to one. And the simplest one: zero up to a point, then a straight line up. It's called ReLU, and it's the one from the hinge, or from the splines in module thirteen. What matters is only that it isn't straight. Because if you put a line into a line, you get a line again. Without the bend, all the stacking would be useless.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Now we take several neurons, side by side. All of them see the same X. Each one bends it a bit differently. And at the end, a plain linear regression on their outputs. That's a network with one hidden layer. Let's put it on the crash data. One neuron: a single step. It can only do that. Two: one goes down, the other up again. That already gives a valley!",
+   "pause": 0.55,
+   "chapter": "A layer"
+  },
+  {
+   "id": "s1l2",
+   "text": "Four neurons: the shape's right. Eight: pretty much perfect. At the bottom, you see the eight little curves, one for each neuron. And the gold one's simply their weighted sum. So it's a regression on eight new variables. In module thirteen, you chose the building blocks yourself: x squared, splines. Here, the network invents its own building blocks. That's the whole difference!",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "There's a theorem that says: with enough neurons, one single layer can rebuild every smooth curve as closely as you like. Sounds fantastic. But a big enough polynomial can do that, too. It only says that it's possible. It doesn't say that you'll find the right weights, nor how much data you'll need. And if you stack several layers, the new variables become building blocks for even newer ones. That's called deep.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "How does it find the weights? There's no formula like there is for regression. So: start with random numbers. Work out the loss. And then ask of each single weight: if I turn you up a little, does it get better or worse? That's the slope. All the slopes together are the gradient. Then you take a small step downhill, and once again, thousands of times.",
+   "pause": 0.55,
+   "chapter": "Downhill"
+  },
+  {
+   "id": "s2l2",
+   "text": "How do you get the slope for a million weights at once? With the chain rule from school. You go through the network backwards, from the mistake to the first layer, and share out the blame on the way. That's called backpropagation. More isn't hidden behind it. And instead of all the data, you take only a small random handful for each step. That's noisy, but fast.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Now to the statistician's question: what's actually being minimised? For numbers: squared mistakes, so a normal likelihood. For classes: the cross-entropy. And that's exactly minus the log-likelihood of logistic regression. So training's maximum likelihood, only with a bumpy landscape. There are many valleys. Start somewhere else, and you'll end up with other weights, and yet a similar forecast. That's why you should never read anything into single weights.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Back to the handwritten digits from module twenty-two. Eight by eight pixels, so sixty-four numbers. Twelve hundred to learn from, five hundred ninety-seven to test. Without a hidden layer, it's a plain logistic regression for ten classes, with six hundred fifty parameters. It gets about thirty wrong. That's five percent. Not bad!",
+   "pause": 0.55,
+   "chapter": "Digits"
+  },
+  {
+   "id": "s3l2",
+   "text": "Now with a hidden layer. With only four neurons in it: a hundred wrong. That's far worse! Sixty-four pixels are being forced through a bottleneck of four numbers. With eight: thirty-eight. With thirty-two: twenty-five. With sixty-four: twenty-two. So the network wins, but only just, and it needs four thousand eight hundred parameters for it. From twelve hundred pictures!",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "That's more parameters than data. According to the old rules, it shouldn't work at all. And yet it does. Statisticians have been puzzling over this for some years. There's a phenomenon called double descent: the test mistake first falls, then rises, just as in the U. And then, when the model's so big that it can learn everything by heart, it falls a second time! Among the countless solutions, training seems to prefer the simple, smooth ones. It's a kind of penalty that nobody's written down. This is still being researched.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "All the same, you don't leave a network unattended. Four brakes, and you know nearly all of them. First: weight decay. The sum of the squared weights is added to the loss. That's ridge regression, to the letter. Or for Bayesians: a normal prior on the weights.",
+   "pause": 0.55,
+   "chapter": "Holding back"
+  },
+  {
+   "id": "s4l2",
+   "text": "Second: stop early. Keep an eye on held-out data, and stop as soon as it doesn't get any better. Just like with boosting. Third: dropout. At each step, a random half of the neurons are switched off. So nobody can rely on somebody else. That smells of the random forest, with its blindfolded trees!",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Fourth, and the most important one: use what you know about the subject. In pictures, neighbouring pixels belong together, and a cat remains a cat, even if it's sitting further to the left. So you build a network that slides the same small window all over the picture. Far fewer weights, because they're shared. That's knowledge, poured into the structure. A statistician would say: a good model beats a flexible one. And then, more data. If you've got none, borrow: take a network that others have trained on millions of pictures, and only learn the last layer anew.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "And now our houses. A network without a hidden layer gives twenty-nine point one. Exactly the same as the regression, because it is one! With thirty-two neurons, about twenty-three. With two layers and three thousand parameters, twenty-two point eight. As good as the forest, and no better than boosting, with a lot more fiddling.",
+   "pause": 0.55,
+   "chapter": "Worth it?"
+  },
+  {
+   "id": "s5l2",
+   "text": "That's typical. For tables with a few thousand rows, networks seldom have the edge. They're at home where the raw data's huge and has a structure that you can't put into columns: pictures, sound, language. There, nobody has to think up the variables any more, and that was always the hardest part.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "As a statistician, keep asking your old questions, though. Where does the data come from? Who's missing? How sure's the forecast? Is it calibrated? Does it still hold next year? A network with a billion parameters doesn't answer any of them for you. The common mistake's awe. Something with that many layers must be right! No. It's a regression that's invented its own variables. A very big one. And now we want to know what goes on inside such boxes.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. A network without a hidden layer, with an S-curve at the end. What's its old name?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Weight decay in a network. What do you call it in regression?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Two thousand customers, fifteen columns. What do you try first: a deep network, or regression and boosting?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: logistic regression.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: ridge.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: regression and boosting.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "A neural network's a stack of regressions with bends in between. It invents its own variables, and it needs plenty of data for that.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

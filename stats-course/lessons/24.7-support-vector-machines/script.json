@@ -1,0 +1,178 @@
+{
+ "title": "24.7 Support vector machines",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Support Vector Machines: The Widest Street | Statistics 24.7",
+  "about": "Two groups of penguins, countless lines that separate them. Which one's the best? The one with the widest empty street beside it. Only three penguins decide where it runs. And with one elegant trick, the straight street becomes a circle.",
+  "learn": [
+   "The widest street",
+   "Only the border counts",
+   "When it doesn't fit",
+   "Lift it up",
+   "The kernel trick",
+   "SVM or logistic regression?"
+  ],
+  "references": [
+   "Cortes and Vapnik, Support-vector networks, 1995: https://doi.org/10.1007/BF00994018",
+   "Hastie, Tibshirani and Friedman, The Elements of Statistical Learning: https://hastie.su.domains/ElemStatLearn/",
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/"
+  ],
+  "tags": [
+   "support vector machine",
+   "SVM",
+   "kernel trick",
+   "margin",
+   "machine learning",
+   "classification"
+  ],
+  "next": "24.8 Neural networks, seen by a statistician"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "One hundred fifty-one Adelie penguins and one hundred twenty-three Gentoos. Across, the length of the bill. Upwards, its depth. You can separate the two with a ruler. But where do you put it? Like this? Or like this? All these lines make zero mistakes. On this data, they're all equally good.",
+   "pause": 0.55,
+   "chapter": "Widest street"
+  },
+  {
+   "id": "s0l2",
+   "text": "But not for the next penguin. A line that almost touches a point is risky. The next one only has to be a tiny bit different, and it's on the wrong side. So the idea is: put down not a line, but a street. And make it as wide as you can, until it touches penguins on both sides.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "There's exactly one widest street. Its middle line's the border. That's the maximum margin classifier, by Vladimir Vapnik and others. In a formula: the line's where w times x plus b is zero. On the kerbs, it's plus one and minus one. The width of the street's two divided by the length of w. So the widest street's simply the one with the smallest w. And that's a problem that a computer can solve exactly, with one single best answer.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Look at who's touching the street. Three penguins! Two on one side, one on the other. They hold the street in place like tent pegs. They're called support vectors, and that's where the method gets its name. The other two hundred seventy-one could waddle around as they please, as long as they stay off the street.",
+   "pause": 0.55,
+   "chapter": "The border"
+  },
+  {
+   "id": "s1l2",
+   "text": "Take them all away: the line doesn't move a millimetre. That's quite unlike a regression, where every point has a say, and the far away ones in particular. Here, the opposite's true: the clear cases don't count. Only the difficult ones at the border.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Is that good? It makes the method insensitive to what's going on far away. And it's thrifty: for the forecast, you only need to remember three penguins. But it also makes it touchy at the border. One single odd bird right in between, and the street becomes a narrow path, or disappears entirely. And that brings us to the real world, where groups overlap.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Adelie and Chinstrap. These two are mixed up at the edge. No line can separate them without a mistake. So we allow some, but each one costs a fine. Whoever's standing in the street pays a bit. Whoever's on the wrong side pays more, the further in, the more. The computer looks for the balance: a wide street, small fines.",
+   "pause": 0.55,
+   "chapter": "Doesn't fit"
+  },
+  {
+   "id": "s2l2",
+   "text": "How expensive the fines are is set with a screw called C. High C: mistakes are expensive, the street gets narrow, and it bends to every single case. Low C: relaxed, a wide street, and many points on it. Here with one: twenty-three support vectors, seven mistakes in two hundred nineteen. With zero point zero five: a wide street, sixty-eight support vectors, and still only seven mistakes.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "There it is again, the screw between nervous and stiff. And if you look at the fines more closely, you'll have an aha moment. It's called the hinge loss: zero, if you're far enough on the right side, and then a straight line upwards. Next to it, the loss of logistic regression: nearly the same shape, only rounded. Plus a penalty on the size of w: that's ridge! So a support vector machine's a close cousin of logistic regression with ridge.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "And now for the famous trick. Blue in the middle, orange around it. No line in the world can separate that. So is it over? No. We give each point a third coordinate: how far it's from the centre, squared. The orange ones are far away, so they go up. The blue ones are near, and stay at the bottom.",
+   "pause": 0.55,
+   "chapter": "Lift it"
+  },
+  {
+   "id": "s3l2",
+   "text": "Now we look at it from the side. And there's a gap! A flat sheet, simply pushed in between, and they're separated. A straight cut, up there in the third dimension. If you look at it from above again, the sheet has cut out a circle.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "So curved borders are straight borders in a larger space. You know this from regression: put x squared into the formula, and the line becomes a parabola. The formula's still linear. Support vector machines take that to the extreme. They go into spaces with thousands of dimensions. Or with infinitely many! How's anyone supposed to calculate in there?",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "The trick: you never have to go there. If you write the solution down, the points only ever appear in pairs, as a product of two. And such a product in the large space can often be worked out with a small formula down here. That small formula's called a kernel. K of x and x prime. You can read it simply as: how similar are these two?",
+   "pause": 0.55,
+   "chapter": "Kernel trick"
+  },
+  {
+   "id": "s4l2",
+   "text": "The most popular one's the bell. Two points close together: one. Far apart: zero. That's the kernel from the last lesson! And it corresponds to a space with infinitely many dimensions. The forecast's then very simple: each support vector calls out plus or minus, and the nearer it is, the louder you hear it. Eighteen of a hundred twenty points are enough for this border.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "So the machine's a clever form of neighbours. It doesn't ask everyone, only the ones at the border, and it's worked out itself how much each voice should count. How wide's the bell? The second screw, gamma. Narrow bells: every point builds its own island. Wide ones: nearly a straight line. And because all you need is similarity, it even works for things without coordinates: for texts, for genes, for molecules.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "In the nineties, support vector machines were the stars. Handwriting, faces, genes. What's left of that? For medium-sized tables with many columns, few rows and a clear border, they're still strong. With texts and genes, for example, where a straight one's often enough.",
+   "pause": 0.55,
+   "chapter": "Compared"
+  },
+  {
+   "id": "s5l2",
+   "text": "But compare it with logistic regression. There, you get a probability. The support vector machine only says which side, and how far from the street. Seventy percent or ninety-nine? It doesn't know. You can calibrate it afterwards, but it's not made for that. If costs are at stake, you want probabilities. That's the last lesson of this module.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And with a hundred thousand rows, kernels get slow, because every pair has to be compared. Forests and boosting manage that easily. The common mistakes: not scaling, as with the neighbours. Leaving C and gamma at the default values. And believing that a border drawn by a machine's a law of nature. What remains are the ideas: a wide margin, a penalty instead of a ban, and similarity instead of coordinates. They live on in many modern methods. Even in the next one.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. You take away a penguin that's far from the street. What happens to the line?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. You make C very large. Is the street wide or narrow?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. You need the probability that a patient's ill. Is a support vector machine the first choice?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: nothing. It's not a support vector.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: narrow. Mistakes are expensive.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. Better a logistic regression.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Lay the widest street between the groups. Only those at its edge decide where it runs.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

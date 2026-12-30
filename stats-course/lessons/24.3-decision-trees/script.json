@@ -1,0 +1,178 @@
+{
+ "title": "24.3 Decision trees",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Decision Trees: Questions That Split the Data | Statistics 24.3",
+  "about": "Three simple questions tell apart 330 of 342 penguins. That's a decision tree. We see how the computer finds the best question, how a tree guesses house prices, why it learns everything by heart if you let it, and what its real weakness is.",
+  "learn": [
+   "Twenty questions",
+   "Finding the best question",
+   "A tree for numbers",
+   "When to stop",
+   "Why trees are shaky",
+   "When to use one"
+  ],
+  "references": [
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/",
+   "Hastie, Tibshirani and Friedman, The Elements of Statistical Learning: https://hastie.su.domains/ElemStatLearn/",
+   "Data: De Cock, Ames, Iowa, 2011: https://doi.org/10.1080/10691898.2011.11889627"
+  ],
+  "tags": [
+   "decision trees",
+   "CART",
+   "gini impurity",
+   "pruning",
+   "machine learning",
+   "classification"
+  ],
+  "next": "24.4 Random forests"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Do you know the game twenty questions? Is it alive? Can you eat it? Good questions cut the world in half. A decision tree does exactly that. Three hundred forty-two penguins, three species. First question: is the flipper longer than two hundred six millimetres? If so, it's almost always a Gentoo.",
+   "pause": 0.55,
+   "chapter": "Twenty questions"
+  },
+  {
+   "id": "s0l2",
+   "text": "If not, the next question: is the bill longer than forty-three millimetres? No: an Adelie. Yes: a Chinstrap. On the other side, one more question clears up the last few.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Three questions, and three hundred thirty of the three hundred forty-two are right. Ninety-six and a half percent! No matrix, no exponential function. In the picture, you see what's happening: the tree cuts the plane into rectangles. Always parallel to the axes. And you can explain it to your grandmother. That's the great charm of trees: the model is its own explanation.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "How does the computer find the first question? It simply tries them all. Each measurement, each possible limit. And for each one, it asks how tidy the two boxes are afterwards. Tidy means: only one species in it. For that, there's the Gini number. You draw two penguins out of a box. How likely is it that they're different? Zero: a pure box.",
+   "pause": 0.55,
+   "chapter": "Best question"
+  },
+  {
+   "id": "s1l2",
+   "text": "At the beginning, all mixed: zero point six four. Now we push the limit across the flippers. On the far left, it hardly helps. Then the curve falls, and at two hundred six and a half, it's at its lowest: zero point three. The other three measurements don't get as low. So that's the first question.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Then the game starts again, in each of the two boxes, with only the penguins that are in there. And again, and again. It's called recursive partitioning. The computer's greedy: it always takes the best question right now. It never thinks two moves ahead. Sometimes that's a pity, but trying all trees would take longer than the universe has existed.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "A tree can guess numbers, too. Then a box isn't tidy when there's one species in it, but when the prices in it are close together. The forecast's simply the average of the box. Our houses. First question: built after nineteen eighty-four? The old ones cost a hundred forty-four thousand on average, the new ones two hundred thirty-one.",
+   "pause": 0.55,
+   "chapter": "For numbers"
+  },
+  {
+   "id": "s2l2",
+   "text": "With the old ones, the living area comes next. With the new ones, the size of the garage. After three rounds, there are eight boxes, from a hundred sixteen thousand to four hundred twenty-eight thousand. This tree's off by forty-one on new houses. Better than living area alone, worse than the regression.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Look at the shape of the forecast: a staircase. Everyone in the same box gets the same price, whether the living area's a hundred forty or two hundred. That's the weakness with smooth relationships. And here's the strength: the garage only counts with new houses. Trees find such interactions by themselves. You don't have to write them down beforehand. In a regression, you'd have to come up with it yourself.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "How deep should a tree grow? If you don't stop it, it goes on until every house sits in its own box. One thousand five hundred twenty-eight boxes for one thousand six hundred houses. Its mistake on the learning data: exactly zero! On new houses: thirty-six thousand. It's learned the prices by heart.",
+   "pause": 0.55,
+   "chapter": "When to stop"
+  },
+  {
+   "id": "s3l2",
+   "text": "You know the picture from the last lesson. The grey curve falls to zero, the gold one goes down, and up again. The best tree here has seven levels, and is off by thirty-three.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "There are two ways to get there. Either you stop early: at most so and so many levels, at least so and so many houses per box. Or you let it grow all the way, and then cut it back, branch by branch. Every branch has to be worth more than it costs. That's called pruning, and how much a branch costs is found with cross-validation. Growing first and pruning after is the better way. Because sometimes, a question looks useless, and only the next one shows what it was good for.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "And now the real weakness. I draw a new sample from the same houses, with replacement, and let a new tree grow. What's its first question? The year of construction. Next sample: the living area! Next: the basement. In a hundred fifty samples, the first question was the year sixty-six times, the area fifty-five times, the basement twenty-three times, and the garage six times.",
+   "pause": 0.55,
+   "chapter": "Shaky"
+  },
+  {
+   "id": "s4l2",
+   "text": "And if the first question changes, everything below it changes, too. A completely different tree! Only because a few houses were different. That's high variance, as pure as it gets. So be careful with the beautiful explanation: this tree says that the year's the most important thing. The next one would've told you a different story, and just as convincingly.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "That's why nobody trusts a single tree when it matters. But you already know what helps against variance. Not one, but many! Hundreds of shaky trees, and then a vote. That's the next lesson. And from a weakness comes one of the best forecasting machines there is.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "When should you take a single tree? When people have to follow it by hand. An emergency room, a checklist, a rule of thumb. When you want to find out quickly which interactions there are. And as a first look at a wild table: trees don't care about units, outliers in X, or skewness. Whether you put in the area or its logarithm, the same tree comes out!",
+   "pause": 0.55,
+   "chapter": "When?"
+  },
+  {
+   "id": "s5l2",
+   "text": "When not? With smooth, simple relationships, because the staircase needs many steps for a slope. And never for looking beyond the edge. A tree can't extrapolate. For a house twice as big as the largest one it knows, it says: same as the largest.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "In code, it's one line. In R, rpart. In Python, a decision tree regressor. And the common mistake? To take the beautiful tree with the default settings, hang it on the wall, and call the first question the main cause. It's a forecast, not a cause. And it's shaky. Show it as an example, with the sentence: other trees would've been nearly as good.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. A box holds five Adelies and five Gentoos. How large is the Gini number?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. You replace the income with its logarithm. What happens to the tree?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Your tree has a training error of zero. Good news?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: one half. One minus a quarter minus a quarter.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: nothing. Only the order counts.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. It's learned everything by heart.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "A tree asks simple questions and gives a clear answer. But ask other data, and you get another tree.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

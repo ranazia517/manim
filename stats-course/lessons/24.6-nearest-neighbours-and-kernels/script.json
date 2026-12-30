@@ -1,0 +1,178 @@
+{
+ "title": "24.6 Nearest neighbours and kernels",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Nearest Neighbours, Kernels and the Curse of Dimensionality | Statistics 24.6",
+  "about": "The simplest idea in all of forecasting: look who's similar, and see how they did. It needs no formula at all. But what does near mean? And why does the idea fall apart in high dimensions? With 1,600 houses on a map and a needle in an empty room.",
+  "learn": [
+   "Ask the neighbours",
+   "How many?",
+   "What does near mean?",
+   "Weights that fade",
+   "The curse of dimensions",
+   "Where it lives on"
+  ],
+  "references": [
+   "Cover and Hart, Nearest neighbor pattern classification, 1967: https://doi.org/10.1109/TIT.1967.1053964",
+   "Hastie, Tibshirani and Friedman, The Elements of Statistical Learning: https://hastie.su.domains/ElemStatLearn/",
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/"
+  ],
+  "tags": [
+   "k-nearest neighbors",
+   "kernel regression",
+   "curse of dimensionality",
+   "nadaraya-watson",
+   "machine learning",
+   "smoothing"
+  ],
+  "next": "24.7 Support vector machines"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "What's a house worth? Every estate agent does the same thing: they look at what the houses next door were sold for. That's a method! Here's the town of Ames, seen from above. Each point's a house, blue means cheap, red means expensive. Now a new house comes along, right here. We look for the five nearest ones, and take the average.",
+   "pause": 0.55,
+   "chapter": "Neighbours"
+  },
+  {
+   "id": "s0l2",
+   "text": "That's all. No model, no parameters, nothing to estimate. You don't learn anything beforehand, you simply keep all the data, and look when the question comes. It's called k nearest neighbours. K's the number of neighbours that you ask.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Do it for every spot on the map, and you get a landscape of prices. New estates in the north and west, the old town in the middle. With only the location, and nothing about the house itself, you're off by thirty-eight or thirty-nine thousand. Not good, but much better than the sixty-eight of the plain average. And better than the line through the living area!",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "How many neighbours should you ask? Only one? Then you repeat whatever the house next door happened to cost. Maybe it was a bargain among friends. The mistake: forty-four. The map looks like a patchwork quilt. On the learning data, by the way, k equals one is perfect. Every house is its own nearest neighbour!",
+   "pause": 0.55,
+   "chapter": "How many?"
+  },
+  {
+   "id": "s1l2",
+   "text": "And eight hundred neighbours? That's half the town. Then nearly every house gets the same price. Sixty-four. The truth's somewhere in between: three to ten neighbours, about thirty-eight.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Do you recognise it? It's the U from lesson two, only seen in a mirror. Small k: nervous, high variance. Large k: stiff, high bias. K's a screw for flexibility, and you find it by cross-validation. And for classes, it works the same way, only that the neighbours vote. There's even a famous theorem about it, from nineteen sixty-seven: with endless data, the single nearest neighbour makes at most twice as many mistakes as the best method that could possibly exist.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now we don't only take the location, but all twelve variables. Similar houses are then houses that are similar in everything: size, year, garage, plot. But how do you add up square metres and years? A difference of a hundred square metres of land counts as much as a hundred years! The plot has the largest numbers, so it decides everything. The mistake: thirty-five.",
+   "pause": 0.55,
+   "chapter": "Near?"
+  },
+  {
+   "id": "s2l2",
+   "text": "So first, put everything on the same scale: minus the mean, divided by the standard deviation. Twenty-six. Nine thousand dollars better, only because of the units! And if I say that size and year count more than the number of bathrooms: under twenty-five.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "That's the heart of this method. Not the k, but the question: what does similar mean? With trees, you didn't have to think about that. They don't care about units. Here, you've got to. Two houses, two patients, two songs: which differences count, and by how much? That's knowledge about the thing, not about statistics. In modern systems, it's learned: a network turns songs or words into points, so that similar things end up close together. And then they do exactly this: look for the nearest neighbours.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "With k neighbours, someone's either in or out. Number five counts fully, number six not at all. If you move along, someone falls out all of a sudden, and the curve makes a jump. That's ugly, and it isn't sensible either. Whoever's nearer should count more.",
+   "pause": 0.55,
+   "chapter": "Fading"
+  },
+  {
+   "id": "s3l2",
+   "text": "So we put a bell on top of the place we're asking about. Whoever's right beneath it gets the full weight, and further away, it fades out gently. Then you slide the bell along, and take the weighted mean everywhere. The result's a smooth curve. That's called kernel regression, by Nadaraya and Watson. The bell's called the kernel, and its width's the bandwidth.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And it's the width that matters, not the shape. Narrow: nervous. Wide: stiff. Too wide, and the bend's ironed flat. You know this from density curves in module two. And from module thirteen you know the improvement: don't take a mean under the bell, but a small line. Then it's also right at the edges, where there are only neighbours on one side.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "So why doesn't everyone do it like this? Because of a strange thing with space. Imagine a thousand points, spread evenly between zero and one. You'd like to ask the nearest one percent. On a line, you've got to look only one percent far. On a square, already ten percent of the side. In a cube, twenty-two.",
+   "pause": 0.55,
+   "chapter": "The curse"
+  },
+  {
+   "id": "s4l2",
+   "text": "In ten dimensions: sixty-three percent of every side! Your nearest one percent stretches over more than half of the whole range. That's not a neighbourhood any more. With a hundred dimensions, it's ninety-five percent. Everyone's far away from everyone, and nobody's near.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And something even odder happens. The nearest one and the furthest one are almost equally far away! On a line, the nearest's practically on top of you. In a hundred dimensions, it's seven tenths as far off as the most distant of all. Richard Bellman called it the curse of dimensionality. The space gets empty faster than you can collect data. What saves us in practice? Real data rarely fills all the dimensions. It lies on thin surfaces inside, like the faces and digits in module twenty-two. And you help by leaving out junk.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So when should you take neighbours? With few variables, a lot of data, and when you know what similar means. On maps, for example. For filling in missing values, for finding doubles, for recommendations: people who bought this also bought that. And as a quick bar: does my big model beat simply asking the neighbours?",
+   "pause": 0.55,
+   "chapter": "Lives on"
+  },
+  {
+   "id": "s5l2",
+   "text": "Here's our league so far. Average: sixty-eight. Neighbours on the map: thirty-eight. The tree: thirty-three. Regression: twenty-nine. Neighbours with everything on one scale: twenty-six. Forest: twenty-three. Boosting: twenty-one and a half. Not bad at all, for a method without any learning!",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "By the way, a forest's a kind of neighbour method, too. Who's sitting in the same box as you, in many of the trees? Those are your neighbours. Only that the forest's worked out by itself what counts as near. The common mistakes: forgetting to scale. Throwing in junk variables, each one adds noise to every distance. And k equals one with noisy data. Next: a method that only cares about the points right at the border.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Your five neighbours cost one hundred, one twenty, one ten, one thirty and one forty. Your forecast?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. One variable's in millimetres, the other in years. What do you do first?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. You add twenty variables of pure noise. Who suffers more, the tree or the neighbours?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: one hundred twenty, the average.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: put both on the same scale.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: the neighbours. Junk gets into every distance.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Asking the neighbours nearly always works. If you know what near means, and if there are any neighbours at all.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

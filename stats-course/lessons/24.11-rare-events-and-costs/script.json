@@ -1,0 +1,178 @@
+{
+ "title": "24.11 Rare events and costs",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Rare Events: Accuracy Lies, Costs Decide | Statistics 24.11",
+  "about": "A model that's right in 94 percent of cases, and completely useless. With rare events, accuracy lies. We send letters to 2,322 real insurance customers, count the money, and find the one threshold that pays. And we settle the matter of balancing the data.",
+  "learn": [
+   "94 percent, useless",
+   "Threshold and trade-off",
+   "Precision and recall",
+   "Let the costs decide",
+   "Balancing the data?",
+   "Your complete recipe"
+  ],
+  "references": [
+   "Data, Caravan insurance: https://vincentarelbundock.github.io/Rdatasets/doc/ISLR/Caravan.html",
+   "Saito and Rehmsmeier, Precision-recall and ROC on imbalanced data, 2015: https://doi.org/10.1371/journal.pone.0118432",
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/"
+  ],
+  "tags": [
+   "class imbalance",
+   "precision recall",
+   "decision threshold",
+   "expected cost",
+   "machine learning",
+   "rare events"
+  ],
+  "next": "25.1 Risk, rate and odds"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "An insurance company sells caravan policies. Of five thousand eight hundred twenty-two customers, three hundred forty-eight have one. Six percent. You're supposed to forecast who'll buy. Here's my model, and it's right in ninety-four percent of cases. Impressed? I'll show you the code. It says: nobody buys. That's all!",
+   "pause": 0.55,
+   "chapter": "94% useless"
+  },
+  {
+   "id": "s0l2",
+   "text": "Six in a hundred buy, so I'm right about the other ninety-four. And I don't find a single buyer. That's what accuracy does with rare events: it rewards doing nothing. Fraud, rare diseases, breakdowns, tumours: everywhere that matters, the interesting cases are the rare ones.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "So take our logistic regression, with a bit of ridge, and the usual threshold of fifty percent. On the two thousand three hundred twenty-two test customers, it says yes nine times. Two of them are right. One hundred thirty-four would've bought! Is the model bad? No. Someone who has a thirty percent chance of buying is five times as interesting as the average. The model knows that. Only the threshold of fifty percent's silly.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The model gives everybody a probability. Nearly all of them are under twenty percent. That's how it should be, if only six percent buy! Now move the threshold down. At twenty percent, you're writing to ninety-one people, and catch twenty-two buyers. At ten: four hundred sixteen letters, fifty-nine buyers. At six: eight hundred eight letters, eighty-four buyers.",
+   "pause": 0.55,
+   "chapter": "Threshold"
+  },
+  {
+   "id": "s1l2",
+   "text": "You always win something, and pay for it. More buyers, but more letters for nothing, too. There's no threshold that's better at everything. If you connect all these points, you get a curve. That's called lift or gain curve. The top twenty percent of the customers contain forty-five percent of the buyers. The top half, seventy-eight.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "If you'd written at random, you'd have the diagonal. The area between the two is what the model's worth. So keep these two things apart: the model puts people in order, and gives probabilities. That's statistics. Where you cut's a decision. It depends on money, on time, and on ethics. The computer's fifty percent is nothing but a default setting.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Two words that you'll hear all the time. Precision: of those that I've written to, how many bought? At the ten percent threshold: fifty-nine of four hundred sixteen, so fourteen percent. Recall: of the buyers, how many did I catch? Fifty-nine of a hundred thirty-four. Forty-four percent. You know recall already: that's sensitivity. And precision's the positive predictive value from Bayes.",
+   "pause": 0.55,
+   "chapter": "Precision"
+  },
+  {
+   "id": "s2l2",
+   "text": "If you move the threshold, one goes up, and the other goes down. Drawn against each other, that's the precision-recall curve. And with rare events, it's more honest than the ROC curve. Why? ROC counts the false alarms against the huge crowd of non-buyers. Three hundred fifty-seven false alarms are only sixteen percent of them. That looks harmless. But of my letters, eighty-six percent were for nothing!",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "The area under the ROC here's zero point seven two. Not brilliant, but it's real information. And don't be scared of a low precision. Fourteen percent sounds dreadful. But random letters give you six! Always compare with the base rate. And there's F one, the average of the two. It pretends that both are equally important. Are they, though, in your case?",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "So where should you cut? Ask the money. Let's say a letter costs one euro, and a new policy brings fifteen. When does it pay to write to somebody? When the chance times fifteen is more than one. So as soon as the probability's over one fifteenth, that is six point seven percent. That's the entire rule! Cost of the action, divided by what a hit brings.",
+   "pause": 0.55,
+   "chapter": "Costs"
+  },
+  {
+   "id": "s3l2",
+   "text": "Fifty percent's only right if both mistakes are equally expensive. Here, it'd bring in a profit of twenty-one euros. Letters to everyone: a loss of three hundred twelve. And in between? A hill. At eight percent, four hundred eighty-four. At six: four hundred fifty-two. So the top's right where the rule says, and it's broad. A bit off doesn't cost you much.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "With this rule, you don't have to try out anything. But it does need one thing: probabilities that are right. If the model says ten percent, ten percent have to buy. That's calibration! And here, it's all right: with those who were given sixteen percent, thirteen really bought. In medicine, the costs aren't euros. How many healthy people may I alarm to find one sick one? Someone's got to say it out loud. Whoever doesn't set a threshold has still set one: the default.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "On the internet, you'll often read: with rare events, you've got to balance your data first. Copy the rare ones, throw away the frequent ones, invent new ones, with a method called SMOTE. Until it's fifty-fifty. Let's try it. We give the buyers as much weight as all the others together. At the fifty percent threshold, it now says yes seven hundred forty-four times, and finds eighty-seven buyers. Looks much better!",
+   "pause": 0.55,
+   "chapter": "Balancing"
+  },
+  {
+   "id": "s4l2",
+   "text": "But look at the order. The area under the curve: zero point seven two. Before: zero point seven two. Exactly the same! It hasn't learned anything new. It's only shifted all the probabilities up. On average, the model now says thirty-eight percent will buy. In reality, it's six. So the calibration's ruined.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "You could've had those eighty-seven buyers without that: with a lower threshold. That's cheaper, and the probabilities remain true. So balancing solves a problem that you only had because of the fifty percent default. When does throwing away make sense? If you've got a hundred million rows, and only a thousand frauds. Then, take only a part of the normal ones, to save time. But correct the intercept afterwards, as in the case-control study. What really helps with rare events? More of the rare cases. Two thousand rows with ten hits, and no method in the world will save you.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "That's the last lesson of this module. So here's your recipe for every forecast. One: say what you want, a forecast or an explanation. Two: split off test data, before you look. Three: set the bar low, with the average, then with a regression. Four: forest and boosting, tuned by cross-validation.",
+   "pause": 0.55,
+   "chapter": "Recipe"
+  },
+  {
+   "id": "s5l2",
+   "text": "Five: look at the size of the gap. Is it worth giving up the simple model? Six: question the box, and look at the worst mistakes. Seven: check the calibration, and put an interval around it. Eight: decide with costs, not with fifty percent. And nine: judge once, on the test data. Then keep watching, because the world changes.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "You'll notice that only one of these nine steps is about the algorithm. All the rest is statistics! Where the data comes from, how sure you are, who it holds for, and what a mistake costs. Algorithms come and go. These questions stay. That's why it's worth becoming a statistician, right in the middle of the age of machines. In the next module, the stakes get higher: medicine. Risks, trials, and thousands of lives.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. One in a thousand payments is a fraud. A model never raises the alarm. How accurate is it?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. A check costs two euros, a caught fraud saves fifty. From what probability on do you check?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. After balancing, the model says forty percent on average, but only six buy. What's broken?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: ninety-nine point nine percent. And useless.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: four percent. Two divided by fifty.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: the calibration. The order's all right.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "With rare events, accuracy lies. Get the probabilities right, and then let the costs decide.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

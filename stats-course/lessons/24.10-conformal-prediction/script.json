@@ -1,0 +1,178 @@
+{
+ "title": "24.10 Conformal prediction",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Conformal Prediction: Intervals You Can Trust for Any Model | Statistics 24.10",
+  "about": "A single number as a forecast is only half the truth. How far off could it be? Conformal prediction turns any model, even a black box, into one with honest intervals. Without a normal distribution, without formulas for the model. Just sorting and counting.",
+  "learn": [
+   "Half the truth",
+   "Sort and count",
+   "Why it's guaranteed",
+   "Wide where it's hard",
+   "Yes, no, or both",
+   "When it breaks"
+  ],
+  "references": [
+   "Angelopoulos and Bates, Conformal prediction: a gentle introduction, 2023: https://doi.org/10.1561/2200000101",
+   "Free version: https://arxiv.org/abs/2107.07511",
+   "Data: De Cock, Ames, Iowa, 2011: https://doi.org/10.1080/10691898.2011.11889627"
+  ],
+  "tags": [
+   "conformal prediction",
+   "prediction interval",
+   "uncertainty",
+   "machine learning",
+   "calibration",
+   "coverage"
+  ],
+  "next": "24.11 Rare events and costs"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "The model says: this house will bring two hundred thousand dollars. And you ask: give or take what? Five thousand, or fifty? Without an answer, the number's only worth half as much. In regression, you had the prediction interval, from module eleven. But that relied on normal errors, with the same spread everywhere, and on the model being right.",
+   "pause": 0.55,
+   "chapter": "Half the truth"
+  },
+  {
+   "id": "s0l2",
+   "text": "Boosting has none of that. No formula, no standard error. It throws out a number, and leaves you alone with it. The same goes for the forest, and for the neural network.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "So we want something almost cheeky. An interval that contains the truth in ninety percent of all cases. For any model whatsoever. Even for a bad one! Without assuming a normal distribution, and also with small samples. It sounds impossible, but it's been around since the nineties: conformal prediction, by Vladimir Vovk and his colleagues. And you'll be able to do it yourself in about four minutes.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "It goes like this. First, you put some of the houses aside, before the learning. We learn boosting on eleven hundred, and keep five hundred. Those are the calibration houses. The model's never seen them. Then you let it forecast these five hundred, and write down how far off it was each time. Without the sign. Five hundred honest mistakes.",
+   "pause": 0.55,
+   "chapter": "Sort and count"
+  },
+  {
+   "id": "s1l2",
+   "text": "Now sort them, from small to large. And then count: up to which mistake do you get ninety percent? That's the four hundred and fifty-first. It's nearly thirty-three thousand dollars. Done! The interval for each new house: forecast, plus or minus thirty-three thousand.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Why the four hundred fifty-first, and not the four hundred fiftieth? You take n plus one, times ninety percent, and round up. That's the little extra for the new house itself, and we'll see in a moment why. For eighty percent, it's twenty-two thousand. For ninety-five: forty-nine. And does it work? On eight hundred thirteen new houses, the interval contains the real price in eighty-nine point seven percent of them. No formula, only sorting!",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Why does it work, without knowing anything about the model? Imagine the five hundred calibration houses and the new house in one bag. All five hundred and one come from the same town, and none of them's special. Each one has a mistake. Where in the ranking will the new one land? Anywhere! Every place is equally likely.",
+   "pause": 0.55,
+   "chapter": "Guaranteed"
+  },
+  {
+   "id": "s2l2",
+   "text": "So the chance that it lands among the smallest ninety percent is ninety percent. That's the whole proof! No normal distribution, no large sample, no correct model. Only one thing: the order mustn't matter. That's called exchangeability, and it's a little less than independent. You know the thinking from the permutation test.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "And what if the model's bad? Then its mistakes are large, and so the interval gets wide. With boosting: thirty-three. The forest: thirty-six. The plain regression: forty. All three keep their promise, more or less: ninety, ninety-one, and eighty-seven percent. The guarantee's about the average over many runs, so a few points up or down are normal. So the interval's honest about the model's quality. A good model doesn't get you a better guarantee. It gets you a narrower interval.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "But look more closely, and you'll find a snag. Ninety percent on average. And for whom? For cheap houses, ninety-nine percent. For the expensive ones, over two hundred twenty thousand: only sixty-six! One interval with the same width for everyone is too wide for some, and far too narrow for others. Statisticians call that marginal coverage. It holds over everybody, but not for each group.",
+   "pause": 0.55,
+   "chapter": "Wide or narrow"
+  },
+  {
+   "id": "s3l2",
+   "text": "The remedy: teach a second model how large the mistakes usually are. For a house like this, probably small, for a villa, probably large. Then divide each calibration mistake by this expectation, sort, count, and multiply back again at the end. Now every house gets its own width. Twenty thousand for an ordinary one, over fifty for an unusual one.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "The coverage: ninety-seven, ninety-four, ninety-two, and eighty percent. Better, although for the expensive ones it's still not good. Exactly ninety for every single house? That can't be guaranteed by anybody without assumptions, that's been proven. But you should always check it for the groups that matter to you. An average can be right, and a whole group can still be left out in the rain.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "It works with classes, too. There, you don't get an interval, but a set. Which species of penguin's this? For a clear case, the answer's: Adelie. Only that. For a tricky one: Adelie or Chinstrap. The machine's saying openly: I'm not sure, but it's one of these two.",
+   "pause": 0.55,
+   "chapter": "Yes, no, both"
+  },
+  {
+   "id": "s4l2",
+   "text": "The recipe's the same. For each calibration case, you note how much probability the model gave to the right class. One minus that's the mistake. Sort, count, and you've got a threshold. Then every class above the threshold goes into the set. In ninety percent of cases, the truth's in there.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "What a relief for practice! A doctor gets: harmless. Or: harmless or a tumour, please take a second look. The size of the set tells you how hard the case is. And you decide in advance how often you may be wrong. That beats a machine that always names one single answer with great conviction. Sometimes a set's empty. That means: I've never seen anything like this. And that, too, is valuable information.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "When does the guarantee break? When the new ones don't belong to the same bag. We test it: only new houses, built in two thousand five or later. Eighty of them. The coverage falls to seventy-eight percent. New estates are different. And if you'd calibrated in quiet years, and then a crash comes, you'll have the same problem. With time series, the order matters. There are extensions for it, but the simple version doesn't hold.",
+   "pause": 0.55,
+   "chapter": "When it breaks"
+  },
+  {
+   "id": "s5l2",
+   "text": "The second mistake: calibrating with the learning data. Those mistakes are too small, the interval's too narrow. The third: calibrating with twenty cases. It's still valid, but it's shaky, and wide. A few hundred would be good.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And now I'd like you to appreciate how much is in this. Rank, shuffle, count. Those are the oldest and simplest ideas in statistics, from the module on nonparametric methods. And with them, you give the most modern black boxes what they lack: honesty. So never again hand over a forecast without its give or take. There's one last question to answer: what do you do with a forecast, when mistakes aren't equally expensive?",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. You've got ninety-nine calibration mistakes, and you want ninety percent. Which one do you take?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Your model's poor. Is the conformal interval wrong?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Calibrated on last year's data, used after a crash. Does the guarantee hold?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: the ninetieth. A hundred times zero point nine.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: no, it's only wide.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. It's not the same bag any more.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Put data aside, sort the mistakes, count to ninety percent. That's how any model gets an honest interval.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

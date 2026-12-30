@@ -1,0 +1,107 @@
+1
+00:00:02,300 --> 00:00:10,897
+In a lab, ten thousand genes are measured in healthy and in ill cells. For each gene, there is one test. Which genes are different?
+
+2
+00:00:11,447 --> 00:00:24,375
+Without any correction, you get about five hundred false alarms, just by chance. That is useless. With Bonferroni, the border is five in a million. Then you find almost nothing. Also useless.
+
+3
+00:00:24,925 --> 00:00:38,323
+What do the researchers really want? A list of good candidates. They will check these again in the next experiment, anyway. If five of a hundred are wrong, that doesn't hurt. They only don't want a list that is full of rubbish.
+
+4
+00:00:39,323 --> 00:00:53,573
+So Benjamini and Hochberg changed the promise. Bonferroni promises: with ninety-five percent, there is no false alarm at all. They promise only: of all that you find, on average at most five percent are false.
+
+5
+00:00:54,123 --> 00:01:04,001
+This is called the false discovery rate. Do you see the difference? Before, the share was counted of all useless tests. Now it is counted of all finds.
+
+6
+00:01:04,551 --> 00:01:19,591
+So a hundred finds may contain five wrong ones. A thousand finds, fifty. That is a softer promise, and therefore you find much more. And it is the promise that most people had in mind anyway, when they heard: five percent.
+
+7
+00:01:20,591 --> 00:01:28,335
+The method is a picture. Ten tests, ten p-values. Sort them, from the smallest to the largest, and draw them as dots.
+
+8
+00:01:28,885 --> 00:01:40,149
+Now draw a line from zero. At place one, its height is five percent times one tenth. At place two, two tenths, and so on. At the end, it reaches five percent.
+
+9
+00:01:40,699 --> 00:01:57,637
+And now go from the right to the left, and look for the last dot that lies below the line. Here it is number four. This one, and all to the left of it, are your finds. For comparison: Bonferroni is a flat line, very far down. It would have found only the first one.
+
+10
+00:01:58,637 --> 00:02:12,163
+Let us check it with numbers. Place times five percent, over ten. First: point zero zero one is below point zero zero five. Second: point zero zero eight, below point zero one.
+
+11
+00:02:12,713 --> 00:02:29,459
+Third: point zero one two, below point zero one five. Fourth: point zero one nine, below point zero two. Just made it! Fifth: point zero three one, above point zero two five. The sixth is above, too, and so are all the rest.
+
+12
+00:02:30,009 --> 00:02:43,663
+So four finds. And careful, there is a trap: you look for the last one that lies below. If the third had been a bit too large, but the fourth lies below, then the third is in as well. The later one pulls it along.
+
+13
+00:02:44,663 --> 00:02:56,012
+Why does that work? Look at all the p-values as a picture. Useless tests give p-values that are spread evenly. That is this flat floor. The real effects pile up on the left.
+
+14
+00:02:56,562 --> 00:03:07,229
+Now draw a border. Below it, there are finds: false ones from the floor, and real ones from the tower. How many are false? Simply the height of the floor times the width!
+
+15
+00:03:07,779 --> 00:03:27,384
+With ten thousand tests and a border of one percent, you expect at most a hundred false ones. If you find a thousand there, then at most a tenth is false. So move the border until the share is five percent. That is exactly what the line does. The more real effects there are, the more generous the border becomes.
+
+16
+00:03:28,384 --> 00:03:41,077
+So which correction should you take? If a single false alarm is expensive, then Holm. For example, when a medicine is approved. If you are searching, and will check the finds again: Benjamini-Hochberg.
+
+17
+00:03:41,627 --> 00:03:51,291
+In Python, SciPy gives you adjusted p-values. Then you simply compare them with five percent, as always. In R, it is called p adjust.
+
+18
+00:03:51,841 --> 00:04:10,593
+Two warnings. The five percent are an average over the whole list. The last one on your list is much less certain than the first. And: if you pick out later only one group from the list, the promise no longer holds for this group. But as a sieve for ten thousand questions, there is hardly anything better.
+
+19
+00:04:11,593 --> 00:04:13,769
+Your turn. Here are three problems.
+
+20
+00:04:14,319 --> 00:04:21,466
+One. Your list has two hundred finds, at a false discovery rate of five percent. How many are probably false?
+
+21
+00:04:22,266 --> 00:04:28,325
+Two. A hundred tests, false discovery rate five percent. What is the border at place twenty?
+
+22
+00:04:29,125 --> 00:04:35,162
+Three. Five main results decide about a new vaccine. Holm, or Benjamini-Hochberg?
+
+23
+00:04:35,862 --> 00:04:37,654
+Stop the video, and try them.
+
+24
+00:04:43,654 --> 00:04:45,254
+One: up to about ten.
+
+25
+00:04:45,954 --> 00:04:49,986
+Two: twenty over a hundred, times five percent. One percent.
+
+26
+00:04:50,686 --> 00:04:54,057
+Three: Holm. Here, one false alarm is expensive.
+
+27
+00:04:55,157 --> 00:05:02,026
+Benjamini-Hochberg: at most a small share of the finds is false. Sort, draw the line, take all below.

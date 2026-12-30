@@ -1,0 +1,178 @@
+{
+ "title": "24.2 The bias-variance trade-off",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "The Bias-Variance Trade-Off, Proved and Pictured | Statistics 24.2",
+  "about": "A model can fail in two ways: it's too stiff to see the truth, or so nervous that it chases every bit of noise. We watch both happen a hundred times over, prove the famous formula in four lines, and see where the best point lies.",
+  "learn": [
+   "Too stiff, too nervous",
+   "A hundred parallel worlds",
+   "The proof",
+   "The famous U",
+   "Why you can't see it yourself",
+   "Which screws to turn"
+  ],
+  "references": [
+   "Geman, Bienenstock and Doursat, Neural networks and the bias/variance dilemma, 1992: https://doi.org/10.1162/neco.1992.4.1.1",
+   "Belkin et al., Reconciling modern machine learning and the bias-variance trade-off, 2019: https://doi.org/10.1073/pnas.1903070116",
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/"
+  ],
+  "tags": [
+   "bias variance trade-off",
+   "overfitting",
+   "underfitting",
+   "machine learning",
+   "model complexity",
+   "cross-validation"
+  ],
+  "next": "24.3 Decision trees"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Forty points. Behind them there's a true curve, plus noise. You only see the points. We lay a straight line through them. The line doesn't care about the bend. It's too stiff. That's called underfitting. It hasn't learned enough.",
+   "pause": 0.55,
+   "chapter": "Stiff or nervous"
+  },
+  {
+   "id": "s0l2",
+   "text": "Now the other extreme: a polynomial of degree twenty. It wriggles through as many points as it can. Look how small its mistakes are! But it hasn't learned the curve. It's learned the noise by heart. Overfitting. Like a pupil who knows the answers to last year's exam, but not the subject.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "And in the middle, degree seven. It follows the bends, and ignores the trembling. Now I'll show you the truth. It's nearly on top of it. The question of the whole lesson: how do you find this middle, if nobody ever shows you the truth?",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "To understand it, we'll play God. The same truth, but we collect data a hundred times over. A hundred parallel worlds, each with its own noise. First, the stiff line. In every world, almost the same line. It hardly trembles. But all of them are wrong, and all in the same way. This distance between the average of the forecasts and the truth's called bias.",
+   "pause": 0.55,
+   "chapter": "Parallel worlds"
+  },
+  {
+   "id": "s1l2",
+   "text": "Now degree fifteen. What a tangle! On average, they're right. The bright line in the middle sits right on the truth. But every single one's somewhere else. And you, in your one world, only ever get one of them. This spread's called variance.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "So bias: how far off are you on average? Variance: how much does your result depend on which data you happened to get? The stiff one doesn't listen to the data enough. The nervous one listens too much. And degree seven: a narrow bundle, right on top of the truth.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now the proof. It's short, and it's beautiful. We want to know how large the squared mistake is on average, at one point. In front of us: a new observation, Y, and our forecast, f hat. Y's the truth plus noise. The noise in the new observation has nothing to do with our forecast. So it stands on its own: sigma squared. Nobody can get below that.",
+   "pause": 0.55,
+   "chapter": "The proof"
+  },
+  {
+   "id": "s2l2",
+   "text": "What's left's the forecast against the truth. And now the oldest trick in the book: we push the average forecast in between, once minus, once plus. Then we multiply the square out. That gives three parts. The first one: the distance between average and truth, squared. Bias squared. The second: how the forecast spreads around its own average. Variance. And the middle part, two times one times the other?",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "On average, a forecast's distance from its own average is zero. So the middle part disappears! And there it is: mistake equals noise, plus bias squared, plus variance. No approximations, true for every model. For a line just as much as for a neural network with billions of parameters.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "With our example, we can calculate all three. On the left, the straight line: bias squared one point four, variance almost nothing. The more flexible the model gets, the faster the bias falls. From degree five on, it's practically gone. But the variance climbs. Steadily, with every additional number that you estimate.",
+   "pause": 0.55,
+   "chapter": "The U"
+  },
+  {
+   "id": "s3l2",
+   "text": "Add both together, plus the noise, and you get the famous U. High on the left, high on the right, and at the bottom of the valley's degree seven. One point one seven. One point zero of that's pure noise.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Notice how lopsided it is. Too stiff costs a lot here: more than double. Too flexible, only a little: one point three seven at degree fifteen. That's not always so. With little data or a lot of noise, the right side gets steep. The variance is roughly the number of estimated numbers, times the noise, divided by n. Sixteen numbers, forty points: that's point four. With four hundred points, it'd be point zero four! So the valley moves to the right, the more data you have.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "In real life, you haven't got the truth, and not a hundred worlds either. You only see how well the model fits the points it's learned from. And that number lies! It falls and falls: two point seven for the line, one point zero at degree five, zero point six at degree fifteen. Lower than the noise! It can't be that good. It's learned the noise as well.",
+   "pause": 0.55,
+   "chapter": "Can't see it"
+  },
+  {
+   "id": "s4l2",
+   "text": "The more flexible, the prettier. If you go by that, you'll always take the most nervous one. So you need points that the model hasn't seen. A test set, or better: cross-validation from module twelve. Take turns: learn on nine tenths, check on the last one. That follows the gold curve, not the grey one.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And then there's a nice rule. If the curve at the bottom's flat, don't take the lowest point. Take the simplest model that's hardly any worse. It's called the one standard error rule. It's got less variance, it's easier to explain, and it's less likely that you've only hit the bottom by luck.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Which screws have you got? More data: pushes the variance down, without costing you any bias. The best thing there is. Better variables: push the bias down. Simpler model, or shrinking as with ridge and lasso: less variance, a bit more bias.",
+   "pause": 0.55,
+   "chapter": "Screws"
+  },
+  {
+   "id": "s5l2",
+   "text": "And then the trick that carries this whole module. Many nervous models, and you take the average! Averaging makes the variance smaller, and leaves the bias alone. That's the random forest. The other way round's possible as well: take many stiff models, one after the other, each repairing what's left. That pushes the bias down. That's boosting.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "At the end, something strange. With very large neural networks, the mistake falls again, far to the right behind the U. When a model's got many more parameters than data, and could learn everything by heart, it sometimes gets better again! It's called double descent. The formula still holds: noise plus bias squared plus variance. It's just that the number of parameters isn't a good ruler any more for how nervous a model is. Those giants choose the smoothest of all perfect solutions.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Your model's bad on the learning data, and just as bad on new data. What's wrong?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Perfect on the learning data, bad on new data?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. You get ten times as much data. Which part gets smaller?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: bias. It's too stiff.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: variance. It's learned the noise.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: the variance. The bias stays.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Every mistake has three parts: noise, bias and variance. You can't do anything about the first. The art's in balancing the other two.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}
