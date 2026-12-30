@@ -1,0 +1,177 @@
+{
+ "title": "26.3 Gaussian processes",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Gaussian Processes: A Bell Curve Over Whole Curves | Statistics 26.3",
+  "about": "Five measurements, and infinitely many curves that fit. A Gaussian process keeps all of them, and tells you at each place how sure it is. Then we let it loose on the carbon dioxide in the air, and see honestly where its self-confidence ends.",
+  "learn": [
+   "Infinitely many curves",
+   "A bell over curves",
+   "The kernel",
+   "Letting the data decide",
+   "Carbon dioxide",
+   "Good and bad"
+  ],
+  "references": [
+   "Rasmussen and Williams, 2006 (free book): https://gaussianprocess.org/gpml/",
+   "Data, Mauna Loa: https://gml.noaa.gov/ccgg/trends/data.html"
+  ],
+  "tags": [
+   "gaussian process",
+   "kernel",
+   "bayesian",
+   "uncertainty",
+   "mauna loa",
+   "regression"
+  ],
+  "next": "26.4 Data on a map"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Five measurements. In between, nothing. Which curve runs through them? You could draw this one. Or that one. Or a third. They all fit! LOESS and splines would choose one of them, and keep quiet about the rest. But what if we keep them all?",
+   "pause": 0.55,
+   "chapter": "Many curves"
+  },
+  {
+   "id": "s0l2",
+   "text": "Then something wonderful happens. Close to the measurements, all the curves are near one another. They have to go through there. In the gaps, they fan out. And the spread of the fan is exactly what we don't know. Uncertainty that you can see!",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Imagine a mathematical urn, but instead of balls, there are whole curves in it. Smooth ones, wild ones, high ones, low ones. You draw a few. Then you get the five measurements, and throw away all the curves that don't pass through. What's left is your knowledge. That's a Gaussian process. It sounds difficult, but you know everything that you need: the bell curve, the correlation, and Bayes. Let's build it.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "How do you put curves into an urn? Look only at two places on the axis, near to each other. The two heights belong together: if one's high, the other is as well. That's a bell in two dimensions, with a strong correlation. For two places that are far apart, the correlation's near zero. Three places: a bell in three dimensions. A hundred places: a hundred dimensions. That's the definition: no matter which places you choose, their heights are always a multivariate normal.",
+   "pause": 0.55,
+   "chapter": "Bell"
+  },
+  {
+   "id": "s1l2",
+   "text": "And now comes the trick from module five. If you know one of the two values, you cut a slice through the bell. What's left is again a bell, only shifted, and narrower. That's exactly what happens when we measure! Each measurement cuts through the big bell.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "And that's why there's a formula for everything. The new mean: a weighted sum of the measurements. The new width: the old one, minus what we've learned. No simulation's needed, only a matrix. And look: the width depends on where you've measured, but not on what you've measured. So you can plan beforehand where the next measurement would teach you the most.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Everything hangs on one question: how similar are two places? That's told by a function, the kernel. The best known one's a bell of the distance. Close together: one. Far apart: zero. And it's got two knobs. The first: the length. How far does the similarity reach? Short: the curves tremble. Long: they swing slowly.",
+   "pause": 0.55,
+   "chapter": "Kernel"
+  },
+  {
+   "id": "s2l2",
+   "text": "The second knob's the height: how far do the curves go up and down? And with the kernel, you're putting in what you know. If you know there's a yearly rhythm, take one that repeats. If you know that things get rougher, take the one by Matérn, which has corners. For a straight line: also a kernel! Ordinary regression's a special case.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "And the best thing: you can add and multiply kernels. A slow rise plus a yearly wave plus a bit of noise. Like building bricks. This is a completely different way of modelling. You no longer say: the curve has this formula. You say: the curve has this character.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Who turns the knobs? The data. For each setting, you can work out how probable the five measurements would've been. That's called the marginal likelihood. Too short a length: any data would be possible, so these are nothing special. Too long: so stiff that they're hardly possible. In the middle, there's a best one.",
+   "pause": 0.55,
+   "chapter": "Decide"
+  },
+  {
+   "id": "s3l2",
+   "text": "Here, with our five points, it's at about one point three. You don't even need cross-validation for that. The formula has a built-in brake on complexity: whoever could explain everything, gets few points for explaining this. You know it as Occam's razor, from module eighteen.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And there's a third knob: the noise. If the measurements themselves are uncertain, the curve doesn't have to go right through them. Then you get smoothing instead of threading a needle. But with few data, there may be two explanations: a calm curve with much noise, or a lively one with little. Then it's best to be fully Bayesian, and average over all the settings, instead of betting on one.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "And now something big. On a volcano in Hawaii, the carbon dioxide in the air's been measured since nineteen fifty-eight. A slow rise, and on top of it a yearly breathing: in summer, the plants take it in. Exactly our building bricks! With the settings from the most famous textbook on the subject, we let the process learn everything up to the end of twenty ten. And then we say: carry on!",
+   "pause": 0.55,
+   "chapter": "CO₂"
+  },
+  {
+   "id": "s4l2",
+   "text": "Look how beautifully it continues the wave. Even the rhythm's right. And for the first three years, it's off by one unit. Terrific! But then reality climbs away. At the end of twenty twenty-six, it says four hundred eighteen, plus or minus five and a half. Measured: four hundred twenty-nine. Of all the months, only twenty-eight percent lie in the ninety-five percent band!",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "What's gone wrong? Nothing in the calculation. Far away from the data, a process with a bell kernel drifts back to its mean. It doesn't know that people keep on burning more. And its band only says: if my kernel's right, then I'm this sure. It's the same with every model. The uncertainty that you can calculate never includes your doubt about the model itself.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "When do you take a Gaussian process? When you've got few, expensive data, and need to know how sure you are. A classic: finding the best setting for something with as few experiments as possible. The process says where it could be good, and where it knows little. That's where you try next. Bayesian optimisation. In many laboratories, and for tuning big models, that's daily work.",
+   "pause": 0.55,
+   "chapter": "Good, bad"
+  },
+  {
+   "id": "s5l2",
+   "text": "And the drawback? The matrix. With n measurements, the effort grows with the third power. A thousand points: easy. A hundred thousand: a million times as much. For that, there are approximations, with a few hundred support points. And with twenty variables, distance no longer means very much.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And something you already know in disguise. In module fourteen, the smoothing spline: it's a Gaussian process with a special kernel. The random effects from module fifteen: also one. And in the lessons to come, we take the axis and turn it into a map. Then the same idea's called kriging, and it was invented by a mining engineer in South Africa, who was looking for gold.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Where's the band narrowest, near a measurement or far away?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Short length in the kernel. Calm curves, or restless ones?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Ten years beyond the last point. Do you trust the band?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: near a measurement.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: restless.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: only as far as you trust the kernel.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Keep all the curves that fit. Where they fan out, you know little.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

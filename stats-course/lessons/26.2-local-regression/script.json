@@ -1,0 +1,178 @@
+{
+ "title": "26.2 Local regression",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "LOESS: A Curve That Follows the Data | Statistics 26.2",
+  "about": "An engine, 88 measurements, and a curve that no straight line can follow. LOESS slides a window over the data and draws a tiny regression in each one. We build it by hand, choose the span with cross-validation, and find out what it can't do.",
+  "learn": [
+   "An engine",
+   "The sliding window",
+   "The span",
+   "Choosing it",
+   "Stubborn outliers",
+   "Where it ends"
+  ],
+  "references": [
+   "Cleveland, 1979: https://doi.org/10.1080/01621459.1979.10481038",
+   "Cleveland and Devlin, 1988: https://doi.org/10.1080/01621459.1988.10478639",
+   "Data, ethanol engine: https://vincentarelbundock.github.io/Rdatasets/doc/lattice/ethanol.html"
+  ],
+  "tags": [
+   "LOESS",
+   "LOWESS",
+   "local regression",
+   "smoothing",
+   "span",
+   "cross-validation"
+  ],
+  "next": "26.3 Gaussian processes"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "An engine that runs on alcohol. Eighty-eight test runs. Across: how rich the mixture of fuel and air is. Upwards: how much nitrogen oxide comes out of the exhaust. At first it rises, then it falls. In between lies the worst point, and that's what the engineers want to know.",
+   "pause": 0.55,
+   "chapter": "Engine"
+  },
+  {
+   "id": "s0l2",
+   "text": "A straight line? Ridiculous. A parabola? Better, but it misses the top by a long way, and at the edges it goes wrong. You could try higher and higher powers. But you know from module fourteen how they start swinging at the ends.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "The problem's this: with a parabola, every point has a say everywhere. A measurement on the far left pulls at the curve on the far right! But why should it? What happens with a lean mixture says nothing about a rich one. So let's do it like a good neighbour. For each place, we only ask the points that are close by. William Cleveland worked that out in nineteen seventy-nine.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Here's how it works. Choose a place on the axis. Put a window around it, which holds a certain share of the points, say, forty percent. In this window, close ones count a lot, and those at the edge hardly count at all. With these weights, calculate a small straight line, or a small parabola. And from it, take only one single number: the height in the middle.",
+   "pause": 0.55,
+   "chapter": "Window"
+  },
+  {
+   "id": "s1l2",
+   "text": "Then push the window a bit further. New points come in, old ones fall out. A new line, a new number. And again. And again. The heights in the middle, joined together, are the curve. That's all! Local regression, LOESS for short.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Eighty-eight points, and perhaps a hundred small regressions. In nineteen seventy-nine that was a lot of computing. Today, it's nothing. The top's at a mixture of about zero point nine four. There, the engine's at its dirtiest. And nowhere did we have to say what kind of curve it is. We only said: it's smooth, and neighbours resemble each other.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "The share of points in the window's called the span. It's the bandwidth of this method. Fifteen percent: the curve chases after every single dot. A hundred percent: almost the parabola again. The top gets cut off, and the valleys filled in.",
+   "pause": 0.55,
+   "chapter": "Span"
+  },
+  {
+   "id": "s2l2",
+   "text": "Look at the top: with a wide window, it's at two point six, with a narrow one, at three point eight. Averaging makes mountains lower and valleys higher. Always. That's the bias of smoothing. And that's why Cleveland prefers little parabolas in the window to little lines, because they can follow a curve.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Do you know how much freedom your curve's used up? You can count it, even though there aren't any coefficients: every fitted value's a weighted sum of the measurements. The weight of each point on itself, all added up, that's the effective number of parameters. A narrow window: maybe fifteen. A wide one: three or four. So you can compare LOESS with an ordinary regression, on the same scale.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "How wide, then? You know the answer by now: cross-validation. Leave out one point, draw the curve with the others, measure how far off you are. For every span. The error's largest on the right, with the wide windows. Then it falls, and stays almost flat between twenty and forty percent. On the far left it rises again, just a little.",
+   "pause": 0.55,
+   "chapter": "Choose"
+  },
+  {
+   "id": "s3l2",
+   "text": "With small parabolas, the best one's at thirty percent. The typical error: zero point three two. For the simple parabola over everything: zero point five five. So we've saved nearly half. And between twenty and forty percent, it hardly matters. So don't fight over the second decimal place!",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "By the way, in R the default's seventy-five percent. For our engine, that'd be too much. Defaults are made for nobody in particular. And always look at the residuals, too. If you can still see a wave in them, then your window's too wide. If they look like noise, you're done.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "What happens if one measurement's simply wrong? The sensor stuck, a digit slipped. Inside the small window, one crazy point has a lot of power. The curve gets a dent. So Cleveland built in a second step. First draw the curve. Then look at how far each point's away from it. Whoever's far away gets less weight. Then draw again. Three or four rounds of this, and the outlier's got nothing more to say.",
+   "pause": 0.55,
+   "chapter": "Outliers"
+  },
+  {
+   "id": "s4l2",
+   "text": "That's called robust. You know the idea from module eleven: weights that depend on the residuals. The old name for the simple version's LOWESS, by the way, and biologists use it every day, to clean up measurements from gene chips.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "But as always: don't switch it on blindly. If the crazy point's real, then it's perhaps the most interesting one of them all. The hole in the ozone layer was first seen as strange values. So let the robust curve tell you which points it's ignoring. And then go and look.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "What can't LOESS do? It gives you a picture, but no formula. You can't write it in one line, and you can't take it along without the data. At the edges, it only has neighbours on one side, so the uncertainty grows there. And beyond the edge, it says nothing at all. It'd be wrong to extend it.",
+   "pause": 0.55,
+   "chapter": "End"
+  },
+  {
+   "id": "s5l2",
+   "text": "In two dimensions, it still works well: a surface over a map. With five, it doesn't, because the window would have to be gigantic to find any neighbours. For several variables you take the additive models from module fourteen, or trees.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "When do you use it, then? As a first look into every scatter plot. As a check on a regression: draw LOESS over the straight line, and see whether they agree. If the two run together, your line's fine. If not, you know where to look. And here's a question that LOESS can't answer: how sure can I be in between, where there aren't any points? For that, you need a method that thinks in whole curves. That's next.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. LOESS cuts off the top of your mountain. Wider window, or narrower?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The residuals still show a wave. What does that tell you?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Can you read off a value beyond the last point?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: narrower. Or use small parabolas.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: the span's too large.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. There are no neighbours there.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Slide a window along, draw a tiny line in it, keep only the middle. Ask the neighbours, not the whole world.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}
