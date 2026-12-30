@@ -6,7 +6,7 @@ AM (A Level Mathematics 9709), AP (A Level Physics 9702). `plan.txt` is the sour
 
 ## Making a lesson
 
-    sh setup.sh                    # once in a new container: fonts, KaTeX, GSAP
+    sh setup.sh                    # once in a new container: fonts, KaTeX, GSAP. The voice: see "Set up" in ../course/README.md
     (write modules/AM1.2.mjs)
     ./t look AM1.2                 # guessed times: checks overlaps, writes /tmp/look-AM1.2-1.jpg ... Look at every sheet.
     ./t shots AM1.2 /tmp/x.jpg s3l2.end s0l1+4    # single moments

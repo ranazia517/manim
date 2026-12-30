@@ -64,7 +64,7 @@
   window.AUTO = (s, z) => {
     s.top = 150; s.left = 110;
     if (z.q) {
-      const w = 1800, y0 = 124, c = s.g(960, 0, (g, n) => { const t = g.t(-w / 2 + 50, 0, z.q, z.qsize || 50, { a: "left", w: w - 250, lh: 1.26 }), h = Math.max(104, t.d.firstChild.getBoundingClientRect().height + 44); g.box(0, 0, w, h, "#fffdf7", { st: "rule", r: 18, sw: 4 }); g.box(-w / 2 + 7, 0, 14, h, z.k === "exam" ? "#e2a413" : "e", { r: 7 }); if (z.marks) g.t(w / 2 - 30, h / 2 - 44, `[${z.marks}]`, 52, { w: 400, a: "right" }); t.e.parentNode.appendChild(t.e); n.y = y0 + h / 2; n.h = h; });
+      const w = 1800, y0 = 124, c = s.g(960, 0, (g, n) => { const t = g.t(-w / 2 + 50, 0, z.q, z.qsize || 50, { a: "left", w: w - Math.max(250, 110 + 21 * String(z.marks || "").length), lh: 1.26 }), h = Math.max(104, t.d.firstChild.getBoundingClientRect().height + 44); g.box(0, 0, w, h, "#fffdf7", { st: "rule", r: 18, sw: 4 }); g.box(-w / 2 + 7, 0, 14, h, z.k === "exam" ? "#e2a413" : "e", { r: 7 }); if (z.marks) g.t(w / 2 - 30, h / 2 - 44, `[${z.marks}]`, 52, { w: 400, a: "right" }); t.e.parentNode.appendChild(t.e); n.y = y0 + h / 2; n.h = h; });
       c.in(z.qin ?? 0.2, "up"); s.top = y0 + c.h + 40;
     }
     if (z.work) {
