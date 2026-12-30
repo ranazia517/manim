@@ -155,6 +155,10 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 146 The library of dough, St. Vith, Belgium. Verdict "On the rise". For 3 Jan 04:00 UTC.
 - 147 The village called Hell that freezes, Norway. Verdict "Hot spot". For 3 Jan 06:00 UTC.
 - 148 The toe wrestling championship, Derbyshire, since 1976. Verdict "Best foot". For 3 Jan 08:00 UTC.
+- 149 The racehorse called Potoooooooo, England, 1773. Verdict "Hot potato". For 3 Jan 10:00 UTC.
+- 150 The shortest street in the world, Wick, Scotland. Verdict "Short cut". For 3 Jan 12:00 UTC.
+- 151 The ferret in the particle accelerator, near Chicago, 1971. Verdict "Clean run". For 3 Jan 14:00 UTC.
+- 152 The country on a sea fort, Sealand, since 1967. Verdict "All at sea". For 3 Jan 16:00 UTC.
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
