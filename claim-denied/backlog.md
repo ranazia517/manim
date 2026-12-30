@@ -159,6 +159,14 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 150 The shortest street in the world, Wick, Scotland. Verdict "Short cut". For 3 Jan 12:00 UTC.
 - 151 The ferret in the particle accelerator, near Chicago, 1971. Verdict "Clean run". For 3 Jan 14:00 UTC.
 - 152 The country on a sea fort, Sealand, since 1967. Verdict "All at sea". For 3 Jan 16:00 UTC.
+- 153 The train that barks like a dog, Japan, tests to 2018. Verdict "Good boy". For 3 Jan 18:00 UTC.
+- 154 The upside-down traffic light, Syracuse, 1928. Verdict "Green light". For 3 Jan 20:00 UTC.
+- 155 The wedding ring on a carrot, Sweden, 2011. Verdict "24 carrot". For 3 Jan 22:00 UTC.
+- 156 The secret sandwich in space, Gemini 3, 1965. Verdict "Crumby idea". For 4 Jan 00:00 UTC.
+- 157 The tree under arrest, Landi Kotal, since 1898. Verdict "Not guilty". For 4 Jan 02:00 UTC.
+- 158 The post office under the sea, Vanuatu, since 2003. Verdict "Sea mail". For 4 Jan 04:00 UTC.
+- 159 The postman's palace, Hauterives, 1879 to 1912. Verdict "Rock solid". For 4 Jan 06:00 UTC.
+- 160 The road across a runway, Gibraltar. Verdict "All clear". For 4 Jan 08:00 UTC.
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
