@@ -360,7 +360,7 @@ lesson({
   keep: ["Just left and just right of a line, there are the same people. If something jumps there, it was the line.", "Left and right of a line: {g:the same people}.\nA jump there comes from {r:the line}"],
 });
 lesson({
-  id: "19.9", yt: "Instrumental Variables: The Gentle Nudge", thumb: { scene: 1, at: "d", words: "A gentle nudge", c: "g", view: [0, 30, 1920], keep: true },
+  id: "19.9", yt: "Instrumental Variables: The Gentle Nudge", thumb: { scene: 1, at: "d", words: "A gentle nudge", c: "g", view: [0, 5, 1920], keep: true },
   about: "You can draw lots for who's offered a vitamin capsule, but not for who swallows it. How do you still find the effect of the capsule? With an instrument. We calculate it with twenty-three thousand children, meet the four kinds of people, and see why a weak instrument is worse than none.",
   learn: ["The offer isn't the capsule", "Divide by the push", "Three rules", "For whom does it hold?", "Education and pay", "Weak instruments"],
   refs: ["Angrist, Imbens and Rubin, 1996: https://doi.org/10.1080/01621459.1996.10476902", "Cunningham, The Mixtape: https://mixtape.scunning.com/", "Huntington-Klein, The Effect: https://theeffectbook.net/"],

@@ -1,0 +1,393 @@
+1
+00:00:02,300 --> 00:00:04,870
+Bus, car or bicycle? Which party?
+
+2
+00:00:04,950 --> 00:00:09,767
+Which species? Some answers have more
+than two possibilities. And no order.
+
+3
+00:00:10,317 --> 00:00:12,620
+Your first idea: number them.
+
+4
+00:00:12,700 --> 00:00:17,900
+Bus one, car two, bicycle three.
+Then ordinary regression.
+
+5
+00:00:17,980 --> 00:00:22,480
+But that says the car lies exactly in
+the middle between bus and bicycle.
+
+6
+00:00:22,560 --> 00:00:27,469
+And two buses and two bicycles make
+four cars on average. Nonsense.
+
+7
+00:00:28,019 --> 00:00:31,630
+Second idea: three separate
+logistic regressions.
+
+8
+00:00:31,710 --> 00:00:34,760
+Bus or not, car or not, bicycle or not.
+
+9
+00:00:34,840 --> 00:00:40,260
+That works, more or less. But the three
+probabilities don't add up to one hundred.
+
+10
+00:00:40,340 --> 00:00:44,860
+Fifty, forty, and thirty:
+that's one hundred twenty percent.
+
+11
+00:00:44,940 --> 00:00:47,709
+We want one model that
+divides up a single cake.
+
+12
+00:00:48,709 --> 00:00:51,080
+The solution is easy to remember.
+
+13
+00:00:51,160 --> 00:00:54,880
+Every possibility gets a score:
+its own straight line.
+
+14
+00:00:54,960 --> 00:00:58,720
+Then e to the power of the score,
+and everything's positive.
+
+15
+00:00:58,800 --> 00:01:02,768
+Then divide by the sum.
+Done: the cake's divided.
+
+16
+00:01:03,318 --> 00:01:05,980
+This formula is called softmax.
+
+17
+00:01:06,060 --> 00:01:09,540
+Perhaps you know the name
+from artificial intelligence.
+
+18
+00:01:09,620 --> 00:01:13,910
+Every language model that chooses
+its next word does exactly that.
+
+19
+00:01:13,990 --> 00:01:17,014
+With a hundred thousand
+possibilities instead of three.
+
+20
+00:01:17,564 --> 00:01:23,070
+One small thing. If you add the same
+number to all the scores, nothing changes.
+
+21
+00:01:23,150 --> 00:01:25,780
+So you may set one possibility to zero.
+
+22
+00:01:25,860 --> 00:01:28,150
+It becomes the reference,
+just like with groups.
+
+23
+00:01:28,230 --> 00:01:33,310
+And every slope then says: how does
+the ratio to the reference change?
+
+24
+00:01:33,390 --> 00:01:37,212
+With two possibilities, that's
+exactly logistic regression again.
+
+25
+00:01:38,212 --> 00:01:43,720
+Our penguins from Antarctica: three
+species, three hundred forty-two animals.
+
+26
+00:01:43,800 --> 00:01:47,129
+You only measure the length of
+the beak. Which species is it?
+
+27
+00:01:47,679 --> 00:01:52,800
+Below, the beak in millimetres. The height
+shows how the probability is divided.
+
+28
+00:01:52,880 --> 00:01:56,130
+At thirty-six: Adelie,
+one hundred percent.
+
+29
+00:01:56,210 --> 00:02:01,450
+At forty-two: seventy-four Adelie,
+twenty-one Gentoo, five Chinstrap.
+
+30
+00:02:01,530 --> 00:02:06,660
+At forty-eight, the Adelie is gone:
+two thirds Gentoo, one third Chinstrap.
+
+31
+00:02:06,740 --> 00:02:09,802
+At fifty-five it's almost a
+coin toss between the two.
+
+32
+00:02:10,352 --> 00:02:12,450
+If you always guess the most probable,
+
+33
+00:02:12,530 --> 00:02:15,740
+you're right in seventy-six
+percent of the cases.
+
+34
+00:02:15,820 --> 00:02:19,680
+The beak length alone can't
+separate Gentoo and Chinstrap.
+
+35
+00:02:19,760 --> 00:02:23,270
+But with the depth of the beak
+added, it's almost perfect.
+
+36
+00:02:23,350 --> 00:02:27,739
+And as always: measure that on
+new animals, not on the old ones.
+
+37
+00:02:28,739 --> 00:02:32,880
+Now other answers: bad,
+okay, good, very good.
+
+38
+00:02:32,960 --> 00:02:36,710
+Or pain from zero to ten.
+Or one to five stars.
+
+39
+00:02:36,790 --> 00:02:41,100
+There's an order here. Multinomial
+regression would throw it away.
+
+40
+00:02:41,180 --> 00:02:45,421
+And the mean of the stars pretends
+that all the steps are equally large.
+
+41
+00:02:45,971 --> 00:02:50,890
+The idea for this is beautiful.
+Behind the answers, imagine a hidden,
+
+42
+00:02:50,970 --> 00:02:56,060
+continuous scale: how bitter a wine
+tastes to someone. You never see it.
+
+43
+00:02:56,140 --> 00:03:01,118
+What you see is only which box it falls
+into. Between the boxes are thresholds.
+
+44
+00:03:01,668 --> 00:03:06,150
+And whatever makes the wine more bitter
+simply pushes the hill to the right.
+
+45
+00:03:06,230 --> 00:03:08,220
+The thresholds stay where they are.
+
+46
+00:03:08,300 --> 00:03:11,560
+But now more of the hill
+lies in the upper boxes.
+
+47
+00:03:11,640 --> 00:03:15,471
+One push, five probabilities.
+That's all there is to it.
+
+48
+00:03:16,471 --> 00:03:20,170
+A real data set:
+seventy-two wine tastings.
+
+49
+00:03:20,250 --> 00:03:23,340
+Nine judges,
+a bitterness from one to five.
+
+50
+00:03:23,420 --> 00:03:26,199
+Half of the wines were
+pressed cold, half warm.
+
+51
+00:03:26,749 --> 00:03:31,450
+The model finds: warm pushes by two
+point five on the log-odds scale.
+
+52
+00:03:31,530 --> 00:03:35,220
+So the odds of a higher rating
+are twelve times as large.
+
+53
+00:03:35,300 --> 00:03:39,060
+And now the special thing:
+these twelve hold at every threshold.
+
+54
+00:03:39,140 --> 00:03:44,530
+More than one against one. More than two
+against two or less. More than three.
+
+55
+00:03:44,610 --> 00:03:48,999
+Always times twelve. That's why it's
+called the proportional odds model.
+
+56
+00:03:49,549 --> 00:03:54,760
+One number instead of four: that saves
+a lot of data. But it's an assumption.
+
+57
+00:03:54,840 --> 00:03:58,970
+You can check it: draw a separate
+logistic regression at each threshold,
+
+58
+00:03:59,050 --> 00:04:01,890
+and see if the slopes are about the same.
+
+59
+00:04:01,970 --> 00:04:05,130
+If they aren't, let the
+variable have its own slopes.
+
+60
+00:04:05,210 --> 00:04:07,277
+That's allowed for single variables.
+
+61
+00:04:08,277 --> 00:04:11,780
+So when do you take which?
+No order: multinomial.
+
+62
+00:04:11,860 --> 00:04:15,424
+An order: ordinal.
+Only two answers: plain logistic.
+
+63
+00:04:15,974 --> 00:04:19,360
+And please don't cut five
+answers into two boxes,
+
+64
+00:04:19,440 --> 00:04:22,900
+just because logistic
+regression is more familiar.
+
+65
+00:04:22,980 --> 00:04:27,320
+Good or not good: you're throwing
+away a lot of information.
+
+66
+00:04:27,400 --> 00:04:31,227
+Studies with an ordinal model
+often need clearly fewer people.
+
+67
+00:04:31,777 --> 00:04:35,460
+And the mean of the stars? With many
+people and the same shape everywhere,
+
+68
+00:04:35,540 --> 00:04:39,180
+the ordinary regression often
+gives a similar conclusion.
+
+69
+00:04:39,260 --> 00:04:41,520
+But it can predict five point three stars,
+
+70
+00:04:41,600 --> 00:04:44,630
+and it doesn't see if half are
+thrilled and half horrified.
+
+71
+00:04:44,710 --> 00:04:47,700
+Report it as probabilities:
+with warm pressing,
+
+72
+00:04:47,780 --> 00:04:52,740
+twenty-eight percent give four or
+five points. With cold, three percent.
+
+73
+00:04:52,820 --> 00:04:57,121
+Everyone understands that. Next, we'll
+count things that have no upper limit.
+
+74
+00:04:58,121 --> 00:05:00,297
+Your turn. Here are three problems.
+
+75
+00:05:00,847 --> 00:05:04,559
+One. Blood group A, B,
+AB or zero. Which model?
+
+76
+00:05:05,359 --> 00:05:10,309
+Two. The scores are zero, zero and zero.
+How large are the probabilities?
+
+77
+00:05:11,109 --> 00:05:16,357
+Three. Pain: none, mild, severe. The
+odds ratio is two. For which threshold?
+
+78
+00:05:17,057 --> 00:05:18,849
+Stop the video, and try them.
+
+79
+00:05:24,849 --> 00:05:27,259
+One: multinomial. There's no order.
+
+80
+00:05:27,959 --> 00:05:29,325
+Two: a third each.
+
+81
+00:05:30,025 --> 00:05:31,305
+Three: for both.
+
+82
+00:05:32,405 --> 00:05:37,162
+No order: one score for each. An order:
+one push along a hidden scale.

@@ -1,0 +1,415 @@
+1
+00:00:02,300 --> 00:00:05,880
+How many accidents,
+how many emails, how many deaths?
+
+2
+00:00:05,960 --> 00:00:08,440
+You already know the Poisson distribution:
+
+3
+00:00:08,520 --> 00:00:12,510
+things that happen independently
+of each other, and that you count.
+
+4
+00:00:12,590 --> 00:00:14,823
+One number is enough for it: the mean.
+
+5
+00:00:15,373 --> 00:00:18,900
+Poisson regression lets this
+mean depend on something.
+
+6
+00:00:18,980 --> 00:00:21,810
+The logarithm of the
+mean is a straight line.
+
+7
+00:00:21,890 --> 00:00:24,840
+So the mean itself is
+an exponential curve.
+
+8
+00:00:24,920 --> 00:00:30,221
+It's never negative. And the spread grows
+with it, exactly as counting demands.
+
+9
+00:00:30,771 --> 00:00:34,920
+Reading the slope: e to the power
+of it, and you have a factor.
+
+10
+00:00:35,000 --> 00:00:37,140
+If the slope is zero point three,
+
+11
+00:00:37,220 --> 00:00:41,310
+then each step multiplies the
+mean by one point three five.
+
+12
+00:00:41,390 --> 00:00:45,150
+Plus thirty-five percent.
+We call that a rate ratio.
+
+13
+00:00:45,230 --> 00:00:49,523
+No odds, no detours. It says
+exactly what people understand.
+
+14
+00:00:50,523 --> 00:00:52,210
+Nineteen fifty-one.
+
+15
+00:00:52,290 --> 00:00:57,600
+Richard Doll and Bradford Hill write to
+all the doctors in Britain: do you smoke?
+
+16
+00:00:57,680 --> 00:01:01,595
+Then they wait, and count for ten
+years who dies of heart disease.
+
+17
+00:01:02,145 --> 00:01:07,230
+Smokers: six hundred thirty deaths.
+Non-smokers: one hundred one.
+
+18
+00:01:07,310 --> 00:01:10,540
+Six times as many! But stop.
+There were many more smokers.
+
+19
+00:01:10,620 --> 00:01:15,115
+You have to ask: how many were
+being watched, and for how long?
+
+20
+00:01:15,665 --> 00:01:18,740
+For that, there's a wonderful
+unit: the person-year.
+
+21
+00:01:18,820 --> 00:01:23,910
+One person for one year. Ten people
+for ten years: a hundred person-years.
+
+22
+00:01:23,990 --> 00:01:27,380
+The smokers came to one
+hundred forty-two thousand,
+
+23
+00:01:27,460 --> 00:01:29,010
+the others to thirty-nine thousand.
+
+24
+00:01:29,090 --> 00:01:33,330
+So per thousand years:
+four point four against two point six.
+
+25
+00:01:33,410 --> 00:01:37,639
+That's a rate. The ratio:
+one point seven, not six.
+
+26
+00:01:38,639 --> 00:01:40,750
+How does the time get into the model?
+
+27
+00:01:40,830 --> 00:01:45,210
+You could divide the counts by the years,
+and take the rate as the answer.
+
+28
+00:01:45,290 --> 00:01:49,170
+But then the model no longer
+knows how sure each number is.
+
+29
+00:01:49,250 --> 00:01:53,250
+Two deaths in a thousand years and
+two hundred in a hundred thousand:
+
+30
+00:01:53,330 --> 00:01:55,876
+the same rate, but not the same knowledge.
+
+31
+00:01:56,426 --> 00:02:00,630
+So leave the count as it is,
+and put the time on the other side.
+
+32
+00:02:00,710 --> 00:02:03,900
+The expected number is
+the rate times the time.
+
+33
+00:02:03,980 --> 00:02:09,900
+In logarithms, times becomes plus:
+the logarithm of the time is simply added.
+
+34
+00:02:09,980 --> 00:02:12,725
+With no slope of its own,
+it's fixed at one.
+
+35
+00:02:13,275 --> 00:02:15,670
+This piece is called the offset.
+
+36
+00:02:15,750 --> 00:02:20,120
+It's the fair starting line:
+twice the time, twice the expected deaths,
+
+37
+00:02:20,200 --> 00:02:25,070
+before anyone talks about smoking.
+In R, you write offset of log years.
+
+38
+00:02:25,150 --> 00:02:29,280
+And don't forget the logarithm!
+That's the most common mistake here.
+
+39
+00:02:29,360 --> 00:02:33,627
+Offsets fit everywhere: per inhabitant,
+per kilometre, per page.
+
+40
+00:02:34,627 --> 00:02:40,220
+One thing is missing: age. Smokers
+and non-smokers weren't equally old.
+
+41
+00:02:40,300 --> 00:02:43,210
+And with age, the rate rises enormously.
+
+42
+00:02:43,290 --> 00:02:45,997
+So age goes into the model,
+in five groups.
+
+43
+00:02:46,547 --> 00:02:48,610
+The result: at the same age,
+
+44
+00:02:48,690 --> 00:02:53,600
+smokers die of heart disease one
+point four three times as often.
+
+45
+00:02:53,680 --> 00:02:57,820
+The interval goes from one point
+one five to one point seven six.
+
+46
+00:02:57,900 --> 00:03:02,697
+So of the one point seven from
+before, a part was simply age.
+
+47
+00:03:03,247 --> 00:03:06,180
+And age itself?
+Compared with the youngest:
+
+48
+00:03:06,260 --> 00:03:11,010
+four times, fourteen times,
+twenty-nine times, forty times.
+
+49
+00:03:11,090 --> 00:03:14,460
+An exponential function:
+no problem for this model.
+
+50
+00:03:14,540 --> 00:03:17,670
+That was one of the great
+studies of the last century.
+
+51
+00:03:17,750 --> 00:03:21,400
+For lung cancer,
+the ratio was even far larger.
+
+52
+00:03:21,480 --> 00:03:24,537
+And it began with a letter
+and a lot of patient counting.
+
+53
+00:03:25,537 --> 00:03:28,960
+But is the one point four
+three true for everyone?
+
+54
+00:03:29,040 --> 00:03:33,340
+Let's draw the rates for each age
+group, on a logarithmic scale.
+
+55
+00:03:33,420 --> 00:03:36,375
+If the model's right,
+the two lines should be parallel.
+
+56
+00:03:36,925 --> 00:03:42,160
+They aren't. Among the youngest,
+smokers die more than five times as often.
+
+57
+00:03:42,240 --> 00:03:45,460
+Then twice, one and a half
+times, one point four.
+
+58
+00:03:45,540 --> 00:03:50,386
+And among those over seventy-five:
+zero point nine. The lines meet.
+
+59
+00:03:50,936 --> 00:03:55,620
+The model had warned us: the deviance
+is twelve, with four degrees of freedom.
+
+60
+00:03:55,700 --> 00:03:59,010
+It should be about four.
+So there's an interaction.
+
+61
+00:03:59,090 --> 00:04:01,180
+The relative effect shrinks with age,
+
+62
+00:04:01,260 --> 00:04:04,510
+because in old age,
+many other things kill you as well.
+
+63
+00:04:04,590 --> 00:04:08,850
+In extra deaths per year, though,
+the difference grows for a long time.
+
+64
+00:04:08,930 --> 00:04:14,275
+Both are true. So never report just one
+single ratio, if the picture shows five.
+
+65
+00:04:15,275 --> 00:04:18,640
+Three checks before you
+trust a Poisson regression.
+
+66
+00:04:18,720 --> 00:04:22,940
+One: is the deviance about as
+large as the degrees of freedom?
+
+67
+00:04:23,020 --> 00:04:27,648
+If it's much larger, the counts vary
+too much. That's the next lesson.
+
+68
+00:04:28,198 --> 00:04:30,830
+Two: are the events really independent?
+
+69
+00:04:30,910 --> 00:04:34,690
+Infections aren't:
+one person infects the next.
+
+70
+00:04:34,770 --> 00:04:38,510
+Three: is a straight line on
+the logarithmic scale right?
+
+71
+00:04:38,590 --> 00:04:41,873
+Look at the residuals,
+take a spline if you need one.
+
+72
+00:04:42,423 --> 00:04:46,170
+And two extras. First,
+it also works for tables.
+
+73
+00:04:46,250 --> 00:04:50,990
+The chi-square test on a cross table
+is secretly a small Poisson regression.
+
+74
+00:04:51,070 --> 00:04:56,060
+Second, a trick: with yes or no answers,
+it gives you risk ratios directly,
+
+75
+00:04:56,140 --> 00:05:00,840
+instead of odds ratios. Only the
+standard errors have to be robust then.
+
+76
+00:05:00,920 --> 00:05:03,430
+Many medical journals like to see that.
+
+77
+00:05:03,510 --> 00:05:07,361
+So count, divide by the time,
+and look at every group separately.
+
+78
+00:05:08,361 --> 00:05:10,537
+Your turn. Here are three problems.
+
+79
+00:05:11,087 --> 00:05:16,271
+One. The slope is zero point seven. By
+what factor does the mean change per step?
+
+80
+00:05:17,071 --> 00:05:20,660
+Two. Twenty accidents in
+five years, thirty in ten.
+
+81
+00:05:20,740 --> 00:05:22,447
+Which street is more dangerous?
+
+82
+00:05:23,247 --> 00:05:25,231
+Three. What goes into the offset?
+
+83
+00:05:25,931 --> 00:05:27,723
+Stop the video, and try them.
+
+84
+00:05:33,723 --> 00:05:34,961
+One: about two.
+
+85
+00:05:35,661 --> 00:05:38,263
+Two: the first. Four a year against three.
+
+86
+00:05:38,963 --> 00:05:42,206
+Three: the logarithm of
+the time, or of the size.
+
+87
+00:05:43,306 --> 00:05:46,847
+Count, but compare rates:
+the time goes in as an offset.
