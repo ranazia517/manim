@@ -1,0 +1,178 @@
+{
+ "title": "16.7 Growth over time",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Growth Curves and Longitudinal Data: Modelling Change Over Time | Statistics 16.7",
+  "about": "Twenty-seven children, measured four times while they grew. When do boys and girls drift apart? We build a growth model, see why neighbouring measurements resemble each other more than distant ones, compare covariance patterns, and learn why missing visits aren't a disaster any more.",
+  "learn": [
+   "Follow the same people",
+   "The growth model",
+   "Neighbours in time",
+   "Covariance patterns",
+   "Missing visits",
+   "Curves instead of lines"
+  ],
+  "references": [
+   "Laird and Ware, Random-effects models for longitudinal data, 1982: https://doi.org/10.2307/2529876",
+   "Orthodont data, R package nlme: https://vincentarelbundock.github.io/Rdatasets/doc/nlme/Orthodont.html",
+   "NIST/SEMATECH e-Handbook of Statistical Methods (free): https://www.itl.nist.gov/div898/handbook/"
+  ],
+  "tags": [
+   "longitudinal data",
+   "growth curve model",
+   "mixed model",
+   "repeated measures",
+   "ar1",
+   "covariance structure"
+  ],
+  "next": "16.8 Mixed models for yes or no and counts"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Twenty-seven children came to the dentist at eight, ten, twelve and fourteen. Each time, someone measured a distance in the jaw. Each line is one child. That's called longitudinal data.",
+   "pause": 0.55,
+   "chapter": "The same people"
+  },
+  {
+   "id": "s0l2",
+   "text": "Why the effort of following the same children for six years? You could measure children of different ages on one day. That's cheaper, but then you compare different people. You see differences, but not growth.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "In real longitudinal data, every child is their own starting point. You see who grows, how fast, and whether the paths drift apart. In blue, the boys. In red, the girls. At eight, they still lie close together. At fourteen, there's a gap. Is that chance, or a different speed?",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The growth model is something you already know: a mixed model with time as the predictor. Each child has their own level, and perhaps their own speed.",
+   "pause": 0.55,
+   "chapter": "The growth model"
+  },
+  {
+   "id": "s1l2",
+   "text": "And the question about the girls is an interaction: sex times age. We count the age from eight, so that the intercept means something: the distance at eight. For the boys, twenty-two point six millimetres, plus zero point seven eight per year.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "For the girls, one point four less at the beginning. And they grow more slowly, by zero point three a year, with a standard error of zero point one two. So it's two and a half standard errors: they really do drift apart. After six years, the gap has grown from one point four to more than three millimetres. The interaction with time: that's the heart of almost every longitudinal study.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now something that only exists with time: neighbours. Monday resembles Tuesday more than it resembles Friday.",
+   "pause": 0.55,
+   "chapter": "Neighbours"
+  },
+  {
+   "id": "s2l2",
+   "text": "Look at the drivers again: how strongly does day zero go together with day one? And with day nine? In this table, every field is a correlation. On the diagonal, one with itself. Right beside it, bright: about zero point eight. And the further away, the darker: around zero point five.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "A random intercept can't do that. It says: all pairs are equally similar, one single shade outside the diagonal. With random slopes, there's already a falling pattern. But sometimes, it's not enough. If the residuals still remember yesterday, the standard errors are wrong again. So draw the correlation against the distance in time. Does it fall? Then it needs a pattern.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "There's a small menu of such patterns. The simplest: all pairs equally related. That's compound symmetry, just what a random intercept does. Two numbers are enough.",
+   "pause": 0.55,
+   "chapter": "Patterns"
+  },
+  {
+   "id": "s3l2",
+   "text": "The second: each step multiplies. If neighbours have zero point eight, then two days apart is zero point six four, three days, zero point five one. That's called autoregressive, A R one. Also just two numbers.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And the third takes no prisoners: every field gets its own number. Unstructured. With four visits, that's ten numbers. With ten days, already fifty-five! It fits everything, and needs a lot of data. So how do you choose? With few visits and many people: unstructured. Otherwise, compare with AIC. And the mean curve hardly changes: it's about the standard errors.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "In real life, someone's always missing. A child's ill, a family moves away, a patient has had enough. The old method, the repeated measures ANOVA, needs a complete table. One missing visit, and the whole person's thrown out.",
+   "pause": 0.55,
+   "chapter": "Missing visits"
+  },
+  {
+   "id": "s4l2",
+   "text": "The mixed model doesn't care. It takes every single measurement that's there. Whoever came three times contributes three points. Even the dates may differ: week five for one, week six for the other.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "But careful with the reason. If somebody's missing by chance, or because of a value that you've already measured, the model gets along with it. If the sickest stay away because they're getting worse right now, then every method's in trouble. So write down why people leave. There'll be a whole module about it.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "And not everything grows in a straight line. Children don't, memory doesn't, and neither does a drug in the blood. You know the tools for this: a square, a spline, or a break point, for example before and after an operation.",
+   "pause": 0.55,
+   "chapter": "Curves"
+  },
+  {
+   "id": "s5l2",
+   "text": "Everything that you learned in module fourteen can go into the fixed part, and simple versions of it into the random part. If the shape is known from theory, there are non-linear mixed models. That's how the dose of a medicine's calculated.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "A little advice at the end. Always draw the individual paths first, not just the mean. Choose a zero that means something. Ask how groups differ in their course, not only at the end. And remember: time itself is never a cause. Something happens within it.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Twelve visits, unstructured. How many variances and correlations?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. A R one with zero point five. How strong is the correlation three visits apart?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Does the treatment work over time? Which term do you look at?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: twelve times thirteen over two. Seventy-eight.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: zero point one two five.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: treatment times time.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Follow the same people, and ask how their paths differ.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

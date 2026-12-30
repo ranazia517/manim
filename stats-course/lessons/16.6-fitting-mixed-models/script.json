@@ -1,0 +1,179 @@
+{
+ "title": "16.6 Fitting mixed models",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Fitting Mixed Models: REML, P-Values and Convergence Warnings | Statistics 16.6",
+  "about": "How does the computer find the variance between groups? It climbs a likelihood hill, and corrects for the fact that the mean was estimated, too. We compare ML with REML, see how to test effects and variances, and learn what to do when the program complains.",
+  "learn": [
+   "A hill again",
+   "Why ML is too small",
+   "ML or REML?",
+   "The missing p-value",
+   "Warnings",
+   "Check your model"
+  ],
+  "references": [
+   "Bates and colleagues, lme4, 2015: https://doi.org/10.18637/jss.v067.i01",
+   "Bolker and colleagues, Generalized linear mixed models: a practical guide, 2009: https://doi.org/10.1016/j.tree.2008.10.008",
+   "Barr and colleagues, Keep it maximal, 2013: https://doi.org/10.1016/j.jml.2012.11.001"
+  ],
+  "tags": [
+   "reml",
+   "maximum likelihood",
+   "mixed model",
+   "lme4",
+   "convergence",
+   "singular fit",
+   "satterthwaite"
+  ],
+  "next": "16.7 Growth over time"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "How does the computer find tau, the standard deviation between the drivers? The least squares formula no longer helps, because now we've two sources of randomness.",
+   "pause": 0.55,
+   "chapter": "A hill again"
+  },
+  {
+   "id": "s0l2",
+   "text": "So it uses likelihood, as you know it. Try a value: tau equals fifteen. How probable would our data be then? Not very. Thirty? Much better. Eighty? Worse again. That gives a hill, and the peak's at thirty-six milliseconds.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "The clever part is: for every tau, the best line can be calculated directly. So the computer only has to search over the variances. For one random intercept, that's a single number. For intercept, slope and correlation, it's three. For big models, it's a mountain range in ten dimensions. Remember this picture: when a warning comes later, it's about this climb.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "But maximum likelihood has a small flaw. Do you remember why a variance is divided by n minus one, and not by n? Because you measure the distances from the sample's own mean. And that's always a bit too close to the points.",
+   "pause": 0.55,
+   "chapter": "Too small"
+  },
+  {
+   "id": "s1l2",
+   "text": "The same happens here, with every fixed effect. The model treats the estimated line as if it were the truth. So the variances come out a little too small.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "The solution is called REML, restricted maximum likelihood. It first removes the fixed effects from the data, and then estimates the variances from what's left over. For the drivers: levels, twenty-three point eight becomes twenty-four point seven. Slopes: five point seven becomes five point nine. With eighteen groups, little happens. With six groups and several predictors, a lot.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "So always REML? Almost. There's one trap, when you compare models. REML removes the fixed effects from the data first. If two models have different fixed effects, then they've each looked at different leftovers.",
+   "pause": 0.55,
+   "chapter": "ML or REML?"
+  },
+  {
+   "id": "s2l2",
+   "text": "So their REML likelihoods can't be compared. The rule is easy: if you compare fixed effects, use ML. If you compare random effects with the same fixed part, use REML. And the final model you report is fitted with REML.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "In R, the anova command refits the models with ML by itself, and tells you so. In other programs, you've got to think of it yourself. And one more: a variance can't be negative. If you test whether tau is zero, zero lies at the edge, and the usual p-value is too large. Often about twice as large as it should be.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Many people get a shock when they first look at the output of l m e four in R. There's a t, but no p-value. That's not a bug. The author left it out on purpose.",
+   "pause": 0.55,
+   "chapter": "No p-value"
+  },
+  {
+   "id": "s3l2",
+   "text": "Because for a t-test, you need degrees of freedom. And how many are there? A hundred eighty measurements? Or eighteen people? With grouped data, there's often no exact answer.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "There are good approximations, though. Satterthwaite and Kenward-Roger calculate fitting degrees of freedom. For our drivers, it's seventeen: eighteen people, minus one. The t is six point eight, so p is tiny anyway. In R, you just load the package l m e r Test. Or you use the bootstrap: simulate from the model, again and again. With many groups, all the ways give the same result.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Sooner or later, you'll see this message in red: the model failed to converge. The climber on the hill gave up. That usually has a simple reason: the hill's almost flat, or long and narrow like a ridge.",
+   "pause": 0.55,
+   "chapter": "Warnings"
+  },
+  {
+   "id": "s4l2",
+   "text": "First, scale your variables: a predictor in millions next to one in thousandths, nobody can climb that. Then try another optimizer. If they all come to the same answer, it's a false alarm.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "The second message says: singular fit. Then one variance is exactly zero, or a correlation's exactly plus or minus one. The model's telling you: there isn't enough data for this part. It's not a catastrophe, but a hint. Take the superfluous part out, or go the Bayesian way, with a gentle prior. That's coming in module seventeen.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "And at the end, you check a mixed model just like any other, only on two levels. First the residuals: against the fitted values, and against the normal line.",
+   "pause": 0.55,
+   "chapter": "Check it"
+  },
+  {
+   "id": "s5l2",
+   "text": "Here with the drivers, most points lie nicely in the band. But a few are far outside: a hundred milliseconds or more! Three hundred thirty-two had one terrible day. Look at such points. Fit with and without them.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Then the second level: do the random effects look roughly like a bell curve? With eighteen groups, you only notice rough things. The fixed effects are robust against that, luckily. What hurts much more is a forgotten slope, or a forgotten group. So better to think long about the structure than about the last decimal place.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. You compare two models with different predictors. ML or REML?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The output says: correlation, exactly one. What does that mean?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Ten schools, three hundred pupils, a predictor per school. Roughly how many degrees of freedom?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: ML.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: a singular fit. The model's too rich for the data.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: about eight, not two hundred ninety-eight.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "REML for the variances, ML to compare fixed effects.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

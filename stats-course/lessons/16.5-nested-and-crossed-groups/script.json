@@ -1,0 +1,177 @@
+{
+ "title": "16.5 Nested and crossed groups",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Nested and Crossed Random Effects: What's the Difference? | Statistics 16.5",
+  "about": "Pupils sit in classes, and classes in schools. But every sample of penicillin meets every plate. Groups can be nested or crossed, and the model has to know which. With two real data sets we split the variance into its sources, and avoid the most common labelling mistake.",
+  "learn": [
+   "Two patterns",
+   "Nested: paste in casks",
+   "Crossed: penicillin",
+   "Reading the variance",
+   "The labelling trap",
+   "Raters and items"
+  ],
+  "references": [
+   "Bates and colleagues, lme4, 2015: https://doi.org/10.18637/jss.v067.i01",
+   "Penicillin data, R package lme4: https://vincentarelbundock.github.io/Rdatasets/doc/lme4/Penicillin.html",
+   "Pastes data, R package lme4: https://vincentarelbundock.github.io/Rdatasets/doc/lme4/Pastes.html"
+  ],
+  "tags": [
+   "nested random effects",
+   "crossed random effects",
+   "mixed model",
+   "lme4",
+   "variance components"
+  ],
+  "next": "16.6 Fitting mixed models"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Groups can have groups of their own. Pupils sit in classes, classes belong to schools, schools to towns. Like boxes within boxes. Each class belongs to exactly one school. That's called nested.",
+   "pause": 0.55,
+   "chapter": "Two patterns"
+  },
+  {
+   "id": "s0l2",
+   "text": "But there's a second pattern. Twenty people read the same thirty words. Each person meets each word. Neither lies inside the other: they cross, like the rows and columns of a table.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "How do you tell them apart? Ask one question: does the same small unit appear in several of the large ones? If it does, it's crossed. If not, nested. In real life, they're often mixed: pupils change schools, patients see several doctors. No problem, as long as the model knows who was where.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "A real example: a chemical paste comes in batches. From ten batches, three casks each were taken at random, and the strength of each cask was measured twice. Sixty measurements.",
+   "pause": 0.55,
+   "chapter": "Nested"
+  },
+  {
+   "id": "s1l2",
+   "text": "Where does the scatter come from? There are three possible places: between the batches, between the casks of one batch, or in the measurement itself. In the picture, you see it: the pairs lie close together. But the casks of a batch are far apart.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "The model says it in numbers: batches, one point three. Casks, two point nine. Measurement, zero point eight. So measuring more precisely is useless. A better mixing of the casks would help! That's what variance components are good for: they tell you where to start working.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "And now crossed. How strong is a sample of penicillin? You put a drop on a plate with bacteria, and measure the clear ring. Six samples, twenty-four plates. And every sample went onto every plate.",
+   "pause": 0.55,
+   "chapter": "Crossed"
+  },
+  {
+   "id": "s2l2",
+   "text": "One hundred forty-four rings. The rows are plates, the columns are samples. Do you see the vertical stripes? They come from the samples: number six is weak everywhere. But there are horizontal stripes, too: on some plates, every ring's larger.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "The model gives each plate a shift, and each sample a shift, both at the same time. In R, you simply write two brackets, one after the other. And here, too, both are pulled towards the middle.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "What did we learn? Between the samples: one point nine millimetres. That's what we wanted to measure! Between the plates: zero point eight five. That's a nuisance. And the rest: zero point five five.",
+   "pause": 0.55,
+   "chapter": "Read it"
+  },
+  {
+   "id": "s3l2",
+   "text": "Now you can plan. If you compare two samples on the same plate, the plate drops out completely. On different plates, it gets in the way. That's why it's so clever that every sample meets every plate.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And you can calculate how reliable one single ring is: the sample's share of the total variance. One point nine three squared, over everything: almost eighty percent. If you take the mean of several plates, it rises further. In psychology and medicine, exactly this is used to judge tests and raters.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "One mistake happens to almost everybody. In every batch, the casks are called a, b and c. For you, it's clear: cask a from batch one has nothing to do with cask a from batch two. The computer doesn't know that.",
+   "pause": 0.55,
+   "chapter": "The trap"
+  },
+  {
+   "id": "s4l2",
+   "text": "It sees thirty casks as three, and believes that they're crossed. Then it looks for something that all the casks named a have in common. Nonsense! And the estimate's wrong.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "The remedy: a unique name. Not a, but A a. Or you say it in the formula, with a slash: batch, slash, cask. That's short for: a shift per batch, and one per cask within a batch. Always check the number of groups at the end of the output: does it say thirty, or three? One glance saves you a wrong paper.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Crossed groups come up most often in experiments with people and tasks. Forty people judge thirty photographs. Someone's generally strict. One photo's generally popular. Both have to go into the model.",
+   "pause": 0.55,
+   "chapter": "Raters and items"
+  },
+  {
+   "id": "s5l2",
+   "text": "For a long time, people only took the means per person, and forgot the photos. But then you've only shown that it works for exactly these thirty photos. With both groups, you can say: it also holds for new photos.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "The same goes for words in linguistics, for patients and doctors, students and lecturers, customers and products. Whenever two kinds of things meet, think of two brackets. And how does the computer actually find all these variances? That's the subject of the next lesson.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Nurses work on exactly one ward each. Nested or crossed?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. All judges taste all wines. Nested or crossed?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Ten batches, three casks each. The output says three casks. What's wrong?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: nested.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: crossed.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: the names. The model thinks they're crossed.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Does the same unit appear in several groups? Then it's crossed. If not, nested.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

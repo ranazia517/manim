@@ -1,0 +1,178 @@
+{
+ "title": "16.4 Random slopes",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Random Slopes Explained: When Every Group Has Its Own Effect | Statistics 16.4",
+  "about": "One driver loses twenty-two milliseconds a day, another gets faster. A single slope for everyone hides that and makes you far too certain. We add random slopes, watch eighteen lines shrink towards each other, read the correlation between level and slope, and see when you must not leave them out.",
+  "learn": [
+   "Not everyone tires equally",
+   "Own slope",
+   "Lines that shrink",
+   "Level and slope together",
+   "The price of honesty",
+   "When do you need it?"
+  ],
+  "references": [
+   "Barr and colleagues, Random effects structure for confirmatory hypothesis testing: keep it maximal, 2013: https://doi.org/10.1016/j.jml.2012.11.001",
+   "Bates and colleagues, lme4, 2015: https://doi.org/10.18637/jss.v067.i01",
+   "Sleep study data, R package lme4: https://vincentarelbundock.github.io/Rdatasets/doc/lme4/sleepstudy.html"
+  ],
+  "tags": [
+   "random slopes",
+   "mixed model",
+   "lme4",
+   "random effects",
+   "shrinkage",
+   "keep it maximal"
+  ],
+  "next": "16.5 Nested and crossed groups"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Back to the lorry drivers. On average, a day costs ten and a half milliseconds. But look at the individuals.",
+   "pause": 0.55,
+   "chapter": "Not all alike"
+  },
+  {
+   "id": "s0l2",
+   "text": "Driver three hundred eight gets slower and slower: twenty-two milliseconds per day. Three hundred nine hardly notices anything: two. And three hundred thirty-five even gets faster!",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Our model from last time gave all of them the same slope. For these three, that's simply wrong. The line runs too flat for one, and too steep for the other two. The mean effect can be right, and still not fit a single person. In medicine, that's everyday life: a drug that helps on average can help one a lot, and harm another.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "So give each driver a slope of their own, too. The formula gets one more term: v j, times the day. It's the deviation of this driver from the common slope.",
+   "pause": 0.55,
+   "chapter": "An own slope"
+  },
+  {
+   "id": "s1l2",
+   "text": "And again, these deviations come from a distribution. Around the average of ten point five, with a standard deviation of its own, five point nine. So most people lie between about minus one and twenty-two milliseconds per day.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Isn't that a much more useful answer than ten point five? In R, the one in the bracket becomes a one plus day. Everything in front of the bar may differ from group to group. The test says: these slopes are really needed, by far. Twice the log-likelihood rises by forty-two.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "And now partial pooling happens with whole lines. In grey, you see the eighteen drivers, each one fitted alone.",
+   "pause": 0.55,
+   "chapter": "They shrink"
+  },
+  {
+   "id": "s2l2",
+   "text": "In colour, the mixed model. It turns and shifts every line a little towards the common one. Driver three hundred eight: from twenty-one point eight to nineteen point seven. Three hundred thirty-five: from minus two point nine to almost zero.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "The model believes that three hundred thirty-five is hardly affected. But it doesn't really believe that lack of sleep makes them faster. That was probably chance. Look at the two axes: the level, and the slope. Every point moves towards the middle. And the most extreme ones move the furthest.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "In the output, there's one more number: the correlation between level and slope. Here it's zero point zero seven, so practically nothing. Whoever starts slow doesn't tire faster.",
+   "pause": 0.55,
+   "chapter": "Both together"
+  },
+  {
+   "id": "s3l2",
+   "text": "In other data, it means a lot. A positive one: the lines fan out. The strong become ever stronger. A negative one: they converge, the weak ones catch up.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "With the pupils, it's zero point three nine. In the good schools, the slope's steeper, too. But careful: this number depends on where your zero is. If you count the days from the end instead of the beginning, you get a completely different correlation. So choose a zero that makes sense: the start, or the mean.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "What does honesty cost? Three models, three standard errors for the same ten and a half milliseconds a day. All points independent: one point two four. Own levels only: zero point eight. Own slopes, too: one point five five.",
+   "pause": 0.55,
+   "chapter": "The price"
+  },
+  {
+   "id": "s4l2",
+   "text": "The smallest one was too good to be true. Why? If everybody has their own effect, then it matters how many people you've tested, not how many days. With only eighteen drivers, the mean effect can't be more certain.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "The study's still convincing, with a t of six point eight. But for a small effect, leaving out the random slopes is a trap: false alarms much more often than five percent. Barr and colleagues therefore gave the famous advice: keep it maximal. If something varies within your groups, give it a random slope.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So when do you need a random slope? Ask: does this variable vary within a group? The days vary within a driver. So, yes. The type of school is the same for all its pupils. There can't be a slope there.",
+   "pause": 0.55,
+   "chapter": "When?"
+  },
+  {
+   "id": "s5l2",
+   "text": "Then the other limit: does the data have enough for it? One measurement per person and condition isn't enough to tell the slope from the noise. And with many slopes, the model often fails to converge.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Then simplify step by step: first drop the correlations, then the smallest variance. But keep the slope of the variable that your question's about. And show the spread, not just the mean: ten and a half on average, and for most people between minus one and twenty-two.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Average slope two, standard deviation one. Where do most groups lie?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Every patient gets one drug only. Random slope for the drug?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Thirty people, a hundred trials each. More people, or more trials?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: between zero and four.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: no. It doesn't vary within a patient.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: more people.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "An average effect isn't everyone's effect. Let the slopes differ.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

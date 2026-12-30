@@ -1,0 +1,178 @@
+{
+ "title": "16.9 Generalised estimating equations",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "GEE Explained: Population Averages and Robust Standard Errors | Statistics 16.9",
+  "about": "Sometimes you only want the average effect in the population, with an honest standard error. Generalised estimating equations do just that. You make a guess about the correlation, and the sandwich estimator repairs the error if the guess was wrong. We see how, and when it fails.",
+  "learn": [
+   "Only the average",
+   "A working guess",
+   "The sandwich",
+   "Wrong guess, right answer",
+   "The limits",
+   "GEE or mixed model?"
+  ],
+  "references": [
+   "Liang and Zeger, Longitudinal data analysis using generalized linear models, 1986: https://doi.org/10.1093/biomet/73.1.13",
+   "Bacteria data, R package MASS: https://vincentarelbundock.github.io/Rdatasets/doc/MASS/bacteria.html",
+   "NIST/SEMATECH e-Handbook of Statistical Methods (free): https://www.itl.nist.gov/div898/handbook/"
+  ],
+  "tags": [
+   "gee",
+   "generalized estimating equations",
+   "robust standard errors",
+   "sandwich estimator",
+   "clustered standard errors",
+   "marginal model"
+  ],
+  "next": "16.10 Fixed effects or random effects?"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "A mixed model tells a whole story: every child has a level, the levels come from a bell curve, and so on. But what if you don't need this story at all?",
+   "pause": 0.55,
+   "chapter": "Only the average"
+  },
+  {
+   "id": "s0l2",
+   "text": "You only want to know: how much does the drug lower the average in the population? And you want a standard error that you can trust, although the tests of one child belong together.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "For that, there are generalised estimating equations, GEE. Liang and Zeger published them in nineteen eighty-six. The idea is modest. Model only the mean, just like in a GLM. Treat the correlation as a nuisance. And calculate the uncertainty in such a way that it's right anyway. No random effects, no bell curve, no integral.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "GEE needs a guess of how the measurements of a child belong together. It's called the working correlation. You know the menu from the growth lesson.",
+   "pause": 0.55,
+   "chapter": "A working guess"
+  },
+  {
+   "id": "s1l2",
+   "text": "Independent: they've nothing to do with each other. Exchangeable: all pairs are equally similar, which fits siblings or classes. Autoregressive: neighbours in time are more similar. Unstructured: everything's free.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Then the method goes round in a circle: fit the mean, look at the residuals, estimate the correlation from them, use it as weights for a better mean. And again, until nothing moves any more. In our data, the exchangeable correlation comes out as zero point one four.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "But what if your guess is wrong? This is where the best idea comes in: the sandwich. The slices of bread on the outside are what the model believes about the uncertainty.",
+   "pause": 0.55,
+   "chapter": "The sandwich"
+  },
+  {
+   "id": "s2l2",
+   "text": "And the filling comes from the data: the real residuals, collected child by child. If the errors of a child all point in the same direction, they add up, and the filling gets thick. If they're really independent, they cancel out, and it's just the usual formula.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "That's all. You don't need to know why the residuals hang together. You only need to know who belongs together. This robust standard error exists for ordinary regression, too: then it's called clustered standard errors, and economists use it almost every day.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Let's try it out on the children. First, the ordinary logistic regression, as if all the tests were independent: a standard error of zero point three eight.",
+   "pause": 0.55,
+   "chapter": "Wrong but right"
+  },
+  {
+   "id": "s3l2",
+   "text": "Now GEE with the sandwich: zero point five. The estimate's the same, minus zero point eight eight. But the interval becomes wider, and now it reaches just beyond zero. A significant result has become an uncertain one!",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And the beautiful thing is: even if the working correlation's wrong, the estimate stays right in large samples, and so does the robust standard error. As long as the model for the mean is right. A good guess only makes you more efficient. That's a rare gift in statistics: you may be wrong about one half, and the other half still holds.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "So why not always GEE? Because the gift has conditions. The sandwich needs many groups. The filling's estimated from the groups, and with ten of them, that's very shaky: usually too small. A rule of thumb: forty or more. With fewer, there are corrections.",
+   "pause": 0.55,
+   "chapter": "The limits"
+  },
+  {
+   "id": "s4l2",
+   "text": "Second: missing values. The mixed model gets along when somebody stays away because of an earlier bad value. The simple GEE doesn't. It needs people to be missing purely by chance, or additional weights.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Third: GEE says nothing about the individual. No levels, no shrinkage, no spread between the children. You can't predict for one child. And there's no real likelihood, so no AIC. There's a substitute, called QIC.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So here's the decision. You're interested in the average of the population, you've many groups and few missing values: GEE. You're interested in single people, in the spread, or in several levels: the mixed model.",
+   "pause": 0.55,
+   "chapter": "Which one?"
+  },
+  {
+   "id": "s5l2",
+   "text": "With a normal outcome and a straight line, both answer the same question, and mostly say the same. With yes or no, they answer different ones. You've seen that: zero point three four against zero point four two.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "In R, it's called geeglm, from the package geepack. Important: sort the rows by child first. In Python, it's in statsmodels, under GEE. And now one last question is open, over which whole disciplines have been quarrelling for decades: fixed or random? It's waiting in the last lesson of this module.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Eight clinics, two thousand patients. Is the sandwich enough?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The working correlation is wrong. Is the estimate wrong, too?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. You want a forecast for one patient. GEE or mixed model?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: no. Too few groups.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: no, as long as the mean is right.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: the mixed model.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "If you only want the average, guess the correlation, and let the sandwich repair it.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}
