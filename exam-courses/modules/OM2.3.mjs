@@ -4,7 +4,7 @@ om({
   about: "Factorising is expanding backwards: you know the area and look for the sides. Three methods that you try in the same order every time: a common factor, grouping four terms, and the difference of two squares.",
   learn: ["Taking out the highest common factor", "Factorising four terms by grouping", "The difference of two squares, seen by cutting paper", "Doing it completely", "Clever number work with two squares"],
   tags: ["factorising", "common factor", "grouping", "difference of two squares"],
-  thumb: { scene: 3, at: "c+1", words: ["FACTORISE", "in 3 ways"], from: [150, 160, 860, 570], side: true },
+  thumb: { scene: 3, at: "c+1", words: ["FACTORISE", "in 3 ways"], focus: [150, 160, 860, 570] },
   scenes: [
     { k: "hook", chapter: "From the area back to the sides",
       say: ["What is ninety-nine squared minus one? Without a calculator, in five [z]seconds.", "The answer is ninety-eight times one hundred. Nine thousand, eight [a!pop]hundred.", "How? A difference became a product. And products are easy to work [b]with.", "This is called factorising. You know the area, and you look for the [c]sides. You need it for fractions, for equations, for almost everything that comes in this unit."],

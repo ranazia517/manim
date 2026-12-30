@@ -4,7 +4,7 @@ om({
   about: "One tool for all percentage questions: the multiplier. Find a percentage of something, increase and decrease in one step, work out profit and loss, understand why up 20 percent and down 20 percent does not bring you back, and walk backwards to the price before the sale.",
   learn: ["One number as a percentage of another", "Multipliers for increase and decrease", "Percentage change, profit and loss", "Several changes in a row", "Reverse percentages"],
   tags: ["percentages", "reverse percentages", "percentage change", "profit and loss", "multiplier"],
-  thumb: { scene: 6, at: "c", words: ["Reverse", "PERCENTAGES"], from: [1250, 430, 610, 320] },
+  thumb: { scene: 6, at: "c", words: ["Reverse", "percentages"], focus: [1250, 430, 610, 320] },
   scenes: [
     { k: "hook", chapter: "Up 20, down 20",
       say: ["A shop puts all its prices up by twenty per cent. The customers are angry. So the shop takes twenty per cent off again. Everything is as [z]before. Right?", "Start with one hundred dollars. Plus twenty per cent: one hundred and [a!pop]twenty.", "Now minus twenty per cent. But twenty per cent of what? Of one hundred and twenty! That is twenty-four. You land at ninety-[b]six.".replace("ninety-[b]six", "[b!oops*0.4]ninety-six"), "Every percentage is a percentage of something. Ask of what, every time, and you have understood this whole [c]lesson."],

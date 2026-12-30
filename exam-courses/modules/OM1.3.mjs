@@ -4,7 +4,7 @@ om({
   about: "A set is just a collection, but the exam writes about sets in symbols. You will learn every symbol of the syllabus one at a time: element, number of elements, universal set, complement, empty set, subset, union, intersection, and set-builder notation.",
   learn: ["What each set symbol means and how to read it aloud", "How to read and write set-builder notation", "Subsets, and why a set with 3 elements has 8 of them", "How to answer set questions with lists"],
   tags: ["set notation", "sets and subsets", "set builder notation", "union and intersection", "complement of a set"],
-  thumb: { scene: 6, at: "c+1", words: ["Set", "NOTATION"], from: [60, 150, 1840, 330] },
+  thumb: { scene: 6, at: "c+1", words: ["Set", "notation"], focus: [60, 150, 900, 850] },
   scenes: [
     { k: "hook", chapter: "A secret language?",
       say: ["What does this line say? At first it looks like a secret [z]code.", "But it is a short sentence in English. It says: the number of students who play cricket and football is [a!pop]five.", "Mathematicians did not invent these symbols to scare you. They invented them because they are [b]lazy. One line of symbols saves a whole line of words.", "There are only about ten symbols. In this lesson we meet them one at a time. After that, a question about sets is just [c]reading."],

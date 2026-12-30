@@ -4,7 +4,7 @@ om({
   about: "Equations with x in the denominator: multiply by the common denominator, and an ordinary linear or quadratic equation is left. With a full speed, distance and time question, the exam favourite.",
   learn: ["Multiplying by the common denominator", "Cross-multiplying, and when it works", "Equations that turn into quadratics", "Values that x must not have", "Speed, distance and time questions"],
   tags: ["fractional equations", "algebraic fractions", "speed distance time", "quadratic word problems"],
-  thumb: { scene: 0, at: "b", words: ["60/x − 60/(x+3)", "= 1"], from: [150, 260, 1560, 480] },
+  thumb: { words: ["A story", "becomes", "an equation"], draw: (s) => { s.dot(230, 220, 70, "blue", { st: "ink", sw: 7 }).in(0.1); s.dot(230, 440, 70, "red", { st: "ink", sw: 7 }).in(0.1); s.arr(330, 220, 860, 220, "blue", 16).in(0.1); s.arr(330, 440, 1000, 440, "red", 16).in(0.1); s.f(590, 140, "x", 120, { c: "b" }).in(0.1); s.f(660, 360, "x + 3", 120, { c: "r" }).in(0.1); s.f(620, 740, "\\frac{60}{x} - \\frac{60}{x+3} = 1", 150).in(0.1); } },
   scenes: [
     { k: "hook", chapter: "The bicycle question",
       say: ["Bilal cycles sixty kilometres. His sister Hina rides three kilometres per hour faster, and needs one hour [z]less. How fast does Bilal ride?", "Time is distance over speed. Bilal: sixty over x. Hina: sixty over x plus [a]three.", "His time minus her time is one hour. That gives an equation with x down in the [b!pop]denominators.", "This is one of the most popular exam questions of all. After this lesson it is [c!ding*0.4]yours."],

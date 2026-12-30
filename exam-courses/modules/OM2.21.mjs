@@ -4,7 +4,7 @@ om({
   about: "A function is a machine: one number in, one number out. Learn the notation f(x), domain and range, how to run the machine backwards (the inverse), and how to connect two machines (composite functions).",
   learn: ["What f(3) and f(x) = 3 mean", "Domain and range", "The inverse function", "Composite functions fg(x)", "Why the order matters"],
   tags: ["functions", "inverse function", "composite functions", "domain and range", "f(x)"],
-  thumb: { scene: 0, at: "2.end", words: ["f(x) is", "a machine"], from: [420, 270, 1080, 260] },
+  thumb: { scene: 0, at: "2.end", words: ["f(x) is", "a machine"], focus: [420, 270, 1080, 260] },
   js: `
   // a function machine: MA(s, x, y, name, rule, colour, moment)
   window.MA = (s, x, y, n, rule, c, m, w = 420) => { s.poly([[x - w / 2 - 70, y - 85], [x - w / 2, y - 45], [x - w / 2, y + 45], [x - w / 2 - 70, y + 85]], "#d8cfb8", { o: 1, st: "ink", sw: 6 }).in(m); s.poly([[x + w / 2 + 70, y - 60], [x + w / 2, y - 45], [x + w / 2, y + 45], [x + w / 2 + 70, y + 60]], "#d8cfb8", { o: 1, st: "ink", sw: 6 }).in(m); s.box(x, y, w, 220, "#fffdf7", { st: c, sw: 9, r: 26 }).in(m); s.f(x, y - 55, n, 80, { c: { blue: "b", red: "r", green: "e", purple: "p" }[c] }).in(m); s.f(x, y + 45, rule, 66).in(m); };`,

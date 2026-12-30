@@ -4,7 +4,7 @@ om({
   about: "Inequalities have a whole range of answers. Show them on a number line with open and filled circles, solve them like equations, and see on a picture why multiplying by a negative number turns the sign around.",
   learn: ["What the four signs mean", "Open and filled circles", "Solving linear inequalities", "Why a negative flips the sign", "Double inequalities and integer solutions"],
   tags: ["inequalities", "number line", "linear inequalities", "integer solutions"],
-  thumb: { scene: 1, at: "c", words: ["x > 2", "or x ≥ 2 ?"], from: [190, 180, 1640, 260] },
+  thumb: { words: ["x > 2", "or x&nbsp;≥&nbsp;2?"], draw: (s) => { [[250, "#fffdf7", "blue", "x > 2", "b"], [560, "green", "green", "x \\ge 2", "e"]].forEach(([y, f, c, t, k]) => { s.f(330, y, t, 150, { c: k }).in(0.1); s.dot(640, y, 38, f, { st: c, sw: 14 }).in(0.1); s.arr(684, y, 1080, y, c, 16).in(0.1); }); s.ln([[160, 800], [1100, 800]], "ink", 9).in(0.1); [0, 1, 2, 3, 4].forEach((n) => { const x = 320 + n * 160; s.ln([[x, 775], [x, 825]], "ink", 9).in(0.1); s.t(x, 890, String(n), 90, { b: n === 2 }).in(0.1); }); } },
   js: `
   // an answer on a number line: from a to b (null = goes on), open or filled ends
   window.RNG = (s, n, y, a, b, fa, fb, c, m) => { const col = { b: "blue", r: "red", e: "green", p: "purple" }[c], L = a === null ? n.X0 : n.X(a), R = b === null ? n.X1 : n.X(b);

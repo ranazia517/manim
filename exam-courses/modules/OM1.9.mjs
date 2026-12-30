@@ -4,7 +4,7 @@ om({
   about: "From the distance to the Sun to the width of a virus: standard form writes any number in a few symbols. You will learn to change numbers into standard form and back, to compare them, and to add, subtract, multiply and divide them, with and without a calculator.",
   learn: ["What A × 10ⁿ means, and why A must be from 1 up to 10", "Huge numbers, tiny numbers, and the sign of the power", "Multiplying and dividing in standard form", "Adding and subtracting: make the powers equal first", "Reading a calculator display"],
   tags: ["standard form", "scientific notation", "multiplying standard form", "adding standard form"],
-  thumb: { scene: 1, at: "b+1", words: ["Standard", "FORM"], from: [180, 430, 1560, 200] },
+  thumb: { words: ["Standard", "form"], draw: (s) => { s.f(620, 230, "345\\,000", 210).in(0.1); s.arr(620, 370, 620, 520, "gold", 14).in(0.1); s.f(620, 660, "3.45 \\times 10^{\\,5}", 200, { c: "b" }).in(0.1); } },
   scenes: [
     { k: "hook", chapter: "Too many zeros",
       say: ["The Sun is about one hundred and fifty billion metres away. A virus is about one tenth of a millionth of a metre [z]wide.", "Look at these two numbers. How many zeros are there? Count them once, count them twice, and you may get two different [a!oops*0.4]answers.", "So scientists let a power of ten count the zeros. One point five times ten to the [b!pop]eleven. One times ten to the minus [c!pop]seven.", "This is standard form. It is short, it is safe, and you see at once which number is [d]bigger."],

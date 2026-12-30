@@ -4,7 +4,7 @@ om({
   about: "A root that does not come out can still be written exactly. See the square root of 8 as two square roots of 2 on a picture, then add, expand and rationalise surds step by step, as the exam asks for them.",
   learn: ["Why exact answers need surds", "Simplifying: take out the biggest square number", "Adding like surds", "Expanding brackets with surds", "Rationalising the denominator, also with two terms"],
   tags: ["surds", "rationalise the denominator", "simplifying surds", "square roots"],
-  thumb: { scene: 1, at: "c+1", words: ["SURDS", "made easy"], from: [170, 110, 600, 830], side: true },
+  thumb: { scene: 1, at: "c+1", words: ["SURDS", "made easy"], focus: [170, 110, 600, 830] },
   scenes: [
     { k: "hook", chapter: "The diagonal of a square",
       say: ["Take a square with side one. How long is its [z]diagonal?", "Pythagoras says: the diagonal squared is one plus one. So its length is the square root of [a!pop]two.", "Your calculator says one point four one four two one three five six. But square that number, and you do not get exactly two. The digits go on for [b]ever, with no pattern.", "So how do we write the exact answer? We simply leave the [c!ding*0.4]root. A root that does not come out is called a surd. Short, exact, and easy to calculate with, once you know three moves."],

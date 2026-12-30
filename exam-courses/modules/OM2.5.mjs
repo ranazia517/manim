@@ -4,7 +4,7 @@ om({
   about: "Fractions with letters follow exactly the rules of fractions with numbers. Learn when you may cancel and when you may not, how to multiply and divide, and how to add with a common denominator, without losing a sign.",
   learn: ["Cancelling factors, never terms", "Simplifying by factorising first", "Multiplying and dividing", "Adding and subtracting with a common denominator", "The minus in front of a fraction"],
   tags: ["algebraic fractions", "simplifying fractions", "common denominator", "cancelling"],
-  thumb: { scene: 1, at: "c", words: ["Algebraic", "FRACTIONS"], from: [1000, 180, 800, 240] },
+  thumb: { words: ["Algebraic", "fractions"], draw: (s) => { s.f(620, 260, "\\frac{6x}{9} = \\frac{2x}{3}", 200).in(0.1); s.yes(1190, 260, 1.8).in(0.1); s.f(560, 720, "\\frac{x + 6}{6} = x", 200).in(0.1); s.no(1190, 720, 1.8).in(0.1); } },
   scenes: [
     { k: "hook", chapter: "A famous wrong cancellation",
       say: ["Look at this. Sixteen over sixty-four. Somebody cancels the sixes, and gets one [z]quarter.", "The answer is even right! But of course the method is [a!oops*0.4]nonsense. It was pure luck.", "In algebra the same thing happens all the time. x plus six over six. Cancel the sixes, and get [b]x?", "Put in x equals six. Twelve over six is two. Not [c!oops*0.4]six.", "So when may we cancel, and when not? One clear rule answers it, and then every algebraic fraction is [d]easy."],

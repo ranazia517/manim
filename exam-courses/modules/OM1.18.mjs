@@ -4,7 +4,7 @@ om({
   about: "Six questions in the style of both papers, covering the whole unit on number: fractions, factors, sets, standard form, bounds, ratio, percentages and interest. Try each one first, then compare your working with the marks.",
   learn: ["Fractions and ordering without a calculator", "HCF, LCM and making a square number", "A Venn diagram from a survey", "Standard form with units", "Bounds of an area and a perimeter", "Ratio, compound interest and reverse percentage in one question"],
   tags: ["past paper style questions", "number exam questions", "O Level maths revision"],
-  thumb: { scene: 4, at: "c+0.6", words: ["6 exam", "QUESTIONS"], from: [1230, 640, 660, 320] },
+  thumb: { scene: 4, at: "c+0.6", words: ["6 exam", "questions"], focus: [1230, 640, 660, 320] },
   scenes: [
     { k: "hook", tag: "Before you start", chapter: "How to use this video",
       say: ["Six questions. Together they cover everything in unit [z]one.", "For each question, stop the video. Take a pen. Write your working in [a]lines, as in the real exam.", "Then compare. A blue M is a mark for the method. A green A is a mark for the right answer. A brown B stands [b!pop]alone.", "The method marks are important. With a wrong final number you can still get most of the marks, but only if your working is on the [c]paper. Ready? Here we go."],

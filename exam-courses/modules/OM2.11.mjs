@@ -4,7 +4,7 @@ om({
   about: "When a quadratic does not factorise, complete the square: you literally build a square and add the missing corner. The quadratic formula is the same idea done once for all letters. Then solve to two decimal places without sign mistakes.",
   learn: ["Completing the square with a picture", "Solving with surd answers", "The lowest point of the parabola", "Where the formula comes from", "Using the formula to 2 decimal places"],
   tags: ["completing the square", "quadratic formula", "surds", "minimum point"],
-  thumb: { scene: 1, at: "c", words: ["Build", "the square"], from: [90, 200, 580, 590], side: true },
+  thumb: { scene: 1, at: "c", words: ["Build", "the square"], focus: [90, 200, 580, 590] },
   scenes: [
     { k: "hook", chapter: "A quadratic that refuses to factorise",
       say: ["x squared plus six x minus three equals zero. Product minus three, sum six. Try it: there are no such whole [z]numbers.", "But the curve clearly crosses the axis, twice. So the answers [a!pop]exist. They are just not nice numbers.", "One is a bit less than one half, the other about minus six and a [b]half. How do we find them exactly?", "The trick is over a thousand years old. Al-Khwarizmi in Baghdad solved it with a drawing. He built a [c!ding*0.4]square."],

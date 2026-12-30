@@ -4,7 +4,7 @@ om({
   about: "A curve has a different slope at every point. Draw a tangent, make a big triangle, and read the rate: metres per second, degrees per minute, people per year. With growth and decay graphs.",
   learn: ["Why the slope of a curve changes", "Drawing a tangent", "Gradient = up over along, in the right units", "Growth and decay graphs", "What a negative gradient means"],
   tags: ["gradient of a curve", "tangent", "rate of change", "exponential decay"],
-  thumb: { scene: 1, at: "3.end", words: ["Slope of", "a curve?"], from: [100, 130, 1030, 860], side: true },
+  thumb: { scene: 1, at: "3.end", words: ["Slope of", "a curve?"], focus: [100, 130, 1030, 860] },
   scenes: [
     { k: "hook", chapter: "A skateboard ramp",
       say: ["A skateboard ramp. How steep is it? Silly question, you say: steep at the top, flat at the [z]bottom.", "Exactly. A straight line has one slope. A curve has a new slope at every [a!pop]point.", "Put the skateboard on the ramp. It shows the slope at just this place. Roll on, and it [b!whoosh*0.4]tilts.", "In mathematics, this board is called the [c!ding*0.4]tangent."],

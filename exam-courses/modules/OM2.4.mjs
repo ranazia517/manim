@@ -4,7 +4,7 @@ om({
   about: "Find two numbers that multiply to one value and add to another, see why this works on an area, and then handle a number in front of x squared, perfect squares, and cubics with a common x.",
   learn: ["x² + bx + c: product and sum", "What the signs tell you", "ax² + bx + c by splitting the middle term", "Recognising perfect squares", "Cubics with a common factor x"],
   tags: ["factorising quadratics", "product and sum", "splitting the middle term", "perfect squares"],
-  thumb: { scene: 1, at: "d", words: ["x² + 8x + 15", "= ( ? )( ? )"], from: [180, 180, 680, 650], side: true },
+  thumb: { scene: 1, at: "d", words: ["Which two", "brackets?"], focus: [180, 180, 680, 650] },
   scenes: [
     { k: "hook", chapter: "A puzzle with two numbers",
       say: ["A puzzle. Two numbers multiply to fifteen, and they add up to eight. Which [z]numbers?", "Try the pairs. One and fifteen add up to sixteen. Three and five: [a!ding*0.4]eight!", "This little puzzle is the key to every quadratic. If you can solve it, you can turn x squared plus eight x plus fifteen into two [b]brackets.", "And with two brackets you can solve equations, simplify fractions and draw [c]parabolas. So this lesson pays off many times."],

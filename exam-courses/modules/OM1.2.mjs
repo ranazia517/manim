@@ -4,7 +4,7 @@ lesson({
   about: "Take any whole number apart into primes, and the highest common factor and the lowest common multiple are easy to see. With factor trees, index form, a Venn diagram, and the problems about bells and tiles that come up again and again.",
   learn: ["How to write a number as a product of its prime factors", "How to read the HCF and the LCM from a Venn diagram", "How to use index form for big numbers", "How to tell an HCF problem from an LCM problem"],
   tags: ["prime factorisation", "hcf and lcm", "factor tree", "highest common factor", "lowest common multiple"],
-  thumb: { scene: 3, at: "e+2", words: ["HCF, LCM", "1 picture"], from: [290, 320, 920, 590], side: true },
+  thumb: { scene: 3, at: "e+2", words: ["HCF and LCM", "from one picture"], focus: [290, 320, 920, 590] },
   js: OM,
   scenes: [
     { k: "hook", chapter: "Two bells",
