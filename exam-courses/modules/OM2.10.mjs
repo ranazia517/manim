@@ -4,7 +4,7 @@ om({
   about: "If two numbers multiply to zero, one of them is zero. This small idea solves quadratic equations. See why there are two answers on the parabola, build equations from geometry, and learn when to reject a root.",
   learn: ["The zero product idea", "Rearranging to '= 0'", "The two roots on a parabola", "Never divide by x", "Forming the equation and rejecting a root"],
   tags: ["quadratic equations", "solve by factorising", "zero product", "roots of a quadratic"],
-  thumb: { scene: 1, at: "4.end", words: ["(x − 3)(x + 1)", "= 0"], focus: [130, 130, 790, 810] },
+  thumb: { words: ["(x − 3)(x + 1)", "= 0"], draw: (s) => { const A = s.ax({ x: [-3, 5, 1], y: [-5, 6, 1], box: [150, 150, 780, 740], names: ["x", ""], ticks: false, size: 60, in: 0.1 }); A.curve((x) => (x - 3) * (x + 1), "b", { a: -2.15, b: 4.15, w: 16 }).in(0.1); [[-1, "−1", -70], [3, "3", 60]].forEach(([x, w, d]) => { A.pt(x, 0, "e", 26).in(0.1); s.t(A.X(x) + d, A.Y(0) + 80, w, 100, { b: 1, c: "e" }).in(0.1); }); } },
   scenes: [
     { k: "hook", chapter: "The garden",
       say: ["A garden is three metres longer than it is wide. Its area is forty square metres. How wide is [z]it?", "Call the width x. Then the length is x plus three, and x times x plus three equals [a!pop]forty.", "Expand it: x squared plus three x equals forty. The balance from the last lessons does not help. You cannot get x [b]alone.", "We need a new idea. And it is all about the number [c!ding*0.4]zero."],

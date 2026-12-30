@@ -7,7 +7,7 @@ om({
   js: String.raw`
 window.TOSS = (() => { let z = 20244, h = 0; const R = [0.5]; for (let i = 1; i <= 1000; i++) { z = (z * 48271) % 2147483647; if (z / 2147483647 < 0.5) h++; R.push(h / i); } return R; })();
 `,
-  thumb: { words: ["70% rain:", "so what?"], draw: (s) => { s.dot(400, 380, 120, "#aeb9c6", { st: "ink", sw: 11 }).in(0.1); s.dot(690, 390, 110, "#aeb9c6", { st: "ink", sw: 11 }).in(0.1); s.dot(550, 300, 150, "#aeb9c6", { st: "ink", sw: 11 }).in(0.1); s.box(545, 420, 300, 152, "#aeb9c6", { st: "none", r: 0 }).in(0.1); s.ln([[400, 500], [690, 500]], "ink", 11).in(0.1); s.t(545, 380, "0.7", 170, { b: 1, c: "k" }).in(0.1); [350, 480, 610, 740].forEach((x, i) => s.ln([[x, 570], [x - 45, 720 + (i % 2) * 40]], "blue", 20).in(0.1)); } },
+  thumb: { words: ["70% rain:", "so what?"], draw: (s) => { s.dot(400, 380, 120, "#aeb9c6", { st: "ink", sw: 11 }).in(0.1); s.dot(690, 390, 110, "#aeb9c6", { st: "ink", sw: 11 }).in(0.1); s.dot(550, 300, 150, "#aeb9c6", { st: "ink", sw: 11 }).in(0.1); s.box(545, 420, 276, 152, "#aeb9c6", { st: "none", r: 0 }).in(0.1); s.ln([[400, 500], [690, 500]], "ink", 11).in(0.1); s.t(545, 380, "0.7", 170, { b: 1, c: "k" }).in(0.1); [350, 480, 610, 740].forEach((x, i) => s.ln([[x, 570], [x - 45, 720 + (i % 2) * 40]], "blue", 20).in(0.1)); } },
   scenes: [
     { k: "hook", chapter: "Seventy percent",
       say: ["The weather report says: seventy percent chance of [z]rain. Then the sun shines all day. Was the report [a!oops*0.4]wrong?", "Not at all. Zero point seven says: take ten days like this one, and it rains on about seven of [b!pop]them.", "Three of the ten stay [c!pop]dry. Today was one of those.", "So a probability doesn't tell you what will happen today. It tells you what happens in the [d!ding*0.4]long run."],
