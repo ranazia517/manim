@@ -1,0 +1,178 @@
+{
+ "title": "21.7 Is the hazard proportional?",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Is the Hazard Proportional? Schoenfeld Residuals | Statistics 21.7",
+  "about": "Cox regression assumes that an effect stays the same from the first day to the last. Often, it doesn't. With a lung cancer trial, we watch a very strong effect fade away within two months, learn to see that in the Schoenfeld residuals, and go through what you can do.",
+  "learn": [
+   "What's being claimed",
+   "An effect that fades",
+   "The residuals",
+   "The test",
+   "Five ways out",
+   "How bad is it?"
+  ],
+  "references": [
+   "Schoenfeld, Partial residuals, 1982: https://doi.org/10.1093/biomet/69.1.239",
+   "Hernán, The Hazards of Hazard Ratios, 2010: https://doi.org/10.1097/EDE.0b013e3181c1ea43",
+   "Royston and Parmar, 2013: https://doi.org/10.1186/1471-2288-13-152"
+  ],
+  "tags": [
+   "proportional hazards",
+   "schoenfeld residuals",
+   "cox regression",
+   "time-varying effect",
+   "cox.zph",
+   "survival analysis"
+  ],
+  "next": "21.8 Covariates that change"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "One number for all time. That's the claim of the hazard ratio. The two risks may go up and down as they like, but their ratio stays the same. On a logarithmic scale: the distance between the curves is constant.",
+   "pause": 0.55,
+   "chapter": "The claim"
+  },
+  {
+   "id": "s0l2",
+   "text": "Sometimes that's plausible. But think of an operation. In the first weeks, it's dangerous, more than doing nothing. Later, it protects you. The ratio's first above one, and then below. Or a drug that wears off. Or a vaccine that needs two weeks until it works.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "What does Cox do then? It doesn't complain. It gives you a number, with an interval and stars: a kind of average over time. And the nasty thing: this average depends on how long the study lasted. The same drug, the same truth: whoever stops after one year finds zero point five. Whoever stops after three finds zero point eight. So the number isn't a property of the drug any more, but of the study plan. That's why we check. It takes three lines of code and one good look.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The veterans with lung cancer again. A hundred thirty-seven men. At the beginning, a doctor wrote down how well each one was, on the Karnofsky scale: a hundred is healthy, fifty means needing a lot of help. Split at sixty. The two curves: worlds apart. Median survival: twenty days against a hundred and twelve.",
+   "pause": 0.55,
+   "chapter": "It fades"
+  },
+  {
+   "id": "s1l2",
+   "text": "Cox says: ten points more on the scale, hazard ratio zero point seven two. Highly significant. Done? Let's look more closely, in slices.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "In the first sixty days: zero point six two. That's huge. From day sixty to a hundred twenty: zero point nine. After that: zero point nine three. Nearly nothing! And that makes sense. The score said how a man was on day zero. On day a hundred, that's yesterday's snow. The weakest have died, and the others have changed. So zero point seven two is wrong twice over: too weak for the beginning, too strong for the end. And for a doctor's decisions, exactly that difference matters.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Slices are rough. David Schoenfeld had the finer idea in nineteen eighty-two. Go back to the lottery. At each death, there's the drum with all those who're still there. The model says which score you'd expect on average for the one that's hit. And then you look at who it really was.",
+   "pause": 0.55,
+   "chapter": "Residuals"
+  },
+  {
+   "id": "s2l2",
+   "text": "The difference is the residual: observed minus expected. For each death, a dot, at the time when it happened. If the effect's constant, the dots scatter around a horizontal line. If it changes, the cloud bends.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Here are the hundred twenty-eight deaths of the veterans. Rescaled, so that you can read off the effect straight away: minus zero point three three, that's the logarithm of zero point seven two. That's the orange line. And now a smooth curve through the dots. At the beginning deep down, and then it climbs up to zero. There's the fading effect, without any slices! You can see when it stops: after about two to three months. The picture says more than any p-value.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Of course there's a test for it. Does the cloud correlate with time? In our case: correlation zero point three, and if you let the effect change with the logarithm of time, the model gets clearly better: p below zero point zero zero one. In R: cox dot zph. A row for each variable, and one for all of them together.",
+   "pause": 0.55,
+   "chapter": "The test"
+  },
+  {
+   "id": "s3l2",
+   "text": "Now be careful, in both directions. In a small study, the test sees nothing, even if there's a lot. In a huge one, it raises the alarm for every little thing. Fifty thousand patients, a hazard ratio of zero point eight at first and zero point eight three later: highly significant, and doesn't matter.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "So the p-value isn't the judge. Look at the curve, and ask: would I decide differently if I knew about this? There's a second picture you already know: the logarithm of minus the logarithm of the survival. If the hazards are proportional, the two curves run parallel. And check the other things in the same go: is a bend perhaps only there because a variable's missing, or because age should've gone in as a curve? Often, repairing the model also repairs the proportionality.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "And if it's really broken? Five ways out. First: cut the time into pieces, and give each piece its own hazard ratio. That's what we've done: zero point six two up to day sixty, and then about zero point nine. Easy to explain.",
+   "pause": 0.55,
+   "chapter": "Ways out"
+  },
+  {
+   "id": "s4l2",
+   "text": "Second: let the effect flow. You put in an interaction with the logarithm of time. Then you get: on day ten, zero point five nine. On day sixty, zero point seven five. On day two hundred forty, zero point nine. Third: stratify. Each group gets a baseline of its own. The problem's gone, but so is the number for this variable. Good for things that you only want to adjust for.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Fourth: another model. An A F T model, where the time gets stretched. Its assumption sometimes holds when the other doesn't. And fifth: a measure that doesn't need any assumption at all. Compare the area under the two curves up to a fixed day. That's the restricted mean survival time, lesson ten. What you mustn't do: find the violation, and then quietly report the one number anyway.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "How bad's it really? Opinions differ. Some say: all models are wrong, and the hazard ratio's a decent average. That's true, if the direction stays the same and you say that it's an average. It gets bad when the curves cross. Then the average's a lie.",
+   "pause": 0.55,
+   "chapter": "How bad"
+  },
+  {
+   "id": "s5l2",
+   "text": "There's a deeper problem that no test finds. You know it from lesson two: the frail ones die first. So in the second year, you're comparing a group that's been sorted by the drug with one that's been sorted by the disease. The hazard ratio of the second year no longer compares equals, even if you've randomized perfectly!",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "That's why people like Miguel Hernán recommend: show the survival curves, adjusted if necessary, and state the difference at fixed times. They're causally clean. The hazard ratio may stand next to them. So my advice for practice: always the curves first. Then the check. Then a number that fits the picture. With this, you're ahead of many published papers. In the next lesson, it's no longer the effect that changes but the person. And there's the most famous mistake in this whole field waiting for us.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The smooth curve through the Schoenfeld residuals is flat. What does that mean?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. A hundred thousand people, p equals zero point zero one in the test, the curve almost flat. What now?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Hospital violates the assumption, and doesn't interest you. What do you do?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: the effect stays the same over time.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: nothing. It doesn't matter in practice.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: stratify by hospital.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "One hazard ratio is one claim: the same factor from the first day to the last. Look whether it's true.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

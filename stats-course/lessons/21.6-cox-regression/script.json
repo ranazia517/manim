@@ -1,0 +1,178 @@
+{
+ "title": "21.6 Cox regression",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Cox Regression: Hazard Ratios Without a Baseline | Statistics 21.6",
+  "about": "In 1972, David Cox found that you can measure what changes the risk without ever knowing the risk itself. We build the trick as a lottery, calculate two real studies, and learn to say what a hazard ratio means.",
+  "learn": [
+   "A risk times a factor",
+   "The lottery",
+   "One number",
+   "Several at once",
+   "What it means",
+   "Good practice"
+  ],
+  "references": [
+   "Cox, Regression Models and Life-Tables, 1972: https://doi.org/10.1111/j.2517-6161.1972.tb00899.x",
+   "Loprinzi et al., lung cancer study, 1994: https://doi.org/10.1200/JCO.1994.12.3.601",
+   "Efron, 1977: https://doi.org/10.1080/01621459.1977.10480613"
+  ],
+  "tags": [
+   "cox regression",
+   "hazard ratio",
+   "proportional hazards",
+   "partial likelihood",
+   "survival analysis",
+   "concordance"
+  ],
+  "next": "21.7 Is the hazard proportional?"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "How does the risk of a relapse go up and down over the weeks? No idea. It could look like this. Or like this. Every parametric model has to commit itself. But do we want to know that at all? Actually, we want to know: how much does the drug change it?",
+   "pause": 0.55,
+   "chapter": "The factor"
+  },
+  {
+   "id": "s0l2",
+   "text": "So Cox writes: the risk is an unknown baseline, h zero of t, times a factor. The factor depends on what we know about the person: e to the beta times x. The baseline may do what it likes. It may be a mountain range. The factor pushes the whole range up or down.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "That's the entire model. Why e to the? Because a risk can't be negative, and because effects then multiply, as in logistic regression. The factor for one step in x is called the hazard ratio. Zero point five: at every moment, half the risk. Two: twice. And one means no difference. At every moment, the same factor: that's called proportional hazards, and it's the one thing that this model does assume. We'll check it in the next lesson.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "How do you estimate beta if you don't know the baseline? Now comes the trick. Look at a single relapse. In week seven, one child had one. Don't ask: why in week seven? That's the baseline's business. Ask: why this child? Of all those who were still there.",
+   "pause": 0.55,
+   "chapter": "Lottery"
+  },
+  {
+   "id": "s1l2",
+   "text": "Think of a lottery. Every child without the drug has got one ticket. Every child with the drug has a smaller one, of the size e to the beta. The chance that it hits exactly this one: its ticket, divided by the tickets of all those still in the drum.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "The baseline's in the numerator and in the denominator. It cancels out! Gone. You never need to know it. Then multiply all the draws, week by week. That's the partial likelihood. And the computer searches for the beta that makes the real draws most likely. The times themselves have disappeared, only the order's left. That's why it's so robust. Cox published it in nineteen seventy-two. The paper's one of the most cited ones in statistics, and it's still used in thousands of studies every year.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Let's do it with the leukaemia. Here's the partial log-likelihood as a hill, over the hazard ratio. The top's at zero point two one. So with the drug, the risk of a relapse is, at every moment, only a fifth.",
+   "pause": 0.55,
+   "chapter": "One number"
+  },
+  {
+   "id": "s2l2",
+   "text": "The width of the hill gives the interval: zero point zero nine to zero point four seven. That's wide, forty-two children, thirty relapses. But one, no effect, lies far down on the slope.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Compare it with the others. The rough estimate from the log-rank test: zero point two four. From the Weibull model: zero point one eight. All of them see the same thing. And the score test of the Cox model is, for two groups, practically the log-rank test. So they're not competitors but relatives. By the way, turned round, it says four point eight: without the drug, nearly five times the risk. Always say which group you're comparing with which. In many papers, you've got to look for that for a long time.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "The real strength comes with several variables at once. A study with two hundred twenty-seven patients with advanced lung cancer, a hundred sixty-four of them died. Three pieces of information: age, sex, and how well they manage in everyday life. That's the ECOG score: zero means like before, one means symptoms, two means in bed for up to half the day.",
+   "pause": 0.55,
+   "chapter": "Several"
+  },
+  {
+   "id": "s3l2",
+   "text": "The result. Each step on the ECOG score: hazard ratio one point five nine. Two steps: one point five nine squared, two and a half. Women: zero point five eight, so forty-two percent less risk than men with the same age and the same score. Ten years older: one point one two, and the interval goes from zero point nine to one point three. Age hardly tells us anything beyond the rest.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "You read that like every regression: what's the effect if the others stay the same? And with all the caution from module nineteen. Being a woman wasn't randomized. And what a patient can still do says more than the year in their passport. Doctors have been using that ever since.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "What does a hazard ratio of zero point two one mean for a child? Not: a fifth of the relapses. Not: five times as long. It's a ratio of speeds. But there's a nice translation. Take one child from each group at random. How likely is it that the treated one stays well longer? One divided by one plus the hazard ratio: eighty-three percent. For the women with zero point five eight: sixty-three.",
+   "pause": 0.55,
+   "chapter": "Meaning"
+  },
+  {
+   "id": "s4l2",
+   "text": "And you can draw curves again. The baseline can be put back in afterwards, that's Breslow's method. Then each person gets their own survival curve: the baseline curve to the power of their factor.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "So always say both: the ratio and the absolute number. In the lung study, after one year: thirty-four percent of the men were still alive, and fifty-three percent of the women. A ratio alone sounds big, even if the risk's tiny. And how well does the model sort people? That's measured by the concordance: take two at random, does the one with the higher risk die first? In sixty-four percent of the cases. Fifty would be a coin. So for a single person, that's no crystal ball.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "In R, that's one line: coxph, with Surv on the left. In Python, lifelines has a CoxPHFitter. A few rules that make life easier. The events count, not the people: as a rough guide, at least ten events for each variable. Our lung study had a hundred sixty-four, so there's room.",
+   "pause": 0.55,
+   "chapter": "Practice"
+  },
+  {
+   "id": "s5l2",
+   "text": "If several things happen on the same day, use Efron's method for ties, not Breslow's. In R, it's the default, elsewhere often not. Numbers like age may be curved, so use splines. If patients come from several hospitals, use strata: each hospital gets its own baseline, but the effect's shared. Or a random effect, that's called frailty here.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "What the model can't do: tell you the risk itself. For this, you need the baseline, and for the time after the data, a curve. And what it silently assumes: at every moment, the same factor. In the first week as in the last. That's convenient. Is it true? Next time, we'll catch the model at a place where it's quite obviously not.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Hazard ratio one point five per step. And for two steps?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Three people are still there, with tickets one, one and two. The chance that it hits the third?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. A paper says: hazard ratio zero point five. What do you ask for?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: one point five squared, two point two five.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: two out of four, one half.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: the interval, the comparison group and the absolute survival.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Don't ask why now. Ask why this one, of all those who were still there.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

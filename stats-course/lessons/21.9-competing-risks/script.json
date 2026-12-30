@@ -1,0 +1,178 @@
+{
+ "title": "21.9 Competing risks",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Competing Risks: When Something Else Comes First | Statistics 21.9",
+  "about": "Doctors find a harmless looking change in the blood of nearly 1,400 people. How many of them will get blood cancer? Kaplan-Meier says 62 percent, and the truth is 16. The reason: most of them die of something else first. We learn to calculate with several endings.",
+  "learn": [
+   "Several endings",
+   "Kaplan-Meier goes wrong",
+   "Cumulative incidence",
+   "Two kinds of hazard",
+   "Which one do you need?",
+   "Everywhere"
+  ],
+  "references": [
+   "Kyle et al., MGUS, 2002: https://doi.org/10.1056/NEJMoa01133202",
+   "Putter, Fiocco and Geskus, tutorial, 2007: https://doi.org/10.1002/sim.2712",
+   "Fine and Gray, 1999: https://doi.org/10.1080/01621459.1999.10474144"
+  ],
+  "tags": [
+   "competing risks",
+   "cumulative incidence",
+   "fine-gray",
+   "cause-specific hazard",
+   "aalen-johansen",
+   "survival analysis"
+  ],
+  "next": "21.10 Restricted mean survival time"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "One thousand three hundred eighty-four people. By chance, a certain protein's been found in their blood. It's called MGUS. They aren't ill. But some of them will get blood cancer, multiple myeloma, one day. The median age is seventy-two. The question of every one of them: how likely is it that it'll hit me?",
+   "pause": 0.55,
+   "chapter": "Several endings"
+  },
+  {
+   "id": "s0l2",
+   "text": "They were followed for decades. A hundred and fifteen got the cancer. And eight hundred and sixty died before that, of something else: the heart, a stroke, old age. Four hundred and nine were still alive at the end.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Up to now, there was one ending, and we waited for it. Now there are two doors, and whoever goes through one can't go through the other any more. That's called competing risks. And it isn't censoring! A censored person could still get the cancer, we just don't see it. A dead person can't, ever. That sounds like hair-splitting. It turns sixteen percent into sixty-two.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Many people do the following: the deaths before are treated as censored, Kaplan-Meier, and then one minus the curve. After twenty years, that gives twenty-one percent with cancer. After thirty-five years: sixty-two!",
+   "pause": 0.55,
+   "chapter": "Goes wrong"
+  },
+  {
+   "id": "s1l2",
+   "text": "But count. A hundred and fifteen of one thousand three hundred eighty-four, that's eight percent. Even if we'd waited a little longer, it can't become sixty-two. What went wrong?",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Kaplan-Meier assumes that the censored ones have the same future as those who are left. So the deceased are treated as if they went on living somewhere, and could still get cancer. The curve answers a question about a world in which nobody dies of anything else. Such a world doesn't exist. And if you do it for both doors, you'll get sixty-two percent cancer and eighty-six percent death. Together: a hundred and forty-eight percent. Probabilities that add up to more than one are the clearest alarm there is.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "The right way counts both doors at once. In every month, you ask two things. Who's still in the waiting room at all, so alive and without cancer? And how many of those go through the cancer door this month? You multiply the two, and add it up.",
+   "pause": 0.55,
+   "chapter": "Incidence"
+  },
+  {
+   "id": "s2l2",
+   "text": "That's the cumulative incidence. The only difference: the waiting room's emptied by both doors, not by one. After twenty years, there are only eighteen percent left in it. So even a constant risk of cancer can't do much more.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "And here's the picture that I'd like to see in every paper. The cancer at the bottom in red. Death from other causes on top, in purple. The rest's still waiting. At every moment, it adds up to exactly a hundred percent. After twenty years: ten percent cancer, seventy-two percent died of something else. After thirty-five: sixteen. That's the answer for the patient in front of you. Not harmless. But it's not sixty-two, either.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "What about regression? Now it gets subtle, because there are two hazards, and they can give opposite answers. Take age. The cause-specific hazard asks: of those who're still alive and healthy, how many get cancer? Per ten years of age, the ratio's one point one four. So the older ones have a slightly higher risk, if anything.",
+   "pause": 0.55,
+   "chapter": "Two hazards"
+  },
+  {
+   "id": "s3l2",
+   "text": "And now the real probability. Of those under seventy, thirteen percent get cancer within twenty years. Of those over seventy: eight percent. Less! How can that be? The older ones die of something else before: per ten years, their risk of that rises by eighty-six percent. They leave the waiting room through the other door.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Fine and Gray built a regression directly for this probability. There, age comes out at about zero point eight: so older, less cancer. Both numbers are right! One says what happens in the body, the other what you'll experience. If you only read one of them in the paper, you've got half the story.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "So which one do you need? It depends on the question, as always. If you want to know whether something causes the disease, take the cause-specific hazards. A simple Cox model, where the other cause is censored. Exactly this one's allowed, for the rate. Only not for the probability!",
+   "pause": 0.55,
+   "chapter": "Which one"
+  },
+  {
+   "id": "s4l2",
+   "text": "If you want to tell somebody what's in store for them, or plan how many beds a hospital's going to need, take the cumulative incidence. And always report all the doors, not just your favourite.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "A real danger: a treatment lowers the cumulative incidence of cancer. Great! But perhaps only because more people die of it before that. Without the second door, you'd never notice it. So put the two curves next to each other. And one more way around the problem: combine the endings. Cancer or death, whichever comes first. That's called event-free survival, and there you may take Kaplan-Meier again. But then you count a cured cancer the same as a death.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Competing risks are everywhere, once you look. A loan's paid back early, or it defaults. An employee gives notice, is let go, or retires. An app's deleted, or the phone's lost. A machine fails because of the bearing or because of the electronics. If you want to know how often the bearing really breaks, you mustn't ignore the electronics.",
+   "pause": 0.55,
+   "chapter": "Everywhere"
+  },
+  {
+   "id": "s5l2",
+   "text": "And if there's more than one step, a map's worth it: healthy, ill, recovered, dead. Arrows between them, and each arrow's got a hazard of its own. That's a multi-state model, and Aalen and Johansen's estimator calculates how many are in which box at which time. The cumulative incidence is the smallest example of that.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "In R: survfit with a factor as the switch, and it does it right all by itself. In Python, the Aalen-Johansen fitter in lifelines. The rule for reading's simple: if a paper on very old or very ill people shows a one minus Kaplan-Meier curve, be suspicious. One question's left from this module. How do you tell people about an effect without the word hazard?",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Someone moves away, somebody else dies. Who's censored, if you're waiting for cancer?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Thirty percent cancer, eighty percent other death, by Kaplan-Meier. What do you notice?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. How many beds will the cancer ward need in ten years?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: only the one who's moved away.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: more than a hundred percent. The method doesn't fit.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: you need the cumulative incidence.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Whoever's gone through one door won't come through the other. So count all the doors.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

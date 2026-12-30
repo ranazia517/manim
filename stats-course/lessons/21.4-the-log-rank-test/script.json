@@ -1,0 +1,178 @@
+{
+ "title": "21.4 The log-rank test",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "The Log-Rank Test: Comparing Two Survival Curves | Statistics 21.4",
+  "about": "Two staircases, one question: could that be chance? The log-rank test plays an urn game at every single event and adds it all up. We go through it by hand, apply it to a big cancer trial, and find a study in which it's completely blind.",
+  "learn": [
+   "Which point do you take?",
+   "An urn at every event",
+   "Adding it all up",
+   "A large trial",
+   "When it's blind",
+   "Weights and good manners"
+  ],
+  "references": [
+   "Freireich et al., 1963: https://doi.org/10.1182/blood.V21.6.699.699",
+   "Moertel et al., colon cancer trial, 1990: https://doi.org/10.1056/NEJM199002083220602",
+   "NIST/SEMATECH e-Handbook of Statistical Methods (free): https://www.itl.nist.gov/div898/handbook/"
+  ],
+  "tags": [
+   "log-rank test",
+   "mantel-haenszel",
+   "survival analysis",
+   "hypergeometric",
+   "crossing curves",
+   "clinical trial"
+  ],
+  "next": "21.5 Parametric survival models"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "With the drug, without the drug. The curves lie far apart. But where do you measure the distance? After five weeks, it's forty-three points. After ten, thirty-seven. After twenty, fifty-three. If you may choose the point, you'll find what you're looking for.",
+   "pause": 0.55,
+   "chapter": "Which point"
+  },
+  {
+   "id": "s0l2",
+   "text": "A t test of the means? Doesn't work, because we don't know the times of the censored ones. The Mann-Whitney test? It doesn't know what to do with an open ring, either.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "What we need is a test that takes the whole curve in, that lets the censored ones take part as long as they're there, and that doesn't assume any shape. The answer came in nineteen sixty-six, from Nathan Mantel. He took a trick that he'd already used for two by two tables. You know it from module ten: do it in layers, and add up the layers. Here, every moment at which something happens is a layer. That's the log-rank test. Forget the name, there's hardly a logarithm in it. The idea's an urn.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Week one. Forty-two children, twenty-one in each group. In this week, two have a relapse. Suppose the drug does nothing. Then it's like drawing two balls blindly from an urn with twenty-one green and twenty-one red ones. On average, one's green. That's the expected value for the drug group: one. What was observed? Zero.",
+   "pause": 0.55,
+   "chapter": "The urn"
+  },
+  {
+   "id": "s1l2",
+   "text": "Week two: forty left. Two relapses, and again, both without the drug. Expected: one point zero five. Observed: zero.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Week six. Now thirty-three are left, twenty-one of them with the drug, because on the other side so many have already gone. Three relapses. Expected: three times twenty-one out of thirty-three: one point nine. Observed: three. This time it's more than expected! And so it goes on. At each event, you ask the same simple question: given who was still there, who should it have hit? You see where the censored ones are: in the number still there. As long as they're watched, they're a ball in the urn. And nobody has to know when their relapse comes. That's all you need.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Seventeen moments, seventeen urns. Now add up. Observed with the drug: nine relapses. Expected, if it did nothing: nineteen point three. That's ten too few. Without the drug, it's the other way round: twenty-one instead of ten point seven.",
+   "pause": 0.55,
+   "chapter": "Adding up"
+  },
+  {
+   "id": "s2l2",
+   "text": "Is ten a lot? Each urn also gives you its variance, the hypergeometric one from module five. All together: six point three. The standard deviation: two point five. So we're four standard deviations away. Squared: chi-square is sixteen point eight, with one degree of freedom. The p-value: four in a hundred thousand.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "You can check it without any formula. Shuffle the labels: who got the drug is decided by chance. Calculate the difference again. And again, three hundred times. That's the mountain. The real value's far outside. And one more number for free: observed over expected, on both sides, and divided: zero point two four. That's a rough hazard ratio: with the drug, about a quarter of the risk. More precisely soon, with Cox.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Now something big. At the end of the eighties, colon cancer patients after their operation. Three hundred and four get two drugs, levamisole and fluorouracil. Three hundred and fifteen are only observed. How long until the cancer comes back?",
+   "pause": 0.55,
+   "chapter": "Large trial"
+  },
+  {
+   "id": "s3l2",
+   "text": "Look at the curves. In the first months, hardly any difference. Then they come apart. After five years, forty-five percent are free of cancer in one group, sixty-two in the other. Observed: a hundred and nineteen relapses. Expected: a hundred fifty-six. Chi-square nineteen, p about one in a hundred thousand.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "The trial changed how people are treated all over the world. Fluorouracil after the operation became the standard, and it still is, in a developed form. And the group with levamisole alone? Lies exactly on the curve of the ones only observed. So three groups, and one test with two degrees of freedom. But notice what the test doesn't tell you: how much it helps. Seventeen percentage points, that's one in six patients. That number belongs next to the p-value.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "And here's a study in which the test sees nothing. American veterans with lung cancer, a standard treatment and a new one. Chi-square: zero point zero zero eight. P: zero point nine three. So no difference?",
+   "pause": 0.55,
+   "chapter": "Blind"
+  },
+  {
+   "id": "s4l2",
+   "text": "Look at it! After three months, fifty-five percent are still alive with the old one, only thirty-eight with the new one. And after a year, seven against eleven percent. The curves cross. First, the new one's worse, then it's better.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And the test? It adds up. At the beginning too many deaths, at the end too few, together: zero. It's got only one question: does one group have the higher risk all the way through? If the answer changes on the way, it cancels itself out. So p equals zero point nine three doesn't mean the curves are the same. That happens in real life: with an operation, which is dangerous at first and helps later. With immune therapies, which need months until they work. So look at the curves first. Always. A test that nobody's drawn a picture for is a blind witness.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "You can put weights on the layers. The ordinary log-rank test counts all of them the same, and it's the best one if the ratio of the risks stays constant. Gehan's version, a kind of Wilcoxon test, weights by how many are still there. So it looks at the beginning. Fleming and Harrington have a whole family with two dials: early, late, in the middle.",
+   "pause": 0.55,
+   "chapter": "Manners"
+  },
+  {
+   "id": "s5l2",
+   "text": "But who chooses? You, before you've seen the curves! If you look first and then pick the matching weight, you've got a p-value that's worth nothing. If you don't know when the effect comes, there's the max-combo test: it takes several, and corrects for that.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And if you've got more: strata, for hospitals or stages. The urns are then filled separately for each stratum. Several groups: more degrees of freedom. But as soon as a number comes in, such as age, or if you want to know how large the effect is, the test's at its limit. Then you need a model. And that model, from nineteen seventy-two, is perhaps the cleverest in this whole course. First, though, the simple way: a smooth curve instead of a staircase.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Ten people left, four with the drug. One event. What's expected for the drug group?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The curves cross, and p is zero point nine. What do you say?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Someone's censored in week five, an event happens in week six. Is this person in the urn?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: zero point four.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: the test can't see it. Show the picture and describe the time course.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. It's already left.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "At every event, ask: who was still there, and who should it have hit? Then add it all up.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}
