@@ -1,6 +1,6 @@
 // Module 14: Choosing models and predicting
 lesson({
-  id: "14.1", yt: "Overfitting and the Bias-Variance Trade-Off Explained Visually", thumb: { scene: 0, at: "g", words: "Too perfect", c: "r", view: [90, 90, 1740] },
+  id: "14.1", yt: "Overfitting and the Bias-Variance Trade-Off Explained Visually", thumb: { scene: 0, at: "g", words: "Too perfect", c: "r", view: [90, 90, 1740], keep: true },
   about: "A curve that goes through every single point looks perfect, and predicts nonsense. We watch a model learn the noise by heart, see why the error on old data always falls while the error on new data turns around, and take the mistake apart into its three pieces: bias, variance and noise.",
   learn: ["The curve that does it all", "Two kinds of error", "Learning by heart", "Bias and variance", "Three pieces of error", "What protects you"],
   refs: ["isl", "Arlot and Celisse, A survey of cross-validation procedures for model selection, 2010: https://doi.org/10.1214/09-SS054", "scikit-learn, Underfitting vs. Overfitting: https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html"],
@@ -57,7 +57,7 @@ lesson({
   keep: ["The old data flatter every model. Only new data tell the truth.", "The old data {r:flatter} every model.\nOnly {g:new} data tell the truth"],
 });
 lesson({
-  id: "14.2", yt: "Training, Validation and Test Sets: Why You Need All Three", thumb: { scene: 0, at: "h", words: "3 piles", c: "b", view: [90, 90, 1740] },
+  id: "14.2", yt: "Training, Validation and Test Sets: Why You Need All Three", thumb: { scene: 0, at: "h", words: "3 piles", c: "b", view: [90, 90, 1740], keep: true },
   about: "One pile to learn, one to choose, one for the final exam. We see why two piles aren't enough, how the best of a hundred coins reaches 62 percent, how information leaks out of the test pile, and how to split people, classes and time without fooling yourself.",
   learn: ["Three piles", "Why two are not enough", "The seal", "How to split", "Which measure?", "What you promise"],
   refs: ["Kaufman, Rosset and Perlich, Leakage in data mining, 2012: https://doi.org/10.1145/2382577.2382579", "Hyndman and Athanasopoulos, Forecasting: Principles and Practice: https://otexts.com/fpp3/tscv.html", "isl"],
@@ -114,7 +114,7 @@ lesson({
   keep: ["Learn on one pile, choose on the second, and open the third only once.", "{b:Learn} on one pile, {o:choose} on the second,\nopen the {e:third} only once"],
 });
 lesson({
-  id: "14.3", yt: "Cross-Validation Explained: K-Fold, Leave-One-Out and Leaks", thumb: { scene: 0, at: "g", words: "Everyone's turn", c: "o", view: [90, 90, 1740] },
+  id: "14.3", yt: "Cross-Validation Explained: K-Fold, Leave-One-Out and Leaks", thumb: { scene: 0, at: "g", words: "Everyone's turn", c: "o", view: [90, 90, 1740], keep: true },
   about: "Few data, and still an honest error: in cross-validation every row takes its turn as the examiner. We go through the five folds, choose the degree of our curve with leave-one-out, and see the most famous trap of all: pure noise that looks 91 percent predictable.",
   learn: ["Everyone takes a turn", "Choosing the curve", "How many folds?", "One at a time", "The famous leak", "Done right"],
   refs: ["Ambroise and McLachlan, Selection bias in gene extraction on the basis of microarray gene-expression data, 2002: https://doi.org/10.1073/pnas.102102699", "scikit-learn, Cross-validation: https://scikit-learn.org/stable/modules/cross_validation.html", "Arlot and Celisse, A survey of cross-validation procedures for model selection, 2010: https://doi.org/10.1214/09-SS054"],
@@ -171,7 +171,7 @@ lesson({
   keep: ["Every row examines once. And everything that learns belongs inside the loop.", "Every row {o:examines} once.\nEverything that learns belongs {e:inside} the loop"],
 });
 lesson({
-  id: "14.4", yt: "AIC and BIC Explained: Paying for Every Parameter", thumb: { scene: 1, at: "e", words: "The bill", c: "g", view: [90, 90, 1740] },
+  id: "14.4", yt: "AIC and BIC Explained: Paying for Every Parameter", thumb: { scene: 1, at: "e", words: "The bill", c: "g", view: [90, 90, 1740], keep: true },
   about: "Without new data and without folds, you can still choose a model: you make it pay for every parameter. We build AIC and BIC piece by piece, choose the model for two hundred flats, see how often useless variables slip through, and learn when the two of them disagree and what to do then.",
   learn: ["The price of a parameter", "Building AIC", "The flats decide", "BIC is stricter", "Three traps", "Which one, when?"],
   refs: ["Akaike, A new look at the statistical model identification, 1974: https://doi.org/10.1109/tac.1974.1100705", "Schwarz, Estimating the Dimension of a Model, 1978: https://doi.org/10.1214/aos/1176344136", "Burnham and Anderson, Multimodel Inference: Understanding AIC and BIC in Model Selection, 2004: https://doi.org/10.1177/0049124104268644"],
@@ -228,7 +228,7 @@ lesson({
   keep: ["A parameter has to bring more than it costs. AIC charges two, BIC the logarithm of n.", "A parameter must bring more than it {r:costs}.\n{o:AIC}: 2 · {p:BIC}: $\\log n$"],
 });
 lesson({
-  id: "14.5", yt: "Why Stepwise Selection Misleads (and What to Do Instead)", thumb: { scene: 1, at: "g", words: "Found in noise", c: "r", view: [90, 90, 1740] },
+  id: "14.5", yt: "Why Stepwise Selection Misleads (and What to Do Instead)", thumb: { scene: 1, at: "g", words: "Found in noise", c: "r", view: [90, 90, 1740], keep: true },
   about: "The button that builds your model for you: variables in, variables out, until only significant ones are left. We press it on pure noise and get beautiful p-values, repeat it on slightly different data and get another model each time, and see what serious analysts do instead.",
   learn: ["The convenient button", "Pure noise", "Why the p-values lie", "A different model each time", "What is wrong inside", "What to do instead"],
   refs: ["Freedman, A Note on Screening Regression Equations, 1983: https://doi.org/10.1080/00031305.1983.10482729", "Smith, Step away from stepwise, 2018: https://doi.org/10.1186/s40537-018-0143-6", "Berk and others, Valid post-selection inference, 2013: https://doi.org/10.1214/12-AOS1077"],
@@ -285,7 +285,7 @@ lesson({
   keep: ["If the data have chosen the model, the same data can't prove it.", "If the data have {r:chosen} the model,\nthe same data can't {g:prove} it"],
 });
 lesson({
-  id: "14.6", yt: "Ridge Regression: Shrinking to Get Closer to the Truth", thumb: { scene: 2, at: "d", words: "Wrong on purpose", c: "e", view: [90, 90, 1740] },
+  id: "14.6", yt: "Ridge Regression: Shrinking to Get Closer to the Truth", thumb: { scene: 2, at: "d", words: "Wrong on purpose", c: "e", view: [90, 90, 1740], keep: true },
   about: "Two variables that say almost the same thing make the coefficients tremble. Ridge regression ties them to zero with a rubber band: a little wrong, on purpose, and much closer to the truth. We watch the cloud of estimates shrink, build the formula, and find the right strength.",
   learn: ["Trembling coefficients", "The rubber band", "A little wrong, much better", "The matrix view", "The right strength", "Using it well"],
   refs: ["Hoerl and Kennard, Ridge Regression: Biased Estimation for Nonorthogonal Problems, 1970: https://doi.org/10.1080/00401706.1970.10488634", "isl", "scikit-learn, Common pitfalls and recommended practices: https://scikit-learn.org/stable/common_pitfalls.html"],
@@ -342,7 +342,7 @@ lesson({
   keep: ["A little wrong on purpose, and closer to the truth almost every time.", "A little {r:wrong} on purpose,\n{e:closer} to the truth almost every time"],
 });
 lesson({
-  id: "14.7", yt: "Lasso and Elastic Net: Regression That Chooses Variables", thumb: { scene: 1, at: "f", words: "Exactly zero", c: "g", view: [90, 90, 1740] },
+  id: "14.7", yt: "Lasso and Elastic Net: Regression That Chooses Variables", thumb: { scene: 1, at: "f", words: "Exactly zero", c: "g", view: [90, 90, 1740], keep: true },
   about: "Change one small detail in ridge, the square into an absolute value, and the model starts to choose: useless coefficients become exactly zero. We see why, with a diamond and a circle, follow the variables as they enter one by one, meet the elastic net, and learn what a lasso result does not mean.",
   learn: ["One small change", "Diamond and circle", "The path", "Does it pay?", "Elastic net", "What it doesn't mean"],
   refs: ["Tibshirani, Regression Shrinkage and Selection Via the Lasso, 1996: https://doi.org/10.1111/j.2517-6161.1996.tb02080.x", "Zou and Hastie, Regularization and Variable Selection Via the Elastic Net, 2005: https://doi.org/10.1111/j.1467-9868.2005.00503.x", "isl"],
@@ -399,7 +399,7 @@ lesson({
   keep: ["The diamond has corners. That's why the lasso can choose.", "The {g:diamond} has corners.\nThat's why the lasso can {e:choose}"],
 });
 lesson({
-  id: "14.8", yt: "Splines Explained: Smooth Curves Built from Pieces", thumb: { scene: 1, at: "f", words: "Bend freely", c: "o", view: [90, 90, 1740] },
+  id: "14.8", yt: "Splines Explained: Smooth Curves Built from Pieces", thumb: { scene: 1, at: "f", words: "Bend freely", c: "o", view: [90, 90, 1740], keep: true },
   about: "Real relationships bend, and polynomials bend badly. Splines put simple pieces together so smoothly that nobody sees the joints. With the famous motorcycle crash data we place knots, count them with cross-validation, tame the ends, and let a penalty choose how wild the curve may be.",
   learn: ["Where polynomials fail", "Pieces and joints", "How smooth is a joint?", "How many knots?", "A penalty on bending", "Splines in practice"],
   refs: ["Silverman, Some Aspects of the Spline Smoothing Approach to Non-Parametric Regression Curve Fitting, 1985: https://doi.org/10.1111/j.2517-6161.1985.tb01327.x", "Eilers and Marx, Flexible smoothing with B-splines and penalties, 1996: https://doi.org/10.1214/ss/1038425655", "isl"],
@@ -456,7 +456,7 @@ lesson({
   keep: ["Simple pieces, joined so smoothly that nobody sees the knots.", "Simple {b:pieces}, joined so smoothly\nthat nobody sees the {g:knots}"],
 });
 lesson({
-  id: "14.9", yt: "Generalised Additive Models (GAMs) Explained with Real Data", thumb: { scene: 1, at: "e", words: "One curve each", c: "p", view: [90, 90, 1740] },
+  id: "14.9", yt: "Generalised Additive Models (GAMs) Explained with Real Data", thumb: { scene: 1, at: "e", words: "One curve each", c: "p", view: [90, 90, 1740], keep: true },
   about: "One smooth curve for every variable, and then simply add them up. With the ozone measurements of New York from 1973, we see what a straight line hides: below 24 degrees nothing happens, above it the ozone shoots up. We read the curves, count their freedom, and learn where the model can fool you.",
   learn: ["Ozone in New York", "One curve per variable", "How it is fitted", "Reading the curves", "Was it worth it?", "Where it can fool you"],
   refs: ["Hastie and Tibshirani, Generalized Additive Models, 1986: https://doi.org/10.1214/ss/1177013604", "Wood, Generalized Additive Models: An Introduction with R, 2017: https://doi.org/10.1201/9781315370279", "Clark, Generalized Additive Models: https://m-clark.github.io/generalized-additive-models/"],
@@ -513,7 +513,7 @@ lesson({
   keep: ["One smooth curve per variable, and then just add. You can draw the whole model.", "One smooth {g:curve} per variable, then just add.\nYou can {e:draw} the whole model"],
 });
 lesson({
-  id: "14.10", yt: "Robust and Quantile Regression: Outliers, Medians, Extremes", thumb: { scene: 3, at: "f", words: "Beyond the mean", c: "e", view: [90, 90, 1740] },
+  id: "14.10", yt: "Robust and Quantile Regression: Outliers, Medians, Extremes", thumb: { scene: 3, at: "f", words: "Beyond the mean", c: "e", view: [90, 90, 1740], keep: true },
   about: "One wrong zero in a table of sixty flats, and the slope jumps from 10 to 32. Robust regression doesn't let itself be impressed. And quantile regression asks a new question altogether: not what the average does, but the poorest and the richest tenth. With Engel's famous food data from 1857.",
   learn: ["One wrong zero", "Less voice for outliers", "The median line", "Every quantile its line", "Engel's law", "When to use what"],
   refs: ["Huber, Robust Estimation of a Location Parameter, 1964: https://doi.org/10.1214/aoms/1177703732", "Koenker and Hallock, Quantile Regression, 2001: https://doi.org/10.1257/jep.15.4.143", "statsmodels, Quantile Regression: https://www.statsmodels.org/stable/examples/notebooks/generated/quantile_regression.html"],
@@ -570,7 +570,7 @@ lesson({
   keep: ["The mean is only one question. Ask about the median and the edges, too.", "The {b:mean} is only one question.\nAsk about the {g:median} and the {r:edges}, too"],
 });
 lesson({
-  id: "14.11", yt: "Inference After Model Selection: What Is Still Valid?", thumb: { scene: 1, at: "e", words: "The winner lies", c: "r", view: [90, 90, 1740] },
+  id: "14.11", yt: "Inference After Model Selection: What Is Still Valid?", thumb: { scene: 1, at: "e", words: "The winner lies", c: "r", view: [90, 90, 1740], keep: true },
   about: "You have searched, compared, chosen. And now you want a p-value for the winner? Then you must pay for the search. We see how much the best of twenty exaggerates, why a small study can only shout, and three honest ways out: split the data, widen the intervals, or decide beforehand.",
   learn: ["The garden of choices", "The winner exaggerates", "Only the loud ones", "Way out one: split", "Two more ways out", "The whole module on one page"],
   refs: ["Taylor and Tibshirani, Statistical learning and selective inference, 2015: https://doi.org/10.1073/pnas.1507583112", "Berk and others, Valid post-selection inference, 2013: https://doi.org/10.1214/12-AOS1077", "Efron, Estimation and Accuracy After Model Selection, 2014: https://doi.org/10.1080/01621459.2013.823775"],

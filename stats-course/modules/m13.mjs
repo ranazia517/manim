@@ -1,6 +1,6 @@
 // Module 13: Multiple regression
 lesson({
-  id: "13.1", yt: "Multiple Regression: What 'Holding the Others Fixed' Means", thumb: { scene: 1, at: "f", words: "Two causes at once", c: "g", view: [90, 90, 1740] },
+  id: "13.1", yt: "Multiple Regression: What 'Holding the Others Fixed' Means", thumb: { scene: 1, at: "f", words: "Two causes at once", c: "g", view: [90, 90, 1740], keep: true },
   about: "Distance to the centre seems to have no influence on the rent. Then we add the size to the model, and suddenly each kilometre costs eighty euros. We turn the line into a plane, cut slices through it, and find out what a coefficient means when there are several of them.",
   learn: ["A strange result", "From line to plane", "Slices", "Why the number changed", "The trick with the leftovers", "What fixed does not mean"],
   refs: ["ims", "Introduction to Modern Statistics, Linear regression with multiple predictors: https://openintro-ims.netlify.app/model-mlr", "Westreich and Greenland, The Table 2 Fallacy, 2013: https://doi.org/10.1093/aje/kws412"],
@@ -57,7 +57,7 @@ lesson({
   keep: ["A coefficient compares cases that are equal in all the other variables of the model.", "A coefficient compares cases\nthat are {g:equal} in all other variables"],
 });
 lesson({
-  id: "13.2", yt: "Regression as Matrices: Normal Equations and Projection", thumb: { scene: 3, at: "f", words: "A shadow", c: "o", view: [90, 90, 1740] },
+  id: "13.2", yt: "Regression as Matrices: Normal Equations and Projection", thumb: { scene: 3, at: "f", words: "A shadow", c: "o", view: [90, 90, 1740], keep: true },
   about: "One short formula calculates every regression in the world, with two columns or two hundred. We build it by hand with five flats, solve it, and then look at it in space: the prediction is the shadow that the data throws onto a plane. From this picture, half of the theory follows by itself.",
   learn: ["The table as a matrix", "Two equations", "Solving", "The shadow", "The right angle", "What it is good for"],
   refs: ["isl", "MIT OpenCourseWare, 18.06SC Linear Algebra: https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/", "NIST, Least Squares: https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd431.htm"],
@@ -114,7 +114,7 @@ lesson({
   keep: ["The prediction is the shadow of the data on the plane of all possible predictions.", "The prediction is the {g:shadow} of the data\non the {b:plane} of possible predictions"],
 });
 lesson({
-  id: "13.3", yt: "Dummy Variables: Categories in a Regression", thumb: { scene: 2, at: "f", words: "Words to numbers", c: "e", view: [90, 90, 1740] },
+  id: "13.3", yt: "Dummy Variables: Categories in a Regression", thumb: { scene: 2, at: "f", words: "Words to numbers", c: "e", view: [90, 90, 1740], keep: true },
   about: "Centre, river, outskirts: a regression can't multiply by a word. We turn categories into columns of zeros and ones, see why one group must stay at home, read the coefficients as distances between parallel lines, and test the whole category at once.",
   learn: ["Words are not numbers", "Zeros and ones", "Parallel lines", "The reference group", "One too many", "Test them together"],
   refs: ["ims", "patsy, Coding categorical data: https://patsy.readthedocs.io/en/latest/categorical-coding.html", "statsmodels, Fitting models using R-style formulas: https://www.statsmodels.org/stable/example_formulas.html"],
@@ -171,7 +171,7 @@ lesson({
   keep: ["One switch less than groups. Each number is a distance from the reference group.", "One {b:switch} less than groups.\nEach number: a distance from the {g:reference}"],
 });
 lesson({
-  id: "13.4", yt: "Interactions in Regression: When It Depends", thumb: { scene: 4, at: "f", words: "It depends", c: "p", view: [90, 90, 1740] },
+  id: "13.4", yt: "Interactions in Regression: When It Depends", thumb: { scene: 4, at: "f", words: "It depends", c: "p", view: [90, 90, 1740], keep: true },
   about: "A square metre in the centre is worth more than one on the outskirts. As soon as the answer is \"it depends\", you need an interaction. We build one with a simple product, read its coefficients without falling into the zero trap, twist the plane, and see why interactions are so hungry for data.",
   learn: ["It depends", "One more column", "Reading the four numbers", "The zero trap", "A twisted board", "Hungry for data"],
   refs: ["ims", "Brambor, Clark and Golder, Understanding Interaction Models, 2006: https://doi.org/10.1093/pan/mpi014", "Gelman, You need 16 times the sample size to estimate an interaction than to estimate a main effect: https://statmodeling.stat.columbia.edu/2018/03/15/need-16-times-sample-size-estimate-interaction-estimate-main-effect/"],
@@ -228,7 +228,7 @@ lesson({
   keep: ["An interaction is a difference of slopes. Draw the lines instead of reading single numbers.", "Interaction: a {p:difference of slopes}.\nDraw the {e:lines}, don't read single numbers"],
 });
 lesson({
-  id: "13.5", yt: "Polynomial Regression: Curves With a Linear Model", thumb: { scene: 0, at: "h", words: "Linear? A curve!", c: "e", view: [90, 90, 1740] },
+  id: "13.5", yt: "Polynomial Regression: Curves With a Linear Model", thumb: { scene: 0, at: "h", words: "Linear? A curve!", c: "e", view: [90, 90, 1740], keep: true },
   about: "New houses are expensive, old ones too, and the ones from the seventies are cheap. One extra column with the squares, and the linear model follows the curve. We read the turning point, clean up the numbers by centring, and see why a polynomial of degree ten is a bad friend.",
   learn: ["The truth has a bend", "Linear in what?", "Reading a curve", "Centring", "Too much bending", "A calm recipe"],
   refs: ["isl", "ims", "NIST, Linear Least Squares Regression: https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm"],
@@ -285,7 +285,7 @@ lesson({
   keep: ["Linear means linear in the betas. The columns may be as curved as you like.", "Linear in the {g:betas}.\nThe columns may be as {e:curved} as you like"],
 });
 lesson({
-  id: "13.6", yt: "Log Transformations in Regression: Percent and Elasticity", thumb: { scene: 0, at: "g", words: "+ or × ?", c: "g", view: [90, 90, 1740] },
+  id: "13.6", yt: "Log Transformations in Regression: Percent and Elasticity", thumb: { scene: 0, at: "g", words: "+ or × ?", c: "g", view: [90, 90, 1740], keep: true },
   about: "Money, cities, prices: many things grow by percent, not by a fixed amount. A logarithm turns times into plus, and the straight line fits again. We learn to read the four kinds of log models, calculate elasticities, and avoid the mistakes on the way back.",
   learn: ["Plus or times?", "Log on the left", "Log on the right", "Both sides: elasticity", "The way back", "When, and when not"],
   refs: ["ims", "isl", "statsmodels, Fitting models using R-style formulas: https://www.statsmodels.org/stable/example_formulas.html"],
@@ -342,7 +342,7 @@ lesson({
   keep: ["A logarithm turns times into plus, and coefficients into percent.", "A log turns {r:times} into {e:plus},\nand coefficients into {g:percent}"],
 });
 lesson({
-  id: "13.7", yt: "Multicollinearity and VIF: When Predictors Overlap", thumb: { scene: 1, at: "d", words: "A wobbly table", c: "p", view: [90, 90, 1740] },
+  id: "13.7", yt: "Multicollinearity and VIF: When Predictors Overlap", thumb: { scene: 1, at: "d", words: "A wobbly table", c: "p", view: [90, 90, 1740], keep: true },
   about: "Square metres and number of rooms say almost the same. Then the computer can't decide who deserves the credit, the coefficients jump, and one even gets the wrong sign. We see the board wobbling on a row of posts, calculate the VIF, and learn when overlap doesn't matter at all.",
   learn: ["Who gets the credit?", "A board on a row of posts", "The VIF", "What does not break", "What helps", "What does not help"],
   refs: ["isl", "NIST, What are the typical underlying assumptions in process modeling?: https://www.itl.nist.gov/div898/handbook/pmd/section2/pmd21.htm", "statsmodels, variance_inflation_factor: https://www.statsmodels.org/stable/generated/statsmodels.stats.outliers_influence.variance_inflation_factor.html"],
@@ -399,7 +399,7 @@ lesson({
   keep: ["If two variables always come together, the data can't tell who did it.", "If two variables always come {p:together},\nthe data can't tell {r:who did it}"],
 });
 lesson({
-  id: "13.8", yt: "Leverage, Influence and Cook's Distance", thumb: { scene: 0, at: "f", words: "One dot, new line", c: "r", view: [90, 90, 1740] },
+  id: "13.8", yt: "Leverage, Influence and Cook's Distance", thumb: { scene: 0, at: "f", words: "One dot, new line", c: "r", view: [90, 90, 1740], keep: true },
   about: "One single loft, and the price per square metre falls from ten euros to under three. The nasty thing: its own residual looks quite harmless. We learn why far out dots have a long lever, calculate the leverage by hand, put lever and miss together in Cook's distance, and decide what to do with such a dot.",
   learn: ["The loft", "The lever", "Lever times miss", "Cook's distance", "Finding them", "What to do with them"],
   refs: ["ims", "Cook, Detection of Influential Observation in Linear Regression, 1977: https://doi.org/10.1080/00401706.1977.10489493", "NIST, How can I tell if a model fits my data?: https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd44.htm"],
@@ -456,7 +456,7 @@ lesson({
   keep: ["Influence is lever times miss. Calculate with the dot, and without it.", "Influence = {b:lever} × {o:miss}.\nCalculate {e:with} the dot and {r:without}"],
 });
 lesson({
-  id: "13.9", yt: "Heteroskedasticity: Robust Errors and Weighted Least Squares", thumb: { scene: 0, at: "e", words: "The funnel", c: "o", view: [90, 90, 1740] },
+  id: "13.9", yt: "Heteroskedasticity: Robust Errors and Weighted Least Squares", thumb: { scene: 0, at: "e", words: "The funnel", c: "o", view: [90, 90, 1740], keep: true },
   about: "When the spread grows with x, the line is still right, but the promised certainty is wrong. We see why, repair the standard errors with a sandwich, and then go one step further: weights that listen more to the quiet dots, and are worth as much as twice the data.",
   learn: ["The funnel", "What breaks", "The sandwich", "Weights", "Which one when", "Do I need a test?"],
   refs: ["White, A Heteroskedasticity-Consistent Covariance Matrix Estimator, 1980: https://doi.org/10.2307/1912934", "Long and Ervin, Using Heteroscedasticity Consistent Standard Errors in the Linear Regression Model, 2000: https://doi.org/10.1080/00031305.2000.10474549", "NIST, Weighted Least Squares Regression: https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd143.htm"],
@@ -513,7 +513,7 @@ lesson({
   keep: ["Unequal spread leaves the line alone, but not the certainty. Robust errors repair that.", "Unequal spread spoils the {r:certainty}, not the line.\n{g:Robust} errors repair that"],
 });
 lesson({
-  id: "13.10", yt: "Autocorrelation and Clustered Standard Errors Explained", thumb: { scene: 2, at: "f", words: "1,000 = 172 ?", c: "b", view: [90, 90, 1740] },
+  id: "13.10", yt: "Autocorrelation and Clustered Standard Errors Explained", thumb: { scene: 2, at: "f", words: "1,000 = 172 ?", c: "b", view: [90, 90, 1740], keep: true },
   about: "Today looks like yesterday, and children in one class resemble each other. Then a thousand rows are not a thousand pieces of information. We see how linked errors create false discoveries, measure them with Durbin-Watson and the design effect, and repair them with clustered errors, Newey-West and GLS.",
   learn: ["Yesterday is still here", "Two walks, one coincidence", "Classes and houses", "Clustered errors", "Time: Newey-West and GLS", "How to recognise it"],
   refs: ["Newey and West, A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix, 1987: https://doi.org/10.2307/1913610", "Cameron and Miller, A Practitioner's Guide to Cluster-Robust Inference, 2015: https://doi.org/10.3368/jhr.50.2.317", "Granger and Newbold, Spurious regressions in econometrics, 1974: https://doi.org/10.1016/0304-4076(74)90034-7"],
@@ -570,7 +570,7 @@ lesson({
   keep: ["Linked rows are fewer than they look. Count independent groups, not rows.", "Linked rows are {r:fewer} than they look.\nCount independent {g:groups}"],
 });
 lesson({
-  id: "13.11", yt: "Omitted Variable Bias: The Formula and How to Use It", thumb: { scene: 1, at: "f", words: "What is missing?", c: "r", view: [90, 90, 1740] },
+  id: "13.11", yt: "Omitted Variable Bias: The Formula and How to Use It", thumb: { scene: 1, at: "f", words: "What is missing?", c: "r", view: [90, 90, 1740], keep: true },
   about: "The variable that is not in your table can bend everything that is. One short formula says exactly how much, and in which direction. We use it to guess the sign of a mistake, to see why more data doesn't help, why an experiment does, and to ask how strong a hidden cause would have to be.",
   learn: ["The missing variable", "The formula", "Which direction?", "More data does not help", "Not everything belongs in", "How strong would it have to be?"],
   refs: ["Cinelli and Hazlett, Making Sense of Sensitivity: Extending Omitted Variable Bias, 2019: https://doi.org/10.1111/rssb.12348", "Introduction to Modern Statistics, Linear regression with multiple predictors: https://openintro-ims.netlify.app/model-mlr", "Westreich and Greenland, The Table 2 Fallacy, 2013: https://doi.org/10.1093/aje/kws412"],
@@ -627,7 +627,7 @@ lesson({
   keep: ["Bias is the effect of the missing variable, times its connection with x.", "Bias = {r:effect} of the missing variable\n× its {p:connection} with $x$"],
 });
 lesson({
-  id: "13.12", yt: "Partial F-Test: Comparing Nested Regression Models", thumb: { scene: 1, at: "h", words: "Worth it?", c: "e", view: [90, 90, 1740] },
+  id: "13.12", yt: "Partial F-Test: Comparing Nested Regression Models", thumb: { scene: 1, at: "h", words: "Worth it?", c: "e", view: [90, 90, 1740], keep: true },
   about: "Three new variables, and R squared goes up. Of course it does: it always goes up. Were they worth it? The partial F-test compares a small model with a large one and gives a fair answer. We calculate one by hand, see why three weak p-values can hide a strong group, and when the test is not allowed.",
   learn: ["It always goes up", "The idea of F", "Calculated by hand", "Strong together", "Only nested models", "What it is good for"],
   refs: ["ims", "isl", "statsmodels, compare_f_test: https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.RegressionResults.compare_f_test.html"],
@@ -684,7 +684,7 @@ lesson({
   keep: ["R squared always goes up. The F-test asks: more than with nonsense?", "$R^2$ always goes up. The $F$-test asks:\nmore than with {r:nonsense}?"],
 });
 lesson({
-  id: "13.13", yt: "A Full Regression Analysis: From Question to Report", thumb: { scene: 0, at: "h", words: "€146 or 5%?", c: "g", view: [90, 90, 1740] },
+  id: "13.13", yt: "A Full Regression Analysis: From Question to Report", thumb: { scene: 0, at: "h", words: "€146 or 5%?", c: "g", view: [90, 90, 1740], keep: true },
   about: "What is a balcony worth? Flats with one cost 146 euros more, but that is not the answer. We go the whole way with two hundred flats: a sharp question, a plan, a look at the data, the model, the checks, and finally three honest sentences that a landlord and a statistician can both read.",
   learn: ["The question", "The plan", "A first look", "The model", "The checks", "The report"],
   refs: ["ims", "Introduction to Modern Statistics, Inference for linear regression with multiple predictors: https://openintro-ims.netlify.app/inf-model-mlr", "STROBE, reporting guidelines for observational studies: https://www.equator-network.org/reporting-guidelines/strobe/"],

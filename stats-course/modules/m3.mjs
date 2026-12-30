@@ -145,7 +145,7 @@ lesson({
 });
 
 lesson({
-  id: "3.3", yt: "Spearman and Kendall: Correlation with Ranks", thumb: { scene: 1, at: "d", words: "Forget the numbers", c: "e", view: [200, 110, 1600] },
+  id: "3.3", yt: "Spearman and Kendall: Correlation with Ranks", thumb: { scene: 1, at: "d", words: "Ranks, not numbers", c: "e", view: [200, 110, 1600] },
   about: "Pearson's r wants a straight line, and one wild value can ruin it. Rank correlation is calmer. Spearman replaces every value by its place in the queue. Kendall takes two dots at a time, and asks one question: same direction, or not? We calculate both by hand, compare them with Pearson, and learn when to use which.",
   learn: ["What a monotone pattern is", "Ranks, and how to treat ties", "Spearman's rho: Pearson's r on ranks", "Kendall's tau: concordant and discordant pairs", "Why ranks resist odd points", "When to use which one"],
   refs: ["Charles Spearman, The Proof and Measurement of Association between Two Things, American Journal of Psychology 15, 1904: https://doi.org/10.2307/1412159", "Maurice Kendall, A New Measure of Rank Correlation, Biometrika 30, 1938: https://doi.org/10.1093/biomet/30.1-2.81", "SciPy documentation, spearmanr and kendalltau: https://docs.scipy.org/doc/scipy/reference/stats.html"],
@@ -340,7 +340,7 @@ lesson({
 });
 
 lesson({
-  id: "3.6", yt: "Two-Way Tables: Joint, Marginal and Conditional Percentages", thumb: { scene: 1, at: "e", words: "10% or 75%?", c: "e", view: [150, 110, 1620] },
+  id: "3.6", yt: "Two-Way Tables: Joint, Marginal and Conditional Percentages", thumb: { scene: 1, at: "end", words: "75% or 69%?", c: "e", view: [100, 60, 1760], keep: true },
   about: "Two questions with a few possible answers each: did you study, and did you pass? A two-way table counts the pairs. But the same cell can give three different percentages, and newspapers mix them up every week. We sort two hundred people into four rooms, read the table by the whole, by row and by column, and learn when two things are independent.",
   learn: ["How to build a two-way table", "Joint, marginal and conditional percentages", "Why the direction of the condition matters", "Mosaic plots", "Independence as equal rows", "Risk difference and risk ratio"],
   refs: ["os", "ims", "nist"],
@@ -464,7 +464,7 @@ lesson({
 });
 
 lesson({
-  id: "3.8", yt: "How to Choose the Right Chart: What the Eye Reads Best", thumb: { scene: 0, at: "d", words: "Pie or bars?", c: "o", view: [150, 110, 1620] },
+  id: "3.8", yt: "How to Choose the Right Chart: What the Eye Reads Best", thumb: { scene: 0, at: "d", words: "Pie or bars?", c: "o", view: [30, 90, 1860] },
   about: "Five slices of a pie, and nobody can say which is the largest. The same five numbers as bars, and everybody sees it in a second. The eye reads some marks far better than others, and that has been measured. We learn the order, and then choose a chart by the question: compare, distribution, relation, change over time, or parts of a whole.",
   learn: ["The ranking of Cleveland and McGill", "Start with the question, not with the chart", "Bars and dots for comparing", "Histograms, box plots and strips for distributions", "Lines for time", "Colour, labels, and what to leave out"],
   refs: ["William Cleveland and Robert McGill, Graphical Perception, Journal of the American Statistical Association 79, 1984: https://doi.org/10.1080/01621459.1984.10478080", "Jeffrey Heer and Michael Bostock, Crowdsourcing Graphical Perception, CHI 2010: https://homes.cs.washington.edu/~jheer/files/2010-MTurk-CHI.pdf", "Claus Wilke, Fundamentals of Data Visualization (free): https://clauswilke.com/dataviz/"],

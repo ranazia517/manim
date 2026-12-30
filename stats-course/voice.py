@@ -10,6 +10,7 @@ HERE = Path(__file__).resolve().parent
 os.environ["COURSE"] = str(HERE)
 sys.path.insert(0, str(HERE.parent / "course"))
 import build_voice  # noqa: E402
+import captions  # noqa: E402
 
 CACHE = Path.home() / ".cache/stats-voice"
 CACHE.mkdir(parents=True, exist_ok=True)
@@ -35,3 +36,4 @@ build_voice.shutil.copy = lambda a, b, **k: None if Path(a).parent.name == "shar
 for name in sys.argv[1:]:
     print(name, end=" ", flush=True)
     build_voice.main(HERE / "lessons" / name)
+    captions.main(HERE / "lessons" / name)

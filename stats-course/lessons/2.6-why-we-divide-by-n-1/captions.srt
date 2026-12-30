@@ -1,107 +1,322 @@
 1
-00:00:02,300 --> 00:00:16,657
-Take our eight waits from the last lesson, and ask Python for the standard deviation. Using NumPy, you get exactly two. Now ask pandas, which is also Python. Two point one four. R agrees with pandas.
+00:00:02,300 --> 00:00:04,520
+Take our eight waits from the last lesson,
 
 2
-00:00:17,207 --> 00:00:28,877
-Is one of them broken? No. NumPy divides by n, by eight. Pandas and R divide by n minus one, by seven. And spreadsheets have two functions, one for each.
+00:00:04,600 --> 00:00:10,440
+and ask Python for the standard deviation.
+Using NumPy, you get exactly two.
 
 3
-00:00:29,427 --> 00:00:37,747
-So who took away the one? And why? This little question confuses students all over the world. We will not prove it. We will watch it.
+00:00:10,520 --> 00:00:16,657
+Now ask pandas, which is also Python.
+Two point one four. R agrees with pandas.
 
 4
-00:00:38,947 --> 00:00:52,344
-In real life, nobody knows the true variance. So we build a world of our own. A huge population, with a variance of exactly four. Now we play the poor researcher, who only sees five people.
+00:00:17,207 --> 00:00:22,120
+Is one of them broken? No.
+NumPy divides by n, by eight.
 
 5
-00:00:52,894 --> 00:01:07,145
-Take five, calculate their mean, and their variance, dividing by five. We get two point something, or five, or one. It jumps. That is normal. Samples jump. The question is: where does it land on average?
+00:00:22,200 --> 00:00:25,290
+Pandas and R divide by
+n minus one, by seven.
 
 6
-00:01:07,695 --> 00:01:25,807
-So we do it again and again, and keep the average of all results. After ten samples it is still nervous. After hundreds, it calms down. But look where it goes. Not to four. It settles near three point two. We are too low, and more samples do not help. This is a bias.
+00:00:25,370 --> 00:00:28,877
+And spreadsheets have two
+functions, one for each.
 
 7
-00:01:26,807 --> 00:01:37,857
-Why too low? Because the researcher does not know the true mean. They use the mean of the sample. And the sample mean has a special talent. It sits right in the middle of its own data.
+00:00:29,427 --> 00:00:32,000
+So who took away the one? And why?
 
 8
-00:01:38,407 --> 00:01:52,359
-Try it. Here are five values, and we slide a centre along the line. For every place, we add up the squares. The sum is smallest exactly at the sample mean. Everywhere else, it is larger. Also at the true mean.
+00:00:32,080 --> 00:00:35,390
+This little question confuses
+students all over the world.
 
 9
-00:01:52,909 --> 00:02:06,157
-So the sample always looks a little calmer than it is. It measures the distances from its own centre, and not from the true one. It is like letting pupils mark their own exam. The result is a bit too friendly.
+00:00:35,470 --> 00:00:37,747
+We will not prove it. We will watch it.
 
 10
-00:02:07,157 --> 00:02:22,283
-And why exactly one? Look at the distances of five values from their own mean. They must add up to zero. So choose the first four as you like. Minus three, one, two, minus one. The last one has no choice. It must be plus one.
+00:00:38,947 --> 00:00:44,450
+In real life, nobody knows the true
+variance. So we build a world of our own.
 
 11
-00:02:22,833 --> 00:02:32,582
-Five numbers, but only four of them are free. We say: there are four degrees of freedom. One was used up, when we calculated the mean from the same data.
+00:00:44,530 --> 00:00:48,460
+A huge population, with a
+variance of exactly four.
 
 12
-00:02:33,132 --> 00:02:42,220
-So the sum of squares carries the information of four free values, and not of five. And it is fair to share it among four. That is n minus one.
+00:00:48,540 --> 00:00:52,344
+Now we play the poor researcher,
+who only sees five people.
 
 13
-00:02:43,220 --> 00:02:56,575
-Does it really work? Back to our world, with the true variance of four. The same samples of five. The orange line divides by five. The green line divides by four. And the green line finds the truth.
+00:00:52,894 --> 00:00:57,420
+Take five, calculate their mean,
+and their variance, dividing by five.
 
 14
-00:02:57,125 --> 00:03:10,245
-How much does it matter? With two values, dividing by n finds only half of the variance. With five, eighty percent. With thirty, ninety-seven. With a thousand, nobody will ever see the difference.
+00:00:57,500 --> 00:01:01,480
+We get two point something,
+or five, or one. It jumps.
 
 15
-00:03:10,795 --> 00:03:18,133
-This repair is called Bessel's correction. So the little one matters in small samples, and it fades away in large ones.
+00:01:01,560 --> 00:01:07,145
+That is normal. Samples jump. The question
+is: where does it land on average?
 
 16
-00:03:19,133 --> 00:03:36,947
-So here is the rule. Do you have everybody, the whole population? Then the mean is the true mean, and you divide by n. Do you have a sample, and you want to speak about the population? Divide by n minus one. That is the usual case, and so most programs do it by default.
+00:01:07,695 --> 00:01:11,660
+So we do it again and again,
+and keep the average of all results.
 
 17
-00:03:37,497 --> 00:03:50,979
-Two honest footnotes. First, the repair makes the variance right on average. The standard deviation, its root, still comes out a tiny bit too small. In practice, hardly anybody corrects that.
+00:01:11,740 --> 00:01:16,740
+After ten samples it is still nervous.
+After hundreds, it calms down.
 
 18
-00:03:51,529 --> 00:04:01,065
-Second, right on average does not mean right this time. With five people, your estimate jumps, whatever you divide by. Only more data cures that.
+00:01:16,820 --> 00:01:21,600
+But look where it goes. Not to four.
+It settles near three point two.
 
 19
+00:01:21,680 --> 00:01:25,807
+We are too low, and more samples
+do not help. This is a bias.
+
+20
+00:01:26,807 --> 00:01:30,650
+Why too low? Because the researcher
+does not know the true mean.
+
+21
+00:01:30,730 --> 00:01:35,430
+They use the mean of the sample.
+And the sample mean has a special talent.
+
+22
+00:01:35,510 --> 00:01:37,857
+It sits right in the
+middle of its own data.
+
+23
+00:01:38,407 --> 00:01:42,970
+Try it. Here are five values,
+and we slide a centre along the line.
+
+24
+00:01:43,050 --> 00:01:45,620
+For every place, we add up the squares.
+
+25
+00:01:45,700 --> 00:01:48,910
+The sum is smallest
+exactly at the sample mean.
+
+26
+00:01:48,990 --> 00:01:52,359
+Everywhere else, it is larger.
+Also at the true mean.
+
+27
+00:01:52,909 --> 00:01:56,360
+So the sample always looks
+a little calmer than it is.
+
+28
+00:01:56,440 --> 00:02:00,930
+It measures the distances from its
+own centre, and not from the true one.
+
+29
+00:02:01,010 --> 00:02:06,157
+It is like letting pupils mark their own
+exam. The result is a bit too friendly.
+
+30
+00:02:07,157 --> 00:02:12,170
+And why exactly one? Look at the distances
+of five values from their own mean.
+
+31
+00:02:12,250 --> 00:02:16,540
+They must add up to zero.
+So choose the first four as you like.
+
+32
+00:02:16,620 --> 00:02:22,283
+Minus three, one, two, minus one. The last
+one has no choice. It must be plus one.
+
+33
+00:02:22,833 --> 00:02:25,760
+Five numbers, but only
+four of them are free.
+
+34
+00:02:25,840 --> 00:02:28,910
+We say: there are four degrees of freedom.
+
+35
+00:02:28,990 --> 00:02:32,582
+One was used up, when we calculated
+the mean from the same data.
+
+36
+00:02:33,132 --> 00:02:37,070
+So the sum of squares carries the
+information of four free values,
+
+37
+00:02:37,150 --> 00:02:42,220
+and not of five. And it is fair to share
+it among four. That is n minus one.
+
+38
+00:02:43,220 --> 00:02:47,500
+Does it really work? Back to our world,
+with the true variance of four.
+
+39
+00:02:47,580 --> 00:02:52,140
+The same samples of five.
+The orange line divides by five.
+
+40
+00:02:52,220 --> 00:02:56,575
+The green line divides by four.
+And the green line finds the truth.
+
+41
+00:02:57,125 --> 00:02:58,640
+How much does it matter?
+
+42
+00:02:58,720 --> 00:03:03,010
+With two values, dividing by n
+finds only half of the variance.
+
+43
+00:03:03,090 --> 00:03:07,190
+With five, eighty percent.
+With thirty, ninety-seven.
+
+44
+00:03:07,270 --> 00:03:10,245
+With a thousand, nobody will
+ever see the difference.
+
+45
+00:03:10,795 --> 00:03:13,410
+This repair is called Bessel's correction.
+
+46
+00:03:13,490 --> 00:03:18,133
+So the little one matters in small
+samples, and it fades away in large ones.
+
+47
+00:03:19,133 --> 00:03:23,670
+So here is the rule. Do you have
+everybody, the whole population?
+
+48
+00:03:23,750 --> 00:03:28,540
+Then the mean is the true mean,
+and you divide by n. Do you have a sample,
+
+49
+00:03:28,620 --> 00:03:33,110
+and you want to speak about the
+population? Divide by n minus one.
+
+50
+00:03:33,190 --> 00:03:36,947
+That is the usual case, and so
+most programs do it by default.
+
+51
+00:03:37,497 --> 00:03:42,840
+Two honest footnotes. First, the repair
+makes the variance right on average.
+
+52
+00:03:42,920 --> 00:03:48,090
+The standard deviation, its root,
+still comes out a tiny bit too small.
+
+53
+00:03:48,170 --> 00:03:50,979
+In practice, hardly anybody corrects that.
+
+54
+00:03:51,529 --> 00:03:55,050
+Second, right on average does
+not mean right this time.
+
+55
+00:03:55,130 --> 00:03:59,260
+With five people, your estimate
+jumps, whatever you divide by.
+
+56
+00:03:59,340 --> 00:04:01,065
+Only more data cures that.
+
+57
 00:04:02,065 --> 00:04:04,241
 Your turn. Here are three problems.
 
-20
-00:04:04,791 --> 00:04:13,410
-One. You have the ages of all thirty people in your team, and only the team interests you. Do you divide by n, or by n minus one?
+58
+00:04:04,791 --> 00:04:08,070
+One. You have the ages of all
+thirty people in your team,
 
-21
-00:04:14,210 --> 00:04:20,909
-Two. The distances of four values from their mean are two, minus five, one, and a fourth. Which one?
+59
+00:04:08,150 --> 00:04:13,410
+and only the team interests you.
+Do you divide by n, or by n minus one?
 
-22
+60
+00:04:14,210 --> 00:04:17,620
+Two. The distances of four
+values from their mean are two,
+
+61
+00:04:17,700 --> 00:04:20,909
+minus five, one, and a fourth. Which one?
+
+62
 00:04:21,709 --> 00:04:26,701
-Three. NumPy says the variance of ten values is nine. What does pandas say?
+Three. NumPy says the variance of ten
+values is nine. What does pandas say?
 
-23
+63
 00:04:27,401 --> 00:04:29,193
 Stop the video, and try them.
 
-24
+64
 00:04:35,193 --> 00:04:39,353
-One: by n. You have everybody, so nothing has to be estimated.
+One: by n. You have everybody,
+so nothing has to be estimated.
 
-25
+65
 00:04:40,053 --> 00:04:43,210
-Two: plus two. All four must add up to zero.
+Two: plus two.
+All four must add up to zero.
 
-26
+66
 00:04:43,910 --> 00:04:49,030
-Three: ten. The sum of squares is ninety, and ninety divided by nine is ten.
+Three: ten. The sum of squares is ninety,
+and ninety divided by nine is ten.
 
-27
+67
 00:04:50,130 --> 00:04:55,357
-A sample sits too close to its own mean. Dividing by n minus one makes up for it.
+A sample sits too close to its own mean.
+Dividing by n minus one makes up for it.

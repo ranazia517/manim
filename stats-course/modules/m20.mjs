@@ -1,6 +1,6 @@
 // Module 20: Time series
 lesson({
-  id: "20.1", yt: "Time Series: Trend, Season and Noise", thumb: { scene: 2, at: "d", words: "Take it apart", c: "g", view: [90, 90, 1740] },
+  id: "20.1", yt: "Time Series: Trend, Season and Noise", thumb: { scene: 2, at: "d", words: "Take it apart", c: "g", view: [90, 90, 1740], keep: true },
   about: "Airline passengers, month by month, for twelve years: one of the most famous curves in statistics. It rises, it swings, and it trembles. We take it apart into trend, season and noise, by hand, and find out why you should look at the logarithm first.",
   learn: ["The order matters", "Look at the curve", "Smooth out the trend", "The season", "Add or multiply?", "What's left"],
   refs: ["Hyndman and Athanasopoulos, Forecasting: Principles and Practice: https://otexts.com/fpp3/", "ims", "nist"],
@@ -45,7 +45,7 @@ lesson({
   keep: ["Draw first. Then take it apart: trend, season, and what's left.", "Draw first. Then: {g:trend}, {o:season},\nand {r:what's left}"],
 });
 lesson({
-  id: "20.2", yt: "Autocorrelation: How Data Remember", thumb: { scene: 1, at: "d", words: "Yesterday knows", c: "e", view: [90, 90, 1740] },
+  id: "20.2", yt: "Autocorrelation: How Data Remember", thumb: { scene: 1, at: "d", words: "Yesterday knows", c: "e", view: [90, 90, 1740], keep: true },
   about: "How strongly does today depend on yesterday? We slide a series past itself and measure the correlation at every step. That gives the most important picture in time series: the ACF. We read it for the Nile, for the weather in Nottingham and for a lake, and find out why a hundred years of data can be worth only thirty-three.",
   learn: ["Shift and compare", "The ACF picture", "A gallery", "The price of memory", "Direct or passed on?", "Test for memory"],
   refs: ["Hyndman and Athanasopoulos, Forecasting: Principles and Practice: https://otexts.com/fpp3/", "nist", "Cobb, The Problem of the Nile, 1978: https://doi.org/10.1093/biomet/65.2.243"],
@@ -90,7 +90,7 @@ lesson({
   keep: ["Shift the series and compare it with itself. The bars show how long the past lives on.", "Compare the series {g:with itself}.\nThe bars show how long {b:the past} lives on"],
 });
 lesson({
-  id: "20.3", yt: "Stationarity and Spurious Regression", thumb: { scene: 1, at: "c", words: "77% false alarms", c: "r", view: [90, 90, 1740] },
+  id: "20.3", yt: "Stationarity and Spurious Regression", thumb: { scene: 1, at: "c", words: "77% false alarms", c: "r", view: [90, 90, 1740], keep: true },
   about: "Two drunks stagger through the night, and don't know each other. Compare their paths, and in three out of four cases you'll find a highly significant connection. This lesson shows why series that wander cheat us, what a unit root is, and how a simple subtraction solves the problem.",
   learn: ["Two drunkards", "77 percent false alarms", "What stationary means", "The random walk", "Take differences", "Test, but wisely"],
   refs: ["Granger and Newbold, Spurious Regressions, 1974: https://doi.org/10.1016/0304-4076(74)90034-7", "Dickey and Fuller, 1979: https://doi.org/10.1080/01621459.1979.10482531", "Hyndman and Athanasopoulos: https://otexts.com/fpp3/"],
@@ -135,7 +135,7 @@ lesson({
   keep: ["Two things that wander always seem related. So compare the steps, not the paths.", "Two wanderers always seem related.\nCompare {g:the steps}, not {r:the paths}"],
 });
 lesson({
-  id: "20.4", yt: "Exponential Smoothing: Holt and Winters", thumb: { scene: 1, at: "c", words: "Forget slowly", c: "o", view: [90, 90, 1740] },
+  id: "20.4", yt: "Exponential Smoothing: Holt and Winters", thumb: { scene: 1, at: "c", words: "Forget slowly", c: "o", view: [90, 90, 1740], keep: true },
   about: "How much should you listen to yesterday, and how much to last year? Exponential smoothing has a wonderfully simple answer, and it still runs in shops and warehouses all over the world. We build it up in three steps: level, trend, season.",
   learn: ["Two extremes", "Forget slowly", "Choose alpha", "Holt adds a trend", "Winters adds a season", "The family"],
   refs: ["Winters, 1960: https://doi.org/10.1287/mnsc.6.3.324", "Hyndman and Athanasopoulos: https://otexts.com/fpp3/", "nist"],
@@ -180,7 +180,7 @@ lesson({
   keep: ["Keep your old view, and correct it by a part of the mistake.", "Keep your old view,\nand correct it by {o:a part of the mistake}"],
 });
 lesson({
-  id: "20.5", yt: "AR, MA and ARMA: Shocks That Echo", thumb: { scene: 1, at: "c", words: "Peas at a pendulum", c: "b", view: [90, 90, 1740] },
+  id: "20.5", yt: "AR, MA and ARMA: Shocks That Echo", thumb: { scene: 1, at: "c", words: "Peas at a pendulum", c: "b", view: [90, 90, 1740], keep: true },
   about: "A pendulum swings, and boys shoot peas at it. With this picture, Udny Yule explained the sunspots in 1927, and invented modern time series analysis on the way. We build the two basic models, AR and MA, listen to their echoes, and learn how to recognize them by their bars.",
   learn: ["Yule's pendulum", "AR: the past itself", "Two lags can swing", "MA: old shocks", "Recognize them", "Fit and check"],
   refs: ["Yule, 1927: https://doi.org/10.1098/rsta.1927.0007", "Hyndman and Athanasopoulos: https://otexts.com/fpp3/", "nist"],
@@ -225,7 +225,7 @@ lesson({
   keep: ["A mechanism, plus shocks. AR lets them fade, MA lets them stop.", "A mechanism plus shocks.\n{o:AR} lets them fade, {e:MA} lets them stop"],
 });
 lesson({
-  id: "20.6", yt: "ARIMA and Seasonal ARIMA, Step by Step", thumb: { scene: 4, at: "c", words: "Two years ahead", c: "o", view: [90, 90, 1740] },
+  id: "20.6", yt: "ARIMA and Seasonal ARIMA, Step by Step", thumb: { scene: 4, at: "c", words: "Two years ahead", c: "o", view: [90, 90, 1740], keep: true },
   about: "The most famous model in forecasting has a name like a password: ARIMA (0,1,1)(0,1,1) 12. We decode it, build it by hand for the airline passengers, check what's left over, and let it look two years into the future, with honest intervals.",
   learn: ["Read the name", "Make it calm", "Read the bars", "The airline model", "Look ahead", "Automatic, but awake"],
   refs: ["Hyndman and Athanasopoulos, ARIMA models: https://otexts.com/fpp3/", "nist", "ims"],
@@ -270,7 +270,7 @@ lesson({
   keep: ["Make it calm, read the bars, fit it small, check what's left. Then look ahead, with a band.", "Calm it, read it, fit it small, check it.\nThen look ahead, {g:with a band}"],
 });
 lesson({
-  id: "20.7", yt: "Forecasting Honestly: Beat the Simple Ones First", thumb: { scene: 2, at: "d", words: "49 races", c: "g", view: [90, 90, 1740] },
+  id: "20.7", yt: "Forecasting Honestly: Beat the Simple Ones First", thumb: { scene: 2, at: "d", words: "49 races", c: "g", view: [90, 90, 1740], keep: true },
   about: "Everyone can fit the past. Who can really predict? We send four methods into 49 races, from a trivial rule to ARIMA. We learn why you must never shuffle time series, which error measure is fair, what a band is worth, and what a competition with 100,000 series found out.",
   learn: ["The simplest opponents", "Never shuffle", "49 races", "Measure the error", "Is the band honest?", "What competitions teach"],
   refs: ["Makridakis and colleagues, The M4 Competition: https://doi.org/10.1016/j.ijforecast.2019.04.014", "Hyndman and Koehler, Forecast accuracy, 2006: https://doi.org/10.1016/j.ijforecast.2006.03.001", "Hyndman and Athanasopoulos: https://otexts.com/fpp3/"],
@@ -315,7 +315,7 @@ lesson({
   keep: ["First beat the simple rule. In many races, and only with what you knew on that day.", "First beat {g:the simple rule},\nwith only what you knew {o:that day}"],
 });
 lesson({
-  id: "20.8", yt: "Chickens, Eggs and a Drunk with a Dog", thumb: { scene: 1, at: "e", words: "Which came first?", c: "g", view: [90, 90, 1740] },
+  id: "20.8", yt: "Chickens, Eggs and a Drunk with a Dog", thumb: { scene: 1, at: "e", words: "Which came first?", c: "g", view: [90, 90, 1740], keep: true },
   about: "Which came first, the chicken or the egg? Two economists asked the data, and got an answer. This lesson is about several series at once: how one helps to predict the other, what Granger causality really means, and why a drunk and a dog on a lead can wander off together and never lose each other.",
   learn: ["The oldest question", "Everyone predicts everyone", "Granger's test", "What it isn't", "The drunk and the dog", "Pulled back together"],
   refs: ["Thurman and Fisher, Chickens, Eggs, and Causality, 1988: https://doi.org/10.2307/1242062", "Granger, 1969: https://doi.org/10.2307/1912791", "Murray, A Drunk and Her Dog, 1994: https://doi.org/10.1080/00031305.1994.10476017", "Engle and Granger, 1987: https://doi.org/10.2307/1913236"],
@@ -360,7 +360,7 @@ lesson({
   keep: ["Ask whose past helps whom. And before you take differences, look for the lead.", "Ask {g:whose past} helps whom.\nAnd look for {o:the lead}"],
 });
 lesson({
-  id: "20.9", yt: "ARCH and GARCH: Storms on the Stock Exchange", thumb: { scene: 1, at: "d", words: "Calm, then storm", c: "r", view: [90, 90, 1740] },
+  id: "20.9", yt: "ARCH and GARCH: Storms on the Stock Exchange", thumb: { scene: 1, at: "d", words: "Calm, then storm", c: "r", view: [90, 90, 1740], keep: true },
   about: "Whether shares go up or down tomorrow, nobody can say. But whether it'll be a calm or a stormy day, you can forecast that surprisingly well. We look at seven years of the German share index, find the memory where nobody had looked, and build the model that won Robert Engle a Nobel Prize.",
   learn: ["Calm days, wild days", "Hidden memory", "ARCH", "GARCH", "Bands that breathe", "Where it's used"],
   refs: ["Engle, ARCH, 1982: https://doi.org/10.2307/1912773", "Bollerslev, GARCH, 1986: https://doi.org/10.1016/0304-4076(86)90063-1", "nist"],
@@ -405,7 +405,7 @@ lesson({
   keep: ["The direction has no memory. The size does.", "{q:The direction} has no memory.\n{o:The size} does"],
 });
 lesson({
-  id: "20.10", yt: "The Kalman Filter: Finding the Hidden Truth", thumb: { scene: 1, at: "d", words: "To the moon", c: "b", view: [90, 90, 1740] },
+  id: "20.10", yt: "The Kalman Filter: Finding the Hidden Truth", thumb: { scene: 1, at: "d", words: "To the moon", c: "b", view: [90, 90, 1740], keep: true },
   about: "It steered Apollo to the moon, and it's in every phone: the Kalman filter. Two uncertain pieces of information become a better one, step by step. We build it with a car in fog, then apply it to the Nile, fill in missing years, and see that almost every model of this module was one of these in disguise.",
   learn: ["A car in the fog", "Mix two guesses", "The gain", "The Nile again", "Gaps and hindsight", "One for all"],
   refs: ["Kalman, 1960: https://doi.org/10.1115/1.3662552", "Hyndman and Athanasopoulos: https://otexts.com/fpp3/", "Cobb, The Problem of the Nile: https://doi.org/10.1093/biomet/65.2.243"],
@@ -450,7 +450,7 @@ lesson({
   keep: ["Predict, compare, mix. And the more certain one pulls harder.", "{b:Predict}, {r:compare}, {g:mix}.\nThe more certain one pulls harder"],
 });
 lesson({
-  id: "20.11", yt: "Cycles and Frequencies: The Periodogram", thumb: { scene: 2, at: "d", words: "11 years", c: "g", view: [90, 90, 1740] },
+  id: "20.11", yt: "Cycles and Frequencies: The Periodogram", thumb: { scene: 2, at: "d", words: "11 years", c: "g", view: [90, 90, 1740], keep: true },
   about: "Every curve is a chord. With the right glasses, you can see which notes are in it. We take the sunspots since 1700, let waves of every speed compete, and find the eleven-year rhythm of the sun. Along the way: why wheels in films turn backwards, and why a tall peak can still be chance.",
   learn: ["A curve is a chord", "Try every wave", "The rhythm of the sun", "Three spectra", "Backwards wheels", "Peaks from chance"],
   refs: ["Yule on sunspots, 1927: https://doi.org/10.1098/rsta.1927.0007", "nist", "ims"],
@@ -495,7 +495,7 @@ lesson({
   keep: ["Every curve's a chord. The spectrum shows you the notes. But don't believe a melody that you've heard only twice.", "Every curve is {g:a chord}.\nThe spectrum shows {b:the notes}"],
 });
 lesson({
-  id: "20.12", yt: "Did the Change Matter? Interrupted Time Series", thumb: { scene: 1, at: "c", words: "Seat belts, 1983", c: "e", view: [90, 90, 1740] },
+  id: "20.12", yt: "Did the Change Matter? Interrupted Time Series", thumb: { scene: 1, at: "c", words: "Seat belts, 1983", c: "e", view: [90, 90, 1740], keep: true },
   about: "On January 31, 1983, wearing a seat belt became compulsory in the front seats of British cars. Did it save people? One country, one law, one date. We build the answer with everything from this module, and find a surprise on the back seat that nearly turns the story round.",
   learn: ["One law, one day", "Before and after is not enough", "Step and slope", "Memory in the errors", "The back seat", "How it fails"],
   refs: ["Harvey and Durbin, Seat Belt Legislation, 1986: https://doi.org/10.2307/2981553", "Bernal, Cummins and Gasparrini, a tutorial, 2016: https://doi.org/10.1093/ije/dyw098", "Hyndman and Athanasopoulos: https://otexts.com/fpp3/"],

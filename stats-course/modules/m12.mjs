@@ -1,6 +1,6 @@
 // Module 12: simple linear regression
 lesson({
-  id: "12.1", yt: "The Line of Best Fit: What Does Best Mean?", thumb: { scene: 3, at: "g", words: "Which line?", c: "o", view: [90, 90, 1740] },
+  id: "12.1", yt: "The Line of Best Fit: What Does Best Mean?", thumb: { scene: 3, at: "g", words: "Which line?", c: "o", view: [90, 90, 1740], keep: true },
   about: "How much rent should a flat of seventy square metres cost? We put a line through five flats and ask what best really means. We measure the misses, see why simply adding them fails, build real squares on the picture, and watch the line turn until the squares are as small as possible.",
   learn: ["Five flats and one question", "Every line misses", "Why not simply add up?", "Squares", "The valley of all lines", "Other kinds of best"],
   refs: ["ims", "NIST, Linear Least Squares Regression: https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm"],
@@ -57,7 +57,7 @@ lesson({
   keep: ["The line of best fit makes the sum of the squared residuals as small as possible.", "Best = the sum of the {r:squared residuals}\nis as small as possible"],
 });
 lesson({
-  id: "12.2", yt: "Least Squares by Hand: Slope and Intercept Step by Step", thumb: { scene: 2, at: "g", words: "10.2 per m²", c: "o", view: [90, 90, 1740] },
+  id: "12.2", yt: "Least Squares by Hand: Slope and Intercept Step by Step", thumb: { scene: 2, at: "g", words: "10.2 per m²", c: "o", view: [90, 90, 1740], keep: true },
   about: "Two short formulas give you the best line, without any searching. We calculate slope and intercept by hand for five flats, see why the line always goes through the point of averages, discover the link to the correlation, and check it all with one line of code.",
   learn: ["The point in the middle", "What the slope is made of", "The slope by hand", "The intercept", "Slope and correlation", "Checking and coding"],
   refs: ["ims", "NIST, Least Squares: https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd431.htm", "SciPy, scipy.stats.linregress: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html"],
@@ -114,7 +114,7 @@ lesson({
   keep: ["Slope: how both move together, over how x moves alone. And the line goes through the averages.", "Slope = {o:together} over {b:x alone},\nand the line goes through the {g:averages}"],
 });
 lesson({
-  id: "12.3", yt: "How to Read a Regression Line (and Not Misread It)", thumb: { scene: 3, at: "g", words: "Too far!", c: "r", view: [90, 90, 1740] },
+  id: "12.3", yt: "How to Read a Regression Line (and Not Misread It)", thumb: { scene: 3, at: "g", words: "Too far!", c: "r", view: [90, 90, 1740], keep: true },
   about: "A regression line is one sentence about the world, and it is easy to say it wrong. We read slope and intercept with their units, learn to avoid the word causes, move the zero to a place that makes sense, and see how extrapolation makes babies five metres tall.",
   learn: ["Say it in one sentence", "Per what?", "The strange intercept", "Too far out", "It does not say why", "A good sentence"],
   refs: ["ims", "isl"],
@@ -171,7 +171,7 @@ lesson({
   keep: ["Read the slope as a comparison, with units, on average, and only where there were dots.", "A {b:comparison}, with {o:units}, on average,\nand only where there were {g:dots}"],
 });
 lesson({
-  id: "12.4", yt: "R Squared Explained: What It Says and What It Hides", thumb: { scene: 1, at: "h", words: "96% explained?", c: "b", view: [90, 90, 1740] },
+  id: "12.4", yt: "R Squared Explained: What It Says and What It Hides", thumb: { scene: 1, at: "h", words: "96% explained?", c: "b", view: [90, 90, 1740], keep: true },
   about: "R squared of 0.96: is that good? We split the variation of the rents into a part that the line explains and a part that is left, and calculate R squared by hand. Then we see why a small one can be useful, a large one can be wrong, and why the number changes with the flats you choose.",
   learn: ["Why are rents different?", "Two parts", "The calculation", "Is low bad?", "What it hides", "Better questions"],
   refs: ["ims", "Anscombe, Graphs in Statistical Analysis, 1973: https://doi.org/10.1080/00031305.1973.10478966", "NIST, How can I tell if a model fits my data?: https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd44.htm"],
@@ -228,7 +228,7 @@ lesson({
   keep: ["R squared is the explained share of the variation. It is not a grade for the model.", "$R^2$: the {e:explained} share of the variation,\nnot a grade for the model"],
 });
 lesson({
-  id: "12.5", yt: "Residual Plots: Four Pictures to Check Every Regression", thumb: { scene: 1, at: "g", words: "Smile = trouble", c: "g", view: [90, 90, 1740] },
+  id: "12.5", yt: "Residual Plots: Four Pictures to Check Every Regression", thumb: { scene: 1, at: "g", words: "Smile = trouble", c: "g", view: [90, 90, 1740], keep: true },
   about: "What is left over after the line knows more about your model than the line itself. We learn to read residual plots: the boring cloud, the smile, the funnel and the lonely dot. Then come the four plots that you should draw for every regression, and what to do when they complain.",
   learn: ["What is left over", "Boring is good", "The smile and the funnel", "Four plots", "Can I trust my eyes?", "What to do"],
   refs: ["ims", "Anscombe, Graphs in Statistical Analysis, 1973: https://doi.org/10.1080/00031305.1973.10478966", "NIST, How can I assess the sufficiency of the functional part of the model?: https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd441.htm"],
@@ -285,7 +285,7 @@ lesson({
   keep: ["Always draw what is left over. No pattern is the best news.", "Always draw what is {r:left over}.\nNo pattern is the {e:best} news"],
 });
 lesson({
-  id: "12.6", yt: "Is the Slope Real? Standard Error, t-Test and Interval", thumb: { scene: 0, at: "h", words: "Real or luck?", c: "o", view: [90, 90, 1740] },
+  id: "12.6", yt: "Is the Slope Real? Standard Error, t-Test and Interval", thumb: { scene: 0, at: "h", words: "Real or luck?", c: "o", view: [90, 90, 1740], keep: true },
   about: "Five other flats would have given another line. How much can we trust the slope? We watch lines dance, calculate the standard error by hand, build the t-test and the interval, shuffle the rents as a check, and learn the three things that make a slope steady.",
   learn: ["The dancing line", "The standard error", "Test and interval", "What makes it steady?", "Shuffle it", "Reading the output"],
   refs: ["ims", "Introduction to Modern Statistics, Inference for linear regression with a single predictor: https://openintro-ims.netlify.app/inf-model-slr", "SciPy, scipy.stats.linregress: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html"],
@@ -342,7 +342,7 @@ lesson({
   keep: ["Slope over its standard error gives t. A wide range in x makes it steady.", "$t$ = {o:slope} over its {b:standard error}.\nA wide range in x makes it {g:steady}"],
 });
 lesson({
-  id: "12.7", yt: "Confidence vs Prediction Interval in Regression", thumb: { scene: 1, at: "h", words: "Two bands", c: "b", view: [90, 90, 1740] },
+  id: "12.7", yt: "Confidence vs Prediction Interval in Regression", thumb: { scene: 1, at: "h", words: "Two bands", c: "b", view: [90, 90, 1740], keep: true },
   about: "What does a flat of sixty square metres cost? There are two answers, and one of them is far wider. The confidence interval is about the average flat, the prediction interval is about the one that you want to rent. We calculate both by hand and see which one never gets narrow.",
   learn: ["Two questions", "The narrow band", "The wide band", "More data helps only one", "Which one do I need?", "In code"],
   refs: ["ims", "NIST, How do I estimate the average response for a particular set of predictor variable values?: https://www.itl.nist.gov/div898/handbook/pmd/section5/pmd511.htm", "statsmodels, Linear Regression: https://www.statsmodels.org/stable/regression.html"],
@@ -399,7 +399,7 @@ lesson({
   keep: ["The narrow band is for the average. The wide one is for a single case.", "Narrow band: the {b:average}.\nWide band: a {o:single} case"],
 });
 lesson({
-  id: "12.8", yt: "Regression to the Mean: Why the Best Get Worse", thumb: { scene: 0, at: "f", words: "The curse?", c: "r", view: [90, 90, 1740] },
+  id: "12.8", yt: "Regression to the Mean: Why the Best Get Worse", thumb: { scene: 0, at: "f", words: "The curse?", c: "r", view: [90, 90, 1740], keep: true },
   about: "The best pupils get worse in the second test, the worst get better, and nobody did anything. Regression to the mean fools coaches, doctors and managers every day. We see where it comes from, meet Galton and his tall fathers, and learn how a control group protects you.",
   learn: ["The curse of the best", "Skill plus luck", "Galton and the tall fathers", "How it fools us", "How much does it pull back?", "How to protect yourself"],
   refs: ["Galton, Regression Towards Mediocrity in Hereditary Stature, 1886: https://doi.org/10.2307/2841583", "Barnett and others, Regression to the mean: what it is and how to deal with it, 2004: https://doi.org/10.1093/ije/dyh299"],
@@ -456,7 +456,7 @@ lesson({
   keep: ["Extreme values are partly luck, and luck doesn't come twice.", "Extreme values are partly {g:luck},\nand luck doesn't come {r:twice}"],
 });
 lesson({
-  id: "12.9", yt: "Linear Regression Assumptions: Which Ones Really Matter", thumb: { scene: 0, at: "h", words: "L I N E", c: "g", view: [90, 90, 1740] },
+  id: "12.9", yt: "Linear Regression Assumptions: Which Ones Really Matter", thumb: { scene: 0, at: "h", words: "L I N E", c: "g", view: [90, 90, 1740], keep: true },
   about: "Linear, independent, normal, equal spread: the four assumptions are easy to learn by heart. But they are not equally important. We break each one on purpose in a simulation, count the false alarms, and end up with an honest order: what ruins your answer, what only disturbs it, and what you may almost ignore.",
   learn: ["Four letters", "Linear", "Independent", "Normal", "Equal spread", "The honest order"],
   refs: ["ims", "NIST, What are the typical underlying assumptions in process modeling?: https://www.itl.nist.gov/div898/handbook/pmd/section2/pmd21.htm", "Lumley and others, The Importance of the Normality Assumption in Large Public Health Data Sets, 2002: https://doi.org/10.1146/annurev.publhealth.23.100901.140546"],

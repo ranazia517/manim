@@ -1,6 +1,6 @@
 // Module 7: from sample to population
 lesson({
-  id: "7.1", yt: "The Sampling Distribution: The Most Important Idea in Statistics", thumb: { scene: 1, at: "f", words: "What if we did it again?", c: "o", view: [90, 90, 1740] },
+  id: "7.1", yt: "The Sampling Distribution: The Most Important Idea in Statistics", thumb: { scene: 1, at: "end", words: "What if we did it again?", c: "o", view: [200, 170, 1520], keep: true },
   about: "One sample gives one answer. Another sample would have given another one. The distribution of all these possible answers is the sampling distribution, and all of inference is built on it. We draw a thousand samples from a town, watch the means pile up, learn to keep three distributions apart, and see how one single sample can tell us how far off it probably is.",
   learn: ["One sample, one answer", "Doing it all again", "Three distributions that people mix up", "Centre and width of the pile", "Every statistic has one", "But I have only one sample"],
   refs: ["os", "ims", "nist"],
@@ -114,7 +114,7 @@ lesson({
   keep: ["Averages settle, because chance is diluted, not because luck is paid back.", "Averages settle because chance is {b:diluted},\nnot because luck is {r:paid back}"],
 });
 lesson({
-  id: "7.3", yt: "The Central Limit Theorem, Seen With Your Own Eyes", thumb: { scene: 1, at: "f", words: "Any shape → a bell", c: "o", view: [90, 90, 1740] },
+  id: "7.3", yt: "The Central Limit Theorem, Seen With Your Own Eyes", thumb: { scene: 1, at: "f", words: "Any shape → a bell", c: "o", view: [30, 60, 1880], keep: true },
   about: "Take values from any distribution with a finite variance, even an ugly one. Add them up, or take their mean. The result is close to a normal distribution. That is the central limit theorem, and it is the reason why the bell is everywhere in statistics. We watch it happen, understand why, state it exactly, use it, and learn what it does not say.",
   learn: ["From one die to ten dice", "From an ugly population to a bell", "The statement, with mean and variance", "Why it happens", "Using it in practice", "What it does not say"],
   refs: ["Joseph Blitzstein and Jessica Hwang, Introduction to Probability, chapter 10: https://projects.iq.harvard.edu/stat110", "Seeing Theory, Brown University, central limit theorem: https://seeing-theory.brown.edu/probability-distributions/index.html", "os"],
@@ -285,7 +285,7 @@ lesson({
   keep: ["Divide by the root of n. For half the error, you pay four times the data.", "Error = {b:σ} / {o:√n}.  Half the error\ncosts {r:four times} the data"],
 });
 lesson({
-  id: "7.6", yt: "The t, Chi-Square and F Distributions: Where They Come From", thumb: { scene: 2, at: "f", words: "Where t comes from", c: "o", view: [90, 90, 1740] },
+  id: "7.6", yt: "The t, Chi-Square and F Distributions: Where They Come From", thumb: { scene: 2, at: "f", words: "Where t comes from", c: "o", view: [90, 90, 1740], keep: true },
   about: "Three names that appear in every statistics program: chi-square, t and F. They all grow out of the normal distribution. Square some z values and add them: chi-square. Divide a z by an estimated sigma: t. Compare two variances: F. We build each one from balls, meet Student and his small samples, and draw the family tree.",
   learn: ["Everything starts with z", "Chi-square: a sum of squares", "t: when sigma is only estimated", "Degrees of freedom", "F: a ratio of two variances", "The family tree"],
   refs: ["Student, The Probable Error of a Mean, Biometrika 6, 1908: https://doi.org/10.1093/biomet/6.1.1", "NIST/SEMATECH e-Handbook, t distribution: https://www.itl.nist.gov/div898/handbook/eda/section3/eda3664.htm", "NIST/SEMATECH e-Handbook, F distribution: https://www.itl.nist.gov/div898/handbook/eda/section3/eda3665.htm", "NIST/SEMATECH e-Handbook, chi-square distribution: https://www.itl.nist.gov/div898/handbook/eda/section3/eda3666.htm"],
@@ -456,7 +456,7 @@ lesson({
   keep: ["A good sample is not a large one. It is one where you know everybody's chance to be chosen.", "A good sample: everybody's chance\nto be chosen is {e:known}"],
 });
 lesson({
-  id: "7.9", yt: "Survey Weights and Design Effects, Explained", thumb: { scene: 1, at: "f", words: "Who speaks louder?", c: "o", view: [90, 90, 1740] },
+  id: "7.9", yt: "Survey Weights and Design Effects, Explained", thumb: { scene: 2, at: "end", words: "Who speaks louder?", c: "o", view: [60, 100, 1820], keep: true },
   about: "No real sample looks exactly like its population. Weights repair that: people from groups that are too rare in the sample speak louder. We calculate weights by hand, see how they change a result, learn the price in precision with Kish's formula, look at raking over several variables, and at the cases where weights cannot help.",
   learn: ["A sample that is too young", "Calculating a weight", "The price: effective sample size", "Several variables at once: raking", "When one person speaks too loudly", "What weights cannot repair"],
   refs: ["AAPOR, An Evaluation of 2016 Election Polls in the U.S.: https://aapor.org/wp-content/uploads/2023/01/AAPOR-2016-Election-Polling-Report.pdf", "Valliant, Dever and Kreuter, Design Effects and Effective Sample Size (PracTools): https://cran.r-project.org/web/packages/PracTools/vignettes/Design-effects.html", "The Week, How a single 19-year-old man in Illinois skewed a major poll, 2016: https://theweek.com/speedreads/654767/how-single-19yearold-man-illinois-wildly-skewed-major-poll-towards-trump"],

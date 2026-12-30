@@ -96,7 +96,7 @@ lesson({
 });
 
 lesson({
-  id: "2.2", yt: "Histograms: How to Read the Shape of Your Data", thumb: { scene: 4, at: "d+0.6", words: "Two groups in one", c: "o", view: [140, 80, 1640] },
+  id: "2.2", yt: "Histograms: How to Read the Shape of Your Data", thumb: { scene: 4, at: "d+0.6", words: "Two groups in one", c: "o", view: [60, 200, 1800], keep: true },
   about: "Nobody can read a list of four hundred numbers. A histogram turns the list into a shape that you see in a second. We build one ball by ball, see how the width of the bins can hide or invent a story, learn the names of the shapes, and look for peaks, gaps and spikes.",
   learn: ["How a histogram is built", "How the bin width changes the picture", "Symmetric, right-skewed, left-skewed, uniform", "What two peaks usually mean", "What gaps, spikes and lone values tell you"],
   refs: ["os", "ims", "Eric Allen, Patricia Dechow, Devin Pope and George Wu, Reference-Dependent Preferences: Evidence from Marathon Runners, Management Science 63(6), 2017: https://doi.org/10.1287/mnsc.2015.2417"],
@@ -345,7 +345,7 @@ lesson({
 });
 
 lesson({
-  id: "2.5", yt: "Variance and Standard Deviation, Built Square by Square", thumb: { scene: 1, at: "2+3", words: "Why squares?", c: "o", view: [120, 90, 1680] },
+  id: "2.5", yt: "Variance and Standard Deviation, Built Square by Square", thumb: { scene: 1, at: "2+3", words: "Why squares?", c: "o", view: [120, 90, 1680], keep: true },
   about: "How far are the data from their mean, typically? The plain distances always cancel, so we square them, and you can see the squares. Their average is the variance, and the side of the average square is the standard deviation. We read the formula aloud, try what changes the number and what does not, and see how one extreme value moves it.",
   learn: ["Why distances from the mean always add up to zero", "The variance as an average square", "The standard deviation as the side of that square", "What happens when you shift or stretch the data", "Why the standard deviation is not robust"],
   refs: ["os", "ims", "nist"], tags: ["standard deviation", "variance", "spread", "squared deviations"],
@@ -419,7 +419,7 @@ lesson({
 });
 
 lesson({
-  id: "2.6", yt: "Why Divide by n − 1? Bessel's Correction by Simulation", thumb: { scene: 0, at: "d+0.4", words: "2 or 2.14?", c: "r", view: [120, 90, 1680] },
+  id: "2.6", yt: "Why Divide by n − 1? Bessel's Correction by Simulation", thumb: { scene: 0, at: "end", words: "2 or 2.14?", c: "r", view: [60, 40, 1760], keep: true },
   about: "The same eight numbers, and two programs give two different standard deviations. Neither is wrong. We build a world where the true variance is known, take thousands of small samples, and watch: dividing by n gives too little, and dividing by n minus one repairs it. Then we see why, and what degrees of freedom are.",
   learn: ["Why programs give two different standard deviations", "How a simulation shows that dividing by n is too small", "Why the sample mean sits too close to its own data", "What degrees of freedom are", "When n is right, and when n − 1 is right"],
   refs: ["os", "nist", "NumPy documentation, numpy.std and its argument ddof: https://numpy.org/doc/stable/reference/generated/numpy.std.html", "pandas documentation, Series.std: https://pandas.pydata.org/docs/reference/api/pandas.Series.std.html"],
@@ -561,7 +561,7 @@ lesson({
 });
 
 lesson({
-  id: "2.8", yt: "Skewness, Heavy Tails and Outliers", thumb: { scene: 0, at: "f+0.5", words: "One person changes it all", c: "r", view: [120, 80, 1680] },
+  id: "2.8", yt: "Skewness, Heavy Tails and Outliers", thumb: { scene: 0, at: "f+0.5", words: "One person changes it all", c: "r", view: [30, 80, 1860], keep: true },
   about: "Put the tallest man who ever lived among a thousand people, and the average height does not move. Put a billionaire among them, and the average wealth explodes. The difference is in the tail. We measure skewness and kurtosis, compare a bell with a heavy tail, and decide what to do with an outlier, without cheating.",
   learn: ["Why some averages are stable and others are not", "Skewness: the average of the cubed z-scores", "Kurtosis, a number about the tails and not about the peak", "What heavy tails do to averages", "Three kinds of outlier, and an honest way to treat each"],
   refs: ["os", "nist", "Peter Westfall, Kurtosis as Peakedness, 1905 to 2014. R.I.P., The American Statistician 68(3), 2014: https://doi.org/10.1080/00031305.2014.917055", "Guinness World Records, tallest man ever, 272 cm: https://www.guinnessworldrecords.com/world-records/tallest-man-ever"],
@@ -630,7 +630,7 @@ lesson({
 });
 
 lesson({
-  id: "2.9", yt: "Weighted, Geometric and Harmonic Mean: Which Average?", thumb: { scene: 2, at: "c+0.5", words: "+50% and −50% = 0?", c: "r", view: [120, 90, 1680] },
+  id: "2.9", yt: "Weighted, Geometric and Harmonic Mean: Which Average?", thumb: { scene: 2, at: "end", words: "+50% and −50% = 0?", c: "r", view: [160, 80, 1640], keep: true },
   about: "Plus fifty percent, then minus fifty percent: on average zero, and yet a quarter of your money is gone. The plain average is the wrong tool here. We meet three more: the weighted mean for groups, the geometric mean for growth, and the harmonic mean for speeds, and one question that tells you which to take.",
   learn: ["Why averages of averages go wrong", "The weighted mean, as a beam with unequal weights", "The geometric mean for growth rates", "The harmonic mean for speeds and other rates", "One question that picks the right average"],
   refs: ["os", "nist"], tags: ["weighted mean", "geometric mean", "harmonic mean", "average growth rate", "average speed"],

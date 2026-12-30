@@ -114,7 +114,7 @@ lesson({
   keep: ["The expected value is the balance point of chance, and the average of the long run.", "Expected value: the {o:balance point} of chance,\nthe average of the {b:long run}"],
 });
 lesson({
-  id: "6.3", yt: "Variance Rules: Why Uncertainties Add Like Pythagoras", thumb: { scene: 3, at: "d", words: "3 and 4 make 5", c: "o", view: [150, 90, 1640] },
+  id: "6.3", yt: "Variance Rules: Why Uncertainties Add Like Pythagoras", thumb: { scene: 3, at: "end", words: "3 and 4 make 5", c: "o", view: [60, 250, 1800], keep: true },
   about: "Two games can have the same average and a completely different risk. Variance measures it. We compute it for a die, then learn its rules: what stretching and shifting do, why independent variances add up like the sides of a right triangle, why a difference is not safer than a sum, and why the mean of many values is so calm.",
   learn: ["Same average, different risk", "Variance of a random variable", "Shifting and stretching", "Independent: variances add, not standard deviations", "Differences and covariance", "Why the mean of n values is calm"],
   refs: ["Joseph Blitzstein and Jessica Hwang, Introduction to Probability, chapters 4 and 7: https://projects.iq.harvard.edu/stat110", "nist", "os"],
@@ -342,7 +342,7 @@ lesson({
   keep: ["The Poisson counts independent events at a constant rate, and its variance equals its mean.", "Poisson: {b:independent} events at a {e:constant rate}.\n{o:Variance = mean}"],
 });
 lesson({
-  id: "6.7", yt: "Exponential Waiting Times and the Bus Paradox", thumb: { scene: 4, at: "d", words: "Why your bus is late", c: "o", view: [150, 90, 1640] },
+  id: "6.7", yt: "Exponential Waiting Times and the Bus Paradox", thumb: { scene: 4, at: "d", words: "Why your bus is late", c: "o", view: [150, 90, 1640], keep: true },
   about: "The uniform distribution treats all values alike, and the exponential describes the wait for the next random event. We use the first to build every other one, see that an exponential wait has no memory, and solve the bus paradox: buses come every ten minutes on average, and still you wait ten minutes, not five.",
   learn: ["Uniform: everything equally likely", "How a computer makes any distribution", "Exponential: the wait for the next event", "No memory, in continuous time", "The bus paradox", "Constant risk, and a trap in Python"],
   refs: ["Joseph Blitzstein and Jessica Hwang, Introduction to Probability, chapter 5: https://projects.iq.harvard.edu/stat110", "nist", "SciPy documentation, expon: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.expon.html"],
@@ -399,7 +399,7 @@ lesson({
   keep: ["The exponential is the wait for the next random event. It never remembers how long you have waited.", "Exponential: the wait for the {o:next random event}.\nIt has {r:no memory}"],
 });
 lesson({
-  id: "6.8", yt: "The Normal Distribution: Where the Bell Curve Comes From", thumb: { scene: 0, at: "g", words: "Order out of chance", c: "o", view: [150, 60, 1660] },
+  id: "6.8", yt: "The Normal Distribution: Where the Bell Curve Comes From", thumb: { scene: 0, at: "end", words: "Order out of chance", c: "o", view: [150, 60, 1660], keep: true },
   about: "Balls fall through rows of pegs, and a bell appears. We see why sums of many small effects make a normal distribution, read its formula, learn the rule of 68, 95 and 99.7, turn any normal question into a z score, calculate whether a lift is overloaded, and then look at the places where the bell is dangerously wrong.",
   learn: ["A machine that makes bells", "The formula, and its two dials", "68, 95, 99.7", "Z scores: every normal is the same", "Sums: is the lift too full?", "Where the bell is wrong"],
   refs: ["nist", "os", "Federal Reserve History, Stock Market Crash of 1987: https://www.federalreservehistory.org/essays/stock-market-crash-of-1987"],
@@ -456,7 +456,7 @@ lesson({
   keep: ["Many small independent effects, added together, make a bell. Its middle is reliable, its tails are not always.", "Many small effects, {b:added}, make a bell.\nTrust its middle. {r:Check its tails}"],
 });
 lesson({
-  id: "6.9", yt: "Lognormal, Gamma, Beta, Weibull: Which Shape Fits What?", thumb: { scene: 5, at: "d", words: "A map of shapes", c: "o", view: [90, 60, 1740] },
+  id: "6.9", yt: "Lognormal, Gamma, Beta, Weibull: Which Shape Fits What?", thumb: { scene: 5, at: "end", words: "A map of shapes", c: "o", view: [90, 60, 1740], keep: true },
   about: "Real data are often skewed, positive, or stuck between zero and one, and then the bell does not fit. Four families cover most of these cases. For each one we ask where it comes from: multiplying makes the lognormal, waiting several times makes the gamma, an uncertain proportion is a beta, and lifetimes follow the Weibull. At the end, one map with all distributions of this module.",
   learn: ["Multiply instead of add: the lognormal", "Reading a lognormal: median, mean and logs", "Gamma: several waits in a row", "Beta: an uncertain proportion", "Weibull: how things break", "A map of all the families"],
   refs: ["nist", "Eckhard Limpert, Werner Stahel and Markus Abbt, Log-normal Distributions across the Sciences, BioScience 51, 2001: https://doi.org/10.1641/0006-3568(2001)051[0341:LNDATS]2.0.CO;2", "Joseph Blitzstein and Jessica Hwang, Introduction to Probability, chapter 8: https://projects.iq.harvard.edu/stat110"],
@@ -627,7 +627,7 @@ lesson({
   keep: ["Cut a hard question into cases. Averages mix with their weights, and variances split into within and between.", "Means: mix the cases with their {o:weights}.\nVariance = {g:within} + {e:between}"],
 });
 lesson({
-  id: "6.12", yt: "Which Distribution Fits My Data? Q-Q Plots Explained", thumb: { scene: 3, at: "d", words: "Read the bend", c: "o", view: [90, 90, 1740] },
+  id: "6.12", yt: "Which Distribution Fits My Data? Q-Q Plots Explained", thumb: { scene: 3, at: "d", words: "Read the bend", c: "o", view: [90, 90, 1740], keep: true },
   about: "You have a column of numbers. Which distribution is behind it? We go in three steps: the story, the picture, the check. We see why a histogram can fool you, build a Q-Q plot from ten values, learn to read its bends, test it on real penguins, and use simulation to answer the question: how crooked is too crooked?",
   learn: ["Three steps: story, picture, check", "Why a histogram is not enough", "How a Q-Q plot is built", "Reading the bends", "Real penguins", "How crooked is too crooked?"],
   refs: ["nist", "Allison Horst, Alison Hill and Kristen Gorman, palmerpenguins, R package, 2020: https://allisonhorst.github.io/palmerpenguins/", "SciPy documentation, probplot: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.probplot.html"],

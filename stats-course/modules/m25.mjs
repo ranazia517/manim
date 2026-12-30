@@ -1,6 +1,6 @@
 // Module 25: Health, risk and pooled evidence
 lesson({
-  id: "25.1", yt: "Risk, Rate and Odds: What Does \"Halves Your Risk\" Mean?", thumb: { scene: 0, at: "c", words: "Halves your risk?", c: "g", view: [90, 90, 1740] },
+  id: "25.1", yt: "Risk, Rate and Odds: What Does \"Halves Your Risk\" Mean?", thumb: { scene: 0, at: "c", words: "Halves your risk?", c: "g", view: [90, 90, 1740], keep: true },
   about: "One trial, five ways to report it. The risk's nearly halved, it falls by eight points, you have to treat thirteen. All of them are true, and each one sounds different. We take a real trial with 602 patients, and learn to translate between all of them.",
   learn: ["Two risks", "Relative or absolute?", "How many to treat?", "What are odds?", "Rates need time", "How to report it"],
   refs: ["Data, Elmunzer and others, 2012: https://doi.org/10.1056/NEJMoa1111103", "Cook and Sackett, The number needed to treat, 1995: https://doi.org/10.1136/bmj.310.6977.452", "Doctors and smoking: https://vincentarelbundock.github.io/Rdatasets/doc/boot/breslow.html"],
@@ -45,7 +45,7 @@ lesson({
   keep: ["Always ask for both risks. The ratio carries over to others, but the difference is what a patient gets.", "Ask for {g:both risks}.\nThe {b:difference} is what a patient gets"],
 });
 lesson({
-  id: "25.2", yt: "Cohort, Case-Control or Cross-Sectional Study?", thumb: { scene: 2, at: "c", words: "Start from the end", c: "o", view: [90, 90, 1740] },
+  id: "25.2", yt: "Cohort, Case-Control or Cross-Sectional Study?", thumb: { scene: 2, at: "c", words: "Start from the end", c: "o", view: [90, 90, 1740], keep: true },
   about: "Does alcohol cause cancer of the gullet? You can't draw lots for that. But you can watch, look back, or take a snapshot. Three designs, three directions in time, and each can only answer certain questions. With 975 real people from Brittany.",
   learn: ["Three directions", "Forwards: the cohort", "Backwards: case-control", "Why the odds ratio works", "The snapshot", "Which one, when?"],
   refs: ["Data, oesophageal cancer in Ille-et-Vilaine: https://vincentarelbundock.github.io/Rdatasets/doc/datasets/esoph.html", "Doll and Hill, Smoking and carcinoma of the lung, 1950: https://doi.org/10.1136/bmj.2.4682.739"],
@@ -90,7 +90,7 @@ lesson({
   keep: ["Ask how the people got into the study. The direction in time tells you what you can work out, and where the mistake's hiding.", "How did people {g:get in}?\nThe direction decides"],
 });
 lesson({
-  id: "25.3", yt: "Confounding and Standardising: Why the Vaccinated Died More Often", thumb: { scene: 0, at: "c", words: "Vaccinated die more?", c: "r", view: [90, 90, 1740] },
+  id: "25.3", yt: "Confounding and Standardising: Why the Vaccinated Died More Often", thumb: { scene: 0, at: "c", words: "Vaccinated die more?", c: "r", view: [90, 90, 1740], keep: true },
   about: "In real data on 268,000 Covid cases, the vaccinated died two and a half times as often. In both age groups, they died less often. That's no trick, that's confounding. We take it apart, standardise it, and learn the formula by Mantel and Haenszel.",
   learn: ["An alarming number", "The third variable", "The same yardstick", "Mantel and Haenszel", "Is the effect the same?", "What remains"],
   refs: ["Data, Public Health England, technical briefing 20: https://vincentarelbundock.github.io/Rdatasets/doc/openintro/simpsons_paradox_covid.html", "British doctors: https://vincentarelbundock.github.io/Rdatasets/doc/boot/breslow.html", "Mantel and Haenszel, 1959: https://doi.org/10.1093/jnci/22.4.719"],
@@ -135,7 +135,7 @@ lesson({
   keep: ["If the groups differ in age, you're comparing ages. Put like next to like, then put it together again.", "Compare {g:like with like}.\nThen put it together"],
 });
 lesson({
-  id: "25.4", yt: "Diagnostic Tests: Likelihood Ratios, ROC and Cut-Offs", thumb: { scene: 1, at: "c", words: "Where's the cut?", c: "p", view: [90, 90, 1740] },
+  id: "25.4", yt: "Diagnostic Tests: Likelihood Ratios, ROC and Cut-Offs", thumb: { scene: 1, at: "c", words: "Where's the cut?", c: "p", view: [90, 90, 1740], keep: true },
   about: "A lump in the breast, a fine needle, and a score from one to ten. From which value on is it cancer? We look at 699 real samples, move the cut-off, and learn the most useful number in diagnostics: the likelihood ratio. It turns a suspicion into a new one.",
   learn: ["A score from 1 to 10", "Move the cut", "The likelihood ratio", "From suspicion to verdict", "ROC, and its limits", "Is the study any good?"],
   refs: ["Data, Wolberg and Mangasarian, 1990: https://doi.org/10.1073/pnas.87.23.9193", "nist", "Cochrane Handbook: https://training.cochrane.org/handbook/current"],
@@ -180,7 +180,7 @@ lesson({
   keep: ["A test doesn't pronounce a verdict. It multiplies your suspicion, by the likelihood ratio.", "Suspicion × {g:likelihood ratio}\n= new suspicion"],
 });
 lesson({
-  id: "25.5", yt: "Clinical Trials: Randomise, Blind, and Count Everyone", thumb: { scene: 0, at: "c", words: "Let chance decide", c: "g", view: [90, 90, 1740] },
+  id: "25.5", yt: "Clinical Trials: Randomise, Blind, and Count Everyone", thumb: { scene: 0, at: "c", words: "Let chance decide", c: "g", view: [90, 90, 1740], keep: true },
   about: "In 1948, chance decided for the first time who'd get a new medicine. Since then, clinical trials have been the best tool that medicine's got. We look at the four phases, at the most important rule of analysis, and at a famous case where even taking a sugar pill seemed to save lives.",
   learn: ["Streptomycin, 1948", "Four phases", "Hiding the lot", "Count everyone", "What's the question?", "Reading a trial"],
   refs: ["Medical Research Council, 1948: https://doi.org/10.1136/bmj.2.4582.769", "Coronary Drug Project, 1980: https://doi.org/10.1056/NEJM198010303031804", "ICH E9 and estimands: https://www.ema.europa.eu/en/ich-e9-statistical-principles-clinical-trials-scientific-guideline", "CONSORT: https://www.consort-spirit.org/"],
@@ -225,7 +225,7 @@ lesson({
   keep: ["Let chance decide, hide the lot, and count everyone. That's how a trial becomes fair.", "Draw lots. Hide them.\n{g:Count everyone}"],
 });
 lesson({
-  id: "25.6", yt: "Adaptive Trials: Stopping Early Without Fooling Yourself", thumb: { scene: 2, at: "c", words: "Stop now?", c: "r", view: [90, 90, 1740] },
+  id: "25.6", yt: "Adaptive Trials: Stopping Early Without Fooling Yourself", thumb: { scene: 2, at: "c", words: "Stop now?", c: "r", view: [90, 90, 1740], keep: true },
   about: "A trial's running, and halfway through it already looks good. Do you stop? Every look at the data costs something. We'll learn how O'Brien, Fleming and Pocock pay the price fairly, why early results are too beautiful, and how a trial changed the treatment of Covid within a hundred days.",
   learn: ["The temptation", "Two kinds of walls", "Less waiting", "Too good to be true", "Changing on the way", "RECOVERY"],
   refs: ["O'Brien and Fleming, 1979: https://doi.org/10.2307/2530245", "Pocock, 1977: https://doi.org/10.1093/biomet/64.2.191", "RECOVERY, 2020: https://doi.org/10.1056/NEJMoa2021436"],
@@ -270,7 +270,7 @@ lesson({
   keep: ["You may look, if you've planned the price. And what's stopped at the crest usually looks too beautiful.", "Look, but {g:pay for it}.\nStopped early: too beautiful"],
 });
 lesson({
-  id: "25.7", yt: "Meta-Analysis: Thirteen Studies, One Answer?", thumb: { scene: 3, at: "c", words: "13 studies, 1 answer", c: "g", view: [90, 90, 1740] },
+  id: "25.7", yt: "Meta-Analysis: Thirteen Studies, One Answer?", thumb: { scene: 3, at: "c", words: "13 studies, 1 answer", c: "g", view: [90, 90, 1740], keep: true },
   about: "Does the BCG vaccine protect against tuberculosis? Thirteen trials with more than 350,000 people give thirteen different answers, from minus 80 percent to plus 50. We put them together, properly: with weights, a forest plot, fixed and random effects, and the interval that nearly everyone leaves out.",
   learn: ["Thirteen answers", "Weights", "One truth or many", "The forest", "The next study", "How it's done"],
   refs: ["Data, Colditz and others, 1994: https://doi.org/10.1001/jama.1994.03510330076038", "DerSimonian and Laird, 1986: https://doi.org/10.1016/0197-2456(86)90046-2", "Cochrane Handbook: https://training.cochrane.org/handbook/current"],
@@ -315,7 +315,7 @@ lesson({
   keep: ["The diamond shows the middle of many truths. The prediction interval shows where yours could be.", "Diamond: {g:the average}.\nPrediction: {p:your place}"],
 });
 lesson({
-  id: "25.8", yt: "Publication Bias and Heterogeneity: The Studies You Never See", thumb: { scene: 3, at: "c", words: "What's missing?", c: "r", view: [90, 90, 1740] },
+  id: "25.8", yt: "Publication Bias and Heterogeneity: The Studies You Never See", thumb: { scene: 3, at: "c", words: "What's missing?", c: "r", view: [90, 90, 1740], keep: true },
   about: "Why did the BCG vaccine work in Canada and not in India? A single number explains three quarters of the differences: the distance from the equator. And then the other side: studies that nobody ever published, and how they distort what we believe to be true.",
   learn: ["How far apart?", "Latitude", "A trap in the averages", "The funnel", "The empty drawer", "What to do"],
   refs: ["Higgins and others, I², 2003: https://doi.org/10.1136/bmj.327.7414.557", "Egger and others, 1997: https://doi.org/10.1136/bmj.315.7109.629", "Turner and others, 2008: https://doi.org/10.1056/NEJMsa065779", "Data, nicotine gum: https://vincentarelbundock.github.io/Rdatasets/doc/HSAUR/smoking.html"],
@@ -360,7 +360,7 @@ lesson({
   keep: ["Ask why the studies differ. And ask which ones are missing.", "Why do they {g:differ}?\nWhich ones are {r:missing}?"],
 });
 lesson({
-  id: "25.9", yt: "Network Meta-Analysis: Comparing What Was Never Compared", thumb: { scene: 1, at: "c", words: "Never compared!", c: "p", view: [90, 90, 1740] },
+  id: "25.9", yt: "Network Meta-Analysis: Comparing What Was Never Compared", thumb: { scene: 1, at: "c", words: "Never compared!", c: "p", view: [90, 90, 1740], keep: true },
   about: "Four ways to stop smoking, twenty-four trials, but nobody's compared all four. Network meta-analysis fills in the gaps by going round by another road. We learn when that's allowed, how you check it, and why the ranking at the end is the most dangerous picture of all.",
   learn: ["The network", "Going round", "Everything at once", "Do the roads agree?", "Who's number one?", "End of the module"],
   refs: ["Lu and Ades, 2006: https://doi.org/10.1198/016214505000001302", "Hasselblad, 1998: https://doi.org/10.1177/0272989X9801800110", "Salanti, 2012: https://doi.org/10.1002/jrsm.1037"],

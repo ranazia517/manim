@@ -124,7 +124,7 @@ lesson({
 });
 
 lesson({
-  id: "4.3", yt: "Missing Data: How Much, Where, and Why It Matters", thumb: { scene: 1, at: "d", words: "What is missing?", c: "o", view: [150, 90, 1640] },
+  id: "4.3", yt: "Missing Data: How Much, Where, and Why It Matters", thumb: { scene: 1, at: "d", words: "What is missing?", c: "o", view: [150, 90, 1640], keep: true },
   about: "An empty cell is not nothing. It is a message. We draw a map of the holes in a table, learn the three reasons why values are missing, watch a mean slide away because the rich do not answer, and see why the two most common quick repairs, deleting rows and filling in the mean, can do real damage.",
   learn: ["Empty, zero, and minus nine hundred ninety-nine", "A map of the holes", "Three reasons: by chance, explained by other data, or by the value itself", "How missing values move a result", "What deleting rows really costs", "Why filling in the mean is a bad idea"],
   refs: ["Donald Rubin, Inference and Missing Data, Biometrika 63(3), 1976: https://doi.org/10.1093/biomet/63.3.581", "Stef van Buuren, Flexible Imputation of Missing Data (free): https://stefvanbuuren.name/fimd/", "ims"],
@@ -305,7 +305,7 @@ lesson({
 });
 
 lesson({
-  id: "4.6", yt: "Group, Summarise, Compare: Split, Apply, Combine", thumb: { scene: 0, at: "e", words: "Split, apply, combine", c: "e", view: [150, 90, 1640] },
+  id: "4.6", yt: "Group, Summarise, Compare: Split, Apply, Combine", thumb: { scene: 0, at: "end", words: "Split, apply, combine", c: "e", view: [250, 40, 1660], keep: true },
   about: "By city, by month, by product: most questions in daily work end with the word by. The answer is always the same machine, split, apply, combine. We watch it work, choose what to calculate, see why small groups are always at the top and at the bottom of every ranking, and avoid the average of averages.",
   learn: ["Split, apply, combine", "Choosing the right summary", "Small groups shout: always show n", "Two keys and the pivot table", "Why the average of averages is wrong", "Group and summarise in Python and R"],
   refs: ["Hadley Wickham, The Split-Apply-Combine Strategy for Data Analysis, Journal of Statistical Software 40(1), 2011: https://doi.org/10.18637/jss.v040.i01", "Howard Wainer, The Most Dangerous Equation, American Scientist 95(3), 2007: https://doi.org/10.1511/2007.65.249", "pandas documentation, group by: https://pandas.pydata.org/docs/user_guide/groupby.html"],

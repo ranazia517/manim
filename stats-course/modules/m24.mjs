@@ -1,6 +1,6 @@
 // Module 24: Statistical learning
 lesson({
-  id: "24.1", yt: "Prediction or Explanation? Two Different Jobs", thumb: { scene: 1, at: "b", words: "Bedrooms cost money?", c: "o", view: [90, 90, 1740] },
+  id: "24.1", yt: "Prediction or Explanation? Two Different Jobs", thumb: { scene: 1, at: "b", words: "Bedrooms cost money?", c: "o", view: [90, 90, 1740], keep: true },
   about: "The same table, the same formula, two completely different jobs. Whoever wants to predict may use anything that helps. Whoever wants to explain needs reasons. With 2,413 real house sales we see why the best forecast can tell a wrong story, and why a wrong model can forecast better than the true one.",
   learn: ["Umbrellas and rain", "What does a bedroom cost?", "Two cultures", "A league table", "Wrong, but better", "Three classic mistakes"],
   refs: ["Breiman, Statistical modeling: the two cultures, 2001: https://doi.org/10.1214/ss/1009213726", "Shmueli, To explain or to predict?, 2010: https://doi.org/10.1214/10-STS330", "Data: De Cock, Ames, Iowa, 2011: https://doi.org/10.1080/10691898.2011.11889627"],
@@ -45,7 +45,7 @@ lesson({
   keep: ["To predict, anything that goes along with it will do. To decide, you need a reason.", "Predict: {g:whatever goes along}.\nDecide: {o:you need a reason}"],
 });
 lesson({
-  id: "24.2", yt: "The Bias-Variance Trade-Off, Proved and Pictured", thumb: { scene: 1, at: "b", words: "Too stiff, too nervous", c: "p", view: [90, 90, 1740] },
+  id: "24.2", yt: "The Bias-Variance Trade-Off, Proved and Pictured", thumb: { scene: 1, at: "b", words: "Too stiff, too nervous", c: "p", view: [90, 90, 1740], keep: true },
   about: "A model can fail in two ways: it's too stiff to see the truth, or so nervous that it chases every bit of noise. We watch both happen a hundred times over, prove the famous formula in four lines, and see where the best point lies.",
   learn: ["Too stiff, too nervous", "A hundred parallel worlds", "The proof", "The famous U", "Why you can't see it yourself", "Which screws to turn"],
   refs: ["Geman, Bienenstock and Doursat, Neural networks and the bias/variance dilemma, 1992: https://doi.org/10.1162/neco.1992.4.1.1", "Belkin et al., Reconciling modern machine learning and the bias-variance trade-off, 2019: https://doi.org/10.1073/pnas.1903070116", "isl"],
@@ -90,7 +90,7 @@ lesson({
   keep: ["Every mistake has three parts: noise, bias and variance. You can't do anything about the first. The art's in balancing the other two.", "Mistake = noise + {o:bias²} + {r:variance}.\nThe art is the balance"],
 });
 lesson({
-  id: "24.3", yt: "Decision Trees: Questions That Split the Data", thumb: { scene: 0, at: "c", words: "Three questions", c: "e", view: [90, 90, 1740] },
+  id: "24.3", yt: "Decision Trees: Questions That Split the Data", thumb: { scene: 0, at: "c", words: "Three questions", c: "e", view: [90, 90, 1740], keep: true },
   about: "Three simple questions tell apart 330 of 342 penguins. That's a decision tree. We see how the computer finds the best question, how a tree guesses house prices, why it learns everything by heart if you let it, and what its real weakness is.",
   learn: ["Twenty questions", "Finding the best question", "A tree for numbers", "When to stop", "Why trees are shaky", "When to use one"],
   refs: ["isl", "Hastie, Tibshirani and Friedman, The Elements of Statistical Learning: https://hastie.su.domains/ElemStatLearn/", "Data: De Cock, Ames, Iowa, 2011: https://doi.org/10.1080/10691898.2011.11889627"],
@@ -135,7 +135,7 @@ lesson({
   keep: ["A tree asks simple questions and gives a clear answer. But ask other data, and you get another tree.", "Simple questions, clear answers.\n{r:Other data, another tree}"],
 });
 lesson({
-  id: "24.4", yt: "Random Forests: Why Many Weak Trees Win", thumb: { scene: 0, at: "c", words: "400 trees, 1 vote", c: "e", view: [90, 90, 1740] },
+  id: "24.4", yt: "Random Forests: Why Many Weak Trees Win", thumb: { scene: 0, at: "c", words: "400 trees, 1 vote", c: "e", view: [90, 90, 1740], keep: true },
   about: "One tree is shaky. Four hundred of them, each a bit different, and suddenly you've got one of the best forecasting machines there is. We see why averaging works, why the trees have to be blindfolded, and how a forest checks itself without a test set.",
   learn: ["The wisdom of the crowd", "Two tricks for difference", "How many trees?", "The free test", "What a forest can't do", "In practice"],
   refs: ["Breiman, Random forests, 2001: https://doi.org/10.1023/A:1010933404324", "isl", "Data: De Cock, Ames, Iowa, 2011: https://doi.org/10.1080/10691898.2011.11889627"],
@@ -180,7 +180,7 @@ lesson({
   keep: ["Many shaky trees make one calm forest. But only if they're different.", "Many shaky trees, one calm forest.\n{g:If they are different}"],
 });
 lesson({
-  id: "24.5", yt: "Boosting: Learning from Mistakes", thumb: { scene: 0, at: "b", words: "Fix what's left", c: "o", view: [90, 90, 1740] },
+  id: "24.5", yt: "Boosting: Learning from Mistakes", thumb: { scene: 0, at: "b", words: "Fix what's left", c: "o", view: [90, 90, 1740], keep: true },
   about: "A forest asks everybody at once. Boosting asks one after the other, and everyone only repairs what the ones before have got wrong. Small steps, tiny trees, and a brake: that's how the method works that has won so many forecasting competitions on tables.",
   learn: ["One repairs the other", "Small steps", "How deep?", "Stop in time", "Any loss you like", "Forest or boosting?"],
   refs: ["Friedman, Greedy function approximation: a gradient boosting machine, 2001: https://doi.org/10.1214/aos/1013203451", "Hastie, Tibshirani and Friedman, The Elements of Statistical Learning: https://hastie.su.domains/ElemStatLearn/", "isl"],
@@ -225,7 +225,7 @@ lesson({
   keep: ["Boosting means: look at what's left, repair a little of it, and stop in time.", "Look at {o:what's left}.\nRepair a little. {r:Stop in time}"],
 });
 lesson({
-  id: "24.6", yt: "Nearest Neighbours, Kernels and the Curse of Dimensionality", thumb: { scene: 0, at: "c", words: "Ask the neighbours", c: "b", view: [90, 90, 1740] },
+  id: "24.6", yt: "Nearest Neighbours, Kernels and the Curse of Dimensionality", thumb: { scene: 0, at: "c", words: "Ask the neighbours", c: "b", view: [90, 90, 1740], keep: true },
   about: "The simplest idea in all of forecasting: look who's similar, and see how they did. It needs no formula at all. But what does near mean? And why does the idea fall apart in high dimensions? With 1,600 houses on a map and a needle in an empty room.",
   learn: ["Ask the neighbours", "How many?", "What does near mean?", "Weights that fade", "The curse of dimensions", "Where it lives on"],
   refs: ["Cover and Hart, Nearest neighbor pattern classification, 1967: https://doi.org/10.1109/TIT.1967.1053964", "Hastie, Tibshirani and Friedman, The Elements of Statistical Learning: https://hastie.su.domains/ElemStatLearn/", "isl"],
@@ -270,7 +270,7 @@ lesson({
   keep: ["Asking the neighbours nearly always works. If you know what near means, and if there are any neighbours at all.", "Ask the neighbours.\nBut {g:what does near mean}?"],
 });
 lesson({
-  id: "24.7", yt: "Support Vector Machines: The Widest Street", thumb: { scene: 0, at: "c", words: "The widest street", c: "g", view: [90, 90, 1740] },
+  id: "24.7", yt: "Support Vector Machines: The Widest Street", thumb: { scene: 0, at: "c", words: "The widest street", c: "g", view: [90, 90, 1740], keep: true },
   about: "Two groups of penguins, countless lines that separate them. Which one's the best? The one with the widest empty street beside it. Only three penguins decide where it runs. And with one elegant trick, the straight street becomes a circle.",
   learn: ["The widest street", "Only the border counts", "When it doesn't fit", "Lift it up", "The kernel trick", "SVM or logistic regression?"],
   refs: ["Cortes and Vapnik, Support-vector networks, 1995: https://doi.org/10.1007/BF00994018", "Hastie, Tibshirani and Friedman, The Elements of Statistical Learning: https://hastie.su.domains/ElemStatLearn/", "isl"],
@@ -315,7 +315,7 @@ lesson({
   keep: ["Lay the widest street between the groups. Only those at its edge decide where it runs.", "The widest street.\n{r:Only the edge} decides"],
 });
 lesson({
-  id: "24.8", yt: "Neural Networks Explained by a Statistician", thumb: { scene: 1, at: "c", words: "Stacked regressions", c: "p", view: [90, 90, 1740] },
+  id: "24.8", yt: "Neural Networks Explained by a Statistician", thumb: { scene: 1, at: "c", words: "Stacked regressions", c: "p", view: [90, 90, 1740], keep: true },
   about: "Neural networks sound like brains. In fact, you know all the parts already: a weighted sum, a bend, maximum likelihood, and a penalty. We build one from eight little curves, teach it handwritten digits, and see when it's worth it, and when it isn't.",
   learn: ["One neuron", "A layer of bends", "Learning downhill", "Handwritten digits", "How to hold it back", "When it's worth it"],
   refs: ["Rumelhart, Hinton and Williams, Learning representations by back-propagating errors, 1986: https://doi.org/10.1038/323533a0", "Cybenko, Approximation by superpositions of a sigmoidal function, 1989: https://doi.org/10.1007/BF02551274", "Belkin and others, Reconciling modern machine learning practice and the bias-variance trade-off, 2019: https://doi.org/10.1073/pnas.1903070116"],
@@ -360,7 +360,7 @@ lesson({
   keep: ["A neural network's a stack of regressions with bends in between. It invents its own variables, and it needs plenty of data for that.", "Stacked regressions with bends.\nThey {p:invent} their variables"],
 });
 lesson({
-  id: "24.9", yt: "Opening the Black Box: Permutation, Partial Dependence and SHAP", thumb: { scene: 3, at: "c", words: "Why this price?", c: "o", view: [90, 90, 1740] },
+  id: "24.9", yt: "Opening the Black Box: Permutation, Partial Dependence and SHAP", thumb: { scene: 3, at: "c", words: "Why this price?", c: "o", view: [90, 90, 1740], keep: true },
   about: "Boosting forecasts better than your regression, but it won't tell you why. So we question it: what if we shuffle this column? What if every house were bigger? And who's to blame for this one price? Three tools, and the traps in each of them.",
   learn: ["Which variables count?", "The twin trap", "What does it do?", "One single house", "Don't believe everything", "Explain or simplify?"],
   refs: ["Fisher, Rudin and Dominici, All models are wrong, but many are useful, 2019: https://arxiv.org/abs/1801.01489", "Lundberg and Lee, A unified approach to interpreting model predictions, 2017: https://arxiv.org/abs/1705.07874", "Molnar, Interpretable Machine Learning: https://christophm.github.io/interpretable-ml-book/"],
@@ -405,7 +405,7 @@ lesson({
   keep: ["You can question a black box. But it only ever tells you about itself, and not about the world.", "Question the black box.\nIt tells you {g:about itself}, {r:not the world}"],
 });
 lesson({
-  id: "24.10", yt: "Conformal Prediction: Intervals You Can Trust for Any Model", thumb: { scene: 1, at: "c", words: "90%, guaranteed", c: "e", view: [90, 90, 1740] },
+  id: "24.10", yt: "Conformal Prediction: Intervals You Can Trust for Any Model", thumb: { scene: 1, at: "c", words: "90%, guaranteed", c: "e", view: [90, 90, 1740], keep: true },
   about: "A single number as a forecast is only half the truth. How far off could it be? Conformal prediction turns any model, even a black box, into one with honest intervals. Without a normal distribution, without formulas for the model. Just sorting and counting.",
   learn: ["Half the truth", "Sort and count", "Why it's guaranteed", "Wide where it's hard", "Yes, no, or both", "When it breaks"],
   refs: ["Angelopoulos and Bates, Conformal prediction: a gentle introduction, 2023: https://doi.org/10.1561/2200000101", "Free version: https://arxiv.org/abs/2107.07511", "Data: De Cock, Ames, Iowa, 2011: https://doi.org/10.1080/10691898.2011.11889627"],
@@ -450,7 +450,7 @@ lesson({
   keep: ["Put data aside, sort the mistakes, count to ninety percent. That's how any model gets an honest interval.", "Put aside, sort, count.\n{e:An honest interval} for any model"],
 });
 lesson({
-  id: "24.11", yt: "Rare Events: Accuracy Lies, Costs Decide", thumb: { scene: 0, at: "c", words: "94% right, useless", c: "r", view: [90, 90, 1740] },
+  id: "24.11", yt: "Rare Events: Accuracy Lies, Costs Decide", thumb: { scene: 0, at: "c", words: "94% right, useless", c: "r", view: [90, 90, 1740], keep: true },
   about: "A model that's right in 94 percent of cases, and completely useless. With rare events, accuracy lies. We send letters to 2,322 real insurance customers, count the money, and find the one threshold that pays. And we settle the matter of balancing the data.",
   learn: ["94 percent, useless", "Threshold and trade-off", "Precision and recall", "Let the costs decide", "Balancing the data?", "Your complete recipe"],
   refs: ["Data, Caravan insurance: https://vincentarelbundock.github.io/Rdatasets/doc/ISLR/Caravan.html", "Saito and Rehmsmeier, Precision-recall and ROC on imbalanced data, 2015: https://doi.org/10.1371/journal.pone.0118432", "isl"],

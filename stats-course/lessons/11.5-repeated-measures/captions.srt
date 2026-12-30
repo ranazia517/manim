@@ -1,107 +1,360 @@
 1
-00:00:02,300 --> 00:00:11,793
-Six people start to run. Each one runs five kilometres: before the training, after four weeks, and after eight. Three measurements for every person.
+00:00:02,300 --> 00:00:07,410
+Six people start to run. Each one runs
+five kilometres: before the training,
 
 2
-00:00:12,343 --> 00:00:23,565
-The averages: thirty-seven minutes, thirty-four, thirty-one. That looks good. But look at the dots: the fastest one needs twenty-one minutes, the slowest one fifty. What a mess!
+00:00:07,490 --> 00:00:11,793
+after four weeks, and after eight.
+Three measurements for every person.
 
 3
-00:00:24,115 --> 00:00:44,509
-If you put this into a normal ANOVA, it says: F is zero point six, p is zero point five four. Nothing here. But now we connect the dots which belong to the same person. And suddenly you see it: every single line goes down. Six out of six got faster. The normal ANOVA was blind to that.
+00:00:12,343 --> 00:00:16,110
+The averages: thirty-seven minutes,
+thirty-four, thirty-one.
 
 4
-00:00:45,509 --> 00:00:52,229
-Where does all this noise come from? Let's take the whole variation of these eighteen numbers, and cut it into pieces.
+00:00:16,190 --> 00:00:18,800
+That looks good. But look at the dots:
 
 5
-00:00:52,779 --> 00:01:08,545
-The largest piece by far: people are different. One is young, one is heavy, one played football for years. That's ninety-one percent of everything. Then the training: eight percent. And what is left over, the true noise: less than one percent.
+00:00:18,880 --> 00:00:23,565
+the fastest one needs twenty-one minutes,
+the slowest one fifty. What a mess!
 
 6
-00:01:09,095 --> 00:01:18,929
-The normal ANOVA throws the people and the noise into one pot. Of course it can't see eight percent in there. But we know who is who. We can take the people out.
+00:00:24,115 --> 00:00:26,250
+If you put this into a normal ANOVA,
 
 7
-00:01:19,929 --> 00:01:29,124
-The trick is simple. From every person, we subtract their own average. Then the slow ones and the fast ones all move to the same height. Look!
+00:00:26,330 --> 00:00:31,210
+it says: F is zero point six,
+p is zero point five four.
 
 8
-00:01:29,674 --> 00:01:34,709
-What remains is only the change. And now all six lines tell the same story.
+00:00:31,290 --> 00:00:36,250
+Nothing here. But now we connect the
+dots which belong to the same person.
 
 9
-00:01:35,259 --> 00:01:59,216
-Now we calculate again. Training: one hundred eight, over two degrees of freedom, that's fifty-four. The true noise: twelve, over ten degrees of freedom, that's one point two. F equals forty-five. Before, it was zero point six! The same numbers, the same people. We only told the truth about who belongs to whom. You know this trick already. With two measurements, it was the paired t-test.
+00:00:36,330 --> 00:00:40,030
+And suddenly you see it:
+every single line goes down.
 
 10
-00:02:00,216 --> 00:02:04,931
-One condition has a terrible name: sphericity. But the idea is easy.
+00:00:40,110 --> 00:00:44,509
+Six out of six got faster.
+The normal ANOVA was blind to that.
 
 11
-00:02:05,481 --> 00:02:22,313
-Take the differences. From before to four weeks. From four weeks to eight. And from before to eight. Each of the three has its own spread. Sphericity says: these spreads should be about the same. Here they are zero point eight, four point four, and two. Not quite the same.
+00:00:45,509 --> 00:00:47,510
+Where does all this noise come from?
 
 12
-00:02:22,863 --> 00:02:49,593
-What happens then? The p-value gets too small. The remedy: we cut down the degrees of freedom. The factor is called epsilon, and it lies here at zero point five six. One means: everything is fine. With this correction by Greenhouse and Geisser, our p goes up from zero point zero zero zero zero one to zero point zero zero zero six. Still clear. So don't be afraid of the word. Simply always take the correction.
+00:00:47,590 --> 00:00:52,229
+Let's take the whole variation of these
+eighteen numbers, and cut it into pieces.
 
 13
-00:02:50,593 --> 00:03:08,727
-With repeated measurements, one danger is waiting that strangers don't have: the order. Imagine you compare three energy drinks, and everyone tests all three. The first run is fresh. At the third one, everybody is tired. Then the last drink looks bad, although it's not its fault.
+00:00:52,779 --> 00:00:56,130
+The largest piece by far:
+people are different.
 
 14
-00:03:09,277 --> 00:03:20,477
-The remedy: not everybody in the same order. Some begin with A, some with B, some with C. Then the tiredness hits all drinks equally. That is called counterbalancing.
+00:00:56,210 --> 00:01:00,010
+One is young, one is heavy,
+one played football for years.
 
 15
-00:03:21,027 --> 00:03:37,091
-And leave enough time in between, so that the first drink is out of the body. With the training, by the way, you can't turn anything around: before is always before. So a control group without training would be needed here, too. Maybe the weather simply got better.
+00:01:00,090 --> 00:01:04,760
+That's ninety-one percent of everything.
+Then the training: eight percent.
 
 16
-00:03:38,091 --> 00:03:54,069
-For the computer, the table must be long: one row for every measurement, with the columns person, time, and minutes. In Python, the function is called AnovaRM. In R, the package afex does it, and it corrects the sphericity by itself.
+00:01:04,840 --> 00:01:08,545
+And what is left over, the true
+noise: less than one percent.
 
 17
-00:03:54,619 --> 00:04:05,286
-In words: the running time fell from thirty-seven to thirty-one minutes. F equals forty-five, corrected p equals zero point zero zero zero six.
+00:01:09,095 --> 00:01:13,200
+The normal ANOVA throws the
+people and the noise into one pot.
 
 18
-00:04:05,836 --> 00:04:28,300
-And what if one person misses one appointment? The classical method throws the whole person away. That hurts. For this reason, many people today take a mixed model right from the start. It can deal with gaps, and with different time points. It gets a whole module of its own. But the idea stays exactly this one: every person is their own comparison.
+00:01:13,280 --> 00:01:15,950
+Of course it can't see
+eight percent in there.
 
 19
+00:01:16,030 --> 00:01:18,929
+But we know who is who.
+We can take the people out.
+
+20
+00:01:19,929 --> 00:01:24,470
+The trick is simple. From every person,
+we subtract their own average.
+
+21
+00:01:24,550 --> 00:01:29,124
+Then the slow ones and the fast ones
+all move to the same height. Look!
+
+22
+00:01:29,674 --> 00:01:34,709
+What remains is only the change.
+And now all six lines tell the same story.
+
+23
+00:01:35,259 --> 00:01:37,040
+Now we calculate again.
+
+24
+00:01:37,120 --> 00:01:41,230
+Training: one hundred eight, over two
+degrees of freedom, that's fifty-four.
+
+25
+00:01:41,310 --> 00:01:45,610
+The true noise: twelve, over ten degrees
+of freedom, that's one point two.
+
+26
+00:01:45,690 --> 00:01:49,800
+F equals forty-five. Before,
+it was zero point six!
+
+27
+00:01:49,880 --> 00:01:54,730
+The same numbers, the same people. We only
+told the truth about who belongs to whom.
+
+28
+00:01:54,810 --> 00:01:59,216
+You know this trick already. With two
+measurements, it was the paired t-test.
+
+29
+00:02:00,216 --> 00:02:04,931
+One condition has a terrible name:
+sphericity. But the idea is easy.
+
+30
+00:02:05,481 --> 00:02:10,110
+Take the differences. From before to
+four weeks. From four weeks to eight.
+
+31
+00:02:10,190 --> 00:02:13,950
+And from before to eight.
+Each of the three has its own spread.
+
+32
+00:02:14,030 --> 00:02:17,570
+Sphericity says: these spreads
+should be about the same.
+
+33
+00:02:17,650 --> 00:02:22,313
+Here they are zero point eight, four
+point four, and two. Not quite the same.
+
+34
+00:02:22,863 --> 00:02:25,830
+What happens then?
+The p-value gets too small.
+
+35
+00:02:25,910 --> 00:02:29,070
+The remedy: we cut down
+the degrees of freedom.
+
+36
+00:02:29,150 --> 00:02:33,920
+The factor is called epsilon,
+and it lies here at zero point five six.
+
+37
+00:02:34,000 --> 00:02:35,490
+One means: everything is fine.
+
+38
+00:02:35,570 --> 00:02:39,350
+With this correction by Greenhouse
+and Geisser, our p goes up
+
+39
+00:02:39,430 --> 00:02:44,110
+from zero point zero zero zero zero
+one to zero point zero zero zero six.
+
+40
+00:02:44,190 --> 00:02:49,593
+Still clear. So don't be afraid of the
+word. Simply always take the correction.
+
+41
+00:02:50,593 --> 00:02:51,840
+With repeated measurements,
+
+42
+00:02:51,920 --> 00:02:56,160
+one danger is waiting that
+strangers don't have: the order.
+
+43
+00:02:56,240 --> 00:03:00,830
+Imagine you compare three energy drinks,
+and everyone tests all three.
+
+44
+00:03:00,910 --> 00:03:05,440
+The first run is fresh. At the
+third one, everybody is tired.
+
+45
+00:03:05,520 --> 00:03:08,727
+Then the last drink looks bad,
+although it's not its fault.
+
+46
+00:03:09,277 --> 00:03:12,370
+The remedy: not everybody
+in the same order.
+
+47
+00:03:12,450 --> 00:03:15,630
+Some begin with A,
+some with B, some with C.
+
+48
+00:03:15,710 --> 00:03:20,477
+Then the tiredness hits all drinks
+equally. That is called counterbalancing.
+
+49
+00:03:21,027 --> 00:03:25,700
+And leave enough time in between, so
+that the first drink is out of the body.
+
+50
+00:03:25,780 --> 00:03:27,930
+With the training, by the way,
+
+51
+00:03:28,010 --> 00:03:31,450
+you can't turn anything around:
+before is always before.
+
+52
+00:03:31,530 --> 00:03:35,160
+So a control group without
+training would be needed here, too.
+
+53
+00:03:35,240 --> 00:03:37,091
+Maybe the weather simply got better.
+
+54
+00:03:38,091 --> 00:03:40,480
+For the computer, the table must be long:
+
+55
+00:03:40,560 --> 00:03:46,470
+one row for every measurement, with
+the columns person, time, and minutes.
+
+56
+00:03:46,550 --> 00:03:49,310
+In Python, the function is called AnovaRM.
+
+57
+00:03:49,390 --> 00:03:54,069
+In R, the package afex does it,
+and it corrects the sphericity by itself.
+
+58
+00:03:54,619 --> 00:03:59,710
+In words: the running time fell from
+thirty-seven to thirty-one minutes.
+
+59
+00:03:59,790 --> 00:04:05,286
+F equals forty-five, corrected p
+equals zero point zero zero zero six.
+
+60
+00:04:05,836 --> 00:04:08,680
+And what if one person
+misses one appointment?
+
+61
+00:04:08,760 --> 00:04:12,970
+The classical method throws the
+whole person away. That hurts.
+
+62
+00:04:13,050 --> 00:04:17,590
+For this reason, many people today take
+a mixed model right from the start.
+
+63
+00:04:17,670 --> 00:04:20,740
+It can deal with gaps,
+and with different time points.
+
+64
+00:04:20,820 --> 00:04:23,180
+It gets a whole module of its own.
+
+65
+00:04:23,260 --> 00:04:28,300
+But the idea stays exactly this one:
+every person is their own comparison.
+
+66
 00:04:29,300 --> 00:04:31,476
 Your turn. Here are three problems.
 
-20
-00:04:32,026 --> 00:04:37,530
-One. Ten people try four pillows, everyone tries all four. How should you analyse that?
+67
+00:04:32,026 --> 00:04:36,070
+One. Ten people try four pillows,
+everyone tries all four.
 
-21
+68
+00:04:36,150 --> 00:04:37,530
+How should you analyse that?
+
+69
 00:04:38,330 --> 00:04:41,274
-Two. Epsilon is one. What must be corrected?
+Two. Epsilon is one.
+What must be corrected?
 
-22
+70
 00:04:42,074 --> 00:04:46,810
-Three. Everyone tests drink A first, and drink B second. What's the problem?
+Three. Everyone tests drink A first,
+and drink B second. What's the problem?
 
-23
+71
 00:04:47,510 --> 00:04:49,302
 Stop the video, and try them.
 
-24
+72
 00:04:55,302 --> 00:04:58,715
-One: with repeated measures. The same people come back.
+One: with repeated measures.
+The same people come back.
 
-25
+73
 00:04:59,415 --> 00:05:02,679
-Two: nothing. The spreads of the differences are equal.
+Two: nothing. The spreads of
+the differences are equal.
 
-26
+74
 00:05:03,379 --> 00:05:07,667
-Three: the order. B could look worse, only because people are tired.
+Three: the order. B could look worse,
+only because people are tired.
 
-27
+75
 00:05:08,767 --> 00:05:12,906
-The same people, again and again: take the person out of the noise.
+The same people, again and again:
+take the person out of the noise.

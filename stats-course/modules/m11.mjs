@@ -57,7 +57,7 @@ lesson({
   keep: ["Let the coin decide. Then only chance and the treatment are left.", "Let the {g:coin} decide: then only\nchance and the {o:treatment} are left"],
 });
 lesson({
-  id: "11.2", yt: "One-Way ANOVA by Hand: Comparing Three or More Groups", thumb: { scene: 2, at: "h", words: "F = 12.7", c: "o", view: [90, 90, 1740] },
+  id: "11.2", yt: "One-Way ANOVA by Hand: Comparing Three or More Groups", thumb: { scene: 1, at: "end", words: "Signal or noise?", c: "o", view: [60, 90, 1800], keep: true },
   about: "Water, fertiliser A, or fertiliser B: do the tomatoes really grow differently? With three groups, three t-tests are a trap. ANOVA asks one question instead: do the averages differ more than the plants inside each pot group do? We split the variation by hand, build F, and see where it can go wrong.",
   learn: ["Fifteen tomato plants", "Between and within", "F by hand", "The F curve", "What it needs", "In code, and in words"],
   refs: ["os", "NIST, Are the means equal?: https://www.itl.nist.gov/div898/handbook/prc/section4/prc43.htm", "SciPy, scipy.stats.f_oneway: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.f_oneway.html"],
@@ -114,7 +114,7 @@ lesson({
   keep: ["ANOVA compares the variation between the groups with the variation within them.", "ANOVA: variation {o:between} groups\nagainst variation {b:within} groups"],
 });
 lesson({
-  id: "11.3", yt: "After ANOVA: Tukey, Dunnett and Planned Contrasts", thumb: { scene: 1, at: "g", words: "But where?", c: "o", view: [90, 90, 1740] },
+  id: "11.3", yt: "After ANOVA: Tukey, Dunnett and Planned Contrasts", thumb: { scene: 1, at: "g", words: "But where?", c: "o", view: [90, 90, 1740], keep: true },
   about: "ANOVA says that something differs, but not where. Three good ways lead to the answer: Tukey compares every pair, Dunnett compares everything with one control group, and planned contrasts ask exactly one clever question. We do all three with the same fifteen tomato plants, and see why the choice comes before the data.",
   learn: ["Why not simply many t-tests?", "Tukey: every pair", "Dunnett: against the control", "Contrasts: one clever question", "Which one do I take?", "In code, and in words"],
   refs: ["os", "NIST, Tukey's method: https://www.itl.nist.gov/div898/handbook/prc/section4/prc471.htm", "SciPy, scipy.stats.tukey_hsd: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.tukey_hsd.html", "SciPy, scipy.stats.dunnett: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.dunnett.html"],
@@ -285,7 +285,7 @@ lesson({
   keep: ["The same people, again and again: take the person out of the noise.", "The same people again?\nTake the {b:person} out of the {r:noise}"],
 });
 lesson({
-  id: "11.6", yt: "ANCOVA: Use the Baseline, Save Half Your Sample", thumb: { scene: 2, at: "g", words: "Start from equal", c: "o", view: [90, 90, 1740] },
+  id: "11.6", yt: "ANCOVA: Use the Baseline, Save Half Your Sample", thumb: { scene: 1, at: "end", words: "Start from equal", c: "o", view: [90, 90, 1740], keep: true },
   about: "One class starts a little weaker and still ends up ahead. How much better is the new teaching method really? ANCOVA uses the first test to make the comparison fair and much sharper. We draw two parallel lines, adjust by hand, compare it with the simple change score, and learn which variables you must never adjust for.",
   learn: ["An unfair start", "Two parallel lines", "Adjusting by hand", "How many people you save", "Never adjust for this", "In code, and in words"],
   refs: ["os", "Vickers and Altman, Analysing controlled trials with baseline and follow up measurements, BMJ 2001: https://doi.org/10.1136/bmj.323.7321.1123", "statsmodels, ANOVA: https://www.statsmodels.org/stable/anova.html"],
@@ -456,7 +456,7 @@ lesson({
   keep: ["Change several things at once, but by plan. Every run then answers every question.", "Change several things at once, by {g:plan}:\nevery run answers {b:every} question"],
 });
 lesson({
-  id: "11.9", yt: "A/B Testing Step by Step: From Idea to Decision", thumb: { scene: 3, at: "g", words: "A or B?", c: "e", view: [90, 90, 1740] },
+  id: "11.9", yt: "A/B Testing Step by Step: From Idea to Decision", thumb: { scene: 0, at: "end", words: "A or B?", c: "e", view: [90, 60, 1740], keep: true },
   about: "The green button or the orange one? A/B tests are randomised experiments on the internet, and they decide what billions of people see. We plan one from start to finish: the metric, the guard rails, the right unit, the sample size, the calculation, and the decision, which is more than a p-value.",
   learn: ["Two versions of a shop", "Choose the metric first", "Who gets the coin?", "How many people?", "The result", "The decision"],
   refs: ["Kohavi, Tang and Xu, Trustworthy Online Controlled Experiments, 2020: https://doi.org/10.1017/9781108653985", "statsmodels, proportions_ztest: https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportions_ztest.html"],
@@ -570,7 +570,7 @@ lesson({
   keep: ["Don't peek, check the split first, and don't trust what is too good.", "Don't {r:peek}, check the {b:split},\ndistrust what is {g:too good}"],
 });
 lesson({
-  id: "11.11", yt: "Sequential Testing: How to Peek Without Cheating", thumb: { scene: 1, at: "g", words: "Stop early?", c: "o", view: [90, 90, 1740] },
+  id: "11.11", yt: "Sequential Testing: How to Peek Without Cheating", thumb: { scene: 1, at: "g", words: "Stop early?", c: "o", view: [90, 90, 1740], keep: true },
   about: "Looking at the data before the end is not forbidden. You just have to pay for it. We meet Pocock and O'Brien-Fleming, spend five percent of error like pocket money, save a quarter of the people on average, see tests that you may watch all the time, and learn why early winners look bigger than they are.",
   learn: ["When waiting is wrong", "Two famous fences", "Error as pocket money", "Watching all the time", "Early winners shine too bright", "How to do it"],
   refs: ["O'Brien and Fleming, A Multiple Testing Procedure for Clinical Trials, 1979: https://doi.org/10.2307/2530245", "Lan and DeMets, Discrete sequential boundaries for clinical trials, 1983: https://doi.org/10.1093/biomet/70.3.659", "Johari and others, Always Valid Inference, 2022: https://doi.org/10.1287/opre.2021.2135"],
@@ -627,7 +627,7 @@ lesson({
   keep: ["You may look early, if you pay for it with a higher fence.", "You may look early,\nif you pay with a {o:higher fence}"],
 });
 lesson({
-  id: "11.12", yt: "CUPED and Variance Reduction: Twice the Data for Free", thumb: { scene: 2, at: "g", words: "Half the noise", c: "g", view: [90, 90, 1740] },
+  id: "11.12", yt: "CUPED and Variance Reduction: Twice the Data for Free", thumb: { scene: 1, at: "end", words: "Half the noise", c: "g", view: [90, 90, 1740], keep: true },
   about: "You can always collect more people. Or you can take the noise away. This lesson collects the tricks that make experiments faster: CUPED with the data from before the test, sorting people first, pairs on the same person, and cutting off extreme values. With the honest limits of each one.",
   learn: ["Two ways to see better", "The idea of CUPED", "CUPED by hand", "Sort first, then toss", "The shoes experiment", "Your toolbox for experiments"],
   refs: ["Deng, Xu, Kohavi and Walker, Improving the Sensitivity of Online Controlled Experiments (CUPED), 2013: https://doi.org/10.1145/2433396.2433413", "Kohavi, Tang and Xu, Trustworthy Online Controlled Experiments, 2020: https://doi.org/10.1017/9781108653985", "The shoe data are from Box, Hunter and Hunter, Statistics for Experimenters. Book review: https://doi.org/10.1002/aic.690250233"],

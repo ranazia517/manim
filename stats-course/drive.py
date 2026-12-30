@@ -5,6 +5,8 @@ import datetime, hashlib, json, shutil, sys, zipfile
 from pathlib import Path
 HERE, OUT = Path(__file__).resolve().parent, Path("/mnt/project-files/stats-course")
 slug = lambda n: next(p.name for p in (HERE / "lessons").iterdir() if p.name.startswith(n + "-"))
+def words(p):  # the texts for YouTube, ready to paste
+    y = json.loads((p / "youtube.json").read_text()); return f"TITLE\n{y['title']}\n\nDESCRIPTION\n{y['description']}\n\nTAGS\n{', '.join(y['tags'])}\n"
 if sys.argv[1] == "list":
     for n in sys.argv[2:]:
         s = slug(n); d = HERE / "lessons" / s; v = d / f"{s}.mp4"; small = OUT / s / "drive" / v.name
@@ -16,6 +18,7 @@ elif sys.argv[1] == "videos":  # one line per video, for modules whose captions 
     for n in sys.argv[2:]:
         s = slug(n); d = HERE / "lessons" / s; v = d / f"{s}.mp4"; small = OUT / s / "drive" / v.name
         if small.exists():
+            if small.stat().st_mtime < v.stat().st_mtime: sys.exit(f"{s}: the Drive copy is older than the video, finish.py is not done")
             v = d / f"{s}-small.mp4"; shutil.copyfile(small, v)
         print(f"sha256:{hashlib.sha256(v.read_bytes()).hexdigest()}:{v}")
 elif sys.argv[1] == "zip":  # captions and thumbnails of a module in one file, or in two if it's too big for the connector
@@ -23,9 +26,9 @@ elif sys.argv[1] == "zip":  # captions and thumbnails of a module in one file, o
     L = sorted((p for p in (HERE / "lessons").iterdir() if p.name.startswith(m + ".")), key=lambda p: int(p.name.split("-")[0].split(".")[1]))
     size = lambda ps: sum((p / "thumbnail.png").stat().st_size + 3000 for p in ps); k = -(-size(L) // 7_300_000); c = -(-len(L) // k)
     for i in range(k):
-        ps = L[i * c:(i + 1) * c]; z = HERE / "zips" / (f"Module {int(m):02d} - captions and thumbnails" + (f", part {i + 1}" if k > 1 else "") + ".zip")
+        ps = L[i * c:(i + 1) * c]; z = HERE / "zips" / (f"Module {int(m):02d} - captions, thumbnails and YouTube text" + (f", part {i + 1}" if k > 1 else "") + ".zip")
         with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as f:
-            for p in ps: f.write(p / "captions.srt", f"{p.name}.srt"); f.write(p / "thumbnail.png", f"{p.name}.png")
+            for p in ps: f.write(p / "captions.srt", f"{p.name}.srt"); f.write(p / "thumbnail.png", f"{p.name}.png"); f.writestr(f"{p.name}.txt", words(p))
         print(f"sha256:{hashlib.sha256(z.read_bytes()).hexdigest()}:{z}", round(z.stat().st_size / 1e6, 1), "MB", ps[0].name.split("-")[0], "to", ps[-1].name.split("-")[0])
 elif sys.argv[1] == "ziplinks":  # ziplinks ZIP_ID 2.1 VIDEO_ID 2.2 VIDEO_ID ...
     zid = sys.argv[2]

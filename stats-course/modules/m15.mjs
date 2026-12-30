@@ -1,6 +1,6 @@
 // Module 15: Generalised linear models
 lesson({
-  id: "15.1", yt: "When Linear Regression Fails: Yes/No, Counts and Amounts", thumb: { scene: 0, at: "e", words: "175 percent?", c: "r", view: [90, 90, 1740] },
+  id: "15.1", yt: "When Linear Regression Fails: Yes/No, Counts and Amounts", thumb: { scene: 0, at: "e", words: "175 percent?", c: "r", view: [90, 90, 1740], keep: true },
   about: "A straight line predicts a probability of 175 percent, and minus one child. We look at three kinds of answers that a line can't handle, yes or no, counts, and skewed amounts, and at the one elegant idea that repairs them all: a link between the line and the mean.",
   learn: ["Yes or no", "Counting", "Amounts of money", "Three things go wrong", "The link", "One family"],
   refs: ["Nelder and Wedderburn, Generalized Linear Models, 1972: https://doi.org/10.2307/2344614", "Dalal, Fowlkes and Hoadley, Risk Analysis of the Space Shuttle, 1989: https://doi.org/10.2307/2290069", "isl"],
@@ -57,7 +57,7 @@ lesson({
   keep: ["Keep the line, and build a bridge to the mean. That's a generalised linear model.", "Keep the {b:line}, and build a {g:bridge}\nto the mean"],
 });
 lesson({
-  id: "15.2", yt: "Logistic Regression Explained: Odds, Log-Odds and the S Curve", thumb: { scene: 3, at: "e", words: "The S curve", c: "b", view: [90, 90, 1740] },
+  id: "15.2", yt: "Logistic Regression Explained: Odds, Log-Odds and the S Curve", thumb: { scene: 3, at: "e", words: "The S curve", c: "b", view: [90, 90, 1740], keep: true },
   about: "From probability to odds, from odds to log-odds, and suddenly a straight line fits. We build the logistic curve step by step, fit it to the 23 shuttle flights before Challenger, read the slope in three ways, and see what the data would have said about that icy morning.",
   learn: ["From probability to odds", "And then the logarithm", "The S curve", "Challenger", "Reading the slope", "What it can't do"],
   refs: ["Dalal, Fowlkes and Hoadley, Risk Analysis of the Space Shuttle, 1989: https://doi.org/10.2307/2290069", "isl", "ims"],
@@ -114,7 +114,7 @@ lesson({
   keep: ["The log-odds are a straight line. The probability is an S.", "The {p:log-odds} are a straight line.\nThe {b:probability} is an S"],
 });
 lesson({
-  id: "15.3", yt: "Odds Ratios Explained: How to Read Logistic Regression Output", thumb: { scene: 1, at: "f", words: "11 times?", c: "o", view: [90, 90, 1740] },
+  id: "15.3", yt: "Odds Ratios Explained: How to Read Logistic Regression Output", thumb: { scene: 1, at: "f", words: "11 times?", c: "o", view: [90, 90, 1740], keep: true },
   about: "On the Titanic, women had odds of survival 11 times those of men. But were they 11 times as likely to survive? No, 3.8 times. With real passenger data we separate risk, odds and their ratios, read a full logistic table, turn it into probabilities, and collect the mistakes that even good papers make.",
   learn: ["Four numbers", "Odds ratio is not risk ratio", "Reading the table", "Back to probabilities", "The same ratio, other effects", "Reporting it well"],
   refs: ["Norton and Dowd, Log Odds and the Interpretation of Logit Models, 2017: https://doi.org/10.1111/1475-6773.12712", "Titanic passenger data, TitanicSurvival in the R package carData: https://vincentarelbundock.github.io/Rdatasets/doc/carData/TitanicSurvival.html", "ims"],
@@ -171,7 +171,7 @@ lesson({
   keep: ["Odds ratios for the table, probabilities for the people.", "{o:Odds ratios} for the table,\n{b:probabilities} for the people"],
 });
 lesson({
-  id: "15.4", yt: "Fitting Logistic Regression: Likelihood, Deviance and Separation", thumb: { scene: 0, at: "f", words: "The best curve", c: "b", view: [90, 90, 1740] },
+  id: "15.4", yt: "Fitting Logistic Regression: Likelihood, Deviance and Separation", thumb: { scene: 0, at: "f", words: "The best curve", c: "b", view: [90, 90, 1740], keep: true },
   about: "There's no least squares here. We fit a logistic curve to 200 real glucose tests by climbing the likelihood, compare models with the deviance, look at residuals that seem useless until you group them, and meet the strange case in which the data are too good and the slope runs off to infinity.",
   learn: ["What makes a curve good", "Climbing the hill", "Deviance", "Checking the fit", "Separation", "How much data?"],
   refs: ["Firth, Bias reduction of maximum likelihood estimates, 1993: https://doi.org/10.1093/biomet/80.1.27", "Pima data, MASS package in R: https://vincentarelbundock.github.io/Rdatasets/doc/MASS/Pima.tr.html", "isl"],
@@ -228,7 +228,7 @@ lesson({
   keep: ["The best curve makes what happened as probable as possible.", "The best curve makes what {g:happened}\nas {b:probable} as possible"],
 });
 lesson({
-  id: "15.5", yt: "Confusion Matrix, ROC, AUC, Precision, Recall and Calibration Explained", thumb: { scene: 3, at: "d", words: "AUC = 0.86", c: "g", view: [90, 90, 1740] },
+  id: "15.5", yt: "Confusion Matrix, ROC, AUC, Precision, Recall and Calibration Explained", thumb: { scene: 3, at: "d", words: "AUC = 0.86", c: "g", view: [90, 90, 1740], keep: true },
   about: "A model gives probabilities. When is it good? With 332 real test cases we move the threshold and watch the four boxes, see why accuracy is a trap, draw the ROC curve and understand the AUC as a duel, watch precision collapse when a disease is rare, and check whether 70 percent really means 70 percent.",
   learn: ["Four boxes", "Accuracy is a trap", "Sensitivity, specificity, precision", "ROC and AUC", "When it's rare", "Calibration and cost"],
   refs: ["Hanley and McNeil, The meaning and use of the area under a ROC curve, 1982: https://doi.org/10.1148/radiology.143.1.7063747", "Van Calster and colleagues, Calibration: the Achilles heel of predictive analytics, 2019: https://doi.org/10.1186/s12916-019-1466-7", "Pima data, MASS package in R: https://vincentarelbundock.github.io/Rdatasets/doc/MASS/Pima.tr.html"],
@@ -285,7 +285,7 @@ lesson({
   keep: ["Ask three things: does it sort well, are its numbers honest, and what does a mistake cost?", "Does it {b:sort} well? Are its numbers {e:honest}?\nWhat does a mistake {g:cost}?"],
 });
 lesson({
-  id: "15.6", yt: "Multinomial and Ordinal Logistic Regression Explained", thumb: { scene: 2, at: "e", words: "3 answers", c: "p", view: [90, 90, 1740] },
+  id: "15.6", yt: "Multinomial and Ordinal Logistic Regression Explained", thumb: { scene: 2, at: "e", words: "3 answers", c: "p", view: [90, 90, 1740], keep: true },
   about: "Yes or no is not always enough. We guess the species of a penguin from its beak with multinomial regression, then rate wine from one to five with an ordinal model: one hidden scale, four thresholds, and a single odds ratio that holds at every step, if you check that it does.",
   learn: ["More than two answers", "One score for each", "Penguins", "Answers with an order", "One slope, four thresholds", "Which one should I take?"],
   refs: ["McCullagh, Regression models for ordinal data, 1980: https://doi.org/10.1111/j.2517-6161.1980.tb01109.x", "Palmer penguins data: https://allisonhorst.github.io/palmerpenguins/", "Wine data, package ordinal in R: https://vincentarelbundock.github.io/Rdatasets/doc/ordinal/wine.html"],
@@ -342,7 +342,7 @@ lesson({
   keep: ["No order: one score for each. An order: one push along a hidden scale.", "No order: one {p:score} for each.\nAn order: one {g:push} along a hidden scale"],
 });
 lesson({
-  id: "15.7", yt: "Poisson Regression Explained: Counts, Rates and Offsets", thumb: { scene: 1, at: "e", words: "Deaths per year", c: "r", view: [90, 90, 1740] },
+  id: "15.7", yt: "Poisson Regression Explained: Counts, Rates and Offsets", thumb: { scene: 1, at: "e", words: "Deaths per year", c: "r", view: [90, 90, 1740], keep: true },
   about: "How do you compare counts from groups of different sizes, watched for different lengths of time? With the famous study of British doctors who smoked, we build a Poisson regression, turn slopes into rate ratios, use the offset for person-years, and find an interaction that the average hides.",
   learn: ["A line for counts", "Rates, not counts", "The offset", "British doctors", "The effect changes with age", "Checking and using it"],
   refs: ["Doll and Hill, Mortality in relation to smoking: ten years' observations of British doctors, 1964: https://doi.org/10.1136/bmj.1.5395.1399", "Breslow data, package boot in R: https://vincentarelbundock.github.io/Rdatasets/doc/boot/breslow.html", "isl"],
@@ -399,7 +399,7 @@ lesson({
   keep: ["Count, but compare rates: the time goes in as an offset.", "Count, but compare {g:rates}:\nthe time goes in as an {o:offset}"],
 });
 lesson({
-  id: "15.8", yt: "Overdispersion: Quasi-Poisson and Negative Binomial Regression", thumb: { scene: 1, at: "c", words: "Too much spread", c: "o", view: [90, 90, 1740] },
+  id: "15.8", yt: "Overdispersion: Quasi-Poisson and Negative Binomial Regression", thumb: { scene: 1, at: "c", words: "Too much spread", c: "o", view: [90, 90, 1740], keep: true },
   about: "Real counts almost never behave as nicely as Poisson promises. With the papers written by 915 doctoral students, we see variance twice the mean, find out why it happens, and repair it in two ways: quasi-Poisson and the negative binomial. One finding loses its shine on the way.",
   learn: ["The promise of Poisson", "Measuring it", "Where does it come from?", "Repair one: quasi-Poisson", "Repair two: negative binomial", "What to do"],
   refs: ["Long, The Origins of Sex Differences in Science, 1990: https://doi.org/10.2307/2579146", "Ver Hoef and Boveng, Quasi-Poisson vs. negative binomial regression, 2007: https://doi.org/10.1890/07-0043.1", "Data bioChemists, package pscl in R: https://vincentarelbundock.github.io/Rdatasets/doc/pscl/bioChemists.html"],
@@ -456,7 +456,7 @@ lesson({
   keep: ["Real counts vary more than Poisson promises. Measure it, and say so.", "Real counts vary {r:more} than Poisson promises.\n{g:Measure} it"],
 });
 lesson({
-  id: "15.9", yt: "Too Many Zeros: Hurdle and Zero-Inflated Models Explained", thumb: { scene: 0, at: "e", words: "683 zeros", c: "r", view: [90, 90, 1740] },
+  id: "15.9", yt: "Too Many Zeros: Hurdle and Zero-Inflated Models Explained", thumb: { scene: 0, at: "e", words: "683 zeros", c: "r", view: [90, 90, 1740], keep: true },
   about: "683 of 4,406 older people never saw a doctor that year. Poisson expects 47. Are there two kinds of zeros? We build the hurdle model and the zero-inflated model from two simple stories, find out that insurance opens the door but hardly changes what comes after, and learn when many zeros need no special model at all.",
   learn: ["The tower at zero", "Two kinds of zeros", "The hurdle", "What insurance really does", "Do you even need it?", "Choosing"],
   refs: ["Lambert, Zero-inflated Poisson regression, 1992: https://doi.org/10.2307/1269547", "Mullahy, Specification and testing of some modified count data models, 1986: https://doi.org/10.1016/0304-4076(86)90002-3", "Data NMES1988, package AER in R: https://vincentarelbundock.github.io/Rdatasets/doc/AER/NMES1988.html"],
@@ -513,7 +513,7 @@ lesson({
   keep: ["Before you model the zeros, ask where they come from.", "Before you model the {r:zeros},\nask where they {g:come from}"],
 });
 lesson({
-  id: "15.10", yt: "Gamma Regression and Tweedie: Modelling Costs and Skewed Data", thumb: { scene: 0, at: "d", words: "Mean or median?", c: "o", view: [90, 90, 1740] },
+  id: "15.10", yt: "Gamma Regression and Tweedie: Modelling Costs and Skewed Data", thumb: { scene: 0, at: "d", words: "Mean or median?", c: "o", view: [90, 90, 1740], keep: true },
   about: "Real car insurance claims: the median is 762 dollars, the mean 2,014. Half of all the money goes to a tenth of the claims. We see why taking the logarithm gives the wrong average, how gamma regression repairs it, and how one Tweedie model handles many zeros and large amounts at once.",
   learn: ["What money looks like", "The trap of the logarithm", "Gamma regression", "Zeros and amounts", "Tweedie", "Practice"],
   refs: ["Jørgensen, Exponential dispersion models and extensions, 1992: https://doi.org/10.2307/1403498", "Data dataCar, package insuranceData in R: https://vincentarelbundock.github.io/Rdatasets/doc/insuranceData/dataCar.html", "isl"],
@@ -570,7 +570,7 @@ lesson({
   keep: ["For the bill, you need the mean. Put the logarithm on the mean, and not on the money.", "Put the logarithm on the {g:mean},\nnot on the {o:money}"],
 });
 lesson({
-  id: "15.11", yt: "Generalized Linear Models: The One Framework Behind Them All", thumb: { scene: 1, at: "e", words: "One family", c: "g", view: [90, 90, 1740] },
+  id: "15.11", yt: "Generalized Linear Models: The One Framework Behind Them All", thumb: { scene: 1, at: "e", words: "One family", c: "g", view: [90, 90, 1740], keep: true },
   about: "Linear, logistic, Poisson, gamma: four names, one machine. We open it up: the exponential family, the variance function, the canonical link, and the one algorithm that fits them all by asking for weighted least squares again and again. Then a map for choosing, and what the framework still cannot do.",
   learn: ["Three choices", "The exponential family", "The variance function", "The natural link", "One algorithm", "A map, and its edge"],
   refs: ["Nelder and Wedderburn, Generalized Linear Models, 1972: https://doi.org/10.2307/2344614", "Jørgensen, Exponential dispersion models and extensions, 1992: https://doi.org/10.2307/1403498", "ims"],

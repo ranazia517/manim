@@ -1,6 +1,6 @@
 // Module 29: The theory of testing
 lesson({
-  id: "29.1", yt: "The Neyman-Pearson Lemma: The Best Possible Test", thumb: { scene: 1, at: "a", words: "The best test there is", c: "g", view: [90, 90, 1740] },
+  id: "29.1", yt: "The Neyman-Pearson Lemma: The Best Possible Test", thumb: { scene: 1, at: "a", words: "The best test there is", c: "g", view: [90, 90, 1740], keep: true },
   about: "You may be wrong in five percent of cases. Where do you spend this budget so that you find as much as possible? Neyman and Pearson's answer from 1933, told as a shopping trip.",
   learn: ["A budget of five percent", "Shopping by value", "The bell curve", "When big isn't suspicious", "The best curve", "What the lemma can't do"],
   refs: ["Neyman and Pearson, 1933: https://doi.org/10.1098/rsta.1933.0009", "Lehmann and Romano, Testing Statistical Hypotheses: https://doi.org/10.1007/0-387-27605-X", "Efron and Hastie, Computer Age Statistical Inference: https://doi.org/10.1017/CBO9781316576533"],
@@ -45,7 +45,7 @@ lesson({
   keep: ["Spend your false alarms where you get the most hits for them. That's the likelihood ratio.", "Spend {b:false alarms} where they buy\nthe most {o:hits}: {g:the likelihood ratio}"],
 });
 lesson({
-  id: "29.2", yt: "Uniformly Most Powerful Tests: One-Sided, Two-Sided, and Why There's No Best", thumb: { scene: 2, at: "a", words: "No single winner", c: "r", view: [90, 90, 1740] },
+  id: "29.2", yt: "Uniformly Most Powerful Tests: One-Sided, Two-Sided, and Why There's No Best", thumb: { scene: 2, at: "a", words: "No single winner", c: "r", view: [90, 90, 1740], keep: true },
   about: "When is one test the best for every possible effect? In one direction: often. In two directions: never. And with ten directions, you have to decide where you want to be able to see.",
   learn: ["The power curve", "When one test wins everywhere", "Two sides, no winner", "Fair by rule", "Many directions", "Decide where you want to see"],
   refs: ["Lehmann and Romano, Testing Statistical Hypotheses: https://doi.org/10.1007/0-387-27605-X", "Neyman and Pearson, 1933: https://doi.org/10.1098/rsta.1933.0009", "nist"],
@@ -90,7 +90,7 @@ lesson({
   keep: ["In one direction, there's often a best test. In many, you have to decide where you want to see.", "One direction: {e:a best test}.\nMany: {g:decide where to look}"],
 });
 lesson({
-  id: "29.3", yt: "The Likelihood Ratio Test and Wilks' Theorem: Where It Works, Where It Breaks", thumb: { scene: 0, at: "a", words: "Two summits", c: "o", view: [90, 90, 1740] },
+  id: "29.3", yt: "The Likelihood Ratio Test and Wilks' Theorem: Where It Works, Where It Breaks", thumb: { scene: 0, at: "a", words: "Two summits", c: "o", view: [90, 90, 1740], keep: true },
   about: "Compare the highest point on the whole mountain with the highest point on the path your hypothesis allows. This one recipe gives you half of statistics. And you should know when its table's wrong.",
   learn: ["Comparing two summits", "Wilks' theorem", "One recipe, many tests", "Where the chi-square comes from", "At the edge", "Too many parameters"],
   refs: ["Wilks, 1938: https://doi.org/10.1214/aoms/1177732360", "Self and Liang, 1987, at the boundary: https://doi.org/10.1080/01621459.1987.10478472", "Sur, Chen and Candès, likelihood ratio in high dimensions: https://doi.org/10.1007/s00440-018-00896-9"],
@@ -135,7 +135,7 @@ lesson({
   keep: ["How much height do you lose if you follow the hypothesis? Times two, and the table's chi-square.", "How much height does the hypothesis cost?\nTimes two: {g:chi-square}"],
 });
 lesson({
-  id: "29.4", yt: "Wald, Score and Likelihood Ratio Tests: Three Tests, One Curve", thumb: { scene: 0, at: "a", words: "Three tests, one curve", c: "g", view: [90, 90, 1740] },
+  id: "29.4", yt: "Wald, Score and Likelihood Ratio Tests: Three Tests, One Curve", thumb: { scene: 0, at: "a", words: "Three tests, one curve", c: "g", view: [90, 90, 1740], keep: true },
   about: "Your software prints a Wald p-value, the textbook recommends the likelihood ratio, and genetics uses the score. They all look at the same curve, from three different places. And sometimes, one of them goes badly wrong.",
   learn: ["Three ways to measure", "Wald: from the summit", "When Wald collapses", "It depends on the unit", "Score: without climbing", "Which one to take"],
   refs: ["Wald, 1943: https://doi.org/10.1090/S0002-9947-1943-0012401-3", "Rao, 1948: https://doi.org/10.1017/S0305004100023987", "Wilks, 1938: https://doi.org/10.1214/aoms/1177732360", "Lehmann and Romano, Testing Statistical Hypotheses: https://doi.org/10.1007/0-387-27605-X"],
@@ -180,7 +180,7 @@ lesson({
   keep: ["Height, distance, slope: three ways of measuring how far the hypothesis is from the summit.", "{p:Height}, {e:distance}, {r:slope}:\nhow far is the hypothesis from {g:the summit}?"],
 });
 lesson({
-  id: "29.5", yt: "Exact Tests and Permutation Tests: Right at Every Sample Size", thumb: { scene: 1, at: "a", words: "Eight patients are enough", c: "g", view: [90, 90, 1740] },
+  id: "29.5", yt: "Exact Tests and Permutation Tests: Right at Every Sample Size", thumb: { scene: 1, at: "a", words: "Eight patients are enough", c: "g", view: [90, 90, 1740], keep: true },
   about: "Most p-values are approximations. With eight patients, you can do better: count all the possibilities, and you know the p-value exactly. How that works, what it costs, and what 'exact' doesn't promise.",
   learn: ["Counting instead of approximating", "Eight patients, seventy worlds", "Fisher's trick", "The price of being exact", "When there's too much to count", "What exact means"],
   refs: ["Barnard, 1947: https://doi.org/10.1093/biomet/34.1-2.123", "Phipson and Smyth, permutation p-values should never be zero: https://doi.org/10.2202/1544-6115.1585", "Agresti and Coull, approximate is better than exact: https://doi.org/10.1080/00031305.1998.10480550", "Lehmann and Romano, Testing Statistical Hypotheses: https://doi.org/10.1007/0-387-27605-X"],
@@ -225,7 +225,7 @@ lesson({
   keep: ["If you drew lots, then you may count. That's exact, and it doesn't need any bell curve.", "You drew lots? Then {g:count}.\nExact, without any bell curve"],
 });
 lesson({
-  id: "29.6", yt: "How Confidence Intervals Are Really Built: Pivots and Test Inversion", thumb: { scene: 2, at: "a", words: "Every test hides an interval", c: "e", view: [90, 90, 1740] },
+  id: "29.6", yt: "How Confidence Intervals Are Really Built: Pivots and Test Inversion", thumb: { scene: 2, at: "a", words: "Every test hides an interval", c: "e", view: [90, 90, 1740], keep: true },
   about: "Estimate plus or minus two standard errors isn't the only way, and it's often a bad one. Two general recipes for intervals: the pivot, and turning a test inside out. With one interval that has a hole in it.",
   learn: ["The pivot", "Ten lamps", "Turning a test inside out", "The usual interval fails", "An interval by shuffling", "Intervals with a hole"],
   refs: ["Neyman, 1937: https://doi.org/10.1098/rsta.1937.0005", "Clopper and Pearson, 1934: https://doi.org/10.1093/biomet/26.4.404", "Brown, Cai and DasGupta, 2001: https://doi.org/10.1214/ss/1009213286", "Fieller, 1954: https://doi.org/10.1111/j.2517-6161.1954.tb00159.x"],
@@ -270,7 +270,7 @@ lesson({
   keep: ["A confidence interval's the list of all the hypotheses that your data can live with.", "An interval lists all the {g:hypotheses}\nyour data {e:can live with}"],
 });
 lesson({
-  id: "29.7", yt: "Large-Scale Testing: Local False Discovery Rate and the Empirical Null", thumb: { scene: 1, at: "a", words: "6,033 tests at once", c: "g", view: [90, 90, 1740] },
+  id: "29.7", yt: "Large-Scale Testing: Local False Discovery Rate and the Empirical Null", thumb: { scene: 1, at: "a", words: "6,033 tests at once", c: "g", view: [90, 90, 1740], keep: true },
   about: "If you test six thousand genes at once, it isn't only a problem, it's also a gift: the data themselves tell you what chance looks like. With two real cancer data sets, and a surprise in the second one.",
   learn: ["Six thousand genes", "Two groups in one heap", "The local false discovery rate", "A heap that's too wide", "The empirical null", "What you're assuming"],
   refs: ["Efron, Microarrays, empirical Bayes and the two-groups model: https://doi.org/10.1214/07-STS236", "Efron, 2004, the empirical null: https://doi.org/10.1198/016214504000000089", "Benjamini and Hochberg, 1995: https://doi.org/10.1111/j.2517-6161.1995.tb02031.x", "Data: Singh et al., 2002: https://doi.org/10.1016/S1535-6108(02)00030-2 and Golub et al., 1999: https://doi.org/10.1126/science.286.5439.531"],
@@ -315,7 +315,7 @@ lesson({
   keep: ["If you ask thousands of questions at once, the answers themselves show you what chance looks like.", "Ask {b:thousands} of questions,\nand they show you {g:what chance looks like}"],
 });
 lesson({
-  id: "29.8", yt: "E-Values: Evidence You Can Add Up, and Peek At Any Time", thumb: { scene: 1, at: "a", words: "Bet against chance", c: "e", view: [90, 90, 1740] },
+  id: "29.8", yt: "E-Values: Evidence You Can Add Up, and Peek At Any Time", thumb: { scene: 1, at: "a", words: "Bet against chance", c: "e", view: [90, 90, 1740], keep: true },
   about: "A p-value breaks if you look at it twice. An e-value is money won betting against chance, and you may look at it whenever you like, stop whenever you like, and multiply it with the next study's.",
   learn: ["The peeking problem", "Betting against chance", "Why it's allowed to peek", "What it costs", "Adding up studies", "Where e-values come from"],
   refs: ["Shafer, testing by betting: https://doi.org/10.1111/rssa.12647", "Ramdas et al., 2023: https://doi.org/10.1214/23-STS894", "Vovk and Wang, 2021: https://doi.org/10.1214/20-AOS2020", "Grünwald et al., Safe testing: https://doi.org/10.1093/jrsssb/qkae011", "Wald, sequential tests, 1945: https://doi.org/10.1214/aoms/1177731118"],
@@ -360,7 +360,7 @@ lesson({
   keep: ["Bet against chance. What you've won is your evidence, and you may look at it at any time.", "Bet against chance: {e:what you win}\nis {g:your evidence}, at any time"],
 });
 lesson({
-  id: "29.9", yt: "Inference After Selection: Winner's Curse, Debiased Lasso and Knockoffs", thumb: { scene: 4, at: "a", words: "100 fakes as guards", c: "p", view: [90, 90, 1740] },
+  id: "29.9", yt: "Inference After Selection: Winner's Curse, Debiased Lasso and Knockoffs", thumb: { scene: 4, at: "a", words: "100 fakes as guards", c: "p", view: [90, 90, 1740], keep: true },
   about: "You search a hundred variables for the best ones, and then you test them with the same data. That's what everybody does, and it's wrong. Four ways of doing it honestly, with one simulated example throughout.",
   learn: ["The best of twenty", "The winner's curse", "Split, or pay", "The debiased lasso", "Knockoffs", "Which one, when"],
   refs: ["Berk et al., Valid post-selection inference: https://doi.org/10.1214/12-AOS1077", "Lee et al., exact inference after the lasso: https://doi.org/10.1214/15-AOS1371", "Zhang and Zhang, 2013: https://doi.org/10.1111/rssb.12026", "Barber and Candès, knockoffs: https://doi.org/10.1214/15-AOS1337", "Candès et al., Panning for gold: https://doi.org/10.1111/rssb.12265"],
@@ -405,7 +405,7 @@ lesson({
   keep: ["If the data chose the question, they mustn't answer it as if nothing had happened.", "If the data {o:chose the question},\nthe answer has to {g:pay for it}"],
 });
 lesson({
-  id: "29.10", yt: "U-Statistics and Rank Theory: Why Rank Tests Are So Good", thumb: { scene: 0, at: "a", words: "Ask every pair", c: "o", view: [90, 90, 1740] },
+  id: "29.10", yt: "U-Statistics and Rank Theory: Why Rank Tests Are So Good", thumb: { scene: 0, at: "a", words: "Ask every pair", c: "o", view: [90, 90, 1740], keep: true },
   about: "Ask every pair a small question, and average the answers. That gives you the variance, Kendall's tau and the Wilcoxon test. And a proof that you lose almost nothing by throwing away the numbers and keeping the ranks.",
   learn: ["Asking every pair", "A whole family", "Hoeffding's projection", "Ranks need no bell curve", "How much do you lose?", "The end of theory"],
   refs: ["Hoeffding, 1948: https://doi.org/10.1214/aoms/1177730196", "Hodges and Lehmann, 1963: https://doi.org/10.1214/aoms/1177704172", "van der Vaart, Asymptotic Statistics: https://doi.org/10.1017/CBO9780511802256", "Lehmann and Romano, Testing Statistical Hypotheses: https://doi.org/10.1007/0-387-27605-X"],

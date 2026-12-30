@@ -1,107 +1,380 @@
 1
-00:00:02,300 --> 00:00:13,329
-Yesterday we built a hill. For every possible value, the hill shows how well it explains the data. Today's idea is as simple as it is powerful: take the top.
+00:00:02,300 --> 00:00:04,220
+Yesterday we built a hill.
 
 2
-00:00:13,879 --> 00:00:20,791
-Take the value that makes the data that you have seen most likely. That is the maximum likelihood estimate.
+00:00:04,300 --> 00:00:08,950
+For every possible value, the hill
+shows how well it explains the data.
 
 3
-00:00:21,341 --> 00:00:41,245
-It is the second machine for building estimators, and by far the most used one. When a program fits a model, it very often does exactly this. And if you know this one idea, you don't have to learn a hundred formulas by heart. You only need two things: a model that says how the data are born, and a way up the hill.
+00:00:09,030 --> 00:00:13,329
+Today's idea is as simple as
+it is powerful: take the top.
 
 4
-00:00:42,245 --> 00:00:53,317
-How do you find the top without looking? On the top, the ground is flat. The slope is zero. So: take the logarithm, take the derivative, set it to zero, and solve.
+00:00:13,879 --> 00:00:18,010
+Take the value that makes the data
+that you have seen most likely.
 
 5
-00:00:53,867 --> 00:01:10,593
-For our coin with k heads: k times log p, plus n minus k times log of one minus p. The derivative: k over p, minus n minus k over one minus p, equals zero. Solve it, and p is k over n. Seven tenths.
+00:00:18,090 --> 00:00:20,791
+That is the maximum likelihood estimate.
 
 6
-00:01:11,143 --> 00:01:27,548
-The share of heads. You would have taken that anyway! And for a bell, you get the mean for mu, and for the variance the average squared distance, divided by n, not n minus one. So the old formulas were not invented by chance. They are the tops of hills.
+00:00:21,341 --> 00:00:26,520
+It is the second machine for building
+estimators, and by far the most used one.
 
 7
-00:01:28,548 --> 00:01:40,473
-For many models, nobody can solve the equation on paper. Then the computer climbs. Imagine that you stand on a hill, in thick fog. You feel the slope under your feet, and how it bends.
+00:00:26,600 --> 00:00:30,770
+When a program fits a model,
+it very often does exactly this.
 
 8
-00:01:41,023 --> 00:01:50,005
-So you lay a parabola on the spot where you stand. The top of a parabola is easy to find. Jump there. Lay a new parabola, and jump again.
+00:00:30,850 --> 00:00:35,620
+And if you know this one idea, you don't
+have to learn a hundred formulas by heart.
 
 9
-00:01:50,555 --> 00:02:08,944
-These are Newton's steps. After four or five jumps, you are at the top, with six correct digits. That is what your software means when it writes: converged after five iterations. And if it writes: did not converge, then don't read the numbers below. It has got lost in the fog.
+00:00:35,700 --> 00:00:37,380
+You only need two things:
 
 10
-00:02:09,944 --> 00:02:24,045
-The hill gives you more than the top. A sharp peak: one step to the side, and the explanation becomes much worse. So the data are sure. A flat hill: many values are nearly equally good. The data are not sure.
+00:00:37,460 --> 00:00:41,245
+a model that says how the data
+are born, and a way up the hill.
 
 11
-00:02:24,595 --> 00:02:34,579
-So the sharpness is the information. And it is the second derivative at the top, with a minus in front. Fisher called it exactly that: information.
+00:00:42,245 --> 00:00:44,380
+How do you find the top without looking?
 
 12
-00:02:35,129 --> 00:02:58,959
-And now something beautiful. One over the root of the information is the standard error. For our coin, it is the root of p times one minus p over n. You know this formula! Here: about zero point one five. So the computer climbs one hill, and gives you the estimate and its error together. This is where the column with the standard errors in every regression table comes from.
+00:00:44,460 --> 00:00:48,100
+On the top, the ground is
+flat. The slope is zero.
 
 13
-00:02:59,959 --> 00:03:12,631
-Why is this method so popular? First, it is consistent: with enough data, it finds the truth, if the model is right. Second, in large samples, no reasonable method is more exact.
+00:00:48,180 --> 00:00:53,317
+So: take the logarithm, take the
+derivative, set it to zero, and solve.
 
 14
-00:03:13,181 --> 00:03:28,818
-Third, in large samples its errors form a bell. So plus or minus two standard errors is a good interval. Fourth, you may translate it. If the best p is seventy percent, then the best odds are seven to three. No new calculation.
+00:00:53,867 --> 00:01:00,740
+For our coin with k heads: k times log p,
+plus n minus k times log of one minus p.
 
 15
-00:03:29,368 --> 00:03:42,381
-And fifth, it works for nearly every model. You only need to write down how the data are born. Logistic regression, survival times, mixtures, hidden states. One idea, the whole toolbox.
+00:01:00,820 --> 00:01:06,800
+The derivative: k over p, minus n
+minus k over one minus p, equals zero.
 
 16
-00:03:43,381 --> 00:03:53,536
-And the traps. One: some hills have more than one top. The computer climbs the nearest one, and thinks it is the highest. So start from several places.
+00:01:06,880 --> 00:01:10,593
+Solve it, and p is k over n. Seven tenths.
 
 17
-00:03:54,086 --> 00:04:15,355
-Two: small samples. One toss, one head. Maximum likelihood says: this coin always shows heads. That is the best explanation, but not a clever one. With few data, the top alone is dangerous. Three: the top lies on the edge, or runs away to infinity. Then your standard errors are huge, or missing.
+00:01:11,143 --> 00:01:14,500
+The share of heads.
+You would have taken that anyway!
 
 18
-00:04:15,905 --> 00:04:27,831
-And four, the most important one. If the model is wrong, you find the best of the wrong answers. The hill has a top in any case. It will never tell you that you are standing on the wrong mountain.
+00:01:14,580 --> 00:01:16,920
+And for a bell, you get the mean for mu,
 
 19
+00:01:17,000 --> 00:01:22,730
+and for the variance the average squared
+distance, divided by n, not n minus one.
+
+20
+00:01:22,810 --> 00:01:27,548
+So the old formulas were not invented
+by chance. They are the tops of hills.
+
+21
+00:01:28,548 --> 00:01:32,390
+For many models, nobody can
+solve the equation on paper.
+
+22
+00:01:32,470 --> 00:01:36,560
+Then the computer climbs. Imagine that
+you stand on a hill, in thick fog.
+
+23
+00:01:36,640 --> 00:01:40,473
+You feel the slope under
+your feet, and how it bends.
+
+24
+00:01:41,023 --> 00:01:44,050
+So you lay a parabola on
+the spot where you stand.
+
+25
+00:01:44,130 --> 00:01:46,790
+The top of a parabola is easy to find.
+
+26
+00:01:46,870 --> 00:01:50,005
+Jump there. Lay a new
+parabola, and jump again.
+
+27
+00:01:50,555 --> 00:01:52,470
+These are Newton's steps.
+
+28
+00:01:52,550 --> 00:01:57,230
+After four or five jumps, you are
+at the top, with six correct digits.
+
+29
+00:01:57,310 --> 00:02:02,640
+That is what your software means when it
+writes: converged after five iterations.
+
+30
+00:02:02,720 --> 00:02:07,100
+And if it writes: did not converge,
+then don't read the numbers below.
+
+31
+00:02:07,180 --> 00:02:08,944
+It has got lost in the fog.
+
+32
+00:02:09,944 --> 00:02:13,360
+The hill gives you more
+than the top. A sharp peak:
+
+33
+00:02:13,440 --> 00:02:18,970
+one step to the side, and the explanation
+becomes much worse. So the data are sure.
+
+34
+00:02:19,050 --> 00:02:24,045
+A flat hill: many values are nearly
+equally good. The data are not sure.
+
+35
+00:02:24,595 --> 00:02:27,020
+So the sharpness is the information.
+
+36
+00:02:27,100 --> 00:02:31,560
+And it is the second derivative
+at the top, with a minus in front.
+
+37
+00:02:31,640 --> 00:02:34,579
+Fisher called it exactly
+that: information.
+
+38
+00:02:35,129 --> 00:02:36,920
+And now something beautiful.
+
+39
+00:02:37,000 --> 00:02:40,440
+One over the root of the
+information is the standard error.
+
+40
+00:02:40,520 --> 00:02:44,750
+For our coin, it is the root
+of p times one minus p over n.
+
+41
+00:02:44,830 --> 00:02:49,060
+You know this formula! Here:
+about zero point one five.
+
+42
+00:02:49,140 --> 00:02:53,920
+So the computer climbs one hill, and gives
+you the estimate and its error together.
+
+43
+00:02:54,000 --> 00:02:56,530
+This is where the column
+with the standard errors
+
+44
+00:02:56,610 --> 00:02:58,959
+in every regression table comes from.
+
+45
+00:02:59,959 --> 00:03:02,670
+Why is this method so popular? First,
+
+46
+00:03:02,750 --> 00:03:08,140
+it is consistent: with enough data,
+it finds the truth, if the model is right.
+
+47
+00:03:08,220 --> 00:03:12,631
+Second, in large samples,
+no reasonable method is more exact.
+
+48
+00:03:13,181 --> 00:03:16,670
+Third, in large samples
+its errors form a bell.
+
+49
+00:03:16,750 --> 00:03:20,600
+So plus or minus two standard
+errors is a good interval.
+
+50
+00:03:20,680 --> 00:03:24,790
+Fourth, you may translate it.
+If the best p is seventy percent,
+
+51
+00:03:24,870 --> 00:03:28,818
+then the best odds are seven
+to three. No new calculation.
+
+52
+00:03:29,368 --> 00:03:32,110
+And fifth, it works
+for nearly every model.
+
+53
+00:03:32,190 --> 00:03:35,210
+You only need to write
+down how the data are born.
+
+54
+00:03:35,290 --> 00:03:40,080
+Logistic regression, survival times,
+mixtures, hidden states.
+
+55
+00:03:40,160 --> 00:03:42,381
+One idea, the whole toolbox.
+
+56
+00:03:43,381 --> 00:03:47,590
+And the traps. One:
+some hills have more than one top.
+
+57
+00:03:47,670 --> 00:03:51,560
+The computer climbs the nearest one,
+and thinks it is the highest.
+
+58
+00:03:51,640 --> 00:03:53,536
+So start from several places.
+
+59
+00:03:54,086 --> 00:03:57,400
+Two: small samples. One toss, one head.
+
+60
+00:03:57,480 --> 00:04:01,320
+Maximum likelihood says:
+this coin always shows heads.
+
+61
+00:04:01,400 --> 00:04:04,580
+That is the best explanation,
+but not a clever one.
+
+62
+00:04:04,660 --> 00:04:07,730
+With few data, the top alone is dangerous.
+
+63
+00:04:07,810 --> 00:04:12,450
+Three: the top lies on the edge,
+or runs away to infinity.
+
+64
+00:04:12,530 --> 00:04:15,355
+Then your standard errors
+are huge, or missing.
+
+65
+00:04:15,905 --> 00:04:18,280
+And four, the most important one.
+
+66
+00:04:18,360 --> 00:04:22,320
+If the model is wrong, you find
+the best of the wrong answers.
+
+67
+00:04:22,400 --> 00:04:24,150
+The hill has a top in any case.
+
+68
+00:04:24,230 --> 00:04:27,831
+It will never tell you that you
+are standing on the wrong mountain.
+
+69
 00:04:28,831 --> 00:04:31,007
 Your turn. Here are three problems.
 
-20
-00:04:31,557 --> 00:04:38,255
-One. Twenty customers, five of them buy. What is the maximum likelihood estimate for the chance to buy?
+70
+00:04:31,557 --> 00:04:34,690
+One. Twenty customers, five of them buy.
 
-21
-00:04:39,055 --> 00:04:46,245
-Two. The best estimate for a rate is zero point two per minute. What is the best estimate for the mean waiting time?
+71
+00:04:34,770 --> 00:04:38,255
+What is the maximum likelihood
+estimate for the chance to buy?
 
-22
-00:04:47,045 --> 00:04:52,591
-Three. Two hills. One is sharp, one is flat. Which one has the larger standard error?
+72
+00:04:39,055 --> 00:04:43,550
+Two. The best estimate for a rate
+is zero point two per minute.
 
-23
+73
+00:04:43,630 --> 00:04:46,245
+What is the best estimate
+for the mean waiting time?
+
+74
+00:04:47,045 --> 00:04:50,400
+Three. Two hills.
+One is sharp, one is flat.
+
+75
+00:04:50,480 --> 00:04:52,591
+Which one has the larger standard error?
+
+76
 00:04:53,291 --> 00:04:55,083
 Stop the video, and try them.
 
-24
+77
 00:05:01,083 --> 00:05:04,091
-One: five over twenty. Twenty-five percent.
+One: five over twenty.
+Twenty-five percent.
 
-25
+78
 00:05:04,791 --> 00:05:07,799
-Two: five minutes. You may translate the maximum.
+Two: five minutes.
+You may translate the maximum.
 
-26
+79
 00:05:08,499 --> 00:05:09,993
 Three: the flat one.
 
-27
-00:05:11,093 --> 00:05:16,447
-Take the value that explains your data best. And read the error from the sharpness of the peak.
+80
+00:05:11,093 --> 00:05:13,930
+Take the value that
+explains your data best.
+
+81
+00:05:14,010 --> 00:05:16,447
+And read the error from
+the sharpness of the peak.

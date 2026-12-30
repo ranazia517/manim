@@ -117,7 +117,7 @@ lesson({
 });
 
 lesson({
-  id: "1.2", yt: "Rows, Columns and the 4 Kinds of Variable", thumb: { scene: 5, at: "c+0.8", words: "Table 7.6 ?", c: "b", view: [60, 70, 1800], keep: true },
+  id: "1.2", yt: "Rows, Columns and the 4 Kinds of Variable", thumb: { scene: 5, at: "c+0.8", words: "Table 7.6?", c: "b", view: [60, 70, 1800], keep: true },
   about: "A café writes down its orders. We turn the messy note into a table, ask what one row is, and sort the columns into four kinds: nominal, ordinal, discrete and continuous. The kind tells you what you may do with a column, and one column of numbers turns out not to be numbers at all.",
   learn: ["What a row, a column and a cell stand for", "Categorical against numerical variables", "Nominal, ordinal, discrete and continuous", "Which sums and pictures fit which kind", "What a tidy table is"],
   refs: ["os", "ims", "Hadley Wickham, Tidy Data, Journal of Statistical Software 59(10), 2014: https://www.jstatsoft.org/article/view/v059i10", "S. S. Stevens, On the Theory of Scales of Measurement, Science 103, 1946: https://doi.org/10.1126/science.103.2684.677"],
@@ -512,7 +512,7 @@ lesson({
 });
 
 lesson({
-  id: "1.7", yt: "Just Enough Math for Statistics: Sigma, Powers, Logs", thumb: { scene: 5, at: "2+0.3", words: "Read this aloud", c: "b", view: [260, 60, 1400], keep: true },
+  id: "1.7", yt: "Just Enough Math for Statistics: Sigma, Powers, Logs", thumb: { scene: 0, at: "end", words: "Read this aloud", c: "b", view: [300, 60, 1320], keep: true },
   about: "Formulas in statistics look frightening, but they are short sentences. This lesson teaches the few signs you need: letters with small numbers, the big sigma, squares and roots, and logarithms. At the end you read the formula of the standard deviation aloud, and work it out by hand.",
   learn: ["Letters with small numbers, and n", "The big sigma as an instruction to add", "Why the order of squaring and adding matters", "What a logarithm counts", "How to read a formula from the inside out"],
   refs: ["os", "nist"], tags: ["math for statistics", "sigma notation", "logarithms explained", "standard deviation formula"],
@@ -575,7 +575,7 @@ lesson({
 });
 
 lesson({
-  id: "1.8", yt: "Python and R for Statistics in One Sitting", thumb: { scene: 2, at: "2+2", words: "Python or R?", c: "e", view: [60, 90, 1800], keep: true },
+  id: "1.8", yt: "Python and R for Statistics in One Sitting", thumb: { scene: 0, at: "end", words: "Python or R?", c: "e", view: [160, 100, 1600], keep: true },
   about: "The same small analysis in Python and in R, side by side: load a table, look at it, take an average, count, compare groups, and draw a histogram. You also see what neither of them will warn you about.",
   learn: ["Why analysts write code", "Load a table in pandas and in R", "Mean, counts, and one number per group", "A first histogram", "The mistake a computer will not notice"],
   refs: ["pandas, Getting started tutorials: https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html", "An Introduction to R, the R manual: https://cran.r-project.org/doc/manuals/r-release/R-intro.html", "Google Colab, Python in the browser: https://colab.research.google.com/", "ims"], tags: ["python for statistics", "r for statistics", "pandas tutorial", "python vs r"],

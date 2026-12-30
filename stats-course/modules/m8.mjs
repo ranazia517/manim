@@ -114,7 +114,7 @@ lesson({
   keep: ["Give the model the same averages as the data, and solve for the unknowns.", "Set the {b:model's averages} equal to\nthe {o:data's averages}, and solve"],
 });
 lesson({
-  id: "8.3", yt: "Likelihood Explained: How Well Does Each Value Explain Your Data?", thumb: { scene: 2, at: "d", words: "Which value fits best?", c: "o", view: [90, 90, 1740] },
+  id: "8.3", yt: "Likelihood Explained: How Well Does Each Value Explain Your Data?", thumb: { scene: 2, at: "d", words: "Which value fits best?", c: "o", view: [90, 90, 1830], keep: true },
   about: "Probability goes from the model to the data. Likelihood goes back: the data are fixed, and we ask how well each possible value of the unknown explains them. We build the likelihood curve of a coin by hand, compare two values with a likelihood ratio, multiply the evidence of many observations, and learn why everybody uses logarithms.",
   learn: ["Turning the question around", "One coin, eleven worlds", "The likelihood curve", "Comparing values: the ratio", "Many data: multiply, or add logs", "What likelihood is not"],
   refs: ["Ronald Fisher, On the Mathematical Foundations of Theoretical Statistics, Philosophical Transactions A 222, 1922: https://doi.org/10.1098/rsta.1922.0009", "Seeing Theory, Brown University, likelihood: https://seeing-theory.brown.edu/bayesian-inference/index.html", "os"],
@@ -285,7 +285,7 @@ lesson({
   keep: ["Ninety-five percent is a promise of the method, not a probability of your one interval.", "95% is a promise of the {b:method},\nnot of your one {o:interval}"],
 });
 lesson({
-  id: "8.6", yt: "Confidence Interval for a Mean: z or t?", thumb: { scene: 1, at: "f", words: "z or t?", c: "o", view: [90, 90, 1740] },
+  id: "8.6", yt: "Confidence Interval for a Mean: z or t?", thumb: { scene: 1, at: "f", words: "z or t?", c: "o", view: [90, 90, 1740], keep: true },
   about: "The interval for a mean, step by step, on real looking data: mean, standard deviation, standard error, t value, limits. You see why t takes the place of z, what the assumptions are and which of them really matter, how to do it in Python and R, and why the interval for the next single value is something completely different.",
   learn: ["A calculation in four steps", "Why t and not z", "The assumptions, sorted by danger", "In Python and in R", "Mean or next customer? The prediction interval", "Skewed data: what to do"],
   refs: ["os", "NIST/SEMATECH e-Handbook, confidence limits for the mean: https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm", "SciPy documentation, Student's t: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.t.html"],
@@ -342,7 +342,7 @@ lesson({
   keep: ["Estimate, plus or minus t times the standard error. And ask first how the sample was chosen.", "estimate ± {o:t} × {e:standard error}"],
 });
 lesson({
-  id: "8.7", yt: "Confidence Interval for a Proportion: Use Wilson, Not the Textbook", thumb: { scene: 1, at: "e", words: "0% ± 0% ?", c: "r", view: [90, 90, 1740] },
+  id: "8.7", yt: "Confidence Interval for a Proportion: Use Wilson, Not the Textbook", thumb: { scene: 1, at: "end", words: "0% ± 0% ?", c: "r", view: [90, 60, 1740], keep: true },
   about: "The textbook interval for a share is easy, famous, and often wrong. With zero successes it even claims to be perfectly sure. We see how badly it covers the truth, build the better interval of Wilson step by step, learn two rules that you can do in your head, and get code for Python and R.",
   learn: ["The textbook interval", "Zero of twenty: a disaster", "How often it really catches", "Wilson's idea", "Two rules for your head", "Which one to use, and code"],
   refs: ["Brown, Cai and DasGupta, Interval Estimation for a Binomial Proportion, Statistical Science 16, 2001: https://doi.org/10.1214/ss/1009213286", "NIST/SEMATECH e-Handbook, confidence intervals for a proportion: https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm", "statsmodels documentation, proportion_confint: https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportion_confint.html"],
@@ -399,7 +399,7 @@ lesson({
   keep: ["For a share, take Wilson. And zero of n never means zero percent. It means at most three over n.", "For a share: {e:Wilson}.\n0 of n means: up to {o:3/n}"],
 });
 lesson({
-  id: "8.8", yt: "Confidence Intervals for a Difference: Means, Shares and Pairs", thumb: { scene: 1, at: "e", words: "A − B", c: "p", view: [90, 90, 1740] },
+  id: "8.8", yt: "Confidence Intervals for a Difference: Means, Shares and Pairs", thumb: { scene: 2, at: "end", words: "Overlap = no difference?", c: "p", view: [90, 60, 1740], keep: true },
   about: "Most questions are about a difference: old or new, A or B, before or after. We build the interval for two means, for two shares, and for paired data, and see how pairing can make an interval seven times shorter. We also clear up a trap that fools many readers: two intervals that overlap do not mean that there is no difference.",
   learn: ["The question is a difference", "Two means: Welch", "The overlap trap", "Two shares", "Pairs: the power of before and after", "Differences or ratios?"],
   refs: ["os", "NIST/SEMATECH e-Handbook, two-sample t-test: https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm", "Schenker and Gentleman, On Judging the Significance of Differences by Examining the Overlap Between Confidence Intervals, The American Statistician 55, 2001: https://doi.org/10.1198/000313001317097960"],
@@ -516,7 +516,7 @@ lesson({
   keep: ["Draw from your sample with putting back, and the pile shows you the error of anything.", "Draw from your {b:sample}, put back:\nthe pile shows the {e:error} of anything"],
 });
 lesson({
-  id: "8.10", yt: "Better Bootstrap Intervals: Percentile, BCa and When It Breaks", thumb: { scene: 4, at: "c", words: "It breaks here", c: "r", view: [90, 90, 1740] },
+  id: "8.10", yt: "Better Bootstrap Intervals: Percentile, BCa and When It Breaks", thumb: { scene: 4, at: "end", words: "It breaks here", c: "r", view: [90, 90, 1740], keep: true },
   about: "The simple bootstrap interval is easy, but with small and skewed samples it is too short. We test it against the truth, repair it with the BCa method and the bootstrap t, and then look at the cases where the bootstrap really breaks: the maximum, very wild data, and data that hang together.",
   learn: ["The percentile interval", "The report card", "BCa: move the cuts", "Bootstrap t: your own table", "Where it breaks", "Which one should I take?"],
   refs: ["Bradley Efron, Better Bootstrap Confidence Intervals, JASA 82, 1987: https://doi.org/10.1080/01621459.1987.10478410", "SciPy, scipy.stats.bootstrap: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html", "Tim Hesterberg, What Teachers Should Know About the Bootstrap, 2015: https://doi.org/10.1080/00031305.2015.1089789"],
@@ -574,7 +574,7 @@ lesson({
   keep: ["Take B C a, look at the pile, and draw the way you collected.", "Take {e:BCa}, look at the {b:pile},\nand draw the way you {o:collected}"],
 });
 lesson({
-  id: "8.11", yt: "The Delta Method: How Errors Travel Through a Formula", thumb: { scene: 1, at: "e", words: "error × slope", c: "o", view: [90, 90, 1740] },
+  id: "8.11", yt: "The Delta Method: How Errors Travel Through a Formula", thumb: { scene: 1, at: "e", words: "error × slope", c: "o", view: [30, 70, 1880], keep: true },
   about: "You know the error of a number. But what is the error of its square, its logarithm, or of a ratio of two numbers? The delta method answers with one simple idea: zoom in, and every smooth curve is a straight line. So the new error is the old error times the slope.",
   learn: ["A square with an error", "Error times slope", "Logarithms: errors in percent", "The error of a ratio", "Many inputs at once", "When the line lies"],
   refs: ["NIST/SEMATECH e-Handbook, Propagation of error considerations: https://www.itl.nist.gov/div898/handbook/mpc/section5/mpc55.htm", "Gary W. Oehlert, A Note on the Delta Method, The American Statistician 46, 1992: https://doi.org/10.1080/00031305.1992.10475842", "os"],

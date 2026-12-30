@@ -285,7 +285,7 @@ lesson({
   keep: ["A test can raise a false alarm, or it can miss. Only better data make both rare.", "{r:False alarm} or {p:miss}:\nonly better data make both rare"],
 });
 lesson({
-  id: "9.6", yt: "Statistical Power Explained: Can Your Study See It?", thumb: { scene: 1, at: "f", words: "Can you see it?", c: "o", view: [90, 90, 1740] },
+  id: "9.6", yt: "Statistical Power Explained: Can Your Study See It?", thumb: { scene: 1, at: "f", words: "Can you see it?", c: "o", view: [90, 90, 1740], keep: true },
   about: "Power is the chance that your study finds an effect that is really there. We turn the four dials that change it, draw the power curve, and look at what happens in small studies: they miss most effects, and the ones that they find look far too large. This is called the winner's curse.",
   learn: ["The torch in the dark", "Four dials", "The power curve", "Small studies miss", "The winner's curse", "Power after the study"],
   refs: ["Gelman and Carlin, Beyond Power Calculations, 2014: https://doi.org/10.1177/1745691614551642", "Hoenig and Heisey, The Abuse of Power, The American Statistician 55, 2001: https://doi.org/10.1198/000313001300339897", "os"],
@@ -342,7 +342,7 @@ lesson({
   keep: ["Power is the chance to find what is there. Small studies miss a lot, and exaggerate the rest.", "{o:Power}: the chance to find what is there.\nSmall studies {r:miss}, and {r:exaggerate}"],
 });
 lesson({
-  id: "9.7", yt: "Sample Size Calculation: How Many Do You Need for a Test?", thumb: { scene: 2, at: "d", words: "n = 16 / d²", c: "g", view: [90, 90, 1740] },
+  id: "9.7", yt: "Sample Size Calculation: How Many Do You Need for a Test?", thumb: { scene: 2, at: "end", words: "n = 16 / d²", c: "g", view: [90, 60, 1740], keep: true },
   about: "Before every good study stands one calculation. We put the effect, the noise, alpha and power together into one formula, shorten it to a rule that you can do in your head, sixteen over d squared, and use it for means, for shares, and with real software. And we talk about the most difficult number: the effect that matters.",
   learn: ["Four numbers, one answer", "Where the formula comes from", "Sixteen over d squared", "Two shares", "Which effect?", "Code and practice"],
   refs: ["statsmodels, TTestIndPower: https://www.statsmodels.org/stable/generated/statsmodels.stats.power.TTestIndPower.html", "R documentation, power.t.test: https://stat.ethz.ch/R-manual/R-devel/library/stats/html/power.t.test.html", "os"],
@@ -570,7 +570,7 @@ lesson({
   keep: ["The interval holds all truths that a test would not reject.", "The interval: all truths\nthat a test would {e:not reject}"],
 });
 lesson({
-  id: "9.11", yt: "Equivalence Tests: How to Show That Two Things Are the Same", thumb: { scene: 3, at: "d", words: "Really the same?", c: "e", view: [90, 90, 1740] },
+  id: "9.11", yt: "Equivalence Tests: How to Show That Two Things Are the Same", thumb: { scene: 3, at: "d", words: "Really the same?", c: "e", view: [30, 70, 1880], keep: true },
   about: "Sometimes you want to show that there is no difference: the cheaper medicine works just as well, the new machine is just as exact. A large p-value cannot show that. You need a margin, and an interval that fits inside it. We go through equivalence, the two one-sided tests, and non-inferiority.",
   learn: ["When the same is good news", "Why a large p is not enough", "The margin", "Does the interval fit?", "Two one-sided tests", "Not worse: non-inferiority"],
   refs: ["Daniel Lakens, Equivalence Tests: A Practical Primer, 2017: https://doi.org/10.1177/1948550617697177", "FDA, Statistical Approaches to Establishing Bioequivalence: https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/FDA/Statistical-Approaches-to-Establishing-Bioequivalence.pdf", "statsmodels, ttost_ind: https://www.statsmodels.org/stable/generated/statsmodels.stats.weightstats.ttost_ind.html"],

@@ -228,7 +228,7 @@ lesson({
   keep: ["Two proportions: mix them for the test, not for the interval. And always show both.", "{e:Mix} for the test, not for the interval.\nAlways show {b:both} {o:proportions}"],
 });
 lesson({
-  id: "10.5", yt: "Chi-Square Test of Independence, Explained Visually", thumb: { scene: 1, at: "e", words: "What did you expect?", c: "p", view: [90, 90, 1740] },
+  id: "10.5", yt: "Chi-Square Test of Independence, Explained Visually", thumb: { scene: 1, at: "end", words: "What did you expect?", c: "p", view: [90, 50, 1740], keep: true },
   about: "Do young and older people get their news in different ways? A table of counts gives the answer, if you know what you would have expected. We build the expected counts, add up the surprises to chi-square, find the cells that cause it, and measure how strong the link really is.",
   learn: ["A table of counts", "What would you expect?", "Add up the surprises", "The chi-square curve", "Which cell is it?", "How strong is it?"],
   refs: ["os", "NIST, Chi-square test for independence: https://www.itl.nist.gov/div898/handbook/prc/section4/prc45.htm", "SciPy, scipy.stats.chi2_contingency: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.chi2_contingency.html"],
@@ -399,7 +399,7 @@ lesson({
   keep: ["Few people: count all the tables. The same people twice: look only at those who changed.", "Few people: {e:count} all tables.\nThe same people twice: only the {g:changers}"],
 });
 lesson({
-  id: "10.8", yt: "Mann-Whitney U Test: Comparing Groups by Ranks", thumb: { scene: 1, at: "e", words: "Forget the numbers", c: "p", view: [90, 90, 1740] },
+  id: "10.8", yt: "Mann-Whitney U Test: Comparing Groups by Ranks", thumb: { scene: 1, at: "end", words: "Forget the numbers", c: "p", view: [90, 90, 1740], keep: true },
   about: "One customer waited ninety-five minutes, and the t-test goes blind. Replace the numbers by their ranks, and everything is clear again. We calculate U as a series of duels, shuffle the ranks to get p, and look closely at what the Mann-Whitney test really says. It is not the median.",
   learn: ["One wild value", "Ranks instead of numbers", "A series of duels", "All ways to deal the ranks", "What it truly tests", "In code, and in words"],
   refs: ["os", "SciPy, scipy.stats.mannwhitneyu: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html", "Divine and others, The Wilcoxon-Mann-Whitney Procedure Fails as a Test of Medians, 2018: https://doi.org/10.1080/00031305.2017.1305291"],
@@ -570,7 +570,7 @@ lesson({
   keep: ["More than two groups: rank them all together, or inside each person. And only then look at pairs.", "Different people: rank {b:all together}.\nThe same people: rank {o:inside} each one"],
 });
 lesson({
-  id: "10.11", yt: "Levene and Brown-Forsythe: Comparing Spreads", thumb: { scene: 0, at: "d", words: "Same average!", c: "o", view: [90, 90, 1740] },
+  id: "10.11", yt: "Levene and Brown-Forsythe: Comparing Spreads", thumb: { scene: 0, at: "d", words: "Same average!", c: "o", view: [30, 70, 1880], keep: true },
   about: "Two machines fill bottles. Both reach one hundred millilitres on average, but one of them is wild. How do you test a spread? The old F-test is the obvious idea, and a dangerous one: with slightly heavy tails, it rings five times too often. We build the better test from an idea you already know.",
   learn: ["Two machines", "The obvious test", "Why it is fragile", "Turn spreads into means", "By hand", "When you need it"],
   refs: ["os", "NIST, Levene test for equality of variances: https://www.itl.nist.gov/div898/handbook/eda/section3/eda35a.htm", "SciPy, scipy.stats.levene: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.levene.html"],
@@ -684,7 +684,7 @@ lesson({
   keep: ["Draw before you test. And above all, ask how the data was made: independence matters most.", "Draw before you test.\n{r:Independence} matters most"],
 });
 lesson({
-  id: "10.13", yt: "Which Statistical Test Do I Need? The Complete Map", thumb: { scene: 1, at: "d", words: "Which test?", c: "g", view: [90, 90, 1740] },
+  id: "10.13", yt: "Which Statistical Test Do I Need? The Complete Map", thumb: { scene: 1, at: "end", words: "Which test?", c: "g", view: [90, 50, 1740], keep: true },
   about: "t-test, chi-square, Mann-Whitney, McNemar: which one do you need? Three questions lead you to the right test every time: what kind of answer, how many groups, and do they belong together? We build the map, practise it with real cases, and discover the secret that most tests are one and the same.",
   learn: ["Three questions", "Numbers", "Yes or no, and categories", "Two numbers together", "Practice", "The big secret"],
   refs: ["os", "UCLA, Choosing the correct statistical test: https://stats.oarc.ucla.edu/other/mult-pkg/whatstat/", "Jonas Lindeløv, Common statistical tests are linear models: https://lindeloev.github.io/tests-as-linear/"],

@@ -1,6 +1,6 @@
 // Module 5: probability
 lesson({
-  id: "5.1", yt: "What Does a Probability Mean?", thumb: { scene: 1, at: "d", words: "What is 70%?", c: "o", view: [150, 60, 1640] },
+  id: "5.1", yt: "What Does a Probability Mean?", thumb: { scene: 1, at: "d", words: "What is 70%?", c: "o", view: [150, 60, 1640], keep: true },
   about: "A seventy percent chance of rain. It stays dry. Was the forecast wrong? We look at the two meanings of a probability: what happens in the long run, and how strongly you believe something. We toss a coin ten thousand times, see that luck is never paid back, and learn how to test a person who says seventy percent.",
   learn: ["Why one day cannot prove a forecast wrong", "The long run: how a proportion settles", "Chance does not pay back", "Probability as a degree of belief", "Calibration: testing a forecaster", "A probability is a model, even for a coin"],
   refs: ["John Kerrich, An Experimental Introduction to the Theory of Probability, 1946 (10,000 tosses, 5,067 heads), described in: https://arxiv.org/abs/2310.04153", "František Bartoš and others, Fair coins tend to land on the same side they started: Evidence from 350,757 flips, 2023: https://arxiv.org/abs/2310.04153", "Alan Hájek, Interpretations of Probability, Stanford Encyclopedia of Philosophy: https://plato.stanford.edu/entries/probability-interpret/"],
@@ -117,7 +117,7 @@ lesson({
 });
 
 lesson({
-  id: "5.3", yt: "Permutations and Combinations: Counting Without Listing", thumb: { scene: 1, at: "f", words: "52! orders", c: "o", view: [150, 60, 1640] },
+  id: "5.3", yt: "Permutations and Combinations: Counting Without Listing", thumb: { scene: 1, at: "f", words: "52! orders", c: "o", view: [20, 40, 1900], keep: true },
   about: "Shuffle a deck of cards well, and you hold an order that very probably nobody has ever held before. How do we know? We count without listing. One simple rule, multiply the choices, gives you codes, orders, podiums and lottery tickets. And one question decides everything: does the order matter?",
   learn: ["Multiply the choices", "Orders: the factorial", "Some places, where the order matters", "Choosing a group, where it does not", "The lottery in numbers", "Combinations inside a probability"],
   refs: ["os", "ims", "Eric Weisstein, Binomial Coefficient, Wolfram MathWorld: https://mathworld.wolfram.com/BinomialCoefficient.html"],
@@ -234,7 +234,7 @@ lesson({
 });
 
 lesson({
-  id: "5.5", yt: "Independence: What It Means and How It Is Wrongly Assumed", thumb: { scene: 0, at: "e", words: "Does it change anything?", c: "p", view: [150, 60, 1640] },
+  id: "5.5", yt: "Independence: What It Means and How It Is Wrongly Assumed", thumb: { scene: 0, at: "end", words: "Does it change anything?", c: "p", view: [90, 80, 1740], keep: true },
   about: "Two events are independent, if knowing one tells you nothing about the other. Then, and only then, you may multiply. This lesson shows what that looks like in a picture, how a wrong multiplication helped to send an innocent mother to prison, and why your rows of data are often less independent than you think.",
   learn: ["Knowing one does not change the other", "Independence as a picture", "When you may multiply", "The case of Sally Clark", "Independent is not the same as separate", "Dependent rows in your data"],
   refs: ["Royal Statistical Society, letter to the Lord Chancellor on the Sally Clark case, 2002: https://www.rss.org.uk/RSS/media/File-library/Membership/Sections/2020/Sally-Clark-RSS-letter-2002.pdf", "Stephen Watkins, Conviction by mathematical error?, BMJ 320, 2000: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1117305/", "os"],
@@ -526,7 +526,7 @@ lesson({
 });
 
 lesson({
-  id: "5.10", yt: "Monte Carlo Simulation: Let the Computer Roll the Dice", thumb: { scene: 2, at: "f", words: "Throw darts, get π", c: "o", view: [90, 60, 1740] },
+  id: "5.10", yt: "Monte Carlo Simulation: Let the Computer Roll the Dice", thumb: { scene: 2, at: "f", words: "Throw darts, get π", c: "o", view: [90, 60, 1740], keep: true },
   about: "If a probability is too hard to calculate, play the game ten thousand times and count. That is the Monte Carlo method. We test it on dice, throw darts to find pi, see how large its error is and why it shrinks so slowly, and then answer a question that has no easy formula: how many packets do you need to fill a sticker album?",
   learn: ["The idea from a game of cards", "Build, run, count", "Finding pi with darts", "The error, and why it shrinks slowly", "A question without an easy formula", "Five lines in Python and R"],
   refs: ["Roger Eckhardt, Stan Ulam, John von Neumann, and the Monte Carlo Method, Los Alamos Science 15, 1987: https://mcnp-green.lanl.gov/pdf_files/Article_1987_LAS_Eckhardt_131--141.pdf", "Los Alamos National Laboratory, Hitting the jackpot: the birth of the Monte Carlo method: https://discover.lanl.gov/publications/actinide-research-quarterly/first-quarter-2023/hitting-the-jackpot-the-birth-of-the-monte-carlo-method/", "NumPy documentation, random Generator: https://numpy.org/doc/stable/reference/random/generator.html"],

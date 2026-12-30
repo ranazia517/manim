@@ -1,6 +1,6 @@
 // Module 26: Space, smoothness and networks
 lesson({
-  id: "26.1", yt: "Density Estimation: Kernels, Bandwidth and Hidden Bumps", thumb: { scene: 1, at: "c", words: "How many bumps?", c: "g", view: [90, 90, 1740] },
+  id: "26.1", yt: "Density Estimation: Kernels, Bandwidth and Hidden Bumps", thumb: { scene: 1, at: "c", words: "How many bumps?", c: "g", view: [90, 90, 1740], keep: true },
   about: "A histogram depends on where the boxes start. There's a smoother way: put a small hill on every point, and add them up. But how wide should the hills be? With 82 galaxies, that question decides how the universe is built.",
   learn: ["The trouble with boxes", "A hill for every point", "How wide?", "Letting the data choose", "Edges and two dimensions", "Use it with care"],
   refs: ["Data, 82 galaxies: https://vincentarelbundock.github.io/Rdatasets/doc/MASS/galaxies.html", "Roeder, 1990: https://doi.org/10.1080/01621459.1990.10474918", "isl"],
@@ -45,7 +45,7 @@ lesson({
   keep: ["A small hill on every point, and add them up. The width decides what you'll see.", "A hill on every point.\n{g:The width} decides"],
 });
 lesson({
-  id: "26.2", yt: "LOESS: A Curve That Follows the Data", thumb: { scene: 1, at: "a", words: "A sliding window", c: "o", view: [90, 90, 1740] },
+  id: "26.2", yt: "LOESS: A Curve That Follows the Data", thumb: { scene: 1, at: "a", words: "A sliding window", c: "o", view: [90, 90, 1740], keep: true },
   about: "An engine, 88 measurements, and a curve that no straight line can follow. LOESS slides a window over the data and draws a tiny regression in each one. We build it by hand, choose the span with cross-validation, and find out what it can't do.",
   learn: ["An engine", "The sliding window", "The span", "Choosing it", "Stubborn outliers", "Where it ends"],
   refs: ["Cleveland, 1979: https://doi.org/10.1080/01621459.1979.10481038", "Cleveland and Devlin, 1988: https://doi.org/10.1080/01621459.1988.10478639", "Data, ethanol engine: https://vincentarelbundock.github.io/Rdatasets/doc/lattice/ethanol.html"],
@@ -90,7 +90,7 @@ lesson({
   keep: ["Slide a window along, draw a tiny line in it, keep only the middle. Ask the neighbours, not the whole world.", "Ask {g:the neighbours},\nnot the whole world"],
 });
 lesson({
-  id: "26.3", yt: "Gaussian Processes: A Bell Curve Over Whole Curves", thumb: { scene: 1, at: "c", words: "All curves at once", c: "p", view: [90, 90, 1740] },
+  id: "26.3", yt: "Gaussian Processes: A Bell Curve Over Whole Curves", thumb: { scene: 1, at: "c", words: "All curves at once", c: "p", view: [90, 90, 1740], keep: true },
   about: "Five measurements, and infinitely many curves that fit. A Gaussian process keeps all of them, and tells you at each place how sure it is. Then we let it loose on the carbon dioxide in the air, and see honestly where its self-confidence ends.",
   learn: ["Infinitely many curves", "A bell over curves", "The kernel", "Letting the data decide", "Carbon dioxide", "Good and bad"],
   refs: ["Rasmussen and Williams, 2006 (free book): https://gaussianprocess.org/gpml/", "Data, Mauna Loa: https://gml.noaa.gov/ccgg/trends/data.html"],
@@ -135,7 +135,7 @@ lesson({
   keep: ["Keep all the curves that fit. Where they fan out, you know little.", "Keep {g:all the curves} that fit.\nThe fan shows what you don't know"],
 });
 lesson({
-  id: "26.4", yt: "Data on a Map: Spatial Autocorrelation and Moran's I", thumb: { scene: 1, at: "c", words: "Is it a cluster?", c: "r", view: [90, 90, 1740] },
+  id: "26.4", yt: "Data on a Map: Spatial Autocorrelation and Moran's I", thumb: { scene: 1, at: "c", words: "Is it a cluster?", c: "r", view: [90, 90, 1740], keep: true },
   about: "A map with red spots, and everyone asks: is there something there? Our eyes see clusters even in pure chance. With a hundred counties in North Carolina and a famous data set on sudden infant deaths, we learn to measure whether neighbours really are alike.",
   learn: ["The eye sees clusters", "Who's a neighbour?", "Moran's I", "Shuffling the map", "Hot spots", "What it does to regressions"],
   refs: ["Moran, 1950: https://doi.org/10.1093/biomet/37.1-2.17", "Anselin, 1995, local indicators: https://doi.org/10.1111/j.1538-4632.1995.tb00338.x", "Data, North Carolina: https://r-spatial.github.io/spdep/articles/sids.html"],
@@ -180,7 +180,7 @@ lesson({
   keep: ["Your eye sees clusters everywhere. Shuffle the map, and you'll know.", "The eye sees clusters {r:everywhere}.\nShuffle the map"],
 });
 lesson({
-  id: "26.5", yt: "Kriging: Predicting Where Nobody Measured", thumb: { scene: 3, at: "c", words: "What's in between?", c: "o", view: [90, 90, 1740] },
+  id: "26.5", yt: "Kriging: Predicting Where Nobody Measured", thumb: { scene: 3, at: "c", words: "What's in between?", c: "o", view: [90, 90, 1740], keep: true },
   about: "A river in the Netherlands, 155 soil samples, and zinc in the ground. What's the value under your garden, where nobody has drilled? Kriging draws the whole map, and a second one that shows how much it can be trusted.",
   learn: ["155 holes", "The variogram", "Fitting it", "The best mixture", "The second map", "Traps"],
   refs: ["Matheron, 1963: https://doi.org/10.2113/gsecongeo.58.8.1246", "Data, the river Meuse: https://rsbivand.github.io/sp/reference/meuse.html", "Pebesma and Bivand, Spatial Data Science (free book): https://r-spatial.org/book/"],
@@ -225,7 +225,7 @@ lesson({
   keep: ["Ask the data how far resemblance reaches. Then mix the neighbours, and show where you don't know.", "How far does {g:resemblance} reach?\nThen mix the neighbours"],
 });
 lesson({
-  id: "26.6", yt: "Disease Maps and Small Numbers: Why the Extremes Are Always Small", thumb: { scene: 0, at: "c", words: "Worst AND best", c: "r", view: [90, 90, 1740] },
+  id: "26.6", yt: "Disease Maps and Small Numbers: Why the Extremes Are Always Small", thumb: { scene: 0, at: "c", words: "Worst AND best", c: "r", view: [90, 90, 1740], keep: true },
   about: "Which counties have the highest rate? The small ones. And the lowest? Also the small ones! We find out why, put it right with a pinch of borrowed strength, and check with later data whether it really works.",
   learn: ["Worst and best", "The funnel", "Borrowing", "Did it work?", "Asking the neighbours", "An honest map"],
   refs: ["Clayton and Kaldor, 1987: https://doi.org/10.2307/2532003", "Besag, York and Mollié, 1991: https://doi.org/10.1007/BF00116466", "Data, North Carolina: https://r-spatial.github.io/spdep/articles/sids.html"],
@@ -270,7 +270,7 @@ lesson({
   keep: ["Small places have the most extreme rates, at both ends. Let them borrow some strength.", "The extremes are {r:small}.\nLet them {g:borrow strength}"],
 });
 lesson({
-  id: "26.7", yt: "Point Patterns: Clustered, Random or Regular?", thumb: { scene: 2, at: "a", words: "Which one is random?", c: "g", view: [90, 90, 1740] },
+  id: "26.7", yt: "Point Patterns: Clustered, Random or Regular?", thumb: { scene: 2, at: "a", words: "Which one is random?", c: "g", view: [90, 90, 1740], keep: true },
   about: "Trees, cells, and the dead of Soho in 1854. When the data are the places themselves, we ask: do they attract each other, avoid each other, or is it chance? Three pictures, three answers, and John Snow's famous pump.",
   learn: ["The pump", "Three patterns", "Counting boxes", "Ripley's K", "Why are they together?", "Cases need people"],
   refs: ["Ripley, 1977: https://doi.org/10.1111/j.2517-6161.1977.tb01615.x", "Data, John Snow's map: https://vincentarelbundock.github.io/Rdatasets/doc/HistData/Snow.deaths.html", "Data, pines, seedlings and cells: https://cran.r-project.org/package=spatstat.data"],
@@ -315,7 +315,7 @@ lesson({
   keep: ["Real chance makes clumps and holes. And a map of the cases isn't enough: you need the others, too.", "Chance makes {o:clumps} and holes.\nWhere are {e:the others}?"],
 });
 lesson({
-  id: "26.8", yt: "Statistics for Networks: Why Your Friends Have More Friends Than You", thumb: { scene: 1, at: "b", words: "Your friends have more", c: "o", view: [90, 90, 1740] },
+  id: "26.8", yt: "Statistics for Networks: Why Your Friends Have More Friends Than You", thumb: { scene: 1, at: "b", words: "Your friends have more", c: "o", view: [90, 90, 1740], keep: true },
   about: "A karate club breaks in two, and mathematics knows almost to the person who goes with whom. We learn what's special about networks: hubs, triangles, communities, and why the normal standard errors stop working.",
   learn: ["A club breaks apart", "The friendship paradox", "Friends of friends", "Finding the groups", "Models for ties", "Contagious or alike?"],
   refs: ["Zachary, 1977: https://doi.org/10.1086/jar.33.4.3629752", "Feld, 1991: https://doi.org/10.1086/229693", "Newman, 2006: https://doi.org/10.1073/pnas.0601602103", "Shalizi and Thomas, 2011: https://doi.org/10.1177/0049124111404820"],
@@ -360,7 +360,7 @@ lesson({
   keep: ["In a network, the ties are the data. And nobody's independent of their friends, so your standard errors aren't either.", "The {g:ties} are the data.\nNobody is {o:independent} of friends"],
 });
 lesson({
-  id: "26.9", yt: "Extreme Values: The Hundred-Year Flood", thumb: { scene: 3, at: "b", words: "The 100-year flood", c: "b", view: [90, 90, 1740] },
+  id: "26.9", yt: "Extreme Values: The Hundred-Year Flood", thumb: { scene: 3, at: "b", words: "The 100-year flood", c: "b", view: [90, 90, 1740], keep: true },
   about: "How high does the dyke have to be? You've got sixty-five years of data, and need the flood that comes once in a hundred, or in ten thousand. Extreme value theory: what the largest values follow, and how honest you have to be about it.",
   learn: ["The night of the flood", "The law of the largest", "Three kinds of tails", "The return level", "Peaks over a threshold", "What's wrong with it"],
   refs: ["Fisher and Tippett, 1928: https://doi.org/10.1017/S0305004100015681", "Pickands, 1975: https://doi.org/10.1214/aos/1176343003", "Coles, An Introduction to Statistical Modeling of Extreme Values, 2001: https://doi.org/10.1007/978-1-4471-3675-0", "Milly and others, 2008: https://doi.org/10.1126/science.1151915"],
@@ -405,7 +405,7 @@ lesson({
   keep: ["The largest values follow their own law. And the hundred-year flood means one percent, every single year.", "The largest values have {g:their own law}.\n100-year flood: {r:1% every year}"],
 });
 lesson({
-  id: "26.10", yt: "Functional Data: When Each Observation Is a Curve", thumb: { scene: 4, at: "b", words: "The average that nobody is", c: "o", view: [90, 90, 1740] },
+  id: "26.10", yt: "Functional Data: When Each Observation Is a Curve", thumb: { scene: 4, at: "b", words: "The average that nobody is", c: "o", view: [90, 90, 1740], keep: true },
   about: "A year of temperatures isn't three hundred sixty-five numbers. It's one curve. We learn how to calculate with curves: average, spread and main directions, and why the average growth spurt describes no single child.",
   learn: ["One row is a curve", "From dots to a curve", "Main directions", "The average that nobody is", "Straightening time", "Curves in regression"],
   refs: ["Ramsay and Silverman, Functional Data Analysis, 2005: https://doi.org/10.1007/b98888", "Data, Canadian weather and Berkeley growth study: https://cran.r-project.org/package=fda"],
