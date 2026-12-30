@@ -3,7 +3,7 @@ lesson({
   about: "How to expand (a + b) to any whole power without multiplying brackets. You will see why Pascal's triangle and nCr count choices, how to pick out one single term, and how to handle products of brackets.",
   learn: ["Why the coefficients count choices", "Pascal's triangle and nCr", "Expanding (a + bx)ⁿ without sign and power mistakes", "One particular term, the term independent of x, and products"],
   tags: ["binomial expansion", "pascals triangle", "nCr", "term independent of x", "a level maths paper 1"],
-  thumb: { scene: 2, at: "4", words: ["(a + b)ⁿ", "in one minute"], view: [330, 130, 1240] },
+  thumb: { scene: 2, at: "4", words: ["(a + b)ⁿ", "in one minute"], focus: [150, 100, 1050, 860] },
   scenes: [
     { k: "hook", chapter: "Ten brackets",
       say: ["Expand a plus b squared. Easy. a squared, plus two a b, plus b [a]squared.", "Now a plus b to the power ten. Ten brackets! If you multiply them out one after the other, you get one thousand and twenty-four little [b!oops*0.4]products.", "But the answer has only eleven terms, and you can write it down in about a [c!ding*0.4]minute.", "To do that, we do not multiply. We [d]count."],

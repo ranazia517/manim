@@ -5,7 +5,7 @@ lesson({
   about: "You learned long division as a child. Put a 10 in place of x and you see that polynomial division is the same thing, line for line.",
   learn: ["Quotient and remainder, with numbers and with x", "Long division step by step", "Why a missing power needs a zero", "Dividing by a quadratic"],
   tags: ["polynomial division", "algebraic long division", "quotient and remainder", "polynomials", "a level maths pure 3"],
-  thumb: { scene: 1, at: "f", words: ["DIVIDE", "with x"], view: [120, 160, 1150] },
+  thumb: { scene: 1, at: "f+0.8", words: ["DIVIDE", "with x"], view: [120, 160, 1150] },
   scenes: [
     { k: "hook", chapter: "Division, but with x",
       say: ["How often does twelve go into one hundred and fifty-seven? Thirteen times, and one is left [a]over.", "Now look at this. x squared plus five x plus seven, divided by x plus [b]two.", "The answer is x plus three, and one is left [c]over. Does it look familiar?", "Put ten in the place of x. The top line is one hundred and fifty-seven. The divisor is twelve. The answer is [d!ding*0.4]thirteen.", "So a polynomial behaves like a number. And you divide it in exactly the same [e]way."],

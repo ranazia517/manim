@@ -16,6 +16,14 @@ Google Drive: `python3 drive.py list AM1.2 ...`, the batch action of the Drive c
 
 Voices and videos each take a lock, so only one of each runs at a time. Then look at frames of the finished video: `./frames.sh AM1.2`.
 
+## Thumbnails
+
+The drawing gets the left side, whole; the words get a dark panel on the right, so nothing covers anything. `thumb: { scene, at, view, words: ["white", "yellow"] }`:
+the picture takes what lies in the left two thirds of `view` at that moment, and everything that lies on it, and makes it as large as it fits.
+If something is missing or too much, give `focus: [x, y, width, height]` (page units); if no moment of the lesson makes a good picture, give a small drawing
+of its own: `thumb: { words, draw: (s) => {...} }` with every `.in(0.1)`. Words: short ones (one long word gets small); `&nbsp;` keeps two together.
+`./t thumbs AM1.1 AM1.2 ...` makes them again without a new video, copies them to $OUT when the lesson is there, and makes a sheet: LOOK at every one. After a change in a module run `node build.mjs ID` first.
+
 ## A module
 
 `lesson({ yt, about, learn, tags, refs, thumb, js, scenes })`; read `modules/AM1.1.mjs` (maths) and `modules/OP1.1.mjs`
