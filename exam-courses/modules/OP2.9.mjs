@@ -4,7 +4,7 @@ lesson({
   about: "Six exam-style questions on the whole of thermal physics, worked through step by step with marks: gas pressure, the kelvin scale, specific heat capacity, a heating curve, evaporation, and the vacuum flask. Pause, try each one, and then check your answer. The questions are written for this course.",
   learn: ["Explain gas pressure with particles", "Use pV = constant and ΔE = mcΔθ", "Read a heating curve", "Write full-mark explanations of evaporation and energy transfer"],
   tags: ["thermal physics questions", "exam practice", "specific heat capacity problems", "heating curve", "gas pressure"],
-  thumb: { scene: 0, at: "a+3.4", words: ["Thermal physics", "6 QUESTIONS"], view: [100, 90, 1720], size: 100, y: 505 },
+  thumb: { scene: 0, at: "a+3.4", words: ["Thermal physics", "6 QUESTIONS"], view: [100, 110, 1820], size: 96, y: 515 },
   js: KIT,
   scenes: [
     { k: "hook", chapter: "The whole unit in six questions",
