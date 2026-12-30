@@ -141,6 +141,10 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 134 The pitch drop nobody saw fall, Brisbane, since 1927. Verdict "Perfect pitch". `yFbl4LhW9ec`, 2 Jan 04:00
 - 135 The front door in two countries, Baarle. Verdict "Open and shut". `cQwVPZ4YbgQ`, 2 Jan 06:00
 - 136 The rat with a gold medal, Cambodia, 2020. Verdict "By a nose". `fO1ywsK_Eg0`, 2 Jan 08:00
+- 137 The town that lives underground, Coober Pedy, Australia. Verdict "I dig it". `EPprzbc9ePU`, 2 Jan 10:00
+- 138 The electric car with pedals, Sinclair C5, 1985. Verdict "Flat battery". `kRO5OGf-rAo`, 2 Jan 12:00
+- 139 The mud swimming championship, Llanwrtyd Wells, since 1985. Verdict "Swimmingly". `7xB3hq4aEEw`, 2 Jan 14:00
+- 140 The man who smells things for space, NASA. Verdict "Makes scents". `M-0hbQurlJI`, 2 Jan 16:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
@@ -149,7 +153,6 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 019 Acoustic Kitty, 1960s: the spy cat. Check the taxi story, it is disputed.
 - 024 Walkie-talkie to Vdara: the hotel "death ray", Las Vegas.
 - 026 Operation Cat Drop, Borneo: check carefully, partly legend.
-- 028 Sinclair C5, 1985: a launch in the snow.
 - 030 The Kansas City library book or Berkeley Pit geese: find something kinder.
 - Mail-carrying cats of Liege, 1870s: DROP, it was newspaper satire (RTBF, 2023).
 - Vdara: too close to 006, skip.

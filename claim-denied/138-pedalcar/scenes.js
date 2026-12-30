@@ -1,0 +1,44 @@
+const BG = ["#2f8f9a", "#3a9ea9"];
+const E = EV;
+const tag = (x, y, k, r, w, c, s, size, f = "#fff") => k > .01 ? g(x, y, k, r, cut(box(-w / 2, -size * .85, w, size * 1.7, c, 12), "big") + txt(s, 0, size * .36, size, f)) : "";
+const note = (t, a, b) => { const k = go(t, E.last + 1.9, .3, back); return k > .01 ? g(540, mix(2100, 1760, k), 1, 1, cut(box(-460, -120, 920, 240, INK, 10) + txt(a, 0, -28, 54, "#fff") + txt(b, 0, 56, 54, MUST), "big")) : ""; };
+const close = (t, o, c = BG) => plain(...c) + g(540, 2010, 1.72, sway(.5), adjuster(o));
+const ask = (id, o) => [at(id, -.12), (t) => close(t, { ...o, blink: blinkAt(end(id, .06)) })];
+
+
+const WH = "#f4f2ea", GR = "#8d93a5";
+const wheel = (x, y, r, t) => g(x, y, 1, (t * 300) % 360, cut(el(0, 0, r, r, INK)) + el(0, 0, r * .55, r * .55, "#d8dde6") + line(`M0 ${-r * .5}V${r * .5}M${-r * .5} 0H${r * .5}`, 5, GR));
+// The little trike from the side, facing right, with somebody lying in it.
+const trike = (x, y, s, t, o = {}) => g(x, y + (o.go === 0 ? 0 : 3 * Math.sin(t * 30)), s, o.r || 0, wheel(-230, -40, 58, o.go === 0 ? 0 : t)
+  + (o.rider === undefined ? g(-130, -120, 1, -16, cut(p("M-50 60L-40 -90Q0 -120 44 -90L70 60Z", o.coat || "#c0496a")) + cut(el(0, -160, 52, 58, "#e0ac86") + el(20, -166, 7, 9, INK) + line("M14 -132Q28 -126 38 -136", 6, "#6d1f2c") + (o.coat ? p("M-60 -140Q-70 -240 6 -236Q60 -230 48 -190Q0 -210 -20 -110Z", o.coat) : p("M-54 -160Q-60 -230 6 -224Q60 -220 50 -180Q0 -200 -20 -140Z", "#5a3422")))) : o.rider)
+  + cut(p("M-330 -70L-318 -190Q-270 -230 -214 -180L-150 -100L-10 -96L60 -140Q210 -130 330 -40L322 -16H-320Z", WH), "big") + line("M-300 -60H300", 10, MUST) + txt("C5", -20, -40 + 14, 40, INK) + wheel(236, -34, 42, o.go === 0 ? 0 : t)
+  + (o.ped === 0 ? "" : g(70, -150, 1, (t * 260) % 360, line("M-34 0H34", 12, GR) + box(-52, -9, 34, 18, INK, 4) + box(18, -9, 34, 18, INK, 4))));
+// The same thing from the front, as a character.
+const face = (x, y, s, o = {}) => { const m = o.who ? talk(o.who) : 0, L = o.look || 0; return g(x, y, s, o.r || 0, cut(el(-300, 420, 64, 120, INK)) + cut(el(300, 420, 64, 120, INK)) + cut(p("M-290 430Q-300 40 -170 -120Q0 -250 170 -120Q300 40 290 430Q0 500 -290 430Z", WH), "big") + p("M-140 -90Q0 -190 140 -90L120 -20Q0 -90 -120 -20Z", "#4d5f7a") + line("M-280 300Q0 370 280 300", 16, MUST) + txt("C5", 0, 420, 90, INK)
+  + (o.blink ? line("M-160 70H-60M60 70H160", 13) : cut(el(-110, 70, 66, 66, "#fff6c8") + el(110, 70, 66, 66, "#fff6c8")) + el(-110 + 22 * L, 76, 24, 28, INK) + el(110 + 22 * L, 76, 24, 28, INK)) + (o.lid ? p("M-178 66A68 68 0 0 1 -42 66Z", "#d8d5c8") + p("M42 66A68 68 0 0 1 178 66Z", "#d8d5c8") : "") + (o.sad ? line("M-170 -30L-70 -62M170 -30L70 -62", 13) : "")
+  + (m > .06 ? cut(el(0, 210, 44 + 10 * m, 8 + 38 * m, "#7a2a2a")) : line(o.sad ? "M-50 220Q0 188 50 220" : "M-50 204Q0 236 50 204", 11))); };
+const K = (o) => face(540, 860, 1.15, { who: "C", ...o });
+const seller = (o = {}) => person({ who: "P", skin: "#e0ac86", shirt: "#2f4a8a", trousers: "#2a3a6a", hat: "short", hatColor: "#c98a3a", glasses: true, deco: p("M-20 -492L0 -470L20 -492L14 -300L0 -270L-14 -300Z", RED), ...o });
+const M = (o = {}) => g(200, 1990, 1.14, sway(1.3), seller({ look: .6, armL: 14, ...o }));
+const road = (sky = "#bfe0ea") => box(-20, -20, 1120, 1960, sky, 0) + cloud(300 + 8 * T, 400, .9) + cloud(860 + 6 * T, 330, .6) + layer("M-20 1060Q300 1000 560 1050Q820 1000 1100 1050V1960H-20Z", "#7fb06a") + layer("M-20 1230H1100V1960H-20Z", "#6f6a86") + [0, 1, 2, 3, 4].map((i) => box(((i * 260 - T * 220) % 1300 + 1300) % 1300 - 130, 1420, 130, 16, "#f6efe0", 3)).join("");
+const rain = (t) => Array.from({ length: 34 }, (_, i) => { const y = (t * 1500 + i * 311) % 1700; return line(`M${(i * 173) % 1100} ${y + 200}l-12 60`, 6, "#dff1ff99"); }).join("");
+const B1 = () => plain("#c98a3a", "#d59745");
+episode({ no: "138", scenes: [
+  [0, (t) => road() + trike(mix(560, 720, clamp(t / 1.0)), 1290, 1, t) + tag(720, 600, go(t, .6, .2, back), -4, 480, RED, "PEDALS!", 118) + (t > .6 ? line("M790 700L800 1040", 12, RED) + line("M772 1010L800 1046L824 1006", 12, RED) : "") + M({ mood: 1, armR: 100, blink: blinkAt(1.5) })],
+  ask("a1", { look: .2, lid: .2, brow: .9 }),
+  [at("p2", -.2), (t) => { const k = t > E.cold, q = clamp((t - E.cold) / 1.0); return box(-20, -20, 1120, 1960, "#cfe0ee", 0) + layer("M-20 1060Q300 1000 560 1050Q820 1000 1100 1050V1960H-20Z", "#eef5fa") + layer("M-20 1230H1100V1960H-20Z", "#fff") + trike(720, 1300, .95, t, { go: k ? 0 : 1 }) + lite(() => Array.from({ length: 40 }, (_, i) => el((i * 173 + 30 * Math.sin(t + i)) % 1080, 260 + (i * 211 + t * 240) % 1100, 9, 9, "#fff")).join("")) + (k ? g(720, 620, 1.3, 0, cut(box(-160, -70, 320, 140, INK, 14) + box(160, -30, 26, 60, INK, 4), "big") + box(-142, -52, mix(284, 24, q), 104, q > .6 ? RED : "#3f9a55", 6)) : tag(720, 600, go(t, at("p2") + .4, .2, back), -4, 380, "#3b5fa0", "1985", 140)) + M({ mood: k ? -.5 : .6, armR: 60, blink: blinkAt(at("p2", 1.8)) }); }],
+  [at("c1", -.35), (t) => B1() + K({ look: .7, lid: 1, blink: blinkAt(end("c1", .1)) }) + g(880, 480, 1, 0, cut(el(0, 0, 120, 80, "#fff"), "big") + el(-90, 110, 26, 20, "#fff") + txt("...", 0, 10, 100))],
+  ask("a2", { look: -.3, lid: .1, brow: 1 }),
+  [at("p3", -.2), (t) => road() + g(800, 1290, 1, 0, cut(box(-220, -640, 560, 560, "#c0392f", 14), "big") + box(-190, -600, 500, 170, "#bfe8ee", 8) + cut(box(-240, -190, 600, 90, "#d8dde6", 8)) + el(-150, -260, 40, 40, "#fff3a8") + el(270, -260, 40, 40, "#fff3a8") + txt("LORRY", 60, -300, 74, "#fff") + cut(box(-200, -100, 110, 110, INK, 14)) + cut(box(210, -100, 110, 110, INK, 14))) + trike(640, 1370, .66, t) + (t > E.bump ? line(`M470 1165H1010`, 9, MUST, 'stroke-dasharray="26 18"') : "") + tag(720, 540, go(t, E.bump, .2, back), -4, 480, INK, "TOO LOW", 112) + M({ mood: -.4, armR: 100, blink: blinkAt(at("p3", 1.2)) })],
+  [at("c2", -.3), (t) => B1() + K({ look: Math.sin(t * 3), blink: blinkAt(end("c2", .1)) }) + g(200, 480, 1, 0, wheel(0, 0, 120, t * .4)) + g(890, 480, 1, 0, wheel(0, 0, 120, -t * .4))],
+  ask("a3", { look: 0, lid: .4, brow: .4 }),
+  [at("p4", -.2), (t) => { const k = t > E.coat; return road("#8fa6b8") + trike(720, 1300, 1, t, k ? { coat: "#f2c230" } : {}) + rain(t) + tag(720, 600, go(t, k ? E.coat : at("p4", .3), .2, back), -4, 550, k ? "#c98a24" : RED, k ? "RAINCOAT" : "NO ROOF", 104) + M({ mood: k ? .8 : -.4, armR: 100, blink: blinkAt(at("p4", 1.4)) }); }],
+  [at("c3", -.3), (t) => plain("#5a7a94", "#66879f") + K({ sad: 1, blink: blinkAt(end("c3", .1)) }) + rain(t) + g(540, 1610, 1, 0, layer(`M-560 0Q-420 ${-30 + 12 * Math.sin(t * 4)} -280 0T0 0T280 0T560 0V400H-560Z`, "#35a7d6")) + g(800 + 10 * Math.sin(t * 2), 1590, 1.1, 6 * Math.sin(t * 3), cut(p("M-70 0Q-80 -50 -20 -46Q-20 -100 34 -96Q78 -90 66 -40Q80 40 0 44Q-60 44 -70 0Z", MUST), "big") + p("M66 -70L104 -58L68 -46Z", "#f26a2e") + el(40, -70, 8, 9, INK))],
+  ask("a4", { look: .3, lid: .4, brow: .4 }),
+  [at("p5", -.2), (t) => { const k = t > E.aug; return road() + g(720, 1000, 1, k ? 3 : -2, cut(box(-210, -210, 420, 440, "#fff", 10), "big") + box(-210, -210, 420, 120, k ? INK : RED, 10) + txt(k ? "AUGUST" : "JANUARY", 0, -124, 76, "#fff") + (k ? txt("OVER", 0, 110, 130, RED) : g(0, 170, .56, 0, trike(0, 0, 1, t)))) + tag(720, 580, go(t, at("p5"), .2, back), -4, 540, "#3f9a55", "100,000?", 108) + M({ mood: k ? -.8 : 1, armR: 100, blink: blinkAt(at("p5", 1.6)) }); }],
+  [at("c4", -.35), (t) => plain("#6d4a7a", "#785486") + K({ look: 0, lid: 1, blink: blinkAt(end("c4", .1)) }) + [150, 930].map((x) => cut(box(x - 18, 1180, 36, 480, MUST, 8) + el(x, 1170, 34, 34, MUST), "big")).join("") + line("M150 1240Q540 1500 930 1240", 30, "#a8324a") + g(540, 1690, 1, 0, cut(box(-230, -56, 460, 112, CREAM, 8), "big") + txt("DO NOT TOUCH", 0, 20, 56))],
+  [at("a5", -.45), (t) => claimForm(t, { no: "138", rows: [["VEHICLE", "Sort of"], ["ROOF", "No"], ["PEDALS", "Yes"], ["RANGE", "It depends"]], verdict: "FLAT BATTERY", ok: false, foot: ["True story.", "Sinclair C5, Britain, 1985."], bg: BG })],
+  [E.ring - .1, (t) => { const a = t - E.last, z = t > at("a6", -.1);
+    if (a > .5) { const q = clamp((a - 1.0) / 3.0), qq = q * q, x = mix(160, 1500, qq), y = 900 + (x - 160) * .42; return box(-20, -20, 1120, 1960, "#bfe0ea", 0) + sun(880, 420) + cloud(300, 380, .8) + layer("M-20 880L1100 1350V1960H-20Z", "#7fb06a") + trike(x, y - 14, .95, t, { r: 22.8, ped: 0, go: q > 0 ? 1 : 0, rider: g(-130, -14, .42, -10, adjuster({ look: .8, lid: q > 0 ? 0 : .4, brow: q > 0 ? 1 : 0, arm: q > 0 ? 160 : 10 })) }) + note(t, "The top speed was", "15 miles an hour."); }
+    return road() + face(300, 1010, .74, { who: "C", look: .8, blink: blinkAt(at("c5", 1)) }) + g(820, 1990, 1.14, sway(.7), adjuster({ look: -.7, lid: z ? .5 : .2, brow: z ? .3 : .6, blink: blinkAt(at("c5", .7)) })); }],
+] });

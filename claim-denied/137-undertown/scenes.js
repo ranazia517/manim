@@ -1,0 +1,47 @@
+const BG = ["#b5532e", "#c4623a"];
+const E = EV;
+const tag = (x, y, k, r, w, c, s, size, f = "#fff") => k > .01 ? g(x, y, k, r, cut(box(-w / 2, -size * .85, w, size * 1.7, c, 12), "big") + txt(s, 0, size * .36, size, f)) : "";
+const note = (t, a, b) => { const k = go(t, E.last + 1.9, .3, back); return k > .01 ? g(540, mix(2100, 1760, k), 1, 1, cut(box(-460, -120, 920, 240, INK, 10) + txt(a, 0, -28, 54, "#fff") + txt(b, 0, 56, 54, MUST), "big")) : ""; };
+const close = (t, o, c = BG) => plain(...c) + g(540, 2010, 1.72, sway(.5), adjuster(o));
+const ask = (id, o) => [at(id, -.12), (t) => close(t, { ...o, blink: blinkAt(end(id, .06)) })];
+
+
+const HS = "#ffcf7a", DI = "#c9713e", DK = "#a85a30", MO = "#4d4458", ML = "#665c74";
+// The desert from the side: hot sky, a thin line of ground, everything else underneath.
+const desert = (y = 700) => box(-20, -20, 1120, 1960, HS, 0) + sun(850, 380) + cloud(260 + 8 * T, 300, .6) + layer(`M-20 ${y}Q300 ${y - 26} 560 ${y}T1100 ${y - 8}V1960H-20Z`, DI) + lite(() => Array.from({ length: 26 }, (_, i) => p(poly(7, 14 + 16 * rnd(i), i * 3), DK, `transform="translate(${(i * 211) % 1080} ${y + 60 + (i * 137) % (1800 - y)})"`)).join(""));
+const room = (x, y, k, w, h, inner, c = "#ffe6c4") => k > .01 ? g(x, y, k, 0, cut(p(`M${-w / 2} ${h / 2}V${-h * .1}Q${-w / 2} ${-h / 2} 0 ${-h / 2}Q${w / 2} ${-h / 2} ${w / 2} ${-h * .1}V${h / 2}Z`, c), "big") + inner) : "";
+const bed = cut(box(-90, 40, 180, 40, "#8a5a3c") + box(-90, 10, 180, 40, "#3f7fb0", 14) + box(-88, -14, 56, 34, "#fff", 12)) + line("M50 -90V-54", 5) + el(50, -44, 20, 14, MUST);
+const church = cut(p("M-60 82V-20Q-60 -80 0 -84Q60 -80 60 -20V82Z", "#7fb7d6")) + line("M0 -60V60M-34 -20H34", 15, "#8a5a3c");
+const hotel = cut(box(-88, 20, 176, 62, "#8a5a3c")) + box(-96, 10, 192, 16, "#b98a5c") + txt("HOTEL", 0, -24, 50, RED) + el(56, 2, 18, 12, MUST);
+const pool = cut(box(-104, 14, 208, 68, "#35a7d6", 10)) + line(`M-90 ${30 + 4 * Math.sin(T * 5)}q22 -14 45 0t45 0t45 0t45 0`, 6, "#fff") + el(-30, 14, 20, 20, "#c98a62") + el(-30, 26, 32, 10, RED);
+// The mole, close up, half out of his hole.
+const mole = (x, y, s, o = {}) => { const m = o.who ? talk(o.who) : 0; return g(x, y, s, o.r || 0, cut(p("M-250 640Q-300 60 -190 -140Q-90 -290 0 -290Q90 -290 190 -140Q300 60 250 640Z", MO), "big") + el(0, 330, 150, 220, ML)
+  + cut(p("M-130 0Q0 -110 130 0Q120 130 0 140Q-120 130 -130 0Z", "#8c7f98")) + cut(el(0, -8, 62, 46, "#f08aa0"), "big") + el(-16, -22, 14, 9, "#ffd0da") + lite(() => [-1, 1].map((q) => [0, 1, 2].map((i) => line(`M${q * 96} ${40 + i * 18}L${q * 250} ${20 + i * 38}`, 5, "#fff8")).join("")).join(""))
+  + (o.blink ? line("M-112 -118H-60M60 -118H112", 11) : `<circle cx="-86" cy="-120" r="60" fill="#dff1f4"/><circle cx="86" cy="-120" r="60" fill="#dff1f4"/>` + el(-86 + 18 * (o.look || 0), -116, 14, 16, INK) + el(86 + 18 * (o.look || 0), -116, 14, 16, INK)) + `<circle cx="-86" cy="-120" r="62" fill="none" stroke="${INK}" stroke-width="13"/><circle cx="86" cy="-120" r="62" fill="none" stroke="${INK}" stroke-width="13"/>` + line("M-24 -120H24", 12)
+  + (m > .06 ? cut(el(0, 100, 38, 8 + 34 * m, "#7a2a2a")) + box(-15, 86, 30, 20, "#fff", 4) : line("M-40 92Q0 116 40 92", 9, INK))
+  + [-1, 1].map((q) => g(q * 215, 330 + (q > 0 ? 0 : 6) + 8 * m, [q, 1], -14, cut(el(0, 0, 92, 70, "#f0a0b0"), "big") + [-50, -17, 17, 50].map((a) => cut(p(`M${a - 13} 40L${a} 112L${a + 13} 40Z`, "#fff1dc"))).join(""))).join("")); };
+const B1 = () => plain("#7d4a2c", "#8a5534") + lite(() => Array.from({ length: 18 }, (_, i) => p(poly(7, 16 + 18 * rnd(i), i * 3), "#6b3d23", `transform="translate(${(i * 233) % 1080} ${340 + (i * 307) % 1500})"`)).join(""));
+const N = (o) => mole(540, 960, 1.15, { who: "C", ...o });
+const man = (o = {}) => person({ who: "P", skin: "#d59a70", shirt: "#e8a03a", trousers: "#5a5a70", hat: "hard", hatColor: "#f3d23a", moustache: "#6d4527", ...o });
+const M = (o = {}) => g(200, 1990, 1.14, sway(1.3), man({ look: .6, armL: 14, ...o }));
+const cave = () => box(-20, 780, 420, 1200, "#ffe6c4", 0);
+const opal = (x, y, s, i) => g(x, y, s, i * 40 + 6 * Math.sin(T * 3 + i), cut(p(poly(7, 44, i * 5), ["#7fe0d6", "#b79cf0", "#8fd0ff", "#ffb0d0"][i % 4]), "big") + p("M-14 -16L6 -22L0 0Z", "#fff"));
+episode({ no: "137", scenes: [
+  [0, (t) => desert() + room(720, 1000, 1, 560, 420, g(-110, 60, 1.5, 0, bed) + g(150, 70, 1.4, 0, cut(box(-60, -30, 120, 90, "#8a5a3c")) + box(-46, -18, 92, 60, "#7fe0d6"))) + line("M640 690V620M640 620h30", 20, "#8d93a5") + tag(720, 560, go(t, .45, .2, back), -4, 640, RED, "UNDERGROUND", 92) + M({ mood: 1, armR: 60, blink: blinkAt(1.5) })],
+  ask("a1", { look: .2, lid: .2, brow: .9 }),
+  [at("p2", -.2), (t) => box(-20, -20, 1120, 1960, "#ffb45a", 0) + g(720, 720, 2.1 + .06 * Math.sin(t * 5), 0, sun(0, 0)) + layer("M-20 1180Q400 1140 1100 1180V1960H-20Z", DI) + [0, 1, 2].map((i) => line(`M${520 + i * 170} ${1130}q${26 * Math.sin(t * 6 + i)} -40 0 -80t0 -80`, 9, "#fff6")).join("") + tag(720, 720, go(t, E.hot, .2, back), -4, 420, RED, "49°C", 150) + M({ mood: -.6, armR: 128, blink: blinkAt(at("p2", 1.6)) }) + [0, 1, 2].map((i) => { const k = (t * .9 + i / 3) % 1; return p("M0 -22Q18 6 0 14Q-18 6 0 -22Z", "#6fc3ea", `transform="translate(${110 + i * 90} ${1260 + k * 150})"`); }).join("")],
+  [at("c1", -.35), (t) => B1() + N({ look: .3, blink: blinkAt(end("c1", .1)) })],
+  ask("a2", { look: -.3, lid: .1, brow: 1 }),
+  [at("p3", -.2), (t) => desert(600) + room(570, 790, go(t, E.r1, .2, back), 290, 260, g(0, 30, 1.1, 0, bed)) + room(890, 790, go(t, E.r2, .2, back), 290, 260, g(0, 30, 1.1, 0, church)) + room(570, 1130, go(t, E.r3, .2, back), 290, 260, g(0, 30, 1.1, 0, hotel)) + room(890, 1130, go(t, E.r4, .2, back), 290, 260, g(0, 30, 1.1, 0, pool)) + M({ mood: 1, armR: 100, blink: blinkAt(at("p3", 1.2)) })],
+  [at("c2", -.3), (t) => B1() + N({ look: 0, blink: blinkAt(end("c2", .1)) }) + g(540, 1700, 1, 0, cut(el(0, 0, 330, 60, "#35a7d6"), "big") + el(-70, -10, 100, 14, "#8fd4ee")) + (() => { const k = (t * 1.2) % 1; return p("M0 -26Q20 8 0 16Q-20 8 0 -26Z", "#6fc3ea", `transform="translate(800 ${mix(300, 1690, k * k)})"`); })()],
+  ask("a3", { look: 0, lid: .4, brow: .4 }),
+  [at("p4", -.2), (t) => { const h = t > E.opal; return box(-20, -20, 1120, 1960, "#8a5030", 0) + layer("M430 420Q1000 380 1100 500V1960H400Q360 900 430 420Z", DI) + lite(() => Array.from({ length: 14 }, (_, i) => p(poly(7, 18 + 16 * rnd(i), i * 3), DK, `transform="translate(${470 + (i * 97) % 580} ${620 + (i * 173) % 760})"`)).join("")) + (h ? [0, 1, 2, 3, 4, 5].map((i) => opal(500 + (i % 3) * 200, 820 + Math.floor(i / 3) * 240 + (i % 2) * 60, 1.5 * go(t, E.opal + i * .07, .2, back) + .01, i)).join("") : g(780, 1370, .82, 0, person({ who: "", skin: "#e0ac86", shirt: "#c0496a", hat: "long", hatColor: "#7a4a2a", look: .5, mood: .4, armR: 90 + 40 * Math.sin(t * 7), holdR: g(0, 0, 1, 0, line("M0 60V-150", 16, "#8a5a3c") + line("M-80 -120Q0 -180 80 -120", 20, "#8d93a5")) }))) + tag(720, 500, go(t, h ? E.opal : at("p4"), .2, back), -4, h ? 480 : 420, h ? "#3f9a55" : "#7a5ac0", h ? "$10,000" : "OPALS", 124) + M({ mood: 1, armR: 100, blink: blinkAt(at("p4", 1.7)) }); }],
+  [at("c3", -.3), (t) => B1() + N({ look: -.6, blink: blinkAt(end("c3", .1)) }) + g(840, 1560, 1.2, 0, line(`M-90 40q40 ${-70 + 20 * Math.sin(t * 6)} 80 -10t80 ${-20 + 14 * Math.sin(t * 6)}`, 40, "#e58a86") + el(74, -4, 6, 8, INK))],
+  ask("a4", { look: .3, lid: .4, brow: .4 }),
+  [at("p5", -.2), (t) => desert(1120) + el(860, 1200, 60, 14, "#4a2a1a") + line("M860 1200V820", 12, "#fff") + cut(p(`M860 820L${990 + 8 * Math.sin(t * 6)} 866L860 912Z`, RED)) + (t > E.grass ? g(620, 1230, 1.1 * go(t, E.grass, .2, back) + .01, 0, cut(p("M-110 -10H110L130 40H-130Z", "#4a9a4a"), "big") + lite(() => Array.from({ length: 9 }, (_, i) => p(`M${-100 + i * 25} -6l8 -34l8 34Z`, "#5fb55a")).join("")) + el(0, -46, 20, 20, "#fff")) : cut(el(620, 1190, 20, 20, "#fff"))) + tag(720, 600, go(t, E.grass, .2, back), -4, 500, "#3f9a55", "NO GRASS", 108) + M({ mood: 1, armR: 70, holdR: line("M0 -30V210h50", 13, "#8d93a5"), blink: blinkAt(at("p5", 1.6)) })],
+  [at("c4", -.35), (t) => B1() + N({ look: Math.sin(t * 3), blink: blinkAt(end("c4", .1)) }) + g(250, 700, 1, 14, line("M0 200V-120", 12, "#fff") + cut(p("M0 -120L120 -80L0 -40Z", RED)) + txt("18", 40, -66, 40, "#fff"))],
+  [at("a5", -.45), (t) => claimForm(t, { no: "137", rows: [["ADDRESS", "Under here"], ["OUTSIDE", "Too hot"], ["VIEW", "None"], ["FOUND", "Opals"]], verdict: "I DIG IT", ok: true, foot: ["True story.", "Coober Pedy, Australia."], bg: BG })],
+  [E.ring - .1, (t) => { const a = t - E.last, z = t > at("a6", -.1);
+    if (a > .5) { const q = clamp((a - 1.2) / 1.0), u = go(t, E.last + 2.8, .35, back); return box(-20, -20, 1120, 1960, HS, 0) + g(820, 470, 1.4, 0, sun(0, 0)) + el(340, 1500, 230, 44, "#4a2a1a") + (q < 1 ? g(340, 1560 + 1000 * q * q, .95, 0, adjuster({ look: .4, lid: .1, brow: .8, arm: 30 })) : "") + (u > .01 ? g(780, mix(2000, 1330, u), .62, 0, mole(0, 0, 1, { look: -.8, blink: blinkAt(E.last + 4.2) })) : "") + layer("M-20 1500H112Q130 1546 340 1546Q550 1546 568 1500H1100V1960H-20Z", DI) + note(t, "About 6 in 10 people", "there live underground."); }
+    return B1() + room(540, 1240, 1, 1000, 1500, "", "#ffe6c4") + mole(290, 1120, .74, { who: "C", look: .8, blink: blinkAt(at("c5", 1)) }) + g(820, 1990, 1.14, sway(.7), adjuster({ look: -.7, lid: z ? .5 : .2, brow: z ? .3 : .6, blink: blinkAt(at("c5", .7)) })); }],
+] });
