@@ -121,6 +121,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 114 The goat that was president, Whangamomona, since 1989. Verdict "Goat the vote". `eR59zgyj_wg`, 31 Dec 12:00
 - 115 The ball of twine that keeps growing, since 1953. Verdict "No strings". `2sPkxEngGCQ`, 31 Dec 14:00
 - 116 A free burger for every gold medal, 1984. Verdict "Toast". `wYqyPfb-oB0`, 31 Dec 16:00
+- 117 The goldfish that drove a car, 2022. Verdict "O-fish-al". `zak_nu4bnys`, 31 Dec 18:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 - 115 The ball of twine that keeps growing, since 1953. Verdict "No strings". For 31 Dec 14:00 UTC.
