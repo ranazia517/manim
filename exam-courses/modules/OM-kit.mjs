@@ -33,6 +33,18 @@ window.CLOCK = (s, x, y, r, T) => {
 // A product as an area: cols and rows are [label, size in pixels]; cells[j][i] = [formula, moment, fill colour]; x, y is the top left corner.
 window.AREA = (s, x, y, cols, rows, cells, { size = 76, when = 0.4, cc = "b", rc = "r", out = 60 } = {}) => {
   const boxes = []; let yy = y; rows.forEach(([rl, h], j) => { let xx = x; cols.forEach(([cl, w], i) => { const [t, ref, c] = cells[j][i]; boxes.push(s.box(xx + w / 2, yy + h / 2, w, h, c || "#fffdf7", { st: "ink", sw: 6, r: 0 }).in(when, "fade")); if (t) FIT(s, xx + w / 2, yy + h / 2, t, size, w - 24).in(ref); if (!j && cl) s.f(xx + w / 2, y - out, cl, size, { c: cc }).in(when); xx += w; }); if (rl) s.f(x - out - 14 * (rl.length > 1 ? Math.min(rl.length, 4) : 0), yy + h / 2, rl, size, { c: rc }).in(when); yy += h; }); return boxes; };
+// A solid seen from the front and a little from above: cuboid, prism, cylinder, cone, sphere, half, pyramid, tetra; w wide, h high. SOL.off(w, h) is the step to the back.
+window.SOL = (s, kind, x, y, w, h, c = "blue", { d, o = 0.22, k = 7 } = {}) => s.g(x, y, (g) => {
+  const D = d ?? Math.min(w, h) * 0.42, a = D, b = -D * 0.62, W = w / 2, H = h / 2, L = (p) => g.ln(p, "ink", k), Q = (p) => g.ln(p, "#8b8678", k * 0.7, { dash: "14 12" }), F = (p, u = o) => g.poly(p, c, { o: u, st: "ink", sw: k }), R = W, r = W * 0.27, E = (yy, low) => ("M" + (-R) + " " + (yy) + "A" + (R) + " " + (r) + " 0 0 " + (low ? 0 : 1) + " " + (R) + " " + (yy));
+  if (kind === "cuboid") { Q([[-W + a, H + b], [-W + a, -H + b]]); Q([[-W + a, H + b], [-W, H]]); Q([[-W + a, H + b], [W + a, H + b]]); F([[-W, H], [W, H], [W, -H], [-W, -H]]); F([[-W, -H], [-W + a, -H + b], [W + a, -H + b], [W, -H]], o * 0.5); F([[W, H], [W + a, H + b], [W + a, -H + b], [W, -H]], o * 1.7); }
+  if (kind === "prism") { Q([[-W + a, H + b], [-W, H]]); Q([[-W + a, H + b], [W + a, H + b]]); Q([[-W + a, H + b], [a, -H + b]]); F([[-W, H], [W, H], [0, -H]]); F([[W, H], [W + a, H + b], [a, -H + b], [0, -H]], o * 1.7); }
+  if (kind === "cylinder") { g.ln(("M" + (-R) + " " + (-H) + "V" + (H) + "A" + (R) + " " + (r) + " 0 0 0 " + (R) + " " + (H) + "V" + (-H) + "Z"), "ink", k, { fill: c, o, dash: "none" }); Q(E(H, 0)); g.ln(("" + (E(-H, 0)) + "A" + (R) + " " + (r) + " 0 0 1 " + (-R) + " " + (-H) + "Z"), "ink", k, { fill: "#fffdf7", o: 0.85, dash: "none" }); }
+  if (kind === "cone") { g.ln(("M0 " + (-H) + "L" + (-R) + " " + (H) + "A" + (R) + " " + (r) + " 0 0 0 " + (R) + " " + (H) + "Z"), "ink", k, { fill: c, o, dash: "none" }); Q(E(H, 0)); }
+  if (kind === "sphere") { g.dot(0, 0, R, c, { o, st: "ink", sw: k }); L(E(0, 1)); Q(E(0, 0)); }
+  if (kind === "half") { g.ln(("M" + (-R) + " " + (-H) + "A" + (R) + " " + (R) + " 0 0 0 " + (R) + " " + (-H)), "ink", k, { fill: c, o, dash: "none" }); g.ln(("" + (E(-H, 0)) + "A" + (R) + " " + (r) + " 0 0 1 " + (-R) + " " + (-H) + "Z"), "ink", k, { fill: "#fffdf7", o: 0.85, dash: "none" }); }
+  if (kind === "pyramid") { const A = [-W, H], B = [W - a * 0.5, H], C = [W + a * 0.5, H + b], P = [-W + a, H + b], T = [0 + a * 0.25, -H]; Q([A, P]); Q([P, C]); Q([P, T]); F([A, B, T]); F([B, C, T], o * 1.7); }
+  if (kind === "tetra") { const A = [-W, H - h * 0.12], B = [W * 0.25, H], C = [W, H - h * 0.3], T = [0, -H]; Q([A, C]); F([A, B, T]); F([B, C, T], o * 1.7); }
+});
 `;
 // lesson() with the shared drawings. In the spoken lines, A~ or AB~ is shown as A or AB and spoken letter by letter (the voice reads a single A as "uh").
 export const om = (o) => {
