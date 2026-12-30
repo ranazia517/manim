@@ -1,0 +1,179 @@
+{
+ "title": "18.6 Gibbs sampling",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Gibbs Sampling: One Variable at a Time | Statistics 18.6",
+  "about": "British coal mines, 1851 to 1962: 191 disasters. At some point the rate dropped, but when? Three unknowns at once are hard. Each one alone is easy. Gibbs sampling takes them in turn. We build it, read the answer, and see when it gets stuck.",
+  "learn": [
+   "191 disasters",
+   "One at a time",
+   "The loop",
+   "The answer",
+   "The narrow valley",
+   "Where it came from"
+  ],
+  "references": [
+   "Carlin, Gelfand and Smith, Changepoint problems, 1992: https://doi.org/10.2307/2347570",
+   "Jarrett, the coal-mining data, 1979: https://doi.org/10.1093/biomet/66.1.191",
+   "Geman and Geman, 1984: https://doi.org/10.1109/TPAMI.1984.4767596",
+   "Casella and George, Explaining the Gibbs Sampler, 1992: https://doi.org/10.1080/00031305.1992.10475878"
+  ],
+  "tags": [
+   "gibbs sampling",
+   "change point",
+   "conditional distribution",
+   "mcmc",
+   "bugs",
+   "bayesian computation"
+  ],
+  "next": "18.7 Hamiltonian Monte Carlo"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Great Britain, eighteen fifty-one to nineteen sixty-two. Every time that at least ten people died in a coal mine, it was called a disaster. A hundred and ninety-one in a hundred and twelve years.",
+   "pause": 0.55,
+   "chapter": "The mines"
+  },
+  {
+   "id": "s0l2",
+   "text": "Look at the picture. In the first decades, there were three or four a year. Later, often a whole year without one. So at some point, something changed. But when? And how strongly?",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Our model has three unknowns. An early rate, a late rate, and the year of the change. Each year's count is a Poisson number, from module six. Three unknowns that depend on each other: whoever knows the year can calculate the rates. Whoever knows the rates can guess the year. It smells like a circle again.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "All three together: a difficult mountain. But hold two of them fixed, and the third one's child's play. Suppose the change came in eighteen ninety-one. Then the early rate's a simple problem from module seventeen: count the disasters, count the years, and you've got a gamma distribution.",
+   "pause": 0.55,
+   "chapter": "One at a time"
+  },
+  {
+   "id": "s1l2",
+   "text": "The same for the late rate. And if you know the two rates, then try all hundred and eleven possible years, and calculate how well each one fits. That gives you a list of probabilities.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "These distributions are called the full conditionals: one unknown, given everything else. And Gibbs sampling's nothing more than: draw from them in turn, over and over. In the EM algorithm, we took averages and summits. Here, we take random draws. So at the end, you don't have a point, but the whole posterior.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Watch it run. We start with a bad guess: change in nineteen ten. Draw the early rate, given this year: two point four. Draw the late rate: zero point eight. Now draw the year, given these two rates: eighteen ninety!",
+   "pause": 0.55,
+   "chapter": "The loop"
+  },
+  {
+   "id": "s2l2",
+   "text": "And round again. Early rate, with the new year. Late rate. Year. Each time, one of them moves, and the others hold still. After a few rounds, the start's forgotten.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "No step size to tune. And nothing's ever rejected! Because you draw directly from the right distribution, every proposal's accepted. In fact, Gibbs is a special case of Metropolis-Hastings, with an acceptance rate of a hundred percent. Ten lines of code, and a second of computing time.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Twenty thousand rounds later. The early rate: three point one disasters a year. The late one: zero point nine. So it fell to less than a third. The ratio's three point three, with ninety-five percent between two and a half and four and a half.",
+   "pause": 0.55,
+   "chapter": "The answer"
+  },
+  {
+   "id": "s3l2",
+   "text": "And the year? The most probable one's eighteen ninety-one, with a quarter of the probability. But eighteen ninety and eighteen eighty-nine are nearly as good. Ninety-five percent lie between eighteen eighty-six and eighteen ninety-six. It isn't a bell, but a jagged shape. No classical formula would've shown you that.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "What was the reason? In eighteen eighty-seven, a new mining law came in. That fits. But the data only say when, and not why. Perhaps it was safety lamps, or ventilation. Or the change was gradual, and our model with one jump is too simple. You could check that, with the predictive checks from module seventeen.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Gibbs moves only along the axes: right, left, up, down. Never diagonally. As long as the unknowns have little to do with each other, that's no problem. With no correlation, every draw's new.",
+   "pause": 0.55,
+   "chapter": "The valley"
+  },
+  {
+   "id": "s4l2",
+   "text": "But if two unknowns are strongly tied together, the posterior's a narrow diagonal valley. And then Gibbs climbs a staircase with tiny steps. With a correlation of zero point nine, twenty thousand draws are worth two thousand two hundred. With zero point nine nine: only a hundred and eighty!",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "What helps? Center your variables, then the intercept and the slope come apart. Or draw tied unknowns together, as a block. Or change the parameters, as with the funnel in module seventeen. The valley's not a mistake in your data. It's a mistake in how you're looking at it.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "The name comes from a paper about blurred photos, from nineteen eighty-four. Stuart and Donald Geman wanted to clean a noisy image. Each pixel's drawn anew, given its neighbours. If all the neighbours are white, it's probably white, too. Again and again, over the whole picture, and the noise disappears.",
+   "pause": 0.55,
+   "chapter": "Its history"
+  },
+  {
+   "id": "s5l2",
+   "text": "The mathematics came from statistical physics, so they named it after the physicist Josiah Willard Gibbs, who'd been dead for eighty years. In nineteen ninety, Gelfand and Smith showed the statisticians what you can do with it. Then came the program BUGS, and suddenly everybody could fit Bayesian models.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Today, Gibbs is still first choice when the conditionals are simple, and for discrete unknowns, like our year. But for many tied parameters, there's something better. The next walker doesn't grope around blindly. It's got a skateboard.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. What does Gibbs hold fixed while it draws one unknown?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. What's the acceptance rate of a Gibbs step?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Your chain crawls, and the intercept and the slope have a correlation of minus zero point nine nine. What do you try first?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: all the others.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: a hundred percent.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: center the predictor.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "If all together is too hard, take them one at a time, given the rest.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

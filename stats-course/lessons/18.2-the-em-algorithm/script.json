@@ -1,0 +1,178 @@
+{
+ "title": "18.2 The EM algorithm",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "The EM Algorithm Explained With Old Faithful | Statistics 18.2",
+  "about": "The geyser Old Faithful has two kinds of pauses, but no label tells you which is which. If you knew the groups, you could estimate them. If you knew the estimates, you could find the groups. EM breaks this circle by going round it, again and again, and climbing with every round.",
+  "learn": [
+   "Two hidden groups",
+   "Chicken and egg",
+   "E: who belongs where?",
+   "M: estimate again",
+   "It always climbs",
+   "Traps and other uses"
+  ],
+  "references": [
+   "Dempster, Laird and Rubin, 1977: https://doi.org/10.1111/j.2517-6161.1977.tb01600.x",
+   "Old Faithful data in R: https://vincentarelbundock.github.io/Rdatasets/doc/datasets/faithful.html",
+   "Hastie, Tibshirani and Friedman, Elements of Statistical Learning: https://hastie.su.domains/ElemStatLearn/"
+  ],
+  "tags": [
+   "em algorithm",
+   "gaussian mixture model",
+   "clustering",
+   "latent variables",
+   "old faithful",
+   "missing data"
+  ],
+  "next": "18.3 Monte Carlo integration"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "In Yellowstone Park, there's a geyser called Old Faithful. It shoots hot water up into the air. Then it takes a break. Two hundred and seventy-two breaks were measured. The average: seventy-one minutes.",
+   "pause": 0.55,
+   "chapter": "The geyser"
+  },
+  {
+   "id": "s0l2",
+   "text": "But look at the histogram. At seventy-one minutes, there's a valley! There are short breaks around fifty-five, and long ones around eighty. The average describes neither of them.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "So we think of two groups, each one a bell curve. That's called a mixture model. But nobody's written down for a break which group it belongs to. The most important column's missing in our table. How do you estimate something when the labels are hidden?",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "If you knew the groups, it'd be easy. Take all the short breaks: mean, standard deviation, done. The same with the long ones. Two little sums from module two.",
+   "pause": 0.55,
+   "chapter": "The circle"
+  },
+  {
+   "id": "s1l2",
+   "text": "And if you knew the two bells, then the groups would be easy, too. A break of fifty-two minutes? Under the left bell, very probable. Under the right one, not at all. So: short.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "But you know neither of them. You need the groups for the bells, and the bells for the groups. Chicken and egg. The answer from Dempster, Laird and Rubin in nineteen seventy-seven: just start! Guess two bells. Then go round the circle, until nothing changes any more.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "We start with a bad guess: a bell at fifty, one at sixty, both very wide. Now step one, the E step. E for expectation. For every break, we ask: how probable is it that it comes from the left bell?",
+   "pause": 0.55,
+   "chapter": "The E step"
+  },
+  {
+   "id": "s2l2",
+   "text": "And here's the trick. We don't decide! We don't say: this one's short, that one's long. We give out shares. A break of fifty-five minutes at the end belongs almost completely to the short ones. Seventy: seven percent. And sixty-six minutes: sixty-one percent short, thirty-nine percent long.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "That's nothing but Bayes' rule from module five. Prior times likelihood, divided by the sum. These shares are called responsibilities. Each point's coloured as a mixture of both. And the doubtful ones in the middle can stay doubtful.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Step two: the M step, M for maximize. We estimate the bells again, with the shares as weights. A break that's sixty-one percent short counts as zero point six one of a break in the left mean, and zero point three nine in the right one.",
+   "pause": 0.55,
+   "chapter": "The M step"
+  },
+  {
+   "id": "s3l2",
+   "text": "Weighted means, weighted spreads, and the new share of the groups. Then again E. Then again M. Watch the bells move apart. After one round, they stand at fifty-nine and seventy-five. After five: fifty-four and seventy-eight. After twenty, nothing moves any more.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "The result: thirty-six percent of the breaks are short, with a mean of fifty-five minutes. Sixty-four percent are long, with eighty. And each has a spread of about six. Nobody told the computer where the groups are. It found them on its own.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Why does it work at all? Because there's a guarantee: the likelihood never goes down. Every round climbs, or stands still. You don't need a step size. And there's no crash as with Newton.",
+   "pause": 0.55,
+   "chapter": "It climbs"
+  },
+  {
+   "id": "s4l2",
+   "text": "Here's the climb: minus thirteen hundred eighty-seven at the start. After one round, minus ten ninety. After five: ten forty-four. And at the end, minus ten thirty-four. One single bell only gets minus ten ninety-five.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "The idea behind it: each E step builds a simpler hill that touches the real one from below, exactly where you're standing. The M step climbs to its top. Because the real hill lies above it, you must be higher now than before. The price is speed: when the groups overlap a lot, EM creeps. Hundreds of rounds aren't rare.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Three traps. If you start with two exactly equal bells, nothing ever happens: both stay on the average. If a bell sits down on a single point, its spread goes to zero, and the likelihood shoots to infinity. And like Newton, EM only finds the nearest summit. So start several times, and compare.",
+   "pause": 0.55,
+   "chapter": "Traps"
+  },
+  {
+   "id": "s5l2",
+   "text": "And how many groups are there? The likelihood always wants more. Take BIC, or cross-validation. And remember: a skewed variable also looks like two bells, without there being two groups.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "You'll meet EM in many places: with missing values, in mixed models, with hidden states in speech. Whenever a hidden column would make the problem easy, fill it in with expectations, estimate, and repeat. In R, the package's called mclust. K-means, by the way, is EM's hasty sister, who decides at once. Next: what if you can't climb, but have to measure the whole mountain?",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. What does the E step hand out, labels or shares?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. After a round of EM, the likelihood's lower than before. What do you do?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Two runs with different starts end at minus ten thirty-four and minus ten fifty. Which one do you take?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: shares.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: look for the bug. That can't happen.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: minus ten thirty-four, the higher one.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Guess what's hidden, estimate, and repeat. Every round climbs.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

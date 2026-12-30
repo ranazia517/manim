@@ -1,0 +1,178 @@
+{
+ "title": "18.5 Metropolis-Hastings",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Metropolis-Hastings: The Random Walk That Changed Statistics | Statistics 18.5",
+  "about": "A traveller hops between seven islands. They only know how many people live on the next one, and they want to spend their days in proportion to the population. Their simple rule is the algorithm that opened up Bayesian statistics. We build it, send it over a real posterior, and tune its step size.",
+  "learn": [
+   "Seven islands",
+   "The rule",
+   "Why the area cancels",
+   "Over the beetles' hill",
+   "The right step",
+   "What came of it"
+  ],
+  "references": [
+   "Metropolis, Rosenbluth, Rosenbluth, Teller and Teller, 1953: https://doi.org/10.1063/1.1699114",
+   "Hastings, 1970: https://doi.org/10.1093/biomet/57.1.97",
+   "Watch samplers run in your browser: https://chi-feng.github.io/mcmc-demo/"
+  ],
+  "tags": [
+   "metropolis hastings",
+   "mcmc",
+   "markov chain monte carlo",
+   "random walk",
+   "acceptance rate",
+   "bayesian computation"
+  ],
+  "next": "18.6 Gibbs sampling"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Seven islands in a row. On the first lives one thousand people, on the second two thousand, up to seven thousand on the last. A traveller wants to visit them all, and be on each island as often as fits its size: on the seventh, seven times as often as on the first.",
+   "pause": 0.55,
+   "chapter": "Seven islands"
+  },
+  {
+   "id": "s0l2",
+   "text": "But the traveller has no map, and no list. They only know how many people live here. And they can ask how many live on the neighbouring island. More isn't possible.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Is there a rule, for every evening, with only these two numbers, so that it works out in the long run? Yes! And it's incredibly simple. Replace the islands by parameter values, and the inhabitants by prior times likelihood, and you've got the most important algorithm in Bayesian statistics.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Every evening, toss a coin: left or right? That's the proposal. If more people live there than here, go. Always.",
+   "pause": 0.55,
+   "chapter": "The rule"
+  },
+  {
+   "id": "s1l2",
+   "text": "If fewer people live there, divide: there, by here. From island six to island five: five sixths. That's the probability with which you go. So take a random number between zero and one. Is it smaller than five sixths? Then go. Otherwise stay, and count this island once more.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Uphill always, downhill sometimes. That's all of it! Watch the counter. At first, the bars are crooked. After a hundred days, there's a staircase. After ten thousand, it's nearly perfect. The traveller's never seen the whole chain of islands. And still, their diary contains the distribution.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now look at the fraction once more. There, divided by here. For a posterior, it says: likelihood times prior there, divided by the terrible integral. And the same here. And the integral cancels!",
+   "pause": 0.55,
+   "chapter": "The area cancels"
+  },
+  {
+   "id": "s2l2",
+   "text": "You never have to know it. That's the entire magic. You only need heights, and only their ratio.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "And why does it work? Think of a crowd of travellers. Between any two islands, as many go over from left to right as from right to left. From small to large, everybody goes, but few live there. From large to small, only some go, but many live there. The flows balance. So once the crowd's right, it stays right. That's called detailed balance. And no matter where you start, in the end, the crowd gets there.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Now for real. The beetles from the first lesson: an intercept and a slope. The walker stands somewhere, proposes a random step in any direction, and compares the heights.",
+   "pause": 0.55,
+   "chapter": "The beetles"
+  },
+  {
+   "id": "s3l2",
+   "text": "We start far outside. At first, the walker climbs, almost straight. That's the way in, and we throw this part away. It's called burn-in, or warm-up. Then the walk begins on the summit: back and forth, many steps in the centre, few at the edge.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "After twenty thousand steps, we've got a cloud. This is the posterior. The mean of the slope: three point four five, close to the summit. And now the dose that kills half of the beetles. For each point in the cloud: calculate the dose. Result: one point seven seven two, and with ninety-five percent probability between one point seven six four and one point seven seven nine. In real units: about fifty-nine milligrams per litre.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "One thing, you have to choose: how large are the proposed steps? Too small: nearly everything's accepted, ninety-seven percent. It sounds good, but the walker creeps. Twenty thousand steps are worth only twenty independent draws!",
+   "pause": 0.55,
+   "chapter": "The step"
+  },
+  {
+   "id": "s4l2",
+   "text": "Too big: nearly every proposal lands in the abyss, and is rejected. The walker stands still for ages. Accepted: one percent. Worth: a hundred and fifteen. In the middle, with about a quarter accepted, it runs best: worth nearly fifteen hundred.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "So the rule of thumb for several dimensions: accept about one quarter. And even then, the draws are sticky, because each one starts from the last. Twenty thousand steps, fifteen hundred real draws. That's the price for not having to know the mountain.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "This was published in nineteen fifty-three in Los Alamos, in the laboratory of the hydrogen bomb. The authors wanted to calculate how particles move in a liquid. The first name on the paper's Metropolis. But the work was mainly done by Marshall and Arianna Rosenbluth. Arianna wrote the program.",
+   "pause": 0.55,
+   "chapter": "The history"
+  },
+  {
+   "id": "s5l2",
+   "text": "Nineteen seventy, Wilfred Hastings generalized the rule: the proposals may also be lopsided, if you correct for it. That's why it's called Metropolis-Hastings. And then, statisticians hardly noticed it for twenty years! Only around nineteen ninety did they see what they had.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And you could write it yourself. Five lines: propose, compare, toss, step, write down. With it, any posterior is within reach, as long as you can calculate its height. But the walker's blind, and for many parameters, blind is slow. The next two lessons make it smarter.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Here: height two. There: height six. Does the walker go?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Here six, there two. What happens?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Ninety-nine percent of the steps are accepted. Good?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: yes, always.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: they go with probability one third. Otherwise they stay, and this point counts again.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. The steps are too small.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Uphill always. Downhill sometimes. And write down where you stand.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

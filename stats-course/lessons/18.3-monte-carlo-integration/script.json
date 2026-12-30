@@ -1,0 +1,176 @@
+{
+ "title": "18.3 Monte Carlo integration",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Monte Carlo Integration: Averages Instead of Integrals | Statistics 18.3",
+  "about": "Many answers in statistics are integrals, and most integrals can't be solved on paper. In one dimension you use a grid. In ten dimensions the grid explodes. Random points don't care about dimensions. We see why, how large the error is, and how clever randomness saves you a factor of thirty.",
+  "learn": [
+   "An integral is an average",
+   "The grid explodes",
+   "The error law",
+   "High dimensions are strange",
+   "Clever randomness",
+   "Everything from draws"
+  ],
+  "references": [
+   "Metropolis and Ulam, The Monte Carlo Method, 1949: https://doi.org/10.1080/01621459.1949.10483310",
+   "Art Owen, Monte Carlo theory, methods and examples, free online: https://artowen.su.domains/mc/"
+  ],
+  "tags": [
+   "monte carlo integration",
+   "curse of dimensionality",
+   "antithetic variates",
+   "control variates",
+   "monte carlo standard error"
+  ],
+  "next": "18.4 Importance and rejection sampling"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "The mean of a posterior: an integral. The probability that a treatment helps: an integral. The width of an interval, a prediction, an expected loss: all integrals. And most of them can't be solved by anybody on paper.",
+   "pause": 0.55,
+   "chapter": "An average"
+  },
+  {
+   "id": "s0l2",
+   "text": "But what is an integral really? An area. And an area's the width, times the average height. So you need the average height of the curve. And an average, you can estimate with a sample!",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Throw random points onto the axis. Read off the height at each one, and take the mean. Here's the curve e to the x, from zero to one. The true area: one point seven one eight three. Our random points come closer and closer. That's Monte Carlo integration. The game with darts from module five, now as a serious tool.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "For such a simple curve, you'd rather take a grid: ten strips, side by side, done. That's even more exact. So why chance?",
+   "pause": 0.55,
+   "chapter": "The grid"
+  },
+  {
+   "id": "s1l2",
+   "text": "Because of the dimensions. One parameter, ten points. Two parameters, a square: a hundred. Three, a cube: a thousand. And with ten parameters, a modest regression, you'd need ten billion points! With twenty, a hundred billion billion.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "It's called the curse of dimensionality. No computer in the world will save you, because each new parameter multiplies the work by ten. And random points? They don't even know how many dimensions there are. You average heights. A thousand heights are a thousand heights, whether they come from a line or from a space with a hundred directions.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "How exact is it? You already know the answer, because it's just a mean. The error's the standard deviation of the heights, divided by the root of n.",
+   "pause": 0.55,
+   "chapter": "The error"
+  },
+  {
+   "id": "s2l2",
+   "text": "Our heights have a spread of zero point four nine. With a hundred points: an error of about zero point zero five. With ten thousand: zero point zero zero five. So one more correct digit costs you a hundred times the work. That's the bad news.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "The good news: there's no d in the formula. The dimension doesn't appear at all! And you get the error along with the estimate. It's called the Monte Carlo standard error, and it belongs in every simulation report. It's not the uncertainty of your data. It's only the laziness of your computer. With more points, it vanishes. The other one doesn't.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "But there's a trap in it. The sigma can become huge. Because space with many dimensions is a strange place. Take a square, with a circle inside. The circle fills seventy-nine percent.",
+   "pause": 0.55,
+   "chapter": "Strange space"
+  },
+  {
+   "id": "s3l2",
+   "text": "A ball in a cube: fifty-two. In five dimensions: sixteen percent. In ten: a quarter of one percent! And in twenty, two in a hundred million. Nearly all of the space is in the corners.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "What does that mean for us? The posterior's the ball: a tiny place where something's going on. Throw random points into the cube, and practically all of them land in nowhere. Heights: zero, zero, zero. So it's not enough to throw blindly. You've got to throw where the posterior is. That's what the next five lessons are about.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Before that, two tricks that make chance more efficient. First, mirror every point: to zero point two, also take zero point eight. If one is too low, then the other's too high. The errors cancel. For our curve, that's worth thirty times as many points. It's called antithetic variates.",
+   "pause": 0.55,
+   "chapter": "Clever chance"
+  },
+  {
+   "id": "s4l2",
+   "text": "Second: a comparison curve that you can calculate exactly. Next to e to the x, put a straight line. You know its area. So you only have to estimate the small difference between the two, and it hardly wobbles. These are control variates. A gain of sixty times.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And a third one, for everyday life: if you compare two methods in a simulation, use the same random numbers for both. The same dice for both players. Then you see the difference between the methods, and not the difference in their luck.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Now imagine that you've got four thousand draws from a posterior. Then there are no more integrals in your life. The mean? Take the mean of the draws. The ninety-five percent interval? Sort them, and cut off two and a half percent on both sides.",
+   "pause": 0.55,
+   "chapter": "From draws"
+  },
+  {
+   "id": "s5l2",
+   "text": "The probability that the effect's larger than zero? Count how many are larger. The ratio of two parameters, with its interval? Divide draw by draw, and look at the result. No formula, no delta method.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "That's why draws are the currency of modern statistics. You only need to be able to count. Set a seed, so that others get the same numbers. And report the Monte Carlo error. Only one question's left, but it's a big one: how do you get draws from a distribution that you only know as a formula? That's next.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. With a thousand points, the error's zero point one. You need zero point zero one. How many points?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Ten grid points per parameter, six parameters. How many points in total?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. More draws from the posterior: does your credible interval get narrower?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: a hundred thousand.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: a million.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no, only steadier. For narrower, you need more data.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "An integral is an average. And an average, you can estimate by drawing.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}
