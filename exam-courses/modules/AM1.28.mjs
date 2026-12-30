@@ -3,7 +3,7 @@ lesson({
   about: "Six exam-style questions on series and calculus from Pure Mathematics 1, solved line by line with the marks. Pause, try each one, then compare.",
   learn: ["Binomial expansions and progressions", "Stationary points and the area under a curve", "Finding a curve from its second derivative", "Rates of change and volumes"],
   tags: ["9709 paper 1", "exam questions", "calculus", "worked solutions", "pure mathematics 1"],
-  thumb: { scene: 3, at: "f", words: ["PAPER 1", "part two"], view: [1000, 330, 900] },
+  thumb: { scene: 3, at: "f", words: ["PAPER&nbsp;1", "part two"], view: [1000, 330, 900] },
   scenes: [
     { k: "hook", chapter: "The second half of the paper",
       say: ["In the exam, the questions usually get longer towards the end, and calculus is often [a]there. Many marks wait on the last pages.", "So practise these questions until the first line comes without [b]thinking.", "Six questions again. Binomial expansion, progressions, a curve with a maximum and an area, a curve from its second derivative, a rate, and a [c]volume.", "Take a pen. Pause at every question. [d!ding*0.4]Ready?"],

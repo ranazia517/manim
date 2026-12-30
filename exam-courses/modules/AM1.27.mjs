@@ -3,7 +3,7 @@ lesson({
   about: "Six exam-style questions from the first half of Pure Mathematics 1, solved line by line with the marks. Pause, try each one, then compare.",
   learn: ["Tangent conditions with the discriminant", "Inverse functions and domains", "Circles and tangents", "Transformations, segments and trigonometric equations"],
   tags: ["9709 paper 1", "exam questions", "worked solutions", "revision", "pure mathematics 1"],
-  thumb: { scene: 0, at: "d", words: ["PAPER 1", "part one"], view: [90, 160, 1150] },
+  thumb: { scene: 0, at: "d", words: ["PAPER&nbsp;1", "part one"], view: [90, 160, 1150] },
   scenes: [
     { k: "hook", chapter: "How to use this lesson",
       say: ["Paper one lasts one hour and fifty minutes, and it has seventy-five [a]marks.", "So you have about one and a half minutes for each [b]mark. A question with six marks should take about nine minutes.", "In this lesson we solve six questions, on algebra, functions, geometry and [c]trigonometry. They are written in the style of the exam.", "For every question there is a pause. Stop the video there, and take the time you really [d!ding*0.4]need. Then compare your lines with mine."],
