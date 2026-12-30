@@ -1,6 +1,6 @@
 // Module 17: Bayesian statistics
 lesson({
-  id: "17.1", yt: "Bayesian Statistics From Scratch: Prior, Likelihood, Posterior", thumb: { scene: 3, at: "e", words: "Change your mind", c: "g", view: [90, 90, 1740], keep: true },
+  id: "17.1", yt: "Bayesian Statistics From Scratch: Prior, Likelihood, Posterior", thumb: { scene: 3, at: "e", words: "Change your mind", c: "g", view: [40, 110, 1840], keep: true },
   about: "Five bags of marbles look the same, but hold different mixes. You draw one marble after the other, and your belief moves. That's all of Bayesian statistics in one picture: a prior, a likelihood, and a posterior that becomes the next prior.",
   learn: ["Which bag is it?", "The prior", "The likelihood", "The posterior", "And again", "Another way of thinking"],
   refs: ["Gelman and colleagues, Bayesian Data Analysis, free online: https://sites.stat.columbia.edu/gelman/book/", "Gelman and colleagues, Bayesian Workflow, 2026: https://doi.org/10.1201/9781003044024", "os"],
@@ -45,7 +45,7 @@ lesson({
   keep: ["Posterior is proportional to likelihood times prior. Then start again.", "{e:posterior} ∝ {g:likelihood} × {b:prior},\nand then start again"],
 });
 lesson({
-  id: "17.2", yt: "The Beta-Binomial Model: Bayesian Inference for a Proportion", thumb: { scene: 1, at: "f", words: "Beta (8, 4)", c: "e", view: [90, 90, 1740], keep: true },
+  id: "17.2", yt: "The Beta-Binomial Model: Bayesian Inference for a Proportion", thumb: { scene: 1, at: "f", words: "Beta (8, 4)", c: "e", view: [40, 110, 1840], keep: true },
   about: "Seven of ten patients recover. How large is the true rate? Every value between zero and one is a possible answer. We meet the beta distribution, find an update that needs nothing but addition, and read probabilities directly from the curve.",
   learn: ["Infinitely many bags", "The beta distribution", "Just add", "Read it off", "More data", "In code"],
   refs: ["Gelman and colleagues, Bayesian Data Analysis, free online: https://sites.stat.columbia.edu/gelman/book/", "Bayesian Workflow, 2026: https://doi.org/10.1201/9781003044024", "nist"],
@@ -90,7 +90,7 @@ lesson({
   keep: ["For yes or no: add the successes to a, and the failures to b.", "Yes or no: add the {b:successes} to a\nand the {r:failures} to b"],
 });
 lesson({
-  id: "17.3", yt: "How to Choose a Prior (And Defend It)", thumb: { scene: 2, at: "f", words: "Which prior?", c: "b", view: [90, 90, 1740], keep: true },
+  id: "17.3", yt: "How to Choose a Prior (And Defend It)", thumb: { scene: 2, at: "f", words: "Which prior?", c: "b", view: [40, 110, 1840], keep: true },
   about: "The prior is what critics of Bayesian statistics attack first. We compare flat, weak and strong priors on the same data, see why flat isn't always harmless, learn to let the prior generate fake data, and test how much the answer depends on it.",
   learn: ["The old objection", "Flat isn't neutral", "Weakly informative", "Real knowledge", "Let it speak first", "The sensitivity test"],
   refs: ["Gelman and colleagues, A weakly informative default prior, 2008: https://doi.org/10.1214/08-AOAS191", "Gelman, Prior distributions for variance parameters, 2006: https://doi.org/10.1214/06-ba117a", "Bayesian Data Analysis, free online: https://sites.stat.columbia.edu/gelman/book/"],
@@ -135,7 +135,7 @@ lesson({
   keep: ["Exclude the absurd, let the prior speak, and show what happens with another one.", "Exclude the {r:absurd}, let the prior {b:speak},\nand show what {g:another one} gives"],
 });
 lesson({
-  id: "17.4", yt: "Normal Data and Conjugate Priors: Precision-Weighted Averages", thumb: { scene: 1, at: "f", words: "Meet in the middle", c: "g", view: [90, 90, 1740], keep: true },
+  id: "17.4", yt: "Normal Data and Conjugate Priors: Precision-Weighted Averages", thumb: { scene: 1, at: "f", words: "Meet in the middle", c: "g", view: [40, 110, 1840], keep: true },
   about: "Yesterday you guessed your weight, today the scale says something else. How do you combine the two? With normal distributions, the answer is a weighted average, and the weights are precisions. We build it up, see how the scale learns, and collect the most useful conjugate pairs.",
   learn: ["Two opinions", "Precision", "The formula", "Many measurements", "The menu of pairs", "Where it ends"],
   refs: ["Gelman and colleagues, Bayesian Data Analysis, free online: https://sites.stat.columbia.edu/gelman/book/", "nist", "os"],
@@ -180,7 +180,7 @@ lesson({
   keep: ["Precisions add up, and the mean lies closer to whoever is more certain.", "{g:Precisions} add up, and the mean lies\ncloser to whoever is more {e:certain}"],
 });
 lesson({
-  id: "17.5", yt: "Credible Intervals vs Confidence Intervals", thumb: { scene: 1, at: "f", words: "Finally: 95%", c: "e", view: [90, 90, 1740], keep: true },
+  id: "17.5", yt: "Credible Intervals vs Confidence Intervals", thumb: { scene: 1, at: "f", words: "Finally: 95%", c: "e", view: [40, 110, 1840], keep: true },
   about: "Ask a hundred researchers what a 95% confidence interval means, and most give the Bayesian answer. A credible interval really says what they want to say. We build the two kinds, compare them on the same data, and see where they agree and where they don't.",
   learn: ["What people think it means", "The credible interval", "Two ways to cut", "Zero of twenty", "When both agree", "A practical zone"],
   refs: ["Hoekstra and colleagues, Robust misinterpretation of confidence intervals, 2014: https://doi.org/10.3758/s13423-013-0572-3", "Gelman and colleagues, Bayesian Data Analysis, free online: https://sites.stat.columbia.edu/gelman/book/", "nist"],
@@ -225,7 +225,7 @@ lesson({
   keep: ["A credible interval says what you always wanted a confidence interval to say, given your prior.", "A {e:credible} interval says what you always\nwanted to say, given your {b:prior}"],
 });
 lesson({
-  id: "17.6", yt: "Posterior Predictive Checks: Predict, Compare, Improve", thumb: { scene: 3, at: "e", words: "−44?!", c: "r", view: [90, 90, 1740], keep: true },
+  id: "17.6", yt: "Posterior Predictive Checks: Predict, Compare, Improve", thumb: { scene: 3, at: "e", words: "−44?!", c: "r", view: [40, 110, 1840], keep: true },
   about: "A Bayesian model can invent data. That makes honest forecasts possible, and it's also the best test there is: do the invented data look like the real ones? With Newcomb's famous measurement of the speed of light, we see a model fail, and how to repair it.",
   learn: ["The next ten patients", "Two kinds of uncertainty", "A model that can dream", "Newcomb's light", "The repair", "What to check"],
   refs: ["Gelman and colleagues, Bayesian Data Analysis, free online: https://sites.stat.columbia.edu/gelman/book/", "Newcomb's data, R package MASS: https://vincentarelbundock.github.io/Rdatasets/doc/MASS/newcomb.html", "Bayesian Workflow, 2026: https://doi.org/10.1201/9781003044024"],
@@ -270,7 +270,7 @@ lesson({
   keep: ["Let the model dream. If the real data don't look like its dreams, change it.", "Let the model {e:dream}. If reality looks\ndifferent, {o:change} the model"],
 });
 lesson({
-  id: "17.7", yt: "Bayesian Linear Regression Explained Visually", thumb: { scene: 1, at: "end", words: "Not one line", c: "b", view: [90, 90, 1740], keep: true },
+  id: "17.7", yt: "Bayesian Linear Regression Explained Visually", thumb: { scene: 1, at: "end", words: "Not one line", c: "b", view: [40, 110, 1840], keep: true },
   about: "Least squares gives you one line. Bayes gives you all the lines that are still possible, and how probable each one is. We watch them gather as the data come in, answer questions directly from the draws, and find ridge and lasso hidden in the priors.",
   learn: ["One line or many?", "Lines that gather", "Questions to the draws", "Two bands", "Ridge and lasso are priors", "In code"],
   refs: ["Gelman, Hill and Vehtari, Regression and Other Stories, free online: https://avehtari.github.io/ROS-Examples/", "Bayesian Data Analysis, free online: https://sites.stat.columbia.edu/gelman/book/", "Cars data, R datasets: https://vincentarelbundock.github.io/Rdatasets/doc/datasets/cars.html"],
@@ -315,7 +315,7 @@ lesson({
   keep: ["Not one line, but all that are still possible. Then ask the draws.", "Not one line, but {e:all that are\nstill possible}. Then ask the draws"],
 });
 lesson({
-  id: "17.8", yt: "Bayesian Hierarchical Models: The Eight Schools Example", thumb: { scene: 2, at: "e", words: "28 → 11", c: "o", view: [90, 90, 1740], keep: true },
+  id: "17.8", yt: "Bayesian Hierarchical Models: The Eight Schools Example", thumb: { scene: 2, at: "e", words: "28 → 11", c: "o", view: [40, 110, 1840], keep: true },
   about: "Eight schools test the same coaching programme, and one reports a gain of 28 points. Is it a miracle? The most famous example in Bayesian statistics shows how groups learn from each other, what a prior on a prior is, and why the winner shrinks.",
   learn: ["Eight schools", "A prior for the priors", "The middle again", "How much to pull?", "Who's the best?", "Layers everywhere"],
   refs: ["Gelman and colleagues, Bayesian Data Analysis, chapter 5, free online: https://sites.stat.columbia.edu/gelman/book/", "Gelman, Prior distributions for variance parameters, 2006: https://doi.org/10.1214/06-ba117a", "Robinson, That BLUP is a good thing, 1991: https://doi.org/10.1214/ss/1177011926"],
@@ -360,7 +360,7 @@ lesson({
   keep: ["Give the groups a common prior, and let the data say how alike they are.", "Give the groups a {g:common prior}, and let\nthe data say {e:how alike} they are"],
 });
 lesson({
-  id: "17.9", yt: "Bayes Factors Explained (And Lindley's Paradox)", thumb: { scene: 4, at: "e", words: "p says yes. Bayes says no.", c: "p", view: [90, 90, 1740], keep: true },
+  id: "17.9", yt: "Bayes Factors Explained (And Lindley's Paradox)", thumb: { scene: 4, at: "e", words: "p says yes. Bayes says no.", c: "p", view: [40, 110, 1840], keep: true },
   about: "Sixty heads in a hundred tosses. Is the coin fair? The p-value is suspicious, the Bayes factor shrugs. We calculate it step by step, learn to read it, see why the prior matters so much more here than in estimation, and meet a famous paradox.",
   learn: ["Two hypotheses predict", "The Bayes factor", "Reading the scale", "The prior bites", "Lindley's paradox", "When should you use it?"],
   refs: ["Kass and Raftery, Bayes Factors, 1995: https://doi.org/10.1080/01621459.1995.10476572", "Lindley, A Statistical Paradox, 1957: https://doi.org/10.1093/biomet/44.1-2.187", "Bayesian Data Analysis, free online: https://sites.stat.columbia.edu/gelman/book/"],
@@ -405,7 +405,7 @@ lesson({
   keep: ["Who predicted the data better? And with which prior? Always say both.", "Who {g:predicted} the data better,\nand with which {b:prior}? Say both"],
 });
 lesson({
-  id: "17.10", yt: "WAIC and LOO: Compare Bayesian Models by Prediction", thumb: { scene: 2, at: "e", words: "Leave one out", c: "g", view: [90, 90, 1740], keep: true },
+  id: "17.10", yt: "WAIC and LOO: Compare Bayesian Models by Prediction", thumb: { scene: 2, at: "e", words: "Leave one out", c: "g", view: [40, 110, 1840], keep: true },
   about: "The best model isn't the one that explains yesterday, but the one that's least surprised by tomorrow. We measure surprise with the log score, leave out one car at a time, see why the parable of ever more complex curves ends badly, and read a comparison table correctly.",
   learn: ["How surprised are you?", "Yesterday flatters", "Leave one out", "WAIC", "Reading the table", "Don't choose, mix"],
   refs: ["Vehtari, Gelman and Gabry, Practical Bayesian model evaluation, 2017: https://doi.org/10.1007/s11222-016-9696-4", "Bayesian Workflow, 2026: https://doi.org/10.1201/9781003044024", "isl"],
@@ -450,7 +450,7 @@ lesson({
   keep: ["The best model is the one that's least surprised by new data.", "The best model is the one that's\n{e:least surprised} by {g:new} data"],
 });
 lesson({
-  id: "17.11", yt: "The Bayesian Workflow: Golf Putting From Start to Finish", thumb: { scene: 2, at: "e", words: "1.5 degrees", c: "e", view: [90, 90, 1740], keep: true },
+  id: "17.11", yt: "The Bayesian Workflow: Golf Putting From Start to Finish", thumb: { scene: 2, at: "e", words: "1.5 degrees", c: "e", view: [40, 110, 1840], keep: true },
   about: "How often does a professional sink a putt from ten feet? We build a first model, watch it fail, replace it with geometry, test it on new data, watch it fail again, and improve it. That's how real Bayesian work goes: not one model, but a chain of them.",
   learn: ["The question", "The first try", "Think, don't fit", "New data", "The circle", "What goes in the report"],
   refs: ["Gelman, Model building and expansion for golf putting, Stan case study: https://mc-stan.org/learn-stan/case-studies/golf.html", "Gelman, Vehtari and colleagues, Bayesian Workflow, 2020: https://arxiv.org/abs/2011.01808", "Bayesian Workflow, the book, 2026: https://doi.org/10.1201/9781003044024"],

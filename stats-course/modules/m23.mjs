@@ -1,6 +1,6 @@
 // Module 23: Missing data and imperfect measures
 lesson({
-  id: "23.1", yt: "Missing Data: MCAR, MAR and MNAR", thumb: { scene: 3, at: "b", words: "Why is it missing?", c: "r", view: [90, 90, 1740], keep: true },
+  id: "23.1", yt: "Missing Data: MCAR, MAR and MNAR", thumb: { scene: 3, at: "b", words: "Why is it missing?", c: "r", view: [40, 110, 1840], keep: true },
   about: "Nearly every table has holes. The question isn't how many, but why. We take 1,257 people whose true weight we know, delete forty percent of the weights in three different ways, and watch what happens to the average. Three reasons, three completely different worlds.",
   learn: ["Holes add up", "By pure chance", "Explained by something you know", "The number hides itself", "Can you tell from the data?", "What to do first"],
   refs: ["Rubin, Inference and missing data, 1976: https://doi.org/10.1093/biomet/63.3.581", "Schafer and Graham, Missing data: our view of the state of the art, 2002: https://doi.org/10.1037/1082-989X.7.2.147", "van Buuren, Flexible Imputation of Missing Data: https://stefvanbuuren.name/fimd/"],
@@ -45,7 +45,7 @@ lesson({
   keep: ["Don't ask first how much is missing. Ask why.", "Not “how much is missing?”\nbut {o:“why?”}"],
 });
 lesson({
-  id: "23.2", yt: "Why Simple Fixes for Missing Data Fail", thumb: { scene: 1, at: "b", words: "The average is a lie", c: "r", view: [90, 90, 1740], keep: true },
+  id: "23.2", yt: "Why Simple Fixes for Missing Data Fail", thumb: { scene: 1, at: "b", words: "The average is a lie", c: "r", view: [40, 110, 1840], keep: true },
   about: "Delete the row. Put in the average. Carry the last value forward. Everybody has done it, and most programs do it for you. With people whose real weight we know, we test five popular quick fixes and see exactly what each of them breaks.",
   learn: ["Throwing out rows", "Filling in the average", "Filling in the line", "Carrying the last value forward", "An extra box for “unknown”", "The common mistake"],
   refs: ["Sterne et al., Multiple imputation for missing data: potential and pitfalls, 2009: https://doi.org/10.1136/bmj.b2393", "Little et al., The prevention and treatment of missing data in clinical trials, 2012: https://doi.org/10.1056/NEJMsr1203730", "van Buuren, Flexible Imputation of Missing Data: https://stefvanbuuren.name/fimd/"],
@@ -90,7 +90,7 @@ lesson({
   keep: ["One invented number for a hole is always too certain. A missing value isn't a number, it's a range.", "A missing value isn't a number.\nIt's {g:a range of numbers}"],
 });
 lesson({
-  id: "23.3", yt: "Multiple Imputation and Rubin's Rules", thumb: { scene: 1, at: "b", words: "Fill it in 20 times", c: "o", view: [90, 90, 1740], keep: true },
+  id: "23.3", yt: "Multiple Imputation and Rubin's Rules", thumb: { scene: 1, at: "b", words: "Fill it in 20 times", c: "o", view: [40, 110, 1840], keep: true },
   about: "The best general answer to holes in a table: fill them in several times, analyse every version, and put the results together with two simple rules. Step by step with 1,257 people, up to a real question: how many Dutch adults are obese, when they only tell you their weight?",
   learn: ["Three steps", "How to fill in properly", "Rubin's rules", "Better helpers", "Many columns with holes", "A real application"],
   refs: ["Rubin, Multiple Imputation for Nonresponse in Surveys, 1987: https://doi.org/10.1002/9780470316696", "van Buuren and Groothuis-Oudshoorn, mice, 2011: https://doi.org/10.18637/jss.v045.i03", "Sterne et al., 2009: https://doi.org/10.1136/bmj.b2393"],
@@ -135,7 +135,7 @@ lesson({
   keep: ["Fill in several times, analyse every table, combine at the end. The differences between the tables are the price of the holes.", "Fill in, analyse, combine.\n{o:The differences} are the price of the holes"],
 });
 lesson({
-  id: "23.4", yt: "Missing Data Without Filling In: Likelihood and Weights", thumb: { scene: 2, at: "c", words: "Some count double", c: "g", view: [90, 90, 1740], keep: true },
+  id: "23.4", yt: "Missing Data Without Filling In: Likelihood and Weights", thumb: { scene: 2, at: "c", words: "Some count double", c: "g", view: [40, 110, 1840], keep: true },
   about: "You don't have to fill holes at all. Maximum likelihood lets every person say as much as they can. Weighting lets those who stayed speak for those who left. Two roads that lead to nearly the same number, and a combination that forgives you one mistake.",
   learn: ["Say what you know", "How it borrows strength", "Speaking for the missing", "When weights explode", "Two chances to be right", "Which one when?"],
   refs: ["Schafer and Graham, 2002: https://doi.org/10.1037/1082-989X.7.2.147", "Bang and Robins, Doubly robust estimation, 2005: https://doi.org/10.1111/j.1541-0420.2005.00377.x", "Dempster, Laird and Rubin, 1977: https://doi.org/10.1111/j.2517-6161.1977.tb01600.x"],
@@ -180,7 +180,7 @@ lesson({
   keep: ["You can let everyone say what they know, or let those who stayed speak for those who left. Both need the same assumption.", "Say what you know, or\n{g:speak for those who left}"],
 });
 lesson({
-  id: "23.5", yt: "MNAR: Sensitivity Analysis for Missing Data", thumb: { scene: 3, at: "b", words: "When does it tip?", c: "r", view: [90, 90, 1740], keep: true },
+  id: "23.5", yt: "MNAR: Sensitivity Analysis for Missing Data", thumb: { scene: 3, at: "b", words: "When does it tip?", c: "r", view: [40, 110, 1840], keep: true },
   about: "Sometimes the number is missing because of the number itself. No method can repair that by itself. But you can ask: how bad would it have to be for my result to change? The tipping point, the worst case, and a trial you can test yourself.",
   learn: ["The silent patients", "Two ways to think about it", "Turning the screw", "The tipping point", "The limits of what's possible", "How to write it down"],
   refs: ["Little et al., 2012: https://doi.org/10.1056/NEJMsr1203730", "Schafer and Graham, 2002: https://doi.org/10.1037/1082-989X.7.2.147", "van Buuren, Flexible Imputation of Missing Data: https://stefvanbuuren.name/fimd/"],
@@ -225,7 +225,7 @@ lesson({
   keep: ["You can't prove why something's missing. But you can show how wrong you'd have to be.", "You can't prove why it's missing.\nShow {r:how wrong you'd have to be}"],
 });
 lesson({
-  id: "23.6", yt: "Measurement Error: Why Slopes Shrink", thumb: { scene: 0, at: "c", words: "The slope shrinks", c: "r", view: [90, 90, 1740], keep: true },
+  id: "23.6", yt: "Measurement Error: Why Slopes Shrink", thumb: { scene: 0, at: "c", words: "The slope shrinks", c: "r", view: [40, 110, 1840], keep: true },
   about: "A bad ruler doesn't only make your results fuzzy. It makes them wrong, always in the same direction. We watch a slope shrink before our eyes, see why noise in X and noise in Y are two different things, and learn how to repair it.",
   learn: ["The slope gets flatter", "Why it shrinks", "Noise in Y, and lies", "How to repair it", "The confounder that leaks", "What to do in practice"],
   refs: ["Spearman, The proof and measurement of association between two things, 1904: https://doi.org/10.2307/1412159", "Cook and Stefanski, Simulation-extrapolation estimation, 1994: https://doi.org/10.1080/01621459.1994.10476871", "van Buuren and Groothuis-Oudshoorn, mice (data: selfreport): https://doi.org/10.18637/jss.v045.i03"],
@@ -270,7 +270,7 @@ lesson({
   keep: ["Noise in Y costs you precision. Noise in X costs you the truth.", "Noise in Y costs precision.\n{r:Noise in X costs the truth}"],
 });
 lesson({
-  id: "23.7", yt: "Do They Agree? Kappa, ICC and Bland-Altman", thumb: { scene: 1, at: "b", words: "r = 0.99 isn't enough", c: "o", view: [90, 90, 1740], keep: true },
+  id: "23.7", yt: "Do They Agree? Kappa, ICC and Bland-Altman", thumb: { scene: 1, at: "b", words: "r = 0.99 isn't enough", c: "o", view: [40, 110, 1840], keep: true },
   about: "Two doctors, one machine, six psychiatrists. Do they measure the same thing? The correlation is the wrong answer, and the plain percentage flatters. Three tools that do it properly: the Bland-Altman picture, Cohen's kappa and the intraclass correlation.",
   learn: ["Correlation isn't agreement", "The Bland-Altman picture", "Against the machine", "Agreeing by luck: kappa", "The trap of rare things", "The intraclass correlation"],
   refs: ["Bland and Altman, Statistical methods for assessing agreement, 1986: https://doi.org/10.1016/S0140-6736(86)90837-8", "Fleiss, Measuring nominal scale agreement among many raters, 1971: https://doi.org/10.1037/h0031619", "Shrout and Fleiss, Intraclass correlations, 1979: https://doi.org/10.1037/0033-2909.86.2.420"],
@@ -315,7 +315,7 @@ lesson({
   keep: ["Don't ask whether two measurements go together. Ask how far apart they are.", "Not “do they go together?”\nbut {g:“how far apart are they?”}"],
 });
 lesson({
-  id: "23.8", yt: "Cronbach's Alpha, Omega and How to Build a Scale", thumb: { scene: 1, at: "b", words: "What alpha hides", c: "p", view: [90, 90, 1740], keep: true },
+  id: "23.8", yt: "Cronbach's Alpha, Omega and How to Build a Scale", thumb: { scene: 1, at: "b", words: "What alpha hides", c: "p", view: [40, 110, 1840], keep: true },
   about: "How do you measure something nobody can see, like anxiety or trust? With several questions that all ask about the same thing. We build a scale from 2,436 people, calculate how reliable it is, and find out what the most famous number of all doesn't tell you.",
   learn: ["Why one question isn't enough", "What alpha is", "Good and bad questions", "What alpha doesn't say", "Omega", "From idea to scale"],
   refs: ["Cronbach, Coefficient alpha and the internal structure of tests, 1951: https://doi.org/10.1007/BF02310555", "Sijtsma, On the use, the misuse, and the very limited usefulness of Cronbach's alpha, 2009: https://doi.org/10.1007/s11336-008-9101-0", "Data: 25 personality items (bfi), R package psych: https://vincentarelbundock.github.io/Rdatasets/doc/psych/bfi.html"],
@@ -360,7 +360,7 @@ lesson({
   keep: ["Alpha tells you how well your questions pull together. Not how many ropes there are, and not whether it's the right one.", "Alpha: do they pull together?\nNot: {r:is it the right rope?}"],
 });
 lesson({
-  id: "23.9", yt: "Item Response Theory: Rasch and 2PL Explained", thumb: { scene: 2, at: "c", words: "People and questions, one ruler", c: "e", view: [90, 90, 1740], keep: true },
+  id: "23.9", yt: "Item Response Theory: Rasch and 2PL Explained", thumb: { scene: 2, at: "c", words: "People and questions, one ruler", c: "e", view: [40, 110, 1840], keep: true },
   about: "Is a person bad at the test, or was the test hard? Item response theory puts people and questions on the same ruler. With 1,000 people and five questions from a law school test, up to the exam on the computer that adapts to you.",
   learn: ["The trouble with points", "The curve of a question", "One ruler for both", "How able is this person?", "Sharp and dull questions", "Tests that adapt"],
   refs: ["Bock and Aitkin, Marginal maximum likelihood estimation of item parameters, 1981: https://doi.org/10.1007/BF02293801", "Data: Law School Admission Test, section 6 (LSAT), R package ltm: https://cran.r-project.org/package=ltm", "nist"],

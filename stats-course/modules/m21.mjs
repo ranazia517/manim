@@ -1,6 +1,6 @@
 // Module 21: Time until an event
 lesson({
-  id: "21.1", yt: "Censoring: The People Who Haven't Finished", thumb: { scene: 1, at: "d", words: "Still waiting", c: "o", view: [90, 90, 1740], keep: true },
+  id: "21.1", yt: "Censoring: The People Who Haven't Finished", thumb: { scene: 1, at: "d", words: "Still waiting", c: "o", view: [40, 110, 1840], keep: true },
   about: "How long until a relapse, a breakdown, a goodbye? Whenever you ask that, some people haven't finished yet when your study ends. If you leave them out, you're wrong. If you count them as finished, you're wrong, too. Here's how to use half a piece of information properly.",
   learn: ["The study ends too early", "Two wrong ways", "What you do know", "Four kinds", "The silent condition", "Which clock?"],
   refs: ["Freireich et al., 6-mercaptopurine in acute leukemia, 1963: https://doi.org/10.1182/blood.V21.6.699.699", "Kaplan and Meier, 1958: https://doi.org/10.1080/01621459.1958.10501452", "nist"],
@@ -45,7 +45,7 @@ lesson({
   keep: ["Not finished isn't the same as unknown. At least ten weeks is information, too.", "Not finished isn't unknown.\n{g:“At least 10 weeks”} is information"],
 });
 lesson({
-  id: "21.2", yt: "Survival and Hazard: Two Views of the Same Thing", thumb: { scene: 1, at: "d", words: "Who is still here?", c: "b", view: [90, 90, 1740], keep: true },
+  id: "21.2", yt: "Survival and Hazard: Two Views of the Same Thing", thumb: { scene: 1, at: "d", words: "Who is still here?", c: "b", view: [40, 110, 1840], keep: true },
   about: "The survival curve says how many are still there. The hazard says how dangerous it is right now for those who are. Two views, one truth. We look at people, light bulbs and water tanks, and at a paradox: a risk that falls although nobody's getting any safer.",
   learn: ["The survival curve", "The hazard", "The leaking tank", "Shapes of risk", "A rate, not a probability", "The survivors' trick"],
   refs: ["Cox, 1972: https://doi.org/10.1111/j.2517-6161.1972.tb00899.x", "Hernán, The Hazards of Hazard Ratios, 2010: https://doi.org/10.1097/EDE.0b013e3181c1ea43", "nist"],
@@ -90,7 +90,7 @@ lesson({
   keep: ["Survival: how many are still there. Hazard: how dangerous it is right now, for those who are.", "{b:Survival}: how many are still there.\n{r:Hazard}: how dangerous it is right now"],
 });
 lesson({
-  id: "21.3", yt: "Kaplan-Meier: The Staircase Curve", thumb: { scene: 3, at: "c", words: "The staircase", c: "e", view: [90, 90, 1740], keep: true },
+  id: "21.3", yt: "Kaplan-Meier: The Staircase Curve", thumb: { scene: 3, at: "c", words: "The staircase", c: "e", view: [40, 110, 1840], keep: true },
   about: "One of the most cited papers in all of science contains a simple idea: to last ten weeks, you've got to last the first, and then the second, and so on. We calculate the staircase by hand, with twenty-one children, and then learn to read it, with all its traps.",
   learn: ["A question with a hole", "Step by step", "The staircase", "How sure?", "Reading it right", "A story of two people"],
   refs: ["Kaplan and Meier, 1958: https://doi.org/10.1080/01621459.1958.10501452", "Freireich et al., 1963: https://doi.org/10.1182/blood.V21.6.699.699", "nist"],
@@ -135,7 +135,7 @@ lesson({
   keep: ["Lasting long means: getting through each step. So multiply, and only count those who're still there.", "Get through {e:each step}, and multiply.\nCount only those {g:still there}"],
 });
 lesson({
-  id: "21.4", yt: "The Log-Rank Test: Comparing Two Survival Curves", thumb: { scene: 1, at: "d", words: "Two curves, one test", c: "r", view: [90, 90, 1740], keep: true },
+  id: "21.4", yt: "The Log-Rank Test: Comparing Two Survival Curves", thumb: { scene: 1, at: "d", words: "Two curves, one test", c: "r", view: [40, 110, 1840], keep: true },
   about: "Two staircases, one question: could that be chance? The log-rank test plays an urn game at every single event and adds it all up. We go through it by hand, apply it to a big cancer trial, and find a study in which it's completely blind.",
   learn: ["Which point do you take?", "An urn at every event", "Adding it all up", "A large trial", "When it's blind", "Weights and good manners"],
   refs: ["Freireich et al., 1963: https://doi.org/10.1182/blood.V21.6.699.699", "Moertel et al., colon cancer trial, 1990: https://doi.org/10.1056/NEJM199002083220602", "nist"],
@@ -180,7 +180,7 @@ lesson({
   keep: ["At every event, ask: who was still there, and who should it have hit? Then add it all up.", "Who was {b:still there}?\nWho {r:should} it have hit? Add it up"],
 });
 lesson({
-  id: "21.5", yt: "Exponential, Weibull, AFT: Parametric Survival Models", thumb: { scene: 1, at: "d", words: "Time runs slower", c: "g", view: [90, 90, 1740], keep: true },
+  id: "21.5", yt: "Exponential, Weibull, AFT: Parametric Survival Models", thumb: { scene: 1, at: "d", words: "Time runs slower", c: "g", view: [40, 110, 1840], keep: true },
   about: "The staircase ends where the data end. If you need a forecast, a warranty or a clean formula, you need a curve. We meet the exponential and the Weibull model, check them with a straight line, and find the most human way to describe an effect: time runs slower.",
   learn: ["Why a curve?", "One dial: exponential", "Two dials: Weibull", "Time runs slower", "Which one fits?", "Beyond the data"],
   refs: ["Weibull, 1951: https://doi.org/10.1115/1.4010337", "Wei, The accelerated failure time model, 1992: https://doi.org/10.1002/sim.4780111409", "nist"],
@@ -225,7 +225,7 @@ lesson({
   keep: ["A curve can speak where the staircase is silent. But beyond the data, it's a belief.", "A curve speaks where the staircase is {q:silent}.\nBeyond the data, it's {r:a belief}"],
 });
 lesson({
-  id: "21.6", yt: "Cox Regression: Hazard Ratios Without a Baseline", thumb: { scene: 1, at: "d", words: "Who is next?", c: "p", view: [90, 90, 1740], keep: true },
+  id: "21.6", yt: "Cox Regression: Hazard Ratios Without a Baseline", thumb: { scene: 1, at: "d", words: "Who is next?", c: "p", view: [40, 110, 1840], keep: true },
   about: "In 1972, David Cox found that you can measure what changes the risk without ever knowing the risk itself. We build the trick as a lottery, calculate two real studies, and learn to say what a hazard ratio means.",
   learn: ["A risk times a factor", "The lottery", "One number", "Several at once", "What it means", "Good practice"],
   refs: ["Cox, Regression Models and Life-Tables, 1972: https://doi.org/10.1111/j.2517-6161.1972.tb00899.x", "Loprinzi et al., lung cancer study, 1994: https://doi.org/10.1200/JCO.1994.12.3.601", "Efron, 1977: https://doi.org/10.1080/01621459.1977.10480613"],
@@ -270,7 +270,7 @@ lesson({
   keep: ["Don't ask why now. Ask why this one, of all those who were still there.", "Don't ask {q:why now}.\nAsk {g:why this one}"],
 });
 lesson({
-  id: "21.7", yt: "Is the Hazard Proportional? Schoenfeld Residuals", thumb: { scene: 2, at: "d", words: "The effect fades", c: "r", view: [90, 90, 1740], keep: true },
+  id: "21.7", yt: "Is the Hazard Proportional? Schoenfeld Residuals", thumb: { scene: 2, at: "d", words: "The effect fades", c: "r", view: [40, 110, 1840], keep: true },
   about: "Cox regression assumes that an effect stays the same from the first day to the last. Often, it doesn't. With a lung cancer trial, we watch a very strong effect fade away within two months, learn to see that in the Schoenfeld residuals, and go through what you can do.",
   learn: ["What's being claimed", "An effect that fades", "The residuals", "The test", "Five ways out", "How bad is it?"],
   refs: ["Schoenfeld, Partial residuals, 1982: https://doi.org/10.1093/biomet/69.1.239", "Hernán, The Hazards of Hazard Ratios, 2010: https://doi.org/10.1097/EDE.0b013e3181c1ea43", "Royston and Parmar, 2013: https://doi.org/10.1186/1471-2288-13-152"],
@@ -315,7 +315,7 @@ lesson({
   keep: ["One hazard ratio is one claim: the same factor from the first day to the last. Look whether it's true.", "One hazard ratio claims: {o:the same factor}\nfrom the first day to the last. {g:Look!}"],
 });
 lesson({
-  id: "21.8", yt: "Immortal Time Bias: Do Oscar Winners Live Longer?", thumb: { scene: 1, at: "d", words: "Immortal time", c: "g", view: [90, 90, 1740], keep: true },
+  id: "21.8", yt: "Immortal Time Bias: Do Oscar Winners Live Longer?", thumb: { scene: 1, at: "d", words: "Immortal time", c: "g", view: [40, 110, 1840], keep: true },
   about: "A heart transplant seems to cut the risk of dying by three quarters. An Oscar seems to give you four years of life. Both results come from the same mistake: people were counted as treated at a time when they couldn't die yet. We expose it with a fake treatment and repair it with one line of data.",
   learn: ["A miracle from Stanford", "The immortal days", "A treatment that does nothing", "The repair", "The Oscar", "When things change"],
   refs: ["Suissa, Immortal time bias, 2008: https://doi.org/10.1093/aje/kwm324", "Sylvestre, Huszti and Hanley, Oscar winners, 2006: https://doi.org/10.7326/0003-4819-145-5-200609050-00009", "Redelmeier and Singh, 2001: https://doi.org/10.7326/0003-4819-134-10-200105150-00001"],
@@ -360,7 +360,7 @@ lesson({
   keep: ["Nobody can be sorted by their future. Count each person where they are at that moment.", "Never sort people by {r:their future}.\nCount them {g:where they are today}"],
 });
 lesson({
-  id: "21.9", yt: "Competing Risks: When Something Else Comes First", thumb: { scene: 2, at: "d", words: "62% or 16%?", c: "o", view: [90, 90, 1740], keep: true },
+  id: "21.9", yt: "Competing Risks: When Something Else Comes First", thumb: { scene: 2, at: "d", words: "62% or 16%?", c: "o", view: [40, 110, 1840], keep: true },
   about: "Doctors find a harmless looking change in the blood of nearly 1,400 people. How many of them will get blood cancer? Kaplan-Meier says 62 percent, and the truth is 16. The reason: most of them die of something else first. We learn to calculate with several endings.",
   learn: ["Several endings", "Kaplan-Meier goes wrong", "Cumulative incidence", "Two kinds of hazard", "Which one do you need?", "Everywhere"],
   refs: ["Kyle et al., MGUS, 2002: https://doi.org/10.1056/NEJMoa01133202", "Putter, Fiocco and Geskus, tutorial, 2007: https://doi.org/10.1002/sim.2712", "Fine and Gray, 1999: https://doi.org/10.1080/01621459.1999.10474144"],
@@ -405,7 +405,7 @@ lesson({
   keep: ["Whoever's gone through one door won't come through the other. So count all the doors.", "Through {p:one door}, never through {r:the other}.\nSo count {g:all the doors}"],
 });
 lesson({
-  id: "21.10", yt: "Restricted Mean Survival Time: An Effect People Understand", thumb: { scene: 2, at: "d", words: "7.7 months more", c: "e", view: [90, 90, 1740], keep: true },
+  id: "21.10", yt: "Restricted Mean Survival Time: An Effect People Understand", thumb: { scene: 2, at: "d", words: "7.7 months more", c: "e", view: [40, 110, 1840], keep: true },
   about: "“The hazard ratio is 0.6.” Nobody in the waiting room understands that. “In the first five years, you gain nearly eight months without cancer on average.” Everybody does. We measure the area under the curve, compare it with all the other numbers, and look back at the whole module.",
   learn: ["What does the patient hear?", "The area is a mean", "Two areas", "Which day?", "When curves cross", "The whole module"],
   refs: ["Royston and Parmar, Restricted mean survival time, 2013: https://doi.org/10.1186/1471-2288-13-152", "Moertel et al., 1990: https://doi.org/10.1056/NEJM199002083220602", "Hernán, 2010: https://doi.org/10.1097/EDE.0b013e3181c1ea43"],

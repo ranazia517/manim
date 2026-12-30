@@ -1,6 +1,6 @@
 // Module 30: The working statistician
 lesson({
-  id: "30.1", yt: "Turning a Vague Request Into a Question You Can Answer", thumb: { scene: 0, at: "a", words: "Just a quick look?", c: "g", view: [90, 90, 1740], keep: true },
+  id: "30.1", yt: "Turning a Vague Request Into a Question You Can Answer", thumb: { scene: 0, at: "a", words: "Just a quick look?", c: "g", view: [40, 110, 1840], keep: true },
   about: "Somebody comes to you with data and a sentence like 'does it work?'. Before you compute anything, you have to find out what they actually want to know. The five parts of a good question, and the one that nearly everybody forgets.",
   learn: ["Could you have a quick look?", "What's being decided?", "Describe, predict or cause", "The five parts of an estimand", "What if people stop?", "One sentence on paper"],
   refs: ["Leek and Peng, What is the question?: https://doi.org/10.1126/science.aaa6146", "ICH E9(R1), Estimands: https://database.ich.org/sites/default/files/E9-R1_Step4_Guideline_2019_1203.pdf", "Hernán et al., A second chance to get causal inference right: https://doi.org/10.1080/09332480.2019.1579578", "Kass et al., Ten simple rules for effective statistical practice: https://doi.org/10.1371/journal.pcbi.1004961"],
@@ -45,7 +45,7 @@ lesson({
   keep: ["First what, then how. Write the question down in one sentence before you open the file.", "First {g:what}, then {e:how}:\none sentence before you open the file"],
 });
 lesson({
-  id: "30.2", yt: "Write the Analysis Plan First: Preregistration and Blinded Review", thumb: { scene: 1, at: "a", words: "57% became 8%", c: "r", view: [90, 90, 1740], keep: true },
+  id: "30.2", yt: "Write the Analysis Plan First: Preregistration and Blinded Review", thumb: { scene: 1, at: "a", words: "57% became 8%", c: "r", view: [40, 110, 1840], keep: true },
   about: "When the big heart studies had to write down their main outcome beforehand, successes dropped from fifty-seven to eight percent. What goes into an analysis plan, how to look at your data without being influenced, and what to do when the plan turns out to be wrong.",
   learn: ["The garden of decisions", "Fifty-seven to eight", "What goes into the plan", "Looking blind", "When the plan breaks", "A plan isn't a prison"],
   refs: ["Kaplan and Irvin, 2015: https://doi.org/10.1371/journal.pone.0132382", "Silberzahn et al., Many analysts, one data set: https://doi.org/10.1177/2515245917747646", "Nosek et al., The preregistration revolution: https://doi.org/10.1073/pnas.1708274114", "Simmons, Nelson and Simonsohn, 2011: https://doi.org/10.1177/0956797611417632", "Scheel, Schijen and Lakens, 2021: https://doi.org/10.1177/25152459211007467"],
@@ -90,7 +90,7 @@ lesson({
   keep: ["Choose your way before you enter the garden, and be open about every detour.", "Choose your way {g:before} the garden,\nand be open about {o:every detour}"],
 });
 lesson({
-  id: "30.3", yt: "Power by Simulation: How Many Do You Need, for Any Design?", thumb: { scene: 1, at: "a", words: "Run it 1,000 times first", c: "e", view: [90, 90, 1740], keep: true },
+  id: "30.3", yt: "Power by Simulation: How Many Do You Need, for Any Design?", thumb: { scene: 1, at: "a", words: "Run it 1,000 times first", c: "e", view: [40, 110, 1840], keep: true },
   about: "There are formulas for the power of a t test. For your real study, with clinics, dropouts and skewed data, there usually aren't. So run the study a thousand times on the computer before you spend any money.",
   learn: ["Formulas run out", "The recipe", "Clinics, not patients", "Everything that goes wrong", "Where do the assumptions come from?", "Simulation as a test of yourself"],
   refs: ["Morris, White and Crowther, Using simulation studies: https://doi.org/10.1002/sim.8086", "Button et al., Power failure: https://doi.org/10.1038/nrn3475", "Chalmers and Glasziou, Avoidable waste in research: https://doi.org/10.1016/S0140-6736(09)60329-9"],
@@ -135,7 +135,7 @@ lesson({
   keep: ["Run your study a thousand times on the computer before you run it once in real life.", "Run it {g:1,000 times} on the computer\nbefore you run it {e:once} for real"],
 });
 lesson({
-  id: "30.4", yt: "How to Explain Risk and Uncertainty So People Understand", thumb: { scene: 0, at: "a", words: "+100% or +1 in 7,000?", c: "r", view: [90, 90, 1740], keep: true },
+  id: "30.4", yt: "How to Explain Risk and Uncertainty So People Understand", thumb: { scene: 0, at: "a", words: "+100% or +1 in 7,000?", c: "r", view: [40, 110, 1840], keep: true },
   about: "In 1995, one correct sentence about the pill led to about thirteen thousand additional abortions. How to say risks so that people understand them: absolute numbers, natural frequencies, and pictures that show uncertainty.",
   learn: ["The pill scare", "Relative and absolute", "Natural frequencies", "Words are elastic", "Showing uncertainty", "What you may leave out"],
   refs: ["Gigerenzer et al., Helping doctors and patients make sense of health statistics: https://doi.org/10.1111/j.1539-6053.2008.00033.x", "Jackson, Displaying uncertainty with shading: https://doi.org/10.1198/000313008X370843", "Weissgerber et al., Beyond bar and line graphs: https://doi.org/10.1371/journal.pbio.1002128"],
@@ -180,7 +180,7 @@ lesson({
   keep: ["Say it in people, not in percent. And always: out of how many?", "Say it in {g:people}, not in percent.\nAnd always: {e:out of how many?}"],
 });
 lesson({
-  id: "30.5", yt: "Tables and Figures That Hold Up: What to Report, and How", thumb: { scene: 1, at: "a", words: "Same bars, different data", c: "o", view: [90, 90, 1740], keep: true },
+  id: "30.5", yt: "Tables and Figures That Hold Up: What to Report, and How", thumb: { scene: 1, at: "a", words: "Same bars, different data", c: "o", view: [40, 110, 1840], keep: true },
   about: "Most readers only look at your tables and figures. So they've got to be right on their own. Six rules, each with a bad example that you can see being repaired.",
   learn: ["Repairing a table", "What a bar hides", "Position beats area", "Axes that lie", "Numbers for the text", "The stranger test"],
   refs: ["Weissgerber et al., Beyond bar and line graphs: https://doi.org/10.1371/journal.pbio.1002128", "Cleveland and McGill, Graphical perception: https://doi.org/10.1080/01621459.1984.10478080", "Rougier et al., Ten simple rules for better figures: https://doi.org/10.1371/journal.pcbi.1003833", "Westreich and Greenland, The Table 2 fallacy: https://doi.org/10.1093/aje/kws412", "CONSORT 2010: https://doi.org/10.1136/bmj.c332"],
@@ -225,7 +225,7 @@ lesson({
   keep: ["Your picture has to be right on its own, because most people read nothing else.", "The picture must be right {g:on its own}:\nmost people read nothing else"],
 });
 lesson({
-  id: "30.6", yt: "How to Review a Paper: A Checklist, Used on a Real (Retracted) Study", thumb: { scene: 2, at: "a", words: "Six are missing", c: "r", view: [90, 90, 1740], keep: true },
+  id: "30.6", yt: "How to Review a Paper: A Checklist, Used on a Real (Retracted) Study", thumb: { scene: 2, at: "a", words: "Six are missing", c: "r", view: [40, 110, 1840], keep: true },
   about: "Seven questions that you can put to every paper. We use them on one of the most influential studies of 2020: hydroxychloroquine against COVID-19. It was retracted in 2024, and you'll see why the warning signs were there from the beginning.",
   learn: ["Seven questions", "Compared with whom?", "The six who are missing", "What was measured?", "What does it really say?", "How to write a fair review"],
   refs: ["Gautret et al., 2020 (retracted): https://doi.org/10.1016/j.ijantimicag.2020.105949", "Rosendaal, review of it: https://doi.org/10.1016/j.ijantimicag.2020.106063", "The retraction notice, 2025: https://pubmed.ncbi.nlm.nih.gov/39730229/", "RECOVERY, hydroxychloroquine: https://doi.org/10.1056/NEJMoa2022926"],
@@ -270,7 +270,7 @@ lesson({
   keep: ["Compared with whom? Who's missing? And does the conclusion follow?", "{e:Compared with whom?} {r:Who is missing?}\n{g:Does the conclusion follow?}"],
 });
 lesson({
-  id: "30.7", yt: "The Replication Crisis: What Failed, and What Actually Helps", thumb: { scene: 0, at: "a", words: "97% became 36%", c: "r", view: [90, 90, 1740], keep: true },
+  id: "30.7", yt: "The Replication Crisis: What Failed, and What Actually Helps", thumb: { scene: 0, at: "a", words: "97% became 36%", c: "r", view: [40, 110, 1840], keep: true },
   about: "A hundred psychology studies were repeated, and most of them failed. Why that could have been predicted with simple arithmetic, how genetics got out of the same hole, and what helps in your own work.",
   learn: ["A hundred studies, once more", "Arithmetic of false findings", "How good people do it", "Genetics got out", "What a failure means", "What helps"],
   refs: ["Open Science Collaboration, 2015: https://doi.org/10.1126/science.aac4716", "Camerer et al., 2018: https://doi.org/10.1038/s41562-018-0399-z", "Ioannidis, 2005: https://doi.org/10.1371/journal.pmed.0020124", "Begley and Ellis, 2012: https://doi.org/10.1038/483531a", "Border et al., candidate genes for depression, 2019: https://doi.org/10.1176/appi.ajp.2018.18070881", "Simmons, Nelson and Simonsohn, 2011: https://doi.org/10.1177/0956797611417632"],
@@ -315,7 +315,7 @@ lesson({
   keep: ["Nobody has to lie: small studies, and only hits in print, are enough to fill the shelves with errors.", "Nobody has to lie: {o:small studies}\nand {r:only hits in print} are enough"],
 });
 lesson({
-  id: "30.8", yt: "Data Privacy and Fairness: Why Algorithms Can't Be Fair in Every Way", thumb: { scene: 4, at: "a", words: "Fair? By which rule?", c: "p", view: [90, 90, 1740], keep: true },
+  id: "30.8", yt: "Data Privacy and Fairness: Why Algorithms Can't Be Fair in Every Way", thumb: { scene: 4, at: "a", words: "Fair? By which rule?", c: "p", view: [40, 110, 1840], keep: true },
   about: "Date of birth, sex and post code are enough to find most people. How to protect the people in the data with well-measured noise, and why a score can't be fair in every sense at once.",
   learn: ["Anonymous?", "A coin that protects", "Measured noise", "The price of privacy", "Two kinds of fair", "Your responsibility"],
   refs: ["Sweeney, Simple demographics often identify people uniquely: https://dataprivacylab.org/projects/identifiability/paper1.pdf", "Warner, Randomized response, 1965: https://doi.org/10.1080/01621459.1965.10480775", "Dwork and Roth, Differential privacy: https://doi.org/10.1561/0400000042", "US Census Bureau, 2020 privacy budget: https://www.census.gov/newsroom/press-releases/2021/2020-census-key-parameters.html", "ProPublica, the COMPAS analysis: https://www.propublica.org/article/how-we-analyzed-the-compas-recidivism-algorithm", "Chouldechova, 2017: https://doi.org/10.1089/big.2016.0047"],
@@ -360,7 +360,7 @@ lesson({
   keep: ["Behind every row there's a person. Say how you protect them, and which fairness you mean.", "Behind every row, {e:a person}.\nSay how you {b:protect} them, and which {p:fairness} you mean"],
 });
 lesson({
-  id: "30.9", yt: "The Statistician as Adviser: Working With Clients and Teams", thumb: { scene: 1, at: "a", words: "Listen first", c: "e", view: [90, 90, 1740], keep: true },
+  id: "30.9", yt: "The Statistician as Adviser: Working With Clients and Teams", thumb: { scene: 1, at: "a", words: "Listen first", c: "e", view: [40, 110, 1840], keep: true },
   about: "The best analysis is worth nothing if nobody asked for it, understands it or trusts it. The first meeting, how to say no, how to work so that others can carry on, and four mistakes that beginners make.",
   learn: ["What did the experiment die of?", "The first meeting", "Saying no", "Work that others can run", "Four beginner's mistakes", "Your word"],
   refs: ["Kass et al., Ten simple rules for effective statistical practice: https://doi.org/10.1371/journal.pcbi.1004961", "Box, Science and Statistics, 1976: https://doi.org/10.1080/01621459.1976.10480949", "Wilkinson et al., The FAIR principles: https://doi.org/10.1038/sdata.2016.18", "Broman and Woo, Data organization in spreadsheets: https://doi.org/10.1080/00031305.2017.1375989"],
@@ -405,7 +405,7 @@ lesson({
   keep: ["Come early, listen first, and say no to the trick but yes to the person.", "Come {g:early}, {b:listen} first.\nNo to the trick, {e:yes to the person}"],
 });
 lesson({
-  id: "30.10", yt: "A Complete Survey, Start to Finish (Capstone 1)", thumb: { scene: 3, at: "end", words: "43% or 50%?", c: "g", view: [90, 90, 1740], keep: true },
+  id: "30.10", yt: "A Complete Survey, Start to Finish (Capstone 1)", thumb: { scene: 3, at: "end", words: "43% or 50%?", c: "g", view: [40, 110, 1840], keep: true },
   about: "A town asks whether its market square should become car-free. We design the survey, send out two thousand letters, repair the answers with weights, compute the margin of error and write the one page that the mayor reads. The town and its numbers are invented; the steps are the real ones.",
   learn: ["From wish to question", "Who gets a letter?", "Who answers?", "Weights by hand", "What we still don't know", "The report"],
   refs: ["Groves, Nonresponse rates and nonresponse bias: https://doi.org/10.1093/poq/nfl033", "Lumley, survey: analysis of complex samples in R: https://doi.org/10.18637/jss.v009.i08", "os"],
@@ -450,7 +450,7 @@ lesson({
   keep: ["Weights repair what you know about the silent ones. Say out loud what you don't know.", "Weights repair {e:what you know}.\nSay out loud {o:what you don't}"],
 });
 lesson({
-  id: "30.11", yt: "A Complete Clinical Trial, Start to Finish (Capstone 2)", thumb: { scene: 1, at: "a", words: "How many patients?", c: "e", view: [90, 90, 1740], keep: true },
+  id: "30.11", yt: "A Complete Clinical Trial, Start to Finish (Capstone 2)", thumb: { scene: 1, at: "a", words: "How many patients?", c: "e", view: [40, 110, 1840], keep: true },
   about: "Does strength training help against back pain? We plan a randomised trial from the first sentence to the last table: protocol, sample size, lottery, analysis, missing patients and an honest conclusion. The trial is invented; every step is what real ones do.",
   learn: ["The protocol", "How many people?", "Lottery and masks", "The main analysis", "The missing patients", "The verdict"],
   refs: ["CONSORT 2010: https://doi.org/10.1136/bmj.c332", "Vickers and Altman, Analysing controlled trials with baseline measurements: https://doi.org/10.1136/bmj.323.7321.1123", "Wang et al., Subgroup analyses: https://doi.org/10.1056/NEJMsr077003"],
@@ -495,7 +495,7 @@ lesson({
   keep: ["All the work's in the year before. On the day of the analysis, you only press a button.", "All the work is in {g:the year before}.\nOn the day itself, you press a button"],
 });
 lesson({
-  id: "30.12", yt: "From Observational Data to a Causal Claim, Start to Finish (Capstone 3)", thumb: { scene: 3, at: "a", words: "2.5 kg? 3.4 kg!", c: "g", view: [90, 90, 1740], keep: true },
+  id: "30.12", yt: "From Observational Data to a Causal Claim, Start to Finish (Capstone 3)", thumb: { scene: 3, at: "a", words: "2.5 kg? 3.4 kg!", c: "g", view: [40, 110, 1840], keep: true },
   about: "Do you put on weight when you stop smoking? Real data from 1,566 Americans, followed for eleven years. Nobody drew lots. We draw the diagram, compare the comparable, weight, and work out how strong a hidden cause would have to be to knock the result over.",
   learn: ["The trial we'd like", "The naive comparison", "The diagram", "Weighting", "The hidden cause", "What we may say"],
   refs: ["Hernán and Robins, Causal Inference: What If (data and analysis): https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/", "Hernán and Robins, Target trial: https://doi.org/10.1093/aje/kwv254", "Rosenbaum and Rubin, The propensity score: https://doi.org/10.1093/biomet/70.1.41", "VanderWeele and Ding, The E-value: https://doi.org/10.7326/M16-2607"],
@@ -540,7 +540,7 @@ lesson({
   keep: ["Write down the trial you'd like to have done, draw the diagram, and end with an if.", "The {b:trial} you'd like, the {p:diagram},\nand at the end an honest {o:if}"],
 });
 lesson({
-  id: "30.13", yt: "A Forecast People Will Actually Use, Start to Finish (Capstone 4)", thumb: { scene: 2, at: "end", words: "Better than last week?", c: "b", view: [90, 90, 1740], keep: true },
+  id: "30.13", yt: "A Forecast People Will Actually Use, Start to Finish (Capstone 4)", thumb: { scene: 2, at: "end", words: "Better than last week?", c: "b", view: [40, 110, 1840], keep: true },
   about: "How much electricity will a whole state need tomorrow? Real data from Victoria, Australia, 2014. We talk about costs, beat a simple rule, build a model that you can explain, and see what happens to it at Christmas.",
   learn: ["What's it for?", "Look first", "The rule to beat", "The model", "Intervals and Christmas", "Life after launch"],
   refs: ["Hyndman and Athanasopoulos, Forecasting: https://otexts.com/fpp3/", "Hyndman and Koehler, Measures of forecast accuracy: https://doi.org/10.1016/j.ijforecast.2006.03.001"],
@@ -585,7 +585,7 @@ lesson({
   keep: ["Beat the simple rule, test as you'll use it, and ask the people who've always done it.", "Beat {b:the simple rule}, test {g:as you'll use it},\nand {p:ask the people} who do it"],
 });
 lesson({
-  id: "30.14", yt: "The Map of Statistics: Everything in One Picture", thumb: { scene: 0, at: "c", words: "All of statistics", c: "g", view: [90, 90, 1740], keep: true },
+  id: "30.14", yt: "The Map of Statistics: Everything in One Picture", thumb: { scene: 0, at: "c", words: "All of statistics", c: "g", view: [40, 110, 1840], keep: true },
   about: "The last lesson. Thirty modules in one picture, the one sentence behind nearly every method, a short guide from the question to the right tool, the ideas that kept coming back, and where to go from here. At the end, we return to the headache tablet from the very first lesson.",
   learn: ["The map", "One sentence behind it all", "From question to method", "Seven ideas that return", "Where to go next", "Back to the tablet"],
   refs: ["Efron and Hastie, Computer Age Statistical Inference: https://doi.org/10.1017/CBO9781316576533", "os", "ims", "isl", "Hyndman and Athanasopoulos, Forecasting: https://otexts.com/fpp3/", "Hernán and Robins, Causal Inference: https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/"],

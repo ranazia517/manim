@@ -1,6 +1,6 @@
 // Module 28: The theory of estimation
 lesson({
-  id: "28.1", yt: "Sufficiency: When One Number Holds All the Information", thumb: { scene: 1, at: "a", words: "One number is enough", c: "g", view: [90, 90, 1740], keep: true },
+  id: "28.1", yt: "Sufficiency: When One Number Holds All the Information", thumb: { scene: 1, at: "a", words: "One number is enough", c: "g", view: [40, 110, 1840], keep: true },
   about: "A hundred measurements, a million, a billion: when may you throw the data away and keep only one or two numbers? Fisher's idea of sufficiency, with coins, tanks and a dinosaur.",
   learn: ["What may be thrown away", "The definition with three tosses", "The factorization test", "As small as possible", "What the rest is good for", "Why computers love it"],
   refs: ["Fisher, 1922: https://doi.org/10.1098/rsta.1922.0009", "Lehmann and Casella, Theory of Point Estimation: https://doi.org/10.1007/b98854", "Stanford Statistics 200, lecture notes: https://web.stanford.edu/class/archive/stats/stats200/stats200.1172/lectures.html"],
@@ -45,7 +45,7 @@ lesson({
   keep: ["A sufficient statistic keeps everything the model wants to know. Keep the raw data anyway, to check the model.", "Sufficient: {g:all the model wants to know}.\nThe rest {o:checks the model}"],
 });
 lesson({
-  id: "28.2", yt: "The Exponential Family: One Formula Behind Nearly Every Distribution", thumb: { scene: 1, at: "a", words: "One formula for all", c: "p", view: [90, 90, 1740], keep: true },
+  id: "28.2", yt: "The Exponential Family: One Formula Behind Nearly Every Distribution", thumb: { scene: 1, at: "a", words: "One formula for all", c: "p", view: [40, 110, 1840], keep: true },
   about: "Normal, binomial, Poisson, gamma, beta: they're all the same machine with different settings. We tilt a distribution, find mean and variance on one curve, and see why regression models work so smoothly.",
   learn: ["The zoo is one family", "Tilting", "The curve that knows everything", "Maximum likelihood in one line", "Why models like it", "Who isn't in it"],
   refs: ["Brown, Fundamentals of Statistical Exponential Families: https://doi.org/10.1214/lnms/1215466757", "Efron and Hastie, Computer Age Statistical Inference: https://doi.org/10.1017/CBO9781316576533", "Fisher, 1934: https://doi.org/10.1098/rspa.1934.0050"],
@@ -90,7 +90,7 @@ lesson({
   keep: ["One shape, tilted by eta. The slope of A gives you the mean, and its bend the variance.", "One shape, {o:tilted}.\n{g:Slope of A: mean}. {p:Bend: variance}"],
 });
 lesson({
-  id: "28.3", yt: "Rao-Blackwell: How to Improve a Silly Estimator", thumb: { scene: 1, at: "a", words: "From silly to best", c: "g", view: [90, 90, 1740], keep: true },
+  id: "28.3", yt: "Rao-Blackwell: How to Improve a Silly Estimator", thumb: { scene: 1, at: "a", words: "From silly to best", c: "g", view: [40, 110, 1840], keep: true },
   about: "Take the silliest estimator you can think of, average it over everything that doesn't matter, and it becomes excellent. Rao-Blackwell, completeness, and why unbiased isn't always sensible.",
   learn: ["A silly estimator", "Rao and Blackwell's trick", "Why it can't get worse", "Completeness", "The tanks once more", "When unbiased is absurd"],
   refs: ["Blackwell, 1947: https://doi.org/10.1214/aoms/1177730497", "Lehmann and Casella, Theory of Point Estimation: https://doi.org/10.1007/b98854", "Stanford Statistics 200, lecture notes: https://web.stanford.edu/class/archive/stats/stats200/stats200.1172/lectures.html"],
@@ -135,7 +135,7 @@ lesson({
   keep: ["Average over everything that tells you nothing. The noise goes, the information stays.", "Average over what tells you {o:nothing}.\nThe {g:information} stays"],
 });
 lesson({
-  id: "28.4", yt: "Fisher Information: How Much Can Data Tell You?", thumb: { scene: 0, at: "a", words: "How sharp is the hill?", c: "b", view: [90, 90, 1740], keep: true },
+  id: "28.4", yt: "Fisher Information: How Much Can Data Tell You?", thumb: { scene: 0, at: "a", words: "How sharp is the hill?", c: "b", view: [40, 110, 1840], keep: true },
   about: "Information has a number. It's the sharpness of the likelihood hill, it adds up with every observation, and it tells you which experiment to run. With one test for 79 people at once.",
   learn: ["Two hills", "The score", "Sharpness and wobble are the same", "Where a coin says most", "One test for 79 people", "Several parameters"],
   refs: ["Fisher, 1925: https://doi.org/10.1017/S0305004100009580", "Dorfman, 1943, group testing: https://doi.org/10.1214/aoms/1177731363", "Efron and Hastie, Computer Age Statistical Inference: https://doi.org/10.1017/CBO9781316576533"],
@@ -180,7 +180,7 @@ lesson({
   keep: ["Information is the sharpness of the likelihood hill. It adds up, and it tells you which experiment is worth it.", "Information = {b:sharpness of the hill}.\nIt {g:adds up}"],
 });
 lesson({
-  id: "28.5", yt: "The Cramér-Rao Bound: The Best Precision Possible", thumb: { scene: 0, at: "a", words: "Nobody gets past this", c: "r", view: [90, 90, 1740], keep: true },
+  id: "28.5", yt: "The Cramér-Rao Bound: The Best Precision Possible", thumb: { scene: 0, at: "a", words: "Nobody gets past this", c: "r", view: [40, 110, 1840], keep: true },
   about: "There's a wall for every estimator: no unbiased method can be more precise than one over the information. We see where it comes from, who reaches it, how microscopes live at it, and where it has a door.",
   learn: ["Five estimators, one wall", "Where the wall comes from", "Efficiency", "Microscopes at the limit", "Doors in the wall", "What it's good for"],
   refs: ["Rao, 1945, reprinted 1992: https://doi.org/10.1007/978-1-4612-0919-5_16", "Thompson, Larson and Webb, 2002: https://doi.org/10.1016/S0006-3495(02)75618-X", "Lehmann and Casella, Theory of Point Estimation: https://doi.org/10.1007/b98854"],
@@ -225,7 +225,7 @@ lesson({
   keep: ["No unbiased estimator beats one over the information. The information is your budget.", "No unbiased estimator beats {g:1 / information}.\nIt is {b:your budget}"],
 });
 lesson({
-  id: "28.6", yt: "Why Maximum Likelihood Works: The Proof in Pictures", thumb: { scene: 1, at: "a", words: "Why it works", c: "e", view: [90, 90, 1740], keep: true },
+  id: "28.6", yt: "Why Maximum Likelihood Works: The Proof in Pictures", thumb: { scene: 1, at: "a", words: "Why it works", c: "e", view: [40, 110, 1840], keep: true },
   about: "Maximum likelihood finds the truth, wobbles like a bell curve, and reaches the best precision possible. We prove all three in pictures, and then break it with an example that's off by half.",
   learn: ["Three promises", "It finds the truth", "It becomes a bell curve", "It reaches the wall", "An example that breaks it", "What to use it for"],
   refs: ["Fisher, 1922: https://doi.org/10.1098/rsta.1922.0009", "Neyman and Scott, 1948: https://doi.org/10.2307/1914288", "van der Vaart, Asymptotic Statistics: https://doi.org/10.1017/CBO9780511802256"],
@@ -270,7 +270,7 @@ lesson({
   keep: ["Averages settle down, and sums are bells. That's why the summit of the likelihood finds the truth.", "Averages {b:settle down}, sums {g:are bells}.\nThat is why the summit {e:finds the truth}"],
 });
 lesson({
-  id: "28.7", yt: "When Your Model Is Wrong: Kullback-Leibler and the Sandwich", thumb: { scene: 3, at: "a", words: "If the model is wrong", c: "o", view: [90, 90, 1740], keep: true },
+  id: "28.7", yt: "When Your Model Is Wrong: Kullback-Leibler and the Sandwich", thumb: { scene: 3, at: "a", words: "If the model is wrong", c: "o", view: [40, 110, 1840], keep: true },
   about: "Every model is a little wrong. So what does maximum likelihood estimate then? The closest member of the family, measured by the Kullback-Leibler divergence. And with a sandwich, even the standard errors are right again.",
   learn: ["The wrong ruler", "Kullback-Leibler", "The closest line", "The sandwich", "What it can't do", "Where AIC comes from"],
   refs: ["Kullback and Leibler, 1951: https://doi.org/10.1214/aoms/1177729694", "White, 1982: https://doi.org/10.2307/1912526", "Freedman, 2006: https://doi.org/10.1198/000313006X152207"],
@@ -315,7 +315,7 @@ lesson({
   keep: ["With a wrong model, you get the closest member of the family. And the sandwich gives you honest standard errors for it.", "Wrong model: {g:the closest member}.\n{o:The sandwich}: honest errors"],
 });
 lesson({
-  id: "28.8", yt: "M-Estimators: One Theory for the Mean, the Median and Everything Between", thumb: { scene: 1, at: "a", words: "Balance of forces", c: "g", view: [90, 90, 1740], keep: true },
+  id: "28.8", yt: "M-Estimators: One Theory for the Mean, the Median and Everything Between", thumb: { scene: 1, at: "a", words: "Balance of forces", c: "g", view: [40, 110, 1840], keep: true },
   about: "Mean, median, quantiles, regression, maximum likelihood: all of them solve the same kind of equation. We build them from springs and ropes, and get one standard error for all.",
   learn: ["The same pattern", "Springs and ropes", "Huber's compromise", "How the computer does it", "One standard error for all", "Build your own"],
   refs: ["Huber, 1964: https://doi.org/10.1214/aoms/1177703732", "Huber and Ronchetti, Robust Statistics: https://doi.org/10.1002/9780470434697", "van der Vaart, Asymptotic Statistics: https://doi.org/10.1017/CBO9780511802256"],
@@ -360,7 +360,7 @@ lesson({
   keep: ["An estimate is a balance of forces. You choose how hard an error pulls.", "An estimate is {g:a balance of forces}.\nYou choose {o:how hard an error pulls}"],
 });
 lesson({
-  id: "28.9", yt: "Influence Functions: What Can a Single Data Point Do?", thumb: { scene: 1, at: "a", words: "One point too many", c: "r", view: [90, 90, 1740], keep: true },
+  id: "28.9", yt: "Influence Functions: What Can a Single Data Point Do?", thumb: { scene: 1, at: "a", words: "One point too many", c: "r", view: [40, 110, 1840], keep: true },
   about: "Move a single point through your data and watch what the estimate does. That curve is the influence function: it tells you who's robust, how large the standard error is, and which case is steering your regression.",
   learn: ["One extra point", "The curves of the estimators", "How many bad points?", "Where the standard error hides", "Levers in regression", "When outliers are the news"],
   refs: ["Hampel, 1974: https://doi.org/10.1080/01621459.1974.10482962", "Huber and Ronchetti, Robust Statistics: https://doi.org/10.1002/9780470434697", "Rousseeuw and Leroy, Robust Regression and Outlier Detection: https://doi.org/10.1002/0471725382"],
@@ -405,7 +405,7 @@ lesson({
   keep: ["The influence function shows what one point can do. Bounded means robust, and its average square is the variance.", "What can {r:one point} do?\n{e:Bounded} means robust"],
 });
 lesson({
-  id: "28.10", yt: "Decision Theory: What Does a Good Estimator Even Mean?", thumb: { scene: 1, at: "a", words: "Best at what?", c: "o", view: [90, 90, 1740], keep: true },
+  id: "28.10", yt: "Decision Theory: What Does a Good Estimator Even Mean?", thumb: { scene: 1, at: "a", words: "Best at what?", c: "o", view: [40, 110, 1840], keep: true },
   about: "Loss, risk, minimax and admissible: the theory that turns statistics into decisions. With an umbrella, a coin, and an estimator that beats the obvious one in the middle.",
   learn: ["Umbrella or not?", "Risk is a curve", "Two ways out", "The Bayes answer", "Admissible", "Decisions in real life"],
   refs: ["Lehmann and Casella, Theory of Point Estimation: https://doi.org/10.1007/b98854", "Efron and Hastie, Computer Age Statistical Inference: https://doi.org/10.1017/CBO9781316576533", "Stanford Statistics 200, lecture notes: https://web.stanford.edu/class/archive/stats/stats200/stats200.1172/lectures.html"],
@@ -450,7 +450,7 @@ lesson({
   keep: ["Risk is a curve, not a number. Say what a mistake costs, and the best procedure follows.", "Risk is {b:a curve}, not a number.\nSay what {r:a mistake costs}"],
 });
 lesson({
-  id: "28.11", yt: "Stein's Paradox: Shrinking Beats the Average", thumb: { scene: 2, at: "a", words: "Shrink it, and win", c: "e", view: [90, 90, 1740], keep: true },
+  id: "28.11", yt: "Stein's Paradox: Shrinking Beats the Average", thumb: { scene: 2, at: "a", words: "Shrink it, and win", c: "e", view: [40, 110, 1840], keep: true },
   about: "Eighteen baseball players, one formula, and an error that falls to less than a third. The James-Stein estimator beats the plain average whenever you estimate three or more things at once, even if they have nothing to do with each other.",
   learn: ["Eighteen baseball players", "Stein's formula", "The result", "Why the average is too long", "Tea, taxis and starlight", "What became of it"],
   refs: ["Efron and Morris, Stein's Paradox in Statistics, 1977: https://doi.org/10.1038/scientificamerican0577-119", "Efron and Morris, 1975: https://doi.org/10.1080/01621459.1975.10479864", "Efron and Hastie, Computer Age Statistical Inference: https://doi.org/10.1017/CBO9781316576533"],
@@ -495,7 +495,7 @@ lesson({
   keep: ["With three or more values, shrinking beats the average. The scatter of the group tells you by how much.", "Three or more: {e:shrinking wins}.\n{g:The group's scatter} says how much"],
 });
 lesson({
-  id: "28.12", yt: "Empirical Bayes: Counting the Words Shakespeare Never Wrote", thumb: { scene: 3, at: "a", words: "Words never written", c: "o", view: [90, 90, 1740], keep: true },
+  id: "28.12", yt: "Empirical Bayes: Counting the Words Shakespeare Never Wrote", thumb: { scene: 3, at: "a", words: "Words never written", c: "o", view: [40, 110, 1840], keep: true },
   about: "Where do you get a prior? From the data themselves. With car insurance, butterflies, Shakespeare's vocabulary and six thousand genes, you see how many small problems help each other.",
   learn: ["Accident-free, so safe?", "Robbins' formula", "Smoothing it", "Shakespeare's unseen words", "Six thousand genes", "What to watch out for"],
   refs: ["Efron and Hastie, Computer Age Statistical Inference: https://doi.org/10.1017/CBO9781316576533", "Efron and Thisted, 1976: https://doi.org/10.1093/biomet/63.3.435", "Efron, Tweedie's Formula and Selection Bias, 2011: https://doi.org/10.1198/jasa.2011.tm11181"],
@@ -540,7 +540,7 @@ lesson({
   keep: ["Many similar problems? Then the prior is already in your data. You only have to count.", "Many similar problems:\n{g:the prior is in the data}"],
 });
 lesson({
-  id: "28.13", yt: "Double Machine Learning and the Efficient Influence Function", thumb: { scene: 2, at: "a", words: "Two errors, multiplied", c: "g", view: [90, 90, 1740], keep: true },
+  id: "28.13", yt: "Double Machine Learning and the Efficient Influence Function", thumb: { scene: 2, at: "a", words: "Two errors, multiplied", c: "g", view: [40, 110, 1840], keep: true },
   about: "You want one number, but the world around it is infinitely complicated. Let machine learning handle the complicated part, and protect your number with orthogonality, two chances and cross-fitting.",
   learn: ["One number, a complicated world", "Why plugging in goes wrong", "Errors that multiply", "Two chances", "Cross-fitting", "The end of the module"],
   refs: ["Chernozhukov and others, 2018: https://doi.org/10.1111/ectj.12097", "Van der Laan and Rubin, 2006: https://doi.org/10.2202/1557-4679.1043", "Robins, Rotnitzky and Zhao, 1994: https://doi.org/10.1080/01621459.1994.10476818", "Robinson, 1988: https://doi.org/10.2307/1912705"],

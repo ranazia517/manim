@@ -1,0 +1,396 @@
+1
+00:00:02,300 --> 00:00:05,200
+New York, summer of
+nineteen seventy-three.
+
+2
+00:00:05,280 --> 00:00:08,690
+Every day, someone measures
+the ozone in the air.
+
+3
+00:00:08,770 --> 00:00:12,300
+And also the temperature,
+the wind, and the sunshine.
+
+4
+00:00:12,380 --> 00:00:14,311
+One hundred eleven complete days.
+
+5
+00:00:14,861 --> 00:00:19,910
+The ordinary regression says: each
+degree Celsius brings three units more.
+
+6
+00:00:19,990 --> 00:00:25,015
+Always the same, whether it's fifteen
+or thirty-five degrees. Is that true?
+
+7
+00:00:25,565 --> 00:00:29,270
+Look at the dots. On cool days,
+almost nothing happens.
+
+8
+00:00:29,350 --> 00:00:32,570
+And from about twenty-four
+degrees on, the ozone shoots up.
+
+9
+00:00:32,650 --> 00:00:35,920
+The straight line is too low on
+the left, in the middle too high,
+
+10
+00:00:36,000 --> 00:00:40,580
+and on the right too low again. Sure, you
+could take a spline for the temperature.
+
+11
+00:00:40,660 --> 00:00:44,990
+But the wind is curved, too!
+And the sun perhaps, as well.
+
+12
+00:00:45,070 --> 00:00:50,163
+So: one curve for each one. That's called
+a generalised additive model, G A M.
+
+13
+00:00:51,163 --> 00:00:55,240
+The model is wonderfully simple.
+The usual regression:
+
+14
+00:00:55,320 --> 00:01:00,443
+a number times sun, plus a number times
+wind, plus a number times temperature.
+
+15
+00:01:00,993 --> 00:01:03,550
+The additive model: a curve of the sun,
+
+16
+00:01:03,630 --> 00:01:06,980
+plus a curve of the wind,
+plus a curve of the temperature.
+
+17
+00:01:07,060 --> 00:01:11,787
+That's all. Straight lines become smooth
+curves, and everything else stays.
+
+18
+00:01:12,337 --> 00:01:16,090
+And here they are. The sun:
+rises, then levels off.
+
+19
+00:01:16,170 --> 00:01:18,720
+The wind: when it's calm, a lot of ozone,
+
+20
+00:01:18,800 --> 00:01:22,660
+and from about sixteen kilometres
+per hour, it hardly matters any more.
+
+21
+00:01:22,740 --> 00:01:26,050
+The temperature: flat,
+and then steep. For a prediction,
+
+22
+00:01:26,130 --> 00:01:29,770
+you just read off three heights,
+and add them to the average of forty-two.
+
+23
+00:01:29,850 --> 00:01:35,440
+Each curve has zero as its middle.
+Above zero means: more ozone than usual.
+
+24
+00:01:35,520 --> 00:01:38,449
+And you can explain that to
+anybody, with three pictures.
+
+25
+00:01:39,449 --> 00:01:42,060
+How do you find three
+curves at the same time?
+
+26
+00:01:42,140 --> 00:01:45,764
+The classic way is wonderfully
+clear: it's called backfitting.
+
+27
+00:01:46,314 --> 00:01:49,570
+Start with the temperature,
+and draw a smooth curve.
+
+28
+00:01:49,650 --> 00:01:54,670
+What's left over, the residuals,
+you give to the wind: draw a smooth curve.
+
+29
+00:01:54,750 --> 00:01:56,890
+What's left now goes to the sun.
+
+30
+00:01:56,970 --> 00:02:01,620
+And then back to the temperature: now
+without the parts of the wind and the sun.
+
+31
+00:02:01,700 --> 00:02:04,511
+Round and round,
+until nothing moves any more.
+
+32
+00:02:05,061 --> 00:02:09,580
+Do you recognise it? It's holding
+the others fixed, only with curves.
+
+33
+00:02:09,660 --> 00:02:12,260
+Today, programs do it in one step:
+
+34
+00:02:12,340 --> 00:02:17,490
+each curve is a spline with a penalty on
+bending. And how strong the penalty is,
+
+35
+00:02:17,570 --> 00:02:21,220
+is chosen automatically for
+each curve, from the data.
+
+36
+00:02:21,300 --> 00:02:26,260
+If a curve doesn't need any bends, then
+it becomes a straight line all by itself.
+
+37
+00:02:26,340 --> 00:02:28,336
+That happened here almost with the sun.
+
+38
+00:02:29,336 --> 00:02:30,690
+What does the table say?
+
+39
+00:02:30,770 --> 00:02:35,820
+For each curve, there's a number called
+e d f: the effective degrees of freedom.
+
+40
+00:02:35,900 --> 00:02:39,981
+One means: a straight line.
+The larger, the more bends.
+
+41
+00:02:40,531 --> 00:02:43,610
+The sun: one point nine. A gentle bend.
+
+42
+00:02:43,690 --> 00:02:47,443
+The wind: three point one.
+The temperature: three point two.
+
+43
+00:02:47,993 --> 00:02:53,190
+Next to it there's a p-value for the whole
+curve: is it perhaps completely flat?
+
+44
+00:02:53,270 --> 00:02:58,180
+But the picture is more important than
+the table. Always draw it with its band!
+
+45
+00:02:58,260 --> 00:03:01,910
+Where there are few days,
+at the edges, the band gets wide.
+
+46
+00:03:01,990 --> 00:03:04,430
+There, please don't tell any stories.
+
+47
+00:03:04,510 --> 00:03:09,540
+In the wind curve there's a small rise
+at the very end. Three stormy days.
+
+48
+00:03:09,620 --> 00:03:14,550
+Would you bet on that? And say the finding
+in words: up to twenty-four degrees,
+
+49
+00:03:14,630 --> 00:03:20,051
+temperature hardly plays a role. Above
+that, each degree brings about four units.
+
+50
+00:03:21,051 --> 00:03:25,850
+Was it worth the effort? The straight-line
+model explains sixty-one percent.
+
+51
+00:03:25,930 --> 00:03:28,660
+The additive one: seventy-four percent.
+
+52
+00:03:28,740 --> 00:03:31,697
+But we know: more freedom
+always explains more.
+
+53
+00:03:32,247 --> 00:03:35,020
+So the honest numbers. The typical miss,
+
+54
+00:03:35,100 --> 00:03:40,040
+with a fair price for the freedom: it
+falls from twenty-one to under eighteen.
+
+55
+00:03:40,120 --> 00:03:45,250
+And also the estimate for new days: from
+twenty-two to about eighteen and a half.
+
+56
+00:03:45,330 --> 00:03:46,796
+So the curves are real.
+
+57
+00:03:47,346 --> 00:03:50,290
+And it cost only five
+additional parameters.
+
+58
+00:03:50,370 --> 00:03:52,980
+That's the strength of this
+model: it's in the middle.
+
+59
+00:03:53,060 --> 00:03:57,750
+On the left the straight line:
+easy to understand, but stiff.
+
+60
+00:03:57,830 --> 00:04:00,780
+On the right the black boxes,
+forests and neural networks:
+
+61
+00:04:00,860 --> 00:04:05,780
+flexible, but hard to explain.
+The additive model is almost as flexible,
+
+62
+00:04:05,860 --> 00:04:08,730
+and you can still draw
+everything on one page.
+
+63
+00:04:08,810 --> 00:04:12,135
+In medicine, ecology,
+and energy, it's a favourite.
+
+64
+00:04:13,135 --> 00:04:17,900
+Where can it fool you? First:
+additive means, no interactions.
+
+65
+00:04:17,980 --> 00:04:21,530
+Heat and calm air together could
+be worse than the sum of both.
+
+66
+00:04:21,610 --> 00:04:24,613
+If you suspect that,
+add a surface for the two together.
+
+67
+00:04:25,163 --> 00:04:29,250
+Second: relatives. If one
+variable is a curve of another,
+
+68
+00:04:29,330 --> 00:04:34,450
+for example temperature and day of the
+year, then they fight for the same effect.
+
+69
+00:04:34,530 --> 00:04:38,048
+That's collinearity in a new form.
+It's called concurvity.
+
+70
+00:04:38,598 --> 00:04:44,070
+Third: our days come one after the other.
+Today's ozone resembles yesterday's.
+
+71
+00:04:44,150 --> 00:04:47,790
+Then the bands are too narrow,
+and the curves a bit too wild.
+
+72
+00:04:47,870 --> 00:04:49,380
+You know the remedies.
+
+73
+00:04:49,460 --> 00:04:55,190
+And fourth, as always: curve or not, it's
+still a comparison, and not an experiment.
+
+74
+00:04:55,270 --> 00:05:00,187
+In code: g a m, with an s around
+each variable. That's really all.
+
+75
+00:05:01,187 --> 00:05:03,363
+Your turn. Here are three problems.
+
+76
+00:05:03,913 --> 00:05:08,500
+One. The curve of a variable has an
+e d f of one. What does it look like?
+
+77
+00:05:09,300 --> 00:05:14,612
+Two. Average forty, curves: plus ten,
+minus five, plus twenty. The prediction?
+
+78
+00:05:15,412 --> 00:05:19,977
+Three. Heat is only bad when there's no
+wind. Does the additive model see it?
+
+79
+00:05:20,677 --> 00:05:22,469
+Stop the video, and try them.
+
+80
+00:05:28,469 --> 00:05:29,941
+One: a straight line.
+
+81
+00:05:30,641 --> 00:05:32,156
+Two: sixty-five.
+
+82
+00:05:32,856 --> 00:05:35,160
+Three: no. It needs an interaction.
+
+83
+00:05:36,260 --> 00:05:40,847
+One smooth curve per variable, and then
+just add. You can draw the whole model.

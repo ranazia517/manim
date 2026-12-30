@@ -1,6 +1,6 @@
 // Module 22: Many variables at once
 lesson({
-  id: "22.1", yt: "The Covariance Matrix: The Shape of a Cloud", thumb: { scene: 2, at: "c", words: "One table, one shape", c: "o", view: [90, 90, 1740], keep: true },
+  id: "22.1", yt: "The Covariance Matrix: The Shape of a Cloud", thumb: { scene: 2, at: "c", words: "One table, one shape", c: "o", view: [40, 110, 1840], keep: true },
   about: "One variable has a mean and a spread. Many variables together have a shape. The covariance matrix writes that shape down in one small table, and nearly everything in this module is built on it. We read it with penguins and decathletes, and find out which tables are impossible.",
   learn: ["Spread in two directions", "Reading the table", "A machine for ellipses", "Spread in any direction", "Impossible matrices", "Too many numbers"],
   refs: ["Ledoit and Wolf, A well-conditioned estimator for large covariance matrices, 2004: https://doi.org/10.1016/S0047-259X(03)00096-4", "Palmer penguins data: https://allisonhorst.github.io/palmerpenguins/", "isl"],
@@ -45,7 +45,7 @@ lesson({
   keep: ["A covariance matrix is an ellipse written as a table. It knows the spread in every direction.", "A covariance matrix is\n{o:an ellipse, written as a table}"],
 });
 lesson({
-  id: "22.2", yt: "The Multivariate Normal: Ellipses, Slices and Shadows", thumb: { scene: 0, at: "d", words: "A bell in 2D", c: "g", view: [90, 90, 1740], keep: true },
+  id: "22.2", yt: "The Multivariate Normal: Ellipses, Slices and Shadows", thumb: { scene: 0, at: "d", words: "A bell in 2D", c: "g", view: [40, 110, 1840], keep: true },
   about: "The bell curve has a big sister. She's a hill, and wherever you cut her or shine a light on her, another bell appears. With a thousand fathers and sons from 1903, we slice her, project her and see where regression comes from. And why nobody is average in ten dimensions.",
   learn: ["A hill instead of a bell", "How much is inside the ellipse?", "Slices", "Shadows", "Two lines through one cloud", "Nobody is average"],
   refs: ["Pearson and Lee, On the laws of inheritance in man, 1903: https://doi.org/10.1093/biomet/2.4.357", "Daniels, The “average man”?, 1952: https://apps.dtic.mil/sti/tr/pdf/AD0010203.pdf", "isl"],
@@ -90,7 +90,7 @@ lesson({
   keep: ["Slice it, project it, mix it: the multivariate normal always gives you another bell.", "Slice it, squash it, mix it:\n{g:always another bell}"],
 });
 lesson({
-  id: "22.3", yt: "Mahalanobis Distance and Hotelling's Test", thumb: { scene: 0, at: "e", words: "Who is further out?", c: "r", view: [90, 90, 1740], keep: true },
+  id: "22.3", yt: "Mahalanobis Distance and Hotelling's Test", thumb: { scene: 0, at: "e", words: "Who is further out?", c: "r", view: [40, 110, 1840], keep: true },
   about: "Two points, equally far from the centre. One's perfectly normal, the other's a forgery. A ruler alone can't tell them apart, you need one that knows the shape of the cloud. With two hundred Swiss banknotes we catch counterfeits, and test six averages with one single test.",
   learn: ["The ruler is wrong", "Making the cloud round", "Six measurements, one number", "Hotelling's test", "Why not six t-tests?", "Outliers that hide themselves"],
   refs: ["Hotelling, The generalization of Student's ratio, 1931: https://doi.org/10.1214/aoms/1177732979", "Swiss banknote data (Flury and Riedwyl, 1988), R package mclust: https://cran.r-project.org/package=mclust", "nist"],
@@ -135,7 +135,7 @@ lesson({
   keep: ["Don't measure distance with a ruler. Measure it with the shape of the cloud.", "Measure distance with\n{o:the shape of the cloud}"],
 });
 lesson({
-  id: "22.4", yt: "Principal Component Analysis: The Best Shadow", thumb: { scene: 0, at: "c", words: "The best shadow", c: "o", view: [90, 90, 1740], keep: true },
+  id: "22.4", yt: "Principal Component Analysis: The Best Shadow", thumb: { scene: 0, at: "c", words: "The best shadow", c: "o", view: [40, 110, 1840], keep: true },
   about: "Hold your hand in front of a lamp: from one side the shadow shows five fingers, from the other just a stick. Principal component analysis looks for the side from which you see the most. We turn the cloud, read the decathlon, choose the number of components and draw digits from their shadows.",
   learn: ["Good and bad shadows", "Most spread, least loss", "Reading the loadings", "The map of the athletes", "How many components?", "Digits from shadows"],
   refs: ["Pearson, On lines and planes of closest fit, 1901: https://doi.org/10.1080/14786440109462720", "Hotelling, 1933: https://doi.org/10.1037/h0071325", "Decathlon data, R package FactoMineR: https://cran.r-project.org/package=FactoMineR"],
@@ -180,7 +180,7 @@ lesson({
   keep: ["PCA looks for the widest shadow. What it leaves out, it won't tell you by itself.", "PCA = {o:the widest shadow}.\nAlways ask what's missing"],
 });
 lesson({
-  id: "22.5", yt: "Factor Analysis: Hidden Causes Behind the Answers", thumb: { scene: 1, at: "d", words: "Five hidden things", c: "p", view: [90, 90, 1740], keep: true },
+  id: "22.5", yt: "Factor Analysis: Hidden Causes Behind the Answers", thumb: { scene: 1, at: "d", words: "Five hidden things", c: "p", view: [40, 110, 1840], keep: true },
   about: "You can't measure anxiety with a ruler, or intelligence, or satisfaction. You ask twenty-five questions and look at what the answers have in common. With 2,436 people, we find the five famous personality factors, choose their number, turn the axes and see where the method's limits are.",
   learn: ["What can't be measured", "Blocks in the table", "The model", "How many factors?", "Turning the axes", "What it can't prove"],
   refs: ["Spearman, “General Intelligence”, 1904: https://doi.org/10.2307/1412107", "Horn, A rationale and test for the number of factors, 1965: https://doi.org/10.1007/BF02289447", "Kaiser, The varimax criterion, 1958: https://doi.org/10.1007/BF02289233", "bfi data, R package psychTools: https://cran.r-project.org/package=psychTools"],
@@ -225,7 +225,7 @@ lesson({
   keep: ["Factor analysis asks: which few hidden things could make these many answers go together?", "Which {p:few hidden things} could make\nthese many answers go together?"],
 });
 lesson({
-  id: "22.6", yt: "Structural Equation Models: Paths Between Hidden Things", thumb: { scene: 0, at: "d", words: "Arrows you can test", c: "o", view: [90, 90, 1740], keep: true },
+  id: "22.6", yt: "Structural Equation Models: Paths Between Hidden Things", thumb: { scene: 0, at: "d", words: "Arrows you can test", c: "o", view: [40, 110, 1840], keep: true },
   about: "Regression can't handle things you only measure badly, and factor analysis has no arrows between its factors. Structural equation models do both. You draw a picture, the computer turns it into a covariance matrix, and compares it with yours. With school tests, and with democracy in 75 countries.",
   learn: ["Reading the picture", "From picture to table", "Does it fit?", "Repairing without cheating", "Paths between hidden things", "What the arrows don't prove"],
   refs: ["Jöreskog, Confirmatory factor analysis, 1969: https://doi.org/10.1007/BF02289343", "Hu and Bentler, Cutoff criteria for fit indexes, 1999: https://doi.org/10.1080/10705519909540118", "lavaan tutorial and data: https://lavaan.ugent.be/tutorial/cfa.html"],
@@ -270,7 +270,7 @@ lesson({
   keep: ["In a structural equation model, the missing arrows are the theory. And a good fit isn't a proof.", "The {r:missing arrows} are the theory.\nA good fit isn't a proof"],
 });
 lesson({
-  id: "22.7", yt: "Clustering: k-Means, Trees, and How Many Groups", thumb: { scene: 0, at: "d", words: "Groups without names", c: "g", view: [90, 90, 1740], keep: true },
+  id: "22.7", yt: "Clustering: k-Means, Trees, and How Many Groups", thumb: { scene: 0, at: "d", words: "Groups without names", c: "g", view: [40, 110, 1840], keep: true },
   about: "Nobody has told the computer which penguin belongs to which species. Can it find the groups by itself? We watch k-means at work, draw a family tree of cities, ask how many groups there are, and see why every clustering finds something, even in pure noise.",
   learn: ["k-means, step by step", "Good and bad starts", "How many groups?", "The family tree", "When it goes wrong", "Groups in the noise"],
   refs: ["Rousseeuw, Silhouettes, 1987: https://doi.org/10.1016/0377-0427(87)90125-7", "Ward, Hierarchical grouping, 1963: https://doi.org/10.1080/01621459.1963.10500845", "Palmer penguins data: https://allisonhorst.github.io/palmerpenguins/", "isl"],
@@ -315,7 +315,7 @@ lesson({
   keep: ["Clustering always finds groups. Whether they exist is your question, not the computer's.", "Clustering {r:always} finds groups.\nWhether they're real: check afterwards"],
 });
 lesson({
-  id: "22.8", yt: "Mixture Models: Clusters With Probabilities", thumb: { scene: 2, at: "b", words: "Half this, half that", c: "o", view: [90, 90, 1740], keep: true },
+  id: "22.8", yt: "Mixture Models: Clusters With Probabilities", thumb: { scene: 2, at: "b", words: "Half this, half that", c: "o", view: [40, 110, 1840], keep: true },
   about: "k-means says: you belong here, full stop. A mixture model says: eighty percent here, twenty percent there. We watch the EM algorithm learn the two moods of the Old Faithful geyser, choose the number of groups with BIC, and find the penguin species almost without a mistake.",
   learn: ["Two kinds of eruptions", "A sum of hills", "The EM algorithm", "How many hills?", "Shapes matter", "Traps"],
   refs: ["Dempster, Laird and Rubin, Maximum likelihood from incomplete data via the EM algorithm, 1977: https://doi.org/10.1111/j.2517-6161.1977.tb01600.x", "Fraley and Raftery, Model-based clustering, 2002: https://doi.org/10.1198/016214502760047131", "isl"],
@@ -360,7 +360,7 @@ lesson({
   keep: ["A mixture model doesn't sort. It says how likely each group is, for every single point.", "Not “you belong here”, but\n{g:“80% here, 20% there”}"],
 });
 lesson({
-  id: "22.9", yt: "Discriminant Analysis: LDA and QDA", thumb: { scene: 1, at: "b", words: "Genuine or fake?", c: "e", view: [90, 90, 1740], keep: true },
+  id: "22.9", yt: "Discriminant Analysis: LDA and QDA", thumb: { scene: 1, at: "b", words: "Genuine or fake?", c: "e", view: [40, 110, 1840], keep: true },
   about: "Now we know the groups, and want to sort new cases: genuine or counterfeit, which species, which illness. Fisher's idea from 1936 looks for the direction in which the groups are furthest apart. We build it with banknotes, bend the border, and ask an honest question: how often are we wrong?",
   learn: ["Sorting with a teacher", "The best direction", "Bayes behind it", "Straight or curved border", "Three groups on a map", "How honest is the error rate?"],
   refs: ["Fisher, The use of multiple measurements in taxonomic problems, 1936: https://doi.org/10.1111/j.1469-1809.1936.tb02137.x", "Swiss banknote data, R package mclust: https://cran.r-project.org/package=mclust", "isl"],
@@ -405,7 +405,7 @@ lesson({
   keep: ["Discriminant analysis looks for the direction in which the groups are furthest apart, measured in their own spread.", "Find the direction where groups are\n{g:furthest apart, for their spread}"],
 });
 lesson({
-  id: "22.10", yt: "Correspondence Analysis and Multidimensional Scaling", thumb: { scene: 4, at: "b", words: "A map from a table", c: "g", view: [90, 90, 1740], keep: true },
+  id: "22.10", yt: "Correspondence Analysis and Multidimensional Scaling", thumb: { scene: 4, at: "b", words: "A map from a table", c: "g", view: [40, 110, 1840], keep: true },
   about: "Can you draw a map if you've only got a table? From the eye and hair colours of 5,387 Scottish children, a picture grows that you understand at a glance. And from nothing but road distances between 21 cities, all of Europe appears. Two methods, and the rules for reading their maps.",
   learn: ["Profiles, not counts", "The chi-squared distance", "The map of colours", "How to read it", "Europe from a mileage chart", "When maps lie"],
   refs: ["Fisher, The precision of discriminant functions, 1940 (Caithness data): https://doi.org/10.1111/j.1469-1809.1940.tb02237.x", "Torgerson, Multidimensional scaling, 1952: https://doi.org/10.1007/BF02288916", "nist"],
@@ -450,7 +450,7 @@ lesson({
   keep: ["If you can count it, or say how unlike two things are, you can draw a map of it.", "Counts or distances:\n{g:both can become a map}"],
 });
 lesson({
-  id: "22.11", yt: "t-SNE and UMAP: What These Maps Can and Cannot Show", thumb: { scene: 0, at: "d", words: "Beautiful, but true?", c: "p", view: [90, 90, 1740], keep: true },
+  id: "22.11", yt: "t-SNE and UMAP: What These Maps Can and Cannot Show", thumb: { scene: 0, at: "d", words: "Beautiful, but true?", c: "p", view: [40, 110, 1840], keep: true },
   about: "Colourful islands, sharply separated: t-SNE and UMAP make the most beautiful pictures in data analysis. And some of the most misread ones. We let both loose on handwritten digits, look inside, turn the knob, and then feed them pure noise.",
   learn: ["Islands of digits", "Keeping the neighbours", "The knob", "Sizes and gaps", "Islands in the noise", "UMAP, and how to use them"],
   refs: ["van der Maaten and Hinton, Visualizing data using t-SNE, 2008: https://jmlr.org/papers/v9/vandermaaten08a.html", "McInnes et al., UMAP, 2018: https://arxiv.org/abs/1802.03426", "Wattenberg et al., How to use t-SNE effectively, 2016: https://distill.pub/2016/misread-tsne/", "Chari and Pachter, The specious art of single-cell genomics, 2023: https://doi.org/10.1371/journal.pcbi.1011288"],
@@ -495,7 +495,7 @@ lesson({
   keep: ["On these maps, only the neighbours are true. Sizes, gaps and shapes are made by the method.", "Only the {g:neighbours} are true.\nSizes and gaps are {r:made}"],
 });
 lesson({
-  id: "22.12", yt: "Canonical Correlation and MANOVA: Two Sets of Variables", thumb: { scene: 1, at: "d", words: "Set against set", c: "o", view: [90, 90, 1740], keep: true },
+  id: "22.12", yt: "Canonical Correlation and MANOVA: Two Sets of Variables", thumb: { scene: 1, at: "d", words: "Set against set", c: "o", view: [40, 110, 1840], keep: true },
   about: "A correlation connects one variable with one other. But what if there's a whole set on each side? Canonical correlation finds the best pair of mixtures, MANOVA compares groups on many outcomes at once. And at the end, you'll see that half of this course was one single method.",
   learn: ["Set against set", "The best pair", "How easily chance wins", "Look inside the groups", "MANOVA", "One big family"],
   refs: ["Hotelling, Relations between two sets of variates, 1936: https://doi.org/10.1093/biomet/28.3-4.321", "Palmer penguins data: https://allisonhorst.github.io/palmerpenguins/", "nist"],

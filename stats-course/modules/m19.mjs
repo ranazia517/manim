@@ -1,6 +1,6 @@
 // Module 19: Cause and effect
 lesson({
-  id: "19.1", yt: "Potential Outcomes: The Road Not Taken", thumb: { scene: 1, at: "d", words: "Half is always missing", c: "r", view: [90, 90, 1740], keep: true },
+  id: "19.1", yt: "Potential Outcomes: The Road Not Taken", thumb: { scene: 1, at: "d", words: "Half is always missing", c: "r", view: [40, 110, 1840], keep: true },
   about: "You took the tablet, and the headache went away. Because of the tablet? To know that, you'd have to live the same hour twice. This lesson gives causal questions a precise language: two possible outcomes for each person, one of which always stays hidden. And it shows why a simple comparison can lie, and why drawing lots repairs it.",
   learn: ["The same hour twice", "Two columns", "Averages can be saved", "Why comparisons lie", "What lots can do", "The small print"],
   refs: ["Holland, Statistics and Causal Inference, 1986: https://doi.org/10.1080/01621459.1986.10478354", "Cunningham, Causal Inference: The Mixtape, free online: https://mixtape.scunning.com/", "Huntington-Klein, The Effect, free online: https://theeffectbook.net/"],
@@ -45,7 +45,7 @@ lesson({
   keep: ["An effect is the difference between two worlds. And you only ever see one.", "An effect is the difference between\n{e:two worlds}, and you see {r:one}"],
 });
 lesson({
-  id: "19.2", yt: "Causal Diagrams: Forks, Chains and Colliders", thumb: { scene: 3, at: "d", words: "The collider trap", c: "r", view: [90, 90, 1740], keep: true },
+  id: "19.2", yt: "Causal Diagrams: Forks, Chains and Colliders", thumb: { scene: 3, at: "d", words: "The collider trap", c: "r", view: [40, 110, 1840], keep: true },
   about: "Three little patterns of arrows explain nearly every trap in data analysis. The fork makes false connections. The chain carries the effect. And the collider creates a connection out of nothing, if you look at the wrong group. With these three, you can read any causal diagram.",
   learn: ["Draw what you believe", "The fork", "The chain", "The collider", "Roads, open and closed", "A diagram can be tested"],
   refs: ["Greenland, Pearl and Robins, Causal Diagrams for Epidemiologic Research, 1999: https://doi.org/10.1097/00001648-199901000-00008", "Cunningham, The Mixtape, chapter on diagrams: https://mixtape.scunning.com/", "DAGitty, draw and analyse diagrams in the browser: https://www.dagitty.net/"],
@@ -90,7 +90,7 @@ lesson({
   keep: ["Control forks. Leave chains alone. And keep your hands off colliders.", "Control {e:forks}. Leave {b:chains}.\nHands off {r:colliders}"],
 });
 lesson({
-  id: "19.3", yt: "What Should You Control For? The Back-Door Rule and Bad Controls", thumb: { scene: 2, at: "d", words: "More controls, worse answer", c: "r", view: [90, 90, 1740], keep: true },
+  id: "19.3", yt: "What Should You Control For? The Back-Door Rule and Bad Controls", thumb: { scene: 2, at: "d", words: "More controls, worse answer", c: "r", view: [40, 110, 1840], keep: true },
   about: "Throw everything into the regression, just to be on the safe side? That's one of the most common mistakes in science. One rule tells you which variables you need, and four examples show which ones do damage. With numbers from a world in which we know the truth.",
   learn: ["Just to be safe?", "The back door", "One world, five answers", "Bad controls", "Useful and useless", "Table two"],
   refs: ["Greenland, Pearl and Robins, 1999: https://doi.org/10.1097/00001648-199901000-00008", "Cunningham, The Mixtape: https://mixtape.scunning.com/", "DAGitty, finds the right controls for your diagram: https://www.dagitty.net/"],
@@ -135,7 +135,7 @@ lesson({
   keep: ["Shut the back doors. Leave the front door open. And nothing that comes after X.", "Shut the {r:back doors}. Leave the {e:front door} open.\nNothing that comes after {b:X}"],
 });
 lesson({
-  id: "19.4", yt: "Matching: Finding Comparable People", thumb: { scene: 1, at: "d", words: "Find the twin", c: "g", view: [90, 90, 1740], keep: true },
+  id: "19.4", yt: "Matching: Finding Comparable People", thumb: { scene: 1, at: "d", words: "Find the twin", c: "g", view: [40, 110, 1840], keep: true },
   about: "185 men took part in a training programme. Did it raise their pay? We know the answer from a real experiment: 1,794 dollars. Now we hide the experiment, compare them with strangers from a survey, and get minus 635. Can matching repair that? A famous test, with real data.",
   learn: ["A test with a solution", "Apples and pears", "Find the twin", "The balance table", "What came out", "Rules for matching"],
   refs: ["LaLonde's data after Dehejia and Wahba, 1999: https://doi.org/10.1080/01621459.1999.10473858", "Stuart, Matching Methods for Causal Inference, 2010: https://doi.org/10.1214/09-STS313", "Rubin, Matched Sampling, 1973: https://doi.org/10.2307/2529685"],
@@ -180,7 +180,7 @@ lesson({
   keep: ["Compare like with like. And check that they're alike, before you look at the outcome.", "Compare like with like,\nand check it {g:before} you see the outcome"],
 });
 lesson({
-  id: "19.5", yt: "Propensity Scores: Weighting and Overlap", thumb: { scene: 1, at: "d", words: "8 columns, 1 number", c: "g", view: [90, 90, 1740], keep: true },
+  id: "19.5", yt: "Propensity Scores: Weighting and Overlap", thumb: { scene: 1, at: "d", words: "8 columns, 1 number", c: "g", view: [40, 110, 1840], keep: true },
   about: "How likely was it that this person would take part? This one number can stand in for a whole list of characteristics. We calculate it for LaLonde's data, use it as a weight, look at where the two groups overlap, and learn how a single person can suddenly count for a thousand.",
   learn: ["One number for all", "Calculate it", "Weights build a new world", "Overlap", "Extreme weights", "The routine"],
   refs: ["Rosenbaum and Rubin, The Central Role of the Propensity Score, 1983: https://doi.org/10.1093/biomet/70.1.41", "Dehejia and Wahba, 2002: https://doi.org/10.1162/003465302317331982", "Cunningham, The Mixtape: https://mixtape.scunning.com/"],
@@ -225,7 +225,7 @@ lesson({
   keep: ["One number balances many. But only those that you've put in.", "{g:One number} balances many,\nbut only those you've {o:put in}"],
 });
 lesson({
-  id: "19.6", yt: "Doubly Robust Estimation: Two Chances to Be Right", thumb: { scene: 2, at: "d", words: "Two chances", c: "e", view: [90, 90, 1740], keep: true },
+  id: "19.6", yt: "Doubly Robust Estimation: Two Chances to Be Right", thumb: { scene: 2, at: "d", words: "Two chances", c: "e", view: [40, 110, 1840], keep: true },
   about: "One model predicts the outcome, another one predicts who gets treated. Either of them can be wrong. Doubly robust estimation puts them together so that it's enough if one of them is right. We take the formula apart, test it, and see why it's the bridge between statistics and machine learning.",
   learn: ["Two different bets", "Predict and correct", "Why one is enough", "LaLonde, third try", "With machine learning", "What it can't do"],
   refs: ["Bang and Robins, Doubly Robust Estimation, 2005: https://doi.org/10.1111/j.1541-0420.2005.00377.x", "Chernozhukov and colleagues, Double/Debiased Machine Learning: https://arxiv.org/abs/1608.00060", "Cunningham, The Mixtape: https://mixtape.scunning.com/"],
@@ -270,7 +270,7 @@ lesson({
   keep: ["Predict the outcome, correct with the weights. Then one right model is enough.", "{o:Predict}, then {b:correct}:\n{g:one} right model is enough"],
 });
 lesson({
-  id: "19.7", yt: "Difference in Differences: Two States and a Burger", thumb: { scene: 1, at: "d", words: "+2.76", c: "g", view: [90, 90, 1740], keep: true },
+  id: "19.7", yt: "Difference in Differences: Two States and a Burger", thumb: { scene: 1, at: "d", words: "+2.76", c: "g", view: [40, 110, 1840], keep: true },
   about: "In 1992, New Jersey raised its minimum wage. Its neighbour Pennsylvania didn't. Did jobs disappear? Two economists phoned four hundred burger restaurants, before and after, and later one of them won a Nobel Prize. We rebuild the trick step by step, and see how it can go wrong when places start at different times.",
   learn: ["Two bad comparisons", "Subtract twice", "Parallel trends", "As a regression", "Staggered starts", "The checklist"],
   refs: ["Card and Krueger, Minimum Wages and Employment, 1994: https://davidcard.berkeley.edu/papers/njmin-aer.pdf", "Goodman-Bacon, 2021: https://doi.org/10.1016/j.jeconom.2021.03.014", "Callaway and Sant'Anna, 2021: https://doi.org/10.1016/j.jeconom.2020.12.001"],
@@ -315,7 +315,7 @@ lesson({
   keep: ["Subtract what was always different, and what changed for everybody. The rest is the effect, if the trends were parallel.", "Subtract twice. The rest is the effect,\n{o:if} the trends were {g:parallel}"],
 });
 lesson({
-  id: "19.8", yt: "Regression Discontinuity: What Happens at 21", thumb: { scene: 1, at: "c", words: "A jump at 21", c: "r", view: [90, 90, 1740], keep: true },
+  id: "19.8", yt: "Regression Discontinuity: What Happens at 21", thumb: { scene: 1, at: "c", words: "A jump at 21", c: "r", view: [40, 110, 1840], keep: true },
   about: "In the United States, you may drink alcohol from your twenty-first birthday. One day before, you may not. Nothing else changes that day. So if the death rate jumps exactly there, we know why. Real data, 48 points, and one of the most convincing methods without a lottery.",
   learn: ["A sharp line", "The jump", "Why it works", "How wide a window?", "Attacks on the jump", "What it doesn't tell you"],
   refs: ["Carpenter and Dobkin, 2009: https://doi.org/10.1257/app.1.1.164", "Imbens and Lemieux, a guide to practice, 2008: https://doi.org/10.1016/j.jeconom.2007.05.001", "Lee and Lemieux, 2010: https://doi.org/10.1257/jel.48.2.281"],
@@ -360,7 +360,7 @@ lesson({
   keep: ["Just left and just right of a line, there are the same people. If something jumps there, it was the line.", "Left and right of a line: {g:the same people}.\nA jump there comes from {r:the line}"],
 });
 lesson({
-  id: "19.9", yt: "Instrumental Variables: The Gentle Nudge", thumb: { scene: 1, at: "d", words: "A gentle nudge", c: "g", view: [90, 90, 1740], keep: true },
+  id: "19.9", yt: "Instrumental Variables: The Gentle Nudge", thumb: { scene: 1, at: "d", words: "A gentle nudge", c: "g", view: [40, 110, 1840], keep: true },
   about: "You can draw lots for who's offered a vitamin capsule, but not for who swallows it. How do you still find the effect of the capsule? With an instrument. We calculate it with twenty-three thousand children, meet the four kinds of people, and see why a weak instrument is worse than none.",
   learn: ["The offer isn't the capsule", "Divide by the push", "Three rules", "For whom does it hold?", "Education and pay", "Weak instruments"],
   refs: ["Angrist, Imbens and Rubin, 1996: https://doi.org/10.1080/01621459.1996.10476902", "Cunningham, The Mixtape: https://mixtape.scunning.com/", "Huntington-Klein, The Effect: https://theeffectbook.net/"],
@@ -405,7 +405,7 @@ lesson({
   keep: ["Find a push that comes from outside and works only through the action. Then divide.", "A push from outside,\nthat works {g:only through the action}. Then {o:divide}"],
 });
 lesson({
-  id: "19.10", yt: "Synthetic Control: Building a Twin for California", thumb: { scene: 2, at: "d", words: "A twin state", c: "e", view: [90, 90, 1740], keep: true },
+  id: "19.10", yt: "Synthetic Control: Building a Twin for California", thumb: { scene: 2, at: "d", words: "A twin state", c: "e", view: [40, 110, 1840], keep: true },
   about: "In 1988, California voted for a tax on cigarettes. Only one state, so no group and no comparison. Or is there? We build a second California, out of a bit of Utah, a bit of Nevada and a bit of Montana. Then we test whether it's any good, with 38 fake laws.",
   learn: ["Only one case", "Mix a twin", "The gap", "38 fake laws", "Check the recipe", "When to use it"],
   refs: ["Abadie, Diamond and Hainmueller, 2010: https://doi.org/10.1198/jasa.2009.ap08746", "Cunningham, The Mixtape: https://mixtape.scunning.com/", "Huntington-Klein, The Effect: https://theeffectbook.net/"],
@@ -450,7 +450,7 @@ lesson({
   keep: ["No neighbour fits? Then mix one. And prove, in the years before, that it's a good one.", "No neighbour fits? {g:Mix one},\nand prove it on {o:the years before}"],
 });
 lesson({
-  id: "19.11", yt: "Mediation: How Much Goes Through the Middle?", thumb: { scene: 1, at: "c", words: "Through the middle", c: "p", view: [90, 90, 1740], keep: true },
+  id: "19.11", yt: "Mediation: How Much Goes Through the Middle?", thumb: { scene: 1, at: "c", words: "Through the middle", c: "p", view: [40, 110, 1840], keep: true },
   about: "A programme works. But why? Because people learn more, or because they feel better? Mediation splits an effect into the road through the middle and the road past it. We calculate it for a political experiment, and see why this popular method needs far more trust than most papers admit.",
   learn: ["It works. But how?", "Two roads", "Multiply the steps", "The invisible trap", "Old and new", "Better questions"],
   refs: ["Imai, Keele and Tingley, 2010: https://doi.org/10.1037/a0020761", "Baron and Kenny, 1986: https://doi.org/10.1037/0022-3514.51.6.1173", "Brader, Valentino and Suhay, 2008: https://doi.org/10.1111/j.1540-5907.2008.00353.x"],
@@ -495,7 +495,7 @@ lesson({
   keep: ["The lottery protects the beginning, not the middle. Mediation needs more trust than you'd think.", "Lots protect {g:the beginning},\nnot {r:the middle}"],
 });
 lesson({
-  id: "19.12", yt: "How Strong Must a Hidden Cause Be? The E-Value", thumb: { scene: 1, at: "d", words: "Smoking or genes?", c: "r", view: [90, 90, 1740], keep: true },
+  id: "19.12", yt: "How Strong Must a Hidden Cause Be? The E-Value", thumb: { scene: 1, at: "d", words: "Smoking or genes?", c: "r", view: [40, 110, 1840], keep: true },
   about: "There could always be something you haven't measured. True, but how strong would it have to be? In the 1950s, this question settled the fight about smoking and lung cancer. Today, one small formula answers it: the E-value. We calculate it, draw it, and learn where it misleads.",
   learn: ["The eternal objection", "Smoking and the gene", "The E-value", "A map of excuses", "Compare with what you know", "Use it honestly"],
   refs: ["VanderWeele and Ding, Introducing the E-Value, 2017: https://doi.org/10.7326/M16-2607", "Cornfield and colleagues, 1959, reprinted: https://doi.org/10.1093/ije/dyp289", "Cinelli and Hazlett, 2020: https://doi.org/10.1111/rssb.12348", "A calculator: https://www.evalue-calculator.com/"],
@@ -540,7 +540,7 @@ lesson({
   keep: ["Don't ask whether something hidden exists. Ask how strong it'd have to be.", "Not: could something be hidden?\nBut: {o:how strong} must it be?"],
 });
 lesson({
-  id: "19.13", yt: "Effects That Differ: Star Signs and Subgroups", thumb: { scene: 1, at: "d", words: "Not for Gemini?", c: "o", view: [90, 90, 1740], keep: true },
+  id: "19.13", yt: "Effects That Differ: Star Signs and Subgroups", thumb: { scene: 1, at: "d", words: "Not for Gemini?", c: "o", view: [40, 110, 1840], keep: true },
   about: "Aspirin saves lives after a heart attack. Unless you're a Gemini or a Libra. That really is in a famous study, printed on purpose. This lesson is about effects that differ between people: how to look for them, how to fool yourself, and how causal forests do it properly.",
   learn: ["The mean hides a lot", "The star sign trap", "Compare, don't count", "Ratio or difference?", "Causal forests", "Who should be treated?"],
   refs: ["ISIS-2, The Lancet, 1988: https://doi.org/10.1016/S0140-6736(88)92833-4", "Wang and colleagues, Reporting of Subgroup Analyses, 2007: https://doi.org/10.1056/NEJMsr077003", "Wager and Athey, Causal Forests, 2018: https://doi.org/10.1080/01621459.2017.1319839"],

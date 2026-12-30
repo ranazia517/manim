@@ -1,6 +1,6 @@
 // Module 18: Computing the hard parts
 lesson({
-  id: "18.1", yt: "Newton's Method and Fisher Scoring: How glm() Finds the Answer", thumb: { scene: 2, at: "e", words: "5 jumps to the top", c: "g", view: [90, 90, 1740], keep: true },
+  id: "18.1", yt: "Newton's Method and Fisher Scoring: How glm() Finds the Answer", thumb: { scene: 2, at: "e", words: "5 jumps to the top", c: "g", view: [40, 110, 1840], keep: true },
   about: "What happens between pressing enter and reading the regression table? The computer climbs a hill in the fog. We follow it step by step with a real data set from 1935, compare small steps with Newton's jumps, meet Fisher scoring, and see how the climb can end in disaster.",
   learn: ["A hill with two directions", "Follow the slope", "Newton jumps", "Fisher scoring", "When it crashes", "The whole family"],
   refs: ["Bliss, The Calculation of the Dosage-Mortality Curve, 1935: https://doi.org/10.1111/j.1744-7348.1935.tb07713.x", "Chambers, Fitting nonlinear models: numerical techniques, 1973: https://doi.org/10.1093/biomet/60.1.1", "Hastie, Tibshirani and Friedman, Elements of Statistical Learning, free online: https://hastie.su.domains/ElemStatLearn/"],
@@ -45,7 +45,7 @@ lesson({
   keep: ["Slope tells you the direction. Curvature tells you how far to jump, and how sure you can be.", "{o:Slope}: which way.\n{b:Curvature}: how far, and how sure"],
 });
 lesson({
-  id: "18.2", yt: "The EM Algorithm Explained With Old Faithful", thumb: { scene: 3, at: "d", words: "Who belongs where?", c: "o", view: [90, 90, 1740], keep: true },
+  id: "18.2", yt: "The EM Algorithm Explained With Old Faithful", thumb: { scene: 3, at: "d", words: "Who belongs where?", c: "o", view: [40, 110, 1840], keep: true },
   about: "The geyser Old Faithful has two kinds of pauses, but no label tells you which is which. If you knew the groups, you could estimate them. If you knew the estimates, you could find the groups. EM breaks this circle by going round it, again and again, and climbing with every round.",
   learn: ["Two hidden groups", "Chicken and egg", "E: who belongs where?", "M: estimate again", "It always climbs", "Traps and other uses"],
   refs: ["Dempster, Laird and Rubin, 1977: https://doi.org/10.1111/j.2517-6161.1977.tb01600.x", "Old Faithful data in R: https://vincentarelbundock.github.io/Rdatasets/doc/datasets/faithful.html", "Hastie, Tibshirani and Friedman, Elements of Statistical Learning: https://hastie.su.domains/ElemStatLearn/"],
@@ -90,7 +90,7 @@ lesson({
   keep: ["Guess what's hidden, estimate, and repeat. Every round climbs.", "{o:Guess} what's hidden, {b:estimate}, repeat:\nevery round climbs"],
 });
 lesson({
-  id: "18.3", yt: "Monte Carlo Integration: Averages Instead of Integrals", thumb: { scene: 1, at: "d", words: "10 billion points?", c: "r", view: [90, 90, 1740], keep: true },
+  id: "18.3", yt: "Monte Carlo Integration: Averages Instead of Integrals", thumb: { scene: 1, at: "d", words: "10 billion points?", c: "r", view: [40, 110, 1840], keep: true },
   about: "Many answers in statistics are integrals, and most integrals can't be solved on paper. In one dimension you use a grid. In ten dimensions the grid explodes. Random points don't care about dimensions. We see why, how large the error is, and how clever randomness saves you a factor of thirty.",
   learn: ["An integral is an average", "The grid explodes", "The error law", "High dimensions are strange", "Clever randomness", "Everything from draws"],
   refs: ["Metropolis and Ulam, The Monte Carlo Method, 1949: https://doi.org/10.1080/01621459.1949.10483310", "Art Owen, Monte Carlo theory, methods and examples, free online: https://artowen.su.domains/mc/"],
@@ -135,7 +135,7 @@ lesson({
   keep: ["An integral is an average. And an average, you can estimate by drawing.", "An integral is an {o:average},\nand averages can be {b:drawn}"],
 });
 lesson({
-  id: "18.4", yt: "Rejection and Importance Sampling: Draw From Any Shape", thumb: { scene: 1, at: "d", words: "Keep or throw away", c: "e", view: [90, 90, 1740], keep: true },
+  id: "18.4", yt: "Rejection and Importance Sampling: Draw From Any Shape", thumb: { scene: 1, at: "d", words: "Keep or throw away", c: "e", view: [40, 110, 1840], keep: true },
   about: "You know the shape of a distribution, but nobody offers a random generator for it. Two ideas help: draw from something simple and throw a part away, or keep everything and give out weights. We see how both work, how you find a one-in-thirty-thousand event with few draws, and why both fail in many dimensions.",
   learn: ["Only a shape", "Rejection: darts under a curve", "What it costs", "Importance: weights", "The rare event", "Where it's used"],
   refs: ["Art Owen, Monte Carlo theory, methods and examples: https://artowen.su.domains/mc/", "Vehtari and colleagues, Pareto smoothed importance sampling: https://arxiv.org/abs/1507.02646", "Bayesian Data Analysis, free online: https://sites.stat.columbia.edu/gelman/book/"],
@@ -180,7 +180,7 @@ lesson({
   keep: ["Draw from what's easy. Then throw away, or give out weights.", "Draw from what's {g:easy}.\nThen {r:throw away}, or {o:weigh}"],
 });
 lesson({
-  id: "18.5", yt: "Metropolis-Hastings: The Random Walk That Changed Statistics", thumb: { scene: 1, at: "e", words: "Uphill: always. Downhill: maybe", c: "e", view: [90, 90, 1740], keep: true },
+  id: "18.5", yt: "Metropolis-Hastings: The Random Walk That Changed Statistics", thumb: { scene: 1, at: "e", words: "Uphill: always. Downhill: maybe", c: "e", view: [40, 110, 1840], keep: true },
   about: "A traveller hops between seven islands. They only know how many people live on the next one, and they want to spend their days in proportion to the population. Their simple rule is the algorithm that opened up Bayesian statistics. We build it, send it over a real posterior, and tune its step size.",
   learn: ["Seven islands", "The rule", "Why the area cancels", "Over the beetles' hill", "The right step", "What came of it"],
   refs: ["Metropolis, Rosenbluth, Rosenbluth, Teller and Teller, 1953: https://doi.org/10.1063/1.1699114", "Hastings, 1970: https://doi.org/10.1093/biomet/57.1.97", "Watch samplers run in your browser: https://chi-feng.github.io/mcmc-demo/"],
@@ -225,7 +225,7 @@ lesson({
   keep: ["Uphill always. Downhill sometimes. And write down where you stand.", "{e:Uphill} always, {o:downhill} sometimes,\nand write down where you stand"],
 });
 lesson({
-  id: "18.6", yt: "Gibbs Sampling: One Variable at a Time", thumb: { scene: 0, at: "e", words: "When did it change?", c: "r", view: [90, 90, 1740], keep: true },
+  id: "18.6", yt: "Gibbs Sampling: One Variable at a Time", thumb: { scene: 0, at: "e", words: "When did it change?", c: "r", view: [40, 110, 1840], keep: true },
   about: "British coal mines, 1851 to 1962: 191 disasters. At some point the rate dropped, but when? Three unknowns at once are hard. Each one alone is easy. Gibbs sampling takes them in turn. We build it, read the answer, and see when it gets stuck.",
   learn: ["191 disasters", "One at a time", "The loop", "The answer", "The narrow valley", "Where it came from"],
   refs: ["Carlin, Gelfand and Smith, Changepoint problems, 1992: https://doi.org/10.2307/2347570", "Jarrett, the coal-mining data, 1979: https://doi.org/10.1093/biomet/66.1.191", "Geman and Geman, 1984: https://doi.org/10.1109/TPAMI.1984.4767596", "Casella and George, Explaining the Gibbs Sampler, 1992: https://doi.org/10.1080/00031305.1992.10475878"],
@@ -270,7 +270,7 @@ lesson({
   keep: ["If all together is too hard, take them one at a time, given the rest.", "Too hard all at once? Take them\n{g:one at a time}, given the rest"],
 });
 lesson({
-  id: "18.7", yt: "Hamiltonian Monte Carlo: Sliding Over the Posterior", thumb: { scene: 1, at: "d", words: "Give it a push", c: "e", view: [90, 90, 1740], keep: true },
+  id: "18.7", yt: "Hamiltonian Monte Carlo: Sliding Over the Posterior", thumb: { scene: 1, at: "d", words: "Give it a push", c: "e", view: [40, 110, 1840], keep: true },
   about: "In a hundred dimensions, a blind walker hardly gets anywhere. So give the walker a skateboard and a push, and let physics do the rest. Hamiltonian Monte Carlo is what runs inside Stan and PyMC. We see how it works, why it needs the slope, and where even this one falls into a hole.",
   learn: ["Lost in 100 dimensions", "Turn the hill over", "Leapfrog", "What you gain", "When to turn back", "Where it fails"],
   refs: ["Betancourt, A Conceptual Introduction to Hamiltonian Monte Carlo: https://arxiv.org/abs/1701.02434", "Hoffman and Gelman, The No-U-Turn Sampler: https://arxiv.org/abs/1111.4246", "Duane, Kennedy, Pendleton and Roweth, Hybrid Monte Carlo, 1987: https://doi.org/10.1016/0370-2693(87)91197-X"],
@@ -315,7 +315,7 @@ lesson({
   keep: ["Don't stumble. Take a push, follow the slope, and get far in one ride.", "Don't stumble: take a {o:push},\nfollow the {b:slope}, get {e:far}"],
 });
 lesson({
-  id: "18.8", yt: "R-hat, Effective Sample Size, Divergences: Has the Chain Converged?", thumb: { scene: 1, at: "d", words: "Fuzzy caterpillar?", c: "e", view: [90, 90, 1740], keep: true },
+  id: "18.8", yt: "R-hat, Effective Sample Size, Divergences: Has the Chain Converged?", thumb: { scene: 1, at: "d", words: "Fuzzy caterpillar?", c: "e", view: [40, 110, 1840], keep: true },
   about: "The sampler always gives you numbers, even when they're nonsense. Before you read a single result, look at four things: the trace plot, R-hat, the effective sample size and the divergences. We learn what each one shows, build R-hat ourselves, and make a plan for when the alarm goes off.",
   learn: ["You can't prove it", "Four hikers", "R-hat", "How many real draws?", "Red dots in the neck", "The routine"],
   refs: ["Vehtari, Gelman, Simpson, Carpenter and Bürkner, An improved R-hat: https://arxiv.org/abs/1903.08008", "Stan reference manual, posterior analysis: https://mc-stan.org/docs/reference-manual/", "Betancourt, A Conceptual Introduction to Hamiltonian Monte Carlo: https://arxiv.org/abs/1701.02434"],
@@ -360,7 +360,7 @@ lesson({
   keep: ["First ask the chains, then the results.", "First check the {r:chains},\nthen read the {e:results}"],
 });
 lesson({
-  id: "18.9", yt: "Variational Inference: Trading Exactness for Speed", thumb: { scene: 2, at: "d", words: "Too sure of itself", c: "r", view: [90, 90, 1740], keep: true },
+  id: "18.9", yt: "Variational Inference: Trading Exactness for Speed", thumb: { scene: 2, at: "d", words: "Too sure of itself", c: "r", view: [40, 110, 1840], keep: true },
   about: "Ten million rows, and the sampler would run for weeks. Variational inference turns the problem around: don't sample the posterior, fit a simple shape to it. We see how that works without knowing the posterior, why the result is usually too confident, and when you can still use it. Then we look back at the whole module.",
   learn: ["Fit instead of sample", "The ELBO", "Too narrow", "Only one mountain", "In practice", "Which tool when?"],
   refs: ["Blei, Kucukelbir and McAuliffe, Variational Inference: A Review for Statisticians, 2017: https://arxiv.org/abs/1601.00670", "Yao, Vehtari, Simpson and Gelman, Yes, but Did It Work?, 2018: https://arxiv.org/abs/1802.02538", "Bayesian Data Analysis, free online: https://sites.stat.columbia.edu/gelman/book/"],

@@ -1,6 +1,6 @@
 // Module 16: Grouped and repeated data
 lesson({
-  id: "16.1", yt: "Grouped Data and the Intraclass Correlation (ICC) Explained", thumb: { scene: 2, at: "e", words: "4,059 or 358?", c: "r", view: [90, 90, 1740], keep: true },
+  id: "16.1", yt: "Grouped Data and the Intraclass Correlation (ICC) Explained", thumb: { scene: 2, at: "e", words: "4,059 or 358?", c: "r", view: [40, 110, 1840], keep: true },
   about: "4,059 pupils in 65 schools sound like a lot of information. But pupils of one school resemble each other, and so the data are worth only about 358 independent ones. We measure this resemblance with the intraclass correlation, compute the design effect, and see a standard error grow threefold.",
   learn: ["Rows that know each other", "The intraclass correlation", "How much is my data worth?", "False certainty", "Two bad ways out", "The way out"],
   refs: ["Bates and colleagues, Fitting linear mixed-effects models using lme4, 2015: https://doi.org/10.18637/jss.v067.i01", "Exam data, R package mlmRev: https://vincentarelbundock.github.io/Rdatasets/doc/mlmRev/Exam.html", "os"],
@@ -57,7 +57,7 @@ lesson({
   keep: ["Count the groups, not only the rows.", "Count the {g:groups},\nnot only the {b:rows}"],
 });
 lesson({
-  id: "16.2", yt: "Random Intercepts: Your First Mixed Model, Step by Step", thumb: { scene: 1, at: "f", words: "18 lines", c: "b", view: [90, 90, 1740], keep: true },
+  id: "16.2", yt: "Random Intercepts: Your First Mixed Model, Step by Step", thumb: { scene: 1, at: "f", words: "18 lines", c: "b", view: [40, 110, 1840], keep: true },
   about: "Eighteen drivers, ten days, hardly any sleep. Every day their reaction gets slower, but each one starts from a different level. We build the random intercept model from this picture, read its output line by line, and understand why the effect of the days suddenly becomes more certain, not less.",
   learn: ["The sleep laboratory", "Everyone has a level", "The model", "What does random mean?", "Reading the output", "Why it became more certain"],
   refs: ["Laird and Ware, Random-effects models for longitudinal data, 1982: https://doi.org/10.2307/2529876", "Sleep study data, R package lme4: https://vincentarelbundock.github.io/Rdatasets/doc/lme4/sleepstudy.html", "Bates and colleagues, lme4, 2015: https://doi.org/10.18637/jss.v067.i01"],
@@ -114,7 +114,7 @@ lesson({
   keep: ["Everyone has their own level, and all the levels come from one distribution.", "Everyone has their own {g:level}, and all levels\ncome from one {b:distribution}"],
 });
 lesson({
-  id: "16.3", yt: "Partial Pooling and Shrinkage: How Groups Borrow Strength", thumb: { scene: 2, at: "e", words: "Shrink it!", c: "g", view: [90, 90, 1740], keep: true },
+  id: "16.3", yt: "Partial Pooling and Shrinkage: How Groups Borrow Strength", thumb: { scene: 2, at: "e", words: "Shrink it!", c: "g", view: [40, 110, 1840], keep: true },
   about: "Which school is the best? If you just compare the means, the smallest schools land at the top and at the bottom. The mixed model pulls every estimate towards the common mean, small groups strongly, large ones hardly at all. We see why this partial pooling is better, and when it can hurt.",
   learn: ["The league table", "Two extremes", "The middle", "The weight", "Is that fair?", "Where you meet it"],
   refs: ["Robinson, That BLUP is a good thing: the estimation of random effects, 1991: https://doi.org/10.1214/ss/1177011926", "Exam data, R package mlmRev: https://vincentarelbundock.github.io/Rdatasets/doc/mlmRev/Exam.html", "Bates and colleagues, lme4, 2015: https://doi.org/10.18637/jss.v067.i01"],
@@ -171,7 +171,7 @@ lesson({
   keep: ["The less a group knows, the more it borrows from the others.", "The less a group {b:knows},\nthe more it {g:borrows}"],
 });
 lesson({
-  id: "16.4", yt: "Random Slopes Explained: When Every Group Has Its Own Effect", thumb: { scene: 1, at: "e", words: "22 or −3?", c: "r", view: [90, 90, 1740], keep: true },
+  id: "16.4", yt: "Random Slopes Explained: When Every Group Has Its Own Effect", thumb: { scene: 1, at: "e", words: "22 or −3?", c: "r", view: [40, 110, 1840], keep: true },
   about: "One driver loses twenty-two milliseconds a day, another gets faster. A single slope for everyone hides that and makes you far too certain. We add random slopes, watch eighteen lines shrink towards each other, read the correlation between level and slope, and see when you must not leave them out.",
   learn: ["Not everyone tires equally", "Own slope", "Lines that shrink", "Level and slope together", "The price of honesty", "When do you need it?"],
   refs: ["Barr and colleagues, Random effects structure for confirmatory hypothesis testing: keep it maximal, 2013: https://doi.org/10.1016/j.jml.2012.11.001", "Bates and colleagues, lme4, 2015: https://doi.org/10.18637/jss.v067.i01", "Sleep study data, R package lme4: https://vincentarelbundock.github.io/Rdatasets/doc/lme4/sleepstudy.html"],
@@ -228,7 +228,7 @@ lesson({
   keep: ["An average effect isn't everyone's effect. Let the slopes differ.", "An average effect isn't everyone's effect:\nlet the {g:slopes} differ"],
 });
 lesson({
-  id: "16.5", yt: "Nested and Crossed Random Effects: What's the Difference?", thumb: { scene: 2, at: "e", words: "Crossed!", c: "o", view: [90, 90, 1740], keep: true },
+  id: "16.5", yt: "Nested and Crossed Random Effects: What's the Difference?", thumb: { scene: 2, at: "e", words: "Crossed!", c: "o", view: [40, 110, 1840], keep: true },
   about: "Pupils sit in classes, and classes in schools. But every sample of penicillin meets every plate. Groups can be nested or crossed, and the model has to know which. With two real data sets we split the variance into its sources, and avoid the most common labelling mistake.",
   learn: ["Two patterns", "Nested: paste in casks", "Crossed: penicillin", "Reading the variance", "The labelling trap", "Raters and items"],
   refs: ["Bates and colleagues, lme4, 2015: https://doi.org/10.18637/jss.v067.i01", "Penicillin data, R package lme4: https://vincentarelbundock.github.io/Rdatasets/doc/lme4/Penicillin.html", "Pastes data, R package lme4: https://vincentarelbundock.github.io/Rdatasets/doc/lme4/Pastes.html"],
@@ -285,7 +285,7 @@ lesson({
   keep: ["Does the same unit appear in several groups? Then it's crossed. If not, nested.", "In several groups? {o:Crossed}.\nIn only one? {b:Nested}"],
 });
 lesson({
-  id: "16.6", yt: "Fitting Mixed Models: REML, P-Values and Convergence Warnings", thumb: { scene: 0, at: "e", words: "REML", c: "g", view: [90, 90, 1740], keep: true },
+  id: "16.6", yt: "Fitting Mixed Models: REML, P-Values and Convergence Warnings", thumb: { scene: 0, at: "e", words: "REML", c: "g", view: [40, 110, 1840], keep: true },
   about: "How does the computer find the variance between groups? It climbs a likelihood hill, and corrects for the fact that the mean was estimated, too. We compare ML with REML, see how to test effects and variances, and learn what to do when the program complains.",
   learn: ["A hill again", "Why ML is too small", "ML or REML?", "The missing p-value", "Warnings", "Check your model"],
   refs: ["Bates and colleagues, lme4, 2015: https://doi.org/10.18637/jss.v067.i01", "Bolker and colleagues, Generalized linear mixed models: a practical guide, 2009: https://doi.org/10.1016/j.tree.2008.10.008", "Barr and colleagues, Keep it maximal, 2013: https://doi.org/10.1016/j.jml.2012.11.001"],
@@ -342,7 +342,7 @@ lesson({
   keep: ["REML for the variances, ML to compare fixed effects.", "{e:REML} for the variances,\n{g:ML} to compare fixed effects"],
 });
 lesson({
-  id: "16.7", yt: "Growth Curves and Longitudinal Data: Modelling Change Over Time", thumb: { scene: 1, at: "e", words: "Growing apart", c: "b", view: [90, 90, 1740], keep: true },
+  id: "16.7", yt: "Growth Curves and Longitudinal Data: Modelling Change Over Time", thumb: { scene: 1, at: "e", words: "Growing apart", c: "b", view: [40, 110, 1840], keep: true },
   about: "Twenty-seven children, measured four times while they grew. When do boys and girls drift apart? We build a growth model, see why neighbouring measurements resemble each other more than distant ones, compare covariance patterns, and learn why missing visits aren't a disaster any more.",
   learn: ["Follow the same people", "The growth model", "Neighbours in time", "Covariance patterns", "Missing visits", "Curves instead of lines"],
   refs: ["Laird and Ware, Random-effects models for longitudinal data, 1982: https://doi.org/10.2307/2529876", "Orthodont data, R package nlme: https://vincentarelbundock.github.io/Rdatasets/doc/nlme/Orthodont.html", "nist"],
@@ -399,7 +399,7 @@ lesson({
   keep: ["Follow the same people, and ask how their paths differ.", "Follow the {b:same people},\nand ask how their {g:paths} differ"],
 });
 lesson({
-  id: "16.8", yt: "GLMMs: Mixed Models for Yes/No Data and Counts", thumb: { scene: 2, at: "d", words: "Flatter!", c: "r", view: [90, 90, 1740], keep: true },
+  id: "16.8", yt: "GLMMs: Mixed Models for Yes/No Data and Counts", thumb: { scene: 2, at: "d", words: "Flatter!", c: "r", view: [40, 110, 1840], keep: true },
   about: "Fifty children, tested again and again: are the bacteria still there, yes or no? We put random effects into a logistic regression and meet a surprise: the effect for one person is larger than the effect for the population. Then we look at how such models are calculated, and at counts.",
   learn: ["Yes or no, five times", "The model", "The average is flatter", "Two honest answers", "How it's calculated", "Counts and practice"],
   refs: ["Breslow and Clayton, Approximate inference in generalized linear mixed models, 1993: https://doi.org/10.1080/01621459.1993.10594284", "Bolker and colleagues, Generalized linear mixed models: a practical guide, 2009: https://doi.org/10.1016/j.tree.2008.10.008", "Bacteria data, R package MASS: https://vincentarelbundock.github.io/Rdatasets/doc/MASS/bacteria.html"],
@@ -456,7 +456,7 @@ lesson({
   keep: ["One person's effect and the population's effect are two different numbers.", "The effect for {b:one person} and for\nthe {r:population} are two numbers"],
 });
 lesson({
-  id: "16.9", yt: "GEE Explained: Population Averages and Robust Standard Errors", thumb: { scene: 2, at: "e", words: "The sandwich", c: "g", view: [90, 90, 1740], keep: true },
+  id: "16.9", yt: "GEE Explained: Population Averages and Robust Standard Errors", thumb: { scene: 2, at: "e", words: "The sandwich", c: "g", view: [40, 110, 1840], keep: true },
   about: "Sometimes you only want the average effect in the population, with an honest standard error. Generalised estimating equations do just that. You make a guess about the correlation, and the sandwich estimator repairs the error if the guess was wrong. We see how, and when it fails.",
   learn: ["Only the average", "A working guess", "The sandwich", "Wrong guess, right answer", "The limits", "GEE or mixed model?"],
   refs: ["Liang and Zeger, Longitudinal data analysis using generalized linear models, 1986: https://doi.org/10.1093/biomet/73.1.13", "Bacteria data, R package MASS: https://vincentarelbundock.github.io/Rdatasets/doc/MASS/bacteria.html", "nist"],
@@ -513,7 +513,7 @@ lesson({
   keep: ["If you only want the average, guess the correlation, and let the sandwich repair it.", "Only the average? {b:Guess} the correlation,\nthe {g:sandwich} repairs it"],
 });
 lesson({
-  id: "16.10", yt: "Fixed Effects or Random Effects? The Mundlak Bridge", thumb: { scene: 3, at: "e", words: "0.56 or 0.88?", c: "e", view: [90, 90, 1740], keep: true },
+  id: "16.10", yt: "Fixed Effects or Random Effects? The Mundlak Bridge", thumb: { scene: 3, at: "e", words: "0.56 or 0.88?", c: "e", view: [40, 110, 1840], keep: true },
   about: "Economists swear by fixed effects, psychologists and biologists by random effects. Both are right about something. We look at what happens within a school and between schools, meet the hidden assumption of the random effects, and build the bridge that Mundlak found in 1978.",
   learn: ["Two traditions", "Only within", "The hidden assumption", "Within and between", "The bridge", "The whole module"],
   refs: ["Mundlak, On the pooling of time series and cross section data, 1978: https://doi.org/10.2307/1913646", "Bell and Jones, Explaining fixed effects, 2014: https://doi.org/10.1017/psrm.2014.7", "Exam data, R package mlmRev: https://vincentarelbundock.github.io/Rdatasets/doc/mlmRev/Exam.html"],

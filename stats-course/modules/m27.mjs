@@ -1,6 +1,6 @@
 // Module 27: Probability theory for statisticians
 lesson({
-  id: "27.1", yt: "Probability, Built Properly: Why We Need Measure Theory", thumb: { scene: 1, at: "a", words: "One question, 3 answers", c: "r", view: [90, 90, 1740], keep: true },
+  id: "27.1", yt: "Probability, Built Properly: Why We Need Measure Theory", thumb: { scene: 1, at: "a", words: "One question, 3 answers", c: "r", view: [40, 110, 1840], keep: true },
   about: "Draw a random line across a circle. How likely is it to be long? A third, a half, a quarter: all three are right! We build probability from the ground up, with three simple building blocks, and see what measure theory is good for.",
   learn: ["One question, three answers", "Kolmogorov's three parts", "Why not every set?", "What can be known", "A random variable is a function", "The average, sideways"],
   refs: ["Kolmogorov, Foundations of the Theory of Probability, 1933: https://www.york.ac.uk/depts/maths/histstat/kolmogorov_foundations.pdf", "Jaynes, 1973, on Bertrand's paradox: https://doi.org/10.1007/BF00709116", "Durrett, Probability: Theory and Examples: https://services.math.duke.edu/~rtd/PTE/pte.html"],
@@ -45,7 +45,7 @@ lesson({
   keep: ["Probability's a weight, spread out over all the possibilities. Say first what's possible, and how it's spread.", "Probability is {g:a weight}\nspread over {b:what's possible}"],
 });
 lesson({
-  id: "27.2", yt: "Generating Functions: A Whole Distribution on One Line", thumb: { scene: 2, at: "a", words: "The strange dice", c: "o", view: [90, 90, 1740], keep: true },
+  id: "27.2", yt: "Generating Functions: A Whole Distribution on One Line", thumb: { scene: 2, at: "a", words: "The strange dice", c: "o", view: [40, 110, 1840], keep: true },
   about: "Hang a distribution on a single function, and suddenly sums become products and averages become slopes. With dice that look all wrong but play all right, families that die out, and a curve that winds around a circle.",
   learn: ["A clothesline", "The strange dice", "Moments from slopes", "Sums become products", "When it breaks: wind it up", "Does the family name die out?"],
   refs: ["Gallian and Rusin, 1979, on unusual dice: https://doi.org/10.1016/0012-365X(79)90161-4", "Watson and Galton, 1875, On the Probability of the Extinction of Families: https://www.jstor.org/stable/2841222", "Durrett, Probability: Theory and Examples: https://services.math.duke.edu/~rtd/PTE/pte.html"],
@@ -90,7 +90,7 @@ lesson({
   keep: ["One function carries the whole distribution. And sums of random variables turn into simple products.", "One function, {g:the whole distribution}.\n{b:Sums} become {o:products}"],
 });
 lesson({
-  id: "27.3", yt: "Transforming Random Variables: The Jacobian as Stretching", thumb: { scene: 1, at: "end", words: "Stretched means thinner", c: "g", view: [90, 90, 1740], keep: true },
+  id: "27.3", yt: "Transforming Random Variables: The Jacobian as Stretching", thumb: { scene: 1, at: "end", words: "Stretched means thinner", c: "g", view: [40, 110, 1840], keep: true },
   about: "What happens to a density if you square, take logs, or bend the whole plane? One idea is enough: where the axis is stretched, the density gets thinner. With it, you get the log-normal, chi-square, and a machine that produces bell curves.",
   learn: ["The factory's riddle", "The rubber band", "Logs and incomes", "Two ways back", "The bent plane", "One machine for everything"],
   refs: ["Box and Muller, 1958: https://doi.org/10.1214/aoms/1177706645", "Durrett, Probability: Theory and Examples: https://services.math.duke.edu/~rtd/PTE/pte.html", "nist"],
@@ -135,7 +135,7 @@ lesson({
   keep: ["Where the axis is stretched, the density gets thinner. Divide by the slope, or by the determinant.", "{o:Stretched} means {b:thinner}:\ndivide by {g:the slope}"],
 });
 lesson({
-  id: "27.4", yt: "Order Statistics: The Smallest, the Middle and the Largest", thumb: { scene: 2, at: "a", words: "4 tanks tell it all", c: "g", view: [90, 90, 1740], keep: true },
+  id: "27.4", yt: "Order Statistics: The Smallest, the Middle and the Largest", thumb: { scene: 2, at: "a", words: "4 tanks tell it all", c: "g", view: [40, 110, 1840], keep: true },
   about: "Put your numbers in order, and each place gets a distribution of its own. With that, statisticians counted German tanks more accurately than the spies did, and you get an interval for the median without assuming anything at all.",
   learn: ["Put them in a row", "The law of the k-th place", "Counting tanks", "How wobbly is the median?", "An interval for free", "Gaps and records"],
   refs: ["Ruggles and Brodie, 1947: https://doi.org/10.1080/01621459.1947.10501915", "nist", "Durrett, Probability: Theory and Examples: https://services.math.duke.edu/~rtd/PTE/pte.html"],
@@ -180,7 +180,7 @@ lesson({
   keep: ["n points make n plus one gaps, and on average, they're all equally large. That's where order statistics come from.", "{b:n points}, {g:n + 1 equal gaps}:\norder alone says a lot"],
 });
 lesson({
-  id: "27.5", yt: "Four Kinds of Convergence, and Which Implies Which", thumb: { scene: 2, at: "a", words: "Goes to zero. Or not?", c: "o", view: [90, 90, 1740], keep: true },
+  id: "27.5", yt: "Four Kinds of Convergence, and Which Implies Which", thumb: { scene: 2, at: "a", words: "Goes to zero. Or not?", c: "o", view: [40, 110, 1840], keep: true },
   about: "What does it mean when a random thing goes towards something? There are four different answers, and they really are different. Four pictures, four counterexamples, and one map of which implies which.",
   learn: ["What does towards mean?", "Every path arrives", "The bump that never leaves", "Rare but enormous", "Only the shape", "The map"],
   refs: ["Van der Vaart, Asymptotic Statistics: https://doi.org/10.1017/CBO9780511802256", "Durrett, Probability: Theory and Examples: https://services.math.duke.edu/~rtd/PTE/pte.html"],
@@ -225,7 +225,7 @@ lesson({
   keep: ["Almost surely, in the mean, in probability, in distribution. The arrows only lead down, never back up.", "{g:Almost surely}, {o:in mean} ⇒ {e:in probability}\n⇒ {p:in distribution}. No way back"],
 });
 lesson({
-  id: "27.6", yt: "Three Inequalities That Work for Everything: Markov, Chebyshev, Hoeffding", thumb: { scene: 2, at: "a", words: "Works for everything", c: "g", view: [90, 90, 1740], keep: true },
+  id: "27.6", yt: "Three Inequalities That Work for Everything: Markov, Chebyshev, Hoeffding", thumb: { scene: 2, at: "a", words: "Works for everything", c: "g", view: [40, 110, 1840], keep: true },
   about: "How unlikely is a large deviation if you don't know the distribution? Markov, Chebyshev and Hoeffding give a guarantee that always holds. We prove all three in pictures, and add Jensen, Cauchy-Schwarz and the union bound.",
   learn: ["Markov's seesaw", "Chebyshev", "Hoeffding", "Jensen", "Cauchy and Schwarz", "All at once"],
   refs: ["Hoeffding, 1963: https://doi.org/10.1080/01621459.1963.10500830", "Durrett, Probability: Theory and Examples: https://services.math.duke.edu/~rtd/PTE/pte.html"],
@@ -270,7 +270,7 @@ lesson({
   keep: ["If you know nothing about the distribution, you can still guarantee something. Markov, squared, or in the exponent.", "{b:Markov}, {o:squared}, {g:in the exponent}:\na promise without a distribution"],
 });
 lesson({
-  id: "27.7", yt: "Proving the Law of Large Numbers, From Chebyshev to the Strong Law", thumb: { scene: 1, at: "a", words: "Proof in three lines", c: "g", view: [90, 90, 1740], keep: true },
+  id: "27.7", yt: "Proving the Law of Large Numbers, From Chebyshev to the Strong Law", thumb: { scene: 1, at: "a", words: "Proof in three lines", c: "g", view: [40, 110, 1840], keep: true },
   about: "The law that keeps insurance companies, casinos and polls alive. We prove it in three lines, see what it does not say, climb up to the strong law with Borel and Cantelli, and look at where it fails.",
   learn: ["Twenty years for one proof", "Three lines", "What it does not say", "From weak to strong", "Where it fails", "What it carries"],
   refs: ["Durrett, Probability: Theory and Examples: https://services.math.duke.edu/~rtd/PTE/pte.html", "Van der Vaart, Asymptotic Statistics: https://doi.org/10.1017/CBO9780511802256"],
@@ -315,7 +315,7 @@ lesson({
   keep: ["The variance of the average is sigma squared over n, and Chebyshev does the rest. It makes you precise, not right.", "{o:σ²/n} and {b:Chebyshev}: that's the proof.\nIt makes you precise, {g:not right}"],
 });
 lesson({
-  id: "27.8", yt: "Proving the Central Limit Theorem: Why It's Always the Bell Curve", thumb: { scene: 3, at: "end", words: "Why always the bell?", c: "b", view: [90, 90, 1740], keep: true },
+  id: "27.8", yt: "Proving the Central Limit Theorem: Why It's Always the Bell Curve", thumb: { scene: 3, at: "end", words: "Why always the bell?", c: "b", view: [40, 110, 1840], keep: true },
   about: "Whatever you add up, the bell curve comes out. Why? The proof fits on one page once you have the winding function. Every distribution looks the same near zero, and adding many of them zooms in exactly there.",
   learn: ["Always the same shape", "Everyone's a parabola", "Zooming in", "Compound interest", "The way back", "How fast, and when not"],
   refs: ["Berry, 1941: https://doi.org/10.1090/S0002-9947-1941-0003498-3", "Durrett, Probability: Theory and Examples: https://services.math.duke.edu/~rtd/PTE/pte.html"],
@@ -360,7 +360,7 @@ lesson({
   keep: ["Near zero, every winding function's the same parabola. The sum zooms in there, and multiplying turns it into the bell.", "Near zero: {r:the same parabola}.\nTo the power n: {g:the bell}"],
 });
 lesson({
-  id: "27.9", yt: "Slutsky's Theorem and the Continuous Mapping Theorem: The Glue", thumb: { scene: 2, at: "a", words: "Why may you use s?", c: "g", view: [90, 90, 1740], keep: true },
+  id: "27.9", yt: "Slutsky's Theorem and the Continuous Mapping Theorem: The Glue", thumb: { scene: 2, at: "a", words: "Why may you use s?", c: "g", view: [40, 110, 1840], keep: true },
   about: "Every formula with a standard error in it cheats a little: it uses an estimate instead of the truth. Two small theorems say why you're allowed to. They hold all of large-sample theory together, and prove the delta method on the way.",
   learn: ["The little cheat", "Continuous mapping", "Slutsky", "The z interval, proven", "The delta method, proven", "Traps and shorthand"],
   refs: ["Van der Vaart, Asymptotic Statistics: https://doi.org/10.1017/CBO9780511802256", "Durrett, Probability: Theory and Examples: https://services.math.duke.edu/~rtd/PTE/pte.html"],
@@ -405,7 +405,7 @@ lesson({
   keep: ["The bell from the central limit theorem, the rest from the law of large numbers, and Slutsky's the glue in between.", "{b:The bell}, {o:the law of large numbers},\nand {e:Slutsky} in between"],
 });
 lesson({
-  id: "27.10", yt: "Markov Chains: Only Today Counts for Tomorrow", thumb: { scene: 1, at: "a", words: "Only today counts", c: "b", view: [90, 90, 1740], keep: true },
+  id: "27.10", yt: "Markov Chains: Only Today Counts for Tomorrow", thumb: { scene: 1, at: "a", words: "Only today counts", c: "b", view: [40, 110, 1840], keep: true },
   about: "Andrey Markov counted vowels in a poem and invented a new kind of probability. We watch a chain forget its beginning, find the long-run shares, see how Google ranked pages and why seven shuffles are enough.",
   learn: ["Vowels in a poem", "Only today counts", "The long run", "When it doesn't work", "Google's surfer", "How long does it take?"],
   refs: ["Markov, 1913, in translation: https://doi.org/10.1017/S0269889706001074", "Bayer and Diaconis, 1992: https://doi.org/10.1214/aoap/1177005705", "Levin and Peres, Markov Chains and Mixing Times: https://pages.uoregon.edu/dlevin/MARKOV/"],
@@ -450,7 +450,7 @@ lesson({
   keep: ["Only today counts for tomorrow. And if the chain can get everywhere, it forgets where it came from.", "Only {b:today} counts.\nIn the long run, it {g:forgets the start}"],
 });
 lesson({
-  id: "27.11", yt: "Martingales: The Mathematics of Fair Games", thumb: { scene: 1, at: "a", words: "Fair is fair", c: "g", view: [90, 90, 1740], keep: true },
+  id: "27.11", yt: "Martingales: The Mathematics of Fair Games", thumb: { scene: 1, at: "a", words: "Fair is fair", c: "g", view: [40, 110, 1840], keep: true },
   about: "Can a clever plan beat a fair game? Martingales say no, and then they solve one puzzle after another: gambler's ruin, waiting times, and why you may look at your data early if you measure it right.",
   learn: ["The doubling trick", "What a martingale is", "Stopping doesn't help", "Bold beats timid at roulette", "Waiting for a pattern", "Evidence as a bet"],
   refs: ["Williams, Probability with Martingales: https://doi.org/10.1017/CBO9780511813658", "Li, 1980, waiting for patterns: https://doi.org/10.1214/aop/1176994578", "Wald, 1945, sequential tests: https://doi.org/10.1214/aoms/1177731118"],
