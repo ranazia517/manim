@@ -1,0 +1,178 @@
+{
+ "title": "28.9 Influence functions and robustness",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Influence Functions: What Can a Single Data Point Do? | Statistics 28.9",
+  "about": "Move a single point through your data and watch what the estimate does. That curve is the influence function: it tells you who's robust, how large the standard error is, and which case is steering your regression.",
+  "learn": [
+   "One extra point",
+   "The curves of the estimators",
+   "How many bad points?",
+   "Where the standard error hides",
+   "Levers in regression",
+   "When outliers are the news"
+  ],
+  "references": [
+   "Hampel, 1974: https://doi.org/10.1080/01621459.1974.10482962",
+   "Huber and Ronchetti, Robust Statistics: https://doi.org/10.1002/9780470434697",
+   "Rousseeuw and Leroy, Robust Regression and Outlier Detection: https://doi.org/10.1002/0471725382"
+  ],
+  "tags": [
+   "influence function",
+   "robust statistics",
+   "breakdown point",
+   "outliers",
+   "leverage",
+   "jackknife"
+  ],
+  "next": "28.10 Decision theory"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Twenty people in a café. On average, they earn three thousand a month. The door opens, and somebody comes in who earns a million. The new average: about fifty thousand! And the median? It moves by a few euros.",
+   "pause": 0.55,
+   "chapter": "One point"
+  },
+  {
+   "id": "s0l2",
+   "text": "You know the joke. But today, we turn it into a measuring instrument. Take any estimator, and any data. Then add one more point at the position x, and see how much the result moves. Then move x, from far left to far right, and draw the curve. That's the influence function.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Frank Hampel worked it out in nineteen sixty-eight, in his doctoral thesis. It's like an X-ray image of an estimator: at a glance, you see what it fears, what it ignores, and how strongly it reacts. And something surprising comes out, too: hidden in this one curve, there's also the standard error. So anyone who understands influence gets robustness and precision in a single picture.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Let's X-ray a few. The mean: a straight line, up without end. So a single point can take it anywhere. The median: a step. Left or right, nothing else counts. And the effect's bounded. Huber: a ramp with two flat ends.",
+   "pause": 0.55,
+   "chapter": "Curves"
+  },
+  {
+   "id": "s1l2",
+   "text": "And now the standard deviation. A parabola! A point at ten standard deviations pulls with a force of about fifty. So the standard deviation's even more fragile than the mean. That's why outliers often hide themselves: they blow up the ruler that they're supposed to be measured with! That's known as masking. The rule 'more than three standard deviations away' then doesn't find them.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "The interquartile range or the median absolute deviation stay calm. Their curves are flat. The rule: what's bounded is robust. What runs off to infinity, isn't. Correlation, regression, analysis of variance, the t test: all of them are built from means and squares, and all of them have unbounded curves. That doesn't make them bad. It only means: before you use them, look at your data.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "The influence function shows what one point does. But what if there are more? For that, there's the breakdown point. What share of the data may be complete rubbish before the result can be dragged off to infinity?",
+   "pause": 0.55,
+   "chapter": "Breakdown"
+  },
+  {
+   "id": "s2l2",
+   "text": "The mean: zero percent. One single point's enough. The mean with ten percent cut off at each end: ten percent. The quartiles: twenty-five. The median: fifty! More isn't possible, because then the rubbish would be the majority, and who's to say which half's true?",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Watch. I turn more and more points into rubbish. The mean runs away at once. The trimmed mean holds on, and then breaks. The median holds, and holds, and only gives in when half the points are gone. So before an analysis, ask yourself: how much rubbish is possible in my data? With hand-typed data, a few percent isn't unusual. Then take a method that can stand that.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Now the surprise. An estimate is, as a first approximation, the truth plus the average of the influences of all your data points. So it's a mean, whatever it looks like from outside! Median, correlation, regression coefficient: all of them are secretly averages.",
+   "pause": 0.55,
+   "chapter": "Error"
+  },
+  {
+   "id": "s3l2",
+   "text": "And for averages, you know everything: they become bell curves, and their variance is the variance of one, divided by n. So: the variance of any estimator is the mean of the squared influence, over n. For the mean, that's sigma squared over n. For the median, one over four n f squared. The same as in the last lesson, only read off the curve.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "In practice, you don't even need a formula. Leave out each data point once, and note by how much the result changes. That's the influence, measured. The scatter of those changes gives you the standard error. That's the jackknife, John Tukey's pocket knife. And it also tells you why robust and precise are opponents: an influence curve that's flat gives away information. Huber's ramp's the best compromise with a fixed upper limit.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "In regression, the influence has two parts: how far away the point is from the line, and how far out it lies in x. Residual times lever. In the middle, a point can only lift the line a bit. At the far end, it swings it round like a seesaw.",
+   "pause": 0.55,
+   "chapter": "Levers"
+  },
+  {
+   "id": "s4l2",
+   "text": "Watch: I pull a single point up and down, at the edge. The line follows it! And then look at its residual: tiny. The point has bent the line towards itself, and looks quite harmless. That's why residuals alone aren't enough. Cook's distance takes both together.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Huber doesn't help here, he only limits the residual. For levers, there are other methods: least trimmed squares, for instance, looks for the half of the data that fits best together. Or MM estimators: robust and still ninety-five percent efficient. And in machine learning, the question's come back, much larger: which training examples are responsible for this answer of the model? There, too, people use influence functions.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "A warning at the end. Robust doesn't mean: throw away outliers. In nineteen eighty-five, British researchers reported an ozone hole over Antarctica. The satellite had seen it, too. But its low values had been flagged as suspicious, and nobody had looked at them in time.",
+   "pause": 0.55,
+   "chapter": "News"
+  },
+  {
+   "id": "s5l2",
+   "text": "The outlier was the news! So robust methods aren't there to tidy up. They're there so that the majority's described properly, and the exceptions stand out clearly. First fit the crowd. Then look at who's far away from it. And then ask why.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And what if the extremes are exactly what matters? Floods, insurance claims, incomes: there, the total depends on a few giants. A median of the damage doesn't pay for any flood. Then you need module twenty-seven's extreme values, not a robust mean. Take this with you: the influence function shows what one point can do. If it's bounded, you can sleep well. And its square, averaged, is your variance. Next time, we ask what good means at all.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Is the largest value of a sample robust?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. A point lies exactly on the regression line. Can it still be a lever?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. In your data, up to a third could be wrong. Which measure of the middle do you take?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: no. One point's enough, its breakdown point's zero.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: yes. Perhaps it has pulled the line towards itself.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: the median.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "The influence function shows what one point can do. Bounded means robust, and its average square is the variance.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "title": "28.2 The exponential family",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "The Exponential Family: One Formula Behind Nearly Every Distribution | Statistics 28.2",
+  "about": "Normal, binomial, Poisson, gamma, beta: they're all the same machine with different settings. We tilt a distribution, find mean and variance on one curve, and see why regression models work so smoothly.",
+  "learn": [
+   "The zoo is one family",
+   "Tilting",
+   "The curve that knows everything",
+   "Maximum likelihood in one line",
+   "Why models like it",
+   "Who isn't in it"
+  ],
+  "references": [
+   "Brown, Fundamentals of Statistical Exponential Families: https://doi.org/10.1214/lnms/1215466757",
+   "Efron and Hastie, Computer Age Statistical Inference: https://doi.org/10.1017/CBO9781316576533",
+   "Fisher, 1934: https://doi.org/10.1098/rspa.1934.0050"
+  ],
+  "tags": [
+   "exponential family",
+   "natural parameter",
+   "log partition function",
+   "generalized linear models",
+   "canonical link",
+   "maximum entropy"
+  ],
+  "next": "28.3 Completeness and Rao-Blackwell"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "In module six, you met a whole zoo: normal, binomial, Poisson, exponential, gamma, beta. Every one with its own formula, its own mean, its own estimator. Do you really have to learn all that? No! In the nineteen thirties, several people noticed that nearly all of them are the same formula.",
+   "pause": 0.55,
+   "chapter": "One family"
+  },
+  {
+   "id": "s0l2",
+   "text": "Watch. The Poisson formula: lambda to the x, e to the minus lambda, over x factorial. Write lambda to the x as e to the x times the logarithm of lambda. The binomial: the same trick, with the log odds. The normal distribution's already got its e. Again and again, you find: a number from the data, times a number from the parameters, up in the exponent.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "And that changes everything. What you prove once for the family holds for all of them. The sufficient statistic, the mean, the variance, the best estimator, the conjugate prior, and later the regression model. One proof instead of twenty. It's called the exponential family. Careful: the name has little to do with the exponential distribution. That's just one member.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Here's the family formula. H of x is the starting shape. T of x is what you measure in the data, often simply x itself. Eta's the dial, called the natural parameter. And A of eta takes care that everything adds up to one. Four parts, and that's all.",
+   "pause": 0.55,
+   "chapter": "Tilting"
+  },
+  {
+   "id": "s1l2",
+   "text": "And now a picture of it. Take any starting shape. Multiply it by e to the eta x. That's a ramp: if eta's positive, it lifts the right and lowers the left. The distribution gets tilted. Then shrink everything, so that the area's one again. That's A's job. Turn eta, and the whole family runs past you.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Start with one over x factorial, and out come all the Poisson distributions. Start with a coin, and out come all the coins. Start with a bell curve, and tilting only shifts it: out comes a bell again, with a different mean. So a family's nothing but one shape, tilted in all directions. You can even start with your own data, and tilt them. That's an idea that comes back in the bootstrap.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "A looks like a dull leftover, just there to make things add up to one. In truth, it's the treasure chest. Differentiate A once, and you've got the mean. Differentiate it twice, and you've got the variance. No sums, no integrals.",
+   "pause": 0.55,
+   "chapter": "A knows all"
+  },
+  {
+   "id": "s2l2",
+   "text": "Let's try it with Poisson. Eta's the logarithm of lambda, and A is e to the eta. The slope of e to the eta's e to the eta again, so lambda: that's the mean. And once more: lambda again, the variance. That's why mean and variance are the same for Poisson! In module six, that was a strange fact. Here, it falls out.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Look at the curve. Its slope at each point's the mean. Its bend's the variance. And since a variance can't be negative, the curve always bends upwards: A's convex. So the slope only ever goes up. That means every mean belongs to exactly one eta. You can switch between the two like between two languages: natural parameter and mean. That's the hidden reason why link functions exist in module fifteen.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Now maximum likelihood. For every member of the family, the same thing comes out. Write down the log-likelihood: eta times the sum of the T, minus n times A of eta. Set the slope to zero. What's left is: A prime of eta equals the average of the T.",
+   "pause": 0.55,
+   "chapter": "One line"
+  },
+  {
+   "id": "s3l2",
+   "text": "In words: choose the parameter so that the model's mean is exactly the mean in your data. That's the method of moments from module eight, only that it's now the best method, too. For Poisson: lambda equals the mean. For the coin: p equals the share. All the results from back then, in a single line.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And because A bends upwards, the log-likelihood bends downwards everywhere. One hill, one summit. No side peaks, no getting stuck. Newton's method runs straight to the top. That's why logistic regression converges in five or six steps, and why your software never asks for a starting value. For neural networks, mixtures and all the others outside the family, that's no longer true.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Where do you meet the family in practice? Everywhere in regression. In a generalized linear model, you set the natural parameter equal to a straight line: eta equals a plus b x. For Poisson, that's log lambda: log-linear regression. For the coin, it's the log odds: logistic regression. These links weren't thought up by anyone. They were in the formula.",
+   "pause": 0.55,
+   "chapter": "Models"
+  },
+  {
+   "id": "s4l2",
+   "text": "In Bayes, too. Every member has a conjugate prior that you can write down at once. It looks as if you'd already seen a few data points. Updating just means adding: the sum of the T, and the count. Beta and binomial, gamma and Poisson: all from the same mould.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And a third route leads there. Say you only know the average of something, and want to assume as little else as possible. Which distribution should you take? The one with the greatest entropy, the greatest ignorance. The answer's always an exponential family. Known mean of a positive quantity: exponential distribution. Known mean and variance: the bell curve. Physicists know this as Boltzmann's law, and your phone's language model uses it to choose its next word. There, it's called softmax.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Who doesn't belong? The uniform distribution with an unknown end. Its edge moves along with the parameter, and tilting can't move an edge. The t distribution isn't in it, and neither's the Cauchy: their tails are too heavy, tilting would blow them up. Mixtures of several groups aren't in it either.",
+   "pause": 0.55,
+   "chapter": "Outsiders"
+  },
+  {
+   "id": "s5l2",
+   "text": "And there's a deep theorem behind this, by Darmois, Koopman and Pitman. If the edges are fixed, and if there's a sufficient statistic whose length doesn't grow with the data, then it must be an exponential family. Under a few smoothness conditions, there's no other. So the gift from last time belongs to this family alone.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "One more trap: if you've got more dials in the data than in the parameters, the family's called curved. The normal distribution, for example, whose standard deviation equals its mean. Two sufficient numbers, one parameter. There, the smooth theory gets a bend. Take this with you: one shape, tilted by eta. The slope of A is the mean, the bend's the variance. And next, we'll use sufficiency to repair bad estimators.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. For the coin, A of eta is log of one plus e to the eta. What's its slope?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. A family member has data mean four. What does maximum likelihood choose?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Is the t distribution in the family?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: e to the eta over one plus e to the eta. That's p.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: the eta where the model's mean is four, too.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. Its tails are too heavy.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "One shape, tilted by eta. The slope of A gives you the mean, and its bend the variance.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

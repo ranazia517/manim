@@ -1,0 +1,178 @@
+{
+ "title": "28.6 Why maximum likelihood works",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Why Maximum Likelihood Works: The Proof in Pictures | Statistics 28.6",
+  "about": "Maximum likelihood finds the truth, wobbles like a bell curve, and reaches the best precision possible. We prove all three in pictures, and then break it with an example that's off by half.",
+  "learn": [
+   "Three promises",
+   "It finds the truth",
+   "It becomes a bell curve",
+   "It reaches the wall",
+   "An example that breaks it",
+   "What to use it for"
+  ],
+  "references": [
+   "Fisher, 1922: https://doi.org/10.1098/rsta.1922.0009",
+   "Neyman and Scott, 1948: https://doi.org/10.2307/1914288",
+   "van der Vaart, Asymptotic Statistics: https://doi.org/10.1017/CBO9780511802256"
+  ],
+  "tags": [
+   "maximum likelihood",
+   "consistency",
+   "asymptotic normality",
+   "efficiency",
+   "neyman-scott",
+   "kullback-leibler"
+  ],
+  "next": "28.7 When the model is wrong"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Since module eight, you've been doing it everywhere: take the parameter that makes your data most probable. Logistic regression, survival, mixed models, neural networks: nearly all maximum likelihood. But why should that be any good? The most probable data aren't the most probable parameter, after all.",
+   "pause": 0.55,
+   "chapter": "Promises"
+  },
+  {
+   "id": "s0l2",
+   "text": "Three promises. First: with more and more data, it finds the truth. That's called consistent. Second: it wobbles around it like a bell curve, so you can write down a confidence interval. Third: its variance goes down to the Cramér-Rao wall. Nobody does it better.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Ronald Fisher claimed that in nineteen twenty-two, with arguments that were more courage than proof. Others needed thirty more years to clear up when it's really true: Cramér, Wald, Le Cam. Today, we'll go through it in pictures. You've got all the tools: the law of large numbers, the central limit theorem and Slutsky. That was the point of module twenty-seven.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "First promise. Divide the log-likelihood by n. Then it's an average: the average of log f at your data points. And what do averages do? They settle down, by the law of large numbers. For every theta, the curve comes to rest at its expected value.",
+   "pause": 0.55,
+   "chapter": "Consistent"
+  },
+  {
+   "id": "s1l2",
+   "text": "Watch: three data points, a wild curve. Thirty: calmer. Three hundred: it's nearly lying on the dashed line. That's the curve that you'd see with infinitely many data. And its summit's exactly at the truth. So the summit of your curve has to go there, too.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "But why's the dashed summit at the truth? Because the average of log f true minus log f of any other can never be negative. That's the Kullback-Leibler divergence, and it's zero only if the two distributions are the same. Its proof's one line with Jensen from module twenty-seven. In words: if the data come from a distribution, then nothing describes them better on average than that distribution itself.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Second promise. We look close up at the summit. There, every smooth hill's a parabola. And with a parabola, you can work out from the slope at the truth how far away the summit is: slope divided by curvature. Steep push, far away. Sharp hill, close by.",
+   "pause": 0.55,
+   "chapter": "Normal"
+  },
+  {
+   "id": "s2l2",
+   "text": "So our error's a fraction. Above stands the score: a sum of n independent pushes. The central limit theorem turns that into a bell. Below stands the curvature: also a sum, and it settles down at n times I. A bell above, a fixed number below: that's a case for Slutsky. The error's a bell curve.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "And how wide is it? The variance of the push is n times I. Divided by the square of n times I, one over n times I remains. That's the most important formula in this module: maximum likelihood is normal, around the truth, with a variance of one over the information. Every standard error from your regression output's exactly this.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Third promise: we've already got it, without noticing! One over n times I: that's exactly the Cramér-Rao wall. So with many data, maximum likelihood's as good as an unbiased estimator can be.",
+   "pause": 0.55,
+   "chapter": "The wall"
+  },
+  {
+   "id": "s3l2",
+   "text": "Let's look at that with real numbers. Waiting times, the mean is two. Ten data points, a thousand repetitions: the estimates are still a bit skewed. Forty: better. Two hundred: practically a bell, and the curve on top is the one from the formula. Without a simulation, just from the curvature!",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "In practice, your computer never sees these thousand worlds. It sees a single hill, yours. But from how sharp it is, it reads how much the summit would wobble if you repeated it all. That's really astonishing: one sample tells you about all the samples that you didn't draw. The bootstrap from module eight does the same by pulling itself up by its bootstraps. Here, it's calculus.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Now the small print, with an example that shocked statisticians in nineteen forty-eight. Jerzy Neyman and Elizabeth Scott. A laboratory measures every sample twice, to find out how precise its device is. A thousand samples, two thousand measurements. Every sample has its own true value.",
+   "pause": 0.55,
+   "chapter": "Broken"
+  },
+  {
+   "id": "s4l2",
+   "text": "Maximum likelihood estimates all thousand means, and the variance of the device. What comes out? Half! Not slightly too small: half. And with a million samples, it's still half. More data don't help at all. Consistent? Not a trace of it.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Why? With every new pair, a new unknown comes in. The number of parameters grows with the data, and the first promise needs it to stay fixed. The remedy: look only at the differences. The mean falls out, and the estimate's right. That was REML in module sixteen, and conditional logistic regression, too. The other conditions: different parameters have to give different distributions. The truth mustn't lie on the edge. And the model has to be right.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "What do you take from this for practice? Maximum likelihood's the standard tool, because it does the thinking for you: write down the model, and the best estimator comes out by itself. No cleverness needed. And it travels: if you want the log, the ratio, the root of a parameter, simply take it of the estimate.",
+   "pause": 0.55,
+   "chapter": "Use"
+  },
+  {
+   "id": "s5l2",
+   "text": "With small samples, be careful. The promises hold for large n. The variance is estimated a bit too small, coefficients in logistic regression come out a little too large. Rule of thumb: many parameters compared to the data, then shrink, or correct. Profile intervals from the likelihood are better than plus minus two standard errors, because they follow the skewness.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Take this with you: it finds the truth because averages settle down. It's a bell because sums are bells. And it reaches the wall because sharpness and jiggling are the same number. If the model's right! And if it isn't? Then the summit still goes somewhere. Where to, and how you can rescue the standard errors: that's next.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Maximum likelihood says two for a parameter, with a standard error of zero point one. What's the estimate of its square?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. You've got a separate parameter for every person, and more and more people. Is that all right?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Where does the computer get the standard error from?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: four.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: not necessarily. The number of parameters grows, too.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: from the curvature at the summit.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Averages settle down, and sums are bells. That's why the summit of the likelihood finds the truth.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}
