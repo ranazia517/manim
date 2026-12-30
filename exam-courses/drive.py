@@ -1,8 +1,8 @@
 """Google Drive uploads of finished lessons, in two steps.
 1. python3 drive.py list AM1.1 AM1.2 ...   prints one line per file: name|size|type|folder id. Give those lines to the action that
    starts private Drive uploads (a batch); it answers with an upload address for each file.
-2. python3 drive.py put answer.txt AM   sends the files (the answer's lines: name|address; the last word is the course) and writes the
-   video's Drive address to links.json.
+2. python3 drive.py put ids.txt AM1.1 AM1.2 ...   sends the files. ids.txt has one upload_id per line, copied from the answer's addresses, in the
+   order of the list (the same lessons). Checks each name and size, and writes the video's Drive address to links.json.
 Folder ids are in $OUT/drive/<course>.json: "course", "extras" and one entry per unit number. A unit's folder is made when its first lesson
 is ready (named like "2 - Kinematics (AS)", inside the course folder), and its id is added there."""
 import json, os, re, subprocess, sys
@@ -18,10 +18,10 @@ if sys.argv[1] == "list":
         course, _, _, fs = files(n); F = json.loads((OUT / "drive" / f"{course}.json").read_text())
         for name, p, kind, where in fs: print(f"{name}|{p.stat().st_size}|{kind}|{F[where]}")
 else:
-    done = {(d, f[0]): f[1] for d in [n for n in L if list((HERE / "lessons").glob(n + "-*/*.mp4"))] for f in files(d)[3]}
-    for line in Path(sys.argv[2]).read_text().splitlines():
-        if "|" not in line: continue
-        name, url = line.split("|", 1); key = next(k for k in done if k[1] == name and k[0].startswith(sys.argv[3])); p = done[key]
-        r = subprocess.run(["curl", "-sS", "--retry", "3", "-X", "PUT", "--data-binary", f"@{p}", url], capture_output=True, text=True); a = json.loads(r.stdout or "{}")
-        print(key[0], name, a.get("id", r.stdout[:200] + r.stderr[:200]))
-        if a.get("id") and name.endswith(".mp4"): f = OUT / p.parent.name / "links.json"; f.write_text(json.dumps({"drive": f"https://drive.google.com/file/d/{a['id']}/view"}))
+    want = [(n, name, p) for n in sys.argv[3:] for name, p, _, _ in files(n)[3]]; ids = [re.sub(r"^.*upload_id=|&.*$", "", x.strip()) for x in Path(sys.argv[2]).read_text().split("\n") if x.strip()]
+    if len(want) != len(ids): sys.exit(f"{len(want)} files but {len(ids)} upload ids")
+    for (n, name, p), i in zip(want, ids):
+        r = subprocess.run(["curl", "-sS", "--retry", "3", "-X", "PUT", "--data-binary", f"@{p}", "https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,name,size&upload_id=" + i], capture_output=True, text=True); a = json.loads(r.stdout or "{}")
+        ok = a.get("id") and a.get("name") == name and int(a.get("size", 0)) == p.stat().st_size
+        print(n, name, a.get("id") if ok else "FAILED " + r.stdout[:200] + r.stderr[:200])
+        if ok and name.endswith(".mp4"): (OUT / p.parent.name / "links.json").write_text(json.dumps({"drive": f"https://drive.google.com/file/d/{a['id']}/view"}))
