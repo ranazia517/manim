@@ -1,0 +1,462 @@
+1
+00:00:02,300 --> 00:00:04,680
+How much water will the
+Nile bring next year?
+
+2
+00:00:04,760 --> 00:00:11,150
+There are two lazy answers. One: the mean
+of all years. Nine hundred and nineteen.
+
+3
+00:00:11,230 --> 00:00:15,804
+But then the year eighteen seventy-one
+counts exactly as much as last year.
+
+4
+00:00:16,354 --> 00:00:20,150
+Two: the same as last year.
+That's fast, but nervous.
+
+5
+00:00:20,230 --> 00:00:23,310
+Every chance fluctuation's
+taken seriously.
+
+6
+00:00:23,390 --> 00:00:26,701
+One answer has too much memory,
+the other one too little.
+
+7
+00:00:27,251 --> 00:00:29,600
+Sensible would be something in between.
+
+8
+00:00:29,680 --> 00:00:32,060
+The most recent values
+should count the most,
+
+9
+00:00:32,140 --> 00:00:36,680
+older ones less and less,
+but never quite nothing. As with people:
+
+10
+00:00:36,760 --> 00:00:41,990
+yesterday's fresh, last month's a bit
+blurred, and childhood's a pale picture.
+
+11
+00:00:42,070 --> 00:00:46,930
+The weights should fade away. That's
+the whole idea of exponential smoothing.
+
+12
+00:00:47,010 --> 00:00:49,280
+It was invented in the nineteen fifties,
+
+13
+00:00:49,360 --> 00:00:52,125
+for the stock of spare
+parts in the American navy.
+
+14
+00:00:53,125 --> 00:00:55,130
+One single line's enough.
+
+15
+00:00:55,210 --> 00:01:00,910
+The new level's alpha times today's value,
+plus one minus alpha times the old level.
+
+16
+00:01:00,990 --> 00:01:06,416
+Alpha's a number between zero and one. It
+says how strongly you listen to the new.
+
+17
+00:01:06,966 --> 00:01:09,700
+Or put another way:
+keep your old forecast,
+
+18
+00:01:09,780 --> 00:01:15,240
+and correct it by a part of your mistake.
+Predicted nine hundred, a thousand came.
+
+19
+00:01:15,320 --> 00:01:18,490
+With alpha at a quarter,
+you move by twenty-five.
+
+20
+00:01:18,570 --> 00:01:20,790
+That's how sensible people learn, too.
+
+21
+00:01:21,340 --> 00:01:23,190
+If you write it out, you see the weights:
+
+22
+00:01:23,270 --> 00:01:28,590
+a quarter for today, then nineteen
+percent, fourteen, eleven, and so on.
+
+23
+00:01:28,670 --> 00:01:30,440
+Each step back's multiplied
+by three quarters.
+
+24
+00:01:30,520 --> 00:01:33,540
+A geometric sequence,
+that's where the name comes from.
+
+25
+00:01:33,620 --> 00:01:37,240
+And the best thing: you need to
+store just one single number.
+
+26
+00:01:37,320 --> 00:01:39,240
+No archive, no large computer.
+
+27
+00:01:39,320 --> 00:01:42,510
+For ten thousand spare parts,
+ten thousand numbers.
+
+28
+00:01:42,590 --> 00:01:46,812
+The forecast for all future days is
+simply the current level: a flat line.
+
+29
+00:01:47,812 --> 00:01:49,480
+How large should alpha be?
+
+30
+00:01:49,560 --> 00:01:54,430
+Close to one: the level runs after
+every value, restless as a puppy.
+
+31
+00:01:54,510 --> 00:01:58,000
+Close to zero: it's as
+slow as an oil tanker.
+
+32
+00:01:58,080 --> 00:02:01,209
+We had this trade before:
+bias against variance.
+
+33
+00:02:01,759 --> 00:02:03,340
+Let the data decide.
+
+34
+00:02:03,420 --> 00:02:07,610
+Go through the past, and forecast each
+year only from the years before it.
+
+35
+00:02:07,690 --> 00:02:11,430
+Take the errors, square them,
+and try all alphas.
+
+36
+00:02:11,510 --> 00:02:15,007
+For the Nile, the valley
+lies at zero point two five.
+
+37
+00:02:15,557 --> 00:02:18,190
+The typical error's then
+a hundred forty-four.
+
+38
+00:02:18,270 --> 00:02:21,500
+With last year's value,
+it was a hundred sixty-seven.
+
+39
+00:02:21,580 --> 00:02:24,430
+A simple formula,
+and fourteen percent better.
+
+40
+00:02:24,510 --> 00:02:27,940
+A curve like this is
+often flat at the bottom:
+
+41
+00:02:28,020 --> 00:02:31,490
+zero point two or zero point
+three hardly make a difference.
+
+42
+00:02:31,570 --> 00:02:34,520
+And if the software gives
+you an alpha of nearly one?
+
+43
+00:02:34,600 --> 00:02:37,340
+Then your series is
+wandering like a random walk.
+
+44
+00:02:37,420 --> 00:02:41,819
+Perhaps it's got a trend.
+And then this model's always too late.
+
+45
+00:02:42,819 --> 00:02:46,530
+With a trend, simple smoothing's
+always running behind.
+
+46
+00:02:46,610 --> 00:02:49,530
+The stairs go up, and it's one step late.
+
+47
+00:02:49,610 --> 00:02:54,552
+In nineteen fifty-seven, Charles Holt
+added a second memory: for the slope.
+
+48
+00:02:55,102 --> 00:02:58,400
+So now there are two numbers.
+The level: where are we?
+
+49
+00:02:58,480 --> 00:03:02,410
+And the slope: how fast are we
+climbing? Both are smoothed.
+
+50
+00:03:02,490 --> 00:03:07,680
+The new slope's a mix of the last climb
+and the old slope, with a dial of its own,
+
+51
+00:03:07,760 --> 00:03:11,593
+beta. The forecast's a straight
+line: level plus h times slope.
+
+52
+00:03:12,143 --> 00:03:13,990
+But it's got a dangerous side.
+
+53
+00:03:14,070 --> 00:03:18,310
+A straight line runs on forever.
+If there were good sales for three months,
+
+54
+00:03:18,390 --> 00:03:21,440
+then in ten years you'll be
+selling to every person on Mars.
+
+55
+00:03:21,520 --> 00:03:24,930
+So people damp the trend.
+With each step into the future,
+
+56
+00:03:25,010 --> 00:03:28,830
+the slope gets a little smaller,
+for example by ten percent.
+
+57
+00:03:28,910 --> 00:03:31,260
+The line bends and becomes flat.
+
+58
+00:03:31,340 --> 00:03:35,690
+That sounds like a small thing.
+But in the big forecasting competitions,
+
+59
+00:03:35,770 --> 00:03:39,215
+this damped trend's been one of
+the toughest opponents for decades.
+
+60
+00:03:40,215 --> 00:03:44,910
+And the season? For that, Holt's student
+Peter Winters added a third memory,
+
+61
+00:03:44,990 --> 00:03:49,940
+in nineteen sixty: twelve seasonal
+factors, one for each month.
+
+62
+00:03:50,020 --> 00:03:53,550
+Each one's updated once a year,
+when its month comes round.
+
+63
+00:03:53,630 --> 00:03:55,191
+That's its own dial, gamma.
+
+64
+00:03:55,741 --> 00:04:00,200
+So: level, slope, season.
+Three memories, three dials.
+
+65
+00:04:00,280 --> 00:04:04,140
+The forecast's level plus slope,
+times the factor of the month.
+
+66
+00:04:04,220 --> 00:04:09,373
+Now let's see. We give it ten years of
+airline passengers and hide the last two.
+
+67
+00:04:09,923 --> 00:04:13,350
+Here's the forecast.
+And here's what really happened.
+
+68
+00:04:13,430 --> 00:04:17,550
+The summer peaks are in the right place,
+and they grow, as they should.
+
+69
+00:04:17,630 --> 00:04:21,890
+On average, it's wrong by seven
+percent, over two whole years.
+
+70
+00:04:21,970 --> 00:04:25,490
+If you simply repeat the last
+year, it's more than fifteen.
+
+71
+00:04:25,570 --> 00:04:27,940
+For a method that fits into a few lines,
+
+72
+00:04:28,020 --> 00:04:31,811
+and that people calculated
+with pencil and paper: not bad.
+
+73
+00:04:32,811 --> 00:04:39,100
+Behind it there's a whole family today.
+It's called E T S: error, trend, season.
+
+74
+00:04:39,180 --> 00:04:43,680
+For each, you may choose.
+No trend, a trend, a damped one.
+
+75
+00:04:43,760 --> 00:04:47,170
+No season, one that's added,
+one that's multiplied.
+
+76
+00:04:47,250 --> 00:04:49,109
+That makes a whole table of models.
+
+77
+00:04:49,659 --> 00:04:55,070
+The breakthrough came when people found a
+proper probability model for each of them.
+
+78
+00:04:55,150 --> 00:04:57,430
+Since then, there are
+real prediction intervals.
+
+79
+00:04:57,510 --> 00:05:03,270
+And the software can choose between them
+with the A I C, from module fourteen.
+
+80
+00:05:03,350 --> 00:05:08,134
+In R, one word's enough: E T S.
+In Python, exponential smoothing.
+
+81
+00:05:08,684 --> 00:05:12,710
+Where's it at home? In shops,
+in warehouses, in call centres.
+
+82
+00:05:12,790 --> 00:05:15,870
+Everywhere where thousands of
+series need a forecast every night,
+
+83
+00:05:15,950 --> 00:05:17,810
+and nobody can look at each one.
+
+84
+00:05:17,890 --> 00:05:23,480
+What can't it do? It only knows its own
+past. No price, no weather, no holiday.
+
+85
+00:05:23,560 --> 00:05:27,030
+And it needs a clear picture
+of level, trend and season.
+
+86
+00:05:27,110 --> 00:05:31,500
+If the memory's more complicated than
+that, we'll need a more flexible language.
+
+87
+00:05:31,580 --> 00:05:32,983
+The language of echoes.
+
+88
+00:05:33,983 --> 00:05:36,159
+Your turn. Here are three problems.
+
+89
+00:05:36,709 --> 00:05:40,600
+One. Level one hundred, a value
+of one hundred twenty arrives,
+
+90
+00:05:40,680 --> 00:05:43,621
+alpha's zero point one. The new level?
+
+91
+00:05:44,421 --> 00:05:47,365
+Two. Which alpha simply
+repeats the last value?
+
+92
+00:05:48,165 --> 00:05:52,815
+Three. Level fifty, slope two.
+Holt's forecast for five steps ahead?
+
+93
+00:05:53,515 --> 00:05:55,307
+Stop the video, and try them.
+
+94
+00:06:01,307 --> 00:06:03,014
+One: one hundred and two.
+
+95
+00:06:03,714 --> 00:06:04,914
+Two: one.
+
+96
+00:06:05,374 --> 00:06:06,633
+Three: sixty.
+
+97
+00:06:07,733 --> 00:06:11,018
+Keep your old view, and correct
+it by a part of the mistake.

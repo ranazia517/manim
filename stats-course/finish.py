@@ -26,5 +26,13 @@ for slug in sys.argv[2:]:
             run("ffmpeg", "-v", "error", "-y", "-i", v, "-c:v", "libx264", "-preset", "fast", "-crf", crf, "-tune", "animation", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-c:a", "aac", "-b:a", "80k", tmp)
             if tmp.stat().st_size < 6_500_000:
                 break
+        if tmp.stat().st_size > 7_400_000:  # over the connector's limit: only as much smaller as the limit needs
+            rate = f"{int(7_250_000 * 8 / got / 1000 - 84)}k"
+            for p in (1, 2):
+                run("ffmpeg", "-v", "error", "-y", "-i", v, "-c:v", "libx264", "-preset", "slow", "-b:v", rate, "-tune", "animation", "-pix_fmt", "yuv420p", "-pass", p, "-passlogfile", f"/tmp/{slug}-pass",
+                    *(["-an", "-f", "null", "/dev/null"] if p == 1 else ["-movflags", "+faststart", "-c:a", "aac", "-b:a", "80k", tmp]))
+            assert tmp.stat().st_size < 7_500_000, (slug, "Drive copy too big", tmp.stat().st_size)
+            with open(HERE / "smaller.txt", "a") as f:
+                f.write(f"{slug}\n")
         shutil.copyfile(tmp, small)
     print(slug, f"{got:.0f} s, {size / 1e6:.1f} MB", f"(Drive copy {small.stat().st_size / 1e6:.1f} MB)" if small.exists() else "")
