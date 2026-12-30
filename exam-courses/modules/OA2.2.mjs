@@ -3,7 +3,7 @@ lesson({
   about: "Paper 1 allows no calculator, so you must solve quadratics by hand. You will factorise quickly, use the formula without mistakes, complete the square for exact answers, and learn to choose the best method in a few seconds.",
   learn: ["How to factorise a quadratic with a number in front of x²", "How to use the quadratic formula and simplify the root", "How to solve by completing the square", "How to choose between the three methods"],
   tags: ["solving quadratic equations", "factorising quadratics", "quadratic formula", "completing the square", "paper 1 without calculator"],
-  thumb: { scene: 5, at: "4", words: ["3 ways to", "SOLVE IT"], view: [60, 110, 1500] },
+  thumb: { words: ["3 ways to", "SOLVE&nbsp;IT"], draw: (s) => { s.f(700, 200, r`(x - 3)(x + 2) = 0`, 110, { c: "b", w: 1400 }).in(0.1); s.f(700, 450, r`(x + p)^2 = q`, 110, { c: "o", w: 1400 }).in(0.1); s.f(700, 700, r`x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}`, 110, { c: "e", w: 1400 }).in(0.1); } },
   scenes: [
     { k: "hook", chapter: "Paper 1 has no calculator",
       say: ["In Paper One of Additional Mathematics, you have two hours and eighty marks, and no [a!oops*0.4]calculator.", "And quadratic equations are everywhere. In logarithms, in trigonometry, in circles, in [b]calculus. Almost every long question has one hidden inside.", "What does it mean to solve a quadratic? We look for the places where the parabola crosses the [c]x-axis. There can be two, or one, or none.", "There are three ways to find them. In this lesson you will learn to use all three, and to choose the fastest one."],

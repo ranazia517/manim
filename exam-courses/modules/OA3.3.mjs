@@ -3,7 +3,7 @@ lesson({
   about: "One root from the factor theorem, then a quadratic for the others. You will solve cubics with whole roots, fractions and surds, cubics with only one real root, and equations where a cubic is hiding behind another variable.",
   learn: ["The three steps for every cubic equation in the exam", "How to give exact roots with surds", "How to show that a cubic has only one real root", "How to use one solved cubic to solve another equation"],
   tags: ["cubic equations", "factor theorem", "exact roots", "polynomials"],
-  thumb: { scene: 1, at: "d", words: ["CUBIC?", "3 steps"], view: [60, 110, 1750] },
+  thumb: { scene: 1, at: "d", words: ["CUBIC?", "3 steps"], view: [60, 110, 1750], focus: [70, 130, 830, 760] },
   scenes: [
     { k: "hook", chapter: "The secret contest",
       say: ["Italy, the year fifteen thirty-five. Two mathematicians send each other thirty problems. The loser pays, and loses his good [a]name.", "The problems are all about one thing: cubic equations. One of the two men, Tartaglia, had found out how to solve them. He won the contest, thirty to [b!ding*0.4]nothing.", "The general method is long and difficult. But you are lucky. In your exam, a cubic always has one root that is easy to [c]find.", "And with one root in your hand, the rest is only a quadratic. Let us see how."],

@@ -3,7 +3,7 @@ lesson({
   about: "Equations with modulus signs, from |2x - 3| = 7 to a modulus equal to a line, another modulus or a quadratic. You will learn to split into two cases, to square both sides, and to throw away false roots.",
   learn: ["Why a modulus equation usually splits into two equations", "How to solve |ax + b| = cx + d and check the roots", "Two methods for |ax + b| = |cx + d|", "How to solve a modulus with a quadratic inside"],
   tags: ["modulus equations", "absolute value equations", "false roots", "additional maths"],
-  thumb: { scene: 3, at: "e", words: ["FALSE root?", "Check!"], view: [60, 110, 1750] },
+  thumb: { scene: 3, at: "e", words: ["FALSE root?", "Check!"], view: [60, 110, 1750], focus: [1290, 330, 550, 670] },
   scenes: [
     { k: "hook", chapter: "Two places at the same distance",
       say: ["You are standing on a long road, at the three kilometre stone. A friend says: I am exactly two kilometres away from [a]you. Where is the friend?", "You cannot know. There are two places: at one, and at [b!ding*0.4]five.", "In symbols: the modulus of x minus three is two. The modulus measures a distance, and a distance has no [c]direction. So one equation has two answers.", "In this lesson we solve every type of modulus equation in your syllabus. And we meet false roots. They look correct, but they are [d!oops*0.3]not."],

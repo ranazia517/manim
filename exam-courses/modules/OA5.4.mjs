@@ -3,7 +3,7 @@ lesson({
   about: "How to sketch y = ke^(nx) + a and y = k ln(ax + b): find the asymptote, find the points on the axes, and draw the right shape. Also how to find k, n and a from a graph, and why the two graphs are mirror images.",
   learn: ["The shape of y = e^x and y = ln x", "How to find asymptotes and the points on the axes", "How to sketch y = ke^(nx) + a and y = k ln(ax + b)", "How to find the constants from a graph"],
   tags: ["exponential graph", "logarithmic graph", "asymptote", "sketching graphs"],
-  thumb: { scene: 1, at: "e", words: ["e^x and ln x", "SKETCH!"], view: [60, 110, 1750] },
+  thumb: { scene: 1, at: "e", words: ["e<sup>x</sup> and ln&nbsp;x", "SKETCH!"], view: [60, 110, 1750], focus: [80, 130, 830, 830] },
   scenes: [
     { k: "hook", chapter: "A line that you never touch",
       say: ["A cup of hot tea stands on the table. It cools fast at first, then slowly, then very [a]slowly.", "The room is at twenty degrees. The tea comes closer and closer to twenty. But the curve never crosses that [b]line.", "Such a line has a name: an [c!ding*0.4]asymptote. Every exponential curve has one. Every logarithm curve has one too. Find it first, and the sketch is almost [d]done."],

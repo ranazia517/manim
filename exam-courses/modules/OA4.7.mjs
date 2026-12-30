@@ -3,7 +3,7 @@ lesson({
   about: "Five questions in the style of the real papers, on polynomials, modulus equations, hidden quadratics, cubic inequalities and simultaneous equations. Every line is explained, with the marks.",
   learn: ["How to answer full questions on polynomials and equations", "How the parts of a question help each other", "Where you must say why you reject a root", "How to check your answers quickly"],
   tags: ["additional maths past paper style", "polynomials exam questions", "modulus exam question", "4037 revision"],
-  thumb: { scene: 1, at: "e", words: ["5 exam", "QUESTIONS"], view: [60, 110, 1750] },
+  thumb: { scene: 1, at: "e", words: ["5 exam", "QUESTIONS"], view: [60, 110, 1750], focus: [1290, 400, 550, 600] },
   scenes: [
     { k: "hook", tag: "Before we start", chapter: "The word hence",
       say: ["Five questions again. This time from polynomials, equations and [a]inequalities.", "Before we start, two words that you will see in almost every paper. Hence. It means: use the part that you have just done. If you use another method, you may get [b!oops*0.3]no marks.", "And: hence, or otherwise. It means: the last part helps, but you may use [c]another way.", "So read the word before you begin to write. And keep your answer to part a in view. Very often, it is half of part [d!ding*0.4]b."],

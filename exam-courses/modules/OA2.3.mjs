@@ -3,7 +3,7 @@ lesson({
   about: "One small number, b² − 4ac, tells you whether a quadratic has two roots, one repeated root or none. You will see it on a moving graph, and use it to find unknown constants and to prove that an equation has real roots.",
   learn: ["Why b² − 4ac decides the number of real roots", "The three cases, seen on the graph", "How to find an unknown constant from the number of roots", "How to show that a quadratic is always positive"],
   tags: ["discriminant", "b squared minus 4ac", "equal roots", "no real roots", "nature of roots"],
-  thumb: { scene: 1, at: "c", words: ["b² − 4ac", "HOW MANY ROOTS?"], view: [60, 110, 1500] },
+  thumb: { scene: 1, at: "c", words: ["b²&nbsp;−&nbsp;4ac", "HOW MANY ROOTS?"], view: [60, 110, 1500], focus: [100, 150, 900, 800] },
   scenes: [
     { k: "hook", chapter: "Will the ball reach the shelf?",
       say: ["You throw a ball up to a friend at a window. The height of the ball is ten t minus five t squared. Will it reach four [a]metres?", "Set the height equal to four, and you get five t squared minus ten t plus four equals zero. This has two solutions, so the ball passes the window [b!ding*0.4]twice: once going up, and once coming down.", "Now try six metres. Five t squared minus ten t plus six equals zero. There is no real [c!oops*0.4]solution. The ball never gets there.", "Wouldn't it be nice to know this before you solve anything? You can. It takes one small [d]calculation, and it is called the discriminant."],

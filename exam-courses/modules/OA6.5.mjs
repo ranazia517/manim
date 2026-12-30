@@ -3,7 +3,7 @@ lesson({
   about: "Where does the equation of a circle come from? From Pythagoras. You will read the centre and the radius from any form, complete the square, and build the equation from a diameter or from three facts.",
   learn: ["Why the equation of a circle is Pythagoras", "How to read the centre and the radius", "How to complete the square twice", "How to find a circle from its diameter or from points on it"],
   tags: ["equation of a circle", "centre and radius", "completing the square", "coordinate geometry"],
-  thumb: { scene: 1, at: "d", words: ["CIRCLE =", "Pythagoras"], view: [60, 110, 1750] },
+  thumb: { scene: 1, at: "d", words: ["CIRCLE&nbsp;=", "Pythagoras"], view: [60, 110, 1750], focus: [120, 160, 800, 800] },
   scenes: [
     { k: "hook", chapter: "What makes a circle a circle?",
       say: ["Take a pair of compasses. One leg stands still. The other leg moves, but the distance between them never [a]changes.", "That is the whole secret. A circle is the set of all points with the same distance from one [b]point.", "And distance on a grid means Pythagoras. So the equation of a circle is only Pythagoras, written for every point at [c!ding*0.4]once. You do not learn something new today. You see something old in a new [d]form."],

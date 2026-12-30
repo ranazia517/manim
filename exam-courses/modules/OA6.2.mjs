@@ -3,7 +3,7 @@ lesson({
   about: "Three tools for points on a grid: the midpoint, the length, and the perpendicular bisector. We use them on triangles, parallelograms and rhombuses, exactly as in the exam.",
   learn: ["How to find the midpoint and the length of a line", "How to find the equation of a perpendicular bisector", "How to show that a triangle has a right angle", "How to find a missing corner of a quadrilateral"],
   tags: ["perpendicular bisector", "midpoint", "coordinate geometry", "triangles and quadrilaterals"],
-  thumb: { scene: 0, at: "d", words: ["Perpendicular", "BISECTOR"], view: [60, 110, 1750] },
+  thumb: { scene: 0, at: "d", words: ["Perpendicular", "BISECTOR"], view: [60, 110, 1750], focus: [330, 130, 1060, 760] },
   scenes: [
     { k: "hook", chapter: "A fair place for a well",
       say: ["Two villages want to dig one well together. It must be fair: the same distance from [a]both.", "The point in the middle is one answer. But there is rock there. Is there another [b]place?", "Yes. Move away from the middle, at a right angle. The two distances grow, but they stay [c]equal.", "All the fair places lie on one line: the perpendicular [d!ding*0.4]bisector. It is one of the favourite lines of the examiner."],

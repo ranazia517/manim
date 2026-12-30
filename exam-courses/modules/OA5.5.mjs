@@ -3,7 +3,7 @@ lesson({
   about: "The unknown is in the power. Take logs and bring it down. You will solve equations with one and two powers, find exact answers with ln, find hidden quadratics, and use exponential models for growth and decay.",
   learn: ["How to solve a^x = b with logs", "How to give exact answers with ln", "How to solve hidden quadratics in e^x", "How to work with growth and decay models"],
   tags: ["exponential equations", "growth and decay", "solve with logs", "half life"],
-  thumb: { scene: 1, at: "c", words: ["x is in the", "POWER?"], view: [60, 110, 1750] },
+  thumb: { words: ["x is in the", "POWER?"], draw: (s) => { s.f(700, 260, r`3^{\p{a}{x}} = 20`, 220, { w: 1000 }).in(0.1).hl("a", 0.1, "r"); s.arr(700, 400, 700, 530, "k", 14).in(0.1); s.f(700, 790, r`x = \frac{\lg 20}{\lg 3}`, 170, { c: "r", w: 1000 }).in(0.1); } },
   scenes: [
     { k: "hook", chapter: "When will one become a million?",
       say: ["One bacterium. Every hour, the number doubles. One, two, four, [a]eight. When will there be one [b]million?", "Two to the t equals one million. The unknown is in the power. You cannot add, you cannot take a root. The unknown is locked up [c]there.", "A logarithm is the key. It brings the power down to the [d!whoosh*0.4]ground. t is lg of one million over lg of two. About twenty hours. Less than one [e!ding*0.4]day."],

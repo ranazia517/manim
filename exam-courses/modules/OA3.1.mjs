@@ -3,7 +3,7 @@ lesson({
   about: "You can find the remainder of a polynomial division without dividing. You will see why it works, how to use it when the divisor is 2x + 1, and how two conditions give you two unknown constants.",
   learn: ["What quotient and remainder mean for polynomials", "Why the remainder on dividing by x - a is f(a)", "What to substitute when the divisor is ax - b", "How to find two unknown constants from two conditions"],
   tags: ["remainder theorem", "polynomials", "polynomial division", "simultaneous equations"],
-  thumb: { scene: 1, at: "d", words: ["Remainder?", "JUST f(a)"], view: [60, 110, 1750] },
+  thumb: { words: ["Remainder?", "JUST f(a)"], draw: (s) => { s.f(700, 200, r`f(x) \div (x - a)`, 130, { c: "b", w: 1400 }).in(0.1); s.arr(700, 300, 700, 440, "k", 14).in(0.1); s.box(700, 580, 900, 230, "#fff9e6", { st: "r", r: 40, sw: 9 }).in(0.1); s.f(700, 580, r`R = f(a)`, 170, { c: "r", w: 880 }).in(0.1); } },
   scenes: [
     { k: "hook", chapter: "A remainder without dividing",
       say: ["Seventeen sweets, five children. Every child gets three, and two are [a]left over. Seventeen is five times three, plus two. The two is the remainder.", "Now a harder one. Divide x cubed minus four x squared plus two x plus seven, by x minus three. What is the [b]remainder?", "You could do a long division, with many lines and many chances to make a mistake. Or you could put in one number, and have the answer in ten [c]seconds.", "That short way is called the remainder theorem. And the best thing is: you can see exactly why it works."],

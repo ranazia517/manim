@@ -3,7 +3,7 @@ lesson({
   about: "Equations with x to the fourth, square roots, e to the 2x or logarithms can be quadratics in disguise. You will learn to spot them, to substitute, to solve, and to go back to x without losing or inventing roots.",
   learn: ["How to recognise a quadratic in disguise", "How to choose a good substitution", "How to go back to x at the end", "Why some values must be rejected"],
   tags: ["hidden quadratics", "disguised quadratics", "substitution", "exponential equations"],
-  thumb: { scene: 1, at: "c", words: ["Hidden", "QUADRATIC"], view: [60, 110, 1750] },
+  thumb: { words: ["Hidden", "QUADRATIC"], draw: (s) => { s.f(700, 200, r`x^4 - 5x^2 + 4 = 0`, 120, { c: "ink", w: 1400 }).in(0.1); s.arr(700, 290, 700, 420, "k", 14).in(0.1); s.f(700, 510, r`u = x^2`, 150, { c: "r", w: 900 }).in(0.1); s.arr(700, 600, 700, 730, "k", 14).in(0.1); s.f(700, 830, r`u^2 - 5u + 4 = 0`, 120, { c: "b", w: 1200 }).in(0.1); } },
   scenes: [
     { k: "hook", chapter: "An equation in disguise",
       say: ["Look at these four equations. They look very different. One has x to the power four. One has a square root. One has e to the two x. One has [a]logarithms.", "But they all wear a mask. Take off the mask, and under every one of them there is the same old [b!whoosh*0.4]quadratic.", "u squared minus five u plus four equals zero. You can solve that in your [c]head. u is one, or u is four.", "So the difficult part is only to see the disguise. After this lesson, you will see it [d]immediately."],

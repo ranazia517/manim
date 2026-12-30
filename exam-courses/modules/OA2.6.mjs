@@ -3,7 +3,7 @@ lesson({
   about: "Five questions in the style of the real papers, on functions and quadratics. Each one is solved line by line with the marks, so that you see what the examiner wants, what to write in words, and where students lose marks.",
   learn: ["How to answer full questions on functions and quadratics", "What earns a method mark and what earns an accuracy mark", "How to explain in words why a function or an inverse exists", "How to connect range, inverse, discriminant and inequality"],
   tags: ["additional maths past paper style", "functions exam questions", "quadratics exam questions", "4037 revision"],
-  thumb: { scene: 1, at: "g", words: ["5 exam", "QUESTIONS"], view: [60, 110, 1750] },
+  thumb: { scene: 1, at: "g", words: ["5 exam", "QUESTIONS"], view: [60, 110, 1750], focus: [1290, 400, 550, 600] },
   scenes: [
     { k: "hook", tag: "How marks work", chapter: "M marks, A marks and B marks",
       say: ["In this lesson we work through five questions, like the ones in the real [a]papers.", "First, a word about marks. An M mark is for the method. You can get it even if your number is [b]wrong. An A mark is for the right answer, and it needs the method before it. A B mark stands [c]alone.", "So write your method down, always. If you only write an answer, and it is wrong, you get [d!oops*0.3]nothing.", "Try each question first. Pause the video when you see the clock. Then compare."],

@@ -3,7 +3,7 @@ lesson({
   about: "Everything about straight lines for Additional Mathematics: gradient, the equation through a point, parallel lines, and why the gradients of perpendicular lines multiply to minus one.",
   learn: ["How to find the equation of a line from a point and a gradient", "The rules for parallel and perpendicular lines", "Why the product of the gradients is minus one", "How to find where two lines meet"],
   tags: ["straight line graphs", "perpendicular lines", "gradient", "coordinate geometry"],
-  thumb: { scene: 2, at: "c", words: ["m × m = −1", "but WHY?"], view: [60, 110, 1750] },
+  thumb: { scene: 2, at: "c", words: ["m × m = −1", "but WHY?"], view: [60, 110, 1750], focus: [110, 150, 800, 800] },
   scenes: [
     { k: "hook", chapter: "One number for a slope",
       say: ["A ramp for a wheelchair. If it is too steep, nobody can use it. So there is a rule: for every twelve metres along, only one metre [a]up.", "One number describes the slope: up, divided by [b]along. One over twelve. That is the [c!ding*0.4]gradient.", "In coordinate geometry, this one number does almost everything. It tells you which lines are parallel, which lines are at right angles, and it builds the [d]equation."],

@@ -3,7 +3,7 @@ lesson({
   about: "Three steps for every modulus inequality: sketch, find the critical values, and read where one graph is above the other. You will also learn the squaring method, and when it is allowed.",
   learn: ["What |x| < k and |x| > k mean on a number line", "How to read a modulus inequality from two graphs", "How to find and use critical values", "When you may square both sides"],
   tags: ["modulus inequalities", "absolute value inequality", "critical values", "additional maths"],
-  thumb: { scene: 2, at: "d", words: ["|2x - 5|", "< x + 2 ?"], view: [60, 110, 1750] },
+  thumb: { scene: 2, at: "d", words: ["|2x&nbsp;−&nbsp;5|", "&lt;&nbsp;x&nbsp;+&nbsp;2"], view: [60, 110, 1750], focus: [1290, 330, 550, 670] },
   scenes: [
     { k: "hook", chapter: "Good enough",
       say: ["A machine cuts metal rods. Each rod should be fifty millimetres long. No machine is perfect. So the factory allows a small error: at most half a [a]millimetre.", "How do we write this rule in one line? The distance between x and fifty must be at most zero point [b]five.", "The modulus of x minus fifty is less than or equal to zero point five. So x lies between forty-nine point five and fifty point [c!ding*0.4]five.", "That is a modulus inequality. Doctors, engineers and pilots use them every day. Today you learn to solve them all, with one [d]picture."],

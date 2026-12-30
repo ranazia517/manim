@@ -3,7 +3,7 @@ lesson({
   about: "A line can cut a circle, touch it, or miss it. You will find the points where they meet, the length of a chord, the equation of a tangent, and the values of k for which a line is a tangent.",
   learn: ["How to find where a line meets a circle", "How to find the length of a chord", "How to find the equation of a tangent at a point", "How to use the discriminant with circles"],
   tags: ["tangent to a circle", "line and circle", "chord length", "discriminant"],
-  thumb: { scene: 1, at: "c", words: ["Cut, TOUCH", "or miss?"], view: [60, 110, 1750] },
+  thumb: { scene: 1, at: "c", words: ["Cut, TOUCH", "or miss?"], view: [60, 110, 1750], focus: [120, 180, 780, 780] },
   scenes: [
     { k: "hook", chapter: "A stone on a string",
       say: ["Swing a stone on a string, round and [a]round. Now let it go. Which way does it fly?", "Many people say: outwards, away from the hand. That is wrong. It flies along the [b!whoosh*0.4]tangent.", "The tangent is the line that touches the circle at one point. And it is always perpendicular to the [c!ding*0.3]radius. This one fact answers half of the circle questions in the [d]exam."],

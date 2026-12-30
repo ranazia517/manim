@@ -3,7 +3,7 @@ lesson({
   about: "Compare the distance between the centres with the two radii, and you know everything: two circles meet, touch or miss. Then subtract the two equations, and the common chord appears.",
   learn: ["How to decide if two circles meet, touch or miss", "Touching from outside and from inside", "Why subtracting the equations gives the common chord", "How to find the points and the length of the common chord"],
   tags: ["two circles", "common chord", "circles touch", "coordinate geometry"],
-  thumb: { scene: 1, at: "c", words: ["TWO circles", "meet or miss?"], view: [60, 110, 1750] },
+  thumb: { scene: 1, at: "c", words: ["TWO circles", "meet or miss?"], view: [60, 110, 1750], focus: [220, 110, 720, 580] },
   scenes: [
     { k: "hook", chapter: "Two radio masts",
       say: ["Two radio masts. Each one covers a [a]circle. Is there a place where you can hear both stations?", "You do not need to draw it. Measure the distance between the masts, and compare it with the two [b]radii.", "If they overlap, there are two points where the circles cross. The line through these points is the common [c!ding*0.4]chord. And there is a beautiful trick to find it, in one [d]line."],

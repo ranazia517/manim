@@ -3,7 +3,7 @@ lesson({
   about: "Three laws turn products into sums, quotients into differences and powers into multiples. You will see where they come from, write long expressions as one logarithm, and solve log equations.",
   learn: ["Why log xy = log x + log y", "The quotient law and the power law", "How to write an expression as a single logarithm", "How to solve log equations and reject false roots"],
   tags: ["laws of logarithms", "log laws", "single logarithm", "log equations"],
-  thumb: { scene: 1, at: "d", words: ["3 LOG", "laws"], view: [60, 110, 1750] },
+  thumb: { words: ["3 LOG", "laws"], draw: (s) => { s.f(700, 200, r`\log xy = \log x + \log y`, 100, { c: "r", w: 1400 }).in(0.1); s.f(700, 410, r`\log \tfrac{x}{y} = \log x - \log y`, 100, { c: "b", w: 1400 }).in(0.1); s.f(700, 620, r`\log x^n = n \log x`, 100, { c: "e", w: 1400 }).in(0.1); } },
   scenes: [
     { k: "hook", chapter: "The tool that doubled the life of astronomers",
       say: ["Four hundred years ago, there were no calculators. An astronomer had to multiply numbers with eight digits, by hand, all day [a]long.", "Then John Napier invented logarithms. With a table of logs, a long multiplication becomes one simple [b!ding*0.4]addition.", "Look at these two rulers. The marks are not equal. Each one shows the numbers at the distance of their [c]logs. Slide one ruler along the other, and you add two distances. Two times three is [d!ding*0.4]six.", "Adding logs means multiplying numbers. People said that this idea doubled the life of an astronomer. Today, it is the first law of [e]logarithms."],

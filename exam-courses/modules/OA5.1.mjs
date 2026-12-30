@@ -3,7 +3,7 @@ lesson({
   about: "A logarithm is the answer to a simple question: which power? You will learn to switch between powers and logs, to find logs without a calculator, to use lg and ln, and to solve your first log equations.",
   learn: ["The question that every logarithm asks", "How to change a power into a log and back", "What lg and ln mean", "Which numbers have a logarithm, and which do not"],
   tags: ["what is a logarithm", "logarithms explained", "lg and ln", "log equations"],
-  thumb: { scene: 1, at: "c", words: ["log = which", "POWER?"], view: [60, 110, 1750] },
+  thumb: { words: ["log = which", "POWER?"], draw: (s) => {  s.f(700, 260, r`2^{\p{a}{3}} = 8`, 210, { w: 1000 }).in(0.1).hl("a", 0.1, "r"); s.arr(700, 400, 700, 530, "k", 14).in(0.1); s.f(700, 680, r`\log_2 8 = \p{a}{3}`, 210, { w: 1200 }).in(0.1).hl("a", 0.1, "r"); } },
   scenes: [
     { k: "hook", chapter: "How many times must you fold?",
       say: ["Fold a sheet of paper once: two layers. Again: four. Again: eight. Every fold [a]doubles it.", "After five folds, how many layers? That is a power. Two to the five is [b!ding*0.3]thirty-two.", "But now turn the question round. I want one thousand and twenty-four layers. How many folds do I [c]need?", "Two to the what is one thousand and twenty-four? The answer is ten. And the name of this question is: [d!ding*0.4]logarithm. That is all. A logarithm is a power that you are looking for."],

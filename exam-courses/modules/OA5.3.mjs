@@ -3,7 +3,7 @@ lesson({
   about: "What do you do when an equation has log base 2 and log base 4 together? One formula makes the bases equal. You will see why it works, and use it to solve equations, including the ones that become quadratics.",
   learn: ["The change of base formula and where it comes from", "Why log_a b and log_b a are reciprocals", "How to solve equations with two different bases", "How to recognise a hidden quadratic with logs"],
   tags: ["change of base", "log equations", "different bases logarithms", "additional maths logs"],
-  thumb: { scene: 1, at: "d", words: ["Two BASES?", "Change one!"], view: [60, 110, 1750] },
+  thumb: { words: ["Two BASES?", "Change one!"], draw: (s) => { s.box(700, 480, 1020, 480, "#fff9e6", { st: "g", r: 40, sw: 9 }).in(0.1); s.f(700, 480, r`\log_a b = \frac{\log_c b}{\log_c a}`, 125, { w: 1000 }).in(0.1); } },
   scenes: [
     { k: "hook", chapter: "Two currencies",
       say: ["You have some pounds, and your friend has some euros. Who has more? You cannot compare, and you cannot add. First you must change one of [a]them.", "With logarithms it is the same. The log base two of x, plus the log base four of x, is six. Two different [b]bases. The laws of logs do not work here, because they need one base.", "So we change the money. There is an exchange [c!ding*0.4]formula. It is short, it always works, and it will be one of your best friends in the [d]exam."],

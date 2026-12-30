@@ -3,7 +3,7 @@ lesson({
   about: "How do scientists find a formula from an experiment? They use logs to turn a curve into a straight line. You will learn which graph to plot for y = Ax^n and y = Ab^x, and how to read A, n and b from the line.",
   learn: ["Why a straight line is easier than a curve", "How to turn y = Ax^n into a line", "How to turn y = Ab^x into a line", "How to find the constants from a gradient and an intercept"],
   tags: ["linear law", "straight line form", "logarithms", "y = Ab^x"],
-  thumb: { scene: 0, at: "d", words: ["CURVE into", "straight line"], view: [60, 110, 1750] },
+  thumb: { words: ["CURVE into", "straight&nbsp;line"], draw: (s) => { const P = s.ax({ x: [0, 6, 1], y: [0, 42, 10], box: [200, 120, 900, 340], names: ["x", "y"], size: 60, ticks: false, in: 0.1 }); [1, 2, 3, 4, 5].forEach((x) => P.pt(x, 4 * 1.5 ** x, "r", 20).in(0.1)); P.curve((x) => 4 * 1.5 ** x, "r", { a: 0, b: 5.7, w: 9 }).in(0.1); const Q = s.ax({ x: [0, 6, 1], y: [0, 2, 0.5], box: [200, 600, 900, 340], names: ["x", "lg y"], size: 60, ticks: false, in: 0.1 }); Q.curve((x) => 0.602 + 0.176 * x, "e", { a: 0, b: 6, w: 9 }).in(0.1); [1, 2, 3, 4, 5].forEach((x) => Q.pt(x, 0.602 + 0.176 * x, "r", 20).in(0.1)); } },
   scenes: [
     { k: "hook", chapter: "Which curve is it?",
       say: ["A scientist measures something, and plots five points. They lie on a curve. But on which [a]one? This one? Or this one? With your eyes alone, you cannot [b]tell.", "But there is one graph that every eye can judge: a straight [c]line. You see at once whether points lie on it.", "So here is the trick. Do not plot y. Plot the logarithm of y. And look: the curve becomes [d!ding*0.4]straight. The line then tells us the formula."],

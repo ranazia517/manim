@@ -3,7 +3,7 @@ lesson({
   about: "Five exam-style questions on straight lines and circles: a perpendicular bisector and an area, two linear law questions, a circle with a chord and a tangent, the discriminant, and two circles that touch.",
   learn: ["How to plan a coordinate geometry question with a sketch", "How to answer straight-line form questions", "How to use the discriminant with a circle", "How the common chord becomes a common tangent"],
   tags: ["circles exam questions", "coordinate geometry exam questions", "additional maths past paper style", "4037 revision"],
-  thumb: { scene: 5, at: "e", words: ["5 CIRCLE", "exam questions"], view: [60, 110, 1750] },
+  thumb: { scene: 5, at: "e", words: ["5 CIRCLE", "exam questions"], view: [60, 110, 1750], focus: [1290, 400, 550, 600] },
   scenes: [
     { k: "hook", chapter: "The sketch is your best friend",
       say: ["Two students get the same question. The first one starts to calculate at once. The second one makes a small sketch, twenty seconds [a]long.", "The second student sees the right angle. Sees which point is on the left. Sees that the answer must be [b]negative. The first student sees nothing.", "In this unit, the sketch is worth more than any [c!ding*0.4]formula. So for every question today: read, sketch, then [d]calculate."],

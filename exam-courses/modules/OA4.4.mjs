@@ -3,7 +3,7 @@ lesson({
   about: "A cubic in factorised form gives you everything for a sketch: the roots, the y-intercept and the shape. Then fold the negative parts up to get the modulus graph, and count solutions with a horizontal line.",
   learn: ["How to read roots and the y-intercept from the factors", "Which way a cubic goes, and what a repeated factor does", "How to sketch the modulus of a cubic", "How to count the solutions of an equation from the sketch"],
   tags: ["cubic graphs", "sketching cubics", "modulus of a cubic", "repeated root"],
-  thumb: { scene: 1, at: "d", words: ["CUBIC", "in 60 s"], view: [60, 110, 1750] },
+  thumb: { words: ["CUBIC", "in&nbsp;60&nbsp;s"], draw: (s) => { const P = s.ax({ x: [-3, 4, 1], y: [-5, 9, 1], box: [200, 200, 860, 700], size: 60, ticks: false, in: 0.1 }); P.curve((x) => (x + 2) * (x - 1) * (x - 3), "r", { w: 18 }).in(0.1); [-2, 1, 3].forEach((x) => { P.pt(x, 0, "b", 26).in(0.1); P.t(x, 0, String(x).replace("-", "−"), 84, { dx: 48, dy: 70, c: "b" }).in(0.1); }); } },
   scenes: [
     { k: "hook", chapter: "The roller coaster",
       say: ["Up the first hill, down into the valley, and up again. This roller coaster has the shape of a [a]cubic.", "An engineer can choose where the track crosses the ground: here, here, and [b!tick*0.4]here. Three numbers. And the whole curve follows from them.", "In your exam, you do the same. You get three brackets, and you draw the curve with no table of [c]values.", "And then we do something fun. We take the part under the ground, and fold it [d!whoosh*0.5]up."],

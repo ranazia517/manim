@@ -3,7 +3,7 @@ lesson({
   about: "The exam gives a straight line with strange axes: y squared against x cubed, e^2y against x squared, or y against ln x. One method works for all of them. You will find the equation, make y the subject, and find values.",
   learn: ["Why the axes are the most important part of the question", "The three-step method: gradient, intercept, replace", "How to make y the subject with roots, logs and powers", "How to find values of x and y from the line"],
   tags: ["linear law", "straight line graph", "y squared against x cubed", "logarithms"],
-  thumb: { scene: 1, at: "d", words: ["y² against x³", "3 STEPS"], view: [60, 110, 1750] },
+  thumb: { words: ["y² against x³", "3&nbsp;STEPS"], draw: (s) => { const P = s.ax({ x: [0, 4, 1], y: [0, 14, 2], box: [230, 180, 820, 720], names: ["x³", "y²"], size: 80, ticks: false, in: 0.1 }); P.curve((x) => 2 * x + 5, "r", { a: 0, b: 4, w: 16 }).in(0.1); P.pt(1, 7, "b", 26).in(0.1); P.pt(3, 11, "b", 26).in(0.1); s.f(720, 760, r`y^2 = 2x^3 + 5`, 100, { c: "r", w: 700 }).in(0.1); } },
   scenes: [
     { k: "hook", chapter: "Read the axes",
       say: ["Here is a straight line. It goes through one, seven, and three, eleven. What is its equation? Two x plus five? Be [a]careful.", "Look at the axes. This is not y against x. This is y squared, against x [b!ding*0.4]cubed.", "So the line is only a mask. Behind it, there is a [c!whoosh*0.4]curve. In this lesson, you take off the mask, in three [d]steps."],

@@ -3,7 +3,7 @@ lesson({
   about: "Five exam-style questions on logarithms and exponentials, step by step with marks: log laws without a calculator, two bases, simultaneous equations, hidden quadratics, graphs and a model of a car that loses its value.",
   learn: ["How the marks are given in log questions", "When to use a single logarithm, and when to change the base", "How to find constants from a log graph", "How to explain a model in words"],
   tags: ["logarithms exam questions", "exponentials exam questions", "additional maths past paper style", "4037 revision"],
-  thumb: { scene: 5, at: "c", words: ["5 LOG exam", "questions"], view: [60, 110, 1750] },
+  thumb: { scene: 5, at: "c", words: ["5 LOG exam", "questions"], view: [60, 110, 1750], focus: [1290, 420, 550, 580] },
   scenes: [
     { k: "hook", chapter: "Your four tools",
       say: ["Five questions on logarithms. Before you start, look at your four [a]tools.", "Change between a power and a [b]log. The three [c]laws. Change of [d]base. And u for a hidden [e]quadratic. Every question in the exam needs one or two of these. The skill is to choose the right one.", "Do every question yourself first. Then compare, line by [f]line."],
