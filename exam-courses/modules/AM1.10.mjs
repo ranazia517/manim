@@ -3,7 +3,7 @@ lesson({
   about: "Where the equation of a circle comes from, how to write it down from the centre and the radius, and how to read the centre and the radius back out of the long expanded form by completing the square.",
   learn: ["Why the equation of a circle is just Pythagoras", "Writing the equation from a centre and a radius, or from a diameter", "Finding the centre and radius from the expanded form", "Is a point inside, on or outside the circle?"],
   tags: ["equation of a circle", "completing the square circle", "centre and radius", "coordinate geometry circles"],
-  thumb: { scene: 1, at: "d", words: ["A circle is", "PYTHAGORAS"], view: [150, 150, 900] },
+  thumb: { scene: 1, at: "d", words: ["A circle is", "Pythagoras"], view: [150, 150, 900] },
   scenes: [
     { k: "hook", chapter: "How your phone knows the distance",
       say: ["A phone mast stands here. Your phone measures one thing: the distance to the [a]mast. Five kilometres. Where can you be?", "Not at one point. You can be anywhere on this [b!whoosh*0.3]circle.", "With a second mast, there is a second circle, and only two places are [c!pop]left. With a third one, there is only [d!ding*0.4]one.", "To calculate with this, a computer needs a circle as an equation. It is one of the shortest and most beautiful equations in this course. Let us [e]build it."],

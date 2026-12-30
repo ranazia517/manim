@@ -3,7 +3,7 @@ lesson({
   about: "Your calculator gives one angle, but the question usually has two, three or four. Learn to find every solution from the graph, to deal with 2x and x + 30, and to solve trigonometric equations that are really quadratics.",
   learn: ["What sin⁻¹, cos⁻¹ and tan⁻¹ really give you", "The three symmetry rules for the other solutions", "Equations with 2x or x + 30: change the interval first", "Quadratic equations in sin, cos and tan"],
   tags: ["trigonometric equations", "solve sin x", "quadratic trig equations", "principal value", "a level maths paper 1"],
-  thumb: { scene: 0, at: "c+1.4", words: ["Your calculator", "MISSES half"], view: [120, 150, 1100] },
+  thumb: { words: ["Your calculator", "MISSES half"], draw: (s) => { const P = s.ax({ x: [0, 360, 90], y: [-1.2, 1.2, 1], box: [500, 200, 900, 700], names: ["~x", ""], size: 44, in: 0.1 }); P.curve((x) => Math.sin((x * Math.PI) / 180), "b", { w: 14 }).in(0.1); P.seg([[0, 0.4], [360, 0.4]], "r", 9).in(0.1); P.pt(23.58, 0.4, "e", 26).in(0.1); P.pt(156.42, 0.4, "r", 26).in(0.1); P.t(156.42, 0.4, "?", 130, { c: "r", dy: -100, dx: 60 }).in(0.1); } },
   scenes: [
     { k: "hook", chapter: "The calculator tells only half the truth",
       say: ["Solve sine x equals zero point four, for x between zero and three hundred and sixty degrees. The calculator says twenty-three point [a]six.", "Is this the whole answer? Look at the graph. Here is the wave, and here is the line at zero point [b]four.", "The line cuts the wave [c!pop]twice. The calculator has shown you only the first point.", "If you write only one answer, you lose about half the [d!oops*0.4]marks. In this lesson you learn how to find every solution, every [e]time."],
