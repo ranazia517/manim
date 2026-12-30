@@ -171,7 +171,7 @@ lesson({
   keep: ["One switch less than groups. Each number is a distance from the reference group.", "One {b:switch} less than groups.\nEach number: a distance from the {g:reference}"],
 });
 lesson({
-  id: "13.4", yt: "Interactions in Regression: When It Depends", thumb: { scene: 4, at: "f", words: "It depends", c: "p", view: [90, 90, 1740], keep: true },
+  id: "13.4", yt: "Interactions in Regression: When It Depends", thumb: { scene: 4, at: "f", words: "The twisted plane", c: "p", view: [90, 90, 1740], keep: true },
   about: "A square metre in the centre is worth more than one on the outskirts. As soon as the answer is \"it depends\", you need an interaction. We build one with a simple product, read its coefficients without falling into the zero trap, twist the plane, and see why interactions are so hungry for data.",
   learn: ["It depends", "One more column", "Reading the four numbers", "The zero trap", "A twisted board", "Hungry for data"],
   refs: ["ims", "Brambor, Clark and Golder, Understanding Interaction Models, 2006: https://doi.org/10.1093/pan/mpi014", "Gelman, You need 16 times the sample size to estimate an interaction than to estimate a main effect: https://statmodeling.stat.columbia.edu/2018/03/15/need-16-times-sample-size-estimate-interaction-estimate-main-effect/"],
@@ -570,7 +570,7 @@ lesson({
   keep: ["Linked rows are fewer than they look. Count independent groups, not rows.", "Linked rows are {r:fewer} than they look.\nCount independent {g:groups}"],
 });
 lesson({
-  id: "13.11", yt: "Omitted Variable Bias: The Formula and How to Use It", thumb: { scene: 1, at: "f", words: "What is missing?", c: "r", view: [90, 90, 1740], keep: true },
+  id: "13.11", yt: "Omitted Variable Bias: The Formula and How to Use It", thumb: { scene: 1, at: "f", words: "The left-out column", c: "r", view: [90, 90, 1740], keep: true },
   about: "The variable that is not in your table can bend everything that is. One short formula says exactly how much, and in which direction. We use it to guess the sign of a mistake, to see why more data doesn't help, why an experiment does, and to ask how strong a hidden cause would have to be.",
   learn: ["The missing variable", "The formula", "Which direction?", "More data does not help", "Not everything belongs in", "How strong would it have to be?"],
   refs: ["Cinelli and Hazlett, Making Sense of Sensitivity: Extending Omitted Variable Bias, 2019: https://doi.org/10.1111/rssb.12348", "Introduction to Modern Statistics, Linear regression with multiple predictors: https://openintro-ims.netlify.app/model-mlr", "Westreich and Greenland, The Table 2 Fallacy, 2013: https://doi.org/10.1093/aje/kws412"],

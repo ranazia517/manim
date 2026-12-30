@@ -45,7 +45,7 @@ lesson({
   keep: ["To predict, anything that goes along with it will do. To decide, you need a reason.", "Predict: {g:whatever goes along}.\nDecide: {o:you need a reason}"],
 });
 lesson({
-  id: "24.2", yt: "The Bias-Variance Trade-Off, Proved and Pictured", thumb: { scene: 1, at: "b", words: "Too stiff, too nervous", c: "p", view: [90, 90, 1740], keep: true },
+  id: "24.2", yt: "The Bias-Variance Trade-Off, Proved and Pictured", thumb: { scene: 1, at: "end", words: "Too stiff, too nervous", c: "p", view: [90, 90, 1740], keep: true },
   about: "A model can fail in two ways: it's too stiff to see the truth, or so nervous that it chases every bit of noise. We watch both happen a hundred times over, prove the famous formula in four lines, and see where the best point lies.",
   learn: ["Too stiff, too nervous", "A hundred parallel worlds", "The proof", "The famous U", "Why you can't see it yourself", "Which screws to turn"],
   refs: ["Geman, Bienenstock and Doursat, Neural networks and the bias/variance dilemma, 1992: https://doi.org/10.1162/neco.1992.4.1.1", "Belkin et al., Reconciling modern machine learning and the bias-variance trade-off, 2019: https://doi.org/10.1073/pnas.1903070116", "isl"],

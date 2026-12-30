@@ -270,7 +270,7 @@ lesson({
   keep: ["Let the model dream. If the real data don't look like its dreams, change it.", "Let the model {e:dream}. If reality looks\ndifferent, {o:change} the model"],
 });
 lesson({
-  id: "17.7", yt: "Bayesian Linear Regression Explained Visually", thumb: { scene: 1, at: "d", words: "Not one line", c: "b", view: [90, 90, 1740], keep: true },
+  id: "17.7", yt: "Bayesian Linear Regression Explained Visually", thumb: { scene: 1, at: "end", words: "Not one line", c: "b", view: [90, 90, 1740], keep: true },
   about: "Least squares gives you one line. Bayes gives you all the lines that are still possible, and how probable each one is. We watch them gather as the data come in, answer questions directly from the draws, and find ridge and lasso hidden in the priors.",
   learn: ["One line or many?", "Lines that gather", "Questions to the draws", "Two bands", "Ridge and lasso are priors", "In code"],
   refs: ["Gelman, Hill and Vehtari, Regression and Other Stories, free online: https://avehtari.github.io/ROS-Examples/", "Bayesian Data Analysis, free online: https://sites.stat.columbia.edu/gelman/book/", "Cars data, R datasets: https://vincentarelbundock.github.io/Rdatasets/doc/datasets/cars.html"],

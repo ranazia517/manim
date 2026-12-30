@@ -270,7 +270,7 @@ lesson({
   keep: ["Averages settle down, and sums are bells. That's why the summit of the likelihood finds the truth.", "Averages {b:settle down}, sums {g:are bells}.\nThat is why the summit {e:finds the truth}"],
 });
 lesson({
-  id: "28.7", yt: "When Your Model Is Wrong: Kullback-Leibler and the Sandwich", thumb: { scene: 3, at: "a", words: "The sandwich", c: "o", view: [90, 90, 1740], keep: true },
+  id: "28.7", yt: "When Your Model Is Wrong: Kullback-Leibler and the Sandwich", thumb: { scene: 3, at: "a", words: "If the model is wrong", c: "o", view: [90, 90, 1740], keep: true },
   about: "Every model is a little wrong. So what does maximum likelihood estimate then? The closest member of the family, measured by the Kullback-Leibler divergence. And with a sandwich, even the standard errors are right again.",
   learn: ["The wrong ruler", "Kullback-Leibler", "The closest line", "The sandwich", "What it can't do", "Where AIC comes from"],
   refs: ["Kullback and Leibler, 1951: https://doi.org/10.1214/aoms/1177729694", "White, 1982: https://doi.org/10.2307/1912526", "Freedman, 2006: https://doi.org/10.1198/000313006X152207"],

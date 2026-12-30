@@ -315,7 +315,7 @@ lesson({
   keep: ["The diamond shows the middle of many truths. The prediction interval shows where yours could be.", "Diamond: {g:the average}.\nPrediction: {p:your place}"],
 });
 lesson({
-  id: "25.8", yt: "Publication Bias and Heterogeneity: The Studies You Never See", thumb: { scene: 3, at: "c", words: "What's missing?", c: "r", view: [90, 90, 1740], keep: true },
+  id: "25.8", yt: "Publication Bias and Heterogeneity: The Studies You Never See", thumb: { scene: 3, at: "c", words: "The hidden studies", c: "r", view: [90, 90, 1740], keep: true },
   about: "Why did the BCG vaccine work in Canada and not in India? A single number explains three quarters of the differences: the distance from the equator. And then the other side: studies that nobody ever published, and how they distort what we believe to be true.",
   learn: ["How far apart?", "Latitude", "A trap in the averages", "The funnel", "The empty drawer", "What to do"],
   refs: ["Higgins and others, I², 2003: https://doi.org/10.1136/bmj.327.7414.557", "Egger and others, 1997: https://doi.org/10.1136/bmj.315.7109.629", "Turner and others, 2008: https://doi.org/10.1056/NEJMsa065779", "Data, nicotine gum: https://vincentarelbundock.github.io/Rdatasets/doc/HSAUR/smoking.html"],

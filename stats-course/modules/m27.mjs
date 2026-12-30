@@ -90,7 +90,7 @@ lesson({
   keep: ["One function carries the whole distribution. And sums of random variables turn into simple products.", "One function, {g:the whole distribution}.\n{b:Sums} become {o:products}"],
 });
 lesson({
-  id: "27.3", yt: "Transforming Random Variables: The Jacobian as Stretching", thumb: { scene: 1, at: "a", words: "Stretched means thinner", c: "g", view: [90, 90, 1740], keep: true },
+  id: "27.3", yt: "Transforming Random Variables: The Jacobian as Stretching", thumb: { scene: 1, at: "end", words: "Stretched means thinner", c: "g", view: [90, 90, 1740], keep: true },
   about: "What happens to a density if you square, take logs, or bend the whole plane? One idea is enough: where the axis is stretched, the density gets thinner. With it, you get the log-normal, chi-square, and a machine that produces bell curves.",
   learn: ["The factory's riddle", "The rubber band", "Logs and incomes", "Two ways back", "The bent plane", "One machine for everything"],
   refs: ["Box and Muller, 1958: https://doi.org/10.1214/aoms/1177706645", "Durrett, Probability: Theory and Examples: https://services.math.duke.edu/~rtd/PTE/pte.html", "nist"],
@@ -135,7 +135,7 @@ lesson({
   keep: ["Where the axis is stretched, the density gets thinner. Divide by the slope, or by the determinant.", "{o:Stretched} means {b:thinner}:\ndivide by {g:the slope}"],
 });
 lesson({
-  id: "27.4", yt: "Order Statistics: The Smallest, the Middle and the Largest", thumb: { scene: 2, at: "a", words: "How many tanks?", c: "g", view: [90, 90, 1740], keep: true },
+  id: "27.4", yt: "Order Statistics: The Smallest, the Middle and the Largest", thumb: { scene: 2, at: "a", words: "4 tanks tell it all", c: "g", view: [90, 90, 1740], keep: true },
   about: "Put your numbers in order, and each place gets a distribution of its own. With that, statisticians counted German tanks more accurately than the spies did, and you get an interval for the median without assuming anything at all.",
   learn: ["Put them in a row", "The law of the k-th place", "Counting tanks", "How wobbly is the median?", "An interval for free", "Gaps and records"],
   refs: ["Ruggles and Brodie, 1947: https://doi.org/10.1080/01621459.1947.10501915", "nist", "Durrett, Probability: Theory and Examples: https://services.math.duke.edu/~rtd/PTE/pte.html"],
@@ -315,7 +315,7 @@ lesson({
   keep: ["The variance of the average is sigma squared over n, and Chebyshev does the rest. It makes you precise, not right.", "{o:σ²/n} and {b:Chebyshev}: that's the proof.\nIt makes you precise, {g:not right}"],
 });
 lesson({
-  id: "27.8", yt: "Proving the Central Limit Theorem: Why It's Always the Bell Curve", thumb: { scene: 3, at: "a", words: "Why always the bell?", c: "b", view: [90, 90, 1740], keep: true },
+  id: "27.8", yt: "Proving the Central Limit Theorem: Why It's Always the Bell Curve", thumb: { scene: 3, at: "end", words: "Why always the bell?", c: "b", view: [90, 90, 1740], keep: true },
   about: "Whatever you add up, the bell curve comes out. Why? The proof fits on one page once you have the winding function. Every distribution looks the same near zero, and adding many of them zooms in exactly there.",
   learn: ["Always the same shape", "Everyone's a parabola", "Zooming in", "Compound interest", "The way back", "How fast, and when not"],
   refs: ["Berry, 1941: https://doi.org/10.1090/S0002-9947-1941-0003498-3", "Durrett, Probability: Theory and Examples: https://services.math.duke.edu/~rtd/PTE/pte.html"],

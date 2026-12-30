@@ -315,7 +315,7 @@ lesson({
   keep: ["Nobody has to lie: small studies, and only hits in print, are enough to fill the shelves with errors.", "Nobody has to lie: {o:small studies}\nand {r:only hits in print} are enough"],
 });
 lesson({
-  id: "30.8", yt: "Data Privacy and Fairness: Differential Privacy and Why Algorithms Can't Be Fair in Every Way", thumb: { scene: 4, at: "a", words: "Fair? By which rule?", c: "p", view: [90, 90, 1740], keep: true },
+  id: "30.8", yt: "Data Privacy and Fairness: Why Algorithms Can't Be Fair in Every Way", thumb: { scene: 4, at: "a", words: "Fair? By which rule?", c: "p", view: [90, 90, 1740], keep: true },
   about: "Date of birth, sex and post code are enough to find most people. How to protect the people in the data with well-measured noise, and why a score can't be fair in every sense at once.",
   learn: ["Anonymous?", "A coin that protects", "Measured noise", "The price of privacy", "Two kinds of fair", "Your responsibility"],
   refs: ["Sweeney, Simple demographics often identify people uniquely: https://dataprivacylab.org/projects/identifiability/paper1.pdf", "Warner, Randomized response, 1965: https://doi.org/10.1080/01621459.1965.10480775", "Dwork and Roth, Differential privacy: https://doi.org/10.1561/0400000042", "US Census Bureau, 2020 privacy budget: https://www.census.gov/newsroom/press-releases/2021/2020-census-key-parameters.html", "ProPublica, the COMPAS analysis: https://www.propublica.org/article/how-we-analyzed-the-compas-recidivism-algorithm", "Chouldechova, 2017: https://doi.org/10.1089/big.2016.0047"],
@@ -405,7 +405,7 @@ lesson({
   keep: ["Come early, listen first, and say no to the trick but yes to the person.", "Come {g:early}, {b:listen} first.\nNo to the trick, {e:yes to the person}"],
 });
 lesson({
-  id: "30.10", yt: "A Complete Survey, Start to Finish (Capstone 1)", thumb: { scene: 3, at: "a", words: "43% or 50%?", c: "g", view: [90, 90, 1740], keep: true },
+  id: "30.10", yt: "A Complete Survey, Start to Finish (Capstone 1)", thumb: { scene: 3, at: "end", words: "43% or 50%?", c: "g", view: [90, 90, 1740], keep: true },
   about: "A town asks whether its market square should become car-free. We design the survey, send out two thousand letters, repair the answers with weights, compute the margin of error and write the one page that the mayor reads. The town and its numbers are invented; the steps are the real ones.",
   learn: ["From wish to question", "Who gets a letter?", "Who answers?", "Weights by hand", "What we still don't know", "The report"],
   refs: ["Groves, Nonresponse rates and nonresponse bias: https://doi.org/10.1093/poq/nfl033", "Lumley, survey: analysis of complex samples in R: https://doi.org/10.18637/jss.v009.i08", "os"],
@@ -540,7 +540,7 @@ lesson({
   keep: ["Write down the trial you'd like to have done, draw the diagram, and end with an if.", "The {b:trial} you'd like, the {p:diagram},\nand at the end an honest {o:if}"],
 });
 lesson({
-  id: "30.13", yt: "A Forecast People Will Actually Use, Start to Finish (Capstone 4)", thumb: { scene: 2, at: "a", words: "Better than last week?", c: "b", view: [90, 90, 1740], keep: true },
+  id: "30.13", yt: "A Forecast People Will Actually Use, Start to Finish (Capstone 4)", thumb: { scene: 2, at: "end", words: "Better than last week?", c: "b", view: [90, 90, 1740], keep: true },
   about: "How much electricity will a whole state need tomorrow? Real data from Victoria, Australia, 2014. We talk about costs, beat a simple rule, build a model that you can explain, and see what happens to it at Christmas.",
   learn: ["What's it for?", "Look first", "The rule to beat", "The model", "Intervals and Christmas", "Life after launch"],
   refs: ["Hyndman and Athanasopoulos, Forecasting: https://otexts.com/fpp3/", "Hyndman and Koehler, Measures of forecast accuracy: https://doi.org/10.1016/j.ijforecast.2006.03.001"],
