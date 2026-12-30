@@ -1,0 +1,44 @@
+const BG = ["#3a6b7c", "#45778a"];
+const E = EV;
+const tag = (x, y, k, r, w, c, s, size, f = "#fff") => k > .01 ? g(x, y, k, r, cut(box(-w / 2, -size * .85, w, size * 1.7, c, 12), "big") + txt(s, 0, size * .36, size, f)) : "";
+const note = (t, a, b) => { const k = go(t, E.last + 1.9, .3, back); return k > .01 ? g(540, mix(2100, 1760, k), 1, 1, cut(box(-460, -120, 920, 240, INK, 10) + txt(a, 0, -28, 54, "#fff") + txt(b, 0, 56, 54, MUST), "big")) : ""; };
+const close = (t, o, c = BG) => plain(...c) + g(540, 2010, 1.72, sway(.5), adjuster(o));
+const ask = (id, o) => [at(id, -.12), (t) => close(t, { ...o, blink: blinkAt(end(id, .06)) })];
+
+const leg = (x, y, s, r = 0) => g(x, y, s, r, cut(p("M-52 -300Q0 -330 52 -300L38 -120H-38Z", "#e2b08a"), "big") + box(-14, -124, 28, 150, "#9aa2ad", 4) + cut(p("M-40 20H34Q110 26 120 70H-40Z", RED), "big") + box(-40, 62, 162, 16, "#fff", 4));
+const wig = (x, y, s, r = 0) => g(x, y, s, r, cut(p("M-110 80Q-130 -110 0 -116Q130 -110 110 80H70Q80 -30 0 -36Q-80 -30 -70 80Z", "#efe9da"), "big") + lite(() => [-88, 88].map((a) => [0, 1, 2, 3].map((i) => el(a, -46 + i * 36, 24, 15, "#d6cdb8") + el(a, -46 + i * 36, 12, 7, "#efe9da")).join("")).join("") + line("M-50 -86Q0 -106 50 -86M-60 -62Q0 -82 60 -62", 7, "#d6cdb8")));
+const drums = (x, y, s, hit = 0) => g(x, y, s, 0, line("M-210 60V-160M210 60V-190", 9, "#7a8090") + cut(p(`M-300 ${-160 - 14 * hit}L-120 ${-160 + 14 * hit}V${-146 + 14 * hit}L-300 ${-146 - 14 * hit}Z`, MUST)) + cut(box(116, -200, 190, 14, MUST, 6)) + [-90, 90].map((a) => cut(box(a - 78, -150, 156, 100, "#c8433a", 10)) + el(a, -150, 78, 18, "#fff")).join("") + cut(el(0, 30, 150, 150, "#c8433a"), "big") + el(0, 30, 122, 122, "#fff") + el(0, 30, 24, 24, INK));
+const brolly = (x, y, s, r, c) => g(x, y, s, r, cut(p("M0 -190L46 130H-46Z", c), "big") + line("M0 -226V-180M0 130V210Q0 250 34 250Q62 250 62 220", 13, "#5a3a28") + line("M0 -180L-16 130M0 -180L16 130", 5, "#00000030"));
+const CO = [RED, TEAL, MUST, "#7a4a9a", "#3b5fa0", "#3f9a55"];
+// The umbrella that talks: open, with a face.
+const um = (x, y, s, o = {}) => { const m = o.who ? talk(o.who) : 0, L = o.look || 0; return g(x, y, s, o.r || 0, line("M0 60V470Q0 540 66 540Q124 540 124 480", 24, "#5a3a28") + cut(p("M-380 110Q-370 -300 0 -310Q370 -300 380 110Q320 50 254 110Q190 50 127 110Q64 50 0 110Q-64 50 -127 110Q-190 50 -254 110Q-320 50 -380 110Z", "#3b5fa0"), "big") + line("M0 -310V-370", 18, "#5a3a28") + lite(() => line("M0 -306Q-180 -200 -254 100M0 -306Q180 -200 254 100", 6, "#2d4a82"))
+  + (o.blink ? line("M-140 -120H-60M60 -120H140", 12, INK) : cut(el(-100, -120, 54, 58, "#fff") + el(100, -120, 54, 58, "#fff")) + el(-100 + 20 * L, -112, 21, 24, INK) + el(100 + 20 * L, -112, 21, 24, INK) + (o.lid ? p("M-156 -126A56 60 0 0 1 -44 -126Z", "#2d4a82") + p("M44 -126A56 60 0 0 1 156 -126Z", "#2d4a82") : ""))
+  + (o.sad ? line("M-150 -186L-64 -212M150 -186L64 -212", 13, INK) : "") + (m > .06 ? cut(el(0, 0, 46, 8 + 34 * m, "#1c2f58")) : line(`M-44 ${o.sad ? 14 : -4}Q0 ${o.sad ? -20 : 32} 44 ${o.sad ? 14 : -4}`, 11, "#fff"))); };
+const shelf = (y, c = "#a9774a") => cut(box(-20, y, 1120, 26, c, 0));
+const office = () => box(-20, -20, 1120, 1960, "#e6d3ae", 0) + shelf(700) + shelf(1040) + shelf(1380) + layer("M-20 1640H1100V1960H-20Z", "#8f7a5c");
+const junk = () => [[80, 700], [250, 700], [430, 700], [650, 1040], [900, 1040], [760, 700], [960, 700]].map(([x, y], i) => i % 3 === 0 ? g(x, y, 1, 0, cut(box(-70, -120, 140, 120, CO[i % 6], 18), "big") + line("M-34 -120Q0 -180 34 -120", 11, INK)) : i % 3 === 1 ? g(x, y, 1, 0, cut(box(-60, -34, 120, 34, CO[(i + 2) % 6], 4)) + cut(box(-50, -64, 110, 30, CO[(i + 4) % 6], 4)) + cut(box(-56, -92, 104, 28, CO[(i + 1) % 6], 4))) : g(x, y, 1, 0, cut(p("M-60 0Q-66 -80 0 -84Q66 -80 60 0Z", CO[(i + 3) % 6]), "big") + box(-84, -14, 168, 14, INK, 6))).join("");
+const clerk = (o = {}) => person({ who: "P", skin: "#edc09a", shirt: "#2f5fa8", trousers: "#2a3040", hat: "short", hatColor: "#c98a3c", deco: cut(box(30, -330, 80, 50, "#fff", 4)), ...o });
+const M = (o = {}) => g(200, 1990, 1.14, sway(1.3), clerk({ look: .6, armL: 14, ...o }));
+const train = (q = 0) => box(-20, -20, 1120, 1960, "#d9dee2", 0) + [0, 1].map((i) => cut(box(90 + i * 480, 400, 420, 440, "#23293a", 40), "big") + lite(() => box(100 + i * 480 + ((q * 900 + i * 200) % 380), 440, 24, 360, "#f0c95a", 8))).join("") + box(-20, 340, 1120, 26, RED, 0) + cut(box(-20, 1010, 1120, 300, "#3b5fa0", 30), "big") + cut(box(-20, 1260, 1120, 130, "#2f4d86", 20), "big") + lite(() => Array.from({ length: 24 }, (_, i) => box(20 + (i % 12) * 90, 1050 + Math.floor(i / 12) * 110, 36, 36, i % 2 ? RED : MUST, 6)).join("")) + layer("M-20 1390H1100V1960H-20Z", "#8c929a");
+const rain = () => lite(() => Array.from({ length: 30 }, (_, i) => line(`M${(i * 137) % 1080} ${((i * 211 + T * 1500) % 1900) - 40}l-10 60`, 7, "#6f9fc0")).join(""));
+const B1 = () => plain("#8a5a7c", "#96668a");
+episode({ no: "132", scenes: [
+  [0, (t) => train(t) + g(740, 1200, go(t, 0, .01), 0, leg(0, 0, 1.25, 3 * Math.sin(t * 9))) + (t > .8 ? tag(740, 560, go(t, .8, .2, back), -4, 380, RED, "WHOSE?", 100) : "") + M({ mood: .4, armR: 112, blink: blinkAt(1.5) })],
+  ask("a1", { look: .2, lid: .2, brow: .9 }),
+  [at("p2", -.2), (t) => office() + junk() + g(560, 1330, 1, 0, leg(0, 0, .82)) + (t > E.wig ? wig(820, 1230, 1.5 * go(t, E.wig, .25, back), 4 * Math.sin(t * 6)) : "") + M({ mood: 1, armR: 112, blink: blinkAt(at("p2", 1.8)) })],
+  [at("c1", -.35), (t) => { const k = t > E.many; return B1() + (k ? Array.from({ length: 9 }, (_, i) => brolly(70 + i * 118, 1640, .95 * go(t, E.many + i * .05, .2, back) + .001, 6 * Math.sin(t * 4 + i), CO[i % 6])).join("") : "") + um(540, 890, 1.15, { who: "C", look: .1, blink: blinkAt(end("c1", .1)) }); }],
+  ask("a2", { look: -.3, lid: .4, brow: .5 }),
+  [at("p3", -.2), (t) => { const n = Math.floor(clamp((t - at("p3", -.1)) * 9, 0, 21)); return office() + junk() + Array.from({ length: n }, (_, i) => { const r = Math.floor(i / 6); return g(470 + (i % 6) * 112 + (r % 2) * 40, 1420 - r * 92, .8, ((i * 53) % 30) - 15, i % 3 ? cut(box(-70, -60, 140, 110, CO[i % 6], 16), "big") + line("M-34 -60Q0 -110 34 -60", 10, INK) : brolly(0, -20, .5, 60, CO[i % 6])); }).join("") + tag(720, 560, go(t, E.lots, .2, back), -4, 520, INK, "300,000", 124) + M({ mood: 1, armR: 118, blink: blinkAt(at("p3", 1.2)) }); }],
+  [at("c2", -.3), (t) => box(-20, -20, 1120, 1960, "#8fa9ba", 0) + cloud(300, 420, 1) + cloud(800, 470, .9) + rain() + um(540, 890, 1.15, { who: "C", sad: 1, look: -.4, blink: blinkAt(end("c2", .1)) })],
+  ask("a3", { look: 0, lid: .4, brow: .4 }),
+  [at("p4", -.2), (t) => office() + junk() + drums(740, 1210, 1.05, Math.sin(t * 24)) + M({ mood: .8, armR: 60 + 30 * Math.sin(t * 12), armL: 60 - 30 * Math.sin(t * 12), blink: blinkAt(at("p4", 1.7)) })],
+  [at("c3", -.3), (t) => box(-20, -20, 1120, 1960, "#26304a", 0) + el(860, 420, 70, 70, "#f3e6b8") + drums(560, 1650, .8, Math.sin(t * 24)) + um(540, 860, 1.05, { who: "C", lid: 1, sad: 1, look: 0, r: 3 * Math.sin(t * 24), blink: 0 })],
+  ask("a4", { look: .3, lid: .4, brow: .4 }),
+  [at("p5", -.2), (t) => { const k = t > E.keep; return office() + junk() + (k ? "" : [0, 1, 2, 3].map((i) => brolly(500 + i * 150, 1240 - (i === 0 ? 300 * go(t, E.four, .5) : 0), .95, 0, CO[i])).join("")) + (k ? tag(720, 1220, go(t, E.keep, .2, back), -4, 540, "#8a4a22", "3 MONTHS", 108) : tag(720, 560, go(t, E.four, .2, back), -4, 480, "#3f9a55", "1 IN 4", 124)) + M({ mood: .6, armR: 100, blink: blinkAt(at("p5", 1.6)) }); }],
+  [at("c4", -.35), (t) => office() + g(150, 700, 1, 0, cut(box(-70, -120, 140, 120, RED, 18), "big") + line("M-34 -120Q0 -180 34 -120", 11, INK)) + um(560, 930, 1.05, { who: "C", lid: 1, look: Math.sin(t * 1.4), blink: blinkAt(end("c4", .1)) })],
+  [at("a5", -.45), (t) => claimForm(t, { no: "132", rows: [["LOST", "A leg"], ["ALSO", "A wig"], ["RETURNED", "1 in 4"], ["OWNER", "Hopping"]], verdict: "NOT KEEPERS", ok: true, foot: ["True story.", "London, England."], bg: BG })],
+  [E.ring - .1, (t) => { const a = t - E.last, z = t > at("a6", -.1);
+    const room = box(-20, -20, 1120, 1960, "#dfe8d8", 0) + cloud(300 + 8 * t, 420, .8) + cloud(840, 560, .5) + layer("M-20 1360H1100V1960H-20Z", "#a9b98a");
+    if (a > .5) { const q = clamp((a - 1.4) / 2.6), h = Math.abs(Math.sin((t - E.last) * 9)); return room + g(mix(640, 1300, q), 1530 - 90 * h * (q > 0 && q < 1 ? 1 : 0), 1, 6 * Math.sin(t * 9), leg(0, 0, 1.0)) + g(280, 1700, 1.0, 0, adjuster({ look: .8, lid: .1, brow: .9, arm: q > 0 ? 110 + 14 * Math.sin(t * 10) : 40, blink: blinkAt(E.last + 3.6) })) + note(t, "Ten thousand umbrellas", "in just one year."); }
+    return room + um(330, 1010, .74, { who: "C", look: .8, blink: blinkAt(at("c5", 1)) }) + g(820, 1990, 1.14, sway(.7), adjuster({ look: -.7, lid: z ? .5 : .2, brow: z ? .3 : .6, blink: blinkAt(at("c5", .7)) })); }],
+] });
