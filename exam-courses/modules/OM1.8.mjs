@@ -4,7 +4,7 @@ om({
   about: "All the rules of indices, each one seen before it is used. Why anything to the power zero is one, why a negative power means one over, why a power of a half is a square root, and how to work out something like 27 to the power minus two thirds without a calculator.",
   learn: ["The three rules: multiply, divide, power of a power", "Why a⁰ = 1 and a⁻ⁿ = 1/aⁿ", "Why a power of 1/2 is a square root", "A safe order for powers such as 27^(−2/3)", "Indices of fractions"],
   tags: ["indices", "laws of indices", "negative powers", "fractional powers", "exponents"],
-  thumb: { scene: 4, at: "c+1", words: ["Power ½ ?", "INDICES"], view: [100, 100, 1500] },
+  thumb: { words: ["Power ½ ?", "Indices"], draw: (s) => { s.f(620, 300, "9^{\\frac12} = \\;?", 260).in(0.1); s.f(620, 700, "\\sqrt9 = 3", 220, { c: "r" }).in(0.1); } },
   scenes: [
     { k: "hook", chapter: "What could a power of zero mean?",
       say: ["Two to the power three means two times two times two. That is [z]eight. Easy.", "But what is two to the power zero? Two, multiplied by itself no times at all? Many say [a!oops*0.4]zero. And what about two to the power minus one, or two to the power a [b]half?", "Nobody made these up to annoy you. If you want the simple pattern to go on, there is only one possible [c]answer for each of them.", "Let us find these answers together, so that you never have to learn them by [d]heart."],

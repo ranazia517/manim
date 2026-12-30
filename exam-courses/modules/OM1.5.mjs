@@ -4,7 +4,7 @@ om({
   about: "Why do we multiply before we add, and why does minus times minus make plus? This lesson gives you the reasons, not just the rules, and then the exam questions: long calculations, brackets, powers of negative numbers, and temperatures.",
   learn: ["The order: brackets, powers and roots, times and divide, plus and minus", "How to add and subtract negative numbers on a number line", "Why minus times minus is plus", "The difference between −4² and (−4)²"],
   tags: ["order of operations", "bodmas", "negative numbers", "directed numbers", "minus times minus"],
-  thumb: { scene: 0, at: "a+1", words: ["Which one", "IS RIGHT?"], view: [100, 60, 1700] },
+  thumb: { words: ["Which one", "is right?"], draw: (s) => { s.f(620, 220, "2 + 3 \\times 4", 170).in(0.1); s.box(360, 460, 440, 160, "#fdeae6", { st: "red", sw: 8, r: 24, t: "20", size: 120, tc: "r" }).in(0.1); s.box(880, 460, 440, 160, "#eaf5ea", { st: "green", sw: 8, r: 24, t: "14", size: 120, tc: "e" }).in(0.1); s.kid(360, 900, 0.95, "sami").in(0.1); s.kid(880, 900, 0.95, "noor").in(0.1); } },
   scenes: [
     { k: "hook", chapter: "Two answers to one question",
       say: ["What is two plus three times four? Sami goes from left to right. Two plus three is five, times four is twenty. Noor says [z]fourteen.", "They can not both be right. The question has only one correct [a!pop]answer, and it is fourteen.", "If everybody could choose their own order, no bill, no bridge and no computer program would be safe. So the whole world agreed on one [b]order.", "Today you learn this order, and also why it makes sense. Then we add the second thing that costs so many marks: negative [c]numbers."],
