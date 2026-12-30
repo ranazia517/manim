@@ -4,7 +4,7 @@ om({
   about: "The laws of indices with letters: multiplying, dividing, powers of powers, negative and fractional indices with coefficients. And then equations where the unknown sits up in the power.",
   learn: ["Coefficients and powers: two separate jobs", "Powers of whole brackets", "Negative and fractional indices with letters", "Equations with the unknown in the power", "Making the bases equal"],
   tags: ["indices algebra", "laws of indices", "exponential equations", "fractional indices"],
-  thumb: { scene: 3, at: "c", words: ["2ˣ&nbsp;=&nbsp;32", "x = ?"], focus: [130, 180, 860, 730] },
+  thumb: { words: ["2ˣ&nbsp;=&nbsp;32", "x = ?"], draw: (s) => { const A = s.ax({ x: [0, 6, 1], y: [0, 40, 8], box: [230, 130, 800, 760], size: 60, names: ["x", ""], in: 0.1 }); A.curve((x) => 2 ** x, "blue", 16, { a: 0, b: 5.3 }).in(0.1); A.seg([[0, 32], [5, 32]], "red", 10, { dash: "26 18" }).in(0.1); A.seg([[5, 0], [5, 32]], "red", 10, { dash: "26 18" }).in(0.1); A.pt(5, 32, "r", 30).in(0.1); } },
   scenes: [
     { k: "hook", chapter: "The unknown goes up",
       say: ["A video gets one share. Every hour the number of shares doubles. After how many hours are there one thousand and twenty-[z]four?".replace("twenty-[z]four", "[z]twenty-four"), "The equation is two to the x equals one thousand and twenty-four. The unknown is up in the [a!pop]power. You cannot divide by two and be finished.", "But if you know your powers of two, you see it at once. Two to the ten. x is [b!ding*0.4]ten.", "In this lesson you learn to calculate with powers of letters, and to solve equations like this [c]one."],
