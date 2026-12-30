@@ -12,7 +12,9 @@ AM (A Level Mathematics 9709), AP (A Level Physics 9702). `plan.txt` is the sour
     ./t shots AM1.2 /tmp/x.jpg s3l2.end s0l1+4    # single moments
     ./t make AM1.2 AM1.3 ...       # voice, build, check, thumbnail, video, copy to $OUT; about 4 minutes each. Run in the background.
 
-Voices and videos each take a lock, so only one of each runs at a time. Then look at frames of the finished video.
+Google Drive: `python3 drive.py list AM1.2 ...`, the batch action of the Drive connector, `python3 drive.py put answer.txt AM` (see drive.py).
+
+Voices and videos each take a lock, so only one of each runs at a time. Then look at frames of the finished video: `./frames.sh AM1.2`.
 
 ## A module
 
