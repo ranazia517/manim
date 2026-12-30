@@ -139,6 +139,8 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 130 The village painted blue, Juzcar, Spain, 2011. Verdict "True blue". For 1 Jan 20:00 UTC.
 - 131 The town that changed its name for free TV, Texas, 2005. Verdict "What a dish". For 1 Jan 22:00 UTC.
 - 132 The lost property office, London, 2015. Verdict "Not keepers". For 2 Jan 00:00 UTC.
+- 133 The 639-year concert, Halberstadt, since 2001. Verdict "No rush". For 2 Jan 02:00 UTC.
+- 134 The pitch drop nobody saw fall, Brisbane, since 1927. Verdict "Perfect pitch". For 2 Jan 04:00 UTC.
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
