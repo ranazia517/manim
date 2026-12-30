@@ -126,6 +126,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 119 The phone throwing championship, Finland, since 2000. Verdict "Hung up". `Yi7a0gBKbak`, 31 Dec 22:00
 - 120 The elf rock that road workers buried, Iceland, 2015. Verdict "Elf & safety". `3LW-rR4EGv4`, 1 Jan 00:00
 - 121 The library book 288 years late, Cambridge, 1956. Verdict "Booked in". `d7WSw0pAl-g`, 1 Jan 02:00
+- 122 Seven hours of a train on TV, Norway, 2009. Verdict "On track". `iilbBolF_uM`, 1 Jan 04:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 - 115 The ball of twine that keeps growing, since 1953. Verdict "No strings". For 31 Dec 14:00 UTC.
