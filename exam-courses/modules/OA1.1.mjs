@@ -3,7 +3,7 @@ lesson({
   about: "A function is a rule that gives exactly one answer for every number you put in. You will see it as a machine, as arrows and as a graph, test it with a moving line, and learn to find a range without the most common mistake.",
   learn: ["What makes a rule a function, and how to say it in words", "The notation f(x) and f : x ↦", "How to find the domain and the range from a graph", "The difference between one-one and many-one functions"],
   tags: ["what is a function", "domain and range", "one-one function", "many-one function", "additional maths functions"],
-  thumb: { scene: 5, at: "e+3", words: ["Domain &", "RANGE"], view: [60, 110, 1500] },
+  thumb: { scene: 5, at: "e+3", words: ["Domain &", "RANGE"], focus: [1180, 330, 740, 640] },
   scenes: [
     { k: "hook", chapter: "A machine you can trust",
       say: ["Think of a machine that sells drinks. You press button one, and you get water. You press button two, and you get juice.", "Now imagine that you press button one again, and this time you get [a!oops*0.5]tea. You would say that the machine is broken.", "Mathematics needs machines that you can trust. The same number in, the same number out, every single [b]time. A rule like that is called a function.", "Functions are the first topic of Additional Mathematics, and everything after it uses them: logarithms, trigonometry, calculus. So let us get the words exactly right."],
