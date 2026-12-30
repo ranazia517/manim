@@ -1,6 +1,6 @@
 // Thumbnails, 1280 x 720: on the left a drawing of the lesson, whole and as large as it fits; on the right the words, on their own panel, so that
 // nothing covers anything. Usage: node thumbs.mjs AM1.1 ...   then LOOK at each picture (./t thumbs makes a sheet of them).
-// thumb in a module: { scene, at, view: [x, y, width], words: ["", ""], focus: [x, y, width, height] }
+// thumb in a module: { scene, at, view: [x, y, width], words: ["", ""], focus: [x, y, width, height] }   (from is the same as focus)
 // or, with a small drawing of its own: { draw: (s) => { ... }, words } (every .in() as a small number like 0.1; the page is the first scene without its words).
 // The drawing is made of the things whose middle is inside "focus" (page units, 1920 x 1080); without it, the left two thirds of "view"
 // and everything that lies on what was found there. The picture is also copied to the project folder ($OUT) when the lesson is already there.
@@ -13,7 +13,7 @@ for (const l of slugs(process.argv.slice(2))) {
   const o = JSON.parse(readFileSync(join(HOME, "lessons", l, "thumb.json"))), own = o.draw && `(() => { let f; Object.defineProperty(window, "SCENES", { get: () => () => f().map((z, i) => (i ? z : { k: "hook", name: " ", n: z.n, draw: ${o.draw} })), set: (g) => { f = g; } }); })()`;
   if (o.draw) Object.assign(o, { scene: 0, at: "1.end", focus: o.focus || [0, 0, 1920, 1080] });
   const [page, bad] = await open(browser, l, 1, { width: 1280, height: 720 }, own); if (bad.length) throw new Error(bad.join("; "));
-  const k = await page.evaluate(async ({ scene = 0, at, view = [0, 0, 1920], words, course, name, focus, c }) => {
+  const k = await page.evaluate(async ({ scene = 0, at, view = [0, 0, 1920], words, course, name, from, focus = from, c }) => {
     const [, m, end = "", d = ""] = /^(\w+?)(\.end)?([+-][\d.]+)?$/.exec(at), base = /^\d+$/.test(m) ? `s${scene}l${m}` : (end ? MARKS[scene][m].split(":")[0] : MARKS[scene][m]); seek(L.at(base + end) + Number(d || 0));
     const art = document.getElementById("art"); art.setAttribute("viewBox", "0 0 1920 1080"); art.style.cssText = "position:fixed;left:0;top:0;width:1280px;height:720px";
     const PX = 1.5, W = 740, H = 646, F = focus || [view[0], view[1], view[2] * 0.66, 860];

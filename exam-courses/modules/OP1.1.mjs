@@ -3,7 +3,7 @@ lesson({
   about: "Physics begins with good measurements. You will read a ruler, a micrometer and a measuring cylinder without mistakes, find the volume of a stone with water, and use the trick of measuring many to find one, from a sheet of paper to a swing of a pendulum.",
   learn: ["Which instrument to choose, and how precisely it reads", "How to read a micrometer screw gauge step by step", "How to find a volume with a measuring cylinder and by displacement", "How to find a very small length or a short time by measuring many"],
   tags: ["micrometer reading", "measuring cylinder", "period of a pendulum", "o level physics measurement", "volume by displacement"],
-  thumb: { scene: 3, at: "d+0.5", words: ["Read a", "MICROMETER"], view: [100, 120, 1500], size: 104 },
+  thumb: { words: ["Read a", "Micrometer"], draw: (s) => { window.MIC(s, 150, 470, 75, () => 4.28, 0.1); } },
   js: r`
   // The scale of a micrometer, close up: d() is the opening in millimetres. Sleeve on the left, turning drum on the right.
   window.MIC = (s, x0, y0, u, d, when, out) => {

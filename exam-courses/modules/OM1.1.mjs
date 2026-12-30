@@ -3,7 +3,7 @@ lesson({
   about: "Every number belongs to a family. You will sort natural numbers, integers, rational and irrational numbers, build squares and cubes from blocks, watch the prime numbers appear, and learn a quick and complete test for a prime.",
   learn: ["The difference between natural numbers, integers, rational and irrational numbers", "What square and cube numbers look like", "How to test whether a number is prime, and when you may stop", "What a reciprocal is and how to find it"],
   tags: ["types of numbers", "rational and irrational numbers", "prime numbers", "o level maths number"],
-  thumb: { scene: 4, at: "e+1", words: ["Is it", "PRIME?"], view: [60, 130, 1500] },
+  thumb: { scene: 4, at: "e+1", words: ["Is it", "PRIME?"], focus: [60, 100, 1340, 900] },
   scenes: [
     { k: "hook", chapter: "Six numbers, one question",
       say: ["Look at these six numbers. They are all on the same number line, but they are not the same kind of number.", "In the exam you may see a list like this, and a question such as: which one is [a!pop]prime? Which one is [b!pop]irrational?", "These are quick marks, if you know the words. And they are easy marks to lose, if one word is not clear.", "So in this lesson we meet the whole family of numbers. We start with the simplest numbers of all, and add a new kind [c]each time the old ones are not enough."],

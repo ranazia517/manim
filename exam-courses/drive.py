@@ -13,7 +13,11 @@ def files(n):
     course, unit, title = L[n]; d = next((HERE / "lessons").glob(n + "-*")); num = n[2:]; name = re.sub(r'[\\/|:*?"<>]', "", f"{num} {title}")
     y = json.loads((d / "youtube.json").read_text()); (d / "text.txt").write_text(f"TITLE\n{y['title']}\n\nDESCRIPTION\n{y['description']}\n\nTAGS\n{', '.join(y['tags'])}\n")
     return course, unit, d, [(name + ".mp4", d / f"{d.name}.mp4", "video/mp4", unit), (name + " - thumbnail.png", d / "thumbnail.png", "image/png", "extras"), (name + " - captions.srt", d / "captions.srt", "application/x-subrip", "extras"), (name + " - title, description, tags.txt", d / "text.txt", "text/plain", "extras")]
-if sys.argv[1] == "list":
+if sys.argv[1] == "thumbs":  # python3 drive.py thumbs ids.txt AM1.1 ...: new thumbnails over the old ones (same link); ids.txt as below, from the action that starts private Drive replacements
+    for n, i in zip(sys.argv[3:], [re.sub(r"^.*upload_id=|&.*$", "", x.strip()) for x in Path(sys.argv[2]).read_text().split("\n") if x.strip()], strict=True):
+        p = files(n)[2] / "thumbnail.png"; r = subprocess.run(["curl", "-sS", "--retry", "3", "-X", "PUT", "--data-binary", f"@{p}", "https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,name,size&upload_id=" + i], capture_output=True, text=True); a = json.loads(r.stdout or "{}")
+        print(n, a.get("name"), "ok" if int(a.get("size", 0)) == p.stat().st_size else "FAILED " + r.stdout[:200])
+elif sys.argv[1] == "list":
     for n in sys.argv[2:]:
         course, _, _, fs = files(n); F = json.loads((OUT / "drive" / f"{course}.json").read_text())
         for name, p, kind, where in fs: print(f"{name}|{p.stat().st_size}|{kind}|{F[where]}")

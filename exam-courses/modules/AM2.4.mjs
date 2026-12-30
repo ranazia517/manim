@@ -3,7 +3,7 @@ lesson({
   about: "Adding fractions is easy. Here you learn to go backwards: take one hard fraction and split it into simple pieces. Three shapes cover every exam question.",
   learn: ["Why we split fractions", "Different linear factors", "A repeated factor", "A quadratic factor, and top-heavy fractions"],
   tags: ["partial fractions", "algebraic fractions", "cover up method", "repeated factor", "a level maths pure 3"],
-  thumb: { words: ["SPLIT the", "fraction"], draw: (s) => { s.f(960, 300, r`\frac{5x+4}{(x-1)(x+2)}`, 150, { w: 800, c: "r" }).in(0.1); s.f(960, 520, "=", 150, { w: 200 }).in(0.1); s.f(960, 740, r`\frac{3}{x-1} + \frac{2}{x+2}`, 150, { w: 800, c: "b" }).in(0.1); } },
+  thumb: { words: ["SPLIT the", "fraction"], draw: (s) => { s.f(960, 260, r`\frac{5x+4}{(x-1)(x+2)}`, 150, { w: 800, c: "r" }).in(0.1); s.f(960, 520, "=", 150, { w: 200 }).in(0.1); s.f(960, 780, r`\frac{3}{x-1} + \frac{2}{x+2}`, 150, { w: 800, c: "b" }).in(0.1); } },
   scenes: [
     { k: "hook", chapter: "Adding fractions, backwards",
       say: ["Add these two fractions. Three over x minus one, plus two over x plus [a]two.", "You know how. A common denominator, and the top becomes five x plus [b]four.", "Now the other way round. Someone gives you only the last fraction, and asks: which simple pieces is it made [c]of?", "That is called partial fractions. And it is worth the work: in a later lesson you will integrate the small pieces in one line. The big one, you can not integrate at [d!ding*0.4]all."],
