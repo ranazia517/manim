@@ -30,8 +30,9 @@
       return n;
     };
     // Axes: s.ax({ x: [from, to, step], y: [...], box: [left, top, width, height], names: ["x", "y"], ticks: false })
-    s.ax = ({ x: [x0, x1, xs], y: [y0, y1, ys], box: [l, t, w, h], names = ["x", "y"], ticks = true, grid = true, size = 38, in: when = 0.2, out, every = 1 }) => {
+    s.ax = ({ x: [x0, x1, xs], y: [y0, y1, ys], box: [l, t, w, h], names = ["x", "y"], ticks = true, grid = true, size = 38, in: when = 0.2, out, every = 1, eq = false }) => {
       if (window.META.z.q && t < s.top + 64) { h -= s.top + 64 - t; t = s.top + 64; } // stay clear of the question
+      if (eq) { const u = Math.min(w / (x1 - x0), h / (y1 - y0)); l += (w - u * (x1 - x0)) / 2; w = u * (x1 - x0); t += (h - u * (y1 - y0)) / 2; h = u * (y1 - y0); } // the same scale on both axes
       const X = (v) => l + ((v - x0) / (x1 - x0)) * w, Y = (v) => t + h - ((v - y0) / (y1 - y0)) * h, ax = Math.min(x1, Math.max(0, x0)), ay = Math.min(y1, Math.max(0, y0)), f = (v) => String(+v.toFixed(4)).replace("-", "−");
       const P = s.g(0, 0, (g) => {
         const C = "#d9d1c0"; if (xs && grid) for (let i = Math.ceil(x0 / xs - 1e-9); i * xs <= x1 + 1e-9; i++) g.ln([[X(i * xs), t], [X(i * xs), t + h]], C, 3); if (ys && grid) for (let i = Math.ceil(y0 / ys - 1e-9); i * ys <= y1 + 1e-9; i++) g.ln([[l, Y(i * ys)], [l + w, Y(i * ys)]], C, 3);
@@ -42,6 +43,10 @@
       const path = (u, a = x0, b = x1, N = 180) => { let d = "", pen = false; if (b - a < 1e-6) return ""; const e = 1e-6 * (y1 - y0); for (let i = 0; i <= N; i++) { const v = a + ((b - a) * i) / N, q = u(v); if (!isFinite(q) || q < y0 - e || q > y1 + e) { pen = false; continue; } d += `${pen ? "L" : "M"}${X(v).toFixed(1)} ${Y(q).toFixed(1)}`; pen = true; } return d || "M-9 -9"; };
       const many = (n) => { if (out) n.out(out); return n; };
       return Object.assign(P, { X, Y, path,
+        // a circle with centre (a, b) and radius r
+        circ: (a, b, r, c = "b", q = 9) => many(s.ring(X(a), Y(b), X(r) - X(0), Y(0) - Y(r), c, q)),
+        // the square corner at point p between the directions to a and b
+        corner: (p, a, b, k = 26, c = "ink") => { const u = [a, b].map((z) => { const d = [X(z[0]) - X(p[0]), Y(z[1]) - Y(p[1])], L = Math.hypot(...d); return [(d[0] * k) / L, (d[1] * k) / L]; }), O = [X(p[0]), Y(p[1])]; return many(s.ln([[O[0] + u[0][0], O[1] + u[0][1]], [O[0] + u[0][0] + u[1][0], O[1] + u[0][1] + u[1][1]], [O[0] + u[1][0], O[1] + u[1][1]]], c, 5)); },
         curve: (u, c = "r", { a, b, w: q = 9, dash } = {}) => many(s.ln(path(u, a, b), c, q, { dash })),
         // a curve that changes: u(x) may read s.val values; a and b may be functions
         live: (u, c = "r", { a, b, w: q = 9 } = {}) => { const n = many(s.ln("M0 0", c, q)); n.pen = 0; set(n.l, { "stroke-dasharray": "none" }); n.draws.push(() => n.d(path(u, typeof a === "function" ? a() : a, typeof b === "function" ? b() : b))); n.in0 = n.in; n.in = (r) => n.in0(r, "fade"); return n; },
@@ -52,6 +57,10 @@
     };
     // A line that moves: f() gives [x1, y1, x2, y2].
     s.seg = (f, c = "k", w = 8, o = {}) => { const n = s.ln([[0, 0], [1, 1]], c, w, { dash: o.dash || "none" }); n.draws.push(() => { const [a, b, p, q] = f(); n.d(`M${a.toFixed(1)} ${b.toFixed(1)}L${p.toFixed(1)} ${q.toFixed(1)}`); }); return n; };
+    // A path that changes: f(t) gives the SVG path.
+    s.path = (f, c = "k", w = 8, o = {}) => { const n = s.ln("M0 0", c, w, { ...o, dash: "none" }); n.draws.push((t) => n.d(f(t))); n.pen = null; n.in0 = n.in; n.in = (r) => n.in0(r, "fade"); return n; };
+    // The path of an arc about C with radius r from angle a to b (degrees); far = true gives the whole sector.
+    s.arcd = (C, r, a, b, far) => { const p = s.on(C, r, a), q = s.on(C, r, b), z = (v) => v.map((k) => k.toFixed(1)).join(" "); return `${far ? `M${z(C)}L` : "M"}${z(p)}A${r} ${r} 0 ${Math.abs(b - a) > 180 ? 1 : 0} ${b > a ? 0 : 1} ${z(q)}${far ? "Z" : ""}`; };
     // An arrow that moves: f() gives [x1, y1, x2, y2].
     s.vec = (f, c = "r", w = 13) => { const n = s.arr(0, 0, 1, 1, c, w); n.draws.push(() => { n.to = f(); }); const pen = n.pen; n.pen = (q) => { n.to = f(); pen(q); }; n.in0 = n.in; n.in = (r) => n.in0(r, "fade"); return n; };
     // A white card with words or a table in it; h is how high it came out.
@@ -64,7 +73,7 @@
   window.AUTO = (s, z) => {
     s.top = 150; s.left = 110;
     if (z.q) {
-      const w = 1800, y0 = 124, c = s.g(960, 0, (g, n) => { const t = g.t(-w / 2 + 50, 0, z.q, z.qsize || 50, { a: "left", w: w - Math.max(250, 110 + 21 * String(z.marks || "").length), lh: 1.26 }), h = Math.max(104, t.d.firstChild.getBoundingClientRect().height + 44); g.box(0, 0, w, h, "#fffdf7", { st: "rule", r: 18, sw: 4 }); g.box(-w / 2 + 7, 0, 14, h, z.k === "exam" ? "#e2a413" : "e", { r: 7 }); if (z.marks) g.t(w / 2 - 30, h / 2 - 44, `[${z.marks}]`, 52, { w: 400, a: "right" }); t.e.parentNode.appendChild(t.e); n.y = y0 + h / 2; n.h = h; });
+      const w = 1800, y0 = 124, c = s.g(960, 0, (g, n) => { let tw = w - 100; const mk = 60 + 21 * String(z.marks || "").length, put = () => g.t(-w / 2 + 50, 0, z.q, z.qsize || 50, { a: "left", w: tw, lh: 1.26 }); let t = put(); if (z.marks) { const R = document.createRange(); R.selectNodeContents(t.d.firstChild); const q = [...R.getClientRects()], k = t.d.getBoundingClientRect().width / tw, bot = Math.max(...q.map((b) => b.bottom)), left = t.d.getBoundingClientRect().left; if (Math.max(...q.filter((b) => b.bottom > bot - 34 * k).map((b) => b.right)) > left + (w - 90 - mk) * k) { t.e.remove(); tw = w - Math.max(250, 70 + mk); t = put(); } } /* the marks stand beside the last line: narrower only if that line is long */ const h = Math.max(104, t.d.firstChild.getBoundingClientRect().height + 44); g.box(0, 0, w, h, "#fffdf7", { st: "rule", r: 18, sw: 4 }); g.box(-w / 2 + 7, 0, 14, h, z.k === "exam" ? "#e2a413" : "e", { r: 7 }); if (z.marks) g.t(w / 2 - 30, h / 2 - 44, `[${z.marks}]`, 52, { w: 400, a: "right" }); t.e.parentNode.appendChild(t.e); n.y = y0 + h / 2; n.h = h; });
       c.in(z.qin ?? 0.2, "up"); s.top = y0 + c.h + 40;
     }
     if (z.work) {
@@ -84,6 +93,8 @@
     }
     if (z.points) { const o = { x: 230, size: 70, w: 1560, y: 0, ...z.lay }; const N = z.points.map(([ref, str, c]) => { const n = s.t(o.x, 0, str, o.size, { a: "left", w: o.w, lh: 1.25 }); return [n, Math.max(100, n.d.firstChild.getBoundingClientRect().height), ref, c]; }), H = N.reduce((q, n) => q + n[1], 0), gap = Math.min(70, (820 - H) / Math.max(1, N.length)); let y = o.y || 150 + Math.max(20, (860 - H - gap * (N.length - 1)) / 2); N.forEach(([n, h, ref, c], i) => { n.y = y + h / 2; n.in(ref); s.dot(o.x - 90, y + h / 2, 38, c || THEME[window.META.meta.course], { t: String(i + 1), size: 46 }).in(ref); y += h + gap; }); }
     if (z.wrong) [[z.wrong, 510, "r", "Wrong"], [z.right, 1410, "e", "Right"]].forEach(([[ref, ...l], x, c, name], j) => { const N = l.map((q) => s.t(x, 0, q[0] === "#" ? q.slice(1).trim() : `$\\displaystyle ${q}$`, z.size || 60, { w: 800 })), hs = N.map((n) => n.d.firstChild.getBoundingClientRect().height + 22), H = Math.max(z.panel || 340, hs.reduce((a, b) => a + b, 150)), y0 = z.panelY || 170; const b = s.box(x, y0 + H / 2, 860, H, j ? "#eef5ea" : "#fbeae5", { st: c, r: 24, sw: 6 }).in(ref, "fade"); N[0].e.parentNode.insertBefore(b.e, N[0].e); s.t(x, y0 + 50, name, 52, { c }).in(ref); (j ? s.yes : s.no)(x + 370, y0 + 56, 0.8).in(`${ref}+0.4`); let y = y0 + 105 + (H - 150 - hs.reduce((a, q) => a + q, 0)) / 2; N.forEach((n, i) => { n.y = y + hs[i] / 2; n.in(`${ref}+${i * 0.5}`); y += hs[i]; }); s.top = Math.max(s.top, y0 + H + 40); });
+    // traps: [[moment, wrong, moment, right], ...] as rows of a red and a green box
+    if (z.traps) z.traps.forEach(([m, a, k, b], i, l) => { const d = l.length > 3 ? 200 : 250, h = l.length > 3 ? 160 : 180, y = (l.length > 3 ? 250 : 290) + i * d, fit = (x, str, w, ref) => { const n = s.t(x, y, str[0] === "#" ? str.slice(1).trim() : `$\\displaystyle ${str}$`, z.size || 62, { w }), e = n.d.firstChild; if (str[0] !== "#") { e.style.whiteSpace = "nowrap"; const q = e.getBoundingClientRect().width; if (q > w) n.d.style.fontSize = `${((z.size || 62) * w) / q}px`; } n.in(ref); }; s.box(500, y, 800, h, "#fdeae6", { st: "r", r: 26 }).in(m, "fade"); fit(545, a, 670, m); s.no(160, y, 0.7).in(m); s.box(1420, y, 840, h, "#edf6ea", { st: "e", r: 26 }).in(k, "fade"); fit(1465, b, 710, k); s.yes(1060, y, 0.7).in(k); });
     z.draw?.(s);
     // The chapters at the foot of the page.
     const { i, list } = window.META, g = window.K.G(s.now && list[i].g), n = list.length, W = 1920 / n; g.dataset.fix = 1; for (let j = 0; j < n; j++) window.K.box(j * W + 3, 1070, W - 6, 6, j < i ? THEME[window.META.meta.course] : "#ddd4c1", g, 3); const me = window.K.box(i * W + 3, 1070, 0, 6, THEME[window.META.meta.course], g, 3), lines = z.n; list[i].update.push((t) => { let q = 0; for (let j = 1; j <= lines; j++) if (t >= s.at(`${j}`)) q = j; const wd = ((W - 6) * q) / lines; if (me.__w !== wd) { me.__w = wd; me.setAttribute("width", wd); } });

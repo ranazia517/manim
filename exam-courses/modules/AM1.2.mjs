@@ -49,7 +49,7 @@ lesson({
       work: [["a-1.5", r`(-2k)^2 - 4(3)(12) = 0`, "M1"], ["b", r`!k = 6`, "A1", "(a)"], ["5+3", r`3(x^2 - 4x + 4) = 3(x-2)^2 = 0`, "M1"], ["c", r`!x = 2`, "A1", "(b)"], ["6+3.4", r`4k^2 - 144 < 0`, "M1"], ["d-0.6", r`!-6 < k < 6`, "A1", "(c)"]], lay: { size: 60, gap: 14 },
       draw: (s) => { const P = s.ax({ x: [-1, 5, 1], y: [0, 14, 2], box: [1310, 480, 470, 440], size: 32, every: 2, in: "5" }); P.curve((x) => 3 * (x - 2) ** 2, "r").in("5+0.6"); P.pt(2, 0, "b").in("c"); } },
     { k: "recap", chapter: "Summary",
-      say: ["So, one number tells the story. D is b squared minus [a]four a c.", "Positive: two distinct roots. Zero: equal roots. Negative: no [b]real roots.", "When there is a k, translate the words into D, and then solve for [c]k.", "And check that the number in front of x squared is not [d]zero. In the next lesson, we look closely at quadratic inequalities, because we have just seen how often you need them. See you there."],
+      say: ["So, one number tells the story. D is b squared minus [a]four a c.", "Positive: two distinct roots. Zero: equal roots. Negative: no [b]real roots.", "When there is a letter k, translate the words into D, and then solve for [c]k.", "And check that the number in front of x squared is not [d]zero. In the next lesson, we look closely at quadratic inequalities, because we have just seen how often you need them. See you there."],
       points: [["a-1", r`$D = b^2 - 4ac$`], ["2+0.4", "D > 0: two.  D = 0: equal.  D < 0: none"], ["c-1.5", "Words, then D, then solve for ~k"], ["d-1.5", r`In $kx^2 + \ldots$ remember {r:$k \ne 0$}`]] },
   ],
 });
