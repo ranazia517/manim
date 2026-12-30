@@ -12,7 +12,7 @@ lesson({
         s.f(960, 660, r`(x^3 - 4x^2 + 2x + 7) \div (x - 3)`, 92).in("2+0.8"); s.f(960, 850, r`f(3) = 27 - 36 + 6 + 7 = \p{r}{4}`, 92, { c: "e" }).in("c").hl("r", "c+1", "r");
       } },
     { k: "show", tag: "Why it works", chapter: "Why the remainder is f(a)",
-      say: ["When we divide a polynomial f of x by x minus a, we get a quotient, and a [a]remainder. So f of x equals, x minus a, times the quotient, plus R.", "R is just a number. It has no x in it, because it must be simpler than the [b]divisor.", "This line is true for every value of x. So we may choose the x that we like best. What happens if x is [c]a?", "The bracket becomes a minus a, which is zero. Zero times the quotient is zero. The whole first part [d!whoosh*0.4]disappears. Only R is left.", "So f of a equals [e!ding*0.4]R. That is the whole theorem. The remainder, when f of x is divided by x minus a, is f of a."],
+      say: ["When we divide a polynomial f of x by x minus a, we get a quotient, and a [a]remainder. So f of x equals, x minus a, times the quotient, plus R.", "R is just a number. It has no x in it, because it must be simpler than the [b]divisor.", "This line is true for every value of x. So we may choose the x that we like best. What happens if x [c]is a?", "The bracket becomes a minus a, which is zero. Zero times the quotient is zero. The whole first part [d!whoosh*0.4]disappears. Only R is left.", "So f of a equals [e!ding*0.4]R. That is the whole theorem. The remainder, when f of x is divided by x minus a, is f of a."],
       draw: (s) => {
         s.f(960, 260, r`f(x) = \p{d}{(x - a)} \, \p{q}{Q(x)} + \p{r}{R}`, 120).in("a").hl("d", "a+1", "b").hl("q", "a+2", "o").hl("r", "2", "r");
         s.t(760, 380, "divisor", 48, { c: "b" }).in("a+1").out("3"); s.t(1080, 380, "quotient", 48, { c: "o" }).in("a+2").out("3"); s.t(1400, 380, "remainder", 48, { c: "r" }).in("2").out("3");
@@ -43,7 +43,7 @@ lesson({
       work: [["3+0.6", r`f(1):\; 6 + a + b + 2 = 10`, "M1"], ["a-0.8", r`a + b = 2`, "A1"], ["4+1", r`f\!\left(-\tfrac12\right):\; -\tfrac34 + \tfrac a4 - \tfrac b2 + 2 = -2`, "M1"], ["c-1.6", r`a - 2b = -13`, "A1"], ["6+1", r`3b = 15`], ["d-1", r`!a = -3,\quad b = 5`, "A1", "(a)"], ["e-1", r`!f(0) = 2`, "B1", "(b)"]], lay: { size: 60, gap: 14 },
       draw: (s) => { const y = s.top + 90; s.f(1560, y, r`x - 1 = 0`, 60, { w: 480, c: "b" }).in("3"); s.f(1560, y + 80, r`x = 1`, 66, { w: 480, c: "b" }).in("3+0.5"); s.f(1560, y + 200, r`2x + 1 = 0`, 60, { w: 480, c: "o" }).in("4"); s.f(1560, y + 280, r`x = -\tfrac12`, 66, { w: 480, c: "o" }).in("4+0.5"); } },
     { k: "recap", chapter: "Summary",
-      say: ["To finish. The remainder on dividing f of x by x minus a is f of [a]a.", "Put in the number that makes the divisor [b]zero.", "One condition gives one equation. Two unknowns need [c]two.", "And if the remainder is zero, something special happens: the divisor is a [d]factor. That is the next lesson. See you there."],
+      say: ["To finish. The remainder on dividing f of x by x minus a is f [a]of a.", "Put in the number that makes the divisor [b]zero.", "One condition gives one equation. Two unknowns need [c]two.", "And if the remainder is zero, something special happens: the divisor is a [d]factor. That is the next lesson. See you there."],
       points: [["a-3", r`$f(x) \div (x - a)$ has remainder $f(a)$`], ["b-2", r`$f(x) \div (ax - b)$ has remainder $f\!\left(\tfrac ba\right)$`], ["c-2", "Two unknown constants: two equations"], ["d-1.6", "Remainder 0: the divisor is a {r:factor}"]] },
   ],
 });

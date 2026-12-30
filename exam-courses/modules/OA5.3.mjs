@@ -12,7 +12,7 @@ lesson({
         s.f(960, 700, r`\log_{\p{a}{2}} x + \log_{\p{b}{4}} x = 6`, 118).in("2+0.8").hl("a", "b-0.6", "r").hl("b", "b", "r"); s.f(960, 900, r`\log_4 x = \frac{\log_2 x}{\log_2 4}`, 84, { c: "e" }).in("c-0.3");
       } },
     { k: "show", tag: "The formula", chapter: "Where the formula comes from",
-      say: ["We want the log, base a, of b. Call it x. Then a to the x equals [a]b.", "Now take logs of both sides, in any base you like. Call it base c. The power x comes [b!whoosh*0.3]down. x times log a equals log b.", "Divide. x is log b over log [c]a. That is the formula. The old base goes to the [d]bottom.", "A special case. If the new base is b itself, the top is one. So the log, base a, of b, is one over the log, base b, of [e!ding*0.4]a. Swap the two numbers, and you get the reciprocal."],
+      say: ["We want the log, base a, of b. Call it x. Then a to the x equals [a]b.", "Now take logs of both sides, in any base you like. Call it base c. The power x comes [b!whoosh*0.3]down. x times log a equals log b.", "Divide. x is log b over [c]log a. That is the formula. The old base goes to the [d]bottom.", "A special case. If the new base is b itself, the top is one. So the log, base a, of b, is one over the log, base b, [e!ding*0.4]of a. Swap the two numbers, and you get the reciprocal."],
       draw: (s) => {
         s.f(500, 220, r`x = \log_a b`, 88, { w: 760 }).in("1+0.6"); s.arr(840, 220, 960, 220, "q", 11).in("a-1.4"); s.f(1380, 220, r`a^x = b`, 96, { w: 700 }).in("a-1.2"); s.f(960, 390, r`x \log_c a = \log_c b`, 96, { c: "o" }).in("b-0.6");
         s.box(960, 610, 980, 250, "#fff7e6", { st: "g", r: 36 }).in("c-1.6", "fade"); s.f(960, 610, r`\log_{\p{a}{a}} \p{b}{b} = \frac{\log_c \p{t}{b}}{\log_c \p{u}{a}}`, 88).in("c-1.4").hl("a", "d-1", "r").hl("u", "d-0.4", "r").hl("b", "d-1", "b").hl("t", "d-0.4", "b"); s.f(960, 880, r`\log_a b = \frac{1}{\log_b a}`, 92, { c: "e" }).in("e-2.6");
@@ -38,7 +38,7 @@ lesson({
       work: [["a-2.6", r`2\log_b a = 2 \times \tfrac13`, "M1"], ["a-0.4", r`!\tfrac23`, "A1", "(a)"], ["b-2.4", r`u + \tfrac4u = 5 \so u^2 - 5u + 4 = 0`, "M1 A1"], ["c-3", r`!x = 5,\quad x = 625`, "A2", "(b)"], ["d-1", r`\log_3(2x+3) = 2\log_3 x`, "M1"], ["d+1", r`x^2 - 2x - 3 = 0`, "M1 A1"], ["e-0.6", r`!x = 3`, "A1", "(c)"]], lay: { size: 60, gap: 14 },
       draw: (s) => { const y = s.top + 120; [["3+0.6", r`\log_b a = \tfrac{1}{\log_a b}`, "e"], ["4+0.6", r`\log_x 5 = \tfrac{1}{u}`, "o"], ["5+0.8", r`\log_9 A = \tfrac12 \log_3 A`, "b"]].forEach(([m, f, c], i) => { s.box(1580, y + i * 185, 500, 150, "#fffdf7", { st: c, r: 26 }).in(m, "fade"); s.f(1580, y + i * 185, f, 54, { w: 480, c }).in(m); }); } },
     { k: "recap", chapter: "Summary",
-      say: ["To finish. Log base a of b is log b over log [a]a, in any new base.", "Swap the two numbers, and you get the [b]reciprocal.", "Two bases like two and four: go to the [c]smaller one.", "x in the base: let u be the log, and expect a [d]quadratic. Next, we draw the graphs. See you there."],
+      say: ["To finish. Log base a~ of b is log b over [a]log a, in any new base.", "Swap the two numbers, and you get the [b]reciprocal.", "Two bases like two and four: go to the [c]smaller one.", "x in the base: let u be the log, and expect a [d]quadratic. Next, we draw the graphs. See you there."],
       points: [["a-2", r`$\log_a b = \log_c b \div \log_c a$`], ["b-1.4", r`$\log_a b$ and $\log_b a$: reciprocals`], ["c-1.6", "Two bases: change to the {r:smaller} one"], ["d-2.4", r`$\log_x 3$ in the equation: hidden quadratic`]] },
   ],
 });
