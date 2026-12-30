@@ -131,18 +131,18 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 124 The wife carrying championship, Finland, since 1992. Verdict "Carried". `wISNUbWFVdM`, 1 Jan 08:00
 - 125 The cat who became a station master, Japan, 2007. Verdict "Top cat". `XQJR5uKVBwI`, 1 Jan 10:00
 - 128 The cheese race, Gloucestershire, since 1826 or before. Verdict "On a roll". `XmsU4ifUnv0`, 1 Jan 16:00
+- 126 The man who beat a horse, Wales, 2004. Verdict "Giddy up". `1Wvdd6VGw9s`, 1 Jan 12:00
+- 127 The fake town that became real, New York, around 1930. Verdict "On the map". `ps0G1aew0aM`, 1 Jan 14:00
+- 129 The bank sent by post, Vernal, Utah, 1916. Verdict "Heavy mail". `uDWNVlmRce4`, 1 Jan 18:00
+- 130 The village painted blue, Juzcar, Spain, 2011. Verdict "True blue". `3cqbzcs43G8`, 1 Jan 20:00
+- 131 The town that changed its name for free TV, Texas, 2005. Verdict "What a dish". `Euya6OTWSqI`, 1 Jan 22:00
+- 132 The lost property office, London, 2015. Verdict "Not keepers". `H_nqMBCYCIc`, 2 Jan 00:00
+- 133 The 639-year concert, Halberstadt, since 2001. Verdict "No rush". `6LG6kfUoZwQ`, 2 Jan 02:00
+- 134 The pitch drop nobody saw fall, Brisbane, since 1927. Verdict "Perfect pitch". `yFbl4LhW9ec`, 2 Jan 04:00
+- 135 The front door in two countries, Baarle. Verdict "Open and shut". `cQwVPZ4YbgQ`, 2 Jan 06:00
+- 136 The rat with a gold medal, Cambodia, 2020. Verdict "By a nose". `fO1ywsK_Eg0`, 2 Jan 08:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
-- 126 The man who beat a horse, Wales, 2004. Verdict "Giddy up". For 1 Jan 12:00 UTC.
-- 127 The fake town that became real, New York, around 1930. Verdict "On the map". For 1 Jan 14:00 UTC.
-- 129 The bank sent by post, Vernal, Utah, 1916. Verdict "Heavy mail". For 1 Jan 18:00 UTC.
-- 130 The village painted blue, Juzcar, Spain, 2011. Verdict "True blue". For 1 Jan 20:00 UTC.
-- 131 The town that changed its name for free TV, Texas, 2005. Verdict "What a dish". For 1 Jan 22:00 UTC.
-- 132 The lost property office, London, 2015. Verdict "Not keepers". For 2 Jan 00:00 UTC.
-- 133 The 639-year concert, Halberstadt, since 2001. Verdict "No rush". For 2 Jan 02:00 UTC.
-- 134 The pitch drop nobody saw fall, Brisbane, since 1927. Verdict "Perfect pitch". For 2 Jan 04:00 UTC.
-- 135 The front door in two countries, Baarle. Verdict "Open and shut". For 2 Jan 06:00 UTC. Drive copy still to do.
-- 136 The rat with a gold medal, Cambodia, 2020. Verdict "By a nose". For 2 Jan 08:00 UTC. Drive copy still to do.
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
