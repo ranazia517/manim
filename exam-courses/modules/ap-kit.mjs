@@ -12,3 +12,6 @@ const F = {
   GROW: (s, A, f, u, c, when, o = {}) => { const a = A.live(f, c, { a: o.a ?? 0, b: () => u(), w: o.w || 9 }).in(when), d = A.run(() => [u(), f(u())], c, o.r || 14).in(when, "fade"); if (o.out) { a.out(o.out); d.out(o.out); } return a; },
 };
 export const kit = Object.entries(F).map(([k, f]) => `window.${k} = ${f};`).join("\n");
+// Drawings that another lesson made: from("AP13.1", "MOON", "RAD") gives their lines.
+import fs from "node:fs";
+export const from = (id, ...names) => names.map((n) => fs.readFileSync(new URL(`./${id}.mjs`, import.meta.url), "utf8").split("\n").find((l) => l.startsWith(`window.${n} = `))).join("\n") + "\n";
