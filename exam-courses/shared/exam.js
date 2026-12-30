@@ -57,6 +57,10 @@
     };
     // A line that moves: f() gives [x1, y1, x2, y2].
     s.seg = (f, c = "k", w = 8, o = {}) => { const n = s.ln([[0, 0], [1, 1]], c, w, { dash: o.dash || "none" }); n.draws.push(() => { const [a, b, p, q] = f(); n.d(`M${a.toFixed(1)} ${b.toFixed(1)}L${p.toFixed(1)} ${q.toFixed(1)}`); }); return n; };
+    // A path that changes: f(t) gives the SVG path.
+    s.path = (f, c = "k", w = 8, o = {}) => { const n = s.ln("M0 0", c, w, { ...o, dash: "none" }); n.draws.push((t) => n.d(f(t))); n.pen = null; n.in0 = n.in; n.in = (r) => n.in0(r, "fade"); return n; };
+    // The path of an arc about C with radius r from angle a to b (degrees); far = true gives the whole sector.
+    s.arcd = (C, r, a, b, far) => { const p = s.on(C, r, a), q = s.on(C, r, b), z = (v) => v.map((k) => k.toFixed(1)).join(" "); return `${far ? `M${z(C)}L` : "M"}${z(p)}A${r} ${r} 0 ${Math.abs(b - a) > 180 ? 1 : 0} ${b > a ? 0 : 1} ${z(q)}${far ? "Z" : ""}`; };
     // An arrow that moves: f() gives [x1, y1, x2, y2].
     s.vec = (f, c = "r", w = 13) => { const n = s.arr(0, 0, 1, 1, c, w); n.draws.push(() => { n.to = f(); }); const pen = n.pen; n.pen = (q) => { n.to = f(); pen(q); }; n.in0 = n.in; n.in = (r) => n.in0(r, "fade"); return n; };
     // A white card with words or a table in it; h is how high it came out.

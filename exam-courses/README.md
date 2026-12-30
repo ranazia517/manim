@@ -29,7 +29,7 @@ About 1,100 to 1,500 words, 7 to 12 minutes; the last lesson of a unit works thr
 - `q`, `marks`: the question card. `work: [[moment, tex, "M1", note], ...]`: the solution; tex starting with `!` is a
   highlighted answer, `#` is plain words. `lay: { size, gap }` when it gets long. `points`, `wrong`, `right`. `traps: [[moment, wrong tex, moment, right tex], ...]` for the trap scene.
 - `draw: (s) => {...}`: x 0 to 1920, y 0 to 1080. Beside `work`, stay right of x = 1200. Used most: `s.t` text, `s.f` formula with
-  `\p{name}{}` parts (`.hl .show .note`), `s.ax` graph (`.curve .live .area .pt .run .seg .vec .t .circ .corner`; `eq: true` for the same scale on both axes), `s.val` moving value,
+  `\p{name}{}` parts (`.hl .show .note`), `s.ax` graph (`.curve .live .area .pt .run .seg .vec .t .circ .corner`; `eq: true` for the same scale on both axes), `s.val` moving value, `s.path` a path that changes, `s.arcd` arcs and sectors,
   `s.box .dot .ln .arr .poly .ang .seg .vec .card .tree .num .g`. Every thing takes `.in(moment)`, `.out`, `.mv`, `.fd`, `.pulse`.
 - TeX macros: `\u{kg}` unit, `\d`, `\dd{}`, `\v{}` bold vector, `\vv{AB}`, `\col{}`, `\so`, `\E`, `\P`, `\Var`.
 - g is 9.8 in OP, 9.81 in AP, 10 in the mechanics of AM.
