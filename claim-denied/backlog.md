@@ -129,6 +129,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 122 Seven hours of a train on TV, Norway, 2009. Verdict "On track". `iilbBolF_uM`, 1 Jan 04:00
 - 123 The thousand ducks that work on a wine farm, South Africa. Verdict "In a row". `fY6LV9W5o7k`, 1 Jan 06:00
 - 124 The wife carrying championship, Finland, since 1992. Verdict "Carried". `wISNUbWFVdM`, 1 Jan 08:00
+- 125 The cat who became a station master, Japan, 2007. Verdict "Top cat". `XQJR5uKVBwI`, 1 Jan 10:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 - 125 The cat who became a station master, Japan, 2007. Verdict "Top cat". For 1 Jan 10:00 UTC.
