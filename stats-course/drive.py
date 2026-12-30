@@ -18,12 +18,15 @@ elif sys.argv[1] == "videos":  # one line per video, for modules whose captions 
         if small.exists():
             v = d / f"{s}-small.mp4"; shutil.copyfile(small, v)
         print(f"sha256:{hashlib.sha256(v.read_bytes()).hexdigest()}:{v}")
-elif sys.argv[1] == "zip":  # captions and thumbnails of a module in one file
-    m = sys.argv[2]; z = HERE / "zips" / f"Module {int(m):02d} - captions and thumbnails.zip"; z.parent.mkdir(exist_ok=True)
-    with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as f:
-        for p in sorted((HERE / "lessons").iterdir(), key=lambda p: [int(x) for x in p.name.split("-")[0].split(".")]):
-            if p.name.startswith(m + "."): f.write(p / "captions.srt", f"{p.name}.srt"); f.write(p / "thumbnail.png", f"{p.name}.png")
-    print(f"sha256:{hashlib.sha256(z.read_bytes()).hexdigest()}:{z}", round(z.stat().st_size / 1e6, 1), "MB")
+elif sys.argv[1] == "zip":  # captions and thumbnails of a module in one file, or in two if it's too big for the connector
+    m = sys.argv[2]; (HERE / "zips").mkdir(exist_ok=True)
+    L = sorted((p for p in (HERE / "lessons").iterdir() if p.name.startswith(m + ".")), key=lambda p: int(p.name.split("-")[0].split(".")[1]))
+    size = lambda ps: sum((p / "thumbnail.png").stat().st_size + 3000 for p in ps); k = -(-size(L) // 7_300_000); c = -(-len(L) // k)
+    for i in range(k):
+        ps = L[i * c:(i + 1) * c]; z = HERE / "zips" / (f"Module {int(m):02d} - captions and thumbnails" + (f", part {i + 1}" if k > 1 else "") + ".zip")
+        with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as f:
+            for p in ps: f.write(p / "captions.srt", f"{p.name}.srt"); f.write(p / "thumbnail.png", f"{p.name}.png")
+        print(f"sha256:{hashlib.sha256(z.read_bytes()).hexdigest()}:{z}", round(z.stat().st_size / 1e6, 1), "MB", ps[0].name.split("-")[0], "to", ps[-1].name.split("-")[0])
 elif sys.argv[1] == "ziplinks":  # ziplinks ZIP_ID 2.1 VIDEO_ID 2.2 VIDEO_ID ...
     zid = sys.argv[2]
     for n, vid in zip(sys.argv[3::2], sys.argv[4::2]):

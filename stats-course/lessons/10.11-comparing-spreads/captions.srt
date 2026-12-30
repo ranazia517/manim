@@ -1,0 +1,107 @@
+1
+00:00:02,300 --> 00:00:14,396
+Two machines fill bottles. One hundred millilitres should go into each. You measure ten bottles from both. The average of the first: one hundred. The average of the second: one hundred, too.
+
+2
+00:00:14,946 --> 00:00:26,722
+So both are equally good? Look at the dots! The first machine is always very close. The second one gives sometimes ninety, and sometimes one hundred eight. Nobody wants to buy that.
+
+3
+00:00:27,272 --> 00:00:44,445
+Often, the average is not the problem at all. It is the spread. In factories, for bus times, for the quality of a measuring device. So we need a test for this question: are two spreads equal? The first idea is almost one hundred years old, and a small trap.
+
+4
+00:00:45,445 --> 00:00:56,923
+The obvious idea: divide the two variances. Thirty-eight point seven, over one point three three, makes twenty-nine. If both were equal, the ratio would be close to one.
+
+5
+00:00:57,473 --> 00:01:07,179
+This ratio is called F, in honour of Ronald Fisher. And there is a curve for it, that you know from module seven. Our twenty-nine lies far, far out.
+
+6
+00:01:07,729 --> 00:01:25,073
+So this case is clear. The F-test for two variances is in every book. It is quick, and it is exact. But only under one condition: the data must come from a true normal curve. And here, this is not a small detail in the footnote. It decides everything.
+
+7
+00:01:26,073 --> 00:01:35,332
+Let us test the test. Two groups, thirty values each, both from the same source. So every alarm is false. We do this eight thousand times.
+
+8
+00:01:35,882 --> 00:01:52,842
+With normal data: five percent, as promised. Now with slightly heavier tails, so a few more extreme values: nineteen percent. And with crooked data, like waiting times: twenty-eight percent! More than every fourth time, the F-test shouts, and nothing is there.
+
+9
+00:01:53,392 --> 00:02:16,859
+Why? The t-test compares means, and for means, the central limit theorem comes to help. For variances, it doesn't help enough. The squares make every extreme value even more extreme. A larger sample doesn't fix that. So the F-test is really more a test for the shape than for the spread. George Box called this problem out as early as nineteen fifty-three.
+
+10
+00:02:17,859 --> 00:02:26,136
+Now the clever idea, by Howard Levene, from nineteen sixty. We are good at comparing means. So let us turn the spread into a mean!
+
+11
+00:02:26,686 --> 00:02:39,699
+For each bottle, calculate its distance from the centre of its own group. Always positive, no matter in which direction. A quiet machine has small distances. A wild machine has large ones.
+
+12
+00:02:40,249 --> 00:03:01,561
+So: the question about the spreads has become a question about the average distance. And for that, we have the t-test, or the analysis of variance if there are more groups. In nineteen seventy-four, Brown and Forsythe made it even more robust. They took the distance from the median, and not from the mean. This is the version you should use.
+
+13
+00:03:02,561 --> 00:03:13,996
+Let us do it. The median of machine one is one hundred. The distances: two, one, zero, one, two, zero, one, one, zero, zero. On average: zero point eight.
+
+14
+00:03:14,546 --> 00:03:25,874
+Machine two: the median is one hundred one and a half. The distances: six and a half, four and a half, one and a half, nine and a half, and so on. On average: five point two.
+
+15
+00:03:26,424 --> 00:03:46,264
+And now simply the t-test on these distances: t is four point one. P is below one in a thousand. The second machine is really wilder. And how does this test behave with heavy tails and crooked data? Four to five percent false alarms, in all three cases. This one, you can trust.
+
+16
+00:03:47,264 --> 00:03:57,952
+When do you need a test for spreads? When the spread itself is your question. Which machine is more even? Which bus is more reliable? Does a new method measure more exactly?
+
+17
+00:03:58,502 --> 00:04:05,862
+You do not need it as an entrance test before the t-test. You learned the reason in lesson two: just take Welch, always.
+
+18
+00:04:06,412 --> 00:04:26,935
+In Python, the function is called levene, and by default, it already uses the median. In R, it is levene test, from the package car. Don't use bartlett or the F-test, unless you are very sure about the normal curve. And write down both spreads. One point two against six point two says more than any p-value.
+
+19
+00:04:27,935 --> 00:04:30,111
+Your turn. Here are three problems.
+
+20
+00:04:30,661 --> 00:04:34,522
+One. The variances are four and twelve. How large is F?
+
+21
+00:04:35,322 --> 00:04:40,079
+Two. Values two, five, and eleven. What are the distances from the median?
+
+22
+00:04:40,879 --> 00:04:45,210
+Three. Your data has heavy tails. F-test, or Brown-Forsythe?
+
+23
+00:04:45,910 --> 00:04:47,702
+Stop the video, and try them.
+
+24
+00:04:53,702 --> 00:04:54,641
+One: three.
+
+25
+00:04:55,341 --> 00:04:57,175
+Two: three, zero, and six.
+
+26
+00:04:57,875 --> 00:04:59,390
+Three: Brown-Forsythe.
+
+27
+00:05:00,490 --> 00:05:05,567
+To compare spreads, turn them into distances from the median, and compare their means.

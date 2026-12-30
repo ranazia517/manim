@@ -1,0 +1,107 @@
+1
+00:00:02,300 --> 00:00:12,753
+How do you get to work faster: by train, or by car? You try it. Ten days by train, ten days by car, and a coin decides, each morning, which one it is.
+
+2
+00:00:13,303 --> 00:00:27,063
+By train, you need thirty-one minutes on average. By car, thirty-eight. But look at the dots! The train is like a clock. The car is sometimes at the door after twenty-nine minutes, and sometimes it takes fifty-one.
+
+3
+00:00:27,613 --> 00:00:39,539
+So there are two groups which have nothing to do with each other. That is called: two independent samples. And their spreads are very different. Is the seven minutes difference real, or just traffic?
+
+4
+00:00:40,539 --> 00:00:49,435
+The idea stays the same: distance, over noise. The distance is easy: thirty-eight minus thirty-one, seven. But what is the noise?
+
+5
+00:00:49,985 --> 00:01:05,921
+Both averages wobble. So both noises count. And you remember from probability: variances add up. So: the variance of the train, over its number of days, plus the variance of the car, over its number of days. And then the root.
+
+6
+00:01:06,471 --> 00:01:22,492
+Look at the numbers. Train: six point seven over ten. Car: fifty-three point three over ten. Almost all of the noise comes from the car! If you wanted to improve this study, then you should drive more often, and not take the train more often.
+
+7
+00:01:23,492 --> 00:01:36,377
+So the noise is the root of zero point six seven plus five point three three. That is the root of six: two point four five. And t is seven over two point four five: two point nine.
+
+8
+00:01:36,927 --> 00:01:54,527
+Now we need the right curve. How many degrees of freedom? Here, it gets a bit strange. A formula by Welch gives: eleven point two. A crooked number! It means: you have twenty days, but since nearly all the noise comes from the car, it counts almost like the car alone.
+
+9
+00:01:55,077 --> 00:02:09,179
+P is zero point zero one five. And the interval of the difference: from one point six to twelve point four minutes. So the train is probably faster. But whether it saves you two minutes or twelve, you don't know yet.
+
+10
+00:02:10,179 --> 00:02:20,909
+In many books, you find an older version, by Student. It assumes that both spreads are equal, and mixes them into one. If this is true, it works well. But if not?
+
+11
+00:02:21,459 --> 00:02:34,921
+Let us play. No real difference. Group one: forty people, a small spread. Group two: only ten people, with three times the spread. We do twenty thousand such experiments. How often does the test ring?
+
+12
+00:02:35,471 --> 00:02:53,497
+Welch: five percent, exactly as promised. Student: twenty-six percent! Five times as many false alarms. Because the big quiet group pretends that everything is quiet. And the other way round, if the big group is the wild one, Student becomes much too sleepy.
+
+13
+00:02:54,497 --> 00:03:05,271
+Many people have learned this recipe: first test whether the spreads are equal. If yes, then Student, otherwise Welch. It sounds careful. But it is not a good idea.
+
+14
+00:03:05,821 --> 00:03:19,645
+With small groups, the first test overlooks the difference, exactly when it is most dangerous. With large groups, it rings for tiny differences that don't matter. And two tests, one after the other, change your error rate.
+
+15
+00:03:20,195 --> 00:03:36,707
+It is much simpler: always take Welch. If the spreads are equal, you lose almost nothing. If they are not, you are protected. That is an insurance which costs next to nothing. In R, Welch is already the standard. In Python, you must ask for it.
+
+16
+00:03:37,707 --> 00:03:51,168
+In Python: t test, ind, for independent. And the important little word: equal var, false. If you forget it, you get Student. In R, you just write t dot test. There, Welch is the default.
+
+17
+00:03:51,718 --> 00:04:07,185
+What does it need? Independent observations, within the groups and between them. If you drive with the same traffic jam three days in a row, then that is not three pieces of information. And for small groups: no wild extreme values.
+
+18
+00:04:07,735 --> 00:04:25,207
+Write it like this: the train was on average seven minutes faster, ninety-five percent interval one point six to twelve point four. And because the coin decided each morning, you may even say: because of the train. Without the coin, you could only say: on train days.
+
+19
+00:04:26,207 --> 00:04:28,383
+Your turn. Here are three problems.
+
+20
+00:04:28,933 --> 00:04:36,015
+One. Two groups. Their squared standard errors are nine and sixteen. How large is the noise of the difference?
+
+21
+00:04:36,815 --> 00:04:40,122
+Two. Both spreads look the same. Student or Welch?
+
+22
+00:04:40,922 --> 00:04:45,530
+Three. Group A is very noisy, group B is quiet. Where do you add people?
+
+23
+00:04:46,230 --> 00:04:48,022
+Stop the video, and try them.
+
+24
+00:04:54,022 --> 00:04:56,518
+One: the root of twenty-five. Five.
+
+25
+00:04:57,218 --> 00:04:59,714
+Two: Welch. It costs almost nothing.
+
+26
+00:05:00,414 --> 00:05:02,121
+Three: in the noisy group.
+
+27
+00:05:03,221 --> 00:05:08,170
+Two independent groups: take Welch's test. Each group brings its own noise.

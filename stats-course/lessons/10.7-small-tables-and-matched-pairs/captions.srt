@@ -1,0 +1,107 @@
+1
+00:00:02,300 --> 00:00:09,468
+A rare disease. Only sixteen patients in the whole country. Eight of them get the new treatment, eight the old one.
+
+2
+00:00:10,018 --> 00:00:16,973
+With the new one, seven of eight get well. With the old one, only two of eight. That looks great! But it's so few people.
+
+3
+00:00:17,523 --> 00:00:35,635
+Chi-square would need larger counts here. Its curve is only an approximation, and with such small numbers, it is a bad one. But we don't need a curve at all. With so few people, we can simply count every possibility. Exactly, down to the last one. That is Fisher's exact test.
+
+4
+00:00:36,635 --> 00:00:46,256
+Suppose the treatments are equal. Then these nine people would have become well anyway, and these seven not. The coin has only decided who sits where.
+
+5
+00:00:46,806 --> 00:00:58,155
+So the edges of the table are fixed. Eight and eight. Nine and seven. The only thing that can change is the number at the top left. If you know that, then you know the whole table.
+
+6
+00:00:58,705 --> 00:01:10,737
+Watch. Eight, seven, six, five, and so on. The other three always follow. So there are only eight possible tables, from one to eight. And we only have to know how likely each one is.
+
+7
+00:01:11,737 --> 00:01:26,415
+How many ways are there to choose who gets well? Nine of sixteen: eleven thousand four hundred forty. And in how many of these ways do exactly seven sit on the left? Seven of eight, times two of eight: two hundred twenty-four.
+
+8
+00:01:26,965 --> 00:01:35,413
+Do that for all tables, and you get these bars. Most ways lie in the middle, at four or five. Ours, the seven, has two percent.
+
+9
+00:01:35,963 --> 00:01:56,955
+And now, as always: ours, and everything at least as rare. The eight. And on the other side, the one and the two. Together four hundred sixty-four of eleven thousand four hundred forty: four point one percent. No normal curve, no rule of thumb, only counting. This is the same trick as with the lady and her tea.
+
+10
+00:01:57,955 --> 00:02:06,680
+Now something else. We ask one hundred people: would you vote for this candidate? Then they watch a debate. And we ask the same people again.
+
+11
+00:02:07,230 --> 00:02:20,627
+Before: forty-eight say yes. Afterwards: sixty-two. Many would now take the chi-square test. Wrong! These are not two hundred people. They are one hundred, asked twice. The answers belong together.
+
+12
+00:02:21,177 --> 00:02:38,436
+So we need another table. On the side: before. On top: after. Forty said yes both times. Thirty said no both times. Twenty-two changed from no to yes. And eight from yes to no. These thirty people, in these two cells, have changed their mind.
+
+13
+00:02:39,436 --> 00:02:47,180
+And this is McNemar's idea. The seventy people who said the same thing twice tell us nothing about a change. Forget them!
+
+14
+00:02:47,730 --> 00:03:01,981
+Look only at the thirty changers. If the debate had no effect, then switching to yes should be just as likely as switching to no. Like a coin. So: thirty coin flips, and twenty-two times heads. How rare is that?
+
+15
+00:03:02,531 --> 00:03:22,115
+You know this from the beginning of the course! The binomial distribution says: p equals zero point zero one six. The debate has moved people towards yes. As a formula: twenty-two minus eight, squared, over their sum. That is six point five, on the chi-square curve with one degree of freedom.
+
+16
+00:03:23,115 --> 00:03:36,021
+So here are three tests for tables, and each one has its place. Different people, enough of them: chi-square. Different people, but very few: Fisher. The same people twice, yes or no: McNemar.
+
+17
+00:03:36,571 --> 00:03:46,342
+In Python: Fisher exact, from SciPy. And mcnemar, from statsmodels. Give it the two by two table, with the pairs, and not the simple counts.
+
+18
+00:03:46,892 --> 00:04:01,271
+Fisher's test is always correct, also for large tables. It is a little cautious, because with few people, p can only jump in large steps. But that is a small price for a test which needs almost no assumptions.
+
+19
+00:04:02,271 --> 00:04:04,447
+Your turn. Here are three problems.
+
+20
+00:04:04,997 --> 00:04:09,178
+One. Four people, two of them win. How many ways to choose the winners?
+
+21
+00:04:09,978 --> 00:04:15,567
+Two. Fifty people try two apps each, and say which they like: yes or no. Which test?
+
+22
+00:04:16,367 --> 00:04:22,575
+Three. Ten changers, all in the same direction. How likely is that with a coin, on both sides?
+
+23
+00:04:23,275 --> 00:04:25,067
+Stop the video, and try them.
+
+24
+00:04:31,067 --> 00:04:32,134
+One: six.
+
+25
+00:04:32,834 --> 00:04:35,373
+Two: McNemar. The same people, twice.
+
+26
+00:04:36,073 --> 00:04:40,873
+Three: two over one thousand twenty-four. Zero point zero zero two.
+
+27
+00:04:41,973 --> 00:04:47,690
+Few people: count all the tables. The same people twice: look only at those who changed.
