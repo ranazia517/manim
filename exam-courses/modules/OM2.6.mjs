@@ -4,7 +4,7 @@ om({
   about: "The laws of indices with letters: multiplying, dividing, powers of powers, negative and fractional indices with coefficients. And then equations where the unknown sits up in the power.",
   learn: ["Coefficients and powers: two separate jobs", "Powers of whole brackets", "Negative and fractional indices with letters", "Equations with the unknown in the power", "Making the bases equal"],
   tags: ["indices algebra", "laws of indices", "exponential equations", "fractional indices"],
-  thumb: { scene: 3, at: "c", words: ["2ˣ = 32", "x = ?"], view: [90, 110, 1500] },
+  thumb: { scene: 3, at: "c", words: ["2ˣ = 32", "x = ?"], from: [130, 180, 860, 730], side: true },
   scenes: [
     { k: "hook", chapter: "The unknown goes up",
       say: ["A video gets one share. Every hour the number of shares doubles. After how many hours are there one thousand and twenty-[z]four?".replace("twenty-[z]four", "[z]twenty-four"), "The equation is two to the x equals one thousand and twenty-four. The unknown is up in the [a!pop]power. You cannot divide by two and be finished.", "But if you know your powers of two, you see it at once. Two to the ten. x is [b!ding*0.4]ten.", "In this lesson you learn to calculate with powers of letters, and to solve equations like this [c]one."],

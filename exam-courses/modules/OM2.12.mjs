@@ -4,7 +4,7 @@ om({
   about: "Equations with x in the denominator: multiply by the common denominator, and an ordinary linear or quadratic equation is left. With a full speed, distance and time question, the exam favourite.",
   learn: ["Multiplying by the common denominator", "Cross-multiplying, and when it works", "Equations that turn into quadratics", "Values that x must not have", "Speed, distance and time questions"],
   tags: ["fractional equations", "algebraic fractions", "speed distance time", "quadratic word problems"],
-  thumb: { scene: 0, at: "b", words: ["60/x − 60/(x+3)", "= 1"], view: [90, 110, 1700] },
+  thumb: { scene: 0, at: "b", words: ["60/x − 60/(x+3)", "= 1"], from: [150, 260, 1560, 480] },
   scenes: [
     { k: "hook", chapter: "The bicycle question",
       say: ["Bilal cycles sixty kilometres. His sister Hina rides three kilometres per hour faster, and needs one hour [z]less. How fast does Bilal ride?", "Time is distance over speed. Bilal: sixty over x. Hina: sixty over x plus [a]three.", "His time minus her time is one hour. That gives an equation with x down in the [b!pop]denominators.", "This is one of the most popular exam questions of all. After this lesson it is [c!ding*0.4]yours."],

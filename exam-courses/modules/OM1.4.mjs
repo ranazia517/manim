@@ -4,7 +4,7 @@ om({
   about: "Every region of a Venn diagram has a name. You will learn to shade any region without guessing, for two sets and for three, and then use the same picture to solve survey problems, with numbers and with an unknown x.",
   learn: ["How to shade regions such as A ∩ B′ or (A ∪ B)′ step by step", "How to name a shaded region", "How to fill a Venn diagram from the inside out", "How to solve survey problems with an unknown"],
   tags: ["venn diagrams", "shading venn diagrams", "venn diagram word problems", "three set venn diagram"],
-  thumb: { scene: 4, at: "d+2", words: ["Venn", "DIAGRAMS"], view: [60, 100, 1500] },
+  thumb: { scene: 4, at: "d+2", words: ["Venn", "DIAGRAMS"], from: [1215, 395, 670, 485], side: true },
   scenes: [
     { k: "hook", chapter: "A survey that does not add up",
       say: ["Thirty students are asked about tea and coffee. Eighteen like tea. Fifteen like coffee. And four like neither of them.", "Add these numbers. Eighteen, plus fifteen, plus four is [a!oops*0.4]thirty-seven. But there are only thirty students! What went wrong?", "Nothing went wrong. Some students like both, and we counted them [b!pop]twice. A Venn diagram shows this at one look.", "We first learn to read and shade the picture. Then we come back, and find out exactly how [c]many like both."],

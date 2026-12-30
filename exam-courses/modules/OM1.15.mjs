@@ -4,7 +4,7 @@ om({
   about: "Money that grows, cars that lose value, populations and bacteria: all of them are one multiplier used again and again. Learn the difference between simple and compound interest, where the formula comes from, and how to find the rate or the number of years.",
   learn: ["Simple interest: the same amount every year", "Compound interest: interest on the interest", "Where the compound formula comes from", "Depreciation, population, decay", "Finding the rate, and finding the time by trial"],
   tags: ["compound interest", "simple interest", "depreciation", "exponential growth and decay"],
-  thumb: { scene: 2, at: "d+1", words: ["Compound", "INTEREST"], view: [90, 110, 1500] },
+  thumb: { scene: 2, at: "d+1", words: ["Compound", "INTEREST"], from: [100, 130, 1010, 780], side: true },
   scenes: [
     { k: "hook", chapter: "A grain of rice",
       say: ["An old story. A clever man asks the king for rice. One grain on the first square of a chessboard, two on the second, four on the third, doubling every [z]time.", "The king laughs. Such a small wish! On square ten there are five hundred and twelve grains. Still only a [a]spoonful.", "On square twenty, half a million. On square thirty, half a [b!pop]billion. The king had to stop. There was not enough rice in the [c!oops*0.4]world.", "This is the power of multiplying again and again. Banks use it, and so do diseases, populations and old cars. Today it becomes one short [d]formula."],

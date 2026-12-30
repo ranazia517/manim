@@ -4,7 +4,7 @@ om({
   about: "Make a table of values, plot the points, draw one smooth curve. Then use the picture: roots where the curve cuts the axis, and solutions where it meets a line. Even for equations that look quite different from the curve you drew.",
   learn: ["A table of values without mistakes", "A smooth curve", "Roots from a graph", "Where a curve and a line meet", "Which line do I have to draw?"],
   tags: ["drawing graphs", "table of values", "solving equations graphically", "quadratic graph", "reciprocal graph"],
-  thumb: { scene: 2, at: "4.end", words: ["Solve it", "by drawing"], view: [90, 110, 1100] },
+  thumb: { scene: 2, at: "4.end", words: ["Solve it", "by drawing"], from: [120, 130, 980, 830], side: true },
   scenes: [
     { k: "hook", chapter: "An equation nobody can factorise",
       say: ["Try to solve this one: x cubed minus three x plus one equals [z]zero. No factors. No formula you have learned.", "But draw the curve, and you can see the answers: where it crosses the x [a!pop]axis.", "One solution near minus one point nine, one near zero point three, one near one point [b!ding*0.4]five.", "In the exam you draw such a curve by hand. So let us learn to do it [c]well."],

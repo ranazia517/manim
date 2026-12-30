@@ -4,7 +4,7 @@ om({
   about: "Inequalities have a whole range of answers. Show them on a number line with open and filled circles, solve them like equations, and see on a picture why multiplying by a negative number turns the sign around.",
   learn: ["What the four signs mean", "Open and filled circles", "Solving linear inequalities", "Why a negative flips the sign", "Double inequalities and integer solutions"],
   tags: ["inequalities", "number line", "linear inequalities", "integer solutions"],
-  thumb: { scene: 1, at: "c", words: ["x > 2", "or x ≥ 2 ?"], view: [90, 110, 1700] },
+  thumb: { scene: 1, at: "c", words: ["x > 2", "or x ≥ 2 ?"], from: [190, 180, 1640, 260] },
   js: `
   // an answer on a number line: from a to b (null = goes on), open or filled ends
   window.RNG = (s, n, y, a, b, fa, fb, c, m) => { const col = { b: "blue", r: "red", e: "green", p: "purple" }[c], L = a === null ? n.X0 : n.X(a), R = b === null ? n.X1 : n.X(b);

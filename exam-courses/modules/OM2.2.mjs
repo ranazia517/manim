@@ -4,7 +4,7 @@ om({
   about: "Expanding is finding the area of a rectangle in pieces. See it for one bracket, for two brackets, for squares, and then for three brackets, which the exam loves. No memory tricks needed, just a picture.",
   learn: ["One bracket: everything inside gets multiplied", "Two brackets as four areas", "Perfect squares and the difference of two squares", "Three brackets, two at a time", "A quick check with one number"],
   tags: ["expanding brackets", "double brackets", "triple brackets", "perfect squares"],
-  thumb: { scene: 2, at: "c+0.6", words: ["Expand it", "as an AREA"], view: [90, 110, 1200] },
+  thumb: { scene: 2, at: "c+0.6", words: ["Expand it", "as an AREA"], from: [190, 150, 760, 670], side: true },
   scenes: [
     { k: "hook", chapter: "102 squared in your head",
       say: ["What is one hundred and two squared? In your [z]head, please.", "Think of a square with side one hundred and two. Cut it into a big square, two thin strips, and a tiny [a!pop]corner.", "Ten thousand. Two hundred, and two hundred again. And four. Ten thousand, four hundred and [b!ding*0.4]four.", "You have just expanded a bracket. One hundred plus two, squared. The same picture works for [c]every bracket in this course."],

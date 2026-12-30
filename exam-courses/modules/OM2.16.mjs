@@ -4,7 +4,7 @@ om({
   about: "Two things grow together, or one grows while the other shrinks. One constant k describes it all. Three steps solve every question: write the formula with k, find k, use it. Also with squares, cubes and square roots.",
   learn: ["What 'proportional' really means", "The constant k", "Proportional to a square, cube or root", "Inverse proportion", "What happens if x doubles?"],
   tags: ["direct proportion", "inverse proportion", "variation", "constant k"],
-  thumb: { scene: 0, at: "c", words: ["2× speed", "4× distance!"], view: [90, 110, 1700] },
+  thumb: { scene: 0, at: "c", words: ["2× speed", "4× distance!"], from: [130, 200, 1800, 640] },
   scenes: [
     { k: "hook", chapter: "Twice as fast, four times as far",
       say: ["A car at forty kilometres per hour brakes, and needs about nine metres to stop. How far does it need at [z]eighty?", "Twice the speed, twice the distance? [a!oops*0.4]No.", "It needs four times as much. About thirty-six [b!pop]metres. And at one hundred and twenty? Nine times as much, eighty-one metres.", "The braking distance grows with the square of the speed. In mathematics we say: it is proportional to v [c!ding*0.4]squared."],

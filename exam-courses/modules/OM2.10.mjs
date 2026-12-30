@@ -4,7 +4,7 @@ om({
   about: "If two numbers multiply to zero, one of them is zero. This small idea solves quadratic equations. See why there are two answers on the parabola, build equations from geometry, and learn when to reject a root.",
   learn: ["The zero product idea", "Rearranging to '= 0'", "The two roots on a parabola", "Never divide by x", "Forming the equation and rejecting a root"],
   tags: ["quadratic equations", "solve by factorising", "zero product", "roots of a quadratic"],
-  thumb: { scene: 1, at: "4.end", words: ["(x − 3)(x + 1)", "= 0"], view: [90, 110, 1200] },
+  thumb: { scene: 1, at: "4.end", words: ["(x − 3)(x + 1)", "= 0"], from: [130, 130, 790, 810], side: true },
   scenes: [
     { k: "hook", chapter: "The garden",
       say: ["A garden is three metres longer than it is wide. Its area is forty square metres. How wide is [z]it?", "Call the width x. Then the length is x plus three, and x times x plus three equals [a!pop]forty.", "Expand it: x squared plus three x equals forty. The balance from the last lessons does not help. You cannot get x [b]alone.", "We need a new idea. And it is all about the number [c!ding*0.4]zero."],

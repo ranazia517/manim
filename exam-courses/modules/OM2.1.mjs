@@ -4,7 +4,7 @@ om({
   about: "What a letter really means in mathematics, how to write a sentence as an expression, how to put numbers into a formula without losing the minus signs, and why 3x and 5x can be added but 3x and 5y cannot.",
   learn: ["A letter is a number you do not know yet", "The short way to write products and powers", "Expressions from words", "Substitution with negative numbers and fractions", "Collecting like terms"],
   tags: ["algebra basics", "substitution", "like terms", "algebraic expressions"],
-  thumb: { scene: 1, at: "b+1", words: ["What is", "x ?"], view: [90, 110, 1500] },
+  thumb: { scene: 1, at: "b+1", words: ["What is", "x ?"], from: [150, 220, 650, 430], side: true },
   scenes: [
     { k: "hook", chapter: "A trick with a number",
       say: ["Think of a number. Do not tell me. Add [z]five.", "Double it. Now take away [a]four.", "Halve it. And take away the number you thought of at the [b]beginning.", "Your answer is [c!ding*0.4]three! Always three, whatever you picked.", "How do I know? I cannot try all numbers. But I can use one letter that stands for every number at once. That is the whole idea of [d]algebra."],

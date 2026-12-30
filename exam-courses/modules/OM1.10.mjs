@@ -4,7 +4,7 @@ om({
   about: "Rounding explained on a number line, so that decimal places and significant figures never get mixed up again. Then the most useful skill of all in an exam: a quick estimate that tells you whether your answer can be right.",
   learn: ["Rounding to the nearest 10, 100 or to decimal places", "What a significant figure is, and which zeros count", "How accurate your exam answers must be", "Estimating by rounding every number to 1 significant figure", "Estimating a square root"],
   tags: ["rounding", "significant figures", "decimal places", "estimation"],
-  thumb: { scene: 2, at: "c+1", words: ["Significant", "FIGURES"], view: [100, 110, 1500] },
+  thumb: { scene: 2, at: "c+1", words: ["Significant", "FIGURES"], from: [140, 200, 1700, 260] },
   scenes: [
     { k: "hook", chapter: "An answer that cannot be right",
       say: ["A student works out the price of forty-one tickets at nineteen dollars and eighty cents each. The calculator shows eight thousand, one hundred and [z]eighteen. The student writes it down.", "But look. That is about forty tickets at about twenty dollars. Eight [a!pop]hundred. Not eight thousand!", "Somewhere the decimal point was [b!oops*0.4]lost. Two seconds of estimating would have saved the marks.", "Today you learn to round correctly, and to use it as your own private [c]alarm."],

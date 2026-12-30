@@ -4,7 +4,7 @@ om({
   about: "Why you do the same to both sides, shown on a balance. Then x on both sides, brackets and fractions, and the skill that wins the marks: turning a story into an equation.",
   learn: ["The balance: the same to both sides", "x on both sides", "Brackets and fractions", "Building an equation from words", "Checking the answer"],
   tags: ["linear equations", "solving equations", "word problems", "equations with fractions"],
-  thumb: { scene: 1, at: "2.end", words: ["3x + 2 = 14", "What is x?"], view: [90, 110, 1200] },
+  thumb: { scene: 1, at: "2.end", words: ["3x + 2 = 14", "What is x?"], from: [100, 470, 930, 410], side: true },
   js: `
   // a balance: left and right are lists of [kind "x" | "1", moment it goes (or null)]
   window.BAL = (s, x, y, L, R, z = 92) => {

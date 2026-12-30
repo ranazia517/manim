@@ -4,7 +4,7 @@ om({
   about: "A sketch is not a plot: no table, just the right shape and the important points. Learn the family portraits, find roots, the y intercept, the turning point and asymptotes, and sketch any O Level curve in half a minute.",
   learn: ["The five families and their shapes", "Roots and y intercept", "The turning point of a parabola", "Cubic curves", "Asymptotes"],
   tags: ["sketching graphs", "turning point", "asymptote", "cubic graph", "reciprocal graph", "exponential graph"],
-  thumb: { scene: 0, at: "2.end", words: ["Know the", "shape!"], view: [90, 110, 1750] },
+  thumb: { scene: 0, at: "2.end", words: ["Know the", "shape!"], from: [180, 150, 1560, 350] },
   js: `
   // a small set of bare axes with a curve: SK(s, cx, cy, half size, function pieces [[f, a, b]], window, colour, moment)
   window.SK = (s, x, y, h, P, [X, Y], c, m, w = 9) => { s.arr(x - h, y, x + h, y, "ink", 5).in(m); s.arr(x, y + h, x, y - h, "ink", 5).in(m); const px = (a) => x + (a / X) * h * 0.92, py = (b) => y - (b / Y) * h * 0.92; P.forEach(([f, a, b]) => s.ln([...Array(70)].map((_, i) => { const t = a + ((b - a) * i) / 69; return [px(t), py(f(t))]; }), c, w).in(UP(m, 0.4))); return { px, py }; };`,

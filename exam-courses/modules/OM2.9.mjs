@@ -4,7 +4,7 @@ om({
   about: "Two unknowns need two clues. Solve them by elimination and by substitution, see the answer as the point where two lines cross, solve a line with a curve, and turn a shopping problem into two equations.",
   learn: ["Why two unknowns need two equations", "Elimination: add or subtract", "Substitution", "The crossing point of two lines", "A linear and a quadratic equation", "Word problems"],
   tags: ["simultaneous equations", "elimination method", "substitution method", "word problems"],
-  thumb: { scene: 0, at: "b", words: ["2 clues,", "2 unknowns"], view: [90, 110, 1500] },
+  thumb: { scene: 0, at: "b", words: ["2 clues,", "2 unknowns"], from: [180, 200, 1180, 390] },
   scenes: [
     { k: "hook", chapter: "The price of a samosa",
       say: ["Three samosas and one tea cost two hundred and ten rupees. What does a samosa [z]cost? You cannot know. There are too many possibilities.", "But here is a second clue. One samosa and one tea cost one hundred and [a!pop]ten.", "Compare the two bills. The difference is two samosas, and one hundred rupees. So a samosa costs [b!ding*0.4]fifty, and a tea sixty.", "Two unknowns, two clues. That is the whole idea of simultaneous [c]equations."],

@@ -4,7 +4,7 @@ om({
   about: "Make any letter the subject of a formula: undo the steps in reverse order, deal with squares and square roots, and use factorising when the letter appears twice.",
   learn: ["What 'the subject' means", "Undoing the steps in reverse", "Squares and square roots", "When the letter appears twice", "When the letter is in the denominator"],
   tags: ["changing the subject", "rearranging formulas", "transposition of formulae"],
-  thumb: { scene: 0, at: "b", words: ["Make r", "the subject"], view: [90, 110, 1500] },
+  thumb: { scene: 0, at: "b", words: ["Make r", "the subject"], from: [130, 210, 700, 700], side: true },
   scenes: [
     { k: "hook", chapter: "The same question, the other way",
       say: ["The area of a circle is pi r squared. Give me r, and I give you the [z]area.", "But a farmer asks it the other way. I have enough water for five hundred square metres. How long must my sprinkler [a!pop]arm be?", "You could solve an equation every single time. Or you turn the formula around once: r equals the square root of A~ over [b!ding*0.4]pi.", "Now r is the subject: it stands alone on the left. And this formula answers every farmer in the [c]world."],

@@ -4,7 +4,7 @@ om({
   about: "Why do we multiply before we add, and why does minus times minus make plus? This lesson gives you the reasons, not just the rules, and then the exam questions: long calculations, brackets, powers of negative numbers, and temperatures.",
   learn: ["The order: brackets, powers and roots, times and divide, plus and minus", "How to add and subtract negative numbers on a number line", "Why minus times minus is plus", "The difference between −4² and (−4)²"],
   tags: ["order of operations", "bodmas", "negative numbers", "directed numbers", "minus times minus"],
-  thumb: { scene: 0, at: "a+1", words: ["Which one", "IS RIGHT?"], view: [100, 60, 1700] },
+  thumb: { scene: 0, at: "a+1", words: ["Which one", "IS RIGHT?"], from: [230, 110, 1460, 460] },
   scenes: [
     { k: "hook", chapter: "Two answers to one question",
       say: ["What is two plus three times four? Sami goes from left to right. Two plus three is five, times four is twenty. Noor says [z]fourteen.", "They can not both be right. The question has only one correct [a!pop]answer, and it is fourteen.", "If everybody could choose their own order, no bill, no bridge and no computer program would be safe. So the whole world agreed on one [b]order.", "Today you learn this order, and also why it makes sense. Then we add the second thing that costs so many marks: negative [c]numbers."],

@@ -4,7 +4,7 @@ om({
   about: "If a length was rounded to 8 cm, how long could it really be? You will learn to find the limits of accuracy of any rounded number, and then to find the greatest and the smallest possible sum, difference, area and speed, by always asking the same question: big or small?",
   learn: ["Limits of accuracy: half a unit each way", "Writing the bounds as an inequality", "Bounds of sums and areas", "Bounds of differences and quotients: mix big with small", "Giving an answer to a suitable accuracy"],
   tags: ["upper and lower bounds", "limits of accuracy", "bounds", "error interval"],
-  thumb: { scene: 1, at: "d", words: ["Upper and lower", "BOUNDS"], view: [90, 100, 1600] },
+  thumb: { scene: 1, at: "d", words: ["Upper and lower", "BOUNDS"], from: [200, 220, 1520, 520] },
   scenes: [
     { k: "hook", chapter: "Will the shelf fit?",
       say: ["You measure a gap in the wall: eighty centimetres, to the nearest centimetre. In the shop you see a shelf: also eighty centimetres, to the nearest [z]centimetre. Will it fit?", "You carry it home. You push. It is [a!oops*0.4]stuck.", "Both labels were correct. But eighty can mean a little less, and it can mean a little [b]more. Here the gap was seventy-nine point six, and the shelf was eighty point four.", "Every measured number hides a small interval. Today you learn to find it, and to calculate with [c]it."],

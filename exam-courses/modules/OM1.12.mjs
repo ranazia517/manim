@@ -4,7 +4,7 @@ om({
   about: "Ratio seen as equal boxes. Draw the boxes and every ratio question becomes one short division: sharing money, changing a recipe, reading a map scale, comparing prices, and the harder kind where only the difference is given.",
   learn: ["Simplifying a ratio, also with different units", "Sharing in a ratio", "When only one part or the difference is known", "Recipes and direct proportion", "Map scales for lengths", "Best value"],
   tags: ["ratio", "sharing in a ratio", "proportion", "map scales", "best value"],
-  thumb: { scene: 2, at: "c+1", words: ["Ratio", "SEEN AS BOXES"], view: [90, 100, 1500] },
+  thumb: { scene: 2, at: "c+1", words: ["Ratio", "SEEN AS BOXES"], from: [120, 190, 1560, 500] },
   scenes: [
     { k: "hook", chapter: "The perfect orange",
       say: ["Two cups of red paint and three cups of yellow paint make a beautiful [z]orange.", "Now you need more. A lot more. How do you get exactly the same colour? If you add one cup of each, the colour [a!oops*0.4]changes.", "But two mixes together, four red and six yellow, look just the same. Three mixes, the [b!pop]same.", "What stays the same is the ratio, two to three. It is one of the most useful ideas in the whole paper, and it needs only boxes and one [c]division."],

@@ -4,7 +4,7 @@ om({
   about: "The little word per hides behind half of the word problems in the exam. Learn one idea, how much for one, and use it for wages, money exchange, water flow, speed, density and pressure, including changing km/h into m/s and the famous trap of the average speed.",
   learn: ["What per means, and how the unit gives you the formula", "Wages with overtime, and exchange rates", "Average speed, and why you may not average two speeds", "Changing between km/h and m/s", "Density, pressure and flow"],
   tags: ["rates", "average speed", "density", "exchange rates", "speed distance time", "compound measures"],
-  thumb: { scene: 4, at: "d", words: ["Average", "SPEED TRAP"], view: [90, 100, 1600] },
+  thumb: { scene: 4, at: "d", words: ["Average", "SPEED TRAP"], from: [90, 130, 950, 770], side: true },
   scenes: [
     { k: "hook", chapter: "There and back",
       say: ["You drive to your grandmother at sixty kilometres per hour. The way back is slow, only thirty kilometres per [z]hour. What was your average speed?", "Nearly everybody says forty-five. That is halfway between thirty and sixty. It sounds [a!oops*0.4]perfect, and it is wrong.", "The answer is forty. You will see exactly why in a few [b]minutes.", "Behind it stands one small word, per. It means: for each one. Learn to read it, and speeds, prices, wages and densities are all the same [c]question."],

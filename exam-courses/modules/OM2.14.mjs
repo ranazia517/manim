@@ -4,7 +4,7 @@ om({
   about: "An inequality with x and y is a whole side of a line. Draw the line, test one point, shade the unwanted side, and the clean region that is left is your answer. Then read the inequalities back from a picture.",
   learn: ["A line cuts the plane into two sides", "Testing a point", "Solid and dashed lines", "Shading the unwanted region", "Writing the inequalities for a region"],
   tags: ["graphical inequalities", "shading regions", "inequalities in two variables", "region R"],
-  thumb: { scene: 2, at: "5.end", words: ["Which", "side?"], view: [980, 260, 900] },
+  thumb: { scene: 2, at: "5.end", words: ["Which", "side?"], from: [1260, 330, 640, 610], side: true },
   js: `
   // shade the side p x + q y > r of a line, inside the axes A with x from x0 to x1 and y from y0 to y1
   window.HP = (s, A, [x0, x1, y0, y1], [p, q, r], c, m, o = 0.28) => { const V = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], f = ([x, y]) => p * x + q * y - r, P = [];

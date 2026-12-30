@@ -4,7 +4,7 @@ om({
   about: "Read distance-time and speed-time graphs like a story. The slope of a distance-time graph is the speed. The slope of a speed-time graph is the acceleration, and the area below it is the distance. Plus conversion graphs.",
   learn: ["Distance-time graphs: slope = speed", "Speed-time graphs: slope = acceleration", "Area under the graph = distance", "Average speed", "Conversion graphs"],
   tags: ["travel graphs", "distance time graph", "speed time graph", "acceleration", "conversion graph"],
-  thumb: { scene: 3, at: "4.end", words: ["Area =", "distance"], view: [90, 110, 1500] },
+  thumb: { scene: 3, at: "4.end", words: ["Area =", "distance"], from: [130, 120, 1040, 810], side: true },
   scenes: [
     { k: "hook", chapter: "A graph that tells a story",
       say: ["Sara leaves home. She walks to the shop, waits, notices that she has forgotten her money, runs home, and rides back on her [z]bike. Where do you see each part?", "Going up: she walks away from home. Flat: she stands [a!pop]still.", "Going down: she comes back. And the last line is very steep: she is [b!pop]fast.", "Once you can read slopes and areas, every travel graph is a little [c!ding*0.4]story."],

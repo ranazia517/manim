@@ -4,7 +4,7 @@ om({
   about: "One number can wear three costumes: a fraction, a decimal or a percentage. You will learn to change between all three, to put a mixed list in order, and to turn a recurring decimal such as 0.1777... into an exact fraction, with the full working an examiner wants.",
   learn: ["Place value, and what a decimal really says", "Changing between fractions, decimals and percentages", "Which fractions end and which ones recur, and why", "Turning any recurring decimal into a fraction", "Ordering a mixed list"],
   tags: ["recurring decimals", "recurring decimals to fractions", "fractions decimals percentages", "ordering decimals"],
-  thumb: { scene: 5, at: "e+1", words: ["0.1777...", "= ?"], view: [90, 110, 1500], size: 108 },
+  thumb: { scene: 5, at: "e+1", words: ["0.1777...", "= ?"], from: [1330, 430, 450, 400], side: true },
   scenes: [
     { k: "hook", chapter: "The number that never ends",
       say: ["Take a calculator and type eight divided by forty-five. You see zero point one seven seven seven, and the sevens never [z]stop.", "Can you write down the exact value? Not with a decimal. Every screen is too [a!oops*0.4]short, and every page is too short.", "But as a fraction it is only two small numbers. Eight over forty-five. [b!pop]Exact, and finished.", "Fraction, decimal, percentage: three costumes for the same number. Today you learn to change the costume whenever you [c]like."],

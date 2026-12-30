@@ -4,7 +4,7 @@ om({
   about: "Easy marks that many students give away: times across midnight, timetables, time zones, exchange, and the way you type into your calculator and read its display. With the mistakes that a calculator makes very easy to make.",
   learn: ["12-hour and 24-hour clock", "How long does it take: also across midnight", "Timetables and time zones", "Times as decimals: 2.75 h is not 2 h 75 min", "Entering fractions, powers and negative numbers safely", "Reading a display: money, time, standard form"],
   tags: ["time calculations", "time zones", "24 hour clock", "calculator tips", "timetables"],
-  thumb: { scene: 1, at: "c+1", words: ["Time and", "CALCULATOR"], view: [90, 110, 1500] },
+  thumb: { scene: 1, at: "c+1", words: ["Time and", "CALCULATOR"], from: [70, 190, 470, 520], side: true },
   scenes: [
     { k: "hook", chapter: "What does 4.2 mean?",
       say: ["Your calculator shows four point two. What does this [z]mean?", "If it is money, it means four dollars and twenty cents. Not four dollars and [a!pop]two.", "If it is hours, it means four hours and twelve minutes. Not four hours and twenty [b!pop]minutes.", "The calculator does not know what your numbers mean. You [c]do. These are the easiest marks in the whole exam. Let us make sure that you never lose them."],

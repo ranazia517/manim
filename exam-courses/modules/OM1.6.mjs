@@ -4,7 +4,7 @@ om({
   about: "Fractions explained with pictures, so that no rule needs to be learned blindly. Equivalent fractions, mixed numbers, adding, subtracting, multiplying and dividing, and why dividing means turning the second fraction upside down.",
   learn: ["What equivalent fractions are, and how to simplify", "Adding and subtracting with a common denominator", "Multiplying as an area, and cancelling first", "Why we turn the second fraction over when we divide"],
   tags: ["fractions", "adding fractions", "dividing fractions", "mixed numbers", "equivalent fractions"],
-  thumb: { scene: 2, at: "c+1", words: ["Fractions", "MADE VISIBLE"], view: [80, 100, 1560], size: 108 },
+  thumb: { scene: 2, at: "c+1", words: ["Fractions", "MADE VISIBLE"], from: [240, 570, 1500, 250] },
   scenes: [
     { k: "hook", chapter: "Half plus a third",
       say: ["You eat half of a pizza. Your friend eats a third of it. How much is gone? Many people write: one plus one over two plus three. Two [z]fifths.", "But wait. Two fifths is less than a [a!oops*0.4]half. You alone have already eaten more than that!", "So the rule add the tops, add the bottoms can not be right. The real answer is five [b!pop]sixths, and in a few minutes you will see it with your own eyes.", "Every rule for fractions has a picture. If you know the picture, you never forget the [c]rule."],
