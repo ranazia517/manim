@@ -3,7 +3,7 @@ lesson({
   about: "Kepler looked for the law of the planets for years. With logarithms you can find it in a minute. Turn a curve into a straight line, read off the gradient and the intercept, and you have the formula.",
   learn: ["Why y = ka^x becomes a line when you plot ln y against x", "Why y = kx^n becomes a line when you plot ln y against ln x", "Find the constants from the gradient and the intercept", "Exam questions with two given points"],
   tags: ["linear law", "ln y against x", "logarithms straight line", "reduction to linear form", "a level maths"],
-  thumb: { scene: 1, at: "e", view: [130, 160, 1000], words: ["Curve into", "line"] },
+  thumb: { scene: 0, at: "e", view: [130, 160, 1000], words: ["Curve into", "line"] },
   scenes: [
     { k: "hook", chapter: "The law of the planets",
       say: ["Here are six planets. How far is each one from the sun, and how long does it need for one trip [a]round?", "Saturn is about ten times as far as the earth, but it needs twenty-nine years. The points lie on a [b]curve. But which curve?", "Our eyes are bad at curves. They are very good at one shape: a straight [c]line.", "So take the log of both numbers. [d!whoosh*0.3]Watch.", "A perfect line! And from its gradient we can read the law of the [e!ding*0.4]planets."],

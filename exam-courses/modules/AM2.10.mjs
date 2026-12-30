@@ -3,7 +3,7 @@ lesson({
   about: "Three new names in trigonometry, and one picture that explains them all. See where the secant and the tangent live on the unit circle, draw the three graphs, and get two identities from Pythagoras.",
   learn: ["sec, cosec and cot as reciprocals", "Where they are on the unit circle", "Their graphs and asymptotes", "1 + tan² = sec² and 1 + cot² = cosec², and equations with them"],
   tags: ["secant cosecant cotangent", "reciprocal trig functions", "trig identities", "sec graph", "a level maths"],
-  thumb: { scene: 1, at: "e", view: [110, 170, 1060], words: ["sec, cosec,", "cot"] },
+  thumb: { words: ["sec, cosec,", "cot"], draw: (s) => { s.f(420, 190, r`\sec\theta = \frac{1}{\cos\theta}`, 130, { w: 900, c: "p" }).in(0.1); s.f(420, 530, r`\operatorname{cosec}\theta = \frac{1}{\sin\theta}`, 130, { w: 900, c: "r" }).in(0.1); s.f(420, 870, r`\cot\theta = \frac{1}{\tan\theta}`, 130, { w: 900, c: "e" }).in(0.1); } },
   scenes: [
     { k: "hook", chapter: "One picture",
       say: ["Here is the unit circle, with an angle theta. The width is cos theta, and the height is sine [a]theta. You know this.", "Now draw a wall that touches the circle on the right. Make the arm longer, until it hits the [b]wall.", "The height on the wall is tan theta. That is where the name tangent comes [c]from: the line that touches.", "And how long is the whole arm? This length is called the [d!ding*0.4]secant.", "When the angle grows towards ninety degrees, both of them grow without [e]end."],

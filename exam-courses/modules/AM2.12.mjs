@@ -3,7 +3,7 @@ lesson({
   about: "Add the waves 3 sin θ and 4 cos θ. You get one single wave again, with height 5. See why, with two turning arrows, and use it to solve equations and to find greatest and least values.",
   learn: ["Why a sin θ + b cos θ is one wave", "How to find R and α", "Solving a sin θ + b cos θ = c", "Greatest and least values without calculus"],
   tags: ["r sin(theta + alpha)", "harmonic form", "a sin x + b cos x", "trigonometric equations", "a level maths"],
-  thumb: { scene: 1, at: "d", view: [110, 170, 1200], words: ["Two waves", "= one wave"] },
+  thumb: { words: ["Two waves", "= one wave"], draw: (s) => { const f = (g) => { const p = []; for (let i = 0; i <= 90; i++) p.push([100 + i * 8, 500 - 75 * g((i / 90) * 2 * Math.PI)]); return p; }; s.ln([[90, 500], [840, 500]], "ink", 5).in(0.1); s.ln(f((x) => 3 * Math.sin(x)), "b", 8, { dash: "22 14" }).in(0.1); s.ln(f((x) => 4 * Math.cos(x)), "g", 8, { dash: "22 14" }).in(0.1); s.ln(f((x) => 3 * Math.sin(x) + 4 * Math.cos(x)), "r", 16).in(0.1); } },
   scenes: [
     { k: "hook", chapter: "Two waves meet",
       say: ["Here is the wave three sine [a]theta. And here is the wave four cos theta.", "Now add them, point by [b]point. What will come out? Something wild?", "No! One perfect single [c!ding*0.4]wave.", "Its height is not seven. It is exactly [d]five. Three, four, five: do you smell a right-angled [e]triangle?"],

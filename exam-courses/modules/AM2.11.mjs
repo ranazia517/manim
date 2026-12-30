@@ -3,7 +3,7 @@ lesson({
   about: "sin(30° + 30°) is not sin 30° + sin 30°. So what is it? One picture with two triangles proves the formulas for sin(A + B) and cos(A + B). From them come exact values and all the double angle formulas.",
   learn: ["Why sin(A + B) is not sin A + sin B", "A proof with two triangles", "sin, cos and tan of A ± B, and exact values such as sin 75°", "The double angle formulas, and three forms of cos 2A"],
   tags: ["compound angle formula", "double angle formula", "sin(a+b) proof", "trigonometry", "a level maths"],
-  thumb: { scene: 2, at: "e", view: [100, 150, 1000], words: ["sin(A + B)", "= ?"] },
+  thumb: { scene: 1, at: "e", view: [100, 150, 1000], words: ["sin(A+B)", "= ?"] },
   scenes: [
     { k: "hook", chapter: "A tempting mistake",
       say: ["Is the sine of a sum the sum of the [a]sines? Let us test it.", "Sine of thirty degrees is a half. So thirty plus thirty would give a half plus a half: [b]one.", "But the sine of sixty is zero point eight six [c!oops*0.4]six. So the rule is wrong.", "Look at the circle. The first thirty degrees lift you by a half. The next thirty lift you by much [d]less.", "So we need the true rule. And a picture will give it to [e]us."],
