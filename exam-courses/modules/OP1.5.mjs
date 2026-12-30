@@ -5,7 +5,7 @@ lesson({
   learn: ["What free fall means, and the value of g", "Why mass does not matter when there is no air", "How to find speed and height with a speed-time graph", "What happens to a ball thrown straight up"],
   tags: ["free fall", "acceleration of free fall", "g 9.8", "hammer and feather", "falling objects physics"],
   refs: ["NASA: The Apollo 15 hammer-feather drop: https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html"],
-  thumb: { scene: 0, at: "c+3.4", words: ["HAMMER", "or FEATHER?"], view: [860, 100, 1060], size: 110 },
+  thumb: { scene: 0, at: "1.end", words: ["HAMMER", "or FEATHER?"], view: [60, 90, 1780], size: 104, y: 490 },
   js: KIT + String.raw`
   window.HAMMER = (s, x, y, z = 1) => s.g(x, y, (g) => { g.box(0, 34, 18, 120, "#b98a52", { st: "ink", sw: 5, r: 5 }); g.box(0, -40, 104, 44, "#8b97a5", { st: "ink", sw: 5, r: 7 }); }).fn((v) => { v.s *= z; });
   window.FEATHER = (s, x, y, z = 1) => s.g(x, y, (g) => { g.ln("M-10 70Q-52 10 -26 -46Q-4 -84 26 -92Q44 -50 30 0Q18 42 -4 66Z", "ink", 4, { fill: "#dfe8f3", o: 1 }); g.ln("M-16 96Q-6 20 22 -82", "ink", 5); [[-34, 10, -6, 24], [-30, -26, 2, -6], [34, -28, 6, -14], [28, 10, 0, 24]].forEach(([a, b, c, d]) => g.ln([[a, b], [c, d]], "q", 3)); }).fn((v) => { v.s *= z; });`,

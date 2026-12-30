@@ -4,7 +4,7 @@ lesson({
   about: "In everyday life we mix up mass and weight. In physics that costs marks. You will learn what each word means, how to measure both, what a gravitational field is, and how to use W = mg on the Earth, on the Moon and on Mars.",
   learn: ["What mass is, and what inertia means", "What weight is, and why it changes on the Moon", "Gravitational field strength, and W = mg", "Beam balance, electronic balance and force meter"],
   tags: ["mass and weight", "gravitational field strength", "inertia", "w = mg", "beam balance"],
-  thumb: { scene: 3, at: "c+1", words: ["MASS is not", "WEIGHT"], view: [60, 130, 1300], size: 108 },
+  thumb: { scene: 0, at: "2.end", words: ["MASS is not", "WEIGHT"], view: [60, 90, 1780], size: 108, y: 490 },
   js: KIT + String.raw`
   // Force meter hanging from x, y: f() is the reading, up to max newtons; returns the place of the hook.
   window.NEWT = (s, x, y, max, f, when, out, step = 1) => { const all = [s.g(0, 0, (g) => { g.ln([[x, y - 60], [x, y]], "k", 7); g.box(x, y + 130, 110, 260, "#fffdf7", { st: "ink", sw: 6, r: 14 }); for (let i = 0; i <= max / step; i++) { const Y = y + 40 + (180 * i * step) / max; g.ln([[x - 50, Y], [x - 20, Y]], "k", 4); g.t(x + 66, Y, String(i * step), 34, { a: "left", w: 120, c: "q" }); } })]; all.push(s.seg(() => [x - 12, y + 40 + (180 * f()) / max, x + 46, y + 40 + (180 * f()) / max], "r", 11)); all.push(s.seg(() => [x, y + 260, x, y + 290 + (60 * f()) / max], "k", 8)); all.forEach((n) => { n.in(when, "fade"); if (out) n.out(out); }); return () => [x, y + 290 + (60 * f()) / max]; };`,

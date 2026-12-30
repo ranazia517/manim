@@ -4,7 +4,7 @@ lesson({
   about: "Why is the door handle so far from the hinges? Because turning needs force and distance. You will calculate moments, use the principle of moments to balance seesaws and beams, and describe the experiment that proves it.",
   learn: ["Moment = force × perpendicular distance from the pivot", "The principle of moments for an object in equilibrium", "How to solve balance problems in three steps", "The experiment to verify the principle"],
   tags: ["moments physics", "principle of moments", "turning effect of a force", "seesaw problem", "moment experiment"],
-  thumb: { scene: 4, at: "d+1", words: ["Balance the", "SEESAW"], view: [60, 110, 1500], size: 122 },
+  thumb: { scene: 4, at: "d+1", words: ["Balance the", "SEESAW"], view: [1090, 330, 800], size: 104, y: 160 },
   js: KIT + String.raw`
   // A beam on a pivot at x, y; k pixels a metre; tilt() in degrees; things(g) draws on the beam with the pivot at 0, 0.
   window.BEAM = (s, x, y, L, R, tilt, when, things, { out, c = "#d9a868", h = 26 } = {}) => { const a = s.g(x, y, (g) => { g.box((R - L) / 2, 0, L + R, h, c, { st: "ink", sw: 6, r: 4 }); things && things(g); g.dot(0, 0, 10, "ink"); }).in(when, "fade").fn((v) => { v.a = tilt(); }), b = s.poly([[x, y + h / 2], [x - 50, y + h / 2 + 96], [x + 50, y + h / 2 + 96]], "#8b97a5", { o: 1, st: "ink", sw: 6 }).in(when, "fade"); if (out) { a.out(out); b.out(out); } return a; };`,

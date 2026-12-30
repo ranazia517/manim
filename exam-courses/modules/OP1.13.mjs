@@ -4,7 +4,7 @@ lesson({
   about: "Whirl a ball on a string and let go. Which way does it fly? You will find the force behind every circle, from a car on a bend to the Moon, and learn how speed, radius and mass are connected with it. No formula needed at O Level, only clear reasoning.",
   learn: ["Why moving in a circle at constant speed still needs a force", "The direction of that force, and what supplies it", "How force, speed, radius and mass are connected", "What happens when the force disappears"],
   tags: ["circular motion", "centripetal force", "force perpendicular to motion", "why does the moon orbit", "car on a bend"],
-  thumb: { scene: 0, at: "b+0.6", words: ["Let go:", "WHICH WAY?"], view: [60, 110, 1500], size: 122 },
+  thumb: { scene: 0, at: "b+0.2", words: ["Let go:", "WHICH WAY?"], view: [260, 160, 1500], size: 112, y: 490 },
   js: KIT + String.raw`
   // A ball on a circle round x, y; an(t) is its angle in degrees, measured anticlockwise from the right. Returns its place.
   window.PLACE = (x, y, R, a) => [x + R * Math.cos((a * Math.PI) / 180), y - R * Math.sin((a * Math.PI) / 180)];

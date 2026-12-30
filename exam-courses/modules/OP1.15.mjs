@@ -4,7 +4,7 @@ lesson({
   about: "One finger can hold up a whole broom, if you find the right point. That point is the centre of gravity. You will find it for any flat shape with a plumb line, use it in moments, and see what decides whether a thing falls over.",
   learn: ["What is meant by the centre of gravity", "The plumb line experiment for a plane lamina", "How to use the weight of a beam in moments", "How the height of the centre of gravity and the base affect stability"],
   tags: ["centre of gravity", "plumb line experiment", "stability physics", "plane lamina", "why do things fall over"],
-  thumb: { scene: 3, at: "c", words: ["When does it", "FALL OVER?"], view: [60, 110, 1500], size: 118 },
+  thumb: { scene: 3, at: "c", words: ["When does it", "FALL OVER?"], view: [360, 280, 1300], size: 108, y: 490 },
   js: KIT + String.raw`
   // An irregular flat card; its centre of gravity is at 0, 0.
   window.CARD0 = (() => { const P = [[-150, -170], [40, -210], [210, -70], [150, 130], [-20, 190], [-190, 60]]; let A = 0, X = 0, Y = 0; P.forEach(([x, y], i) => { const [u, v] = P[(i + 1) % P.length], c = x * v - u * y; A += c; X += (x + u) * c; Y += (y + v) * c; }); X /= 3 * A; Y /= 3 * A; return P.map(([x, y]) => [x - X, y - Y]); })();

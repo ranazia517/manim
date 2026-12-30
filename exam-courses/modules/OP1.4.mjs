@@ -4,7 +4,7 @@ lesson({
   about: "Two graphs that look alike and mean different things. You will read a journey from the shape of a line, get speed and acceleration from a gradient, and get distance from the area under a speed-time graph, step by step.",
   learn: ["What rest, constant speed, acceleration and deceleration look like on each graph", "Speed from the gradient of a distance-time graph", "Acceleration from the gradient of a speed-time graph", "Distance from the area under a speed-time graph"],
   tags: ["distance time graph", "speed time graph", "area under graph", "gradient of graph physics", "motion graphs"],
-  thumb: { scene: 5, at: "c+1", words: ["The AREA is", "the DISTANCE"], view: [60, 120, 1240], size: 104 },
+  thumb: { scene: 5, at: "c+1", words: ["The AREA is", "the DISTANCE"], view: [100, 120, 1700], size: 100, y: 490 },
   js: KIT + String.raw`
   // A trolley on a rail under a graph: f(t) is its place in metres.
   window.RAIL = (s, x0, x1, y, m, f, when) => { const X = (v) => x0 + ((x1 - x0) * v) / m; s.g(0, 0, (g) => { g.ln([[x0 - 50, y + 34], [x1 + 60, y + 34]], "k", 7); for (let i = 0; i <= m; i += m / 5) { g.ln([[X(i), y + 34], [X(i), y + 52]], "k", 5); g.t(X(i), y + 82, String(i) + " m", 38, { c: "q", w: 200 }); } }).in(when, "fade"); s.car(0, y, 0.52, "#c8381a").in(when, "fade").fn((v) => { v.x = X(f()); v.y = y + 2; }); };`,

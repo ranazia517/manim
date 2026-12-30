@@ -4,7 +4,7 @@ lesson({
   about: "Why does a car crush itself on purpose in a crash? Momentum knows the answer. You will use p = mv, find speeds after collisions with conservation of momentum, and see how a longer time makes a force small enough to survive.",
   learn: ["Momentum p = mv, and why its direction matters", "Conservation of momentum in one dimension", "Impulse = force × time = change in momentum", "Why airbags and crumple zones save lives"],
   tags: ["momentum", "impulse", "conservation of momentum", "crumple zones", "collision problems"],
-  thumb: { scene: 6, at: "c", words: ["Crush the car,", "SAVE THE DRIVER"], view: [60, 120, 1400], size: 88 },
+  thumb: { scene: 6, at: "c", words: ["Crush the car,", "SAVE THE DRIVER"], view: [60, 280, 1800], size: 92, y: 500 },
   js: KIT + String.raw`
   // A trolley, wheels on y; w wide; t is written on it.
   window.TRO = (s, x, y, w, c, t, when, { h = 90, tc = "w", size = 50 } = {}) => s.g(0, y, (g) => { g.box(0, -h / 2 - 26, w, h, c, { st: "ink", sw: 6, r: 8 }); [-w * 0.3, w * 0.3].forEach((p) => { g.dot(p, -22, 22, "ink"); g.dot(p, -22, 8, "#c3cad2"); }); g.t(0, -h / 2 - 28, t, size, { c: tc, w: 400 }); }).in(when, "fade").fn((v) => { v.x = x(); });`,

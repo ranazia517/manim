@@ -4,7 +4,7 @@ lesson({
   about: "A thin heel presses on the floor harder than an elephant. You will learn why, calculate pressure on solid surfaces and deep in the sea, prove that a liquid pushes at right angles to a surface, and measure the weight of the air with a column of mercury.",
   learn: ["Pressure as force per unit area, in pascals", "Why large areas give small pressure", "Δp = ρgΔh for liquids", "How a barometer measures atmospheric pressure"],
   tags: ["pressure", "pressure in liquids", "barometer", "atmospheric pressure", "p = f/a"],
-  thumb: { scene: 0, at: "c+1", words: ["Who presses", "HARDER?"], view: [60, 120, 1600], size: 122 },
+  thumb: { scene: 0, at: "c+1", words: ["Who presses", "HARDER?"], view: [60, 200, 1780], size: 104, y: 505 },
   js: KIT + String.raw`
   window.ELE = (s, x, y, z, when) => s.g(x, y, (g) => { const F = "#9aa3ae", o = { fill: F, o: 1 }; [-150, -90, 60, 120].forEach((a) => g.box(a, -65, 62, 130, F, { st: "ink", sw: 6, r: 8 })); g.ln("M-200 -120Q-210 -290 -20 -300Q170 -300 180 -170Q180 -100 100 -95H-150Q-196 -95 -200 -120Z", "ink", 6, o); g.ln("M150 -250Q190 -340 270 -310Q330 -280 318 -190Q310 -90 330 -40Q340 -10 312 -8Q286 -10 284 -60Q280 -130 250 -160Q190 -150 150 -200Z", "ink", 6, o); g.ln("M170 -290Q110 -300 110 -220Q120 -160 180 -170Q206 -230 170 -290Z", "ink", 6, { fill: "#b7bec8", o: 1 }); g.dot(262, -246, 9, "ink"); g.ln("M-200 -200Q-236 -170 -224 -120", "ink", 7); }).in(when, "fade").fn((v) => { v.s = z; });`,
   scenes: [
