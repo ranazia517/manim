@@ -4,7 +4,7 @@ lesson({
   about: "Why is a dam so much thicker at the bottom? This lesson defines density and pressure, derives the equation for the pressure of a column of liquid in the four lines the exam wants, and uses it for divers, for tubes with two liquids and for a manometer.",
   learn: ["The definitions of density and pressure", "How to derive the pressure of a liquid column, step by step", "Why only depth counts, not the shape of the container", "How to compare two liquids in a U-tube"],
   tags: ["pressure in fluids", "hydrostatic pressure", "density", "derive p = rho g h", "manometer", "u-tube"],
-  thumb: { scene: 3, at: "d", words: ["Δp = ρgΔh", "derived"], view: [820, 130, 1080], size: 124 },
+  thumb: { words: ["Δp =&nbsp;ρgΔh", "derived"], draw: (s) => { s.box(430, 560, 720, 640, "#8fc3e8", { st: "none", r: 0 }).in(0.1); s.ln([[70, 240], [790, 240]], "b", 8).in(0.1); s.box(370, 500, 220, 520, "#4f8fd0", { st: "ink", r: 0 }).in(0.1); s.arr(560, 250, 560, 755, "k", 10).in(0.1); s.arr(560, 750, 560, 245, "k", 10).in(0.1); s.f(645, 500, r`\Delta h`, 90, { w: 160 }).in(0.1); [300, 370, 440].forEach((x) => s.arr(x, 770, x, 865, "r", 13).in(0.1)); s.f(370, 500, r`\rho`, 110, { c: "w", w: 120 }).in(0.1); } },
   js: kit,
   scenes: [
     { k: "hook", chapter: "Why dams are thick at the bottom",

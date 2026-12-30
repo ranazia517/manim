@@ -4,7 +4,7 @@ lesson({
   about: "A bridge must not move and must not turn. This lesson turns these two conditions into two tools, the principle of moments and the closed vector triangle, and uses them on a beam, a hanging picture, a lamp and a sign on a cable.",
   learn: ["The two conditions for equilibrium", "The principle of moments, and how to choose the best pivot", "How to draw and use a closed vector triangle", "How to solve a hinged beam held by a cable"],
   tags: ["equilibrium", "principle of moments", "vector triangle", "coplanar forces", "hinged beam", "tension in cable"],
-  thumb: { scene: 5, at: "c", words: ["Forces in", "equilibrium"], view: [40, 130, 1500], size: 124 },
+  thumb: { words: ["Forces in", "equilibrium"], draw: (s) => { s.dot(420, 210, 14, "k").in(0.1); s.ln([[200, 480], [420, 210], [640, 480]], "k", 6).in(0.1); s.box(420, 600, 520, 250, "#b98a4e", { st: "ink", r: 6 }).in(0.1); s.box(420, 600, 450, 180, "#cfe5f5", { st: "ink", r: 2 }).in(0.1); s.poly([[230, 688], [360, 545], [440, 630], [520, 560], [610, 688]], "#5f8f4e", { o: 1, sw: 0 }).in(0.1); s.dot(560, 550, 24, "#ffd257").in(0.1); s.arr(200, 480, 326, 325, "r", 15).in(0.1); s.arr(640, 480, 514, 325, "r", 15).in(0.1); s.f(190, 350, "T", 90, { c: "r", w: 100 }).in(0.1); s.f(650, 350, "T", 90, { c: "r", w: 100 }).in(0.1); s.arr(420, 725, 420, 900, "g", 15).in(0.1); s.f(500, 850, "W", 90, { c: "g", w: 140 }).in(0.1); } },
   js: kit,
   scenes: [
     { k: "hook", chapter: "A seesaw that balances",

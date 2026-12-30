@@ -4,7 +4,7 @@ lesson({
   about: "A ball dropped and a ball thrown sideways from the same height land at the same moment. This lesson shows why, splits a projectile into a horizontal and a vertical motion, and solves the three kinds of question the exam asks: thrown horizontally, thrown at an angle, and thrown from a height.",
   learn: ["Why the horizontal and the vertical motion do not affect each other", "How to resolve the starting velocity into components", "How to find time, height, range and landing velocity", "What air resistance changes, in words"],
   tags: ["projectile motion", "projectiles a level physics", "range of a projectile", "horizontal launch", "components of velocity"],
-  thumb: { scene: 4, at: "c", words: ["Projectile", "motion"], view: [40, 130, 1500], size: 124 },
+  thumb: { words: ["Projectile", "motion"], draw: (s) => { s.ln("M150 800Q475 20 800 800", "k", 6, { dash: "16 14" }).in(0.1); s.ln([[110, 800], [850, 800]], "k", 9).in(0.1); [[0.16, 1], [0.5, 1], [0.84, 1]].forEach(([u]) => { const x = 150 + 650 * u, y = 800 - 1560 * u * (1 - u), vy = -330 * (1 - 2 * u); s.arr(x, y, x + 150, y, "b", 12).in(0.1); if (Math.abs(vy) > 5) s.arr(x, y, x, y + vy * 0.75, "g", 12).in(0.1); s.dot(x, y, 28, "r", { st: "ink" }).in(0.1); }); } },
   js: kit,
   scenes: [
     { k: "hook", chapter: "Two balls, one table",

@@ -4,7 +4,7 @@ lesson({
   about: "Every F = ma problem is solved with the same three steps: draw the forces on one body, find the resultant along the motion, and write F = ma. This lesson does it for a person in a lift, a box on a slope, a car with a trailer, and two masses over a pulley.",
   learn: ["A three-step method for every F = ma problem", "Why you feel heavier and lighter in a lift", "How to resolve the weight on a slope", "How to find the tension between two connected bodies"],
   tags: ["F = ma", "newton's second law problems", "lift problem", "inclined plane", "connected particles", "tension"],
-  thumb: { scene: 3, at: "c", words: ["Using", "F = ma"], view: [820, 130, 1080], size: 130 },
+  thumb: { words: ["Using", "F = ma"], draw: (s) => { s.box(420, 540, 300, 330, "#e9dfc8", { st: "ink", r: 8 }).in(0.1); s.man(420, 695, 1.25, "#2467b3").in(0.1); s.arr(420, 370, 420, 150, "r", 16).in(0.1); s.f(490, 220, "T", 96, { c: "r", w: 120 }).in(0.1); s.arr(420, 710, 420, 900, "g", 16).in(0.1); s.f(520, 840, "mg", 90, { c: "g", w: 180 }).in(0.1); s.arr(690, 640, 690, 430, "b", 14).in(0.1); s.f(750, 530, "a", 96, { c: "b", w: 100 }).in(0.1); } },
   js: kit,
   scenes: [
     { k: "hook", chapter: "The scales in the lift",

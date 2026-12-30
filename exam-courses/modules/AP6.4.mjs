@@ -4,7 +4,7 @@ lesson({
   about: "Five long questions in the style of 9702 Paper 2, each one mixing two or three topics: uncertainty and density, a projectile with energy, an explosion with a spring, a beam held by a wire, and a sphere falling through oil. Pause before each one and try it first.",
   learn: ["How to start a long question", "How to join ideas from different topics", "How the marks are given, line by line", "How to check an answer in a few seconds"],
   tags: ["9702 paper 2", "as physics exam questions", "mechanics exam questions", "worked solutions", "structured questions"],
-  thumb: { scene: 4, at: "d", words: ["5 exam", "questions"], view: [820, 330, 1060], size: 140 },
+  thumb: { words: ["5&nbsp;exam", "questions"], draw: (s) => { s.box(440, 540, 600, 740, "#fffdf7", { st: "ink", r: 14 }).in(0.1); [1, 2, 3, 4, 5].forEach((n) => { const y = 160 + n * 126; s.dot(225, y, 40, "p", { t: String(n), size: 52 }).in(0.1); s.ln([[300, y - 14], [590, y - 14]], "q", 10).in(0.1); s.ln([[300, y + 20], [510, y + 20]], "q", 10).in(0.1); s.yes(670, y, 1.1).in(0.1); }); } },
   js: kit,
   scenes: [
     { k: "hook", chapter: "How to start a long question",

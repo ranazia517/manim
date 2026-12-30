@@ -7,7 +7,7 @@ lesson({
   about: "Why does an egg survive a fall onto a cushion but not onto stone? This lesson builds the A Level definition of force, the rate of change of momentum, and uses it with all three of Newton's laws, on tennis balls, water jets and people who land from a jump.",
   learn: ["What mass and weight really are", "Momentum as a vector, and why the sign matters", "Force as rate of change of momentum, and when it becomes F = ma", "Newton's three laws, in words that earn the marks"],
   tags: ["newton's laws", "momentum", "rate of change of momentum", "impulse", "force and momentum a level"],
-  thumb: { scene: 4, at: "c", words: ["Force is", "Δp / Δt"], view: [40, 130, 1500], size: 130 },
+  thumb: { words: ["Force is", "Δp / Δt"], draw: (s) => { s.dot(430, 480, 95, "#c9dd3c", { st: "ink" }).in(0.1); s.ln("M365 415Q430 480 365 545M495 415Q430 480 495 545", "w", 9).in(0.1); s.arr(570, 440, 790, 440, "r", 14).in(0.1); s.f(690, 370, "u", 90, { c: "r", w: 120 }).in(0.1); s.arr(300, 520, 60, 520, "b", 14).in(0.1); s.f(170, 600, "v", 90, { c: "b", w: 120 }).in(0.1); s.f(430, 790, r`F = \frac{\Delta p}{\Delta t}`, 120, { w: 600 }).in(0.1); } },
   js,
   scenes: [
     { k: "hook", chapter: "The egg and the cushion",
