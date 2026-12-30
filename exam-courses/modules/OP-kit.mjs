@@ -22,6 +22,29 @@ export const KIT = String.raw`
   // A flat mirror from a to b; the strokes are on its back: side 1 or -1.
   window.MIRR = (s, [x0, y0], [x1, y1], when, side = 1) => s.g(0, 0, (g) => { const L = Math.hypot(x1 - x0, y1 - y0), u = [(x1 - x0) / L, (y1 - y0) / L], n = [-u[1] * side, u[0] * side]; g.ln([[x0, y0], [x1, y1]], "b", 10); for (let k = 14; k < L; k += 34) g.ln([[x0 + u[0] * k, y0 + u[1] * k], [x0 + u[0] * (k - 16) + n[0] * 26, y0 + u[1] * (k - 16) + n[1] * 26]], "q", 5); }).in(when, "fade");
 `;
+// Magnets, charges and circuits, for unit 4. Use: js: KIT + EL
+export const EL = String.raw`
+  // Direction (degrees, clockwise on the screen from the right) of the field of a bar magnet along x with its north pole at +L, at dx, dy from its middle.
+  window.BDIR = (dx, dy, L = 130) => { const f = (u, k) => { const p = dx - u, r = Math.hypot(p, dy) ** 3 + 1; return [(k * p) / r, (k * dy) / r]; }, a = f(L, 1), b = f(-L, -1); return (Math.atan2(a[1] + b[1], a[0] + b[0]) * 180) / Math.PI; };
+  // One field line of the bar magnet: points from north to south that leave the north pole at the angle w (from the axis, upwards; m = -1 downwards).
+  window.FPATH = (L, w, m = 1, h = 5, far = 2000) => { let p = L + 14 * Math.cos(w), q = -14 * Math.sin(w) * m; const P = []; for (let i = 0; i < 4000; i++) { P.push([p, q]); const a = (BDIR(p, q, L) * Math.PI) / 180; p += h * Math.cos(a); q += h * Math.sin(a); if (Math.hypot(p + L, q) < 12 || Math.hypot(p, q) > far) break; } return P; };
+  // Field lines inside the frame [x0, y0, x1, y1], each with an arrow.
+  window.FLINES = (s, x, y, L, list, [x0, y0, x1, y1], when, c = "b", w = 5) => s.g(0, 0, (g) => list.forEach((z) => [1, -1].forEach((m) => { const P = FPATH(L, z, m).map(([a, b]) => [a + x, b + y]), R = []; let k = []; P.forEach((q) => { if (q[0] > x0 && q[0] < x1 && q[1] > y0 && q[1] < y1) k.push(q); else { if (k.length > 5) R.push(k); k = []; } }); if (k.length > 5) R.push(k); if (R.length === 1 && Math.hypot(R[0].at(-1)[0] - x + L, R[0].at(-1)[1] - y) > 40) R.push(R[0].map(([a, b]) => [2 * x - a, b]).reverse()); R.forEach((k) => { g.ln(k, c, w); const i = Math.floor(k.length / 2), a = Math.atan2(k[i + 3][1] - k[i][1], k[i + 3][0] - k[i][0]), at = (u, v) => [k[i][0] + u * Math.cos(a) - v * Math.sin(a), k[i][1] + u * Math.sin(a) + v * Math.cos(a)]; g.poly([at(18, 0), at(-12, 13), at(-12, -13)], c, { o: 1 }); }); }))).in(when, "fade");
+  // Iron filings round a bar magnet at x, y (half length L), in an ellipse rx by ry.
+  window.FILI = (s, x, y, L, rx, ry, when, { n = 900, w = 2 * L + 60, h = 110 } = {}) => s.g(x, y, (g) => { let d = ""; for (let i = 0; i < n; i++) { const r = Math.sqrt(rnd(i * 3 + 1)), q = rnd(i * 3 + 2) * 2 * Math.PI, p = rx * r * Math.cos(q), t = ry * r * Math.sin(q); if (Math.abs(p) < w / 2 && Math.abs(t) < h / 2) continue; const a = ((BDIR(p, t, L) + (rnd(i * 3) - 0.5) * 14) * Math.PI) / 180, k = 11; d += "M" + (p - k * Math.cos(a)).toFixed(1) + " " + (t - k * Math.sin(a)).toFixed(1) + "L" + (p + k * Math.cos(a)).toFixed(1) + " " + (t + k * Math.sin(a)).toFixed(1); } g.ln(d, "#4a4f58", 4); }).in(when, "fade");
+  // A paper clip, about 50 by 120.
+  window.CLIP = (s, x, y, z, when, a = 0) => s.g(x, y, (g) => g.ln("M-22 40V-40Q-22 -62 0 -62Q22 -62 22 -40V34Q22 52 6 52Q-10 52 -10 34V-30Q-10 -42 0 -42Q10 -42 10 -30V24", "#6f7885", 8)).in(when, "fade").fn((v) => { v.s *= z; v.a = a; });
+  // Arrows of the field round a charge at x, y: from r0 to r1, n of them; way 1 outwards, -1 inwards.
+  window.RADF = (s, x, y, r0, r1, n, way, when, c = "b", w = 7) => s.g(x, y, (g) => { for (let i = 0; i < n; i++) { const a = (2 * Math.PI * (i + 0.5)) / n, u = Math.cos(a), v = Math.sin(a), m = (r0 + r1) / 2 + 10 * way, h = 17; g.ln([[r0 * u, r0 * v], [r1 * u, r1 * v]], c, w); g.poly([[m + h * way, 0], [m - h * way, 13], [m - h * way, -13]].map(([p, q]) => [p * u - q * v, p * v + q * u]), c, { o: 1 }); } }).in(when, "fade");
+  // The sign on a thing: a small red plus or blue minus.
+  window.SGN = (s, x, y, k, when, r = 20) => s.charge(x, y, k > 0 ? "+" : "−", r).in(when);
+  // Closed circuit from corners: straight wires between the points.
+  window.WIRES = (s, when, ...P) => P.forEach((p) => s.ln(p, "ink", 8).in(when, "fade"));
+  // Lamp with light round it: f() from 0 (dark) to 1 (bright).
+  window.GLOW = (s, x, y, f, when, z = 1) => { const n = s.g(x, y, (g) => { for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; g.ln([[58 * Math.cos(a), 58 * Math.sin(a)], [88 * Math.cos(a), 88 * Math.sin(a)]], "gold", 9); } g.dot(0, 0, 44, "#ffd257"); }).in(when, "fade").fn((v) => { v.s = z * (0.8 + 0.2 * f()); v.o = Math.min(1, Math.max(0, f())); }); return n; };
+  // A switch between p and q: shut() from 0 (open) to 1 (closed).
+  window.SW = (s, p, q, shut, when) => { const L = Math.hypot(q[0] - p[0], q[1] - p[1]), u = [(q[0] - p[0]) / L, (q[1] - p[1]) / L], m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], a = [m[0] - u[0] * 45, m[1] - u[1] * 45], b = [m[0] + u[0] * 45, m[1] + u[1] * 45]; s.ln([p, a], "ink", 8).in(when, "fade"); s.ln([b, q], "ink", 8).in(when, "fade"); s.seg(() => { const g = (-32 * (1 - shut()) * Math.PI) / 180, c = Math.cos(g), d = Math.sin(g); return [a[0], a[1], a[0] + 94 * (u[0] * c - u[1] * d), a[1] + 94 * (u[0] * d + u[1] * c)]; }, "ink", 8).in(when, "fade"); [a, b].forEach((z) => s.dot(z[0], z[1], 10, "ink").in(when, "fade")); };
+`;
 // Questions: a number and its unit stay on one line.
 const make = globalThis.lesson;
 globalThis.lesson = (o) => { for (const z of o.scenes) if (z.q) z.q = z.q.replace(/(\d) (?=(?:m|s|N|kg|g|J|kJ|MJ|W|kW|MW|V|A|mA|C|cm|mm|km|h|min|Pa|kPa|Hz|kHz|MHz|Ω|kΩ|°C|K|cm³|m³|days|years|minutes|hours|turns)(?![A-Za-z]))/g, "$1\u00a0"); return make(o); };
