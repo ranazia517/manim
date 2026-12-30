@@ -34,6 +34,9 @@ class Kokoro:
 
 
 build_voice.Kokoro = Kokoro
+times = build_voice.word_times
+# build.mjs lets the voice say "eigh" for the letter a; the drawings look for the word "a"
+build_voice.word_times = lambda *q: [("a" if w == "eigh" else w, s) for w, s in times(*q)]
 for name in [next((HERE / "lessons").glob(n + "-*")).name for n in sys.argv[1:]]:
     lesson = HERE / "lessons" / name
     (lesson / "assets/speech.wav").unlink(missing_ok=True)

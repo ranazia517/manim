@@ -10,7 +10,7 @@ for (const l of process.argv.slice(2)) {
   const o = JSON.parse(readFileSync(join(dir, "script.json"))); let t = o.lead_in, js = "// draft\nwindow.CUES = {\n";
   for (const line of o.lines) {
     const a = t, w = [];
-    for (const raw of (line.say || line.text).split(/\s+/)) { const c = raw.toLowerCase().replace(/[^\p{L}\p{N}_'-]/gu, ""); if (!c) continue; w.push([c, +t.toFixed(2)]); t += 0.13 + 0.052 * c.length + (/[.?!:]$/.test(raw) ? 0.5 : /[,;]$/.test(raw) ? 0.28 : 0); }
+    for (const raw of (line.say || line.text).split(/\s+/)) { const c = raw.toLowerCase().replace(/[^\p{L}\p{N}_'-]/gu, "").replace(/^eigh$/, "a"); if (!c) continue; w.push([c, +t.toFixed(2)]); t += 0.13 + 0.052 * c.length + (/[.?!:]$/.test(raw) ? 0.5 : /[,;]$/.test(raw) ? 0.28 : 0); }
     js += `  ${line.id}: [${a.toFixed(3)}, ${t.toFixed(3)}, ${JSON.stringify(w)}],\n`; t += line.pause;
   }
   writeFileSync(file, `${js}};\nwindow.TOTAL = ${(t + o.tail).toFixed(3)};\n`);

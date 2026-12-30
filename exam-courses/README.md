@@ -40,3 +40,4 @@ Videos, voices and pictures are never committed.
 The voice reads a lone "a" as the article ("uh"). `build.mjs` finds the places where it is a letter ("two a plus d", "point A", "Part a.") and gives the voice
 "eigh"; captions keep the a. The rules look at the next word (`NEXT`), so they can miss one ("a sine b x"): write `a~` there. The other way round, "a k" or "a x" as an
 article plus a letter is taken for two letters: write "a letter k" or "a value of x". See all lines that changed: `grep '"say"' lessons/<ID>-*/script.json`.
+A mark may stand on the letter itself (`[a]a.`): the timings call the spoken "eigh" "a" again.
