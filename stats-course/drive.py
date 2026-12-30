@@ -1,8 +1,9 @@
 """What goes to Google Drive, and the links that came back.
   python3 drive.py list 1.1 1.2 ...            title, type and file reference of each file to upload
   python3 drive.py links 1.1 VIDEO CAPTIONS THUMBNAIL   ids of the uploaded files, kept in links.json"""
-import datetime, hashlib, json, shutil, sys, zipfile
+import datetime, hashlib, io, json, shutil, sys, zipfile
 from pathlib import Path
+from PIL import Image
 HERE, OUT = Path(__file__).resolve().parent, Path("/mnt/project-files/stats-course")
 slug = lambda n: next(p.name for p in (HERE / "lessons").iterdir() if p.name.startswith(n + "-"))
 def words(p):  # the texts for YouTube, ready to paste
@@ -21,15 +22,19 @@ elif sys.argv[1] == "videos":  # one line per video, for modules whose captions 
             if small.stat().st_mtime < v.stat().st_mtime: sys.exit(f"{s}: the Drive copy is older than the video, finish.py is not done")
             v = d / f"{s}-small.mp4"; shutil.copyfile(small, v)
         print(f"sha256:{hashlib.sha256(v.read_bytes()).hexdigest()}:{v}")
-elif sys.argv[1] == "zip":  # captions and thumbnails of a module in one file, or in two if it's too big for the connector
+elif sys.argv[1] == "zip":  # captions and thumbnails of a module in one file
     m = sys.argv[2]; (HERE / "zips").mkdir(exist_ok=True)
     L = sorted((p for p in (HERE / "lessons").iterdir() if p.name.startswith(m + ".")), key=lambda p: int(p.name.split("-")[0].split(".")[1]))
-    size = lambda ps: sum((p / "thumbnail.png").stat().st_size + 3000 for p in ps); k = -(-size(L) // 7_300_000); c = -(-len(L) // k)
-    for i in range(k):
-        ps = L[i * c:(i + 1) * c]; z = HERE / "zips" / (f"Module {int(m):02d} - captions, thumbnails and YouTube text" + (f", part {i + 1}" if k > 1 else "") + ".zip")
+    z = HERE / "zips" / f"Module {int(m):02d} - captions, thumbnails and YouTube text.zip"
+    for jpg in (False, True):  # always one zip: if the PNG pictures are too big for the connector, high quality JPEG instead
         with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as f:
-            for p in ps: f.write(p / "captions.srt", f"{p.name}.srt"); f.write(p / "thumbnail.png", f"{p.name}.png"); f.writestr(f"{p.name}.txt", words(p))
-        print(f"sha256:{hashlib.sha256(z.read_bytes()).hexdigest()}:{z}", round(z.stat().st_size / 1e6, 1), "MB", ps[0].name.split("-")[0], "to", ps[-1].name.split("-")[0])
+            for p in L:
+                f.write(p / "captions.srt", f"{p.name}.srt"); f.writestr(f"{p.name}.txt", words(p))
+                if jpg:
+                    b = io.BytesIO(); Image.open(p / "thumbnail.png").convert("RGB").save(b, "JPEG", quality=95, subsampling=0); f.writestr(f"{p.name}.jpg", b.getvalue())
+                else: f.write(p / "thumbnail.png", f"{p.name}.png")
+        if z.stat().st_size < 7_300_000: break
+    print(f"sha256:{hashlib.sha256(z.read_bytes()).hexdigest()}:{z}", round(z.stat().st_size / 1e6, 1), "MB", len(L), "lessons")
 elif sys.argv[1] == "ziplinks":  # ziplinks ZIP_ID 2.1 VIDEO_ID 2.2 VIDEO_ID ...
     zid = sys.argv[2]
     for n, vid in zip(sys.argv[3::2], sys.argv[4::2]):
