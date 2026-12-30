@@ -3,7 +3,7 @@ lesson({
   about: "Two skills in one lesson. First, a straight line and a curve: how to solve one linear and one quadratic equation together. Then equations that do not look quadratic at all, until you replace x squared or root x by a single letter.",
   learn: ["What the solutions mean: the points where two graphs meet", "Substitution, step by step, without sign mistakes", "Turning x⁴, x⁶ or √x equations into quadratics", "Which answers to keep and which to reject"],
   tags: ["simultaneous equations", "hidden quadratics", "disguised quadratic", "substitution method", "equations in root x"],
-  thumb: { scene: 0, at: "c", words: ["A quadratic", "IN DISGUISE"], view: [900, 130, 960] },
+  thumb: { scene: 0, at: "c", words: ["Quadratic", "in disguise"], view: [900, 130, 960] },
   scenes: [
     { k: "hook", chapter: "An equation in disguise",
       say: ["Look at this equation. x to the power four, minus five x squared, plus four, equals zero. There is no formula for this on your [a]formula sheet.", "But its graph crosses the axis four times, so there should be four [b!pop]answers.", "Here is the secret. It is only a quadratic wearing a [c!whoosh*0.3]costume. Take the costume off, and you solve it in one minute.", "We will do that in the second half. First, a skill that you need all through Paper One: solving a line and a curve [d]together."],
