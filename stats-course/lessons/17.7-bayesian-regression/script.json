@@ -1,0 +1,178 @@
+{
+ "title": "17.7 Bayesian regression",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Bayesian Linear Regression Explained Visually | Statistics 17.7",
+  "about": "Least squares gives you one line. Bayes gives you all the lines that are still possible, and how probable each one is. We watch them gather as the data come in, answer questions directly from the draws, and find ridge and lasso hidden in the priors.",
+  "learn": [
+   "One line or many?",
+   "Lines that gather",
+   "Questions to the draws",
+   "Two bands",
+   "Ridge and lasso are priors",
+   "In code"
+  ],
+  "references": [
+   "Gelman, Hill and Vehtari, Regression and Other Stories, free online: https://avehtari.github.io/ROS-Examples/",
+   "Bayesian Data Analysis, free online: https://sites.stat.columbia.edu/gelman/book/",
+   "Cars data, R datasets: https://vincentarelbundock.github.io/Rdatasets/doc/datasets/cars.html"
+  ],
+  "tags": [
+   "bayesian regression",
+   "brms",
+   "bambi",
+   "posterior",
+   "ridge prior",
+   "linear regression"
+  ],
+  "next": "17.8 Hierarchical models"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Fifty cars from the nineteen twenties: how fast do they drive, and how long's the stopping distance? Least squares draws a line. Per mile an hour, almost four feet more.",
+   "pause": 0.55,
+   "chapter": "Many lines"
+  },
+  {
+   "id": "s0l2",
+   "text": "One line. But surely another one, a little steeper, would fit almost as well? Or one that starts a little higher? Of course. There are infinitely many lines that could've produced these points.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Bayesian regression gives each of them a probability. You don't get one slope, but a distribution of slopes. Not one line, but a whole bundle. And everything you want to know, you ask the bundle.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Let's watch it happen. Before the first car: only the prior. Lines in all directions, but not completely wild ones.",
+   "pause": 0.55,
+   "chapter": "They gather"
+  },
+  {
+   "id": "s1l2",
+   "text": "Two cars. The lines turn towards them, but there's still a lot of freedom. Six cars. Twelve. Twenty-five. The bundle gathers, like iron filings around a magnet. All fifty: a narrow strand.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "On the right, you see the same thing in another way. Each line's one point: its slope, and its level. The cloud of possible lines shrinks. That's the posterior, now in two dimensions. With twenty predictors, it'd be a cloud in twenty-one dimensions. You can't draw that any more, but the idea stays exactly the same.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now you've got four thousand draws of the slope in your computer. And you ask. What's the average? Three point nine. Where do ninety-five percent lie? Between three point one and four point eight.",
+   "pause": 0.55,
+   "chapter": "Ask the draws"
+  },
+  {
+   "id": "s2l2",
+   "text": "Is the slope greater than three? Count: in ninety-nine percent of the draws. Try doing that with a p-value: you'd need a new test for every question.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "And you can combine things. How long's the stopping distance at twenty miles an hour, and by how much is it longer than at ten? In every single draw, you calculate the difference, and you've got its distribution. The ratio of two coefficients, the peak of a parabola, the profit from a price: the same trick. Whatever you can calculate from the parameters, you can also calculate with all their uncertainty.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "From the bundle, two bands come out by themselves. The narrow one: where does the line itself run? At twenty miles an hour, the average stopping distance lies between fifty-five and sixty-seven feet.",
+   "pause": 0.55,
+   "chapter": "Two bands"
+  },
+  {
+   "id": "s3l2",
+   "text": "And the wide one: where does the next single car end up? For that, add the scatter to each draw. Between thirty and ninety-three feet. For driving, the second one's the important one: you're not braking an average, but your own car.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And look down on the left. For slow cars, the band goes below zero. A negative stopping distance! The model's dreaming nonsense. So the check from the last lesson has found something here, too. Speed squared, or a positive distribution, would be the next step.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Do you remember ridge regression from module fourteen? It punished large coefficients, with the sum of squares. It seemed like a trick. Now look at it with Bayesian eyes.",
+   "pause": 0.55,
+   "chapter": "Hidden priors"
+  },
+  {
+   "id": "s4l2",
+   "text": "Give each coefficient a bell curve around zero as its prior. Take the logarithm of the posterior, and there it is: the squared error, plus lambda times the squared coefficients. The very same formula! Ridge is the peak of a posterior. And lambda says how narrow the prior is.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And lasso, with its absolute values? It's a prior with a sharp tip at zero, the Laplace distribution. So whoever regularises, has a prior. They just call it something else. The Bayesian version has an advantage: you don't only get the peak, but the whole hill. And you can put a prior on lambda, too, instead of searching for it.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "In practice, you write a Bayesian regression almost like a normal one. In R, there's brms, with the formula you know. In Python, it's Bambi.",
+   "pause": 0.55,
+   "chapter": "In code"
+  },
+  {
+   "id": "s5l2",
+   "text": "You add the priors. For the slope: a bell curve around zero with a width of ten, in feet per mile an hour. Then you wait a few seconds, while the computer draws samples. Afterwards, a summary: mean, error, interval. And two columns about whether the sampling worked, which we'll read in the next module.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "When's it worth it? With little data and real prior knowledge. When you need probabilities for decisions. With models that have many layers, like the next one. If you've got ten thousand rows and three predictors, you'll get almost the same as from least squares. And that's good news for both sides.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. You have draws of two coefficients. How do you get the distribution of their ratio?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. A very narrow prior around zero. What happens to the slope?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Which band do you need for your own next car?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: divide them, draw by draw.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: it's pulled strongly towards zero.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: the wide one.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Not one line, but all that are still possible. Then ask the draws.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}
