@@ -1,0 +1,178 @@
+{
+ "title": "20.6 ARIMA and seasonal ARIMA",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "ARIMA and Seasonal ARIMA, Step by Step | Statistics 20.6",
+  "about": "The most famous model in forecasting has a name like a password: ARIMA (0,1,1)(0,1,1) 12. We decode it, build it by hand for the airline passengers, check what's left over, and let it look two years into the future, with honest intervals.",
+  "learn": [
+   "Read the name",
+   "Make it calm",
+   "Read the bars",
+   "The airline model",
+   "Look ahead",
+   "Automatic, but awake"
+  ],
+  "references": [
+   "Hyndman and Athanasopoulos, ARIMA models: https://otexts.com/fpp3/",
+   "NIST/SEMATECH e-Handbook of Statistical Methods (free): https://www.itl.nist.gov/div898/handbook/",
+   "Cetinkaya-Rundel and Hardin, Introduction to Modern Statistics (free): https://openintro-ims.netlify.app/"
+  ],
+  "tags": [
+   "arima",
+   "sarima",
+   "airline model",
+   "box jenkins",
+   "seasonal differencing",
+   "auto arima"
+  ],
+  "next": "20.7 Forecasting honestly"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "ARIMA, brackets, p, d, q. It sounds like a password, but it's a list of ingredients. A R with p lags: how many past values. I for integrated: how many times you've taken differences. M A with q: how many past shocks.",
+   "pause": 0.55,
+   "chapter": "The name"
+  },
+  {
+   "id": "s0l2",
+   "text": "You already know a few of them under other names. Zero, one, zero: a random walk. Zero, one, one: exponential smoothing. One, zero, zero: a simple A R model. And zero, zero, zero: nothing but noise. It's one family.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "With a season, there's a second bracket, with capital letters, and the length of the season behind it. It does the same thing again, but in steps of twelve. Not yesterday, but last year. Not the last shock, but the shock from the same month a year ago. So our password reads: one difference, one M A term, and the same again for the year. We'll now find out why just this one fits the passengers. In five steps, by hand.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Step one: the swing grows with the level. So take the logarithm. Now all the summers are equally high. Step two: it's still climbing, and it's still got a season. So it's not stationary.",
+   "pause": 0.55,
+   "chapter": "Make it calm"
+  },
+  {
+   "id": "s1l2",
+   "text": "First, the difference to last year: this July minus last July. The season's gone. What's left is the growth over a year, about ten percent, and it wanders up and down. That's still not calm.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "So one more difference, to the month before. Now it trembles around zero, with no direction, no rhythm, no growth. Three small steps, and out of the climbing, swinging curve, we've got something that looks like noise. But only nearly. With each step, look at the picture and stop as soon as it's calm. More would do harm. Those are the two ones in the middle of our brackets. One for the month, one for the year.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Step three: the bars of this calm series. Nearly all of them sit in the band. Only two stick out: at lag one, minus zero point three four, and at lag twelve, minus zero point three nine.",
+   "pause": 0.55,
+   "chapter": "Read the bars"
+  },
+  {
+   "id": "s2l2",
+   "text": "What does that tell us? The A C F breaks off after one bar. That's the sign of M A one. And at twelve, the same again: one seasonal shock from the year before. So one lowercase q, one capital Q. That's the complete password: zero, one, one, zero, one, one, twelve.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Why negative? Because a difference always overdoes it a little. If last month was too high by chance, then the difference is large today and small tomorrow. The M A term repairs that. That's how Box and Jenkins found the model, with exactly this data set, and it's been called the airline model ever since. It fits surprisingly many monthly series in the world: sales, electricity, guests in hotels. Two dials, and that's it.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Step four: let the computer turn the two dials. It finds minus zero point three eight and minus zero point five seven. The typical error of a one-step forecast: three point seven percent.",
+   "pause": 0.55,
+   "chapter": "Airline model"
+  },
+  {
+   "id": "s3l2",
+   "text": "What does the formula do, in plain words? For next July: take this June. Add what came on top between June and July last year. And correct it a bit, by the mistakes of last month and of last July. A sensible person with a calendar would do it exactly like that!",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Step five: the check. What's left over? The bars of the residuals: all of them in the band. The biggest is zero point one two. No memory, no season. The histogram's nearly a bell. So the model's squeezed out everything that the past could tell us. If something were still sticking out, for instance at lag twelve, we'd go back to step three. It's a circle, not a staircase.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Now for the exciting part. We fit only the first ten years, and hide the last two. The forecast: twenty-four months into the future. And here are the real numbers. The curve's a little too low, it's wrong by about eight percent on average. But the shape's right.",
+   "pause": 0.55,
+   "chapter": "Look ahead"
+  },
+  {
+   "id": "s4l2",
+   "text": "And look at the band: the ninety-five percent interval. One month ahead, it's narrow, three hundred twenty-three to three hundred seventy-five. After two years, it reaches from two hundred eighty-five to five hundred thirty-four. That's almost double. The further ahead, the more shocks add up.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "All twenty-four real values lie inside. That's the most important sentence of any forecast: not where the line goes, but how wide the band is. If somebody shows you a forecast without a band, then ask for it. If they haven't got one, it's an opinion. And note: the band assumes that the world keeps its rules. In March twenty twenty, no airline model in the world was right.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Do you have to do all of this by hand? No. Auto dot arima in R, or pmdarima in Python, tries out dozens of combinations and takes the one with the best A I C. For thousands of series, there's no other way.",
+   "pause": 0.55,
+   "chapter": "Automatic"
+  },
+  {
+   "id": "s5l2",
+   "text": "But stay awake. Look at what it's chosen: do two differences make sense? Does it know the length of the season? You have to tell it: twelve, seven, or fifty-two. It won't guess. And check the residuals, every time.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "You can also give it some help from outside: prices, holidays, the temperature. Then it's a regression whose errors have a memory. It's called ARIMAX, or dynamic regression, and it's often the best of both worlds. Only you have to know the future values, too. You know next year's holidays, but not next year's weather. And one last thing: in a single split, Holt and Winters came out at seven percent, and ARIMA at eight. So is Holt Winters better? Not so fast. For that, you need an honest race. That's the next lesson.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. What's an ARIMA zero, one, zero?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Quarterly data. Which number stands behind the second bracket?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. In the residuals, the bar at lag twelve is minus zero point three. What's missing?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: a random walk.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: a four.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: a seasonal M A term.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Make it calm, read the bars, fit it small, check what's left. Then look ahead, with a band.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

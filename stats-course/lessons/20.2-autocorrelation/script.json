@@ -1,0 +1,178 @@
+{
+ "title": "20.2 Autocorrelation",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Autocorrelation: How Data Remember | Statistics 20.2",
+  "about": "How strongly does today depend on yesterday? We slide a series past itself and measure the correlation at every step. That gives the most important picture in time series: the ACF. We read it for the Nile, for the weather in Nottingham and for a lake, and find out why a hundred years of data can be worth only thirty-three.",
+  "learn": [
+   "Shift and compare",
+   "The ACF picture",
+   "A gallery",
+   "The price of memory",
+   "Direct or passed on?",
+   "Test for memory"
+  ],
+  "references": [
+   "Hyndman and Athanasopoulos, Forecasting: Principles and Practice: https://otexts.com/fpp3/",
+   "NIST/SEMATECH e-Handbook of Statistical Methods (free): https://www.itl.nist.gov/div898/handbook/",
+   "Cobb, The Problem of the Nile, 1978: https://doi.org/10.1093/biomet/65.2.243"
+  ],
+  "tags": [
+   "autocorrelation",
+   "acf",
+   "pacf",
+   "effective sample size",
+   "ljung-box",
+   "time series"
+  ],
+  "next": "20.3 Stationarity"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "This is the Nile, at Aswan. For every year from eighteen seventy-one to nineteen seventy: how much water came down. Does a year with a lot of water know anything about the next one?",
+   "pause": 0.55,
+   "chapter": "Shift"
+  },
+  {
+   "id": "s0l2",
+   "text": "Here's the trick. Copy the series, and shift the copy by one year. Now each year's sitting above its predecessor. And with two rows of numbers, we know what to do: a scatter plot, and a correlation. Last year on the horizontal axis, this year on the vertical one.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "It rises. Zero point five. So a wet year's often followed by a wet one. That's called autocorrelation: auto means self. With a shift of two years, it's zero point three eight. With three, zero point three three. The shift's called the lag. And if you do this for all lags, you get the fingerprint of a series.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "For each lag, a bar. The height's the correlation with the past, that many steps back. This is the autocorrelation function, the A C F. With the Nile, it starts at a half and falls slowly. The river's got a long memory.",
+   "pause": 0.55,
+   "chapter": "The picture"
+  },
+  {
+   "id": "s1l2",
+   "text": "The grey band's important. It says: if there were no memory at all, then ninety-five percent of the bars would lie in here. Its edge is at about two divided by the root of n. With a hundred years, that's zero point two.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Now shuffle the years, and calculate again. The same numbers, in a random order. All the memory's gone, and the bars are small and sit in the band. That's what white noise looks like: a series with no past. Learn this picture by heart. It's the aim of all our work. If the residuals of a model look like this, then you've squeezed out all the memory.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "With a little practice, you can read a series from its bars. Temperatures in Nottingham, month by month. After six months, minus zero point eight eight: half a year after a warm month, it's cold. After twelve months, plus zero point eight eight. A wave in the bars means: season.",
+   "pause": 0.55,
+   "chapter": "Gallery"
+  },
+  {
+   "id": "s2l2",
+   "text": "The logarithm of the airline passengers: zero point nine five, zero point nine, and barely falling. Bars that hardly come down are a sign of a trend. That means: this series doesn't return to any mean. We'll deal with that in the next lesson.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "The number of lynx caught in Canada: a wave with a period of about ten years. But nobody's got a calendar there. It's a cycle that comes from within, from hunters and prey. And last, what you'd get from a coin: nothing. Trend, season, cycle, noise. Four faces, one picture. Before you fit any model, look at these bars.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Memory has a price, and most people forget to pay it. What was the mean flow of the Nile? Nine hundred and nineteen. The standard error with the usual formula: seventeen. But that formula thinks we've got a hundred independent years.",
+   "pause": 0.55,
+   "chapter": "The price"
+  },
+  {
+   "id": "s3l2",
+   "text": "We haven't. If this year resembles the last one, it tells you only half something new. For simple memory, there's a rule of thumb: n times one minus r, divided by one plus r. With r equal to a half, that's a third. A hundred years are worth thirty-three!",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "So the honest standard error's twenty-nine instead of seventeen. All the intervals nearly double. And a regression over time suddenly finds significant trends everywhere, that don't exist. The good news: you know the cure already. Robust errors that know about neighbours, called Newey West, from module eleven. Or a model for the memory. In medicine, in climate research, on the stock exchange: whoever ignores this publishes noise.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "One riddle's left. If today depends on yesterday, and yesterday on the day before, then today automatically hangs together with the day before, too. Is that a direct connection, or was it only passed on, like a rumour?",
+   "pause": 0.55,
+   "chapter": "Direct?"
+  },
+  {
+   "id": "s4l2",
+   "text": "This is answered by the partial autocorrelation, the P A C F. It's the correlation between today and the day before yesterday, with yesterday held fixed. You know that from regression: put all the lags in together, and look at the last coefficient.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Here's Lake Huron, its water level over ninety-eight years. The A C F falls slowly over many lags. The P A C F: a large bar at lag one, zero point eight three, a smaller one at lag two, minus zero point two seven. And then nothing. So two steps are enough, everything else is an echo. That's worth gold: the number of bars in the P A C F tells you how many past values belong in the model. In lesson five, we'll use exactly that. A C F: the whole memory. P A C F: only the direct part.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "With twenty bars, one will nearly always stick out of the band, by chance. You know that: many tests. So there's one single test for all bars together, by Ljung and Box. It adds up the squared bars, and compares the sum with a chi-square distribution.",
+   "pause": 0.55,
+   "chapter": "Test"
+  },
+  {
+   "id": "s5l2",
+   "text": "A small p-value says: there's still memory in here. Use it mainly for residuals. In R, Box dot test. In Python, acorr ljungbox. For regressions over time, there's also the old Durbin Watson. Two means no memory, towards zero means: neighbours resemble each other.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And three warnings. The band assumes white noise. With a trend, the bars say nothing except: there's a trend. Second: correlation at lag twelve isn't a cause. And third, gaps. If days are missing in your file, then lag one suddenly means three days. So first complete the calendar, then calculate. Which brings us to the question of when a series is well-behaved enough for all of this.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Four hundred values of pure noise. How wide's the band?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. A bar at lag seven in daily data. What's that?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. n equals two hundred, r equals zero point six. How many independent values is that worth?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: two divided by twenty, so plus minus zero point one.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: a weekly pattern.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: two hundred times zero point four over one point six, so fifty.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Shift the series and compare it with itself. The bars show how long the past lives on.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

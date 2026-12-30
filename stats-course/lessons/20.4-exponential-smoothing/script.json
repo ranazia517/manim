@@ -1,0 +1,178 @@
+{
+ "title": "20.4 Exponential smoothing",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Exponential Smoothing: Holt and Winters | Statistics 20.4",
+  "about": "How much should you listen to yesterday, and how much to last year? Exponential smoothing has a wonderfully simple answer, and it still runs in shops and warehouses all over the world. We build it up in three steps: level, trend, season.",
+  "learn": [
+   "Two extremes",
+   "Forget slowly",
+   "Choose alpha",
+   "Holt adds a trend",
+   "Winters adds a season",
+   "The family"
+  ],
+  "references": [
+   "Winters, 1960: https://doi.org/10.1287/mnsc.6.3.324",
+   "Hyndman and Athanasopoulos: https://otexts.com/fpp3/",
+   "NIST/SEMATECH e-Handbook of Statistical Methods (free): https://www.itl.nist.gov/div898/handbook/"
+  ],
+  "tags": [
+   "exponential smoothing",
+   "holt winters",
+   "ets",
+   "forecasting",
+   "alpha smoothing",
+   "time series"
+  ],
+  "next": "20.5 AR, MA and ARMA"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "How much water will the Nile bring next year? There are two lazy answers. One: the mean of all years. Nine hundred and nineteen. But then the year eighteen seventy-one counts exactly as much as last year.",
+   "pause": 0.55,
+   "chapter": "Extremes"
+  },
+  {
+   "id": "s0l2",
+   "text": "Two: the same as last year. That's fast, but nervous. Every chance fluctuation's taken seriously. One answer has too much memory, the other one too little.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Sensible would be something in between. The most recent values should count the most, older ones less and less, but never quite nothing. As with people: yesterday's fresh, last month's a bit blurred, and childhood's a pale picture. The weights should fade away. That's the whole idea of exponential smoothing. It was invented in the nineteen fifties, for the stock of spare parts in the American navy.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "One single line's enough. The new level's alpha times today's value, plus one minus alpha times the old level. Alpha's a number between zero and one. It says how strongly you listen to the new.",
+   "pause": 0.55,
+   "chapter": "Forget slowly"
+  },
+  {
+   "id": "s1l2",
+   "text": "Or put another way: keep your old forecast, and correct it by a part of your mistake. Predicted nine hundred, a thousand came. With alpha at a quarter, you move by twenty-five. That's how sensible people learn, too.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "If you write it out, you see the weights: a quarter for today, then nineteen percent, fourteen, eleven, and so on. Each step back's multiplied by three quarters. A geometric sequence, that's where the name comes from. And the best thing: you need to store just one single number. No archive, no large computer. For ten thousand spare parts, ten thousand numbers. The forecast for all future days is simply the current level: a flat line.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "How large should alpha be? Close to one: the level runs after every value, restless as a puppy. Close to zero: it's as slow as an oil tanker. We had this trade before: bias against variance.",
+   "pause": 0.55,
+   "chapter": "Choose alpha"
+  },
+  {
+   "id": "s2l2",
+   "text": "Let the data decide. Go through the past, and forecast each year only from the years before it. Take the errors, square them, and try all alphas. For the Nile, the valley lies at zero point two five.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "The typical error's then a hundred forty-four. With last year's value, it was a hundred sixty-seven. A simple formula, and fourteen percent better. A curve like this is often flat at the bottom: zero point two or zero point three hardly make a difference. And if the software gives you an alpha of nearly one? Then your series is wandering like a random walk. Perhaps it's got a trend. And then this model's always too late.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "With a trend, simple smoothing's always running behind. The stairs go up, and it's one step late. In nineteen fifty-seven, Charles Holt added a second memory: for the slope.",
+   "pause": 0.55,
+   "chapter": "Holt"
+  },
+  {
+   "id": "s3l2",
+   "text": "So now there are two numbers. The level: where are we? And the slope: how fast are we climbing? Both are smoothed. The new slope's a mix of the last climb and the old slope, with a dial of its own, beta. The forecast's a straight line: level plus h times slope.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "But it's got a dangerous side. A straight line runs on forever. If there were good sales for three months, then in ten years you'll be selling to every person on Mars. So people damp the trend. With each step into the future, the slope gets a little smaller, for example by ten percent. The line bends and becomes flat. That sounds like a small thing. But in the big forecasting competitions, this damped trend's been one of the toughest opponents for decades.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "And the season? For that, Holt's student Peter Winters added a third memory, in nineteen sixty: twelve seasonal factors, one for each month. Each one's updated once a year, when its month comes round. That's its own dial, gamma.",
+   "pause": 0.55,
+   "chapter": "Winters"
+  },
+  {
+   "id": "s4l2",
+   "text": "So: level, slope, season. Three memories, three dials. The forecast's level plus slope, times the factor of the month. Now let's see. We give it ten years of airline passengers and hide the last two.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Here's the forecast. And here's what really happened. The summer peaks are in the right place, and they grow, as they should. On average, it's wrong by seven percent, over two whole years. If you simply repeat the last year, it's more than fifteen. For a method that fits into a few lines, and that people calculated with pencil and paper: not bad.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Behind it there's a whole family today. It's called E T S: error, trend, season. For each, you may choose. No trend, a trend, a damped one. No season, one that's added, one that's multiplied. That makes a whole table of models.",
+   "pause": 0.55,
+   "chapter": "Family"
+  },
+  {
+   "id": "s5l2",
+   "text": "The breakthrough came when people found a proper probability model for each of them. Since then, there are real prediction intervals. And the software can choose between them with the A I C, from module fourteen. In R, one word's enough: E T S. In Python, exponential smoothing.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Where's it at home? In shops, in warehouses, in call centres. Everywhere where thousands of series need a forecast every night, and nobody can look at each one. What can't it do? It only knows its own past. No price, no weather, no holiday. And it needs a clear picture of level, trend and season. If the memory's more complicated than that, we'll need a more flexible language. The language of echoes.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Level one hundred, a value of one hundred twenty arrives, alpha's zero point one. The new level?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Which alpha simply repeats the last value?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Level fifty, slope two. Holt's forecast for five steps ahead?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: one hundred and two.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: one.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: sixty.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Keep your old view, and correct it by a part of the mistake.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

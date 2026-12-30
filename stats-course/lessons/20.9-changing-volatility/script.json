@@ -1,0 +1,178 @@
+{
+ "title": "20.9 Changing volatility",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "ARCH and GARCH: Storms on the Stock Exchange | Statistics 20.9",
+  "about": "Whether shares go up or down tomorrow, nobody can say. But whether it'll be a calm or a stormy day, you can forecast that surprisingly well. We look at seven years of the German share index, find the memory where nobody had looked, and build the model that won Robert Engle a Nobel Prize.",
+  "learn": [
+   "Calm days, wild days",
+   "Hidden memory",
+   "ARCH",
+   "GARCH",
+   "Bands that breathe",
+   "Where it's used"
+  ],
+  "references": [
+   "Engle, ARCH, 1982: https://doi.org/10.2307/1912773",
+   "Bollerslev, GARCH, 1986: https://doi.org/10.1016/0304-4076(86)90063-1",
+   "NIST/SEMATECH e-Handbook of Statistical Methods (free): https://www.itl.nist.gov/div898/handbook/"
+  ],
+  "tags": [
+   "garch",
+   "arch",
+   "volatility clustering",
+   "value at risk",
+   "financial time series",
+   "engle"
+  ],
+  "next": "20.10 State space models"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "The German share index, day by day, from nineteen ninety-one to nineteen ninety-eight. Each line's the change of one day, in percent. The mean's almost zero. The typical day: plus or minus one percent.",
+   "pause": 0.55,
+   "chapter": "Calm and wild"
+  },
+  {
+   "id": "s0l2",
+   "text": "Now look at the pattern, not at the direction. There are long, quiet stretches where hardly anything happens. And then stretches where it goes wild for weeks, up and down. Large changes are followed by large ones, small ones by small ones. Benoit Mandelbrot noticed that in nineteen sixty-three, with cotton.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "And here's a single day with minus nine point six percent. That's the nineteenth of August nineteen ninety-one: a coup in Moscow. If the changes were normally distributed with one fixed spread, then a day like that would come once in many billions of years. So the spread isn't fixed. It's got a weather of its own. And weather can be forecast.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "First the usual question: is there memory in here? The bars of the changes: zero, zero, zero. Nothing you could earn money with. If yesterday was up, that says nothing about today's direction. That fits the random walk.",
+   "pause": 0.55,
+   "chapter": "Hidden memory"
+  },
+  {
+   "id": "s1l2",
+   "text": "And now the trick. Forget the sign. Take the absolute values, so only the size of the change. And suddenly there are bars, all of them positive, and they hardly fall. At lag ten, zero point one, and at twenty still zero point one. The direction's got no memory. The size has!",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "That shows something important. Uncorrelated doesn't mean independent. You know that from module six: the correlation only sees straight lines. So here, the mean's unpredictable, but the variance is predictable. That was new. All the models before that had a constant variance and only looked at the mean. In nineteen eighty-two, Robert Engle turned the spotlight onto the variance.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Engle's idea in one line: today's variance depends on how large yesterday's shock was. A constant, plus alpha times yesterday's shock, squared. Squared, because the direction doesn't matter.",
+   "pause": 0.55,
+   "chapter": "ARCH"
+  },
+  {
+   "id": "s2l2",
+   "text": "It's called ARCH: autoregressive conditional heteroskedasticity. A terrible name for a simple thought. Conditional means: given yesterday. Heteroskedastic means: with changing spread, you know that word from module eleven. So it's an autoregression, but for the variance.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Let's watch it at work. A quiet day: tomorrow's bell is narrow. Now there's a crash. And straight away, tomorrow's bell becomes wide. Its centre doesn't move at all. We still don't know whether it goes up or down. We only know: hold on tight! The trouble: in this simple version, the memory's as short as a goldfish's. One day later, all's forgotten. But on the exchange, nervousness lasts for weeks. You'd need twenty or thirty terms. Isn't there something more elegant?",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Engle's student Tim Bollerslev found the answer in nineteen eighty-six. Just add one more term: beta times yesterday's variance. So today's variance is a mixture: a base level, yesterday's shock, and yesterday's nervousness.",
+   "pause": 0.55,
+   "chapter": "GARCH"
+  },
+  {
+   "id": "s3l2",
+   "text": "It's called GARCH, with a G for generalized. Does it remind you of something? Exponential smoothing, only for the variance. Keep your old view, and correct it by what's happened. For the share index, the computer finds: alpha zero point zero seven, beta zero point eight nine.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Together: zero point nine six. That's the persistence, how sticky the nervousness is. After fifteen trading days, so three weeks, half of the excitement's gone. Here's the result: the hidden volatility, day by day. In the quiet times, zero point seven percent. In the storms, two point seven. Four times as much! And in the long run, it always comes back to its normal level of about one percent. Three dials, seven years, one heartbeat.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "What do you do with it? Bands that breathe. A fixed band of plus minus two percent holds ninety-five percent of the days, on average. But look more closely. In the calmest tenth of the days, ninety-eight percent lie inside. In the wildest tenth, only eighty-one.",
+   "pause": 0.55,
+   "chapter": "Bands"
+  },
+  {
+   "id": "s4l2",
+   "text": "So it's too wide when nothing's happening, and too narrow just when you need it! Now the band from GARCH. It gets narrow in quiet times and wide in the storm. Inside: ninety-five percent on the calm days, ninety-four on the wild ones. That's honest.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Banks have to do this every day. They call it value at risk: what's the most we'll lose tomorrow, with ninety-nine percent certainty? With a million in shares and a volatility of one percent, that's about twenty-three thousand euros. In the storm, over sixty thousand. But careful: that comes from the bell. Real shocks have fatter tails, so use a t distribution. And value at risk doesn't say how bad it gets on the hundredth day.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "It doesn't only work with shares. The price of electricity's calm for days, and then it explodes. The wind, for wind power stations. Inflation: Engle's first example was British prices in the seventies. Epidemics, sensors, call centres. Everywhere where calm and storm take turns.",
+   "pause": 0.55,
+   "chapter": "Use"
+  },
+  {
+   "id": "s5l2",
+   "text": "There's a whole zoo of relatives. The most important addition: bad news makes people more nervous than good news. A fall of two percent raises the volatility more than a rise of two percent. That's what E GARCH and G J R GARCH take in.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "In R, the package's called rugarch, in Python simply arch. And here's how you test whether you need it at all: fit your model, take the residuals, square them, and look at the bars. If they stand up, there's memory in the variance. It's the same trick for every time series, and it takes ten seconds. Next, let's take the idea of a hidden state seriously. The volatility was something we never saw, only guessed. What if there's always a hidden truth behind the numbers? That's how people flew to the moon.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Yesterday was a crash. What does GARCH say about today's direction?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Alpha zero point one, beta zero point eight. How sticky is the nervousness?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. The residuals have no memory, but their squares do. What's missing?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: nothing. Only that it'll be wild.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: zero point nine.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: a model for the variance.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "The direction has no memory. The size does.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}
