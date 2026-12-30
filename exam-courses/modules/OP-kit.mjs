@@ -1,0 +1,16 @@
+// Drawings that several O Level Physics lessons share. A lesson uses them with: import { KIT } from "./OP-kit.mjs"; ... js: KIT + r`...`
+export const KIT = String.raw`
+  // Common mistakes: rows of [moment, wrong words, moment, right words]; $...$ is a formula.
+  window.TRAPS = (s, rows, z = 54) => { const H = rows.length > 3 ? 190 : 250; rows.forEach(([m, a, k, b], i) => { const y = (rows.length > 3 ? 230 : 290) + i * H, h = H - 70; s.box(500, y, 800, h, "#fdeae6", { st: "r", r: 26 }).in(m, "fade"); s.t(545, y, a, z, { w: 670, lh: 1.12 }).in(m); s.no(160, y, 0.7).in(m); s.box(1420, y, 840, h, "#edf6ea", { st: "e", r: 26 }).in(k, "fade"); s.t(1465, y, b, z, { w: 700, lh: 1.12 }).in(k); s.yes(1060, y, 0.7).in(k); }); };
+  // Axes like s.ax, with the name of the horizontal axis under its numbers, clear of the curves.
+  window.AX = (s, o) => { const [xl, yl] = o.names, z = o.size || 38, [l, , w] = o.box, b = o.box[1] + o.box[3], A = s.ax({ ...o, names: ["", yl] }), n = s.t(l + w + 20, b + z * 0.85 + (o.ticks === false ? 4 : 50), xl, z + 6, { a: "right", w: 700 }).in(o.in ?? 0.2); if (o.out) n.out(o.out); return A; };
+  // Ground with short strokes under it.
+  window.GND = (s, y, x0 = 80, x1 = 1840, when = 0.2, out) => { const n = s.g(0, 0, (g) => { g.ln([[x0, y], [x1, y]], "k", 7); for (let x = x0 + 30; x < x1; x += 60) g.ln([[x, y + 4], [x - 24, y + 28]], "q", 4); }).in(when, "fade"); if (out) n.out(out); return n; };
+  // A force: an arrow from x, y with its name beyond the tip. o: c colour, z size, out, off how far the name stands, w width of the arrow, d time
+  window.FOR = (s, x, y, dx, dy, name, when, { c = "r", z = 52, out, off = 48, w = 13, lx = 0, ly = 0 } = {}) => { const L = Math.hypot(dx, dy) || 1, a = s.arr(x, y, x + dx, y + dy, c, w).in(when), k = Math.abs(dx) > Math.abs(dy), t = s.t(x + dx + (dx / L) * (k ? 18 : 0) + lx, y + dy + (dy / L) * off + (k && dy === 0 ? 0 : 0) + ly, name, z, { c, w: 600, a: k ? (dx > 0 ? "left" : "right") : "center" }).in(when); if (out) { a.out(out); t.out(out); } return [a, t]; };
+  // Thermometer: f() is the reading, from lo to hi; h is its height; the middle of the bulb is at x, y.
+  window.THERM = (s, x, y, h, lo, hi, f, when, { step = 20, out, r = 34, unit = "°C", size = 36, c = "red" } = {}) => { const Y = (v) => y - 50 - ((v - lo) / (hi - lo)) * (h - 90), a = s.g(0, 0, (g) => { g.box(x, y - h / 2 - 10, 34, h + 20, "#fffdf7", { st: "ink", sw: 6, r: 17 }); g.dot(x, y, r, c, { st: "ink", sw: 6 }); for (let v = lo; v <= hi + 1e-9; v += step) { g.ln([[x + 18, Y(v)], [x + 40, Y(v)]], "k", 4); if (step) g.t(x + 52, Y(v), String(+v.toFixed(2)).replace("-", "−"), size, { a: "left", w: 200 }); } if (unit) g.t(x, y - h - 52, unit, size, { c: "q", w: 200 }); }).in(when, "fade"), b = s.seg(() => [x, y - 10, x, Y(f())], c, 14).in(when, "fade"); if (out) { a.out(out); b.out(out); } return Y; };
+`;
+// Questions: a number and its unit stay on one line.
+const make = globalThis.lesson;
+globalThis.lesson = (o) => { for (const z of o.scenes) if (z.q) z.q = z.q.replace(/(\d) (?=(?:m|s|N|kg|g|J|kJ|MJ|W|kW|MW|V|A|mA|C|cm|mm|km|h|min|Pa|kPa|Hz|kHz|MHz|Ω|kΩ|°C|K|cm³|m³|days|years|minutes|hours|turns)(?![A-Za-z]))/g, "$1\u00a0"); return make(o); };
