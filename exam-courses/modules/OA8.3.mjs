@@ -3,7 +3,7 @@ lesson({
   about: "Nobody multiplies six equal brackets by hand. See where Pascal's triangle comes from, why the numbers are nCr, and how to expand brackets with minus signs, fractions and powers without mistakes.",
   learn: ["How Pascal's triangle grows", "Why the coefficients are nCr", "How to expand (a + b)^n", "How to use an expansion in a product"],
   tags: ["binomial theorem", "binomial expansion", "pascal's triangle", "coefficients"],
-  thumb: { words: ["Open", "(a&nbsp;+&nbsp;b)⁶ FAST"], draw: (s) => { let r = [1]; for (let n = 0; n < 6; n++) { r.forEach((v, i) => { const x = 700 + (i - n / 2) * 200, y = 130 + n * 160; s.dot(x, y, 70, n === 5 ? "r" : n === 4 ? "o" : "b", { t: String(v), size: 80 }).in(0.1); }); r = [1, ...r.slice(1).map((v, i) => v + r[i]), 1]; } } },
+  thumb: { words: ["Open", "(a&nbsp;+&nbsp;b)⁵ FAST"], draw: (s) => { let r = [1]; for (let n = 0; n < 6; n++) { r.forEach((v, i) => { const x = 700 + (i - n / 2) * 200, y = 130 + n * 160; s.dot(x, y, 70, n === 5 ? "r" : n === 4 ? "o" : "b", { t: String(v), size: 80 }).in(0.1); }); r = [1, ...r.slice(1).map((v, i) => v + r[i]), 1]; } } },
   scenes: [
     { k: "hook", chapter: "Six brackets",
       say: ["One plus x, squared. That is easy. Cubed: a bit longer. But to the power [a]six? Six brackets, sixty-four little products.", "Look only at the numbers. One, two, one. One, three, three, [b]one. One, four, six, four, one.", "There is a pattern. And with the pattern, you open any power in a few [c!ding*0.4]seconds."],
