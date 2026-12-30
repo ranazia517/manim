@@ -7,7 +7,7 @@ const HOME = dirname(fileURLToPath(import.meta.url)), clean = (w) => w.replace(/
 const plan = JSON.parse(readFileSync(join(HOME, "plan.json"))), ALL = plan.flatMap((c) => c.units.flatMap((u) => u.lessons.map((l) => ({ ...l, course: c, unit: u }))));
 const CARD = { OM: ["O Level", "Mathematics", "4024", "O Level Maths 4024"], OA: ["O Level", "Add. Maths", "4037", "O Level Add Maths 4037"], OP: ["O Level", "Physics", "5054", "O Level Physics 5054"], AM: ["A Level", "Mathematics", "9709", "A Level Maths 9709"], AP: ["A Level", "Physics", "9702", "A Level Physics 9702"] };
 const PDF = { OM: "744869-2028-2030", OA: "744873-2028-2030", OP: "764158-2029", AM: "744634-2028-2030", AP: "744626-2028-2030" };
-const plain = (s) => s.replace(/</g, "＜").replace(/>/g, "＞"), slugOf = (l) => `${l.id}-${l.title.normalize("NFD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+const plain = (s) => s.replace(/</g, "＜").replace(/>/g, "＞"), slugOf = (l) => `${l.id}-${l.title.replace("μ", "mu").replace("σ", "sigma").normalize("NFD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 globalThis.r = String.raw;
 // The voice reads a lone "a" as the article, "uh". Where it is a letter (a variable, point A), say "eigh"; captions keep the a.
 // Write a~ in a lesson to force the letter where these rules miss it.
