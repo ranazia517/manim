@@ -513,7 +513,7 @@ lesson({
   keep: ["Unequal spread leaves the line alone, but not the certainty. Robust errors repair that.", "Unequal spread spoils the {r:certainty}, not the line.\n{g:Robust} errors repair that"],
 });
 lesson({
-  id: "13.10", yt: "Autocorrelation and Clustered Standard Errors Explained", thumb: { scene: 2, at: "f", words: "1,000 = 172 ?", c: "b", view: [90, 90, 1740], keep: true },
+  id: "13.10", yt: "Autocorrelation and Clustered Standard Errors Explained", thumb: { scene: 2, at: "f", words: "1,000 = 172 ?", c: "b", view: [60, 60, 1840], keep: true },
   about: "Today looks like yesterday, and children in one class resemble each other. Then a thousand rows are not a thousand pieces of information. We see how linked errors create false discoveries, measure them with Durbin-Watson and the design effect, and repair them with clustered errors, Newey-West and GLS.",
   learn: ["Yesterday is still here", "Two walks, one coincidence", "Classes and houses", "Clustered errors", "Time: Newey-West and GLS", "How to recognise it"],
   refs: ["Newey and West, A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix, 1987: https://doi.org/10.2307/1913610", "Cameron and Miller, A Practitioner's Guide to Cluster-Robust Inference, 2015: https://doi.org/10.3368/jhr.50.2.317", "Granger and Newbold, Spurious regressions in econometrics, 1974: https://doi.org/10.1016/0304-4076(74)90034-7"],
@@ -684,7 +684,7 @@ lesson({
   keep: ["R squared always goes up. The F-test asks: more than with nonsense?", "$R^2$ always goes up. The $F$-test asks:\nmore than with {r:nonsense}?"],
 });
 lesson({
-  id: "13.13", yt: "A Full Regression Analysis: From Question to Report", thumb: { scene: 0, at: "h", words: "€146 or 5%?", c: "g", view: [90, 90, 1740], keep: true },
+  id: "13.13", yt: "A Full Regression Analysis: From Question to Report", thumb: { scene: 0, at: "h", words: "€146 or 5%?", c: "g", view: [40, 125, 1880], keep: true },
   about: "What is a balcony worth? Flats with one cost 146 euros more, but that is not the answer. We go the whole way with two hundred flats: a sharp question, a plan, a look at the data, the model, the checks, and finally three honest sentences that a landlord and a statistician can both read.",
   learn: ["The question", "The plan", "A first look", "The model", "The checks", "The report"],
   refs: ["ims", "Introduction to Modern Statistics, Inference for linear regression with multiple predictors: https://openintro-ims.netlify.app/inf-model-mlr", "STROBE, reporting guidelines for observational studies: https://www.equator-network.org/reporting-guidelines/strobe/"],
