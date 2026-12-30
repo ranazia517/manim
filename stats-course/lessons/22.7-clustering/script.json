@@ -1,0 +1,179 @@
+{
+ "title": "22.7 Clustering",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Clustering: k-Means, Trees, and How Many Groups | Statistics 22.7",
+  "about": "Nobody has told the computer which penguin belongs to which species. Can it find the groups by itself? We watch k-means at work, draw a family tree of cities, ask how many groups there are, and see why every clustering finds something, even in pure noise.",
+  "learn": [
+   "k-means, step by step",
+   "Good and bad starts",
+   "How many groups?",
+   "The family tree",
+   "When it goes wrong",
+   "Groups in the noise"
+  ],
+  "references": [
+   "Rousseeuw, Silhouettes, 1987: https://doi.org/10.1016/0377-0427(87)90125-7",
+   "Ward, Hierarchical grouping, 1963: https://doi.org/10.1080/01621459.1963.10500845",
+   "Palmer penguins data: https://allisonhorst.github.io/palmerpenguins/",
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/"
+  ],
+  "tags": [
+   "clustering",
+   "k-means",
+   "hierarchical clustering",
+   "dendrogram",
+   "silhouette",
+   "unsupervised learning"
+  ],
+  "next": "22.8 Mixture models"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Three hundred forty-two penguins, and somebody's lost the list of species. All that's left are the measurements. Can we find the groups again, without anyone telling us the names? That's called clustering. Sorting without a label.",
+   "pause": 0.55,
+   "chapter": "k-means"
+  },
+  {
+   "id": "s0l2",
+   "text": "The most famous method has two steps. First, throw in three centres, anywhere. Step one: every point joins its nearest centre. Step two: every centre moves to the middle of its points. And again! Some points change sides. The centres move again.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "It goes on like that until nobody changes sides any more. That's it. That's k-means, k for the number of groups. It's nearly seventy years old and still one of the most used methods in the world. Now let's compare with the true species. With all four measurements, three hundred thirteen of three hundred forty-two are in the right group. Without a single hint! The twenty-nine others are nearly all chinstrap penguins that look like Adélies, if you only measure and don't look.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "What does k-means want, actually? It makes one number as small as possible: the sum of the squared distances from every point to its centre. Each step makes this number smaller, or leaves it alone. That's why it always comes to an end.",
+   "pause": 0.55,
+   "chapter": "Starts"
+  },
+  {
+   "id": "s1l2",
+   "text": "But smaller isn't the smallest! It's like a ball rolling downhill in the fog. It stops in the first hollow. We tried it three hundred times on the penguins, with random starts. In one run out of four, it got stuck: four hundred eighty-five instead of three hundred seventy-eight. Two centres shared one group, and one centre had to look after two.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "The cure's simple: start it many times, twenty-five or fifty, and keep the best result. And choose the starting points cleverly, far away from each other. That's called k-means plus plus, and most programs do it by themselves. Never trust a single run. And set the random seed, so that your clusters are still called the same thing tomorrow. Because the numbers of the groups, one, two, three, mean nothing. They're only names.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "k-means doesn't tell you how many groups there are. You've got to say it beforehand! What now? First idea: try them all, and draw the sum of squares. It always falls. With every extra centre, the distances get shorter. With three hundred forty-two centres, it'd be zero, and the result useless.",
+   "pause": 0.55,
+   "chapter": "How many?"
+  },
+  {
+   "id": "s2l2",
+   "text": "So look for the elbow. From one to two, it falls steeply. From two to three, still something. After that, only slowly. So two? Or three? The elbow's rarely sharp. Second idea: the silhouette. For each point, you compare: how far is it to my own group, and how far to the next one? Near one: it sits well. Near zero: on the fence.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "On average, two groups get point five three, three groups only point four five. So two's better! The large Gentoo penguins against all the rest. And that isn't even wrong. The biologist knows there are three. The numbers see two. Both are true, at different heights. The question isn't how many groups there are. The question is: how many groups help you with what you want to do?",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "There's a completely different way, where you don't have to choose the number beforehand. Take ten American cities and the distances between them. At first, each city's a group of its own. Now join the two closest: New York and Washington, two hundred five miles.",
+   "pause": 0.55,
+   "chapter": "The tree"
+  },
+  {
+   "id": "s3l2",
+   "text": "Then the next closest pair: Los Angeles and San Francisco. Then Atlanta and Chicago. And now you join groups, too. Always the closest, step by step, until everything's one big family. What grows is a tree, called a dendrogram. The height of a fork's the distance at which the two came together.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Cut the tree with a horizontal line, and you've got groups. High up: two, the west coast and the rest. A bit lower: three. Read the heights, not the order! Which city stands next to which at the bottom means nothing, because every fork can be turned round like a mobile. And what's the distance between two groups? The nearest members, the furthest, the average, or Ward's way, which adds up the squares. Each choice makes a different tree. Nearest members tends to make long chains.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Three classic ways to go wrong. First: the units. Without standardizing, grams beat millimetres. Then our penguins are sorted almost only by weight, and the species get mixed up. The same trap as with PCA.",
+   "pause": 0.55,
+   "chapter": "Going wrong"
+  },
+  {
+   "id": "s4l2",
+   "text": "Second: the shape. k-means loves round groups of similar size. Two half-moons like these, it cuts straight through the middle. The nearest centre's just the wrong question here. A method based on density does better: start at one point, and join everyone who has close neighbours, like a rumour spreading. It follows the bend, and leaves loners alone. It's called D B scan.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And third: groups of very different sizes. A big, wide one next to a small, tight one. k-means gives half of the big one away. So before you start, think: what does similar mean here? The choice of the variables and of the distance decides more than the choice of the method.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "And now the most important warning. Here are three hundred points of pure chance. There's nothing in there. No groups at all. We ask for four clusters. And we get four clusters! Neatly coloured, with sharp borders. It looks like a discovery.",
+   "pause": 0.55,
+   "chapter": "In the noise"
+  },
+  {
+   "id": "s5l2",
+   "text": "Clustering never says: there's nothing here. It always answers. So you have to ask back. Do you get the same groups if you leave out a tenth of the data? In another sample? Do the groups differ in something you didn't use for sorting? That's the best test of all.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And don't do this: form clusters, and then test with a t test whether they differ. Of course they do! You've just sorted them that way. You'd get tiny p values out of pure noise. Customer types, types of patients, types of personality: a lot of that has only been cut out of a smooth cloud. Sometimes that's useful, like clothing sizes. But S, M and L aren't species. Clusters are a suggestion. Whether they're real, you find out afterwards.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The sum of squares falls when you go from five to six groups. Is six better?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Two runs of k-means give different groups. What do you do?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. In the tree, two cities stand side by side. Are they close to each other?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: not necessarily. It always falls.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: start it many times, and keep the smallest sum of squares.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: only if their fork is low. The order at the bottom means nothing.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Clustering always finds groups. Whether they exist is your question, not the computer's.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

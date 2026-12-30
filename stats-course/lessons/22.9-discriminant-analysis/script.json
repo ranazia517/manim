@@ -1,0 +1,178 @@
+{
+ "title": "22.9 Discriminant analysis",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Discriminant Analysis: LDA and QDA | Statistics 22.9",
+  "about": "Now we know the groups, and want to sort new cases: genuine or counterfeit, which species, which illness. Fisher's idea from 1936 looks for the direction in which the groups are furthest apart. We build it with banknotes, bend the border, and ask an honest question: how often are we wrong?",
+  "learn": [
+   "Sorting with a teacher",
+   "The best direction",
+   "Bayes behind it",
+   "Straight or curved border",
+   "Three groups on a map",
+   "How honest is the error rate?"
+  ],
+  "references": [
+   "Fisher, The use of multiple measurements in taxonomic problems, 1936: https://doi.org/10.1111/j.1469-1809.1936.tb02137.x",
+   "Swiss banknote data, R package mclust: https://cran.r-project.org/package=mclust",
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/"
+  ],
+  "tags": [
+   "LDA",
+   "QDA",
+   "linear discriminant analysis",
+   "fisher",
+   "classification",
+   "banknotes"
+  ],
+  "next": "22.10 Correspondence analysis and MDS"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Back to the Swiss banknotes. But this time, we know which are genuine and which aren't. An expert has checked a hundred of each. Tomorrow a new one's on the counter. Genuine or fake? That's no longer clustering. It's sorting with a teacher: classification.",
+   "pause": 0.55,
+   "chapter": "With a teacher"
+  },
+  {
+   "id": "s0l2",
+   "text": "Let's try one measurement. The margin at the bottom: the fakes usually have a wider one. Put a border where it fits best. Seventeen of two hundred on the wrong side. The diagonal of the picture: only two wrong. Very good already.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "And now both together. In the plane, you see two clouds with a gap between them. A slanted line could separate them almost completely. But which line? There are infinitely many, and by eye, everyone draws a different one. In nineteen thirty-six, Ronald Fisher found an answer. He showed it with a hundred fifty irises, and those flowers are still the first data set in half of all textbooks today.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Fisher's idea: don't look for the line, look for the direction. Lay an axis through the cloud, and let every note cast its shadow on it. Two heaps come out. Now turn the axis until the heaps are as far apart as possible.",
+   "pause": 0.55,
+   "chapter": "Best direction"
+  },
+  {
+   "id": "s1l2",
+   "text": "But far apart measured how? Simply along the line between the two centres? That's not the best! It isn't only the gap that counts, but also how wide the heaps are. So: distance between the centres, divided by the spread within the groups. That's what you make as large as possible. At this angle, they overlap. And here, they're cleanly apart.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "The solution's surprisingly simple: the inverse of the covariance matrix, times the difference of the centres. The matrix from lesson one, the distance from lesson three. It all fits together. And the result's a single number for each note, a sum with weights: minus four times the margin, plus ten times the diagonal. Above the limit: genuine. Below it: fake. Three errors out of two hundred with these two measurements, one with all six. And unlike PCA, this axis knows what it's looking for.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "You can also get there by a completely different road. Imagine that each group's a normal hill. A new note lies somewhere. Which hill's higher at this spot? That's the one it probably came from. If both hills have the same shape, the border between them is exactly a straight line. It's Fisher's line! Two ideas, one result.",
+   "pause": 0.55,
+   "chapter": "Bayes"
+  },
+  {
+   "id": "s2l2",
+   "text": "But this road shows you something more: the starting odds. Of a thousand notes in the till, perhaps one's a fake, not five hundred. Then the border has to move. Being a bit suspicious isn't enough when fakes are that rare. That's Bayes's rule, from module four.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "And the costs move it again. Letting a fake through costs a hundred francs. Checking a genuine one twice costs half a minute. So check more often! In medicine, it's the same: missing an illness is usually worse than a false alarm. So the method doesn't give you a yes or no. It gives you a probability. The border's drawn by you.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Fisher's line takes for granted that both clouds have the same shape. Do they? The genuine notes are tight. The margins of the fakes are more spread out: the forgers weren't as careful. If you allow each group its own covariance matrix, the border bends. That's called quadratic discriminant analysis, Q D A.",
+   "pause": 0.55,
+   "chapter": "Bend it"
+  },
+  {
+   "id": "s3l2",
+   "text": "Here's the curve. Two wrong instead of three. In this case, that's hardly a difference. And it has its price. With six variables, the straight version needs twenty-one numbers for the shape, the curved one twenty-one for each group. With thirty variables, it's four hundred sixty-five, for each group! Then it needs a lot of data, or it'll start following the noise.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "So it's the old balance between bias and variance. Few data, or many variables: the straight line. Lots of data, and clearly different shapes: the curve. And something in between, where you shrink each group's own matrix towards the common one. By the way: if you set all the covariances to zero, you've got naive Bayes. That's wrong nearly every time, and still often surprisingly good.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "And with three groups? Then there isn't one best direction, there are two. With g groups, at most g minus one. For the penguins that's perfect, since we're given a map for free: four measurements become two axes. And look how neatly the three species lie apart!",
+   "pause": 0.55,
+   "chapter": "A map"
+  },
+  {
+   "id": "s4l2",
+   "text": "The first axis holds eighty-seven percent of the separation. It puts the big Gentoos on one side. The second splits the other two. Compare that with the principal components of the same data. There, two species run into each other. PCA doesn't know the names. It looks for spread. This one looks for difference.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "How many are wrong? Five of three hundred forty-two, even when each bird's judged without itself. With the bill alone, length and depth, it'd be fourteen. That's what makes discriminant analysis a good drawing tool, too. But careful: it wants to show differences. With many variables and few cases, it finds a beautiful separation even between groups that you've drawn by lot. So a pretty map's no proof. Only new cases are.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "One error out of two hundred. Can you believe that? Only if the note being judged wasn't among the teachers. That's why you leave it out, build the rule without it, and only then judge it. Two hundred times. Leave-one-out, as you know from module fourteen. All my error numbers here are of that kind.",
+   "pause": 0.55,
+   "chapter": "Honest?"
+  },
+  {
+   "id": "s5l2",
+   "text": "And what about logistic regression? It draws a straight border, too. The difference: discriminant analysis assumes normal hills, logistic regression doesn't. If the hills are right, discriminant analysis makes better use of the data. If not, or if there are yes-no variables, logistic regression's safer. When the groups are perfectly apart, logistic regression breaks down, and discriminant analysis doesn't.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And one more thing. Counterfeiters learn. A rule from the notes of yesterday catches yesterday's forgers. So measure again, regularly, whether it still works. The method's nearly ninety years old. But as a first attempt, it's still hard to beat: no knobs to turn, computed in a moment, and you can explain every weight. Next, we'll make maps out of tables, where there's nothing to measure, only to count.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. You've got four groups and ten variables. How many discriminant axes are there at most?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Fifty cases, twenty variables. LDA or QDA?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. What does PCA look for, and what does LDA look for?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: three. Groups minus one.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: LDA. QDA would have to estimate far too many numbers.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: PCA looks for spread, LDA for the difference between known groups.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Discriminant analysis looks for the direction in which the groups are furthest apart, measured in their own spread.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

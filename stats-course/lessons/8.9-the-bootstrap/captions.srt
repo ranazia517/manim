@@ -1,0 +1,107 @@
+1
+00:00:02,300 --> 00:00:13,415
+Twelve people tell you how long they travel to work. Eighteen minutes, twenty-one, and so on, up to sixty-two. One lives far away, so you take the median. It is twenty-eight.
+
+2
+00:00:13,965 --> 00:00:28,813
+But how sure are you? With twelve other people, the median would be a little different. For a mean, you know the formula: s over the root of n. For a median, there is no such simple formula. And for most other numbers, there isn't one either.
+
+3
+00:00:29,363 --> 00:00:42,931
+The honest way would be this. Go out ten thousand times, ask twelve new people each time, and see how much the median wobbles. Nobody can pay for that. You have one sample. And it turns out that this is enough.
+
+4
+00:00:43,931 --> 00:00:54,043
+Here is the trick. Put your twelve values as balls into a pot. Draw one, write it down, and put it back. Draw again. Do that until you have twelve values.
+
+5
+00:00:54,593 --> 00:01:03,894
+Because every ball goes back, some values come twice, or three times. Others don't come at all. On average, about one third of the people are missing.
+
+6
+00:01:04,444 --> 00:01:16,924
+This new list is called a bootstrap sample. It is as long as the old one. From this list, you take the median again. This time it is twenty-nine. Then you begin from the start, and get another one.
+
+7
+00:01:17,924 --> 00:01:26,884
+Now let the computer do it ten thousand times. Every bootstrap sample gives one median. They fall onto a pile, one after the other.
+
+8
+00:01:27,434 --> 00:01:37,461
+The pile shows how much a median of twelve people wobbles. Its standard deviation is three point five. That is your standard error! Without any formula.
+
+9
+00:01:38,011 --> 00:01:54,544
+And if you cut off two and a half percent on each side, you have an interval. From twenty-three to thirty-six and a half. That is the simplest bootstrap interval. The pile isn't smooth, because with twelve values only a few medians are possible. That is normal.
+
+10
+00:01:55,544 --> 00:02:07,171
+Why does that work? Think of two worlds. In the real world, there is a population. You draw a sample from it, and the sample is a little off. You can't see how far, because you don't know the truth.
+
+11
+00:02:07,721 --> 00:02:19,795
+In the bootstrap world, your sample plays the population. From it, you draw new samples, and they are a little off, too. But here you can see how far, because here you know the truth: it is your sample.
+
+12
+00:02:20,345 --> 00:02:37,263
+And the sample looks similar to the population. So both errors are about equally large. The error that you can see stands for the one that you can't. But careful! The pile lies around your estimate, not around the truth. It shows you the width, but not the right place.
+
+13
+00:02:38,263 --> 00:02:52,833
+In Python, it is only a few lines. Choice draws with putting back. Take the median, repeat it ten thousand times, and put the results in a list. The standard deviation gives the error. The percentiles give the interval.
+
+14
+00:02:53,383 --> 00:03:04,242
+In R, it looks just the same. Sample, with replace equal to true. If you forget that word, you only get your old list in a new order. And the median never changes.
+
+15
+00:03:04,792 --> 00:03:23,075
+And now the best part. Do you want the error of a quartile? Of a correlation? Of the share of the richest ten percent? Replace the word median with your own function. All the rest stays the same. Take ten thousand rounds. More rounds make the pile smoother, but they don't give you more data.
+
+16
+00:03:24,075 --> 00:03:37,259
+The name comes from an old picture: someone who pulls himself out of the mud by his own boot straps. That sounds like magic. But the bootstrap makes no new information. It only shows how much is in your sample.
+
+17
+00:03:37,809 --> 00:03:47,302
+If the sample is crooked, then all ten thousand copies are crooked, too. If you only asked people in the station, no computer brings the drivers back.
+
+18
+00:03:47,852 --> 00:04:08,588
+With only five values, the sample doesn't look enough like the population. Then the interval gets too short. And you must draw in the same way as you collected. If you asked whole families, then draw whole families, not single people. The first rule stays: a good sample comes first. The bootstrap only measures its wobble.
+
+19
+00:04:09,588 --> 00:04:11,764
+Your turn. Here are three problems.
+
+20
+00:04:12,314 --> 00:04:17,263
+One. You draw twelve from your twelve values, but without putting back. What do you get?
+
+21
+00:04:18,063 --> 00:04:22,757
+Two. The bootstrap medians have a standard deviation of four. What is that?
+
+22
+00:04:23,557 --> 00:04:29,509
+Three. A hundred thousand rounds instead of ten thousand. Is the interval now ten times better?
+
+23
+00:04:30,209 --> 00:04:32,001
+Stop the video, and try them.
+
+24
+00:04:38,001 --> 00:04:41,478
+One: always the same list. There is no wobble to see.
+
+25
+00:04:42,178 --> 00:04:44,482
+Two: the standard error of your median.
+
+26
+00:04:45,182 --> 00:04:48,510
+Three: hardly. Smoother, but there are no new data.
+
+27
+00:04:49,610 --> 00:04:54,197
+Draw from your sample with putting back, and the pile shows you the error of anything.
