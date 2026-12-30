@@ -136,6 +136,7 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 126 The man who beat a horse, Wales, 2004. Verdict "Giddy up". For 1 Jan 12:00 UTC.
 - 127 The fake town that became real, New York, around 1930. Verdict "On the map". For 1 Jan 14:00 UTC.
 - 128 The cheese race, Gloucestershire, since 1826 or before. Verdict "On a roll". For 1 Jan 16:00 UTC.
+- 126 The man who beat a horse, Wales, 2004. Verdict "Giddy up". `126-manhorse/126-manhorse.mp4`
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
