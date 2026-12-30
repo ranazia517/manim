@@ -1,0 +1,107 @@
+1
+00:00:02,300 --> 00:00:12,263
+The central limit theorem is a promise. And like every promise, it has small print. Three conditions. Finite variance: no monsters in the tails.
+
+2
+00:00:12,813 --> 00:00:19,895
+Independence: every value must bring its own news. And a sample that is large enough, for the shape that you have.
+
+3
+00:00:20,445 --> 00:00:36,040
+If one of them breaks, your software will not complain. It gives you a mean, a standard error, and a beautiful interval. All of them wrong. So today, we break the theorem on purpose, three times. After that, you will recognise it in the wild.
+
+4
+00:00:37,040 --> 00:00:53,317
+First break: the lamp. It stands in front of an endless wall, and turns. At random moments, it flashes, and makes a spot on the wall. Most spots are near the middle. But sometimes, the lamp points almost along the wall, and the spot is miles away.
+
+5
+00:00:53,867 --> 00:01:06,454
+This is the Cauchy distribution. It looks like a harmless bell. But now we take the average position of all spots. It calms down, and then one far spot throws it off again. And again.
+
+6
+00:01:07,004 --> 00:01:22,385
+The mean of a thousand spots is exactly as uncertain as one single spot! No mean exists, no variance, and no theorem. More data do not help at all. What helps is a different question. The median of the spots works perfectly.
+
+7
+00:01:23,385 --> 00:01:35,503
+Such monsters live in the real world, in a weaker form. A hundred people sit in a bus, with an average fortune of fifty thousand. A billionaire gets in. Now the average is ten million.
+
+8
+00:01:36,053 --> 00:01:50,303
+In such data, one value can weigh more than all others together. Fortunes. Insurance claims. The size of files, of cities, of earthquakes. Here a mean does exist. But the theorem works terribly slowly.
+
+9
+00:01:50,853 --> 00:02:07,067
+Look at a thousand samples of a hundred values. No bell, but a long tail on the right. And there is a nasty effect: most samples do not contain the giant. So most of them give a mean that is too small. You feel safe, until the giant comes.
+
+10
+00:02:08,067 --> 00:02:23,640
+Second break: dependence. A sensor measures the temperature every second. After an hour, you have three thousand six hundred values. A gigantic sample? No. Two neighbours are almost equal. The second one brings nearly no news.
+
+11
+00:02:24,190 --> 00:02:39,614
+We can calculate how much such a series is worth. If neighbours have a correlation of rho, then n values are worth only so many. With a rho of zero point nine, you divide by nineteen. A thousand values are worth fifty-three.
+
+12
+00:02:40,164 --> 00:02:57,188
+And the formula with the root of n does not know that. It gives you an error bar that is more than four times too small. The same happens with pupils in one class, patients of one hospital, and clicks of one user. Count the independent pieces, not the rows.
+
+13
+00:02:58,188 --> 00:03:05,761
+Third break: a small sample from skewed data. The theorem is true here, but it has not arrived yet. So how bad is it?
+
+14
+00:03:06,311 --> 00:03:28,711
+We take a very skewed distribution, a lognormal. We draw samples, and calculate the usual ninety-five percent interval each time. With ten values, the interval contains the truth in only eighty-four percent of all cases. With thirty values, eighty-eight. With a hundred, ninety-two. And even a thousand don't quite reach the full ninety-five.
+
+15
+00:03:29,261 --> 00:03:44,131
+So the famous thirty is no magic number. It depends on the shape. And if you take logarithms here, the data become normal, and even ten values are enough. You only have to know that you then talk about a different centre: the median.
+
+16
+00:03:45,131 --> 00:03:56,075
+What do you do in practice? Look at the data first. A histogram shows you skewness and giants in one second. Take away the largest value. If your mean jumps, be careful.
+
+17
+00:03:56,625 --> 00:04:08,806
+Ask how the data were collected. Same person, same day, same machine? Then work with groups, or blocks. We have a whole module about that. Skewed? Take the logarithm, or the median.
+
+18
+00:04:09,356 --> 00:04:26,145
+And if you are not sure, simulate. Build data like yours, with a known truth, and count how often your interval catches it. That is what we did today, and it takes ten lines of code. Now you know when the pile is a bell. In the next lesson we measure how wide it is.
+
+19
+00:04:27,145 --> 00:04:29,321
+Your turn. Here are three problems.
+
+20
+00:04:29,871 --> 00:04:36,037
+One. A Cauchy lamp again. You measure a million spots instead of one. How much better is the mean?
+
+21
+00:04:36,837 --> 00:04:41,743
+Two. Twenty classes with thirty pupils each. Is your sample size six hundred?
+
+22
+00:04:42,543 --> 00:04:48,346
+Three. You have twelve hospital bills, and one is enormous. Do you trust the mean and its interval?
+
+23
+00:04:49,046 --> 00:04:50,838
+Stop the video, and try them.
+
+24
+00:04:56,838 --> 00:04:59,057
+One: not at all. Use the median.
+
+25
+00:04:59,757 --> 00:05:03,959
+Two: not really. Pupils of one class are alike, so you have less.
+
+26
+00:05:04,659 --> 00:05:07,006
+Three: no. Too few and too skewed.
+
+27
+00:05:08,106 --> 00:05:14,399
+Before you trust the bell, ask: are there giants, are the values independent, and is n large enough?
