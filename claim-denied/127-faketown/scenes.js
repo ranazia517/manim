@@ -1,0 +1,41 @@
+const BG = ["#8a4f5c", "#965b68"];
+const E = EV;
+const tag = (x, y, k, r, w, c, s, size, f = "#fff") => k > .01 ? g(x, y, k, r, cut(box(-w / 2, -size * .85, w, size * 1.7, c, 12), "big") + txt(s, 0, size * .36, size, f)) : "";
+const note = (t, a, b) => { const k = go(t, E.last + 1.9, .3, back); return k > .01 ? g(540, mix(2100, 1760, k), 1, 1, cut(box(-460, -120, 920, 240, INK, 10) + txt(a, 0, -28, 54, "#fff") + txt(b, 0, 56, 54, MUST), "big")) : ""; };
+const close = (t, o, c = BG) => plain(...c) + g(540, 2010, 1.72, sway(.5), adjuster(o));
+const ask = (id, o) => [at(id, -.12), (t) => close(t, { ...o, blink: blinkAt(end(id, .06)) })];
+
+const PAP = "#f1e6c8";
+// A folded road map, drawn from its middle.
+const chart = (w, h, more = "") => cut(box(-w / 2, -h / 2, w, h, PAP, 4), "big") + lite(() => p(`M${-w / 2 + 8} ${h * .1}Q${-w * .2} ${-h * .1} 0 ${h * .16}T${w / 2 - 8} ${h * .02}V${h * .1}Q${w * .2} ${h * .3} 0 ${h * .26}T${-w / 2 + 8} ${h * .2}Z`, "#a9d3e0") + line(`M${-w / 2 + 10} ${-h * .3}L${-w * .1} ${-h * .12}L${w * .2} ${-h * .34}L${w / 2 - 10} ${-h * .22}`, 12, "#d98a4a") + line(`M${-w * .1} ${-h * .12}L${w * .08} ${h / 2 - 10}`, 9, "#c9b98a")) + [-1, 0, 1].map((i) => line(`M${i * w / 4} ${-h / 2}V${h / 2}`, 3, "#dccfa8")).join("") + more;
+const dot = (x, y, s, name, c = RED) => g(x, y, s, 0, cut(el(0, 0, 20, 20, c)) + txt(name, 0, -40, 64, INK));
+// The town that is one house: windows for eyes, a door for a mouth. Base at y 0, about 460 wide.
+const town = (x, y, s, o = {}) => { const m = o.who ? talk(o.who) : 0, L = o.look || 0, w = o.paper ? PAP : "#e8c79a"; return g(x, y, s, o.r || 0,
+  (o.legs ? line(`M-90 -20L${-90 + 30 * Math.sin(T * 10)} 90M90 -20L${90 - 30 * Math.sin(T * 10)} 90`, 26, "#6b4a34") + cut(el(-80 + 30 * Math.sin(T * 10), 96, 40, 20, INK) + el(100 - 30 * Math.sin(T * 10), 96, 40, 20, INK)) : "") + cut(box(110, -610, 60, 150, "#a8553f", 4)) + cut(box(-200, -400, 400, 400, w, 4), "big") + cut(p("M-250 -380L0 -590L250 -380Z", o.paper ? "#d9c89a" : "#b5524a"), "big") + (o.paper ? line("M-100 -390V0M100 -390V0M-200 -200H200", 4, "#d6c79c", `stroke-dasharray="18 14"`) : "")
+  + (o.blink ? line("M-130 -280H-50M50 -280H130", 12, INK) : cut(box(-138, -334, 96, 100, "#fff", 6) + box(42, -334, 96, 100, "#fff", 6)) + el(-90 + 20 * L, -280, 18, 22, INK) + el(90 + 20 * L, -280, 18, 22, INK) + (o.lid ? box(-138, -334, 96, 44, "#8a5a48", 4) + box(42, -334, 96, 44, "#8a5a48", 4) : ""))
+  + cut(p(`M-54 ${-70 + 60 * m}V-140Q-54 -186 0 -186Q54 -186 54 -140V${-70 + 60 * m}Z`, "#6b3a34")) + (m > .1 ? box(-30, -172, 60, 18, "#fff", 4) : el(34, -110, 7, 7, MUST)) + cut(box(-120, -470, 240, 74, "#2f6f4e", 8)) + txt("AGLOE", 0, -412, 62, "#fff") + (o.front || "")); };
+const land = (y = 1260) => box(-20, -20, 1120, 1960, "#cbe3e6", 0) + cloud(250 + 8 * T, 400, .8) + cloud(880 + 6 * T, 540, .6) + layer(`M-20 ${y - 160}Q300 ${y - 380} 560 ${y - 190}T1100 ${y - 250}V1960H-20Z`, "#6f9e78") + layer(`M-20 ${y}Q540 ${y - 50} 1100 ${y}V1960H-20Z`, "#93bd74") + p(`M470 1960Q560 ${y + 200} 700 ${y - 10}H760Q720 ${y + 200} 800 1960Z`, "#cdb083");
+const studio = () => box(-20, -20, 1120, 1960, "#c9d6c4", 0) + lite(() => [0, 1, 2, 3, 4, 5].map((i) => line(`M${90 + i * 180} -20V1500`, 5, "#bacab4")).join("")) + layer("M-20 1500H1100V1960H-20Z", "#7a5a44");
+const mapper = (o = {}) => person({ who: "M", skin: "#e2b48c", shirt: "#f4ead0", trousers: "#5a4a3a", hat: "none", hatColor: "#3f8f5c", moustache: "#5a3a26", brows: "#5a3a26", glasses: true, deco: cut(p("M-128 -470L-60 -510L-40 -170L-158 -180ZM128 -470L60 -510L40 -170L158 -180Z", "#6b4a34")), ...o });
+HATS.visor = (c) => p("M-120 -700Q0 -740 120 -700L190 -640Q0 -690 -190 -640Z", c);
+const M = (o = {}) => g(200, 1990, 1.14, sway(1.3), mapper({ hat: "visor", look: .6, armL: 14, ...o }));
+const wood = (t) => plain("#5f7f8c", "#6b8b98");
+episode({ no: "127", scenes: [
+  [0, (t) => { const r = go(t, E.real, .25, back), n = go(t, E.town, .2, back); return studio() + g(690, 940, 1, -2, chart(700, 620, n > .01 ? dot(80, 60, n, "AGLOE") : "")) + (r > .01 ? town(770, 1290, .82 * r, { look: -.4 }) : "") + M({ mood: 1, armR: r > .01 ? 140 : 108, holdR: r > .01 ? "" : g(0, 0, 1, 40, cut(box(-8, -110, 16, 120, "#d99a2c", 4) + p("M-8 -110L0 -140L8 -110Z", INK))), blink: blinkAt(1.6) }); }],
+  ask("a1", { look: .2, lid: .3, brow: .9 }),
+  [at("m2", -.2), (t) => { const k = t > E.copy; return studio() + g(520, 820, .62, -4, chart(560, 520, dot(50, 40, 1.2, "AGLOE"))) + (k ? g(850, 1090, .62 * go(t, E.copy, .2, back) + .001, 5, chart(560, 520, dot(50, 40, 1.2, "AGLOE"))) + tag(800, 560, go(t, E.copy + .25, .2, back), -4, 440, RED, "COPIED!", 108) : "") + M({ mood: -.3, armR: 112, blink: blinkAt(at("m2", 1.3)) }); }],
+  [at("t1", -.35), (t) => wood(t) + layer("M-20 1540H1100V1960H-20Z", "#4f6d79") + town(540, 1490, 1.7, { who: "T", paper: 1, look: 0, lid: 1, blink: blinkAt(end("t1", .1)) })],
+  ask("a2", { look: -.3, lid: .4, brow: .5 }),
+  [at("m3", -.2), (t) => { const h = t > E.had; return studio() + cut(box(420, 560, 600, 740, "#8d93a5", 6), "big") + lite(() => Array.from({ length: 12 }, (_, i) => box(460 + (i % 4) * 136, 620 + Math.floor(i / 4) * 130, 90, 84, "#d8ecf4", 4)).join("")) + cut(box(450, 480, 540, 120, INK, 8)) + txt("BIG MAP CO.", 720, 566, 82, "#fff") + (h ? g(720, 1080, .72 * go(t, E.had, .2, back) + .001, 4, chart(620, 480, dot(40, 50, 1.4, "AGLOE") + line("M-140 10A180 120 0 1 0 220 10A180 120 0 1 0 -140 10", 12, RED))) : "") + M({ mood: 1, armR: 114, blink: blinkAt(at("m3", 1.7)) }); }],
+  [at("t2", -.3), (t) => wood(t) + layer("M-20 1540H1100V1960H-20Z", "#4f6d79") + town(540, 1490, 1.7, { who: "T", paper: 1, look: .6, r: 2 * Math.sin(t * 3), blink: blinkAt(end("t2", .1)) })],
+  ask("a3", { look: 0, lid: .4, brow: .4 }),
+  [at("m4", -.2), (t) => { const f = t > E.shop; return land() + (f ? g(740, 1290, 1.0 * go(t, E.shop, .25, back) + .001, 0, cut(box(-250, -330, 500, 330, "#d9b27a", 4), "big") + cut(p("M-290 -320L-230 -430H230L290 -320Z", "#5a7a94"), "big") + cut(box(-60, -200, 120, 200, "#6b3a34", 4)) + cut(box(-220, -210, 130, 120, "#bfe0ea", 4) + box(90, -210, 130, 120, "#bfe0ea", 4)) + cut(box(-230, -560, 460, 120, "#fff6e3", 6)) + txt("AGLOE", 0, -506, 60, RED) + txt("GENERAL STORE", 0, -456, 50, INK)) : [0, 1].map((i) => g(600 + i * 240, 1420, .6, 0, person({ who: "", shirt: "#4a5568", trousers: INK, hat: "brim", hatColor: "#3a3540", look: Math.sin(t * 4 + i), armR: 60, holdR: cut(box(-60, -50, 120, 90, PAP, 4)) }))).join("")) + M({ mood: f ? -1 : -.2, armR: 110, blink: blinkAt(at("m4", 1.9)) }); }],
+  [at("t3", -.35), (t) => land(1500) + town(540, 1500, 1.7 + .12 * go(t, at("t3"), .2, back), { who: "T", look: 0, blink: blinkAt(end("t3", .3)) })],
+  ask("a4", { look: .3, lid: .3, brow: .8 }),
+  [at("m5", -.2), (t) => land() + g(700, 1480, .92, sway(2), person({ who: "", shirt: "#c8553f", trousers: "#4a5f8a", hat: "cap", hatColor: "#2f6f4e", skin: "#c98a62", look: -.2, mood: .9, armL: 70, armR: 70 })) + g(700, 1190, .62, 0, chart(560, 380, dot(40, 40, 1.4, "AGLOE"))) + tag(740, 660, go(t, E.mine, .2, back), -4, 460, INK, "MY MAP!", 104) + M({ mood: -.8, armR: 104, blink: blinkAt(at("m5", 1)) })],
+  [at("t4", -.3), (t) => land(1500) + town(540, 1500, 1.7, { who: "T", look: -.6, lid: 1, blink: blinkAt(end("t4", .1)) })],
+  [at("a5", -.45), (t) => claimForm(t, { no: "127", rows: [["TOWN", "Fake"], ["SHOP", "Real"], ["STREETS", "One"], ["PEOPLE", "Lost"]], verdict: "ON THE MAP", ok: true, foot: ["True story.", "New York State."], bg: BG })],
+  [E.ring - .1, (t) => { const a = t - E.last, z = t > at("a6", -.1);
+    if (a > .6) { const q = clamp((a - .6) / 4.2); return land(1300) + town(mix(-60, 420, q), 1560 - 16 * Math.abs(Math.sin(t * 10)), .82, { legs: 1, look: 1 }) + g(mix(560, 830, q), 1660, 1.0, 3 * Math.sin(t * 8), adjuster({ look: a > 1.6 ? -.9 : .4, lid: a > 1.6 ? .05 : .5, brow: a > 1.6 ? 1.2 : 0, blink: blinkAt(E.last + 3.6) })) + note(t, "Agloe left Google Maps", "in 2014."); }
+    return land(1300) + town(290, 1500, .98, { who: "T", look: .7, blink: blinkAt(at("t5", 1)) }) + g(820, 1990, 1.14, sway(.7), adjuster({ look: -.7, lid: z ? .5 : .2, brow: z ? .1 : .6, blink: blinkAt(at("t5", .7)) })); }],
+] });
