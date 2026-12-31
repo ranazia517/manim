@@ -172,6 +172,10 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
+- 165 A Robot Vacuum Cleaner Ran Away from a Hotel (true story) #shorts. Verdict "Clean break". For 4 Jan 18:00 UTC.
+- 166 Beavers Finished a Government Project for Free (true story) #shorts. Verdict "Dam good". For 4 Jan 20:00 UTC.
+- 167 They Scored an Own Goal to Win the Match (true story) #shorts. Verdict "Own goal". For 4 Jan 22:00 UTC.
+- 168 A Pigeon Beat the Internet in a Real Race (true story) #shorts. Verdict "Winged it". For 5 Jan 00:00 UTC.
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
 - 019 Acoustic Kitty, 1960s: the spy cat. Check the taxi story, it is disputed.
