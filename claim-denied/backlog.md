@@ -165,12 +165,12 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 158 The post office under the sea, Vanuatu, since 2003. Verdict "Sea mail". `PFtDen0PFTc`, 4 Jan 04:00
 - 159 The postman's palace, Hauterives, 1879 to 1912. Verdict "Rock solid". `niTyfts4IAg`, 4 Jan 06:00
 - 160 The road across a runway, Gibraltar. Verdict "All clear". `VoeEfBW00gE`, 4 Jan 08:00
+- 161 The lighthouse on roller skates, Rubjerg Knude, Denmark, 2019. Verdict "Moving on". `psguGPiyH_E`, 4 Jan 10:00
+- 162 Bubble wrap was born as wallpaper, New Jersey, 1957. Verdict "Pop star". `TEitZlkjc3I`, 4 Jan 12:00
+- 163 The six birds that clean a park, Puy du Fou, 2018. Verdict "Good caws". `i1X3R0O-Wc8`, 4 Jan 14:00
+- 164 The island that talks in whistles, La Gomera. Verdict "Noteworthy". `S7tjS0rLiVA`, 4 Jan 16:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
-- 161 The lighthouse on roller skates, Rubjerg Knude, Denmark, 2019. Verdict "Moving on". For 4 Jan 10:00 UTC.
-- 162 Bubble wrap was born as wallpaper, New Jersey, 1957. Verdict "Pop star". For 4 Jan 12:00 UTC.
-- 163 The six birds that clean a park, Puy du Fou, 2018. Verdict "Good caws". For 4 Jan 14:00 UTC.
-- 164 The island that talks in whistles, La Gomera. Verdict "Noteworthy". For 4 Jan 16:00 UTC.
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
