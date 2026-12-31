@@ -1,0 +1,583 @@
+1
+00:00:02,300 --> 00:00:05,100
+Our boosting model's
+got five hundred trees.
+
+2
+00:00:05,180 --> 00:00:09,010
+Nobody can read that. But you
+can question it like a witness!
+
+3
+00:00:09,090 --> 00:00:12,180
+First question:
+which variables do you really need?
+
+4
+00:00:12,260 --> 00:00:17,580
+The trick's wonderfully simple. Take
+the test houses, and shuffle one column.
+
+5
+00:00:17,660 --> 00:00:21,280
+The living areas, say,
+are dealt out at random like cards.
+
+6
+00:00:21,360 --> 00:00:23,057
+Everything else stays as it is.
+
+7
+00:00:23,607 --> 00:00:27,000
+Now the model forecasts
+with false living areas.
+
+8
+00:00:27,080 --> 00:00:31,990
+How much worse does it get? If it gets
+a lot worse, it was relying on them.
+
+9
+00:00:32,070 --> 00:00:35,420
+If nothing happens,
+it didn't need the column at all.
+
+10
+00:00:35,500 --> 00:00:37,950
+That's called permutation importance.
+
+11
+00:00:38,030 --> 00:00:41,677
+You know the shuffling from the
+permutation tests in module eight.
+
+12
+00:00:42,227 --> 00:00:45,540
+The living area: twenty-four
+thousand dollars worse.
+
+13
+00:00:45,620 --> 00:00:47,570
+The year of building: thirteen.
+
+14
+00:00:47,650 --> 00:00:52,560
+The cellar: twelve. Then the garage,
+and a long tail of small stuff.
+
+15
+00:00:52,640 --> 00:00:55,640
+Do it on test data, not on learning data.
+
+16
+00:00:55,720 --> 00:00:59,630
+Otherwise you'll also be praising
+what's only been learned by heart.
+
+17
+00:00:59,710 --> 00:01:02,370
+And shuffle several times,
+and take the average,
+
+18
+00:01:02,450 --> 00:01:04,307
+because each time's a bit different.
+
+19
+00:01:05,307 --> 00:01:11,130
+Look at the very bottom. Bathrooms: zero!
+So do bathrooms not matter for the price?
+
+20
+00:01:11,210 --> 00:01:15,340
+In the regression, they did.
+The answer: they've got twins.
+
+21
+00:01:15,420 --> 00:01:20,280
+A house with three bathrooms is large
+and new. If you shuffle the bathrooms,
+
+22
+00:01:20,360 --> 00:01:24,400
+the model still knows the area and
+the year, and hardly notices anything.
+
+23
+00:01:24,950 --> 00:01:28,780
+Two variables that say the same
+thing share the importance.
+
+24
+00:01:28,860 --> 00:01:33,250
+Or one of them gets it all,
+and the other one goes away empty-handed.
+
+25
+00:01:33,330 --> 00:01:37,510
+That's the multicollinearity
+from module eleven in a new coat.
+
+26
+00:01:37,590 --> 00:01:40,650
+So never say: this variable's unimportant.
+
+27
+00:01:40,730 --> 00:01:44,555
+Say: the model doesn't need it,
+as long as it has the others.
+
+28
+00:01:45,105 --> 00:01:46,720
+And something else goes wrong.
+
+29
+00:01:46,800 --> 00:01:49,540
+By shuffling, you make
+houses that don't exist.
+
+30
+00:01:49,620 --> 00:01:52,510
+Three hundred square metres,
+and one single bedroom.
+
+31
+00:01:52,590 --> 00:01:55,000
+Fifty square metres with four bathrooms!
+
+32
+00:01:55,080 --> 00:01:58,120
+The model's never seen anything
+like that, and has to guess there.
+
+33
+00:01:58,200 --> 00:02:00,440
+So the number may be measuring nonsense.
+
+34
+00:02:00,520 --> 00:02:04,440
+What helps? Shuffle whole groups
+of related variables together.
+
+35
+00:02:04,520 --> 00:02:08,860
+Or leave the column out altogether,
+learn anew, and look how much is lost.
+
+36
+00:02:08,940 --> 00:02:11,409
+That costs time,
+but it's an honest answer.
+
+37
+00:02:12,409 --> 00:02:15,790
+Second question: what does the
+model do with the living area?
+
+38
+00:02:15,870 --> 00:02:20,300
+Take all the houses, and pretend that
+each of them has sixty square metres.
+
+39
+00:02:20,380 --> 00:02:25,230
+Forecast, average. Then eighty
+square metres, a hundred, and so on.
+
+40
+00:02:25,310 --> 00:02:28,390
+The curve that comes out's
+called partial dependence.
+
+41
+00:02:28,470 --> 00:02:31,660
+From sixty to a hundred
+eighty, it climbs nicely.
+
+42
+00:02:31,740 --> 00:02:35,650
+Then come a few steps, and at the
+top there's not much data left.
+
+43
+00:02:35,730 --> 00:02:38,201
+The marks at the bottom
+show where the houses are.
+
+44
+00:02:38,751 --> 00:02:42,770
+For the year of building, you see
+something that no line would've found.
+
+45
+00:02:42,850 --> 00:02:45,720
+Until nineteen eighty, it goes up slowly.
+
+46
+00:02:45,800 --> 00:02:50,421
+Then, in the nineties, a jump.
+New houses are a class of their own.
+
+47
+00:02:50,971 --> 00:02:55,680
+But an average can hide a lot. So also
+draw the curve for every single house.
+
+48
+00:02:55,760 --> 00:03:01,060
+Those are called ICE curves. If they
+all run in parallel, everything's fine.
+
+49
+00:03:01,140 --> 00:03:05,170
+If some climb steeply and others
+stay flat, there's an interaction.
+
+50
+00:03:05,250 --> 00:03:10,050
+Look at the one at the bottom: for this
+house, more space hardly brings anything.
+
+51
+00:03:10,130 --> 00:03:14,070
+An old, run-down house doesn't
+get valuable by being larger.
+
+52
+00:03:14,150 --> 00:03:15,995
+The average would never have told you.
+
+53
+00:03:16,995 --> 00:03:20,120
+Third question, and that's
+the one people really ask:
+
+54
+00:03:20,200 --> 00:03:22,300
+why this forecast for my house?
+
+55
+00:03:22,380 --> 00:03:27,300
+Here's one. A hundred fourteen square
+metres, built in nineteen eighteen,
+
+56
+00:03:27,380 --> 00:03:32,310
+in very good condition. The model
+says a hundred forty-seven thousand.
+
+57
+00:03:32,390 --> 00:03:35,200
+The average of all houses
+is a hundred eighty-four.
+
+58
+00:03:35,280 --> 00:03:38,477
+So where do the missing
+thirty-seven thousand come from?
+
+59
+00:03:39,027 --> 00:03:41,080
+You share it out among the variables.
+
+60
+00:03:41,160 --> 00:03:47,320
+The age: minus nineteen. The small cellar:
+minus eighteen. The area: minus sixteen.
+
+61
+00:03:47,400 --> 00:03:52,240
+The good condition: plus fourteen!
+The little garage: minus eight and a half.
+
+62
+00:03:52,320 --> 00:03:55,480
+The location: plus twelve.
+And a few small bits.
+
+63
+00:03:55,560 --> 00:03:59,410
+If you add it all up, you get exactly
+from the average to the forecast.
+
+64
+00:03:59,490 --> 00:04:02,089
+Nothing left over.
+That's the beauty of it.
+
+65
+00:04:02,639 --> 00:04:07,210
+They're called SHAP values,
+after Lloyd Shapley, a game theorist.
+
+66
+00:04:07,290 --> 00:04:12,030
+His question from nineteen fifty-three:
+several players win a prize together.
+
+67
+00:04:12,110 --> 00:04:14,170
+What's a fair share for each one?
+
+68
+00:04:14,250 --> 00:04:18,410
+His answer: let them come into
+the room in every possible order,
+
+69
+00:04:18,490 --> 00:04:22,370
+look at how much each one adds
+on arrival, and take the average.
+
+70
+00:04:22,450 --> 00:04:26,870
+Here, the players are the variables,
+and the prize is the forecast.
+
+71
+00:04:26,950 --> 00:04:31,160
+It costs a lot of computing,
+but for trees there's a fast way.
+
+72
+00:04:31,240 --> 00:04:34,441
+It actually sold for a hundred
+thirty-seven, by the way.
+
+73
+00:04:35,441 --> 00:04:38,580
+Now be careful, this is
+where it gets dangerous.
+
+74
+00:04:38,660 --> 00:04:40,610
+These numbers explain the model.
+
+75
+00:04:40,690 --> 00:04:44,930
+Not the world! Minus nineteen for the
+year nineteen eighteen doesn't mean
+
+76
+00:04:45,010 --> 00:04:48,940
+that your house would be worth nineteen
+thousand more if it were newer.
+
+77
+00:04:49,020 --> 00:04:53,920
+It only means that the model's subtracted
+that. If the model relies on umbrellas,
+
+78
+00:04:54,000 --> 00:04:58,715
+SHAP will tell you quite correctly:
+the umbrella added thirty percent rain.
+
+79
+00:04:59,265 --> 00:05:01,120
+Whoever turns that into advice,
+
+80
+00:05:01,200 --> 00:05:04,520
+such as add a bathroom,
+and you'll get so much more,
+
+81
+00:05:04,600 --> 00:05:08,970
+is making exactly the mistake from
+the first lesson of this module.
+
+82
+00:05:09,050 --> 00:05:12,791
+For that, you need a causal question,
+and module twenty-one.
+
+83
+00:05:13,341 --> 00:05:16,180
+Second trap: the reference.
+Compared with what?
+
+84
+00:05:16,260 --> 00:05:19,250
+With the average house,
+or with houses of the same age?
+
+85
+00:05:19,330 --> 00:05:23,530
+Change the comparison, and all
+the shares change. Third: twins.
+
+86
+00:05:23,610 --> 00:05:27,330
+They share the blame, and nobody
+knows whether it's fair. And fourth:
+
+87
+00:05:27,410 --> 00:05:31,410
+two models that forecast equally
+well can give very different reasons.
+
+88
+00:05:31,490 --> 00:05:35,110
+If you only ever show one,
+you're telling one story among many.
+
+89
+00:05:35,190 --> 00:05:38,900
+So check: does the explanation
+stay the same with another model,
+
+90
+00:05:38,980 --> 00:05:41,266
+with another seed,
+with another half of the data?
+
+91
+00:05:42,266 --> 00:05:45,970
+So when do you explain a black box,
+and when do you do without one?
+
+92
+00:05:46,050 --> 00:05:50,180
+First, always look at the gap.
+Regression: twenty-nine.
+
+93
+00:05:50,260 --> 00:05:55,280
+Boosting: twenty-one and a half.
+If the gap's small, take the simple model.
+
+94
+00:05:55,360 --> 00:05:58,010
+It doesn't need any explaining,
+you can simply read it.
+
+95
+00:05:58,560 --> 00:06:03,540
+Second, use the black box as a teacher.
+It shows you a jump in the nineties,
+
+96
+00:06:03,620 --> 00:06:07,450
+and that space is worth more in
+a new house than in an old one.
+
+97
+00:06:07,530 --> 00:06:11,600
+We put both into the regression,
+a handful of extra columns:
+
+98
+00:06:11,680 --> 00:06:15,920
+twenty-six instead of twenty-nine!
+Forty percent of the gap's gone.
+
+99
+00:06:16,000 --> 00:06:18,670
+And you've still got a
+model that you can read,
+
+100
+00:06:18,750 --> 00:06:21,429
+with standard errors that
+you can stand behind.
+
+101
+00:06:21,979 --> 00:06:24,520
+Third, it depends on what's at stake.
+
+102
+00:06:24,600 --> 00:06:28,070
+For a film recommendation,
+no one needs a reason.
+
+103
+00:06:28,150 --> 00:06:33,870
+For a loan, for a prison sentence, or for
+a diagnosis, people have a right to one.
+
+104
+00:06:33,950 --> 00:06:37,080
+And there, the statistician
+Cynthia Rudin says:
+
+105
+00:06:37,160 --> 00:06:39,720
+don't explain black boxes afterwards.
+
+106
+00:06:39,800 --> 00:06:43,020
+Build models from the start
+that you can understand.
+
+107
+00:06:43,100 --> 00:06:45,590
+An explanation that's only
+nearly right is no comfort
+
+108
+00:06:45,670 --> 00:06:47,530
+to someone who's been turned down.
+
+109
+00:06:47,610 --> 00:06:52,070
+The common mistake? To put a colourful
+SHAP picture into the report,
+
+110
+00:06:52,150 --> 00:06:55,317
+and believe that the thinking's been done.
+
+111
+00:06:56,317 --> 00:06:58,493
+Your turn. Here are three problems.
+
+112
+00:06:59,043 --> 00:07:03,090
+One. You shuffle a column,
+and the test mistake stays the same.
+
+113
+00:07:03,170 --> 00:07:04,370
+What does that mean?
+
+114
+00:07:04,878 --> 00:07:06,860
+Two. Average one hundred eighty,
+
+115
+00:07:06,940 --> 00:07:11,449
+SHAP values plus twenty,
+minus five, minus fifteen. Forecast?
+
+116
+00:07:12,249 --> 00:07:17,006
+Three. SHAP says that a second bathroom
+adds eight thousand. Will you build one?
+
+117
+00:07:17,706 --> 00:07:19,498
+Stop the video, and try them.
+
+118
+00:07:25,498 --> 00:07:29,125
+One: the model doesn't need it,
+as long as it has the others.
+
+119
+00:07:29,825 --> 00:07:32,278
+Two: one hundred eighty. They cancel out.
+
+120
+00:07:32,978 --> 00:07:36,989
+Three: not for that reason.
+It explains the model, not the world.
+
+121
+00:07:38,089 --> 00:07:39,630
+You can question a black box.
+
+122
+00:07:39,710 --> 00:07:43,742
+But it only ever tells you about
+itself, and not about the world.

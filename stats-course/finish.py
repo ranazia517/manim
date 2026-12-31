@@ -27,10 +27,13 @@ for slug in sys.argv[2:]:
             if tmp.stat().st_size < 6_500_000:
                 break
         if tmp.stat().st_size > 7_400_000:  # over the connector's limit: only as much smaller as the limit needs
-            rate = f"{int(7_250_000 * 8 / got / 1000 - 84)}k"
-            for p in (1, 2):
-                run("ffmpeg", "-v", "error", "-y", "-i", v, "-c:v", "libx264", "-preset", "slow", "-b:v", rate, "-tune", "animation", "-pix_fmt", "yuv420p", "-pass", p, "-passlogfile", f"/tmp/{slug}-pass",
-                    *(["-an", "-f", "null", "/dev/null"] if p == 1 else ["-movflags", "+faststart", "-c:a", "aac", "-b:a", "80k", tmp]))
+            for target in (7_250_000, 7_100_000, 6_900_000):
+                rate = f"{int(target * 8 / got / 1000 - 84)}k"
+                for p in (1, 2):
+                    run("ffmpeg", "-v", "error", "-y", "-i", v, "-c:v", "libx264", "-preset", "slow", "-b:v", rate, "-tune", "animation", "-pix_fmt", "yuv420p", "-pass", p, "-passlogfile", f"/tmp/{slug}-pass",
+                        *(["-an", "-f", "null", "/dev/null"] if p == 1 else ["-movflags", "+faststart", "-c:a", "aac", "-b:a", "80k", tmp]))
+                if tmp.stat().st_size < 7_450_000:
+                    break
             assert tmp.stat().st_size < 7_500_000, (slug, "Drive copy too big", tmp.stat().st_size)
             with open(HERE / "smaller.txt", "a") as f:
                 f.write(f"{slug}\n")
