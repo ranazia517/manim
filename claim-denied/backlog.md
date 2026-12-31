@@ -167,6 +167,10 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 160 The road across a runway, Gibraltar. Verdict "All clear". `VoeEfBW00gE`, 4 Jan 08:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
+- 161 The lighthouse on roller skates, Rubjerg Knude, Denmark, 2019. Verdict "Moving on". For 4 Jan 10:00 UTC.
+- 162 Bubble wrap was born as wallpaper, New Jersey, 1957. Verdict "Pop star". For 4 Jan 12:00 UTC.
+- 163 The six birds that clean a park, Puy du Fou, 2018. Verdict "Good caws". For 4 Jan 14:00 UTC.
+- 164 The island that talks in whistles, La Gomera. Verdict "Noteworthy". For 4 Jan 16:00 UTC.
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
