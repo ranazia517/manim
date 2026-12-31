@@ -8,7 +8,7 @@
   const COL = { r: "#c8381a", a: "#9a6700", b: "#1f5fa8", g: "#9a6700", e: "#2f7a3b", q: "#6b6860", w: "#ffffff", k: "#22252b", o: "#d9702b", p: "#7a4a9c" };
   Object.assign(C, { water: "#5aa9d6", orange: "#d9702b", purple: "#7a4a9c", paper: "#f4efe4", rule: "#d9d1c0", quiet: "#6b6860" });
   const col = (c) => COL[c] || C[c] || c;
-  const TAGS = { puzzle: ["The puzzle", "#c8381a"], try: ["Try it", "#9a6700"], idea: ["The idea", "#1f5fa8"], solve: ["The solution", "#2f7a3b"], trap: ["The trap", "#7a4a9c"], more: ["One more", "#b4561d"], turn: ["Your turn", "#1f5fa8"] };
+  const TAGS = { puzzle: ["The puzzle", "#c8381a"], try: ["Try it", "#9a6700"], idea: ["The idea", "#1f5fa8"], solve: ["The solution", "#2f7a3b"], trap: ["The trap", "#7a4a9c"], more: ["One more", "#b4561d"], turn: ["Your turn", "#1f5fa8"], ...window.KINDS }; // KINDS and KIT: another series' own kinds of scene and drawings
 
   /* Text: {r:red} {b:} {g:} {e:green} {q:grey} {i:italic} {f:a|b} fraction, {s:lower index} {u:the same} {rt:root} {x:crossed out}
      {@a:shown at a}, x^2, x^{10}, ~x for an italic letter, \n for a new line. */
@@ -88,7 +88,7 @@
       return n;
     };
     // Text that changes: f(t) gives the words.
-    s.num = (x, y, f, size = 64, o = {}) => { const n = s.t(x, y, "", size, o); n.draws.push((t) => n.text(f(t))); return n; };
+    s.num = (x, y, f, size = 64, o = {}) => { const n = s.t(x, y, "", size, o); const C = { ...COL }; n.draws.push((t) => { const D = { ...COL }; Object.assign(COL, C); n.text(f(t)); Object.assign(COL, D); }); return n; };
     // Lines of working, each [moment, words], one below the other.
     s.steps = (x, y, list, { size = 60, gap = 92, w = 900, a = "left", c } = {}) => list.map(([r, str, sz], i) => s.t(x, y + i * gap, str, sz || size, { w, a, c }).in(r));
     const label = (g, str, size, c, w = 900) => { if (str === undefined || str === "") return; const q = builder(R, g, update).t(0, 0, str, size, { c, w: Math.max(900, w) }); return q; };
@@ -233,6 +233,7 @@
     s.kid = (x, y, z = 1.2, who = "noor", more = {}) => { const g = G(parent), n = node(g, 0, 0, "fade"), e = who === "pip" ? K.pip(g) : K.kid(who, g); n.draws.push((t) => e.pose({ x, y, s: z, ...(typeof more === "function" ? more(t) : more) })); return n; };
     s.g = (x, y, f) => { const g = G(parent), n = node(g, x, y); n.group = true; g.dataset.top = "g"; n.r = f(builder(R, g, update), n); return n; };
     s.stars = (ref, x, y, r = 260) => { const e = K.stars(14, parent), u = R(ref); update.push(() => e.burst(u, x, y, r)); };
+    window.KIT?.(s, { R, parent, update, builder, node, col, G, put, op, set, add, go, clamp });
     return s;
   };
 
@@ -242,7 +243,9 @@
       K.film(meta.title, (t) => {
         if (!list.made) { list.made = true; make(meta, list); }
         const i = Math.max(0, list.findLastIndex((z) => t >= z.start));
-        list.forEach((z, j) => { op(z.g, j === i ? (i ? go(z.start, 0.3) : 1) : 0); });
+        const over = i && (list[i].night || list[i].g.dataset.full) && t < list[i].start + 0.3; // a scene with its own background fades in over the last one
+        list.forEach((z, j) => { op(z.g, j === i ? (i ? go(z.start, 0.3) : 1) : over && j === i - 1 ? 1 : 0); });
+        if (over) list[i - 1].update.forEach((f) => f(t));
         list[i].update.forEach((f) => f(t));
       });
     },
@@ -264,9 +267,10 @@
       flag(z.k, undefined, z.tryAt); if (z.tryAt) flag("try", z.tryAt);
       const id = s.t(1850, 1040, meta.id, 38, { a: "right", c: "q", w: 300 }); id.o = 0.7; id.e.dataset.fix = 1; 
       R.first = [];
-      if (z.k === "turn") turn(s, z, meta); else z.draw(s);
-      const first = Math.min(...R.first.filter((n) => n.i || !n.group).map((n) => (n.i ? n.i[0] : 0))); // a page that begins empty shows its name first
-      if (first > z.start + 1.3) s.t(960, 480, z.name || z.tag || { puzzle: meta.title, idea: "The idea", solve: "Let us solve it", more: "One more problem", trap: "Watch out!" }[z.k], 120, { c: TAGS[z.k][1] }).in(0.2, "fade").out(first - z.start - 0.35);
+      if (z.k === "turn") turn(s, z, meta); else { const day = { ...COL }; if (z.night) { Object.assign(COL, window.NIGHT); K.box(0, 0, 1920, 1080, window.NIGHT.sky, z.g, 0); z.g.prepend(z.g.lastChild); } z.draw(s); for (const k in COL) delete COL[k]; Object.assign(COL, day); }
+      const held = window.HOLD?.(R, z, list[i + 1] ? when(`s${i + 1}l1`) - 0.4 : TOTAL);
+      const first = held ?? Math.min(...R.first.filter((n) => n.i || !n.group).map((n) => (n.i ? n.i[0] : 0))); // a page that begins empty shows its name first
+      if (first > z.start + (held === undefined ? 1.3 : 2.2)) s.t(960, 480, z.name || z.tag || { puzzle: meta.title, idea: "The idea", solve: "Let us solve it", more: "One more problem", trap: "Watch out!" }[z.k], 120, { c: z.night ? "#f4efe4" : TAGS[z.k][1] }).in(0.2, "fade").out(first - z.start - 0.35);
       const clock = (a, wait) => {
         const g = G(z.g), c = s.node(g, 1750, 160, "pop"), b = a + wait; K.dot(0, 0, 84, "#fffdf7", g, { stroke: C.rule, "stroke-width": 16 });
         const arc = K.ln("M0 -84A84 84 0 1 1 -0.01 -84", C.gold, 16, g, { pathLength: 1, "stroke-dasharray": "1 2" }), n = builder(R, g, z.update).num(0, 0, (t) => String(Math.max(0, Math.ceil(Math.min(wait, b - t)))), 84);
