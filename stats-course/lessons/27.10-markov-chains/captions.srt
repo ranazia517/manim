@@ -1,0 +1,534 @@
+1
+00:00:02,300 --> 00:00:04,720
+Saint Petersburg, nineteen thirteen.
+
+2
+00:00:04,800 --> 00:00:09,690
+Andrey Markov takes Pushkin's verse
+novel, Eugene Onegin, and counts.
+
+3
+00:00:09,770 --> 00:00:14,700
+Twenty thousand letters, by hand!
+Only one question: vowel or consonant?
+
+4
+00:00:14,780 --> 00:00:18,940
+Forty-three percent are vowels.
+If the letters were independent,
+
+5
+00:00:19,020 --> 00:00:23,100
+then after a vowel, there'd be another
+vowel forty-three percent of the time.
+
+6
+00:00:23,650 --> 00:00:28,300
+But it's only thirteen percent!
+And after a consonant, it's sixty-six.
+
+7
+00:00:28,380 --> 00:00:31,450
+The letters depend on each
+other. So why did he do it?
+
+8
+00:00:31,530 --> 00:00:36,560
+Out of anger! A colleague had claimed
+that the law of large numbers only holds
+
+9
+00:00:36,640 --> 00:00:41,165
+for independent things. Markov wanted
+to prove him wrong. And he did.
+
+10
+00:00:41,715 --> 00:00:45,690
+With that, he'd invented
+something that's everywhere today.
+
+11
+00:00:45,770 --> 00:00:48,340
+In the weather, in shares, in genes,
+
+12
+00:00:48,420 --> 00:00:51,800
+in queues, in every text on your
+phone that guesses the next word.
+
+13
+00:00:51,880 --> 00:00:55,760
+A chain, in which each link
+only knows the one before.
+
+14
+00:00:55,840 --> 00:00:59,470
+All of module sixteen,
+with its samplers, runs on it.
+
+15
+00:00:59,550 --> 00:01:01,320
+And now you'll see why it works.
+
+16
+00:01:02,320 --> 00:01:04,900
+Let's take the weather.
+If it's sunny today,
+
+17
+00:01:04,980 --> 00:01:09,690
+then it'll be sunny tomorrow with
+eighty percent, and rainy with twenty.
+
+18
+00:01:09,770 --> 00:01:13,130
+If it's raining, it stays
+rainy with sixty percent.
+
+19
+00:01:13,210 --> 00:01:17,950
+That's all you need. What it was like
+yesterday or last week doesn't matter:
+
+20
+00:01:18,030 --> 00:01:21,691
+only today counts for tomorrow.
+That's the Markov property.
+
+21
+00:01:22,241 --> 00:01:25,760
+Write the four numbers into
+a table, one row per today.
+
+22
+00:01:25,840 --> 00:01:29,700
+That's the transition matrix,
+P. And the day after tomorrow?
+
+23
+00:01:29,780 --> 00:01:35,400
+There are two ways to get to sunny:
+sun and sun, or rain and sun.
+
+24
+00:01:35,480 --> 00:01:40,310
+Zero point eight times zero point eight,
+plus zero point two times zero point four.
+
+25
+00:01:40,390 --> 00:01:43,915
+That's exactly matrix
+multiplication! P squared.
+
+26
+00:01:44,465 --> 00:01:47,910
+So the forecast for n
+days is P to the power n.
+
+27
+00:01:47,990 --> 00:01:50,920
+Memory isn't completely
+forbidden, by the way.
+
+28
+00:01:51,000 --> 00:01:56,390
+If two days count, then simply make the
+pair the state: yesterday sun, today rain.
+
+29
+00:01:56,470 --> 00:02:00,020
+The trick always works,
+it only makes the table larger.
+
+30
+00:02:00,100 --> 00:02:04,160
+And you estimate it by counting:
+how often did rain come after sun?
+
+31
+00:02:04,240 --> 00:02:08,487
+Divide each row by its sum.
+That's already the maximum likelihood.
+
+32
+00:02:09,487 --> 00:02:14,520
+Now let it run for a long time.
+Start once with sun, and once with rain.
+
+33
+00:02:14,600 --> 00:02:18,980
+After one day, the forecasts are
+far apart: eighty against forty.
+
+34
+00:02:19,060 --> 00:02:23,450
+After two, closer. After ten days,
+they're practically the same!
+
+35
+00:02:23,530 --> 00:02:27,599
+The chain has forgotten where it
+started. Both are at two thirds.
+
+36
+00:02:28,149 --> 00:02:31,210
+That's the stationary distribution, pi.
+
+37
+00:02:31,290 --> 00:02:34,820
+If you start with it, it stays:
+pi times P is pi again.
+
+38
+00:02:34,900 --> 00:02:37,000
+You can work it out without a computer.
+
+39
+00:02:37,080 --> 00:02:42,270
+Every day, as many must go from
+sun to rain as the other way round.
+
+40
+00:02:42,350 --> 00:02:46,710
+Pi of sun times zero point two equals
+pi of rain times zero point four.
+
+41
+00:02:46,790 --> 00:02:50,655
+So sun's twice as frequent.
+Two thirds, one third.
+
+42
+00:02:51,205 --> 00:02:54,110
+But careful: it's not that
+the weather stands still.
+
+43
+00:02:54,190 --> 00:02:58,530
+It goes on jumping, every day.
+Only the shares stay the same.
+
+44
+00:02:58,610 --> 00:03:03,090
+Look at the crowd: a hundred towns, each
+one changing its weather all the time,
+
+45
+00:03:03,170 --> 00:03:06,360
+and still, there are always
+about sixty-seven sunny.
+
+46
+00:03:06,440 --> 00:03:10,740
+And that was Markov's point, against his
+colleague: if you follow one single town
+
+47
+00:03:10,820 --> 00:03:15,170
+for long enough, then its share of
+sunny days goes to two thirds as well.
+
+48
+00:03:15,250 --> 00:03:18,000
+The law of large numbers,
+without independence.
+
+49
+00:03:19,000 --> 00:03:23,240
+Does a chain always forget? No.
+There are two ways it can go wrong.
+
+50
+00:03:23,320 --> 00:03:28,740
+First: islands. If you can't get from here
+to there, then the start decides forever.
+
+51
+00:03:28,820 --> 00:03:31,960
+Think of a game where you're
+bankrupt or rich at the end.
+
+52
+00:03:32,040 --> 00:03:35,560
+These are absorbing states:
+once in, never out.
+
+53
+00:03:35,640 --> 00:03:39,736
+The chain has to be able to get
+everywhere. That's called irreducible.
+
+54
+00:03:40,286 --> 00:03:45,930
+Second: a fixed beat. A chain that
+swings back and forth, left, right, left,
+
+55
+00:03:46,010 --> 00:03:51,450
+right, never settles down. On even days,
+it's always here. That's called periodic.
+
+56
+00:03:51,530 --> 00:03:55,580
+The remedy's very simple:
+let it stay where it is, now and then.
+
+57
+00:03:55,660 --> 00:03:58,121
+Even a tiny chance to
+stay breaks the beat.
+
+58
+00:03:58,671 --> 00:04:01,080
+If neither's the case,
+then the theorem holds:
+
+59
+00:04:01,160 --> 00:04:05,400
+there's exactly one stationary
+distribution, and every start leads there.
+
+60
+00:04:05,480 --> 00:04:09,810
+There's a wonderful proof for it.
+Let two chains run at the same time.
+
+61
+00:04:09,890 --> 00:04:13,050
+One starts anywhere,
+the other one starts in pi.
+
+62
+00:04:13,130 --> 00:04:17,320
+At some point, they meet by chance.
+And from then on, let them walk together!
+
+63
+00:04:17,400 --> 00:04:21,140
+So the first one's in pi as well.
+That's called coupling.
+
+64
+00:04:21,220 --> 00:04:24,740
+Two walkers meet, and nobody can
+tell any longer who came from where.
+
+65
+00:04:25,740 --> 00:04:30,890
+The most expensive Markov chain in the
+world: Google, in nineteen ninety-eight.
+
+66
+00:04:30,970 --> 00:04:35,560
+Which website's important?
+The one that important websites link to.
+
+67
+00:04:35,640 --> 00:04:39,240
+It sounds like a circle,
+but it's a stationary distribution.
+
+68
+00:04:39,320 --> 00:04:44,830
+Imagine someone who's bored. They click
+on a random link, and again, and again.
+
+69
+00:04:44,910 --> 00:04:47,607
+The share of time they
+spend on a page's its rank.
+
+70
+00:04:48,157 --> 00:04:52,450
+And the two problems? There are
+pages with no way out, and islands.
+
+71
+00:04:52,530 --> 00:04:57,040
+So with fifteen percent probability,
+the surfer jumps to any page at all.
+
+72
+00:04:57,120 --> 00:05:00,030
+Then the chain gets everywhere,
+and there's no beat.
+
+73
+00:05:00,110 --> 00:05:05,770
+Exactly one distribution. In the picture,
+C wins, because everybody links to it.
+
+74
+00:05:05,850 --> 00:05:11,005
+And A's second, although only a single
+page links to it. But that page's C!
+
+75
+00:05:11,555 --> 00:05:14,890
+The same idea's in the
+samplers from module sixteen.
+
+76
+00:05:14,970 --> 00:05:20,020
+Only the other way round. There, you
+know where you want to go: the posterior.
+
+77
+00:05:20,100 --> 00:05:22,540
+You're looking for a
+chain that ends up there.
+
+78
+00:05:22,620 --> 00:05:27,900
+The recipe's called detailed balance: on
+every edge, as much flows there as back.
+
+79
+00:05:27,980 --> 00:05:32,420
+Then pi must be stationary. That's
+the whole reason why Metropolis works.
+
+80
+00:05:32,500 --> 00:05:34,957
+A chain that you've built to measure.
+
+81
+00:05:35,957 --> 00:05:40,060
+And how long does it take to forget?
+That's the practical question.
+
+82
+00:05:40,140 --> 00:05:45,670
+Take a deck of fifty-two cards. Every
+riffle shuffle's a step in a Markov chain,
+
+83
+00:05:45,750 --> 00:05:49,220
+on eight times ten to
+the sixty-seven orders.
+
+84
+00:05:49,300 --> 00:05:53,200
+The stationary distribution:
+all orders equally likely.
+
+85
+00:05:53,280 --> 00:05:55,221
+How many times do you have to shuffle?
+
+86
+00:05:55,771 --> 00:05:59,960
+In nineteen ninety-two, Dave Bayer
+and Persi Diaconis worked it out.
+
+87
+00:06:00,040 --> 00:06:03,900
+The distance from perfectly mixed
+stays at one for a long time.
+
+88
+00:06:03,980 --> 00:06:07,020
+After four shuffles,
+still one hundred percent.
+
+89
+00:06:07,100 --> 00:06:10,850
+After five, ninety-two. And then
+it falls off a cliff! After seven,
+
+90
+00:06:10,930 --> 00:06:15,680
+it's thirty-three, and from there,
+it halves with every further shuffle.
+
+91
+00:06:15,760 --> 00:06:19,963
+Seven shuffles are enough. Before that,
+magicians can use the order.
+
+92
+00:06:20,513 --> 00:06:24,560
+The speed depends on the second-largest
+eigenvalue of the matrix.
+
+93
+00:06:24,640 --> 00:06:27,460
+In our weather, that's
+zero point four: every day,
+
+94
+00:06:27,540 --> 00:06:32,010
+the distance shrinks to forty percent. If
+it's close to one, then it takes forever.
+
+95
+00:06:32,090 --> 00:06:34,970
+That's why samplers get
+stuck between two mountains.
+
+96
+00:06:35,050 --> 00:06:39,170
+So take this with you: only today counts,
+and still, the long run's fixed.
+
+97
+00:06:39,250 --> 00:06:43,170
+Next, we ask about the opposite:
+what if tomorrow's,
+
+98
+00:06:43,250 --> 00:06:47,521
+on average, exactly like today?
+Then you've got a fair game, a martingale.
+
+99
+00:06:48,521 --> 00:06:50,697
+Your turn. Here are three problems.
+
+100
+00:06:51,247 --> 00:06:55,540
+One. From A, you always go to B,
+and from B, always to A.
+
+101
+00:06:55,620 --> 00:06:57,199
+Does the chain forget its start?
+
+102
+00:06:57,999 --> 00:07:00,770
+Two. From sick to healthy: thirty percent.
+
+103
+00:07:00,850 --> 00:07:04,677
+From healthy to sick: ten percent.
+Long-run share of sick?
+
+104
+00:07:05,477 --> 00:07:08,997
+Three. What does stationary mean:
+does the chain stand still?
+
+105
+00:07:09,697 --> 00:07:11,489
+Stop the video, and try them.
+
+106
+00:07:17,489 --> 00:07:19,259
+One: no, it's periodic.
+
+107
+00:07:19,959 --> 00:07:21,367
+Two: one quarter.
+
+108
+00:07:22,067 --> 00:07:24,030
+Three: no, only the shares do.
+
+109
+00:07:25,130 --> 00:07:27,570
+Only today counts for tomorrow.
+
+110
+00:07:27,650 --> 00:07:31,189
+And if the chain can get everywhere,
+it forgets where it came from.
