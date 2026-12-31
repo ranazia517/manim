@@ -180,6 +180,10 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 170 Glasgow's Statue Wears a Traffic Cone (true story) #shorts. Verdict "Hats off". For 5 Jan 04:00 UTC.
 - 171 There Is a World Championship for Snails (true story) #shorts. Verdict "Slow clap". For 5 Jan 06:00 UTC.
 - 172 This Road Plays Music When You Drive on It (true story) #shorts. Verdict "Off key". For 5 Jan 08:00 UTC.
+- 173 A Giant Penguin Fooled Florida for 40 Years (true story) #shorts. Verdict "Cold feet". For 5 Jan 10:00 UTC.
+- 174 A London Bus Jumped over Tower Bridge (true story) #shorts. Verdict "Leap of faith". For 5 Jan 12:00 UTC.
+- 175 Sweden Once Had a 30th of February (true story) #shorts. Verdict "Days numbered". For 5 Jan 14:00 UTC.
+- 176 This Horse Could Do Maths, or Could He? (true story) #shorts. Verdict "Horse sense". For 5 Jan 16:00 UTC.
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
