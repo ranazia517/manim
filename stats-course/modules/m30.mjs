@@ -267,7 +267,7 @@ lesson({
     ["Two. A drug lowers a blood value. Does it prolong life?", "A drug lowers a blood value. Does it prolong life?", "Two: you don't know. It's a surrogate.", "Unknown: that is a surrogate"],
     ["Three. Your best friend's paper has a comparison group from another hospital. What do you write?", "Your friend's control group comes from another hospital. You write?", "Three: the same thing you'd write to anybody else.", "The same as for anybody else"],
   ],
-  keep: ["Compared with whom? Who's missing? And does the conclusion follow?", "{e:Compared with whom?} {r:Who is missing?}\n{g:Does the conclusion follow?}"],
+  keep: ["Compared with whom? Who's missing? And does the conclusion follow?", "{e:Compared with whom?}\n{r:Who is missing?}\n{g:Does the conclusion follow?}"],
 });
 lesson({
   id: "30.7", yt: "The Replication Crisis: What Failed, and What Actually Helps", thumb: { scene: 0, at: "a", words: "97% became 36%", c: "r", view: [40, 110, 1840], keep: true },
@@ -627,5 +627,5 @@ lesson({
     ["Two. Number of accidents per week at eighty crossroads, over two years. Which outcome, and what belongs together?", "Accidents per week, 80 crossroads, 2 years. Outcome? Together?", "Two: counts, and the weeks of the same crossroads belong together.", "Counts; weeks of the same crossroads belong together"],
     ["Three. And your own question?", "And your own question?", "Three: I can't answer that one for you. But now you know how to begin.", "Only you can ask it. Now you know how to begin"],
   ],
-  keep: ["Statistics doesn't take uncertainty away. It shows you how large it is, so that you can act.", "Statistics shows {o:how large} uncertainty is,\n{g:so that you can act}"],
+  keep: ["Statistics doesn't take uncertainty away. It shows you how large it is, so that you can act.", "Statistics shows {o:how large}\nuncertainty is, {g:so you can act}"],
 });
