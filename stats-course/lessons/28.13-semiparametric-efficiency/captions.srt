@@ -1,0 +1,526 @@
+1
+00:00:02,300 --> 00:00:06,780
+In America, some companies offer a
+pension account with tax benefits.
+
+2
+00:00:06,860 --> 00:00:09,150
+Do people save more because of it?
+
+3
+00:00:09,230 --> 00:00:12,640
+Families whose company offers it
+own nineteen thousand five hundred
+
+4
+00:00:12,720 --> 00:00:19,080
+dollars more, on average. But they also
+earn more, are older, and better educated.
+
+5
+00:00:19,160 --> 00:00:21,692
+You want one single number: the effect.
+
+6
+00:00:22,242 --> 00:00:27,650
+But for that, you have to know how wealth
+depends on income, age, education, family.
+
+7
+00:00:27,730 --> 00:00:31,730
+Is that a straight line?
+Certainly not. Nobody knows the shape.
+
+8
+00:00:31,810 --> 00:00:35,720
+So the model's got two parts:
+one number that you care about,
+
+9
+00:00:35,800 --> 00:00:38,750
+and an infinitely complicated
+rest that you don't.
+
+10
+00:00:38,830 --> 00:00:43,469
+The rest's called a nuisance. Models
+like this are called semiparametric.
+
+11
+00:00:44,019 --> 00:00:47,920
+In the past, people wrote down a
+linear model for the rest, and hoped.
+
+12
+00:00:48,000 --> 00:00:49,930
+Today, there are random forests,
+
+13
+00:00:50,010 --> 00:00:53,530
+boosting and neural networks that
+find the shape by themselves.
+
+14
+00:00:53,610 --> 00:00:56,890
+Can you simply use them?
+Yes, but not simply.
+
+15
+00:00:56,970 --> 00:01:00,550
+There's a trap, and there's a beautiful
+theory that gets you out of it.
+
+16
+00:01:00,630 --> 00:01:03,590
+It brings together nearly
+everything from this module:
+
+17
+00:01:03,670 --> 00:01:07,549
+influence functions, efficiency,
+bias, and the sandwich.
+
+18
+00:01:08,549 --> 00:01:12,260
+The obvious idea: teach a
+forest to predict the rest,
+
+19
+00:01:12,340 --> 00:01:15,810
+subtract it, and estimate
+theta from what's left.
+
+20
+00:01:15,890 --> 00:01:20,120
+Let's simulate that, a thousand times,
+with a true effect of one.
+
+21
+00:01:20,200 --> 00:01:24,400
+This is what comes out. A neat bell,
+but standing in the wrong place!
+
+22
+00:01:24,950 --> 00:01:27,190
+Why? Machine learning shrinks.
+
+23
+00:01:27,270 --> 00:01:32,020
+We've just praised that for two lessons:
+a little bias, much less variance.
+
+24
+00:01:32,100 --> 00:01:34,310
+For predictions, that's wonderful.
+
+25
+00:01:34,390 --> 00:01:38,700
+But what the method has left out of
+the rest now sits in what's left over.
+
+26
+00:01:38,780 --> 00:01:42,699
+And since the rest is connected to the
+treatment, your effect picks it up.
+
+27
+00:01:43,249 --> 00:01:45,720
+And more data only help slowly.
+
+28
+00:01:45,800 --> 00:01:50,130
+The bias of a flexible method shrinks
+more slowly than one over root n.
+
+29
+00:01:50,210 --> 00:01:53,130
+But your standard error
+does shrink like that.
+
+30
+00:01:53,210 --> 00:01:57,420
+So the interval gets narrower and
+narrower, around the wrong value.
+
+31
+00:01:57,500 --> 00:02:01,250
+With a million data,
+you'd be extremely sure, and wrong.
+
+32
+00:02:01,330 --> 00:02:05,457
+That's the trap: a good prediction
+isn't automatically a good estimate.
+
+33
+00:02:06,457 --> 00:02:10,350
+The way out has two steps,
+and you've known it since regression.
+
+34
+00:02:10,430 --> 00:02:13,730
+Predict the wealth from the rest,
+and keep the residuals.
+
+35
+00:02:13,810 --> 00:02:17,910
+Predict the treatment from the rest,
+too, and keep those residuals.
+
+36
+00:02:17,990 --> 00:02:20,670
+Then regress residual on residual.
+
+37
+00:02:20,750 --> 00:02:23,950
+That's what Frisch and Waugh
+did with straight lines.
+
+38
+00:02:24,030 --> 00:02:26,575
+Here, any machine may do the predicting.
+
+39
+00:02:27,125 --> 00:02:28,510
+And what does it bring?
+
+40
+00:02:28,590 --> 00:02:34,290
+In the picture's the same simulation once
+more, the same machine, equally imperfect.
+
+41
+00:02:34,370 --> 00:02:36,660
+But now the bell stands where it should!
+
+42
+00:02:36,740 --> 00:02:40,930
+Because the two errors don't add
+up any more. They get multiplied.
+
+43
+00:02:41,010 --> 00:02:45,002
+Ten percent wrong here, ten percent
+there: that makes one percent.
+
+44
+00:02:45,552 --> 00:02:47,400
+That's called orthogonal.
+
+45
+00:02:47,480 --> 00:02:51,030
+The estimating equation's flat
+in the direction of the rest:
+
+46
+00:02:51,110 --> 00:02:55,000
+small errors there make no
+difference to a first approximation.
+
+47
+00:02:55,080 --> 00:03:00,140
+It's as with a seesaw's pivot: wiggle
+it a little, and hardly anything moves.
+
+48
+00:03:00,220 --> 00:03:03,580
+That's why it's enough if both
+machines are reasonably good,
+
+49
+00:03:03,660 --> 00:03:07,460
+better than n to the minus one
+quarter, say the theorists.
+
+50
+00:03:07,540 --> 00:03:11,067
+Then theta behaves as if you'd
+known the whole rest exactly.
+
+51
+00:03:12,067 --> 00:03:16,170
+Where does such an equation come from?
+From the influence function!
+
+52
+00:03:16,250 --> 00:03:20,570
+For every target quantity, there's
+one that has the smallest variance,
+
+53
+00:03:20,650 --> 00:03:23,930
+among all that work without
+assumptions about the rest.
+
+54
+00:03:24,010 --> 00:03:28,630
+It's the efficient influence function.
+And its variance is the wall:
+
+55
+00:03:28,710 --> 00:03:32,611
+the Cramér-Rao bound for a world
+with infinitely many parameters.
+
+56
+00:03:33,161 --> 00:03:36,500
+For the average effect of a
+treatment, it looks like this.
+
+57
+00:03:36,580 --> 00:03:40,020
+A prediction of the outcome,
+with and without treatment.
+
+58
+00:03:40,100 --> 00:03:44,320
+Plus a correction: the residual,
+weighted by the propensity score.
+
+59
+00:03:44,400 --> 00:03:48,650
+You know it from module nineteen,
+as the doubly robust estimator.
+
+60
+00:03:48,730 --> 00:03:53,030
+If the outcome model's right,
+then the correction's zero on average.
+
+61
+00:03:53,110 --> 00:03:56,883
+If the propensity's right, then the
+correction repairs the prediction.
+
+62
+00:03:57,433 --> 00:03:59,930
+So two chances. One of them has to work.
+
+63
+00:04:00,010 --> 00:04:03,400
+And if both are nearly right,
+then it's the best there is:
+
+64
+00:04:03,480 --> 00:04:06,980
+no method without further
+assumptions is more precise.
+
+65
+00:04:07,060 --> 00:04:10,600
+Jamie Robins and his colleagues
+found that in the nineties.
+
+66
+00:04:10,680 --> 00:04:14,610
+Mark van der Laan builds the correction
+directly into the model instead,
+
+67
+00:04:14,690 --> 00:04:18,890
+so that no impossible values can
+come out: that's targeted learning.
+
+68
+00:04:18,970 --> 00:04:20,530
+The two are siblings.
+
+69
+00:04:20,610 --> 00:04:24,676
+Same influence function, the same wall,
+a different way of getting there.
+
+70
+00:04:25,676 --> 00:04:28,570
+One detail's missing, and it's important.
+
+71
+00:04:28,650 --> 00:04:32,570
+If the forest has seen a person,
+then it knows them a little by heart.
+
+72
+00:04:32,650 --> 00:04:34,450
+Their residual's too small.
+
+73
+00:04:34,530 --> 00:04:38,230
+So never predict anyone with a
+machine that's trained on them!
+
+74
+00:04:38,310 --> 00:04:40,530
+Cut the data into five parts.
+
+75
+00:04:40,610 --> 00:04:45,772
+Train on four, predict the fifth. And go
+round, until everyone's had their turn.
+
+76
+00:04:46,322 --> 00:04:51,340
+That's cross-fitting. You know it from
+module twenty-four as cross-validation,
+
+77
+00:04:51,420 --> 00:04:55,830
+only here it's not for choosing a model,
+but for protecting the estimate.
+
+78
+00:04:55,910 --> 00:05:01,690
+Nothing's thrown away, everybody counts
+in the end. In software, it's three lines:
+
+79
+00:05:01,770 --> 00:05:05,799
+choose a machine for the outcome,
+one for the treatment, off you go.
+
+80
+00:05:06,349 --> 00:05:11,340
+And the pension accounts? With income,
+age and education taken into account,
+
+81
+00:05:11,420 --> 00:05:15,720
+the nineteen and a half thousand turn
+into about seven thousand seven hundred.
+
+82
+00:05:15,800 --> 00:05:20,300
+And whether it was a forest, boosting
+or a network hardly made a difference.
+
+83
+00:05:20,380 --> 00:05:23,860
+That's a good sign. But one
+thing no machine can do for you:
+
+84
+00:05:23,940 --> 00:05:28,030
+if an important cause wasn't measured,
+then it's missing here, too.
+
+85
+00:05:28,110 --> 00:05:32,483
+The assumptions from module nineteen
+stay. Only the shape is now free.
+
+86
+00:05:33,483 --> 00:05:35,730
+That was the theory of estimation.
+
+87
+00:05:35,810 --> 00:05:39,940
+Look back for a moment.
+Sufficiency: what the data know.
+
+88
+00:05:40,020 --> 00:05:45,130
+Fisher information: how much.
+The Cramér-Rao wall: how good you can get.
+
+89
+00:05:45,210 --> 00:05:50,123
+Maximum likelihood: how to get there.
+The sandwich: what if the model's wrong.
+
+90
+00:05:50,673 --> 00:05:54,320
+M-estimators: choose for
+yourself what an error costs.
+
+91
+00:05:54,400 --> 00:06:00,400
+The influence function: what one point can
+do. Decision theory: what does good mean.
+
+92
+00:06:00,480 --> 00:06:04,940
+James-Stein and empirical Bayes:
+many problems help each other.
+
+93
+00:06:05,020 --> 00:06:09,574
+And today: one number, protected
+from an infinitely complicated world.
+
+94
+00:06:10,124 --> 00:06:14,950
+One thread runs through all of it:
+an estimate's an average of influences.
+
+95
+00:06:15,030 --> 00:06:19,730
+Whoever understands this sentence can
+read almost any modern paper on methods.
+
+96
+00:06:19,810 --> 00:06:24,590
+Take this with you: predict with machines,
+but estimate with orthogonality.
+
+97
+00:06:24,670 --> 00:06:27,430
+Two errors, multiplied,
+are small. In the next module,
+
+98
+00:06:27,510 --> 00:06:32,280
+we do the same for testing:
+what's the best test there can be?
+
+99
+00:06:32,360 --> 00:06:35,169
+And we begin with a lemma
+that fits in a single line.
+
+100
+00:06:36,169 --> 00:06:38,345
+Your turn. Here are three problems.
+
+101
+00:06:38,895 --> 00:06:44,506
+One. Both machines are twenty percent off.
+How large is the leftover error, roughly?
+
+102
+00:06:45,306 --> 00:06:49,295
+Two. Why do you predict each part with
+a machine trained on the other parts?
+
+103
+00:06:50,095 --> 00:06:53,050
+Three. A very important
+cause wasn't measured.
+
+104
+00:06:53,130 --> 00:06:54,746
+Does double machine learning help?
+
+105
+00:06:55,446 --> 00:06:57,238
+Stop the video, and try them.
+
+106
+00:07:03,238 --> 00:07:04,625
+One: four percent.
+
+107
+00:07:05,325 --> 00:07:08,610
+Two: because otherwise,
+it knows the people by heart.
+
+108
+00:07:09,310 --> 00:07:10,510
+Three: no.
+
+109
+00:07:11,434 --> 00:07:15,960
+Let machines predict, but protect
+your number: residuals on residuals.
+
+110
+00:07:16,040 --> 00:07:18,410
+Two errors, multiplied, are small.
