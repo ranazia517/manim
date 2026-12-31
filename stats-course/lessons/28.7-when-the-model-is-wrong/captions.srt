@@ -1,0 +1,539 @@
+1
+00:00:02,300 --> 00:00:05,140
+All models are wrong, but some are useful.
+
+2
+00:00:05,220 --> 00:00:09,290
+You've heard that sentence from
+George Box a dozen times by now.
+
+3
+00:00:09,370 --> 00:00:13,030
+Today, we take it seriously,
+as mathematics.
+
+4
+00:00:13,110 --> 00:00:18,001
+The last lesson ended with three promises,
+if the model's right. And if it isn't?
+
+5
+00:00:18,551 --> 00:00:20,220
+Look at these waiting times.
+
+6
+00:00:20,300 --> 00:00:24,410
+They're skewed to the right.
+And somebody lays a bell curve over them.
+
+7
+00:00:24,490 --> 00:00:28,140
+The bell curve isn't in there,
+no matter how many data come.
+
+8
+00:00:28,220 --> 00:00:32,980
+There's no true mu and no true sigma
+that maximum likelihood could find.
+
+9
+00:00:33,060 --> 00:00:35,870
+Still, your computer
+gives you two numbers.
+
+10
+00:00:35,950 --> 00:00:39,010
+With standard errors,
+neatly, to four decimals.
+
+11
+00:00:39,560 --> 00:00:41,990
+What are these numbers? Nonsense?
+
+12
+00:00:42,070 --> 00:00:45,090
+No. They have an exact meaning,
+and it's a good one.
+
+13
+00:00:45,170 --> 00:00:47,660
+The estimate doesn't run around at random.
+
+14
+00:00:47,740 --> 00:00:51,970
+With more and more data,
+it settles down, at one fixed place.
+
+15
+00:00:52,050 --> 00:00:53,980
+Only, it's not the truth.
+
+16
+00:00:54,060 --> 00:00:57,630
+It's the member of your family
+that lies closest to the truth.
+
+17
+00:00:57,710 --> 00:01:00,595
+And for that, we first need
+to know what close means.
+
+18
+00:01:01,595 --> 00:01:06,700
+In nineteen fifty-one, Solomon Kullback
+and Richard Leibler, two codebreakers,
+
+19
+00:01:06,780 --> 00:01:10,790
+wrote down such a distance. Draw data
+from the truth. Ask at each point:
+
+20
+00:01:10,870 --> 00:01:16,320
+how many times more probable was it
+under the truth than under your model?
+
+21
+00:01:16,400 --> 00:01:20,091
+Take the logarithm, and average.
+That's the divergence.
+
+22
+00:01:20,641 --> 00:01:23,290
+If both are the same, then it's zero.
+
+23
+00:01:23,370 --> 00:01:27,630
+Otherwise, it's positive, always.
+We showed that with Jensen.
+
+24
+00:01:27,710 --> 00:01:32,790
+In the picture, I push the model about,
+and below, you see the divergence.
+
+25
+00:01:32,870 --> 00:01:37,980
+It has a lowest point. And that's
+exactly where maximum likelihood goes.
+
+26
+00:01:38,060 --> 00:01:40,460
+Because maximizing the
+average log-likelihood
+
+27
+00:01:40,540 --> 00:01:43,617
+and minimizing the divergence
+are the same thing!
+
+28
+00:01:44,167 --> 00:01:49,620
+One warning. It isn't a real distance:
+from A to B isn't the same as from B to A.
+
+29
+00:01:49,700 --> 00:01:52,700
+The truth stands in front,
+it does the averaging.
+
+30
+00:01:52,780 --> 00:01:54,650
+So the model gets punished horribly
+
+31
+00:01:54,730 --> 00:01:59,020
+if it says impossible to something
+that does happen. The other way round,
+
+32
+00:01:59,100 --> 00:02:03,880
+if it allows for something that never
+happens, it's punished only mildly.
+
+33
+00:02:03,960 --> 00:02:08,500
+In machine learning, this quantity's
+called cross-entropy, up to a constant.
+
+34
+00:02:08,580 --> 00:02:10,705
+It's what neural networks
+are trained with.
+
+35
+00:02:11,705 --> 00:02:16,330
+Take the most frequent case:
+a straight line, but the world's curved.
+
+36
+00:02:16,410 --> 00:02:18,320
+What does the regression estimate?
+
+37
+00:02:18,400 --> 00:02:21,950
+The line that lies closest
+to the curve, on average.
+
+38
+00:02:22,030 --> 00:02:26,681
+That's a sensible quantity, and it's got
+a name: the best linear approximation.
+
+39
+00:02:27,231 --> 00:02:29,860
+But there's a catch. Closest where?
+
+40
+00:02:29,940 --> 00:02:34,270
+Where your data are! If you collect
+them on the left, you get a gentle line.
+
+41
+00:02:34,350 --> 00:02:38,110
+On the right, a steep one.
+Both people did everything properly,
+
+42
+00:02:38,190 --> 00:02:42,220
+both have tiny standard errors,
+and they contradict each other.
+
+43
+00:02:42,300 --> 00:02:45,151
+In truth, they've only looked
+through different windows.
+
+44
+00:02:45,701 --> 00:02:48,400
+If the model were right,
+the window wouldn't matter:
+
+45
+00:02:48,480 --> 00:02:51,570
+every piece of a straight
+line has the same slope.
+
+46
+00:02:51,650 --> 00:02:56,060
+That's a good test. If your coefficients
+change with the choice of cases,
+
+47
+00:02:56,140 --> 00:03:00,080
+then that's not bad luck,
+but a sign that the shape's wrong.
+
+48
+00:03:00,160 --> 00:03:04,130
+And it's the reason why results often
+don't carry over from one country
+
+49
+00:03:04,210 --> 00:03:08,571
+to the next. The effect's the same,
+only the window's a different one.
+
+50
+00:03:09,571 --> 00:03:11,470
+So the estimate has a meaning.
+
+51
+00:03:11,550 --> 00:03:14,910
+But the standard errors?
+They came from the information,
+
+52
+00:03:14,990 --> 00:03:18,460
+and there, sharpness and
+jiggling were the same number.
+
+53
+00:03:18,540 --> 00:03:22,680
+That was only true for the right
+model! Now they fall apart:
+
+54
+00:03:22,760 --> 00:03:26,275
+let A be the sharpness of the hill,
+and B the jiggling of the slope.
+
+55
+00:03:26,825 --> 00:03:29,240
+The error's still push over curvature.
+
+56
+00:03:29,320 --> 00:03:34,350
+Its variance's therefore: B in the middle,
+one over A on the left and on the right.
+
+57
+00:03:34,430 --> 00:03:38,700
+A inverse, B, A inverse.
+Bread, filling, bread.
+
+58
+00:03:38,780 --> 00:03:43,330
+It really is called the sandwich!
+If the model's right, then A equals B,
+
+59
+00:03:43,410 --> 00:03:47,561
+one slice cancels, and one over
+the information's left, as before.
+
+60
+00:03:48,111 --> 00:03:52,820
+An example: number of claims per
+family, analysed with Poisson.
+
+61
+00:03:52,900 --> 00:03:55,980
+Poisson says that the
+variance equals the mean.
+
+62
+00:03:56,060 --> 00:04:00,520
+In the data, it's three times as
+large, because families differ.
+
+63
+00:04:00,600 --> 00:04:03,320
+The average's still estimated correctly.
+
+64
+00:04:03,400 --> 00:04:08,050
+But the normal standard error's too
+small by a factor of one point seven.
+
+65
+00:04:08,130 --> 00:04:13,030
+The ninety-five percent interval hits
+in only seventy-four percent of cases!
+
+66
+00:04:13,110 --> 00:04:16,220
+With the sandwich, it's ninety-five again.
+
+67
+00:04:16,300 --> 00:04:19,520
+Peter Huber described this
+in nineteen sixty-seven,
+
+68
+00:04:19,600 --> 00:04:22,238
+and Halbert White made
+it popular in economics.
+
+69
+00:04:23,238 --> 00:04:29,500
+In software, that's one extra word.
+In Python: cov type equals H C three.
+
+70
+00:04:29,580 --> 00:04:34,980
+In R, vcov H C from the sandwich package.
+If the cases hang together in groups,
+
+71
+00:04:35,060 --> 00:04:39,750
+pupils in classes for example,
+then add up the pushes per group first.
+
+72
+00:04:39,830 --> 00:04:44,145
+That's the cluster version.
+For many economists, it's the default.
+
+73
+00:04:44,695 --> 00:04:47,330
+But listen to David Freedman's objection.
+
+74
+00:04:47,410 --> 00:04:50,710
+If the model's nearly right,
+you don't need the sandwich.
+
+75
+00:04:50,790 --> 00:04:52,130
+And if it's badly wrong,
+
+76
+00:04:52,210 --> 00:04:55,900
+then you get an honest standard
+error for the wrong quantity!
+
+77
+00:04:55,980 --> 00:04:58,420
+The sandwich mends the uncertainty.
+
+78
+00:04:58,500 --> 00:05:02,508
+It doesn't mend the bias.
+An omitted cause stays omitted.
+
+79
+00:05:03,058 --> 00:05:06,860
+And with few data, it's shaky
+itself: under forty clusters,
+
+80
+00:05:06,940 --> 00:05:13,220
+it's often too optimistic. So: use it as
+a seat belt, not as a driving licence.
+
+81
+00:05:13,300 --> 00:05:16,600
+If the robust and the ordinary
+standard errors lie far apart,
+
+82
+00:05:16,680 --> 00:05:18,790
+don't simply report the larger one.
+
+83
+00:05:18,870 --> 00:05:24,200
+Ask why. The difference is a message:
+somewhere, your model doesn't fit.
+
+84
+00:05:24,280 --> 00:05:27,165
+Look at the residuals, and find out where.
+
+85
+00:05:28,165 --> 00:05:31,570
+And now you can also see
+where AIC comes from.
+
+86
+00:05:31,650 --> 00:05:35,890
+You have several models, all wrong.
+Which one's closest to the truth?
+
+87
+00:05:35,970 --> 00:05:41,070
+You'd have to work out the divergence. The
+truth itself drops out in the comparison,
+
+88
+00:05:41,150 --> 00:05:43,540
+since it's the same for all of them.
+
+89
+00:05:43,620 --> 00:05:47,194
+What's left is: how well does
+the model predict new data?
+
+90
+00:05:47,744 --> 00:05:50,940
+Your log-likelihood is a little
+too optimistic about that:
+
+91
+00:05:51,020 --> 00:05:53,670
+it's judging the data
+that it was fitted to.
+
+92
+00:05:53,750 --> 00:05:57,900
+Hirotugu Akaike worked out by how
+much, in nineteen seventy-three.
+
+93
+00:05:57,980 --> 00:06:02,960
+On average, by the number of parameters.
+So: log-likelihood minus p.
+
+94
+00:06:03,040 --> 00:06:07,860
+Times minus two, out of habit.
+That's AIC! And if the model's wrong,
+
+95
+00:06:07,940 --> 00:06:12,939
+then p's replaced by the trace of B
+times A inverse: the sandwich once more.
+
+96
+00:06:13,489 --> 00:06:15,850
+Take this with you: with a wrong model,
+
+97
+00:06:15,930 --> 00:06:19,540
+maximum likelihood goes to the
+closest member of the family.
+
+98
+00:06:19,620 --> 00:06:22,660
+Which one that is depends
+on where your data lie.
+
+99
+00:06:22,740 --> 00:06:26,050
+And the sandwich gives you
+honest standard errors for it.
+
+100
+00:06:26,130 --> 00:06:30,300
+But we've noticed something else, too:
+we never really needed the likelihood.
+
+101
+00:06:30,380 --> 00:06:32,660
+Push over curvature, that was enough.
+
+102
+00:06:32,740 --> 00:06:36,571
+So we could use any function.
+Exactly that's what we'll do next.
+
+103
+00:06:37,571 --> 00:06:39,747
+Your turn. Here are three problems.
+
+104
+00:06:40,297 --> 00:06:44,870
+One. Truth: skewed, with mean
+five and standard deviation three.
+
+105
+00:06:44,950 --> 00:06:48,255
+You fit a bell curve,
+with endless data. What comes out?
+
+106
+00:06:49,055 --> 00:06:53,513
+Two. The robust standard error's twice
+the ordinary one. What do you do?
+
+107
+00:06:54,313 --> 00:06:58,025
+Three. An important cause is missing.
+Does the sandwich help?
+
+108
+00:06:58,725 --> 00:07:00,517
+Stop the video, and try them.
+
+109
+00:07:06,517 --> 00:07:09,205
+One: mean five, standard deviation three.
+
+110
+00:07:09,905 --> 00:07:12,337
+Two: find out where the model doesn't fit.
+
+111
+00:07:13,037 --> 00:07:16,344
+Three: no. It mends the
+uncertainty, not the bias.
+
+112
+00:07:17,444 --> 00:07:21,360
+With a wrong model, you get the
+closest member of the family.
+
+113
+00:07:21,440 --> 00:07:24,463
+And the sandwich gives you
+honest standard errors for it.

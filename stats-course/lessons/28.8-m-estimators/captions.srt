@@ -1,0 +1,500 @@
+1
+00:00:02,300 --> 00:00:05,580
+The mean minimizes the
+sum of squared distances.
+
+2
+00:00:05,660 --> 00:00:09,090
+The median minimizes the
+sum of the plain distances.
+
+3
+00:00:09,170 --> 00:00:12,850
+Maximum likelihood minimizes
+minus the log-likelihood.
+
+4
+00:00:12,930 --> 00:00:15,410
+Regression: squared residuals.
+
+5
+00:00:15,490 --> 00:00:20,640
+Ridge, quantile regression, neural
+networks: always the same pattern!
+
+6
+00:00:20,720 --> 00:00:24,401
+Add up a loss over all the data,
+and look for the lowest point.
+
+7
+00:00:24,951 --> 00:00:28,690
+In nineteen sixty-four,
+Peter Huber gave this pattern a name:
+
+8
+00:00:28,770 --> 00:00:32,320
+M-estimators, M as in
+maximum likelihood type.
+
+9
+00:00:32,400 --> 00:00:37,100
+The loss is called rho.
+And its derivative's called psi.
+
+10
+00:00:37,180 --> 00:00:42,573
+At the lowest point, the slope's zero,
+so the psi's add up to zero. That's all.
+
+11
+00:00:43,123 --> 00:00:46,770
+Why's that useful? Because you
+prove everything only once.
+
+12
+00:00:46,850 --> 00:00:51,580
+Does it find a fixed value? Is it normally
+distributed? What's its standard error?
+
+13
+00:00:51,660 --> 00:00:56,620
+One answer for a hundred methods.
+And because you may choose rho freely.
+
+14
+00:00:56,700 --> 00:00:59,100
+You don't have to believe
+in any distribution.
+
+15
+00:00:59,180 --> 00:01:02,340
+You simply say how much an
+error's supposed to hurt you.
+
+16
+00:01:02,420 --> 00:01:06,717
+And that's a question that every person
+can answer, even without statistics.
+
+17
+00:01:07,717 --> 00:01:12,370
+Think of psi as a force.
+Each data point pulls on the estimate.
+
+18
+00:01:12,450 --> 00:01:16,180
+The estimate comes to rest
+where all the forces cancel out.
+
+19
+00:01:16,260 --> 00:01:21,460
+For the mean, the force is a spring:
+twice as far away, twice as strong.
+
+20
+00:01:21,540 --> 00:01:24,144
+So a point far outside pulls like mad.
+
+21
+00:01:24,694 --> 00:01:26,980
+For the median, it's a rope with a weight:
+
+22
+00:01:27,060 --> 00:01:31,500
+every point pulls equally hard,
+no matter how far away it is.
+
+23
+00:01:31,580 --> 00:01:36,480
+Only the direction counts. So as many
+have to pull to the left as to the right.
+
+24
+00:01:36,560 --> 00:01:40,380
+That's the middle! Now watch:
+I drag one point outwards.
+
+25
+00:01:40,460 --> 00:01:43,297
+The mean goes with it.
+The median doesn't care.
+
+26
+00:01:43,847 --> 00:01:47,090
+Which one's right?
+That depends on what the point is.
+
+27
+00:01:47,170 --> 00:01:50,490
+If it's a real measurement,
+then the spring uses all of it.
+
+28
+00:01:50,570 --> 00:01:55,480
+If it's a typing error,
+the spring's a catastrophe. And quantiles?
+
+29
+00:01:55,560 --> 00:01:59,720
+There, the ropes to the right pull nine
+times as hard as those to the left.
+
+30
+00:01:59,800 --> 00:02:02,010
+That's the ninety percent quantile.
+
+31
+00:02:02,090 --> 00:02:05,948
+One picture, and suddenly you
+understand quantile regression.
+
+32
+00:02:06,948 --> 00:02:09,180
+The mean's the best with clean data.
+
+33
+00:02:09,260 --> 00:02:13,730
+The median's the safest with
+dirty data. Huber wanted both.
+
+34
+00:02:13,810 --> 00:02:18,300
+His idea: close by, a spring.
+From a certain distance on, a rope.
+
+35
+00:02:18,380 --> 00:02:21,881
+So the force grows at first,
+and then stays constant.
+
+36
+00:02:22,431 --> 00:02:23,790
+Where do you put the bend?
+
+37
+00:02:23,870 --> 00:02:28,700
+At one point three four five standard
+deviations, that's the classic.
+
+38
+00:02:28,780 --> 00:02:33,650
+Then you keep ninety-five percent
+efficiency with perfect bell-shaped data.
+
+39
+00:02:33,730 --> 00:02:37,670
+You pay five percent as an
+insurance premium, and in return,
+
+40
+00:02:37,750 --> 00:02:42,143
+one crazy point can't take you down
+anymore. That's a really good deal!
+
+41
+00:02:42,693 --> 00:02:47,080
+Try it out with Newcomb's light from
+module seventeen: sixty-six measurements,
+
+42
+00:02:47,160 --> 00:02:52,410
+two of them way off. The mean: twenty-six
+point two. The median: twenty-seven.
+
+43
+00:02:52,490 --> 00:02:55,780
+Huber: twenty-seven point four.
+There's a stricter version,
+
+44
+00:02:55,860 --> 00:02:59,290
+Tukey's biweight: there,
+the force goes back down to zero.
+
+45
+00:02:59,370 --> 00:03:02,380
+Whatever's too far away
+gets ignored completely.
+
+46
+00:03:02,460 --> 00:03:06,070
+That's bold, and it has a price:
+the loss isn't convex any more,
+
+47
+00:03:06,150 --> 00:03:09,339
+there can be several valleys.
+So start from a good place.
+
+48
+00:03:10,339 --> 00:03:11,630
+How do you work that out?
+
+49
+00:03:11,710 --> 00:03:15,560
+There's a trick that turns every
+M-estimator into a weighted mean.
+
+50
+00:03:15,640 --> 00:03:18,600
+Force divided by distance:
+that's a weight.
+
+51
+00:03:18,680 --> 00:03:22,990
+For Huber: one for everything close by,
+less the further out it is.
+
+52
+00:03:23,070 --> 00:03:26,670
+Start with the median, work out the
+weights, take the weighted mean.
+
+53
+00:03:26,750 --> 00:03:30,755
+New weights, new mean. After a few
+rounds, nothing moves any more.
+
+54
+00:03:31,305 --> 00:03:34,550
+Iteratively reweighted
+least squares, it's called.
+
+55
+00:03:34,630 --> 00:03:38,910
+That's precisely the way logistic
+regression gets computed in your software,
+
+56
+00:03:38,990 --> 00:03:43,980
+too. And there's something you can look
+at: the final weights. They're a gift!
+
+57
+00:03:44,060 --> 00:03:48,329
+They show you which cases the method
+didn't trust. Always look at these.
+
+58
+00:03:48,879 --> 00:03:53,260
+In regression, it works the same way:
+the residuals pull on the line.
+
+59
+00:03:53,340 --> 00:03:57,630
+In the picture, ordinary least
+squares gets twisted by three points.
+
+60
+00:03:57,710 --> 00:04:00,020
+Huber's line stays with the crowd.
+
+61
+00:04:00,100 --> 00:04:04,060
+But careful: that only
+protects against outliers in y.
+
+62
+00:04:04,140 --> 00:04:08,870
+A point that's far out in x is a lever,
+and Huber can't defend you against it.
+
+63
+00:04:08,950 --> 00:04:12,623
+For that, you need a different idea.
+That's in the next lesson.
+
+64
+00:04:13,623 --> 00:04:17,780
+And now the reward: a single
+formula for the standard error.
+
+65
+00:04:17,860 --> 00:04:22,830
+You know it already, from last time!
+The slope of the summed psi is the bread.
+
+66
+00:04:22,910 --> 00:04:26,444
+The variance of psi is
+the filling. The sandwich.
+
+67
+00:04:26,994 --> 00:04:30,320
+Try it on the mean: psi is x minus theta.
+
+68
+00:04:30,400 --> 00:04:35,500
+Slope one, variance sigma squared.
+Result: sigma squared over n.
+
+69
+00:04:35,580 --> 00:04:40,550
+Right! And the median: psi is plus
+or minus one, so the variance is one.
+
+70
+00:04:40,630 --> 00:04:43,550
+The slope is twice the
+density at the middle.
+
+71
+00:04:43,630 --> 00:04:45,730
+That gives one over four n f squared.
+
+72
+00:04:45,810 --> 00:04:50,887
+That's a formula you'd otherwise have
+to look up. Here, it takes two lines.
+
+73
+00:04:51,437 --> 00:04:54,740
+You can even stack several
+estimates on top of one another.
+
+74
+00:04:54,820 --> 00:05:00,040
+First, estimate a propensity score.
+Then use it as a weight in a second step.
+
+75
+00:05:00,120 --> 00:05:04,820
+Which standard error's right?
+Write both equations into one long psi,
+
+76
+00:05:04,900 --> 00:05:08,860
+and the sandwich takes the uncertainty
+of the first step into the second.
+
+77
+00:05:08,940 --> 00:05:13,500
+That's called stacked estimating
+equations. Behind many modern methods,
+
+78
+00:05:13,580 --> 00:05:17,421
+from survey weights to causal inference,
+there's exactly this trick.
+
+79
+00:05:18,421 --> 00:05:22,860
+So build your own! A bakery:
+one roll too many costs twenty cents,
+
+80
+00:05:22,940 --> 00:05:26,690
+one too few costs eighty,
+because a customer goes away.
+
+81
+00:05:26,770 --> 00:05:29,880
+How many should it bake?
+The loss is lopsided.
+
+82
+00:05:29,960 --> 00:05:33,340
+The forces are twenty to the
+left and eighty to the right.
+
+83
+00:05:33,420 --> 00:05:37,460
+The answer isn't the average demand,
+but its eighty percent quantile.
+
+84
+00:05:37,540 --> 00:05:39,435
+Your loss chooses your estimator.
+
+85
+00:05:39,985 --> 00:05:43,500
+With a likelihood,
+the distribution decides about the loss.
+
+86
+00:05:43,580 --> 00:05:48,610
+With M-estimators, you do.
+Both are fine, but say which one it was.
+
+87
+00:05:48,690 --> 00:05:51,430
+Squared error isn't a law of nature.
+
+88
+00:05:51,510 --> 00:05:56,838
+It's a choice: it says that one error of
+ten is as bad as a hundred errors of one.
+
+89
+00:05:57,388 --> 00:06:00,930
+Take this with you:
+an estimate's a balance of forces.
+
+90
+00:06:01,010 --> 00:06:02,680
+The mean pulls with springs,
+
+91
+00:06:02,760 --> 00:06:06,870
+the median with ropes, and Huber
+with a spring that turns into a rope.
+
+92
+00:06:06,950 --> 00:06:10,460
+And one sandwich gives the
+standard error for all of them.
+
+93
+00:06:10,540 --> 00:06:13,960
+We've been asking all along
+what a single point can do.
+
+94
+00:06:14,040 --> 00:06:17,868
+Next time, we measure that exactly,
+with the influence function.
+
+95
+00:06:18,868 --> 00:06:21,044
+Your turn. Here are three problems.
+
+96
+00:06:21,594 --> 00:06:25,967
+One. Which M-estimator belongs
+to the loss absolute value of x?
+
+97
+00:06:26,767 --> 00:06:31,738
+Two. Huber's estimator, with the bend
+moved out to infinity. What do you get?
+
+98
+00:06:32,538 --> 00:06:36,100
+Three. Too few costs three
+times as much as too many.
+
+99
+00:06:36,180 --> 00:06:37,829
+Which quantile do you plan with?
+
+100
+00:06:38,529 --> 00:06:40,321
+Stop the video, and try them.
+
+101
+00:06:46,321 --> 00:06:47,601
+One: the median.
+
+102
+00:06:48,301 --> 00:06:50,242
+Two: only springs. The mean.
+
+103
+00:06:50,942 --> 00:06:52,905
+Three: seventy-five percent.
+
+104
+00:06:54,005 --> 00:06:58,399
+An estimate is a balance of forces.
+You choose how hard an error pulls.
