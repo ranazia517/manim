@@ -1,0 +1,493 @@
+1
+00:00:02,300 --> 00:00:04,720
+An engine that runs on alcohol.
+
+2
+00:00:04,800 --> 00:00:09,620
+Eighty-eight test runs. Across:
+how rich the mixture of fuel and air is.
+
+3
+00:00:09,700 --> 00:00:13,470
+Upwards: how much nitrogen
+oxide comes out of the exhaust.
+
+4
+00:00:13,550 --> 00:00:15,980
+At first it rises, then it falls.
+
+5
+00:00:16,060 --> 00:00:21,351
+In between lies the worst point, and
+that's what the engineers want to know.
+
+6
+00:00:21,901 --> 00:00:25,200
+A straight line? Ridiculous. A parabola?
+
+7
+00:00:25,280 --> 00:00:30,410
+Better, but it misses the top by a long
+way, and at the edges it goes wrong.
+
+8
+00:00:30,490 --> 00:00:32,750
+You could try higher and higher powers.
+
+9
+00:00:32,830 --> 00:00:36,791
+But you know from module fourteen
+how they start swinging at the ends.
+
+10
+00:00:37,341 --> 00:00:42,050
+The problem's this: with a parabola,
+every point has a say everywhere.
+
+11
+00:00:42,130 --> 00:00:45,640
+A measurement on the far left pulls
+at the curve on the far right!
+
+12
+00:00:45,720 --> 00:00:46,920
+But why should it?
+
+13
+00:00:46,960 --> 00:00:50,530
+What happens with a lean mixture
+says nothing about a rich one.
+
+14
+00:00:50,610 --> 00:00:52,750
+So let's do it like a good neighbour.
+
+15
+00:00:52,830 --> 00:00:56,660
+For each place, we only ask
+the points that are close by.
+
+16
+00:00:56,740 --> 00:01:00,019
+William Cleveland worked that
+out in nineteen seventy-nine.
+
+17
+00:01:01,019 --> 00:01:05,680
+Here's how it works. Choose a place
+on the axis. Put a window around it,
+
+18
+00:01:05,760 --> 00:01:09,340
+which holds a certain share of
+the points, say, forty percent.
+
+19
+00:01:09,420 --> 00:01:14,240
+In this window, close ones count a lot,
+and those at the edge hardly count at all.
+
+20
+00:01:14,320 --> 00:01:18,940
+With these weights, calculate a small
+straight line, or a small parabola.
+
+21
+00:01:19,020 --> 00:01:22,715
+And from it, take only one single
+number: the height in the middle.
+
+22
+00:01:23,265 --> 00:01:25,400
+Then push the window a bit further.
+
+23
+00:01:25,480 --> 00:01:29,640
+New points come in, old ones fall out.
+A new line, a new number.
+
+24
+00:01:29,720 --> 00:01:34,630
+And again. And again. The heights in the
+middle, joined together, are the curve.
+
+25
+00:01:34,710 --> 00:01:37,835
+That's all! Local regression,
+LOESS for short.
+
+26
+00:01:38,385 --> 00:01:42,140
+Eighty-eight points, and perhaps
+a hundred small regressions.
+
+27
+00:01:42,220 --> 00:01:45,240
+In nineteen seventy-nine
+that was a lot of computing.
+
+28
+00:01:45,320 --> 00:01:50,630
+Today, it's nothing. The top's at a
+mixture of about zero point nine four.
+
+29
+00:01:50,710 --> 00:01:52,880
+There, the engine's at its dirtiest.
+
+30
+00:01:52,960 --> 00:01:55,830
+And nowhere did we have to
+say what kind of curve it is.
+
+31
+00:01:55,910 --> 00:02:00,401
+We only said: it's smooth,
+and neighbours resemble each other.
+
+32
+00:02:01,401 --> 00:02:04,560
+The share of points in the
+window's called the span.
+
+33
+00:02:04,640 --> 00:02:06,740
+It's the bandwidth of this method.
+
+34
+00:02:06,820 --> 00:02:10,950
+Fifteen percent: the curve
+chases after every single dot.
+
+35
+00:02:11,030 --> 00:02:14,220
+A hundred percent:
+almost the parabola again.
+
+36
+00:02:14,300 --> 00:02:17,017
+The top gets cut off,
+and the valleys filled in.
+
+37
+00:02:17,567 --> 00:02:22,470
+Look at the top: with a wide window,
+it's at two point six, with a narrow one,
+
+38
+00:02:22,550 --> 00:02:27,420
+at three point eight. Averaging makes
+mountains lower and valleys higher.
+
+39
+00:02:27,500 --> 00:02:30,460
+Always. That's the bias of smoothing.
+
+40
+00:02:30,540 --> 00:02:35,050
+And that's why Cleveland prefers little
+parabolas in the window to little lines,
+
+41
+00:02:35,130 --> 00:02:36,959
+because they can follow a curve.
+
+42
+00:02:37,509 --> 00:02:40,070
+Do you know how much freedom
+your curve's used up?
+
+43
+00:02:40,150 --> 00:02:43,430
+You can count it, even though
+there aren't any coefficients:
+
+44
+00:02:43,510 --> 00:02:46,700
+every fitted value's a weighted
+sum of the measurements.
+
+45
+00:02:46,780 --> 00:02:48,630
+The weight of each point on itself,
+
+46
+00:02:48,710 --> 00:02:52,120
+all added up, that's the
+effective number of parameters.
+
+47
+00:02:52,200 --> 00:02:56,650
+A narrow window: maybe fifteen.
+A wide one: three or four.
+
+48
+00:02:56,730 --> 00:03:00,741
+So you can compare LOESS with an
+ordinary regression, on the same scale.
+
+49
+00:03:01,741 --> 00:03:05,960
+How wide, then? You know the
+answer by now: cross-validation.
+
+50
+00:03:06,040 --> 00:03:10,330
+Leave out one point, draw the curve with
+the others, measure how far off you are.
+
+51
+00:03:10,410 --> 00:03:15,470
+For every span. The error's largest
+on the right, with the wide windows.
+
+52
+00:03:15,550 --> 00:03:20,040
+Then it falls, and stays almost flat
+between twenty and forty percent.
+
+53
+00:03:20,120 --> 00:03:22,691
+On the far left it rises
+again, just a little.
+
+54
+00:03:23,241 --> 00:03:26,570
+With small parabolas,
+the best one's at thirty percent.
+
+55
+00:03:26,650 --> 00:03:29,640
+The typical error: zero point three two.
+
+56
+00:03:29,720 --> 00:03:34,090
+For the simple parabola over
+everything: zero point five five.
+
+57
+00:03:34,170 --> 00:03:36,180
+So we've saved nearly half.
+
+58
+00:03:36,260 --> 00:03:39,790
+And between twenty and forty
+percent, it hardly matters.
+
+59
+00:03:39,870 --> 00:03:42,206
+So don't fight over the
+second decimal place!
+
+60
+00:03:42,756 --> 00:03:46,480
+By the way, in R the default's
+seventy-five percent.
+
+61
+00:03:46,560 --> 00:03:49,000
+For our engine, that'd be too much.
+
+62
+00:03:49,080 --> 00:03:51,590
+Defaults are made for
+nobody in particular.
+
+63
+00:03:51,670 --> 00:03:54,080
+And always look at the residuals, too.
+
+64
+00:03:54,160 --> 00:03:58,210
+If you can still see a wave in them,
+then your window's too wide.
+
+65
+00:03:58,290 --> 00:04:00,185
+If they look like noise, you're done.
+
+66
+00:04:01,185 --> 00:04:06,390
+What happens if one measurement's simply
+wrong? The sensor stuck, a digit slipped.
+
+67
+00:04:06,470 --> 00:04:10,280
+Inside the small window,
+one crazy point has a lot of power.
+
+68
+00:04:10,360 --> 00:04:13,950
+The curve gets a dent.
+So Cleveland built in a second step.
+
+69
+00:04:14,030 --> 00:04:18,630
+First draw the curve. Then look at
+how far each point's away from it.
+
+70
+00:04:18,710 --> 00:04:21,980
+Whoever's far away gets less
+weight. Then draw again.
+
+71
+00:04:22,060 --> 00:04:25,932
+Three or four rounds of this,
+and the outlier's got nothing more to say.
+
+72
+00:04:26,482 --> 00:04:28,140
+That's called robust.
+
+73
+00:04:28,220 --> 00:04:33,350
+You know the idea from module eleven:
+weights that depend on the residuals.
+
+74
+00:04:33,430 --> 00:04:36,880
+The old name for the simple
+version's LOWESS, by the way,
+
+75
+00:04:36,960 --> 00:04:41,522
+and biologists use it every day,
+to clean up measurements from gene chips.
+
+76
+00:04:42,072 --> 00:04:46,960
+But as always: don't switch it on
+blindly. If the crazy point's real,
+
+77
+00:04:47,040 --> 00:04:50,190
+then it's perhaps the most
+interesting one of them all.
+
+78
+00:04:50,270 --> 00:04:54,250
+The hole in the ozone layer was
+first seen as strange values.
+
+79
+00:04:54,330 --> 00:04:58,030
+So let the robust curve tell
+you which points it's ignoring.
+
+80
+00:04:58,110 --> 00:04:59,501
+And then go and look.
+
+81
+00:05:00,501 --> 00:05:04,720
+What can't LOESS do? It gives
+you a picture, but no formula.
+
+82
+00:05:04,800 --> 00:05:08,950
+You can't write it in one line, and you
+can't take it along without the data.
+
+83
+00:05:09,030 --> 00:05:14,090
+At the edges, it only has neighbours on
+one side, so the uncertainty grows there.
+
+84
+00:05:14,170 --> 00:05:18,528
+And beyond the edge, it says nothing
+at all. It'd be wrong to extend it.
+
+85
+00:05:19,078 --> 00:05:23,650
+In two dimensions, it still works well:
+a surface over a map. With five,
+
+86
+00:05:23,730 --> 00:05:29,240
+it doesn't, because the window would have
+to be gigantic to find any neighbours.
+
+87
+00:05:29,320 --> 00:05:32,020
+For several variables you
+take the additive models
+
+88
+00:05:32,100 --> 00:05:34,374
+from module fourteen, or trees.
+
+89
+00:05:34,924 --> 00:05:38,660
+When do you use it, then?
+As a first look into every scatter plot.
+
+90
+00:05:38,740 --> 00:05:42,120
+As a check on a regression:
+draw LOESS over the straight line,
+
+91
+00:05:42,200 --> 00:05:46,620
+and see whether they agree. If the
+two run together, your line's fine.
+
+92
+00:05:46,700 --> 00:05:51,270
+If not, you know where to look. And
+here's a question that LOESS can't answer:
+
+93
+00:05:51,350 --> 00:05:54,490
+how sure can I be in between,
+where there aren't any points?
+
+94
+00:05:54,570 --> 00:05:58,711
+For that, you need a method that
+thinks in whole curves. That's next.
+
+95
+00:05:59,711 --> 00:06:01,887
+Your turn. Here are three problems.
+
+96
+00:06:02,437 --> 00:06:07,002
+One. LOESS cuts off the top of your
+mountain. Wider window, or narrower?
+
+97
+00:06:07,802 --> 00:06:11,450
+Two. The residuals still show a
+wave. What does that tell you?
+
+98
+00:06:12,250 --> 00:06:15,173
+Three. Can you read off a
+value beyond the last point?
+
+99
+00:06:15,873 --> 00:06:17,665
+Stop the video, and try them.
+
+100
+00:06:23,665 --> 00:06:26,203
+One: narrower. Or use small parabolas.
+
+101
+00:06:26,903 --> 00:06:28,653
+Two: the span's too large.
+
+102
+00:06:29,353 --> 00:06:31,593
+Three: no. There are no neighbours there.
+
+103
+00:06:32,693 --> 00:06:37,040
+Slide a window along, draw a tiny
+line in it, keep only the middle.
+
+104
+00:06:37,120 --> 00:06:39,391
+Ask the neighbours, not the whole world.
