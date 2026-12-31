@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>17.9 Itô and Fokker-Planck</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","coffee",1],"b":["s0l1","twice",1],"c":["s0l1","same",2],"d":["s0l2","equation",2],"e":["s0l2","crowd",1]},"1":{"a":["s1l1","above",1],"b":["s1l1","p",1],"c":["s1l1","here",1],"d":["s1l2","up",1],"e":["s1l2","speed",1]},"2":{"a":["s2l1","it",1],"b":["s2l1","drop",2],"c":["s2l2","derivative",1],"d":["s2l2","line",1],"e":["s2l2","rule",2]},"3":{"a":["s3l1","it",1],"b":["s3l1","settles",1],"c":["s3l2","p",1],"d":["s3l2","without",1],"e":["s3l2","ode",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="120.14" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="118.94" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "17.9", title: "Itô and Fokker-Planck", label: "How to read the math in ML papers", thumb: {"tex":"\\partial_t p = -\\nabla \\cdot (\\p{b}{f} p) + \\tfrac{1}{2} \\p{r}{g^2} \\Delta p","words":"One grain, or all the sand"}, scenes: [
+{ draw: (s) => { const u = s.rng(50); const g = () => Math.sqrt(-2 * Math.log(u() + 1e-9)) * Math.cos(6.283 * u()); const P = s.plane({ x: [0, 100], y: [-3.2, 3.2], box: [260, 170, 1300, 600], grid: false, bare: true, names: ["", ""] }); P.seg(0, -3.2, 100, -3.2, "k", 5).in(0.2); const up = [], dn = []; for (let i = 0; i <= 60; i++) { const t = (i * 100) / 60, w = 0.28 * Math.sqrt(t); up.push([P.X(t), P.Y(w)]); dn.unshift([P.X(t), P.Y(-w)]); } s.ln([...up, ...dn], "b", 5, { fill: "b", o: 0.3, close: true }).in("b+0.6", "fade"); for (let k = 0; k < 3; k++) { let y = 0; const L = []; for (let i = 0; i <= 200; i++) { L.push([P.X(i / 2), P.Y(y)]); y += 0.198 * g() * 0.55; } s.ln(L, ["r", "g", "e"][k], 5).in(k ? `a+${0.6 + k * 0.6}` : 0.5, "draw", 2.4); } s.t(700, 850, "one drop: random", 62, { c: "r" }).in("b-0.8"); s.t(1300, 850, "the cloud: calm", 62, { c: "b" }).in("c-0.6"); } },
+{ draw: (s) => { s.f(960, 260, R`dx = \p{f}{f(x, t)\, dt} + \p{g}{g(t)\, dw}`, 128).in(0.4).hl("f", "a+0.8", "b").hl("g", "2", "r"); s.f(960, 560, R`\frac{\partial p}{\partial t} = \p{f}{-\nabla \cdot (f\, p)} + \p{g}{\tfrac{1}{2} g^2\, \Delta p}`, 120).in("a").hl("f", "b-0.8", "b").hl("g", "2+2.4", "r"); s.t(860, 780, "{b:push}", 72).in("b"); s.t(1330, 780, "{r:spread}", 72).in("d-1"); } },
+{ draw: (s) => { s.f(960, 220, R`(dt)^2 \approx 0, \qquad \p{w}{(dw)^2 = dt}`, 116).in(0.4).hl("w", "b-1.2", "r"); s.f(960, 500, R`dF(x) = \p{c}{F'(x)\, dx} + \p{i}{\tfrac{1}{2} F''(x)\, g^2\, dt}`, 112).in("2").hl("i", "c-1.4", "r").hl("c", "e-1", "b"); s.t(660, 680, "chain rule", 64, { c: "b" }).in("e-1"); s.t(1330, 680, "Itô's extra term", 64, { c: "r" }).in("c-0.8"); s.t(960, 850, "Taylor, with the second term kept", 60, { i: true, c: "q" }).in("c+1.6"); } },
+{ draw: (s) => { s.f(960, 230, R`dx = \nabla \log p(x)\, dt + \sqrt{2}\, dw`, 104).in(0.4); const P = s.plane({ x: [-4, 4], y: [0, 0.6], box: [360, 380, 1200, 380], grid: false, bare: true, names: ["", ""] }); P.seg(-4, 0, 4, 0, "k", 5).in(0.4); const tg = (x) => 0.24 * Math.exp(-((x + 1.5) ** 2) / 0.7) * 1.2 + 0.4 * Math.exp(-((x - 1.5) ** 2) / 0.7), st = (x) => 0.5 * Math.exp(-((x + 0) ** 2) / 0.35); const k = s.track(0, ["b-3", 4, 1]); P.fn(tg, "q", { w: 6, dash: "16 14" }).in("a+1"); P.live((x) => (1 - k()) * st(x) + k() * tg(x), "b", { w: 11 }).in(0.6); s.t(960, 850, "$\\partial p / \\partial t = 0$: it has settled", 66, { c: "e" }).in("b-0.4"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$dx = dw$", 200, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$\\partial_t p = \\tfrac{1}{2} \\Delta p$", 200, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\partial_t p = -\\nabla \\cdot (f p) + \\tfrac{1}{2} g^2 \\Delta p$\npush, and spread", 92, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Manifolds and Fisher geometry", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

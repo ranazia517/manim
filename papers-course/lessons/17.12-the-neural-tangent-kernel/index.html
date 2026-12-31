@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>17.12 The neural tangent kernel</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","wide",1],"b":["s0l1","bit",1],"c":["s0l1","lot",1],"d":["s0l2","enough",1],"e":["s0l2","weights",2]},"1":{"a":["s1l1","prime",1],"b":["s1l1","along",1],"c":["s1l1","gradients",1],"d":["s1l2","other",1],"e":["s1l2","weights",1]},"2":{"a":["s2l1","more",1],"b":["s2l1","training",1],"c":["s2l1","equation",1],"d":["s2l2","t",1],"e":["s2l2","network",1]},"3":{"a":["s3l1","networks",1],"b":["s3l1","too",1],"c":["s3l1","view",1],"d":["s3l2","width",1],"e":["s3l2","learning",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="126.71" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="125.51" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "17.12", title: "The neural tangent kernel", label: "How to read the math in ML papers", thumb: {"tex":"\\p{r}{\\Theta}(x, x') = \\ip{\\nabla_\\theta f(x), \\nabla_\\theta f(x')}","words":"Infinitely wide networks"}, scenes: [
+{ draw: (s) => { s.f(960, 240, R`f(x; \theta) \approx f(x; \p{o}{\theta_0}) + \p{g}{\nabla_\theta f(x; \theta_0)}\T \p{d}{(\theta - \theta_0)}`, 88).in("d-0.4").hl("g", "e-1.6", "b").hl("d", "e-0.6", "r"); [[420, 5, "narrow"], [1380, 60, "wide"]].forEach(([x, n, t], k) => { for (let i = 0; i < n; i++) { const X = x + (i - (n - 1) / 2) * (k ? 12 : 100); s.arr(X, 640, X + (k ? 1.5 : 34), 640 - (k ? 36 : 130), k ? "b" : "r", k ? 3 : 10).in(k ? 0.6 + i * 0.01 : 0.4); } s.t(x, 750, t, 66, { c: k ? "b" : "r" }).in(0.5); }); s.t(1380, 840, "each moves only a bit", 58, { i: true, c: "q" }).in("b-0.4"); } },
+{ draw: (s) => { s.f(960, 240, R`\p{t}{\Theta(x, x')} = \nabla_\theta f(x)\T\, \nabla_\theta f(x')`, 112).in("c-1.6").hl("t", "c+0.6", "r"); const P = s.plane({ x: [0, 10], y: [-0.5, 1.5], box: [300, 390, 1320, 340], grid: false, bare: true, names: ["", ""] }); P.seg(0, 0, 10, 0, "k", 5).in(0.2); const k = s.track(0, ["a+0.2", 2.4, 1]); const b = (x) => 0.12 * Math.sin(1.4 * x); P.live((x) => b(x) + k() * (1.1 - b(3.5)) * Math.exp(-((x - 3.5) ** 2) / 2), "b", { w: 10 }).in(0.4); P.dot(3.5, 1.1, 24, "r").in(0.5); s.t(P.X(3.5), 350, "$x'$", 64, { c: "r" }).in(0.5); s.t(P.X(7.6), 470, "neighbours move along", 54, { c: "b" }).in("b-0.4"); s.t(960, 850, "$\\Theta$: the kernel.  $\\theta$: the weights.", 64, { c: "q" }).in("e-1.8"); } },
+{ draw: (s) => { s.f(960, 220, R`\frac{d}{dt}(f_t - y) = -\eta\, \p{k}{\Theta}\, (f_t - y)`, 100).in(0.4).hl("k", "b+1", "r"); s.f(960, 420, R`f_t - y = e^{-\eta \Theta t} (f_0 - y)`, 92).in("2"); const P = s.plane({ x: [0, 10], y: [0, 1.05], box: [420, 540, 1080, 260], grid: false, bare: true, names: ["", ""] }); P.seg(0, 0, 10, 0, "k", 5).in("d"); [[1.4, "b"], [0.4, "g"], [0.09, "r"]].forEach(([l, c], i) => P.fn((x) => Math.exp(-l * x), c, { w: 9 }).in(`d+${(0.2 + i * 0.3).toFixed(1)}`)); s.t(960, 870, "large eigenvalue: learned quickly", 58, { c: "b" }).in("d+1.6"); } },
+{ draw: (s) => { s.table(960, 420, [["", "lazy (NTK)", "feature learning"], ["weights", "hardly move", "move"], ["features", "fixed", "learned"], ["kernel $\\Theta$", "constant", "changes"], ["theory", "easy", "hard"]], { cw: [360, 500, 560], rh: 120, size: 76, head: true }).in(0.4); s.t(960, 830, "ask: which of the two?", 66, { i: true, c: "g" }).in("e-1.6"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$\\Theta(x, x') = 0$", 200, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$f(x)$ stays", 190, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\Theta(x, x') = \\nabla_\\theta f(x)\\T \\nabla_\\theta f(x')$\nlazy: weights hardly move", 92, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Random matrices", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

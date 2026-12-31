@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:14,439
+Take one question q. The old model writes G answers: o one to o G. Each answer gets a reward: r i. For example one, if the result is right, and zero if not.
+
+2
+00:00:14,989 --> 00:00:32,759
+In R1 there are sixteen answers for each question. The hat now is not needed: advantage A i is the reward minus the mean of the group, divided by the standard deviation. So there is no extra network that estimates the value. The group is its own ruler.
+
+3
+00:00:33,759 --> 00:00:46,538
+Now the objective. At first it looks like a wall. So from the outside in. The E: over questions, and over groups of answers written by the old model. Then the average over the G answers.
+
+4
+00:00:47,088 --> 00:00:59,995
+Then one over the length of o i, and a sum over t: the average over the words. The bars here mean the length! So a long answer doesn't count more than a short one. Inside: one number for each word.
+
+5
+00:01:00,995 --> 00:01:16,973
+Inside stands an old friend: the clipped term of PPO. The ratio: new probability of this word, over the old one. Times the advantage. And the same with the ratio held between one minus epsilon and one plus epsilon.
+
+6
+00:01:17,523 --> 00:01:30,046
+The minimum of both: take the more careful one. Then minus beta times a KL to the reference model. Look at the plan: ratio, clip, min, minus KL. Four known pieces, in a new order.
+
+7
+00:01:31,046 --> 00:01:43,014
+The R1 paper uses this with very simple rewards. One: is the result right? A rule can check it. Two: is the format right? Both count the same. No reward network.
+
+8
+00:01:43,564 --> 00:02:00,375
+And one strange number: the clip epsilon is ten. That allows huge ratios, so there is hardly any clipping at all. In PPO, zero point two is usual. So always look in the appendix. The formula is the same, but one number makes it a different method.
+
+9
+00:02:01,375 --> 00:02:05,513
+Your turn. All sixteen answers are right. What are the advantages?
+
+10
+00:02:10,513 --> 00:02:17,297
+All zero. The mean is one, so nothing can be learned here. Good questions are neither too easy nor too hard.
+
+11
+00:02:18,197 --> 00:02:22,763
+A group of answers is its own ruler. The rest is PPO with a KL.

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>15.12 Distillation</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","cat",1],"b":["s0l1","more",1],"c":["s0l1","car",1],"d":["s0l2","car",1],"e":["s0l2","too",1]},"1":{"a":["s1l1","them",1],"b":["s1l1","softmax",1],"c":["s1l1","visible",1],"d":["s1l2","again",1],"e":["s1l2","soft",1]},"2":{"a":["s2l1","loss",1],"b":["s2l1","squared",1],"c":["s2l2","squared",2],"d":["s2l2","stays",1],"e":["s2l2","weight",1]},"3":{"a":["s3l1","twist",1],"b":["s3l1","copies",1],"c":["s3l1","practised",1],"d":["s3l2","token",1],"e":["s3l2","that",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="118.22" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="117.02" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "15.12", title: "Distillation", label: "How to read the math in ML papers", thumb: {"tex":"\\p{r}{T^2}\\, \\KL\\big(\\p{b}{p^T} \\,\\|\\, \\p{e}{q^T}\\big)","words":"Learn from the master"}, scenes: [
+{ draw: (s) => { const L = ["cat", "lynx", "dog", "car"]; s.t(520, 190, "label", 70, { c: "q" }).in(0.3); s.bars(280, 680, [1, 0, 0, 0], { w: 110, gap: 50, h: 380, dp: 0, size: 48, c: "q", labels: L, ls: 48, ly: 50 }).in(0.4); s.t(1400, 190, "teacher", 70, { c: "b" }).in("b-0.8"); s.bars(1160, 680, [0.9, 0.09, 0.009, 0.001], { w: 110, gap: 50, h: 380, dp: 3, size: 48, max: 1, c: "b", labels: L, ls: 48, ly: 50 }).in("b"); s.t(960, 860, "the small numbers know a lot", 70, { i: true, c: "e" }).in("d-1.4"); } },
+{ draw: (s) => { s.f(960, 245, R`p_i^{\p{t}{T}} = \frac{e^{z_i / \p{t}{T}}}{\sum_j e^{z_j / \p{t}{T}}}`, 100).in("b-1").hl("t", "b", "r"); const z = [6.8, 4.5, 2.2, 0], so = (T) => { const e = z.map((a) => Math.exp(a / T)), q = e.reduce((a, b) => a + b); return e.map((a) => a / q); }; const b = s.bars(560, 800, so(1), { w: 170, gap: 100, h: 380, dp: 2, size: 50, max: 1, c: "b", labels: ["cat", "lynx", "dog", "car"], ls: 50, ly: 48 }).in(0.3); b.to("c-0.6", so(4)); s.t(1600, 560, "$T = 1$", 72, { c: "q" }).in(0.4).out("c-0.8"); s.t(1600, 560, "$T = 4$", 72, { c: "r" }).in("c-0.2"); } },
+{ draw: (s) => { s.f(960, 300, R`L = \p{h}{(1 - \lambda)\, H(y, q)} + \p{l}{\lambda}\, \p{t}{T^2}\, \p{k}{\KL\big( p^T \,\|\, q^T \big)}`, 94).in(0.4).hl("h", "a+1.4", "q").hl("k", "b-1.6", "b").hl("t", "b-0.2", "r"); s.t(620, 480, "true label", 64, { c: "q" }).in("a+1.4"); s.t(1420, 480, "warm teacher", 64, { c: "b" }).in("b-1.6"); s.f(960, 720, R`\text{gradient} \sim \frac{1}{T^2} \;\;\Rightarrow\;\; \p{t}{T^2} \cdot \frac{1}{T^2} = 1`, 96).in("c-1.4").hl("t", "c", "r"); } },
+{ draw: (s) => { s.t(520, 200, "the teacher writes", 68, { c: "b" }).in("a+0.6"); s.f(520, 370, R`\KL(\p{p}{p} \,\|\, q)`, 116).in("b-0.4").hl("p", "b", "b"); s.t(520, 520, "forward: cover all", 58, { c: "q" }).in("b"); s.t(1400, 200, "the student writes", 68, { c: "e" }).in("2"); s.f(1400, 370, R`\KL(\p{q}{q} \,\|\, p)`, 116).in("2+2").hl("q", "2+2.6", "e"); s.t(1400, 520, "backward: be right", 58, { c: "q" }).in("2+3"); s.ln([[960, 160], [960, 580]], "l", 6).in(0.4); ["So", "x", "is", "7", "."].forEach((w, i) => { s.box(620 + i * 170, 700, 150, 100, "e", { t: w, size: 56, o: 0.12 }).in("2+0.4"); s.t(620 + i * 170, 805, ["✓", "✓", "✓", "✗", "✓"][i], 56, { c: i === 3 ? "r" : "b" }).in(`d+${(-0.4 + i * 0.15).toFixed(2)}`); }); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$e^{z_i / T} \\to e^0$", 170, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "all equal: too warm", 150, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$T^2\\, \\KL(p^T \\,\\|\\, q^T)$\n$p$: teacher, $q$: student", 96, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Bandits and regret", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

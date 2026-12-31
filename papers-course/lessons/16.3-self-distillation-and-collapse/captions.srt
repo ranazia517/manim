@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:13,308
+Without negatives, only one wish is left: two views of a picture should give the same vector. But there is a lazy way to do that: give the same vector for everything, always.
+
+2
+00:00:13,858 --> 00:00:23,693
+The loss is zero, and nothing is learned. This is called collapse. All papers on this subject are about one question: how do you avoid it without negatives?
+
+3
+00:00:24,693 --> 00:00:35,914
+The trick: two networks. The student has the weights theta, and learns. The teacher has the weights xi, and does not learn at all. It is only a slow average of the student.
+
+4
+00:00:36,464 --> 00:00:53,851
+m is zero point nine nine six, for example. So the teacher keeps ninety nine point six percent of itself, and takes a tiny bit of the student. E M A: exponential moving average. The gradient flows only into the student: stop gradient at the teacher.
+
+5
+00:00:54,851 --> 00:01:04,003
+What does such an average look like? The student jumps around, the teacher moves smoothly. Its memory is about one over one minus m steps.
+
+6
+00:01:04,553 --> 00:01:15,817
+With zero point nine nine six: two hundred and fifty steps. The teacher is a calm mixture of many old students. And such a mixture is mostly a bit better than each of them.
+
+7
+00:01:16,817 --> 00:01:28,529
+DINO adds two small steps for the teacher. Centring: subtract the mean c of all outputs. So no answer can win always. But then everything could become flat, all equal.
+
+8
+00:01:29,079 --> 00:01:41,900
+So sharpen: a small temperature for the teacher. One prevents a single peak, the other prevents flatness. Together they hold the balance. Read the formula: minus c, divided by tau t.
+
+9
+00:01:42,900 --> 00:01:50,900
+Your turn. m is zero point nine, the teacher is at ten, the student at twenty. Where is the teacher after one step?
+
+10
+00:01:55,900 --> 00:01:56,924
+At eleven.
+
+11
+00:01:57,824 --> 00:02:01,408
+Learn from your own slow average. And stop the gradient there.

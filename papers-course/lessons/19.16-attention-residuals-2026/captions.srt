@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:11,879
+A paper from two thousand twenty six. You need nothing new to read it. Start with the usual rule: h plus f of h. Write it out for all layers.
+
+2
+00:00:12,429 --> 00:00:29,282
+Then the input of layer l is the first state, plus everything that the layers before have added. All with the weight one! Layer fifty gets a sum of forty nine things, mixed together, and can't choose. The words in a text can choose, by attention. The layers can't.
+
+3
+00:00:30,282 --> 00:00:41,951
+The change is one letter: the ones become alpha. Read the index: from i, arrow, to l. How much does layer l take from layer i? In the sum over i all the alphas give one.
+
+4
+00:00:42,501 --> 00:00:55,963
+And how do you get alpha? A query for the layer, a key for each earlier output, a softmax. Phi is the exponential of the dot product. So it is exactly attention, but over depth instead of over words.
+
+5
+00:00:56,963 --> 00:01:05,475
+One detail is pretty. The query isn't computed from the text. It is a learned vector, one for each layer. And it begins at zero.
+
+6
+00:01:06,025 --> 00:01:25,630
+What happens then? You saw this in the last module: with a zero query all scores are the same, so softmax gives equal weights. So at the beginning it is an average over all layers, nearly the old plain sum. During the training the weights become different. A safe start, as with the zeros in LoRA.
+
+7
+00:01:26,630 --> 00:01:42,118
+Now the cost. Every layer looks back at all before it: that's L squared. L is below a thousand, but all these outputs must stay in memory. So the layers are grouped into N blocks. Within a block, the plain sum. Between the blocks, attention.
+
+8
+00:01:42,668 --> 00:01:57,857
+The memory falls from L vectors to N. They tested it in a model with forty eight billion weights. Then the questions you always ask: compared with what? At the same cost? And has somebody else repeated it? It is a report, still young.
+
+9
+00:01:58,857 --> 00:02:04,831
+Your turn. Layer five looks back at five things, with a zero query. How large is each alpha?
+
+10
+00:02:09,831 --> 00:02:12,604
+One fifth. Equal scores, equal weights.
+
+11
+00:02:13,504 --> 00:02:18,688
+A sum with ones becomes a sum with weights. You read a paper of 2026.

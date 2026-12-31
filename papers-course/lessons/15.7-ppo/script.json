@@ -1,0 +1,88 @@
+{
+ "title": "15.7 PPO",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "PPO: The Clipped Objective, Piece by Piece | ML Paper Math 15.7",
+  "about": "PPO trained robots, game players and the first chat models. This lesson reads its ratio rₜ, the clip, the min, and draws the two famous curves for good and bad actions.",
+  "learn": [
+   "The ratio of new to old policy",
+   "clip(r, 1 − ε, 1 + ε)",
+   "Why there is a min"
+  ],
+  "references": [
+   "Schulman and others, Proximal Policy Optimization: https://arxiv.org/abs/1707.06347"
+  ],
+  "tags": [
+   "PPO",
+   "clipped objective",
+   "policy optimization"
+  ],
+  "next": "15.8 Reward models"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Playing is expensive. So you want to use the same games for several steps. But after the first step, the policy is a new one, and the games came from the old.",
+   "pause": 0.55,
+   "chapter": "The ratio"
+  },
+  {
+   "id": "s0l2",
+   "text": "The ratio repairs that: new chance over old chance. Careful, here r is not the reward! It starts at exactly one. One point two means: this action is now twenty percent more likely. That is importance weighting.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Ratio times advantage: maximise that, and you get the policy gradient again. But nothing stops it. If A is positive, the ratio wants to go to infinity. The policy jumps, and breaks.",
+   "pause": 0.55,
+   "chapter": "Too far"
+  },
+  {
+   "id": "s1l2",
+   "text": "So clip: cut the ratio off at one minus epsilon and one plus epsilon. Epsilon is often zero point two. Outside, the curve is flat. No slope, no reason to go further.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now the whole formula: the minimum of the plain and the clipped one. For a good action, the curve climbs, and stops at one plus epsilon. For a bad action, it is the other way round: it stops at one minus epsilon.",
+   "pause": 0.55,
+   "chapter": "Two curves"
+  },
+  {
+   "id": "s2l2",
+   "text": "Why the min? If the policy went the wrong way, the plain part is smaller, and it still has a slope. So a mistake can always be repaired.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "In the paper you find three terms. The clipped part. Minus c one times the critic's mistake. Plus c two times the entropy, a reward for staying curious.",
+   "pause": 0.55,
+   "chapter": "The whole loss"
+  },
+  {
+   "id": "s3l2",
+   "text": "In code all signs are flipped, because optimisers go down. So if your code says minus min, that is right. And watch the ratio in practice: if it leaves the band too often, the learning rate is too high.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. Epsilon is zero point two, the ratio is one point five, and A is ten. What is the clipped value?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "Twelve. And the slope there is zero.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "The ratio compares new with old. The clip says: not too far.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

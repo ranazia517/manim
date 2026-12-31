@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>12.4 Normalisation</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","numbers",1],"b":["s0l1","spread",1],"c":["s0l1","one",1],"d":["s0l1","zero",2],"e":["s0l2","shift",1]},"1":{"a":["s1l1","question",1],"b":["s1l1","feature",1],"c":["s1l2","examples",1],"d":["s1l2","example",1],"e":["s1l2","direction",1]},"2":{"a":["s2l1","batch",2],"b":["s2l1","training",2],"c":["s2l1","layer",1],"d":["s2l2","text",1],"e":["s2l2","it",2]},"3":{"a":["s3l1","one",1],"b":["s3l1","root",1],"c":["s3l1","squares",1],"d":["s3l2","length",1],"e":["s3l2","good",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="110.63" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="109.43" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "12.4", title: "Normalisation", label: "How to read the math in ML papers", thumb: {"tex":"\\p{r}{\\gamma}\\, \\frac{x - \\mu}{\\sigma} + \\p{b}{\\beta}","words":"Average over what?"}, scenes: [
+{ draw: (s) => { const f = s.f(960, 320, R`y = \p{g}{\gamma} \cdot \frac{x - \p{m}{\mu}}{\sqrt{\p{s}{\sigma^2} + \p{e}{\epsilon}}} + \p{b}{\beta}`, 150).in(0.4); f.hl("m s", "b-0.8", "b").hl("e", "d-1.6", "g").hl("g b", "2+0.8", "r"); s.t(960, 640, "mean $0$, size $1$", 76, { c: "b" }).in("c-0.6"); s.t(960, 790, "$\\gamma, \\beta$ are learned", 70, { c: "r" }).in("2+1.2"); } },
+{ draw: (s) => { const u = s.rng(6); const m = [...Array(5)].map(() => [...Array(7)].map(() => +(u() * 2 - 1).toFixed(1))); s.mat(760, 540, m, { cell: [130, 110], heat: "q", size: 44, grid: true }).in(0.3); s.t(760, 200, "features", 58, { c: "q" }).in("b-0.4"); s.t(170, 540, "examples", 58, { c: "q" }).in("a+2"); s.box(630, 540, 134, 566, "b", { o: 0, sw: 14 }).in("2+0.6").out("d-1.6"); s.box(760, 430, 926, 114, "r", { o: 0, sw: 14 }).in("d-1.4"); s.t(1570, 430, "batch norm: $\\downarrow$", 72, { c: "b" }).in("2+0.6"); s.t(1570, 600, "layer norm: $\\rightarrow$", 72, { c: "r" }).in("d-1.4"); } },
+{ draw: (s) => { s.table(960, 450, [["", "batch norm", "layer norm"], ["needs other examples", "yes", "no"], ["training $=$ use", "no", "yes"], ["typical home", "image networks", "transformers"]], { cw: [600, 480, 480], rh: 150, size: 64, head: true }).in(0.4); s.t(960, 850, "model.train() or model.eval()?", 58, { cls: "code", c: "r" }).in("c-0.2"); } },
+{ draw: (s) => { s.f(960, 260, R`\bar{a}_i = \frac{a_i}{\p{r}{\text{RMS}(a)}} \, g_i, \quad \p{r}{\text{RMS}(a)} = \sqrt{\frac{1}{n} \sum_{i=1}^{n} a_i^2}`, 98).in("a+0.6").hl("r", "b-0.4", "r"); s.ln(ring(960, 690, 190, 190), "l", 6, { dash: "16 12" }).in("2+1.6"); s.arr(960, 690, 1330, 560, "l", 10).in("2+0.6"); s.arr(960, 690, 1139, 627, "b", 14).in("d-0.6"); s.t(1500, 700, "same direction,\nfixed length", 64, { c: "b" }).in("d-0.2"); s.t(420, 700, "no $\\mu$, no $\\beta$", 70, { c: "q" }).in("b-0.8"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "batch size $= 1$", 120, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "layer norm, RMS norm", 110, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "batch: over examples $\\downarrow$\nlayer: over features $\\rightarrow$", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Residual connections", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

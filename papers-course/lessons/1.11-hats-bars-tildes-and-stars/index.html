@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>1.11 Hats, bars, tildes and stars</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","true",1],"b":["s0l2","guess",1],"c":["s0l3","estimated",1],"d":["s0l3","error",1]},"1":{"a":["s1l1","average",1],"b":["s1l1","middle",1],"c":["s1l2","else",1]},"2":{"a":["s2l1","tilde",1],"b":["s2l1","rescaled",1],"c":["s2l2","best",1],"d":["s2l2","bottom",1]},"3":{"a":["s3l1","change",1],"b":["s3l1","time",1],"c":["s3l2","another",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="97.2" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="96.00" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "1.11", title: "Hats, bars, tildes and stars", label: "How to read the math in ML papers", thumb: {"tex":"\\p{r}{\\hat{y}}\\;\\p{b}{\\bar{x}}\\;\\p{g}{\\tilde{x}}\\;\\p{r}{\\theta^{*}}","words":"What is the hat for?"}, scenes: [
+{ draw: (s) => { const X = s.line(0, 10, 640, { l: 300, w: 1320, ticks: false }); X.in(0.2); s.dot(1200, 640, 22, "b").in("a"); s.f(1200, 480, "y", 170, { c: "b" }).in("a"); s.t(1200, 770, "the truth", 60, { c: "b" }).in("a+0.4"); s.dot(720, 640, 22, "r").in("b"); s.f(720, 480, R`\hat{y}`, 170, { c: "r" }).in("b"); s.t(720, 770, "the guess", 60, { c: "r" }).in("b+0.5"); s.ln([[745, 640], [1175, 640]], "o", 14).in("d-0.3"); s.t(960, 560, "error", 60, { c: "g" }).in("d"); s.t(960, 220, R`$\hat{\phantom{y}}$ = estimated`, 80).in("c-0.2"); } },
+{ draw: (s) => { const v = [0.5, 0.9, 0.6, 1, 0.75], b = s.bars(360, 720, v, { w: 110, gap: 50, h: 400, vals: false }).in(0.3), m = 720 - 0.75 * 400; s.ln([[290, m], [1070, m]], "r", 9).in("b-0.2"); s.f(1160, m, R`\bar{x}`, 150, { c: "r" }).in("b"); s.t(700, 800, "$x_1 \\;\\ldots\\; x_5$", 60).in(0.6); s.f(1480, 720, R`\bar{\alpha}_t = \alpha_1 \alpha_2 \cdots \alpha_t`, 84, { c: "g" }).in("c+2.6"); s.t(1480, 830, "here the bar is a product", 50, { c: "q", i: true }).in("c+4"); } },
+{ draw: (s) => { const g = s.rng(3), n = Array.from({ length: 60 }, () => g.g() * 0.13), F = (x) => 0.5 + 0.35 * Math.sin(x); const A = s.plane({ x: [0, 6.3], y: [0, 1.2], box: [130, 200, 620, 260], bare: true, grid: false }); A.fn(F, "b").in(0.3); s.f(820, 320, "x", 110, { c: "b" }).in(0.3); const pts = n.map((z, i) => [A.X(i * 0.105), A.Y(F(i * 0.105) + z) + 290]); s.ln(pts, "r", 6).in("a"); s.f(820, 650, R`\tilde{x}`, 110, { c: "r" }).in("a"); const P = s.plane({ x: [-2.4, 2.4], y: [0, 5], box: [1080, 240, 680, 480], names: ["$\\theta$", "loss"], grid: false }); P.n.in("c-1.5"); P.all.slice(1).forEach((q) => q.in("c-1.5")); P.fn((x) => 0.7 + 0.8 * (x - 0.6) ** 2, "k").in("c-1"); P.dot(0.6, 0.7, 18, "r").in("d-0.4"); s.f(P.X(0.6) + 10, 520, R`\theta^{*}`, 100, { c: "r" }).in("c+0.2"); s.t(450, 880, "a changed copy", 62, { c: "q" }).in("a+1"); s.t(1420, 880, "the best one", 62, { c: "q" }).in("c+0.6"); } },
+{ draw: (s) => { s.f(420, 330, R`f'(x)`, 150, { c: "r" }).in("a+0.4"); s.t(420, 480, "the slope of $f$", 60).in("a+1"); s.f(960, 330, R`\dot{x}`, 170, { c: "b" }).in("a+3"); s.t(960, 480, "the speed of $x$", 60).in("b"); s.f(1500, 330, R`x,\; x'`, 150, { c: "g" }).in("c+0.4"); s.t(1500, 480, "two different points", 60).in("c+1.6"); s.table(960, 770, [[R`$\hat{y}$`, R`$\bar{x}$`, R`$\tilde{x}$`, R`$\theta^{*}$`, R`$f'$`, R`$\dot{x}$`], ["guess", "average", "changed", "best", "slope, or other", "speed"]], { cw: [240, 260, 260, 220, 360, 220], rh: 120, size: 62, in: ["2.end-2.4", "2.end-2"] }); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$\\hat{\\theta} \\approx \\theta^{*}$", 130, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "our guess is close to the best one", 80, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\hat{\\phantom{x}}$ guess $\\;\\; \\bar{\\phantom{x}}$ average\n$\\tilde{\\phantom{x}}$ changed $\\;\\; {}^{*}$ best", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Small letters below", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

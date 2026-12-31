@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>13.22 Speculative decoding</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","slowly",1],"b":["s0l1","too",1],"c":["s0l1","words",2],"d":["s0l2","wrong",1],"e":["s0l2","pass",1]},"1":{"a":["s1l1","right",1],"b":["s1l1","x",3],"c":["s1l1","always",1],"d":["s1l2","q",1],"e":["s1l2","q",2]},"2":{"a":["s2l1","rejected",1],"b":["s2l1","missing",1],"c":["s2l1","q",1],"d":["s2l2","exactly",1],"e":["s2l2","model",2]},"3":{"a":["s3l1","get",1],"b":["s3l1","q",1],"c":["s3l1","models",1],"d":["s3l2","changes",1],"e":["s3l2","same",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="120.03" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="118.83" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "13.22", title: "Speculative decoding", label: "How to read the math in ML papers", thumb: {"tex":"\\min\\!\\Big(1,\\, \\frac{\\p{b}{p(x)}}{\\p{r}{q(x)}}\\Big)","words":"Guess fast, check once"}, scenes: [
+{ draw: (s) => { const W = ["on", "the", "mat", "all", "day"]; s.t(260, 300, "small", 66, { c: "r" }).in("c-0.8"); s.t(260, 520, "large", 66, { c: "b" }).in("2"); W.forEach((w, i) => { const x = 520 + i * 260; s.box(x, 300, 230, 120, "r", { t: w, size: 62, o: 0.13 }).in(`c+${(-0.6 + i * 0.25).toFixed(2)}`); if (i < 4) s.t(x, 520, i < 3 ? "✓" : "✗", 90, { c: i < 3 ? "e" : "r" }).in(["2+0.8", "2+1.3", "2+1.8", "d-0.2"][i]); }); s.box(1300, 690, 230, 120, "b", { t: "and", size: 62, o: 0.16 }).in("d+1.6"); s.arr(1300, 570, 1300, 625, "b", 8).in("d+1.6"); s.t(960, 850, "one large pass, four words", 66, { i: true }).in("e-1"); s.t(960, 140, "The cat sat …", 66).in(0.3); } },
+{ draw: (s) => { s.f(960, 230, R`\text{accept with chance } \; \min\Big(1,\; \frac{\p{p}{p(x)}}{\p{q}{q(x)}}\Big)`, 104).in("e-3").hl("p", "e-2", "b").hl("q", "e-1.4", "r"); [["A", 0.5, 0.3, "always", 520], ["B", 0.2, 0.6, "$\\frac{0.2}{0.6} = \\frac13$", 1240]].forEach(([n, p, q, t, x], i) => { const r = i ? "2+0.4" : "b-1.4"; s.box(x - 70, 760 - p * 220, 120, p * 440, "b", { o: 0.5 }).in(i ? r : "b-0.2"); s.box(x + 70, 760 - q * 220, 120, q * 440, "r", { o: 0.5 }).in(i ? r : "a+1"); s.ln([[x - 180, 760], [x + 180, 760]], "k", 5).in(i ? r : 0.4); s.t(x, 830, `word ${n}`, 62).in(i ? r : 0.4); s.t(x + 330, 640, t, 78, { c: "e" }).in(i ? "d-0.6" : "c-0.4"); }); } },
+{ draw: (s) => { const p = [0.45, 0.15, 0.3, 0.1], q = [0.25, 0.45, 0.1, 0.2]; p.forEach((v, i) => { const x = 380 + i * 250, m = Math.min(v, q[i]); s.box(x, 700 - m * 500, 170, m * 1000, "e", { o: 0.35 }).in(0.5); if (v > q[i]) s.box(x, 700 - (q[i] + v) * 500, 170, (v - q[i]) * 1000, "b", { o: 0.6 }).in("b-0.2"); else s.box(x, 700 - (q[i] + v) * 500, 170, (q[i] - v) * 1000, "r", { o: 0.15 }).in("a-0.6").fd("b", 0.4); }); s.ln([[260, 700], [1270, 700]], "k", 6).in(0.3); s.t(1600, 330, "{b:$p > q$}: missing", 62).in("b"); s.t(1600, 460, "{r:$q > p$}: too much", 62).in("a"); s.f(960, 840, R`p'(x) \propto \max\big(0,\; p(x) - q(x)\big)`, 100).in("c-0.4"); } },
+{ draw: (s) => { s.f(960, 240, R`\alpha = \sum_x \p{m}{\min}\big(p(x),\, q(x)\big)`, 116).in(0.4).hl("m", "b-0.4", "e"); const mk = (x, d, t, r) => { const P = s.plane({ x: [-4, 4], y: [0, 0.45], box: [x, 440, 640, 340], grid: false, bare: true, names: ["", ""] }); const f = (z) => 0.4 * Math.exp(-((z + d) ** 2) / 2), g = (z) => 0.4 * Math.exp(-((z - d) ** 2) / 2); P.area((z) => Math.min(f(z), g(z)), -4, 4, "e").in(r); P.fn(f, "b", { w: 8 }).in(r); P.fn(g, "r", { w: 8 }).in(r); s.t(x + 320, 850, t, 64).in(r); }; mk(200, 0.35, "similar: fast", "c-0.6"); mk(1080, 1.7, "different: no gain", "2+1.6"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$\\min(1,\\; 0.4 / 0.8)$", 140, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$0.5$", 170, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "accept with $\\min(1,\\, p/q)$\nfaster, but the same text", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Test-time training and memory", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

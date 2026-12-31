@@ -1,0 +1,89 @@
+{
+ "title": "13.5 Masks",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Attention Masks: −∞, Causal and Padding | ML Paper Math 13.5",
+  "about": "A mask is a table of zeros and minus infinities that is added before softmax. This lesson shows why minus infinity, the triangle of causal attention, padding masks and the two opposite conventions.",
+  "learn": [
+   "Why −∞ becomes 0",
+   "The causal triangle",
+   "Reading M in formulas"
+  ],
+  "references": [
+   "Vaswani and others, Attention Is All You Need: https://arxiv.org/abs/1706.03762",
+   "Simon Prince, Understanding Deep Learning (free): https://udlbook.github.io/udlbook/"
+  ],
+  "tags": [
+   "causal mask",
+   "padding mask",
+   "autoregressive attention"
+  ],
+  "next": "13.6 Position: sine waves"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "A language model must guess the next word. So it must not see it. But attention looks at all words, also the later ones. That would be cheating.",
+   "pause": 0.55,
+   "chapter": "No peeking"
+  },
+  {
+   "id": "s0l2",
+   "text": "So we close the upper part of the table. Word three may look at one, two and three. Not at four. What stays open is a triangle.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "How do you close a cell in a formula? You add minus infinity to the score. Then comes softmax: e to the minus infinity is zero.",
+   "pause": 0.55,
+   "chapter": "Minus infinity"
+  },
+  {
+   "id": "s1l2",
+   "text": "Why not simply set it to zero before? Because e to the zero is one. That word would still get a share. With minus infinity it gets nothing, and the others still add up to one.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "So the full line has an extra M: softmax of Q K transposed over root d k, plus M. M is zero where looking is allowed, and minus infinity where it is not.",
+   "pause": 0.55,
+   "chapter": "The formula"
+  },
+  {
+   "id": "s2l2",
+   "text": "For the causal mask: M i j is minus infinity, if j is larger than i. Often the paper does not write M at all. It only says: we use causal, or masked, self-attention.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Two more kinds. Padding: short texts in a batch are filled up with empty words. Nobody should look at them: a closed column.",
+   "pause": 0.55,
+   "chapter": "Other masks"
+  },
+  {
+   "id": "s3l2",
+   "text": "And one trap in the code: sometimes one means open, sometimes one means closed. In PyTorch, both exist. If a model learns suspiciously fast, check the mask first.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. In causal attention, how many words can the very first word look at?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "One. Only itself.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "Add minus infinity before softmax, and the cell gets zero.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

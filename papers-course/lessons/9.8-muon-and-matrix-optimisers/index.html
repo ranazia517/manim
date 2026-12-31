@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>9.8 Muon and matrix optimisers</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","matrix",1],"b":["s0l1","numbers",1],"c":["s0l1","silent",1],"d":["s0l2","learning",1],"e":["s0l2","speak",1]},"1":{"a":["s1l1","transpose",1],"b":["s1l1","turn",2],"c":["s1l1","one",1],"d":["s1l1","transpose",2],"e":["s1l2","o",1]},"2":{"a":["s2l1","slow",1],"b":["s2l1","schulz",1],"c":["s2l1","x",4],"d":["s2l2","cubed",1],"e":["s2l2","one",4]},"3":{"a":["s3l1","behind",1],"b":["s3l1","norm",1],"c":["s3l1","input",1],"d":["s3l2","ruler",1],"e":["s3l2","adam",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="129.44" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="128.24" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "9.8", title: "Muon and matrix optimisers", label: "How to read the math in ML papers", thumb: {"tex":"U \\p{r}{\\Sigma} V^\\top \\;\\to\\; U V^\\top","words":"All directions, one step"}, scenes: [
+{ draw: (s) => { const v = [1, 0.55, 0.2, 0.1, 0.07, 0.05, 0.035, 0.02], L = s.track(v, ["e-0.4", 1.4, v.map(() => 0.62)]); v.forEach((_, i) => { const b = s.ln("", "b", 2, { fill: "b", o: 1 }).in("b+1", "fade"); b.p.removeAttribute("stroke-dasharray"); b.draws.push(() => b.d(`M${1000 + i * 95} 760V${760 - L()[i] * 500}h68V760Z`)); }); s.ln([[970, 760], [1760, 760]], "k", 6).in("b+0.8"); s.t(1365, 850, "strength of each direction", 60, { c: "q" }).in("b+1.4"); const u = s.rng(8); s.mat(470, 460, Array.from({ length: 6 }, () => Array.from({ length: 6 }, () => u() * 2 - 1)), { cell: [84, 84], heat: "b", size: 1 }).in(0.3); s.t(470, 850, "one update, as a matrix", 60, { c: "q" }).in("a"); } },
+{ draw: (s) => { s.f(960, 220, R`\p{b}{B_t} = \mu B_{t-1} + G_t`, 100).in(0.3).hl("b", 0.6, "b"); s.f(960, 420, R`B_t = U \p{s}{\Sigma} V^\top \;\to\; O_t = U V^\top`, 116).in("a-0.6").hl("s", "b+0.4", "r"); s.f(660, 660, R`\begin{pmatrix}5 & & \\ & 0.3 & \\ & & 0.1\end{pmatrix}`, 76, { c: "r" }).in("b+1"); s.t(960, 660, "$\\to$", 90).in("c-0.6"); s.f(1240, 660, R`\begin{pmatrix}1 & & \\ & 1 & \\ & & 1\end{pmatrix}`, 76, { c: "e" }).in("c-0.4"); s.f(960, 880, R`W_{t+1} = W_t - \eta\, O_t`, 104).in("e-1.8"); } },
+{ draw: (s) => { s.f(960, 230, R`X \leftarrow \tfrac{3}{2} X - \tfrac{1}{2}\, X X^\top X`, 116).in("b"); s.f(500, 480, R`s \leftarrow \tfrac{3}{2} s - \tfrac{1}{2} s^3`, 92, { c: "r" }).in("2"); const v = [0.2]; for (let i = 0; i < 6; i++) v.push(1.5 * v[i] - 0.5 * v[i] ** 3); s.t(500, 620, "every strength, by itself", 56, { c: "q" }).in("2+0.6"); const P = s.plane({ x: [0, 6.4], y: [0, 1.2], box: [960, 420, 780, 430], step: [1, 0], ticks: true, grid: false, names: ["round", "$s$"] }).in("d-1"); P.seg(0, 1, 6.4, 1, "e", 5, { dash: "14 12" }).in("d-0.6", "fade"); s.ln(v.map((y, i) => [P.X(i), P.Y(y)]), "r", 8).in("d+0.6", "draw", 2.2); v.forEach((y, i) => P.dot(i, y, 15, "r").in(`d+${(0.6 + i * 0.35).toFixed(2)}`)); } },
+{ draw: (s) => { s.f(960, 260, R`\max_{O} \; \ip{G, O} \quad \text{s.t.} \quad \p{n}{\|O\|_{2} \le 1} \;\;\Rightarrow\;\; O = U V^\top`, 92).in(0.4).hl("n", "b-0.4", "r"); s.t(960, 420, "$\\|O\\|_2$: the largest stretch", 62, { c: "r" }).in("c-0.8"); s.table(960, 710, [["", "Adam", "Muon"], ["sees", "a list of numbers", "a matrix"], ["equalises", "every number", "every direction"], ["used for", "everything", "hidden matrices"]], { cw: [320, 520, 520], rh: 100, size: 62, c: ["q", "b", "r"], in: ["2", "2+0.6", "2+1.4", "d+1.2"] }); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$\\Sigma = \\operatorname{diag}(9, 1, 0.1)$", 120, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$1, 1, 1$", 140, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "Adam: every number\nMuon: every direction", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Convex, smooth, Lipschitz", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

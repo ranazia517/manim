@@ -1,0 +1,89 @@
+{
+ "title": "13.21 Quantisation",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Quantization: round(x/s) + z, Scale and Zero Point | ML Paper Math 13.21",
+  "about": "A model with 4 bits per weight is a quarter of the size. This lesson reads the quantisation formula: divide by a scale, round, add the zero point, clip, and go back. And it shows why outliers hurt.",
+  "learn": [
+   "Round brackets with two corners",
+   "Scale s and zero point z",
+   "Why outliers are the enemy"
+  ],
+  "references": [
+   "Jacob et al., Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference: https://arxiv.org/abs/1712.05877",
+   "Dettmers et al., LLM.int8(): https://arxiv.org/abs/2208.07339"
+  ],
+  "tags": [
+   "quantization",
+   "scale and zero point",
+   "4-bit"
+  ],
+  "next": "13.22 Speculative decoding"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "A weight is stored with sixteen bits. Do we need so many? Take a ruler with only sixteen marks. That is four bits. Move every weight to the nearest mark.",
+   "pause": 0.55,
+   "chapter": "A coarse ruler"
+  },
+  {
+   "id": "s0l2",
+   "text": "Then store only the number of the mark. Four times smaller. The mistake is at most half a step.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "In a formula: x divided by s, the scale. That says: how many steps is it? Then round. Brackets with a corner below and a corner above mean: to the nearest whole number.",
+   "pause": 0.55,
+   "chapter": "The formula"
+  },
+  {
+   "id": "s1l2",
+   "text": "Plus z, the zero point: the mark that stands for real zero. And clip: what falls off the ruler goes to its end.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "To use the weight, go back: x hat is s times q minus z. The hat says: only nearly x. And the scale comes from the range: largest minus smallest, divided by the number of steps.",
+   "pause": 0.55,
+   "chapter": "And back"
+  },
+  {
+   "id": "s2l2",
+   "text": "Example: weights from minus one to two, four bits, fifteen steps. s is zero point two. Zero point five becomes two point five, rounds to two or three, and comes back as zero point four, or zero point six.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "The big enemy: outliers. One single weight of fifty, and the ruler must reach fifty. Now all normal weights fall on one or two marks. Everything is lost.",
+   "pause": 0.55,
+   "chapter": "Outliers"
+  },
+  {
+   "id": "s3l2",
+   "text": "So papers use a separate scale for each row or small group. That is per-channel. Or they keep the few outliers in full precision. If you read a table, look for: how many bits, for what, and with which groups. The I N T four alone says little.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. Seven billion weights with four bits each. How many gigabytes?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "Three and a half. Eight bits are one byte.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "Divide by the scale, round, shift, clip. And back again.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

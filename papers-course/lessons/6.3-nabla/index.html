@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>6.3 Nabla</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","nabla",1],"b":["s0l1","list",1],"c":["s0l2","vector",1],"d":["s0l2","slopes",1]},"1":{"a":["s1l1","picture",1],"b":["s1l1","height",1],"c":["s1l1","uphill",1],"d":["s1l1","flat",1],"e":["s1l2","nabla",1]},"2":{"a":["s2l1","below",1],"b":["s2l1","training",1],"c":["s2l1","matter",1],"d":["s2l2","likely",1]},"3":{"a":["s3l1","all",1],"b":["s3l1","gradient",1],"c":["s3l2","against",1],"d":["s3l2","this",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="102.46" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="101.26" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "6.3", title: "Nabla", label: "How to read the math in ML papers", thumb: {"tex":"\\p{r}{\\nabla}_{\\p{b}{\\theta}} L","words":"Which way is up?"}, scenes: [
+{ draw: (s) => { const f = s.f(960, 420, R`\p{n}{\nabla} f = \begin{pmatrix} \partial f / \partial x_1 \\ \partial f / \partial x_2 \\ \vdots \\ \partial f / \partial x_d \end{pmatrix}`, 120).in(0.3); f.hl("n", "a-0.4", "r"); s.f(960, 870, R`x \in \R^d \;\Rightarrow\; \nabla f \in \R^d`, 96, { c: "b" }).in("c-0.2"); } },
+{ draw: (s) => { const X = (x) => 860 + x * 190, Y = (y) => 540 - y * 190; [0.5, 1, 1.5, 2].forEach((r, i) => s.ln(ring(X(0), Y(0), 190 * r * 1.35, 190 * r), "l", 6).in(0.3 + i * 0.2)); [[-1.6, 0.9], [1.4, 1.1], [1.9, -0.5], [-0.8, -1.2], [0.5, 0.45], [-0.7, 0.2]].forEach(([x, y], i) => { const gx = x / 1.82 * 0.55, gy = y * 0.55; s.dot(X(x), Y(y), 11, "k").in("c-1.2"); s.arr(X(x), Y(y), X(x + gx), Y(y + gy), "r", 11).in(`c+${(-0.8 + i * 0.12).toFixed(2)}`); }); s.arr(X(1.4), Y(1.1), X(0.75), Y(0.35), "e", 15).in("e-0.6"); s.t(1620, 300, "$\\nabla L$: uphill", 72, { c: "r" }).in("c"); s.t(1620, 780, "$-\\nabla L$: downhill", 72, { c: "e" }).in("e-0.4"); } },
+{ draw: (s) => { s.f(520, 280, R`\nabla_{\p{t}{\theta}} L`, 170).in(0.3).hl("t", "a", "r"); s.t(520, 450, "for the parameters: training", 58, { c: "r" }).in("b-0.2"); s.f(1400, 280, R`\nabla_{\p{t}{x}} L`, 170).in("b+0.6").hl("t", "b+0.8", "b"); s.t(1400, 450, "for the input: which pixels matter", 58, { c: "b" }).in("c-0.4"); s.f(960, 700, R`\nabla_{\p{x}{x}} \log p(x)`, 150).in("2").hl("x", "2+0.6", "e"); s.t(960, 870, "the score: which way is more likely?", 62, { c: "e" }).in("d-1"); } },
+{ draw: (s) => { const f = s.f(960, 380, R`\p{n}{\theta_{t+1}} = \p{o}{\theta_t} - \p{e}{\eta}\, \p{g}{\nabla_\theta L(\theta_t)}`, 140).in(0.3); s.read(700, f, [["The new parameters", "a+0.2", "n", "r"], ["are the old ones,", "a+1.2", "o", "b"], ["minus a small step", "b-1", "e", "g"], ["along all the slopes.", "b", "g", "e"]], 68); s.t(960, 890, "repeat", 70, { c: "q", i: true }).in("c+1"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$f(x, y) = x^2 + y^2, \\quad \\nabla f(1, 2) = \\;?$", 96, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$\\nabla f = (2x,\\, 2y) = (2, 4)$", 92, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\nabla L$: all slopes in one vector.\nIt points uphill.", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: The chain rule", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

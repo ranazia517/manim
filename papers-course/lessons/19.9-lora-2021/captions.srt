@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:13,799
+Section four. W zero is a trained matrix, d times k. In fine-tuning it changes by delta W. The guess of the paper: this change has a low rank.
+
+2
+00:00:14,349 --> 00:00:29,538
+So write it as a product of two thin matrices: B is d times r, A is r times k. And r is much, much smaller than d. That is what the double less-than sign says. W zero is frozen, only A and B learn.
+
+3
+00:00:30,538 --> 00:00:43,957
+In the forward pass both parts work side by side. h is W zero x plus B A x. Computed from the right: first A x, a tiny vector with r numbers. Then B makes it large again.
+
+4
+00:00:44,507 --> 00:00:58,373
+How does it start? A with random numbers, B with zeros. So B A is zero, and at the beginning the model is exactly the old one. If both were zero, nothing would ever learn: the gradient of each contains the other.
+
+5
+00:00:59,373 --> 00:01:10,744
+Then a sentence that many overlook: the update is scaled by alpha over r. Alpha is a constant. Why? If you try another rank, you don't have to search for a new learning rate.
+
+6
+00:01:11,294 --> 00:01:24,969
+Now count. d and k: four thousand and ninety six, r: eight. The full matrix has seventeen million weights. The two thin ones together sixty five thousand. Two hundred and fifty six times less.
+
+7
+00:01:25,969 --> 00:01:36,913
+Now the results. The table about the rank shows a surprise: already rank one to four work nearly as well as sixty four. So the guess was good: the change has a low rank.
+
+8
+00:01:37,463 --> 00:01:55,340
+In section seven they compare the directions learned with rank eight and with rank sixty four. The strongest ones agree, the others look like noise. A nice kind of evidence: not only that it works, but why. And in practice you add B A into W zero at the end: no extra cost.
+
+9
+00:01:56,340 --> 00:02:01,417
+Your turn. B is all zeros at the start. Does A get a gradient in the first step?
+
+10
+00:02:06,417 --> 00:02:11,537
+No. The gradient of A contains B, and that is zero. B learns first, then A.
+
+11
+00:02:12,437 --> 00:02:16,299
+Freeze the large matrix, learn two thin ones, start at zero.

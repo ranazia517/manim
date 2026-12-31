@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>12.3 Starting values</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","layers",1],"b":["s0l1","arrives",1],"c":["s0l1","explode",1],"d":["s0l2","percent",1],"e":["s0l2","right",1]},"1":{"a":["s1l1","products",1],"b":["s1l1","add",1],"c":["s1l1","x",1],"d":["s1l2","input",1],"e":["s1l2","n",2]},"2":{"a":["s2l1","names",1],"b":["s2l1","n",1],"c":["s2l1","kaiming",1],"d":["s2l2","glorot",1],"e":["s2l2","both",2]},"3":{"a":["s3l1","papers",1],"b":["s3l1","two",1],"c":["s3l1","deviation",2],"d":["s3l2","zero",1],"e":["s3l2","wire",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="111.48" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="110.28" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "12.3", title: "Starting values", label: "How to read the math in ML papers", thumb: {"tex":"\\Var(W) = \\frac{\\p{r}{2}}{\\p{b}{n}}","words":"A start that survives"}, scenes: [
+{ draw: (s) => { const P = s.plane({ x: [0, 50], y: [0, 4], box: [200, 180, 1080, 660], grid: false, names: ["layer", "size"] }).in(0.2); P.fn((x) => 0.9 ** x, "b", { w: 10 }).in("b-1.2"); P.fn((x) => 1.1 ** x, "r", { w: 10, b: 14.5 }).in("c-1"); P.fn(() => 1, "e", { w: 8 }).in("e-0.6"); s.t(1600, 330, "$1.1^{50} \\approx 117$", 74, { c: "r" }).in("d+0.4"); s.t(1600, 500, "$0.9^{50} \\approx 0.005$", 74, { c: "b" }).in("2+1"); s.t(1600, 670, "$1^{50} = 1$", 74, { c: "e" }).in("e-0.4"); } },
+{ draw: (s) => { s.f(960, 245, R`y = \sum_{i=1}^{\p{n}{n}} w_i\, x_i`, 100).in(0.4).hl("n", "a-0.4", "r"); s.f(960, 520, R`\Var(y) = \p{n}{n \cdot \Var(w)} \cdot \Var(x)`, 126).in("b-0.4").hl("n", "d+0.4", "r"); s.f(960, 780, R`\p{n}{n \cdot \Var(w)} = 1 \;\;\Rightarrow\;\; \Var(w) = \frac{1}{n}`, 112).in("d+1").hl("n", "d+1.4", "r"); } },
+{ draw: (s) => { s.f(960, 290, R`\text{He:} \quad \Var(w) = \frac{\p{t}{2}}{n_{\text{in}}}`, 130).in("a+1.6").hl("t", "b-0.4", "r"); s.t(960, 460, "for ReLU, that keeps only half", 60, { c: "q" }).in("b+0.4"); s.f(960, 700, R`\text{Xavier:} \quad \Var(w) = \frac{2}{\p{i}{n_{\text{in}}} + \p{o}{n_{\text{out}}}}`, 130).in("2+0.4").hl("i", "d+1.4", "b").hl("o", "d+2.6", "e"); s.t(960, 110, "two famous starts", 56, { c: "q" }).in(0.3); } },
+{ draw: (s) => { s.f(960, 260, R`W_{ij} \sim \mathcal{N}(0,\; \p{s}{0.02^2})`, 136).in("a").hl("s", "c-1", "r"); s.t(600, 480, "std $= 0.02$", 74, { c: "e" }).in("c-0.4"); s.t(1320, 480, "variance $= 0.0004$", 74, { c: "b" }).in("c+0.4"); s.ln([[300, 740], [745, 740]], "k", 9).in("2+0.4"); s.ln([[1175, 740], [1620, 740]], "k", 9).in("2+0.4"); s.box(960, 740, 420, 150, "r", { t: "block $= 0$", size: 64, o: 0.14 }).in("d-0.4"); s.t(960, 890, "at the start: a simple wire", 60, { i: true }).in("e-0.8"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$n = 200, \\quad \\operatorname{Var}(w) = \\;?$", 120, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$2/200 = 0.01$, std $0.1$", 110, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$n \\cdot \\operatorname{Var}(w) = 1$\n(or $2$, for ReLU)", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Normalisation", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

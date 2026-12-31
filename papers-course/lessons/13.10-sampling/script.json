@@ -1,0 +1,89 @@
+{
+ "title": "13.10 Sampling",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Sampling: Temperature, Top-k, Top-p and Min-p | ML Paper Math 13.10",
+  "about": "The model gives chances. How do you pick a word? This lesson shows temperature, top-k, top-p and min-p on one bar chart, with the formulas papers use.",
+  "learn": [
+   "Temperature T inside softmax",
+   "Cutting the tail: top-k, top-p, min-p",
+   "What ∝ saves"
+  ],
+  "references": [
+   "Holtzman et al., The Curious Case of Neural Text Degeneration: https://arxiv.org/abs/1904.09751",
+   "Minh et al., Turning Up the Heat: Min-p Sampling: https://arxiv.org/abs/2407.01082"
+  ],
+  "tags": [
+   "sampling",
+   "temperature",
+   "top-p nucleus sampling"
+  ],
+  "next": "13.11 The KV cache and its cost"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "The last layer gives scores. Divide them by T before the softmax. T is one: nothing changes.",
+   "pause": 0.55,
+   "chapter": "Temperature"
+  },
+  {
+   "id": "s0l2",
+   "text": "T is small: the best word gets nearly everything. T is large: all words become almost equal. Cold means careful, hot means wild.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "But even at T one, there is a long tail: thousands of bad words, each with a tiny chance. Together that is a lot. So cut the tail.",
+   "pause": 0.55,
+   "chapter": "Cut the tail"
+  },
+  {
+   "id": "s1l2",
+   "text": "Top k: keep the k best words. Top p: go down the list, until the kept ones add up to p, for example zero point nine. Then divide by their sum, so it is one again.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "A newer one: min p. Keep each word whose chance is at least a fixed part of the best chance. For example, a tenth.",
+   "pause": 0.55,
+   "chapter": "Min p"
+  },
+  {
+   "id": "s2l2",
+   "text": "If the model is sure, only few words stay. If it is unsure, many stay. The cut moves with the confidence. A formula in one line: p i at least p base times p max.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "In a paper you find one line: we sample with temperature zero point seven and top p zero point nine five. Now you know exactly what they did.",
+   "pause": 0.55,
+   "chapter": "Reading a paper"
+  },
+  {
+   "id": "s3l2",
+   "text": "Two warnings. Temperature zero means: always the best word, the arg max. It is a limit, not a division by zero. And results depend on these numbers. Compare two models only with the same settings, or the best for each.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. Top k with k equal to one. What is that?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "Always the best word: greedy decoding, the same as temperature zero.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "Temperature changes the shape. Top-k, top-p and min-p cut the tail.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

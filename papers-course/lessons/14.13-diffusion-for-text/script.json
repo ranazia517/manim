@@ -1,0 +1,90 @@
+{
+ "title": "14.13 Diffusion for text",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Diffusion for Text: Masks, Order and the 1/t | ML Paper Math 14.13",
+  "about": "You can't add a bit of noise to a word, but you can hide it. This lesson reads masked diffusion language models: the masking process, the loss with its 1/t weight, and how the order of filling in matters.",
+  "learn": [
+   "Masking instead of noise",
+   "The indicator and the 1/t weight",
+   "Any order against left to right"
+  ],
+  "references": [
+   "Austin et al., Structured Denoising Diffusion Models in Discrete State-Spaces: https://arxiv.org/abs/2107.03006",
+   "Sahoo et al., Simple and Effective Masked Diffusion Language Models: https://arxiv.org/abs/2406.07524",
+   "Nie et al., Large Language Diffusion Models: https://arxiv.org/abs/2502.09992"
+  ],
+  "tags": [
+   "diffusion language models",
+   "masked diffusion",
+   "LLaDA"
+  ],
+  "next": "14.14 Latent spaces and conditioning"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Half a word plus noise: that makes no sense. So for text, the noise is a mask. At time t, each word is hidden with chance t. At zero all is there, at one all is gone.",
+   "pause": 0.55,
+   "chapter": "Hide words"
+  },
+  {
+   "id": "s0l2",
+   "text": "The network does the way back: it fills the blanks. That is like the old word games, but at every level of hiding.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Now the formula. The one with the bracket is an indicator: one if this word was masked, zero if not. So only blanks count.",
+   "pause": 0.55,
+   "chapter": "The loss"
+  },
+  {
+   "id": "s1l2",
+   "text": "Then log p of the right word, as always. And one over t in front? At time t, about t of the words are blanks. Dividing by t makes up for that. With it, the loss is a true bound on the likelihood.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "A normal language model writes from left to right. The chain rule in one fixed order. This one may fill any blank first, and several at once.",
+   "pause": 0.55,
+   "chapter": "In any order"
+  },
+  {
+   "id": "s2l2",
+   "text": "But filling two blanks at the same time has a price: they do not know of each other. New York, or Los Angeles. Not New Angeles! So each step fills only a few, the ones it is sure of.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "What is the gain? Speed: many words in one pass. And it can look at both sides, before and after the blank. What is lost? No cache in the simple version, and one pass sees everything again.",
+   "pause": 0.55,
+   "chapter": "Is it worth it"
+  },
+  {
+   "id": "s3l2",
+   "text": "A paper from twenty twenty six calls it the flexibility trap: the free order can hurt the hard steps, for example in mathematics. So when you read such a paper, look for: how many steps, which order, which blocks.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. A text has one hundred words, and t is zero point three. About how many terms are in the sum?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "Thirty. Then one over t brings it back to one hundred.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "For words, the noise is a mask. The loss counts only the blanks.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

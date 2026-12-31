@@ -1,0 +1,90 @@
+{
+ "title": "13.16 Mixture of experts",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Mixture of Experts: Σ gᵢ(x) Eᵢ(x), Top-k and Load Balancing | ML Paper Math 13.16",
+  "about": "Very large models have many feed-forward experts, but use only a few for each token. This lesson reads the gate, top-k, and the two ways to keep all experts busy: a loss or a bias.",
+  "learn": [
+   "Router scores and top-k",
+   "Total against active parameters",
+   "Balancing: loss or bias bᵢ"
+  ],
+  "references": [
+   "Shazeer et al., Outrageously Large Neural Networks: https://arxiv.org/abs/1701.06538",
+   "Fedus et al., Switch Transformers: https://arxiv.org/abs/2101.03961",
+   "Wang et al., Auxiliary-Loss-Free Load Balancing: https://arxiv.org/abs/2408.15664"
+  ],
+  "tags": [
+   "mixture of experts",
+   "MoE",
+   "load balancing"
+  ],
+  "next": "13.17 Hyper-connections and attention across layers"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Instead of one feed-forward layer: many. Each one is called an expert. But one word uses only a few of them. A small router decides.",
+   "pause": 0.55,
+   "chapter": "The router"
+  },
+  {
+   "id": "s0l2",
+   "text": "It compares the word with a vector e i for each expert. An inner product: a score. The k best experts work, the others rest.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The output: u, plus the sum over all experts of g i times F F N i of u. It looks as if all are computed. But g i is zero for all outside the top k. And zero times something is not computed.",
+   "pause": 0.55,
+   "chapter": "The formula"
+  },
+  {
+   "id": "s1l2",
+   "text": "So there are two sizes. Total parameters, what is stored. Active parameters, what works for one token. For example: six hundred billion in total, thirty seven billion active.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "A problem. Early in training, one expert is a bit better. So it gets more words, and learns more, and gets even more. The others never wake up.",
+   "pause": 0.55,
+   "chapter": "The lazy trap"
+  },
+  {
+   "id": "s2l2",
+   "text": "The old cure: an extra loss. f i is the share of words that expert i gets, P i its mean score. The sum of f times P is smallest when all are used equally. But this loss also pulls the model away from its real goal.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "The newer way has no extra loss. Add a small number b i to each score, only for choosing. Is an expert too busy? Lower its b. Too lazy? Raise it.",
+   "pause": 0.55,
+   "chapter": "A bias instead"
+  },
+  {
+   "id": "s3l2",
+   "text": "The weight g still uses the pure score. So the bias changes who works, but not how loud they speak. One small detail in the formula, and it matters: s plus b in the choice, only s in the value.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. There are sixty four experts, and k is four. How many work for one token?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "Four. The other sixty have weight zero, and are not computed.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "A router picks k experts. Total is what you store, active is what works.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>17.2 Concentration</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","special",1],"b":["s0l1","miracle",1],"c":["s0l2","half",1],"d":["s0l2","narrow",1],"e":["s0l2","concentration",1]},"1":{"a":["s1l1","symbols",1],"b":["s1l1","event",1],"c":["s1l2","data",1],"d":["s1l2","data",2],"e":["s1l2","one",1]},"2":{"a":["s2l1","round",1],"b":["s2l1","t",1],"c":["s2l2","root",1],"d":["s2l2","data",1],"e":["s2l2","times",3]},"3":{"a":["s3l1","proofs",1],"b":["s3l1","luck",1],"c":["s3l2","chances",1],"d":["s3l2","it",1],"e":["s3l2","from",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="119.74" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="118.54" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "17.2", title: "Concentration", label: "How to read the math in ML papers", thumb: {"tex":"2\\, e^{-2 \\p{b}{n} \\p{r}{t}^2}","words":"Averages settle down"}, scenes: [
+{ draw: (s) => { const P = s.plane({ x: [0, 1], y: [0, 1.08], box: [260, 170, 1080, 640], step: [0.5, 2], ticks: true, grid: false, names: ["average", ""] }).in(0.2); const ln = s.track(Math.log(10), ["b-1.5", 1.5, Math.log(60)], ["d-1.4", 1.8, Math.log(1000)]); P.live((x) => Math.exp(-2 * Math.exp(ln()) * (x - 0.5) ** 2), "b", { w: 11 }).in(0.4); P.seg(0.7, 0, 0.7, 1, "r", 6).in("a-1"); s.t(1580, 330, "throws:", 66, { c: "q" }).in(0.5); s.num(1580, 440, () => `$${Math.round(Math.exp(ln()))}$`, 96, { c: "b" }).in(0.5); s.t(1580, 660, "$0.7$: seven of ten", 56, { c: "r" }).in("a-0.8"); } },
+{ draw: (s) => { s.f(960, 290, R`P\Big( \big| \p{a}{\bar{X}_n - \mu} \big| \ge \p{t}{t} \Big) \;\le\; \p{two}{2}\, e^{-2 \p{n}{n} \p{t}{t}^2}`, 116).in("a-0.8").hl("a", "b-2", "g").hl("n", "2+1.2", "b").hl("t", "c+1", "r").hl("two", "d+0.2", "e"); s.t(500, 470, "wrong by $t$ or more", 62, { c: "g" }).in("b-1"); s.t(1400, 470, "exponentially small", 62, { c: "b" }).in("c-1"); s.t(960, 680, "half the error, four times the data", 72, { i: true, c: "r" }).in("d-1.4"); s.t(960, 830, "for $0 \\le X_i \\le 1$, independent", 58, { c: "q" }).in("e-1"); } },
+{ draw: (s) => { s.f(960, 220, R`2 e^{-2nt^2} = \p{d}{\delta}`, 112).in(0.4).hl("d", "a+1", "r"); s.f(960, 480, R`\big| \bar{X}_n - \mu \big| \;\le\; \sqrt{\frac{\p{l}{\log(2/\delta)}}{2 \p{n}{n}}}`, 124).in("b-0.4").hl("l", "c+1", "r").hl("n", "e-2.4", "b"); s.t(960, 690, "with probability at least $1 - \\delta$", 68).in("c-2"); s.t(560, 840, "safer: cheap", 66, { c: "r" }).in("d-0.8"); s.t(1360, 840, "more precise: expensive", 66, { c: "b" }).in("e-1.4"); } },
+{ draw: (s) => { s.f(960, 260, R`P\Big( \bigcup_{f} A_f \Big) \;\le\; \sum_{f} P(A_f)`, 112).in("a+0.4"); [[620, 600, "r"], [790, 660, "b"], [1000, 590, "g"], [1250, 650, "e"]].forEach(([x, y, c], i) => { s.dot(x, y, 120, c, { o: 0.32 }).in(`b+${(-1.6 + i * 0.4).toFixed(1)}`); }); s.f(960, 860, R`\delta \to \frac{\delta}{\p{m}{|\mathcal{F}|}} \;\Rightarrow\; \log \frac{2 \p{m}{|\mathcal{F}|}}{\delta}`, 76).in("d-3").hl("m", "d-1", "r"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$t \\sim \\frac{1}{\\sqrt n}$", 170, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$4\\times$", 240, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$P(|\\bar X_n - \\mu| \\ge t) \\le 2 e^{-2nt^2}$\nhalf the error: four times the data", 92, { w: 1500 }).in(0.1); s.t(960, 850, "Next: PAC bounds", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

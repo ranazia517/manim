@@ -1,0 +1,88 @@
+{
+ "title": "19.9 LoRA (2021)",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "LoRA (2021): Method, Ranks and the Tables | ML Paper Math 19.9",
+  "about": "We read LoRA: equation 3 with frozen W₀ and small matrices B and A, the scaling α/r, how many weights are saved, and what the rank tables and singular values in section 7 really show.",
+  "learn": [
+   "h = W₀x + BAx",
+   "The start at zero and α/r",
+   "Reading the rank table"
+  ],
+  "references": [
+   "Hu and others, LoRA: https://arxiv.org/abs/2106.09685"
+  ],
+  "tags": [
+   "LoRA",
+   "fine-tuning",
+   "paper explained"
+  ],
+  "next": "19.10 DPO (2023)"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Section four. W zero is a trained matrix, d times k. In fine-tuning it changes by delta W. The guess of the paper: this change has a low rank.",
+   "pause": 0.55,
+   "chapter": "The idea"
+  },
+  {
+   "id": "s0l2",
+   "text": "So write it as a product of two thin matrices: B is d times r, A is r times k. And r is much, much smaller than d. That is what the double less-than sign says. W zero is frozen, only A and B learn.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "In the forward pass both parts work side by side. h is W zero x plus B A x. Computed from the right: first A x, a tiny vector with r numbers. Then B makes it large again.",
+   "pause": 0.55,
+   "chapter": "Equation three"
+  },
+  {
+   "id": "s1l2",
+   "text": "How does it start? A with random numbers, B with zeros. So B A is zero, and at the beginning the model is exactly the old one. If both were zero, nothing would ever learn: the gradient of each contains the other.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Then a sentence that many overlook: the update is scaled by alpha over r. Alpha is a constant. Why? If you try another rank, you don't have to search for a new learning rate.",
+   "pause": 0.55,
+   "chapter": "Alpha over r"
+  },
+  {
+   "id": "s2l2",
+   "text": "Now count. d and k: four thousand and ninety six, r: eight. The full matrix has seventeen million weights. The two thin ones together sixty five thousand. Two hundred and fifty six times less.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Now the results. The table about the rank shows a surprise: already rank one to four work nearly as well as sixty four. So the guess was good: the change has a low rank.",
+   "pause": 0.55,
+   "chapter": "The rank table"
+  },
+  {
+   "id": "s3l2",
+   "text": "In section seven they compare the directions learned with rank eight and with rank sixty four. The strongest ones agree, the others look like noise. A nice kind of evidence: not only that it works, but why. And in practice you add B A into W zero at the end: no extra cost.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. B is all zeros at the start. Does A get a gradient in the first step?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "No. The gradient of A contains B, and that is zero. B learns first, then A.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "Freeze the large matrix, learn two thin ones, start at zero.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

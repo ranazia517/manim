@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:13,159
+Take a group of numbers. Subtract their mean, divide by their spread. Now they have mean zero, and size one. The epsilon only protects from dividing by zero.
+
+2
+00:00:13,709 --> 00:00:21,794
+Then two learned numbers, gamma and beta, may stretch and shift them again. If the network wants the old values back, it can have them.
+
+3
+00:00:22,794 --> 00:00:31,327
+Now the only important question: which numbers form the group? Look at this table. Each row is one example, each column one feature.
+
+4
+00:00:31,877 --> 00:00:42,565
+Batch norm: down the column. The same feature, over all examples. Layer norm: along the row. All features of one example. Same formula, other direction.
+
+5
+00:00:43,565 --> 00:00:56,685
+Batch norm needs a batch. In training, each result depends on the other examples. In use, there may be only one example. So it uses averages stored during training. Two behaviours, one layer.
+
+6
+00:00:57,235 --> 00:01:06,089
+Layer norm looks only at the example itself. It works for any batch size, and any length of text. That is why language models use it.
+
+7
+00:01:07,089 --> 00:01:16,817
+Today many large models use an even simpler one: R M S norm. No mean, no beta. Only divide by the root of the mean of the squares.
+
+8
+00:01:17,367 --> 00:01:26,028
+Read the name backwards: square, mean, root. It keeps the direction of the vector, and only fixes its length. Cheaper, and just as good.
+
+9
+00:01:27,028 --> 00:01:33,556
+Your turn. You run one single example through the network. Which norm still works from the example alone?
+
+10
+00:01:38,556 --> 00:01:43,036
+Layer norm, and R M S norm. Their group is inside the example.
+
+11
+00:01:43,936 --> 00:01:47,627
+Same formula. Ask: over which axis is the mean?

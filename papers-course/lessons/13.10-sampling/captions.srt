@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:08,828
+The last layer gives scores. Divide them by T before the softmax. T is one: nothing changes.
+
+2
+00:00:09,378 --> 00:00:18,829
+T is small: the best word gets nearly everything. T is large: all words become almost equal. Cold means careful, hot means wild.
+
+3
+00:00:19,829 --> 00:00:28,575
+But even at T one, there is a long tail: thousands of bad words, each with a tiny chance. Together that is a lot. So cut the tail.
+
+4
+00:00:29,125 --> 00:00:40,731
+Top k: keep the k best words. Top p: go down the list, until the kept ones add up to p, for example zero point nine. Then divide by their sum, so it is one again.
+
+5
+00:00:41,731 --> 00:00:49,133
+A newer one: min p. Keep each word whose chance is at least a fixed part of the best chance. For example, a tenth.
+
+6
+00:00:49,683 --> 00:01:01,417
+If the model is sure, only few words stay. If it is unsure, many stay. The cut moves with the confidence. A formula in one line: p i at least p base times p max.
+
+7
+00:01:02,417 --> 00:01:12,145
+In a paper you find one line: we sample with temperature zero point seven and top p zero point nine five. Now you know exactly what they did.
+
+8
+00:01:12,695 --> 00:01:27,841
+Two warnings. Temperature zero means: always the best word, the arg max. It is a limit, not a division by zero. And results depend on these numbers. Compare two models only with the same settings, or the best for each.
+
+9
+00:01:28,841 --> 00:01:32,447
+Your turn. Top k with k equal to one. What is that?
+
+10
+00:01:37,447 --> 00:01:41,841
+Always the best word: greedy decoding, the same as temperature zero.
+
+11
+00:01:42,741 --> 00:01:47,392
+Temperature changes the shape. Top-k, top-p and min-p cut the tail.

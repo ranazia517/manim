@@ -1,0 +1,89 @@
+{
+ "title": "19.15 Manifold-constrained hyper-connections (2025)",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Manifold-Constrained Hyper-Connections (mHC) | ML Paper Math 19.15",
+  "about": "The plus x of ResNet, ten years later. mHC lets several residual streams mix through a learned matrix, and keeps it on a set where signals cannot explode: matrices whose rows and columns sum to one.",
+  "learn": [
+   "Hyper-connections: n streams",
+   "Why products of H explode",
+   "Doubly stochastic matrices and Sinkhorn"
+  ],
+  "references": [
+   "mHC: Manifold-Constrained Hyper-Connections: https://arxiv.org/abs/2512.24880",
+   "He and others, Deep Residual Learning: https://arxiv.org/abs/1512.03385"
+  ],
+  "tags": [
+   "hyper-connections",
+   "residual networks",
+   "paper explained"
+  ],
+  "next": "19.16 Attention Residuals (2026)"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "You know the residual connection: x plus F of x. One stream runs through the whole network. Hyper-connections make n streams out of it, in the paper four.",
+   "pause": 0.55,
+   "chapter": "More than one stream"
+  },
+  {
+   "id": "s0l2",
+   "text": "Three new matrices. H pre: mix the four into one input for the layer. H post: spread the result over the four. And H res: let the four streams mix with each other. n is four, so these matrices are tiny. Remember H res. It makes the trouble.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Write out many layers. Then the signal passes through a product of many H res matrices. If each makes it only a little larger, then many make it huge. One point one, sixty times: about three hundred.",
+   "pause": 0.55,
+   "chapter": "It explodes"
+  },
+  {
+   "id": "s1l2",
+   "text": "In the plus x of ResNet the matrix is the identity, one times one times one stays one. The authors measured it in a model with twenty seven billion weights: the product amplified up to about three thousand times. Then the training becomes unstable.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "The remedy: a condition. Three parts. H times the vector of ones is ones: every row sums to one. Ones transposed times H: every column too. And no negative numbers.",
+   "pause": 0.55,
+   "chapter": "The constraint"
+  },
+  {
+   "id": "s2l2",
+   "text": "Such matrices are called doubly stochastic. They mix, but make nothing larger. And the product of two of them is again one. So a hundred layers are as harmless as one. The set of all of them is the manifold in the title. For n equal to one it is just the number one: good old ResNet.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "How do you get such a matrix? With an old procedure, by Sinkhorn and Knopp. Take any positive matrix. Divide each row by its sum. Then each column by its sum. Now the rows are a bit wrong again. So repeat, in the paper twenty times.",
+   "pause": 0.55,
+   "chapter": "Sinkhorn"
+  },
+  {
+   "id": "s3l2",
+   "text": "Every step can be differentiated, so the network still learns freely. The cost: under seven percent more time. A pattern to remember: a free parameter, then a projection onto the allowed set.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. Is this matrix allowed? Zero point five everywhere, two by two.",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "Yes. Rows and columns sum to one, nothing is negative.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "Let streams mix, but only with matrices that make nothing larger.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

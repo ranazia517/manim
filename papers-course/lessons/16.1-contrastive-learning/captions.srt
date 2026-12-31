@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:11,175
+Take one picture, and cut out two different pieces. A network should give them nearly the same vector. They belong together: a positive pair.
+
+2
+00:00:11,725 --> 00:00:20,343
+All the other pictures in the batch are negatives. Their vectors should be far away. No labels anywhere. The picture itself is the teacher.
+
+3
+00:00:21,343 --> 00:00:31,242
+Now the formula. It is a quiz: here is z i. Which of these is its partner? Above the line, the similarity to the right one. Below, the sum over all.
+
+4
+00:00:31,792 --> 00:00:43,312
+That is a softmax. And minus log of it is the plain cross entropy, with the partner as the right class. So the only new thing is: the classes are the other examples in the batch.
+
+5
+00:00:44,312 --> 00:00:58,755
+The vectors have length one. So z i times z k is a cosine, between minus one and one. Too tame for a softmax! Divide by tau, a small number like zero point one, and the differences become large.
+
+6
+00:00:59,305 --> 00:01:11,273
+Small tau: the loss looks almost only at the hardest negatives, the ones that are too near. Large tau: all count the same. Tau is one of the most important numbers in these papers.
+
+7
+00:01:12,273 --> 00:01:20,870
+More negatives make the quiz harder, and the learning better. That is why such papers use huge batches, or keep a queue of old vectors.
+
+8
+00:01:21,420 --> 00:01:38,444
+There is also a theorem: log N minus the loss is a lower bound for the mutual information. So with N examples, you can never prove more than log N. That is one reason people want N large. And a warning: two pictures of dogs count as negatives, too.
+
+9
+00:01:39,444 --> 00:01:44,564
+Your turn. There are four candidates, and all similarities are equal. What is the loss?
+
+10
+00:01:49,564 --> 00:01:52,615
+Log four: about one point four. Pure guessing.
+
+11
+00:01:53,515 --> 00:01:57,227
+A quiz: find your partner in the batch. Tau makes it sharp.

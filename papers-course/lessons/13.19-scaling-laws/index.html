@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>13.19 Scaling laws</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","falls",1],"b":["s0l1","slower",2],"c":["s0l1","alpha",1],"d":["s0l2","line",1],"e":["s0l2","alpha",2]},"1":{"a":["s1l1","tokens",1],"b":["s1l1","terms",1],"c":["s1l1","language",1],"d":["s1l1","small",1],"e":["s1l2","smaller",1]},"2":{"a":["s2l1","c",1],"b":["s2l1","d",1],"c":["s2l1","data",1],"d":["s2l2","parameter",1],"e":["s2l2","tokens",2]},"3":{"a":["s3l1","warnings",1],"b":["s3l1","training",1],"c":["s3l1","too",1],"d":["s3l2","range",1],"e":["s3l2","far",2]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="123.85" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="122.65" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "13.19", title: "Scaling laws", label: "How to read the math in ML papers", thumb: {"tex":"L(N, D) = E + \\frac{A}{\\p{b}{N^\\alpha}} + \\frac{B}{\\p{r}{D^\\beta}}","words":"Bigger, but how much?"}, scenes: [
+{ draw: (s) => { const P = s.plane({ x: [0, 10], y: [0, 1.1], box: [180, 330, 680, 520], grid: false, names: ["$N$", "$L$"] }).in(0.2); P.fn((x) => 0.9 * Math.max(x, 0.7) ** -0.6, "b", { w: 10, a: 0.7 }).in("a-0.6"); const Q = s.plane({ x: [0, 5], y: [0, 5], box: [1070, 330, 680, 520], step: [1, 1], names: ["$\\log N$", "$\\log L$"] }).in("2"); Q.fn((x) => 4.4 - 0.62 * x, "r", { w: 10 }).in("d-0.4"); s.f(960, 200, R`L = a\, N^{\p{a}{-\alpha}}`, 124).in("c-1.4").hl("a", "c", "r"); s.t(1500, 420, "slope $-\\alpha$", 66, { c: "r" }).in("e-0.6"); } },
+{ draw: (s) => { const f = s.f(960, 300, R`L(N, D) = \p{e}{E} + \p{n}{\frac{A}{N^{\alpha}}} + \p{d}{\frac{B}{D^{\beta}}}`, 138).in("b-0.6"); f.hl("e", "c-1.8", "g").hl("n", "d-1", "b").hl("d", "d+1", "r"); [["noise", "g", 860, "c-1.4"], ["too small", "b", 1180, "d-0.6"], ["too little data", "r", 1560, "d+1.4"]].forEach(([t, c, x, r]) => s.t(x, 520, t, 62, { c }).in(r)); const b = s.bars(700, 850, [0.9, 1.1, 0.7], { w: 200, gap: 60, h: 200, vals: false, c: ["g", "b", "r"] }).in("d+1.6"); b.to("e", [0.9, 0.35, 0.3]); s.t(960, 110, "model size $N$, data $D$", 60, { c: "q" }).in(0.3); } },
+{ draw: (s) => { s.f(960, 210, R`\p{c}{C} \approx 6 \, \p{n}{N}\, \p{d}{D}`, 130).in("a-0.4").hl("n", "b-0.6", "b").hl("d", "b", "r"); const P = s.plane({ x: [0, 10], y: [0, 5], box: [240, 360, 820, 480], grid: false, names: ["$N$ (budget fixed)", "$L$"] }).in("c-0.6"); const g = (x) => 0.9 + 3 / (x + 0.4) ** 0.9 + 0.03 * x ** 1.9; P.fn(g, "k", { w: 10, a: 0.5 }).in("c"); let best = 0.5; for (let x = 0.5; x < 10; x += 0.05) if (g(x) < g(best)) best = x; P.dot(best, g(best), 22, "e").in("2+1"); s.f(1480, 480, R`D \approx \p{t}{20}\, N`, 124).in("d-1").hl("t", "d-0.4", "e"); s.t(1480, 680, "$70$ billion $\\to 1.4$ trillion", 66).in("e-1.6"); } },
+{ draw: (s) => { const P = s.plane({ x: [0, 8], y: [0, 5], box: [260, 180, 1000, 660], step: [1, 1], names: ["$\\log C$", "$\\log L$"] }).in(0.2); P.fn((x) => 4.3 - 0.45 * x, "b", { w: 10, b: 5 }).in("a-0.4"); P.fn((x) => 4.3 - 0.45 * x, "r", { w: 8, a: 5, dash: "18 14" }).in("d-0.4", "fade"); [0.5, 1.2, 2, 2.9, 3.6, 4.3, 4.9].forEach((x, i) => P.dot(x, 4.3 - 0.45 * x + (i % 2 ? 0.08 : -0.08), 15, "b").in("a")); s.t(1600, 350, "measured", 70, { c: "b" }).in("d-0.8"); s.t(1600, 640, "a guess", 70, { c: "r" }).in("e-1"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$10^{-0.1}$", 170, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$\\approx 0.79$", 160, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$L = a N^{-\\alpha}$: a line on log paper\n$D \\approx 20\\, N$ for the cheapest training", 84, { w: 1500 }).in(0.1); s.t(960, 850, "Next: LoRA", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

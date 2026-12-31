@@ -1,0 +1,89 @@
+{
+ "title": "19.14 Muon (2024)",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Muon: A Method That Began Outside a Paper | ML Paper Math 19.14",
+  "about": "Muon first appeared in a blog post and in code, not in a paper. We read it anyway: the update as a matrix with all singular values near one, the Newton-Schulz polynomial, and what a later paper changed to scale it up.",
+  "learn": [
+   "(MMᵀ)^(−1/2) M",
+   "Newton-Schulz as a polynomial",
+   "How to trust a method without a paper"
+  ],
+  "references": [
+   "text: Keller Jordan and others, Muon: An optimizer for hidden layers in neural networks (2024), https://kellerjordan.github.io/posts/muon/",
+   "Liu et al., Muon is Scalable for LLM Training: https://arxiv.org/abs/2502.16982"
+  ],
+  "tags": [
+   "Muon optimizer",
+   "Newton-Schulz",
+   "paper explained"
+  ],
+  "next": "19.15 Manifold-constrained hyper-connections (2025)"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "At the end of two thousand twenty four, an optimizer called Muon broke speed records in small training races. There was a blog post, and code. No paper. In twenty five came a paper by others, who used it for large models.",
+   "pause": 0.55,
+   "chapter": "No paper"
+  },
+  {
+   "id": "s0l2",
+   "text": "So how do you read that? As always: what goes in, what comes out? In: the gradient matrix of one layer. Out: a step of the same shape. The update has three lines.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The first and last line you know: momentum, and a step. The middle one is new. M M transposed to the power minus one half, times M. Put in the singular value decomposition, U S V transposed.",
+   "pause": 0.55,
+   "chapter": "The middle line"
+  },
+  {
+   "id": "s1l2",
+   "text": "M M transposed is U S squared U transposed. To the power minus one half: one over S. Times M: the S cancels. What is left is U V transposed: all singular values are one. So the step moves in all directions equally strongly.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "But a singular value decomposition in each step would be slow. So here is the trick: use only multiplications. Divide M by its size. Then, five times, put it into this polynomial.",
+   "pause": 0.55,
+   "chapter": "Newton-Schulz"
+  },
+  {
+   "id": "s2l2",
+   "text": "On matrices it looks bad. But it acts on each singular value alone, like an ordinary function f of x. Follow a small value: after a few rounds it is near one. The coefficients are chosen so that small values rise fast. They don't end exactly at one, and that's good enough.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "The later paper adds two things. Weight decay, as in AdamW. And a scale for each layer: the root of the larger side of the matrix. Because U V transposed has a size that depends on the shape. zero point two brings it to the usual size of Adam steps.",
+   "pause": 0.55,
+   "chapter": "Scaling it up"
+  },
+  {
+   "id": "s3l2",
+   "text": "What does this teach you? A method without a paper is fine, if you can check it: open code, others who repeat it, and tests at a larger size. Ask that also of papers. A nice PDF is not a proof.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. A gradient matrix has the singular values ten and zero point one. What are they in an ideal Muon step?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "One and one. Weak directions get the same step as strong ones.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "Make all singular values equal, with a polynomial instead of a decomposition.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

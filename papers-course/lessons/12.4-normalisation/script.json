@@ -1,0 +1,90 @@
+{
+ "title": "12.4 Normalisation",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Batch Norm, Layer Norm, RMSNorm: Over Which Axis? | ML Paper Math 12.4",
+  "about": "All normalisation layers have nearly the same formula. The real difference is which numbers share one mean. This lesson shows batch, layer and RMS norm on one table.",
+  "learn": [
+   "The shared formula",
+   "Batch: down; layer: across",
+   "RMSNorm: only the size"
+  ],
+  "references": [
+   "Ioffe and Szegedy, Batch Normalization: https://arxiv.org/abs/1502.03167",
+   "Ba et al., Layer Normalization: https://arxiv.org/abs/1607.06450",
+   "Zhang and Sennrich, Root Mean Square Layer Normalization: https://arxiv.org/abs/1910.07467"
+  ],
+  "tags": [
+   "batch normalization",
+   "layer normalization",
+   "RMSNorm"
+  ],
+  "next": "12.5 Residual connections"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Take a group of numbers. Subtract their mean, divide by their spread. Now they have mean zero, and size one. The epsilon only protects from dividing by zero.",
+   "pause": 0.55,
+   "chapter": "The formula"
+  },
+  {
+   "id": "s0l2",
+   "text": "Then two learned numbers, gamma and beta, may stretch and shift them again. If the network wants the old values back, it can have them.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Now the only important question: which numbers form the group? Look at this table. Each row is one example, each column one feature.",
+   "pause": 0.55,
+   "chapter": "Which axis"
+  },
+  {
+   "id": "s1l2",
+   "text": "Batch norm: down the column. The same feature, over all examples. Layer norm: along the row. All features of one example. Same formula, other direction.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Batch norm needs a batch. In training, each result depends on the other examples. In use, there may be only one example. So it uses averages stored during training. Two behaviours, one layer.",
+   "pause": 0.55,
+   "chapter": "Why it matters"
+  },
+  {
+   "id": "s2l2",
+   "text": "Layer norm looks only at the example itself. It works for any batch size, and any length of text. That is why language models use it.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Today many large models use an even simpler one: R M S norm. No mean, no beta. Only divide by the root of the mean of the squares.",
+   "pause": 0.55,
+   "chapter": "RMS norm"
+  },
+  {
+   "id": "s3l2",
+   "text": "Read the name backwards: square, mean, root. It keeps the direction of the vector, and only fixes its length. Cheaper, and just as good.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. You run one single example through the network. Which norm still works from the example alone?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "Layer norm, and R M S norm. Their group is inside the example.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "Same formula. Ask: over which axis is the mean?",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

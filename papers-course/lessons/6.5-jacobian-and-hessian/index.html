@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>6.5 Jacobian and Hessian</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","outputs",1],"b":["s0l1","input",1],"c":["s0l1","jacobian",1],"d":["s0l2","input",1]},"1":{"a":["s1l1","for",1],"b":["s1l1","matrix",1],"c":["s1l1","delta",2],"d":["s1l2","magnifying",1]},"2":{"a":["s2l1","table",1],"b":["s2l1","slopes",3],"c":["s2l1","hessian",1],"d":["s2l2","squared",1],"e":["s2l2","curved",1]},"3":{"a":["s3l1","know",1],"b":["s3l1","i",2],"c":["s3l1","numbers",1],"d":["s3l2","diagonal",1],"e":["s3l2","cousin",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="107.43" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="106.23" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "6.5", title: "Jacobian and Hessian", label: "How to read the math in ML papers", thumb: {"tex":"\\p{r}{J} \\quad\\text{and}\\quad \\p{b}{H} = \\nabla^2 f","words":"Two tables of slopes"}, scenes: [
+{ draw: (s) => { s.f(1010, 430, R`\p{j}{J} = \begin{pmatrix} \p{a}{\dfrac{\partial f_1}{\partial x_1}} & \p{b}{\dfrac{\partial f_1}{\partial x_2}} \\[2.2ex] \p{c}{\dfrac{\partial f_2}{\partial x_1}} & \dfrac{\partial f_2}{\partial x_2} \\[2.2ex] \p{d}{\dfrac{\partial f_3}{\partial x_1}} & \dfrac{\partial f_3}{\partial x_2} \end{pmatrix}`, 76).in("b-1").hl("j", "c", "r").hl("a b", "2+0.4", "b", "d-0.8").hl("a c d", "d-0.6", "e"); s.f(330, 430, R`f : \R^2 \to \R^3`, 80).in(0.3); s.t(1610, 330, "a row: one output", 60, { c: "b" }).in("2+0.4"); s.t(1610, 480, "a column: one input", 60, { c: "e" }).in("d-0.6"); s.f(960, 840, R`J \in \R^{\text{outputs} \times \text{inputs}}`, 96).in("d+1"); } },
+{ draw: (s) => { const f = (x, y) => [x + 0.35 * Math.sin(y * 1.4), y + 0.35 * Math.sin(x * 1.5)], X = (p) => [560 + p[0] * 175, 560 - p[1] * 175]; for (let k = -4; k <= 4; k++) { const a = [], b = []; for (let j = -20; j <= 20; j++) { a.push(X(f(k / 2, j / 10))); b.push(X(f(j / 10, k / 2))); } s.ln(a, "b", 4).in(0.3, "fade"); s.ln(b, "b", 4).in(0.3, "fade"); } const [cx, cy] = X(f(0.5, 0.5)); s.ln(ring(cx, cy, 62, 62), "r", 8).in("2-0.3"); s.ln(ring(1450, 640, 230, 230), "r", 10).in("2+0.8"); for (let k = -1; k <= 1; k++) { const u = 1.0, v = 0.268, w = 0.384; s.ln([[1450 + 150 * (k * u - 1 * v), 640 - 150 * (k * w - 1)], [1450 + 150 * (k * u + v), 640 - 150 * (k * w + 1)]].map(([x, y]) => [x, y]), "b", 7).in("2+1.4", "fade"); s.ln([[1450 + 150 * (-u + k * v), 640 - 150 * (-w + k)], [1450 + 150 * (u + k * v), 640 - 150 * (w + k)]], "b", 7).in("2+1.4", "fade"); } s.f(1450, 220, R`f(x + \delta) \approx f(x) + \p{j}{J}\,\delta`, 80).in("c-2.6").hl("j", "c-0.4", "r"); } },
+{ draw: (s) => { s.f(960, 260, R`H = \p{n}{\nabla^2} L, \qquad H_{\p{i}{i}\p{j}{j}} = \frac{\partial^2 L}{\partial \theta_{\p{i}{i}}\, \partial \theta_{\p{j}{j}}}`, 108).in(0.3).hl("n", "d-0.6", "r").hl("i", "b", "b").hl("j", "b+0.6", "e"); [[420, 0.35, "flat", "b"], [960, 1.1, "curved", "g"], [1500, 3.4, "very curved", "r"]].forEach(([x, k, w, c], i) => { const q = []; for (let j = -20; j <= 20; j++) { const t = j / 20; const y = k * t * t; if (y <= 1.25) q.push([x + 210 * t, 820 - 190 * y]); } s.ln(q, c, 10).in(`e+${(-1.4 + i * 0.3).toFixed(1)}`); s.t(x, 900, w, 58, { c }).in(`e+${(-1.4 + i * 0.3).toFixed(1)}`); }); } },
+{ draw: (s) => { const M = s.mat(480, 420, [[4, 1, 0], [1, 3, 2], [0, 2, 5]], { cell: [150, 130], size: 84 }).in(0.3); M.hl("0,1", "b-0.6", "b"); M.hl("1,0", "b-0.6", "b"); M.hl("1,2", "b", "e"); M.hl("2,1", "b", "e"); s.t(480, 690, "$H = H^\\top$", 80).in("b"); s.f(1370, 330, R`10^6 \times 10^6 = 10^{12}`, 110, { c: "r" }).in("c-2"); s.f(1370, 580, R`\diag(H) \qquad Hv`, 110, { c: "b" }).in("d-0.4"); s.t(1370, 740, "cheap parts of a huge table", 60, { c: "q" }).in("d+0.8"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$f : \\mathbb{R}^{100} \\to \\mathbb{R}$", 120, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$100 \\times 100$", 120, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$J$: every output by every input\n$H = \\nabla^2 f$: how it curves", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Backpropagation, as papers write it", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

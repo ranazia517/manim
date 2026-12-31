@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:12,071
+s g, with brackets. Stop gradient. Forwards, it does nothing: the value goes through as it is. Backwards, it is a wall. No slope comes through.
+
+2
+00:00:12,621 --> 00:00:19,874
+So for training, the thing inside is treated like a plain number. In code it is called detach, or stop gradient.
+
+3
+00:00:20,874 --> 00:00:29,834
+Why would anybody want that? Think of a student and a teacher. The student should move towards the teacher. The teacher should not come to meet the student.
+
+4
+00:00:30,384 --> 00:00:42,331
+So the loss is: student minus s g of teacher, squared. Only the student is pulled. You find this in self-supervised learning, in reinforcement learning, and in distillation.
+
+5
+00:00:43,331 --> 00:00:54,211
+A famous example is from V Q V A E. A vector z is replaced by its nearest entry e in a codebook. The loss has two halves, that look almost the same.
+
+6
+00:00:54,761 --> 00:01:09,075
+First: s g of z, minus e. Only the codebook moves. Second: z minus s g of e. Only the encoder moves. With s g, one distance becomes two forces, and each gets its own strength: beta.
+
+7
+00:01:10,075 --> 00:01:18,779
+And now the other way round. Rounding has no useful slope: it is a staircase. Flat, then a jump. Nothing can be learned through it.
+
+8
+00:01:19,329 --> 00:01:33,580
+So people cheat. Forwards: round. Backwards: pretend you did not. The straight-through estimator. In a formula: z plus s g, of round z minus z. The value is round z. The slope is that of z.
+
+9
+00:01:34,580 --> 00:01:37,503
+Your turn. Who gets a gradient here, a or b?
+
+10
+00:01:42,503 --> 00:01:45,169
+Only b. a is treated like a fixed number.
+
+11
+00:01:46,069 --> 00:01:49,227
+s g: the value goes through, the slope does not.

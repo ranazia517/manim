@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>16.2 CLIP</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","internet",1],"b":["s0l1","t",1],"c":["s0l1","n",4],"d":["s0l2","together",1],"e":["s0l2","small",1]},"1":{"a":["s1l1","row",1],"b":["s1l1","diagonal",1],"c":["s1l2","column",1],"d":["s1l2","loss",1],"e":["s1l2","changes",1]},"2":{"a":["s2l1","surprise",1],"b":["s2l1","for",1],"c":["s2l1","cat",1],"d":["s2l2","shown",1],"e":["s2l2","time",1]},"3":{"a":["s3l1","softmax",1],"b":["s3l1","no",1],"c":["s3l1","elsewhere",1],"d":["s3l2","easily",1],"e":["s3l2","calm",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="122.36" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="121.16" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "16.2", title: "CLIP", label: "How to read the math in ML papers", thumb: {"tex":"\\tfrac{1}{2}(\\p{b}{\\text{rows}} + \\p{r}{\\text{columns}})","words":"Pictures meet words"}, scenes: [
+{ draw: (s) => { const u = s.rng(4); const M = [...Array(5)].map((_, i) => [...Array(5)].map((_, j) => (i === j ? 0.85 : 0.08 + 0.16 * u()))); s.mat(820, 520, M, { cell: [118, 118], size: 1, heat: "e" }).in("c-0.6"); for (let i = 0; i < 5; i++) { s.t(440, 276 + i * 122, `$I_${i + 1}$`, 64, { c: "b" }).in(i === 0 ? 0.4 : "b-1.4"); s.t(576 + i * 122, 170, `$T_${i + 1}$`, 64, { c: "r" }).in("b-0.2"); } s.f(1500, 400, R`S_{ij} = \frac{\p{i}{I_i} \cdot \p{t}{T_j}}{\tau}`, 104).in("c-0.2").hl("i", "c", "b").hl("t", "c", "r"); s.t(1500, 640, "diagonal: the true pairs", 60, { c: "e" }).in("d-0.6"); } },
+{ draw: (s) => { const M = [...Array(5)].map((_, i) => [...Array(5)].map((_, j) => (i === j ? 0.85 : 0.12))); s.mat(480, 480, M, { cell: [100, 100], size: 1, heat: "e" }).in(0.3); s.box(480, 376, 540, 116, "b", { o: 0.06, sw: 9 }).in("a").out("2"); s.box(376, 480, 116, 540, "r", { o: 0.06, sw: 9 }).in("c-0.2"); s.f(1300, 260, R`-\log \frac{e^{S_{ii}}}{\sum_{\p{j}{j}} e^{S_{i\p{j}{j}}}}`, 100).in("b-0.6").hl("j", "b", "b"); s.f(1300, 540, R`-\log \frac{e^{S_{ii}}}{\sum_{\p{j}{j}} e^{S_{\p{j}{j}i}}}`, 100).in("d-1.2").hl("j", "d-0.6", "r"); s.f(1300, 800, R`L = \tfrac{1}{2}\big( \p{b}{L_{\text{rows}}} + \p{r}{L_{\text{cols}}} \big)`, 88).in("d+0.8").hl("b", "d+1", "b").hl("r", "d+1", "r"); } },
+{ draw: (s) => { s.box(340, 460, 320, 320, "b", { t: "picture", size: 64, o: 0.14 }).in(0.3); [["a photo of a dog", 0.21, "q"], ["a photo of a cat", 0.74, "e"], ["a photo of a car", 0.05, "q"]].forEach(([t, p, c], i) => { const y = 280 + i * 180, r = `c+${(-1.4 + i * 0.5).toFixed(1)}`; s.box(960, y, 560, 120, "r", { t, size: 54, o: 0.1 }).in(r); s.ln([[505, 460], [675, y]], "l", 6).in(r); s.box(1290 + p * 200, y, p * 400, 80, c, { o: 0.5 }).in("2+0.6"); s.t(1360 + p * 400, y, `$${p.toFixed(2)}$`, 56, { c }).in("2+0.6"); }); s.f(960, 830, R`\hat{y} = \argmax_c \; I \cdot T_c`, 92).in("2+1.6"); } },
+{ draw: (s) => { s.f(960, 260, R`-\frac{1}{N} \sum_{i=1}^{N} \sum_{j=1}^{N} \log \sigma\big( \p{z}{z_{ij}} (t\, I_i \cdot T_j + \p{b}{b}) \big)`, 92).in(0.4).hl("z", "c-1.6", "r").hl("b", "e-3", "g"); const M = [...Array(5)].map((_, i) => [...Array(5)].map((_, j) => (i === j ? "+" : "−"))); M.forEach((r, i) => r.forEach((v, j) => { s.box(720 + j * 120, 450 + i * 92, 112, 84, v === "+" ? "e" : "r", { t: v, size: 54, o: v === "+" ? 0.35 : 0.1 }).in(v === "+" ? "b" : "c-0.6"); })); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$N = 1000$", 170, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$999$", 190, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\frac{1}{2}(L_{\\text{rows}} + L_{\\text{cols}})$\nthe diagonal is right", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Self-distillation and collapse", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

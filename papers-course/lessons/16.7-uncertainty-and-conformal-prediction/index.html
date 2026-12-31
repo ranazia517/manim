@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>16.7 Uncertainty and conformal prediction</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","rain",1],"b":["s0l1","them",1],"c":["s0l1","calibrated",1],"d":["s0l2","ninety",2],"e":["s0l2","sure",1]},"1":{"a":["s1l1","confidence",1],"b":["s1l1","confidence",2],"c":["s1l1","bin",2],"d":["s1l2","share",1],"e":["s1l2","confidence",1]},"2":{"a":["s2l1","way",1],"b":["s2l1","set",1],"c":["s2l1","cases",1],"d":["s2l2","one",1],"e":["s2l2","large",1]},"3":{"a":["s3l1","short",1],"b":["s3l1","model",2],"c":["s3l1","hat",1],"d":["s3l2","done",1],"e":["s3l2","ones",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="126.78" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="125.58" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "16.7", title: "Uncertainty and conformal prediction", label: "How to read the math in ML papers", thumb: {"tex":"P(Y \\in \\p{b}{C(X)}) \\ge \\p{r}{1 - \\alpha}","words":"Honest uncertainty"}, scenes: [
+{ draw: (s) => { const P = s.plane({ x: [0, 1], y: [0, 1], box: [220, 170, 720, 660], step: [0.5, 0.5], ticks: true, grid: false, names: ["it says", "it is right"] }).in(0.2); P.seg(0, 0, 1, 1, "q", 7).in(0.4); [0.1, 0.3, 0.5, 0.7, 0.9].forEach((x, i) => { const y = [0.07, 0.22, 0.36, 0.52, 0.71][i]; s.box((P.X(x - 0.08) + P.X(x + 0.08)) / 2, (P.Y(0) + P.Y(y)) / 2, P.X(0.16) - P.X(0), P.Y(0) - P.Y(y), "b", { o: 0.35 }).in("2"); }); P.dot(0.8, 0.8, 22, "e").in("b-0.4"); s.t(1400, 340, "on the line: honest", 68, { c: "e" }).in("c-0.4"); s.t(1400, 500, "below: too sure", 68, { c: "b" }).in("e-1.2"); } },
+{ draw: (s) => { s.f(960, 290, R`\text{ECE} = \sum_{m=1}^{M} \p{w}{\frac{|B_m|}{n}}\, \p{g}{\big| \text{acc}(B_m) - \text{conf}(B_m) \big|}`, 100).in(0.4).hl("g", "b-1", "r").hl("w", "c-0.8", "b"); s.t(700, 480, "{b:share}", 66).in("c-0.4"); s.t(1250, 480, "{r:gap}", 66).in("b-0.4"); s.f(960, 710, R`\softmax(z / \p{t}{T})`, 116).in("d+0.4").hl("t", "d+1.4", "g"); s.t(960, 860, "the same answers, better confidence", 60, { i: true, c: "e" }).in("e-2"); } },
+{ draw: (s) => { s.f(960, 230, R`P\big( Y \in \p{c}{C(X)} \big) \ge \p{a}{1 - \alpha}`, 128).in("c-1.2").hl("c", "c-0.6", "b").hl("a", "d-1", "r"); [["easy", ["cat"], 0.4], ["harder", ["cat", "lynx"], "b"], ["hard", ["cat", "lynx", "fox", "dog"], "e-0.8"]].forEach(([t, L, r], i) => { const y = 440 + i * 160; s.t(400, y, t, 66, { c: "q" }).in(r); L.forEach((w, j) => s.box(740 + j * 250, y, 220, 110, "b", { t: w, size: 58, o: 0.14 }).in(r)); }); } },
+{ draw: (s) => { const u = s.rng(3); const v = [...Array(20)].map(() => u() ** 1.6).sort((a, b) => a - b); v.forEach((x, i) => { s.box(330 + i * 52, 470 - x * 140, 38, Math.max(6, x * 280), i < 19 ? "b" : "r", { o: 0.45 }).in("b"); }); s.ln([[1262, 160], [1262, 500]], "r", 8, { dash: "16 12" }).in("c-0.6", "fade"); s.t(1262, 545, "$\\hat{q}$", 72, { c: "r" }).in("c-0.4"); s.t(640, 545, "scores, sorted", 54, { c: "q" }).in("b"); s.f(960, 690, R`\hat{q} = \text{quantile at } \frac{\lceil (n + 1)(1 - \alpha) \rceil}{n}`, 80).in("2"); s.f(960, 850, R`C(x) = \{\, y : s(x, y) \le \hat{q}\, \}`, 88).in("d-1.6"); s.t(300, 130, "how wrong?", 52, { c: "q" }).in(0.3); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$C(x) = \\text{everything}$", 130, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$100\\,\\%$, but useless", 150, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$P(Y \\in C(X)) \\ge 1 - \\alpha$\nask: how large are the sets?", 96, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Privacy and robustness", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

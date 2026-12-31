@@ -1,0 +1,89 @@
+{
+ "title": "14.1 Autoencoders and codes",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Autoencoders and VQ: z = e(x), x̂ = d(z) | ML Paper Math 14.1",
+  "about": "An autoencoder squeezes data through a small code and rebuilds it. This lesson reads encoder and decoder notation, the reconstruction loss, and vector quantisation with its stop-gradient terms.",
+  "learn": [
+   "Encoder, code, decoder",
+   "x̂: the copy",
+   "Codebooks and the nearest entry"
+  ],
+  "references": [
+   "van den Oord et al., Neural Discrete Representation Learning: https://arxiv.org/abs/1711.00937",
+   "Simon Prince, Understanding Deep Learning (free): https://udlbook.github.io/udlbook/"
+  ],
+  "tags": [
+   "autoencoder",
+   "vector quantization",
+   "VQ-VAE"
+  ],
+  "next": "14.2 The ELBO"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Take a picture x. An encoder squeezes it into a few numbers: z, the code. A decoder builds the picture up again: x hat. The hat says: a copy, not the real thing.",
+   "pause": 0.55,
+   "chapter": "Squeeze"
+  },
+  {
+   "id": "s0l2",
+   "text": "The small code is the whole trick. It is too narrow to remember every dot. So it must keep what matters.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "How do you train it? Compare the copy with the original: x minus x hat, squared. No labels needed. The data is its own answer.",
+   "pause": 0.55,
+   "chapter": "The loss"
+  },
+  {
+   "id": "s1l2",
+   "text": "In papers you often see phi for the encoder and theta for the decoder. Two sets of weights, trained together. The same names come back in the next lesson.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Sometimes z should be a word, not a number. Then you keep a codebook: a list of K vectors, e one to e K. Take the entry that is nearest to the encoder's output.",
+   "pause": 0.55,
+   "chapter": "A list of codes"
+  },
+  {
+   "id": "s2l2",
+   "text": "That is written with arg min: k is the j for which the distance is smallest. So a picture becomes a list of code numbers. Now a language model can write pictures, and sound.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "One problem: choosing the nearest has no slope. Gradients cannot pass. So the paper copies the gradient straight over the gap.",
+   "pause": 0.55,
+   "chapter": "No slope"
+  },
+  {
+   "id": "s3l2",
+   "text": "And two more terms: s g, stop gradient. It means: treat this as a fixed number. The first moves the code to the encoder, the second moves the encoder to the code. Beta says how strongly. The same distance twice, but a different side is frozen.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. A picture becomes two hundred and fifty six codes, from a book with one thousand and twenty four entries. How many bits?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "Two hundred and fifty six times ten: about two and a half thousand bits.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "e makes a code, d rebuilds. The hat means copy, s g means frozen.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>5.6 Multiplying matrices</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","other",1],"b":["s0l1","same",1],"c":["s0l1","stay",1],"d":["s0l2","four",2],"e":["s0l2","fit",1]},"1":{"a":["s1l1","product",1],"b":["s1l1","second",1],"c":["s1l1","all",1],"d":["s1l2","away",1]},"2":{"a":["s2l1","three",2],"b":["s2l1","so",1],"c":["s2l1","turn",2],"d":["s2l2","first",1]},"3":{"a":["s3l1","test",1],"b":["s3l1","n",2],"c":["s3l1","word",2],"d":["s3l1","d",4],"e":["s3l2","something",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="103.31" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="102.11" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "5.6", title: "Multiplying matrices", label: "How to read the math in ML papers", thumb: {"tex":"(m\\times\\p{r}{k})\\,(\\p{r}{k}\\times n)","words":"The inner numbers must match"}, scenes: [
+{ draw: (s) => { const f = s.f(960, 270, R`(\p{m}{m} \times \p{k}{k})\;(\p{l}{k} \times \p{n}{n}) \;\to\; \p{r}{(m \times n)}`, 110).in(0.3); f.hl("k l", "b-0.3", "r").hl("m n", "c-0.6", "b").show("r", "c-0.3"); s.f(960, 560, R`(2 \times \p{a}{3})\,(\p{b}{3} \times 4) \to (2 \times 4)`, 100).in("2").hl("a b", "2+0.8", "e"); s.f(960, 790, R`(3 \times \p{a}{4})\,(\p{b}{2} \times 3) \;\; \p{x}{\text{does not fit}}`, 100).in("d+0.8").hl("a b", "e-1.6", "r").show("x", "e-0.4").hl("x", "e-0.4", "r"); } },
+{ draw: (s) => { const A = s.mat(420, 340, [[1, 2], [3, 0], [2, 1]], { cell: [130, 110], size: 76 }).in(0.3), B = s.mat(870, 340, [[4, 1, 0], [2, 5, 1]], { cell: [130, 110], size: 76 }).in(0.5); s.t(1120, 340, "=", 90).in("a-0.4"); const C = s.mat(1450, 340, [[8, 11, 2], [12, 3, 0], [10, 7, 1]], { cell: [140, 110], size: 76 }).in("a-0.4"); A.hl("r0", "a+0.6", "r"); B.hl("c1", "b-0.3", "b"); C.hl("0,1", "c-0.4", "o"); s.t(960, 580, "$1 \\cdot 1 + 2 \\cdot 5 = 11$", 76).in("c-0.4"); s.f(960, 800, R`(AB)_{\p{i}{i}\p{j}{j}} = \sum_{\p{k}{k}} A_{\p{i}{i}\p{k}{k}}\, B_{\p{k}{k}\p{j}{j}}`, 100).in("2-0.2").hl("i", "2+0.4", "r").hl("j", "2+1.2", "b").hl("k", "d-0.8", "g"); } },
+{ draw: (s) => { s.f(960, 220, R`AB \;\p{n}{\neq}\; BA`, 140).in(0.3).hl("n", "b", "r"); const sh = (x, y, d, r) => { s.ln(d.map(([a, b]) => [x + a * 90, y - b * 90]), "b", 7, { close: true, fill: "b", o: 0.2 }).in(r, "fade"); }; const L = [[0, 0], [1.2, 0], [1.2, 0.7], [0, 0.7]]; const rot = ([a, b]) => [-b, a], st = ([a, b]) => [a * 2, b]; const rows = [[430, L, L.map(rot), L.map(rot).map(st), "turn, stretch", "b+1"], [660, L, L.map(st), L.map(st).map(rot), "stretch, turn", "c-1.6"]]; rows.forEach(([y, a, b, c, w, r], i) => { y += 60; sh(420, y, a, r); s.arr(600, y - 40, 720, y - 40, "q", 8).in(`${r}+0.3`); sh(860, y, b, `${r}+0.5`); s.arr(1080, y - 40, 1200, y - 40, "q", 8).in(`${r}+0.8`); sh(1420, y + (i ? 30 : 0), c, `${r}+1`); s.t(1690, y - 40, w, 52, { c: "q" }).in(`${r}+1`); }); s.f(960, 920, R`A\,\p{b}{B}\,\p{x}{x}`, 110).in("2").hl("b", "d-0.6", "r"); s.t(1330, 920, "$B$ works first", 60, { c: "r" }).in("d-0.4"); } },
+{ draw: (s) => { s.f(960, 240, R`\underbrace{Q}_{n \times \p{a}{d}}\; \underbrace{K^\top}_{\p{b}{d} \times n}`, 120).in(0.3).hl("a b", "b-0.6", "r"); s.f(960, 565, R`\underbrace{(QK^\top)}_{n \times \p{a}{n}}\; \underbrace{V}_{\p{b}{n} \times d}`, 130).in("c-1.6").hl("a b", "c+0.8", "b"); s.f(960, 820, R`\to\; n \times d`, 110, { c: "e" }).in("d-0.4"); s.t(1550, 540, "every word\nagainst every word", 58, { c: "q" }).in("c-0.4"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$B \\in \\mathbb{R}^{d \\times r}, \\quad A \\in \\mathbb{R}^{r \\times k}, \\quad BA \\in \\;?$", 84, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$BA \\in \\mathbb{R}^{d \\times k}$", 92, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "Inner sizes match and vanish.\nOuter sizes stay.", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: The transpose, and rows against columns", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

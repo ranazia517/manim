@@ -1,0 +1,88 @@
+{
+ "title": "19.7 Denoising Diffusion, part two (2020)",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Denoising Diffusion (2020), Part 2: From the Bound to L_simple | ML Paper Math 19.7",
+  "about": "Section 3 of the DDPM paper turns a long variational bound into a short squared error. We follow it: the three parts of equation 5, the change from μ to ε, equation 14, and the two algorithms.",
+  "learn": [
+   "L_T, L_{t−1}, L_0",
+   "From μ̃ to ε",
+   "Algorithms 1 and 2"
+  ],
+  "references": [
+   "Ho, Jain and Abbeel, Denoising Diffusion Probabilistic Models: https://arxiv.org/abs/2006.11239"
+  ],
+  "tags": [
+   "diffusion models",
+   "DDPM loss",
+   "paper explained"
+  ],
+  "next": "19.8 Chinchilla (2022)"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "The training starts from a bound, as in the last but one lesson. Equation five sorts it into three kinds of terms, each with an underbrace. L T: is the end really pure noise? Here is nothing to learn, so it's ignored.",
+   "pause": 0.55,
+   "chapter": "Equation five"
+  },
+  {
+   "id": "s0l2",
+   "text": "L t minus one: for each step, the KL between the true way back and the learned one. And L zero: the last small step to the picture. So the work is in the middle: compare two bell curves.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Both curves have the same fixed variance. Then the KL is just the squared distance of the means. Equation eight. The C is a constant without theta, so we may forget it.",
+   "pause": 0.55,
+   "chapter": "Equation eight"
+  },
+  {
+   "id": "s1l2",
+   "text": "So the network could guess mu tilde. But now comes the clever step. x t is known, and x zero can be written with x t and epsilon. Put that in, and only one unknown is left: the noise. So let the network guess the noise.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "After this, equation twelve has a long fraction in front: a weight for each step t. And now the famous sentence: we found it better to leave it out. That gives equation fourteen, L simple.",
+   "pause": 0.55,
+   "chapter": "Drop the weight"
+  },
+  {
+   "id": "s2l2",
+   "text": "It is not the exact bound any more. Small t would count very much there. Without the weight the network can concentrate on the harder steps, with larger t. That is an experiment, not a theorem. Such places are worth a mark in the margin.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "What remains fits in two small boxes. Training: draw a picture, a step t, and noise. Mix them, and let the network guess the noise. Repeat.",
+   "pause": 0.55,
+   "chapter": "Two algorithms"
+  },
+  {
+   "id": "s3l2",
+   "text": "Sampling: begin with pure noise. For t from T down to one: take away a bit of the guessed noise, and add a little new one. Except in the last step, there z is zero. Twenty pages of paper, and in the end ten lines of code.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. In the simple loss, what does the network see, and what does it guess?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "It sees the noisy picture and the step. It guesses the noise.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "A long bound, two bell curves, one squared error. And one weight that was left out.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

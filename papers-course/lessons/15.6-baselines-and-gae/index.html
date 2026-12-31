@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>15.6 Baselines and GAE</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","points",1],"b":["s0l1","up",1],"c":["s0l1","slowly",1],"d":["s0l2","minus",1],"e":["s0l2","baseline",1]},"1":{"a":["s1l1","something",1],"b":["s1l1","action",1],"c":["s1l1","one",1],"d":["s1l2","zero",1],"e":["s1l2","advantage",1]},"2":{"a":["s2l1","ahead",1],"b":["s2l1","wrong",1],"c":["s2l1","noise",2],"d":["s2l2","fade",1],"e":["s2l2","end",1]},"3":{"a":["s3l1","trade",1],"b":["s3l1","shaky",1],"c":["s3l1","five",1],"d":["s3l2","critic",1],"e":["s3l2","critic",2]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="118.35" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="117.15" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "15.6", title: "Baselines and GAE", label: "How to read the math in ML papers", thumb: {"tex":"\\hat{A}_t = \\sum_l (\\gamma \\p{r}{\\lambda})^l\\, \\delta_{t+l}","words":"Less noise, please"}, scenes: [
+{ draw: (s) => { const v = [103, 109, 101, 107, 104, 108]; v.forEach((a, i) => { const x = 330 + i * 110; s.box(x, 700 - (a - 60) * 5, 80, (a - 60) * 10, "q", { o: 0.35 }).in(0.4); s.t(x, 750, String(a), 42).in(0.4); const y = 1130 + i * 110, d = (a - 105) * 40; s.box(y, 480 - d / 2, 80, Math.max(6, Math.abs(d)), d > 0 ? "e" : "r", { o: 0.5 }).in("d-0.8"); s.t(y, d > 0 ? 520 : 440, `${a > 105 ? "+" : "−"}${Math.abs(a - 105)}`, 44).in("d-0.8"); }); s.ln([[1060, 480], [1760, 480]], "k", 6).in("2+0.4"); s.t(600, 850, "all good?", 64, { c: "q" }).in("b-0.6"); s.t(1410, 850, "minus $105$", 64, { c: "b" }).in("2+0.8"); } },
+{ draw: (s) => { s.f(960, 230, R`\E\big[ \nabla \log \pi(a|s)\, (R - \p{b}{b(s)}) \big]`, 104).in(0.4).hl("b", "a", "b"); s.f(960, 470, R`\p{b}{b} \sum_a \pi\, \frac{\nabla \pi}{\pi} = \p{b}{b}\, \nabla \p{o}{\sum_a \pi(a|s)} = \p{b}{b}\, \nabla \p{o}{1} = 0`, 88).in("b+0.6").hl("o", "c-0.4", "r"); s.f(960, 750, R`b(s) = V(s) \;\Rightarrow\; R - V(s) \approx A`, 100).in("d+0.4"); } },
+{ draw: (s) => { s.f(960, 230, R`\hat{A}_t = \p{d}{\delta_t} + (\gamma\p{l}{\lambda})\, \p{d}{\delta_{t+1}} + (\gamma\p{l}{\lambda})^2\, \p{d}{\delta_{t+2}} + \cdots`, 92).in("2").hl("d", "2+1", "b").hl("l", "d", "r"); s.f(960, 390, R`\delta_t = r_t + \gamma V(s_{t+1}) - V(s_t)`, 80).in("a-0.6"); [[0, "g", "$\\lambda = 0$", "e-2.8"], [0.7, "b", "$\\lambda = 0.7$", "d-0.6"], [0.97, "r", "$\\lambda = 1$", "e-1.4"]].forEach(([L, c, t, r], k) => { s.bars(330 + k * 520, 800, [...Array(9)].map((_, i) => (L ? L ** i : i ? 0 : 1)), { w: 34, gap: 14, h: 260, vals: false, c }).in(r); s.t(520 + k * 520, 860, t, 60, { c }).in(r); }); s.t(960, 116, "how far do you look?", 52, { c: "q" }).in(0.3); } },
+{ draw: (s) => { const u = s.rng(19), g = () => Math.sqrt(-2 * Math.log(1 - u() * 0.99)) * Math.cos(6.283 * u()); [[560, 55, 60, "b", "small $\\lambda$", 0.4], [1360, 0, 150, "r", "large $\\lambda$", 0.6]].forEach(([x, off, sp, c, t, r]) => { [230, 150, 70].forEach((q) => s.ln(ring(x, 430, q, q), "l", 5).in(r)); s.dot(x, 430, 14, "k").in(r); for (let i = 0; i < 16; i++) s.dot(x + off * 1.6 + sp * 0.7 * g(), 430 - off + sp * 0.7 * g(), 12, c).in("a+0.6"); s.t(x, 740, t, 72, { c }).in(r); }); s.t(560, 830, "calm, but off", 60).in("b-2"); s.t(1360, 830, "right on average, shaky", 60).in("b-0.4"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$4 + \\tfrac{1}{2} \\cdot 2 + \\tfrac{1}{4} \\cdot 4$", 140, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$\\hat{A} = 6$", 160, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\hat A_t = \\sum_l (\\gamma\\lambda)^l\\, \\delta_{t+l}$\nsmall $\\lambda$: calm, large $\\lambda$: honest", 90, { w: 1500 }).in(0.1); s.t(960, 850, "Next: PPO", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

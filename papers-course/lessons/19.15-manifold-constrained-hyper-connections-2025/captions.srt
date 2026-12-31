@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:12,476
+You know the residual connection: x plus F of x. One stream runs through the whole network. Hyper-connections make n streams out of it, in the paper four.
+
+2
+00:00:13,026 --> 00:00:30,349
+Three new matrices. H pre: mix the four into one input for the layer. H post: spread the result over the four. And H res: let the four streams mix with each other. n is four, so these matrices are tiny. Remember H res. It makes the trouble.
+
+3
+00:00:31,349 --> 00:00:45,215
+Write out many layers. Then the signal passes through a product of many H res matrices. If each makes it only a little larger, then many make it huge. One point one, sixty times: about three hundred.
+
+4
+00:00:45,765 --> 00:01:02,576
+In the plus x of ResNet the matrix is the identity, one times one times one stays one. The authors measured it in a model with twenty seven billion weights: the product amplified up to about three thousand times. Then the training becomes unstable.
+
+5
+00:01:03,576 --> 00:01:16,184
+The remedy: a condition. Three parts. H times the vector of ones is ones: every row sums to one. Ones transposed times H: every column too. And no negative numbers.
+
+6
+00:01:16,734 --> 00:01:35,806
+Such matrices are called doubly stochastic. They mix, but make nothing larger. And the product of two of them is again one. So a hundred layers are as harmless as one. The set of all of them is the manifold in the title. For n equal to one it is just the number one: good old ResNet.
+
+7
+00:01:36,806 --> 00:01:53,126
+How do you get such a matrix? With an old procedure, by Sinkhorn and Knopp. Take any positive matrix. Divide each row by its sum. Then each column by its sum. Now the rows are a bit wrong again. So repeat, in the paper twenty times.
+
+8
+00:01:53,676 --> 00:02:05,729
+Every step can be differentiated, so the network still learns freely. The cost: under seven percent more time. A pattern to remember: a free parameter, then a projection onto the allowed set.
+
+9
+00:02:06,729 --> 00:02:11,807
+Your turn. Is this matrix allowed? Zero point five everywhere, two by two.
+
+10
+00:02:16,807 --> 00:02:20,497
+Yes. Rows and columns sum to one, nothing is negative.
+
+11
+00:02:21,397 --> 00:02:25,536
+Let streams mix, but only with matrices that make nothing larger.

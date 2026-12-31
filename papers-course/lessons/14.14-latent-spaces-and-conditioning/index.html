@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>14.14 Latent spaces and conditioning</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","numbers",1],"b":["s0l1","small",1],"c":["s0l1","space",1],"d":["s0l2","again",1],"e":["s0l2","t",2]},"1":{"a":["s1l1","word",1],"b":["s1l1","attention",1],"c":["s1l1","text",2],"d":["s1l2","asks",1],"e":["s1l2","from",1]},"2":{"a":["s2l1","way",1],"b":["s2l1","beta",1],"c":["s2l1","layer",1],"d":["s2l2","block",1],"e":["s2l2","nothing",1]},"3":{"a":["s3l1","c",1],"b":["s3l1","steer",1],"c":["s3l1","list",2],"d":["s3l2","shift",1],"e":["s3l2","all",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="124.02" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="122.82" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "14.14", title: "Latent spaces and conditioning", label: "How to read the math in ML papers", thumb: {"tex":"\\varepsilon_\\theta(\\p{b}{z_t},\\, t,\\, \\p{r}{c})","words":"Small space, clear orders"}, scenes: [
+{ draw: (s) => { s.box(280, 440, 330, 330, "b", { t: "$x$", size: 110, o: 0.13 }).in(0.3); s.arr(460, 440, 690, 440, "k", 10).in("b-0.8"); s.t(570, 380, "$\\mathcal{E}$", 80).in("b-0.8"); s.box(790, 440, 130, 130, "r", { t: "$z$", size: 74, o: 0.25 }).in("b-0.4"); s.bend(850, 360, 1080, 360, -110, "g", 10).in("c-0.8"); s.t(965, 230, "diffusion", 62, { c: "g" }).in("c-0.6"); s.box(1140, 440, 130, 130, "r", { t: "$\\hat z$", size: 74, o: 0.25 }).in("c"); s.arr(1225, 440, 1450, 440, "k", 10).in("d-0.6"); s.t(1330, 380, "$\\mathcal{D}$", 80).in("d-0.6"); s.box(1640, 440, 330, 330, "e", { t: "$\\hat x$", size: 110, o: 0.13 }).in("d-0.2"); s.f(960, 790, R`\E_{\mathcal{E}(x), \varepsilon, t} \norm{\varepsilon - \varepsilon_\theta(\p{z}{z_t}, t)}^2`, 104).in("e-2.4").hl("z", "e-1", "r"); } },
+{ draw: (s) => { s.f(960, 230, R`\softmax\Big( \frac{\p{q}{Q} \p{k}{K}^\top}{\sqrt d} \Big) \p{k}{V}`, 112).in("b").hl("q", "c-1.8", "b").hl("k", "c-0.6", "r"); s.mat(520, 640, [[1, 1, 1, 1], [1, 0.3, 0.3, 1], [1, 0.3, 0.3, 1], [1, 1, 1, 1]].map((r) => r.map((v) => 0.4 * v)), { cell: [84, 84], size: 1, heat: "b" }).in(0.4); s.t(520, 860, "$Q$: picture", 60, { c: "b" }).in("c-1.8"); ["a", "cat", "with", "hat"].forEach((w, i) => s.box(1420, 470 + i * 110, 260, 92, "r", { t: w, size: 54, o: 0.14 }).in("a-0.4")); s.t(1720, 640, "$K, V$: text", 56, { c: "r" }).in("c-0.6"); s.ln([[640, 560], [1285, 800]], "g", 9).in("d"); s.ln([[640, 700], [1285, 580]], "g", 9).in("d+0.5"); } },
+{ draw: (s) => { s.f(960, 260, R`\p{g}{\gamma(c)} \odot \text{LN}(h) + \p{b}{\beta(c)}`, 128).in("b-1.4").hl("g", "b-0.6", "r").hl("b", "b", "b"); s.t(960, 430, "scale and shift, chosen by $c$", 66, { c: "q" }).in("c-0.6"); s.f(960, 660, R`h \leftarrow h + \p{a}{\alpha(c)}\, F\big( \gamma(c) \odot \text{LN}(h) + \beta(c) \big)`, 98).in("2+1").hl("a", "d-0.8", "g"); s.t(960, 830, "$\\alpha = 0$ at the start", 68, { c: "g" }).in("e-1.4"); s.t(1080, 110, "the condition turns the knobs", 54, { c: "q" }).in(0.3); } },
+{ draw: (s) => { s.f(960, 260, R`\varepsilon_\theta(\p{z}{z_t},\; \p{o}{t,\; c})`, 144).in(0.4).hl("z", "a+0.6", "r").hl("o", "b-0.6", "b"); [["join it", "$[z_t; c]$", "b"], ["cross-attention", "$K, V$ from $c$", "r"], ["scale and shift", "$\\gamma(c),\\; \\beta(c)$", "g"]].forEach(([a, b, c], i) => { const x = 420 + i * 540, r = `2+${(0.8 + i * 1.1).toFixed(1)}`; s.box(x, 620, 480, 250, c, { o: 0.12 }).in(r); s.t(x, 570, a, 60, { c }).in(r); s.t(x, 675, b, 64).in(r); }); s.t(960, 840, "three doors", 68, { i: true }).in("e-0.8"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$1024 \\to \\;?$", 170, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$128 \\times 128$", 150, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\varepsilon_\\theta(z_t, t, c)$\njoin, cross-attention, or scale and shift", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Judging samples", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

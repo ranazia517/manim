@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>15.14 Agents and long horizons</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","happened",1],"b":["s0l1","tau",1],"c":["s0l1","h",1],"d":["s0l2","code",1],"e":["s0l2","tools",1]},"1":{"a":["s1l1","story",1],"b":["s1l1","world",1],"c":["s1l1","back",1],"d":["s1l2","stay",1],"e":["s1l2","itself",1]},"2":{"a":["s2l1","hard",1],"b":["s2l1","good",1],"c":["s2l1","percent",2],"d":["s2l2","h",1],"e":["s2l2","seven",1]},"3":{"a":["s3l1","end",1],"b":["s3l1","one",1],"c":["s3l1","model",1],"d":["s3l2","trying",1],"e":["s3l2","credit",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="123.11" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="121.91" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "15.14", title: "Agents and long horizons", label: "How to read the math in ML papers", thumb: {"tex":"p_\\theta(\\p{b}{\\tau}) = \\prod_t \\p{r}{\\pi_\\theta(a_t|s_t)} P(s_{t+1}|s_t, a_t)","words":"Think, act, look, repeat"}, scenes: [
+{ draw: (s) => { s.f(960, 230, R`\p{t}{\tau} = (s_0,\, \p{a}{a_0},\, s_1,\, \p{a}{a_1},\, \ldots,\, s_{\p{h}{H}})`, 116).in("b-0.6").hl("t", "b", "b").hl("a", "b+1.4", "r").hl("h", "c-0.2", "g"); const W = [["think", "q"], ["search", "r"], ["result", "e"], ["think", "q"], ["run code", "r"], ["result", "e"]]; W.forEach(([w, c], i) => { const x = 270 + i * 278, r = i < 3 ? `a+${(-1.6 + i * 0.5).toFixed(1)}` : `a+${(0.4 + (i - 3) * 0.3).toFixed(1)}`; s.box(x, 560, 236, 140, c, { t: w, size: 52, o: 0.15 }).in(r); if (i) s.arr(x - 158, 560, x - 121, 560, "k", 6).in(r); }); s.t(960, 780, "{r:actions} by the model, {e:answers} by the world", 64).in("d-1"); s.t(960, 112, "one long story", 52, { c: "q" }).in(0.3); } },
+{ draw: (s) => { s.f(960, 250, R`p_\theta(\tau) = p(s_0) \prod_{t=0}^{H-1} \p{p}{\pi_\theta(a_t|s_t)}\; \p{w}{P(s_{t+1}|s_t, a_t)}`, 86).in(0.4).hl("p", "b-1", "r").hl("w", "b", "e"); s.f(960, 500, R`\nabla_\theta \log p_\theta(\tau) = \sum_t \nabla_\theta \log \p{p}{\pi_\theta(a_t|s_t)}`, 92).in("2+0.2").hl("p", "d-0.6", "r"); [["find", 1], ["the", 1], ["price", 1], ["12.50", 0], ["USD", 0], ["so", 1], ["buy", 1]].forEach(([w, m], i) => { s.box(360 + i * 200, 720, 184, 92, m ? "r" : "e", { t: w, size: 46, o: 0.14 }).in("2+3.4"); s.t(360 + i * 200, 820, `$${m}$`, 60, { c: m ? "r" : "q" }).in("e-1.6"); }); } },
+{ draw: (s) => { const P = s.plane({ x: [0, 100], y: [0, 1.05], box: [220, 180, 1060, 620], step: [20, 0.5], ticks: true, grid: false, names: ["steps $H$", "success"] }).in(0.2); P.fn((x) => 0.95 ** x, "r", { w: 11 }).in("b-1"); P.dot(20, 0.95 ** 20, 18, "r").in("c-0.6"); P.fn((x) => 0.99 ** x, "e", { w: 11 }).in("2+2.6"); P.dot(100, 0.99 ** 100, 18, "e").in("e-0.8"); s.f(1590, 320, R`\p{p}{p}^{H}`, 130).in("d-0.4").hl("p", "d+0.6", "r"); s.t(1590, 520, "$0.95^{100} = 0.006$", 62, { c: "r" }).in("c+1.6"); s.t(1590, 640, "$0.99^{100} = 0.37$", 62, { c: "e" }).in("e-0.6"); } },
+{ draw: (s) => { [["the same for all", [1, 1, 1, 1, 1, 1], "b", "b+1.6"], ["a judge for each step", [0.9, 0.8, 0.2, 0.7, 0.9, 1], "g", "c-1"], ["try again from here", [0.5, 0.5, 0.15, 0.7, 0.8, 1], "e", "2"]].forEach(([t, v, c, r], k) => { const y = 250 + k * 190; s.t(450, y, t, 62, { c }).in(r); v.forEach((a, i) => { s.box(960 + i * 130, y, 110, 120, c, { o: 0.08 + 0.6 * a }).in(r); s.t(960 + i * 130, y, k ? a.toFixed(a === 1 ? 0 : 2).replace(/0$/, "") : "1", 46).in(r); }); }); s.t(960, 830, "what is a step? what is the reward? who gets the credit?", 60, { i: true }).in("e-3"); s.t(960, 130, "one reward, many steps", 52, { c: "q" }).in(0.3); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$0.9^2$", 180, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$0.81$, and $0.9^{10} \\approx 0.35$", 120, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$p_\\theta(\\tau) = p(s_0) \\prod_t \\pi_\\theta \\cdot P$\nsuccess: $p^H$", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Contrastive learning", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

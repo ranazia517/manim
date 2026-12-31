@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>2.3 Knobs of the machine</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","knobs",1],"b":["s0l1","changes",1],"c":["s0l2","theta",1],"d":["s0l2","billions",1]},"1":{"a":["s1l1","ways",1],"b":["s1l1","semicolon",1],"c":["s1l2","rule",1],"d":["s1l2","settings",1]},"2":{"a":["s2l1","model",1],"b":["s2l1","line",1],"c":["s2l1","family",1],"d":["s2l2","dots",1]},"3":{"a":["s3l1","now",1],"b":["s3l1","changes",1],"c":["s3l2","round",1],"d":["s3l2","views",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="95.29" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="94.09" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "2.3", title: "Knobs of the machine", label: "How to read the math in ML papers", thumb: {"tex":"f_{\\p{r}{\\theta}}(\\p{b}{x})","words":"What is a model?"}, scenes: [
+{ draw: (s) => { s.box(960, 420, 520, 330, "r", { t: "$f$", size: 170 }).in(0.2); const k = [s.track(0.6, ["a+1", 0.8, 2.2], ["b-0.6", 0.8, -0.8]), s.track(-0.5, ["a+1.8", 0.8, 0.9])]; [0, 1].forEach((i) => { const x = 860 + i * 200, y = 655; s.dot(x, y, 46, "g", { fill: "w", st: "g" }).in("a-0.2"); const l = s.ln("M0 0V-40", "g", 9).in("a-0.2", "fade"); l.x = x; l.y = y; s.each(() => l.e.setAttribute("rotate", 0)); const z = s.ln("M0 0", "g", 9); z.kind = "fade"; z.in("a-0.2"); z.p.removeAttribute("stroke-dasharray"); z.p.removeAttribute("pathLength"); z.draws.push(() => { const a = k[i](); z.d(`M${x} ${y}L${(x + 38 * Math.sin(a)).toFixed(1)} ${(y - 38 * Math.cos(a)).toFixed(1)}`); }); l.fd(0, 0, 0.01); }); s.arr(430, 420, 680, 420, "b").in(0.4); s.arr(1240, 420, 1490, 420, "e").in(0.6); s.f(350, 420, "x", 120, { c: "b" }).in(0.4); s.num(1610, 420, () => "$" + (3 * k[0]() + 2 * k[1]() + 5).toFixed(1) + "$", 110, { c: "e" }).in(0.8); s.f(960, 830, R`\theta = (w, b)`, 120, { c: "g" }).in("c-0.2"); s.t(960, 970, "small model: 2 numbers · large model: billions", 56, { c: "q" }).in("d-2"); } },
+{ draw: (s) => { const f = s.f(560, 340, R`f_{\p{t}{\theta}}(\p{x}{x})`, 200).in("a-0.3"), g = s.f(1360, 340, R`f(\p{x}{x}\p{s}{\,;\,}\p{t}{\theta})`, 200).in("b-2.4"); f.hl("t", "a+1", "g").hl("x", "c-1.4", "b"); g.hl("t", "b-0.8", "g").hl("x", "c-1.4", "b").hl("s", "2+4", "r"); s.f(925, 340, "=", 140, { c: "q" }).in("2"); s.t(960, 660, "{b:the input}  ;  {g:the settings}", 100).in("d-2"); s.t(960, 820, "read: f of x, with parameters theta", 62, { i: true, c: "q" }).in("d+0.4"); } },
+{ draw: (s) => { const P = s.plane({ x: [0, 10], y: [0, 10], box: [160, 170, 900, 740], step: [2, 2], names: ["$x$", "$y$"] }).in(0.2); const w = s.track(0.1, ["b-0.6", 0.7, 1.1], ["b+0.6", 0.7, -0.4], ["c", 0.8, 0.15], ["2+1.6", 2.6, 0.68]), b = s.track(3, ["b-0.6", 0.7, 0.4], ["b+0.6", 0.7, 8], ["c", 0.8, 2], ["2+1.6", 2.6, 1.9]); P.live((x) => w() * x + b(), "r").in("a"); const u = s.rng(5); for (let i = 0; i < 12; i++) { const x = 0.7 + i * 0.75; P.dot(x, 0.68 * x + 1.9 + u.g() * 0.55, 13, "b").in("2"); } s.f(1460, 300, R`f_\theta(x) = wx + b`, 92).in("a-0.2"); s.num(1460, 480, () => `$w = ${w().toFixed(2)}$`, 84, { c: "g" }).in("b-0.8"); s.num(1460, 600, () => `$b = ${b().toFixed(2)}$`, 84, { c: "g" }).in("b-0.8"); s.t(1460, 800, "training moves $\\theta$,\nnot the data", 66, { i: true }).in("d"); } },
+{ draw: (s) => { s.table(960, 480, [["", "{b:$x$, the data}", R`{g:$\theta$, the knobs}`], ["using the model", "changes", "frozen"], ["training the model", "frozen", "changes"]], { cw: [560, 480, 480], rh: 190, size: 76, in: [0.4, "b-1.6", "c-0.6"] }); s.f(960, 890, R`f_{\theta}(x)`, 120, { c: "r" }).in("d-0.6"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$p_\\phi(z \\mid x) \\qquad p(z \\mid x;\\, \\phi)$", 110, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "the same: $\\phi$ holds the knobs", 80, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$f_\\theta(x)$ : $x$ goes in,\n$\\theta$ sets the rule", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Machines in a row", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

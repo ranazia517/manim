@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>15.9 RLHF with a leash</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","model",2],"b":["s0l1","learned",1],"c":["s0l1","wishes",1],"d":["s0l2","model",1],"e":["s0l2","leash",1]},"1":{"a":["s1l1","first",1],"b":["s1l1","answers",1],"c":["s1l1","say",2],"d":["s1l2","ref",1],"e":["s1l2","subtracted",1]},"2":{"a":["s2l1","beautiful",1],"b":["s2l1","beta",1],"c":["s2l1","one",1],"d":["s2l2","chance",1],"e":["s2l2","impossible",2]},"3":{"a":["s3l1","remains",1],"b":["s3l1","changes",1],"c":["s3l2","alone",1],"d":["s3l2","above",1],"e":["s3l2","higher",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="116.45" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="115.25" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "15.9", title: "RLHF with a leash", label: "How to read the math in ML papers", thumb: {"tex":"\\E[r] - \\p{r}{\\beta}\\, \\KL(\\pi_\\theta \\,\\|\\, \\p{b}{\\pi_{\\text{ref}}})","words":"Freedom on a leash"}, scenes: [
+{ draw: (s) => { s.f(960, 260, R`\max_\theta \; \p{r}{\E_{y \sim \pi_\theta}[r(x, y)]} - \p{b}{\beta}\, \p{k}{\KL\big( \pi_\theta \,\|\, \pi_{\text{ref}} \big)}`, 92).in("c-0.4").hl("r", "2+0.4", "e").hl("k", "d-1.6", "b").hl("b", "e-1.2", "r"); s.dot(560, 660, 64, "b", { t: "$\\pi_{\\text{ref}}$", size: 46 }).in(0.3); const t = s.track(120, ["a-0.6", 1.2, 560], ["e-0.6", 1.2, 330]); const d = s.dot(0, 660, 64, "r", { t: "$\\pi_\\theta$", size: 52 }); d.fn((q) => { q.x = 560 + t() + 30; }).in(0.4); const l = s.ln([[0, 0], [1, 1]], "g", 9); l.p.removeAttribute("stroke-dasharray"); l.draws.push(() => l.d(`M626 660L${560 + t() - 36} 660`)); l.in("b-0.4", "fade"); s.box(1560, 660, 240, 180, "e", { t: "reward", size: 58, o: 0.15 }).in(0.5); s.t(840, 760, "$\\beta$", 80, { c: "g" }).in("e-0.8"); } },
+{ draw: (s) => { s.f(960, 260, R`\KL(\p{t}{\pi_\theta} \,\|\, \p{r}{\pi_{\text{ref}}}) = \E_{y \sim \p{t}{\pi_\theta}} \sum_{t} \log \frac{\p{t}{\pi_\theta(y_t | \cdot)}}{\p{r}{\pi_{\text{ref}}(y_t | \cdot)}}`, 86).in(0.4).hl("t", "a", "r").hl("r", "c-0.4", "b"); s.table(960, 640, [["token", "The", "answer", "is", "42"], ["$\\log \\pi_\\theta$", "$-0.2$", "$-0.5$", "$-0.1$", "$-0.4$"], ["$\\log \\pi_{\\text{ref}}$", "$-0.3$", "$-0.9$", "$-0.1$", "$-2.4$"], ["difference", "$0.1$", "$0.4$", "$0$", "$2.0$"]], { cw: [340, 230, 260, 230, 230], rh: 100, size: 58, head: true }).in("2+0.4"); } },
+{ draw: (s) => { s.f(960, 240, R`\pi^\star(y|x) = \frac{1}{Z(x)}\, \p{o}{\pi_{\text{ref}}(y|x)}\, \p{e}{e^{\, r(x, y)/\beta}}`, 116).in("b-1.6").hl("o", "b-1", "b").hl("e", "b", "r"); const p = [0.4, 0.3, 0.2, 0.1, 0], r = [0, 1, 2, 0.5, 3]; const w = p.map((a, i) => a * Math.exp(r[i])), z = w.reduce((a, b) => a + b); const b = s.bars(560, 750, p, { w: 130, gap: 70, h: 330, dp: 2, size: 46, max: 0.6, c: "b" }).in(0.5); b.to("c-0.6", w.map((a) => a / z)); r.forEach((v, i) => s.t(560 + i * 200, 810, `$r = ${v}$`, 50, { c: "e" }).in("b-1")); s.t(960, 890, "zero stays zero", 56, { c: "r", i: true }).in("e-1"); } },
+{ draw: (s) => { s.t(560, 200, "small $\\beta$", 72, { c: "r" }).in(0.4); s.t(1360, 200, "large $\\beta$", 72, { c: "b" }).in(0.6); const p = [0.4, 0.3, 0.2, 0.1], r = [0, 1, 2, 0.5]; [[560, 0.25, "r", 0.4], [1360, 20, "b", 0.6]].forEach(([x, be, c, t]) => { const w = p.map((a, i) => a * Math.exp(r[i] / be)), z = w.reduce((a, b) => a + b); const g = s.bars(x - 195, 440, p, { w: 90, gap: 40, h: 170, vals: false, max: 1, c }).in(t); g.to(c === "r" ? "a-0.8" : "b-1", w.map((a) => a / z)); }); const P = s.plane({ x: [0, 10], y: [0, 5], box: [560, 530, 800, 300], grid: false, names: ["KL", "reward"] }).in("d-1.6"); P.fn((x) => 1.45 * Math.sqrt(x), "e", { w: 9 }).in("d"); P.fn((x) => 1.05 * Math.sqrt(x), "q", { w: 9 }).in("d"); s.t(1520, 560, "better", 58, { c: "e" }).in("e-0.4"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$\\pi^\\star \\propto \\pi_{\\text{ref}}\\; e^{\\,r/\\beta}$", 160, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$\\pi^\\star = \\pi_{\\text{ref}}$", 160, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\E[r] - \\beta\\, \\KL(\\pi_\\theta \\,\\|\\, \\pi_{\\text{ref}})$\nbest: $\\pi_{\\text{ref}}\\; e^{\\,r/\\beta}$", 92, { w: 1500 }).in(0.1); s.t(960, 850, "Next: DPO", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

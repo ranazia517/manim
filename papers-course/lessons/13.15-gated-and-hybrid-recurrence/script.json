@@ -1,0 +1,89 @@
+{
+ "title": "13.15 Gated and hybrid recurrence",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Delta Rule and Gated DeltaNet: Sₜ = Sₜ₋₁(αₜ(I − βₜkkᵀ)) + βₜvkᵀ | ML Paper Math 13.15",
+  "about": "Many hybrid language models of 2025 and 2026 use a memory table that can erase one entry and write a new one. This lesson builds the Gated DeltaNet formula from the linear attention sum in three small steps.",
+  "learn": [
+   "S k reads the memory",
+   "The delta rule: replace, don't add",
+   "Two gates: α forgets, β writes"
+  ],
+  "references": [
+   "Yang et al., Parallelizing Linear Transformers with the Delta Rule: https://arxiv.org/abs/2406.06484",
+   "Yang et al., Gated Delta Networks: https://arxiv.org/abs/2412.06464"
+  ],
+  "tags": [
+   "Gated DeltaNet",
+   "delta rule",
+   "linear attention"
+  ],
+  "next": "13.16 Mixture of experts"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Start with the running sum: S plus v k transposed. S is a memory. Write: put the value v under the key k. Read: S times k.",
+   "pause": 0.55,
+   "chapter": "A table that remembers"
+  },
+  {
+   "id": "s0l2",
+   "text": "Why does that work? If k has length one, k transposed k is one. And v comes back. Beautiful. But write twice under the same key, and you read the sum of both. Wrong.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "So first look up what is stored there: S k. That is v old. Take a part of it out, and put the new value in. How much? That says beta, a number between zero and one.",
+   "pause": 0.55,
+   "chapter": "First erase"
+  },
+  {
+   "id": "s1l2",
+   "text": "Sort the terms, and you get this: S times I minus beta k k transposed. That is the eraser. Plus beta v k transposed. That is the pen.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Look at the memory. Key one holds red, key two holds blue. Now a new value for key one. Only adding: red and green are mixed.",
+   "pause": 0.55,
+   "chapter": "Watch it"
+  },
+  {
+   "id": "s2l2",
+   "text": "With the delta rule: red is taken out, green goes in. Blue is not touched, because its key points in another direction. That is what I minus k k transposed does: it only removes along k.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Last step: sometimes the whole subject changes. Then clear everything. A second gate, alpha, multiplies the whole old memory. Alpha near zero: a fresh start. Alpha one: keep it.",
+   "pause": 0.55,
+   "chapter": "Two gates"
+  },
+  {
+   "id": "s3l2",
+   "text": "That is Gated DeltaNet. Read it once more: alpha forgets all, beta replaces one, v k writes. Several large open models now mix such layers with a few normal attention layers.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. Beta is one, alpha is one, and k has length one. What do you read under k afterwards?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "Exactly the new value, v. The old one is gone.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "Alpha forgets everything, beta replaces one entry, v k writes.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

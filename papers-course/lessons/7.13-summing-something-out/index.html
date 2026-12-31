@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>7.13 Summing something out</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","mood",1],"b":["s0l1","margin",1],"c":["s0l1","gone",1],"d":["s0l2","marginal",1],"e":["s0l2","z",2]},"1":{"a":["s1l1","see",1],"b":["s1l1","text",1],"c":["s1l1","hidden",1],"d":["s1l2","add",1]},"2":{"a":["s2l1","vector",1],"b":["s2l1","away",1],"c":["s2l2","z",2],"d":["s2l2","line",1]},"3":{"a":["s3l1","there",1],"b":["s3l1","world",1],"c":["s3l2","trick",1],"d":["s3l2","hand",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="100.79" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="99.59" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "7.13", title: "Summing something out", label: "How to read the math in ML papers", thumb: {"tex":"p(x) = \\p{r}{\\sum_{z}}\\, p(x, z)","words":"Sum it out"}, scenes: [
+{ draw: (s) => { s.table(560, 380, [["", "sun", "rain"], ["happy", "$0.4$", "$0.1$"], ["sad", "$0.1$", "$0.4$"]], { cw: [250, 230, 230], rh: 150, size: 80 }).in(0.3); s.t(1100, 230, "sum", 64, { c: "r" }).in("b-1.4"); s.t(1100, 380, "$0.5$", 84, { c: "r" }).in("b-0.8"); s.t(1100, 530, "$0.5$", 84, { c: "r" }).in("b-0.4"); s.ln([[960, 170], [960, 600]], "r", 6).in("b-1.4"); s.t(1480, 380, "the margin", 66, { i: true, c: "r" }).in("d-1"); s.f(960, 800, R`p(\p{x}{x}) = \p{s}{\sum_{z}} p(x, z)`, 130).in("2+1").hl("s", "e-1.6", "r"); } },
+{ draw: (s) => { s.dot(480, 330, 100, "l", { st: "k", t: "$z$", tc: "k", size: 110 }).in(0.4); s.t(480, 500, "hidden", 62, { c: "q" }).in("c-0.6"); s.arr(610, 330, 900, 330, "g", 13).in("a+1"); s.dot(1030, 330, 100, "b", { st: "k", t: "$x$", tc: "w", size: 110 }).in("a+1.2"); s.t(1030, 500, "what you see", 62, { c: "b" }).in("a+1.4"); s.t(1530, 280, "topic $\\to$ text", 62, { c: "q" }).in("b"); s.t(1530, 380, "hand $\\to$ digit", 62, { c: "q" }).in("a+1.6"); s.f(960, 760, R`p(x) = \sum_{z} \p{a}{p(z)}\; \p{b}{p(x \mid z)}`, 130).in("2").hl("a", "2+1.4", "e").hl("b", "2+3", "b"); } },
+{ draw: (s) => { s.f(960, 260, R`p(x) = \int p(x \mid \p{z}{z})\; p(\p{y}{z})\; d\p{d}{z}`, 140).in(0.3).hl("z y d", "b-1", "r"); s.f(960, 480, R`= \E_{z \sim p(z)}\big[p(x \mid z)\big]`, 110).in("2+0.4"); const P = s.plane({ x: [-5, 5], y: [0, 0.5], box: [360, 590, 1200, 320], grid: false, bare: true, names: ["", ""] }); const G = (m, w, q) => (x) => (q * Math.exp(-((x - m) ** 2) / (2 * w * w))) / (w * 2.5066); const c = [[-2.6, 0.7, 0.35, "b"], [0.2, 0.9, 0.4, "e"], [2.9, 0.6, 0.25, "g"]]; c.forEach(([m, w, q, k], i) => P.fn(G(m, w, q), k, { w: 6 }).in(`c+${(i * 0.3).toFixed(1)}`)); P.fn((x) => c.reduce((a, [m, w, q]) => a + G(m, w, q)(x), 0) + 0.01, "r", { w: 9 }).in("c+1.4"); P.seg(-5, 0, 5, 0, "k", 5).in("c-0.4"); } },
+{ draw: (s) => { s.f(960, 260, R`\int p(x \mid z)\, p(z)\, dz`, 140).in(0.3); s.t(960, 440, "“intractable”", 90, { i: true, c: "r" }).in("2"); [["a lower bound", "ELBO", "c+0.4", "b"], ["samples", "Monte Carlo", "c+1.4", "e"], ["by hand", "bells and lists", "d-0.8", "g"]].forEach(([a, b, r, c], i) => { s.box(400 + i * 560, 730, 480, 220, c, { o: 0.1 }).in(r); s.t(400 + i * 560, 690, a, 64, { c }).in(r); s.t(400 + i * 560, 780, b, 52, { c: "q" }).in(r); }); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$p(z{=}0) = p(z{=}1) = \\tfrac12,\\;\\; p(x \\mid 0) = 0.2,\\;\\; p(x \\mid 1) = 0.6$", 68, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$\\tfrac12 \\cdot 0.2 + \\tfrac12 \\cdot 0.6 = 0.4$", 100, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$p(x) = \\sum_z p(x, z)$\nadd over $z$, and $z$ is gone", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Likelihood", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

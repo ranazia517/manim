@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>14.8 The score</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","likely",1],"b":["s0l1","likely",2],"c":["s0l1","score",1],"d":["s0l2","theta",1],"e":["s0l2","point",1]},"1":{"a":["s1l1","here",1],"b":["s1l1","one",2],"c":["s1l1","compute",1],"d":["s1l2","number",1],"e":["s1l2","gone",1]},"2":{"a":["s2l1","arrows",1],"b":["s2l1","noise",1],"c":["s2l1","peaks",1],"d":["s2l2","way",1],"e":["s2l2","noise",2]},"3":{"a":["s3l1","connection",1],"b":["s3l1","size",1],"c":["s3l1","score",2],"d":["s3l2","same",1],"e":["s3l2","t",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="110.69" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="109.49" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "14.8", title: "The score", label: "How to read the math in ML papers", thumb: {"tex":"\\p{r}{\\nabla_{x}} \\log p(x)","words":"Arrows to where data lives"}, scenes: [
+{ draw: (s) => { const P = s.plane({ x: [-4, 4], y: [-2.6, 2.6], box: [130, 140, 1080, 700], grid: false, bare: true, names: ["", ""] }); const C = [[-1.7, -0.5, 0.8], [1.7, 0.6, 0.7]]; C.forEach(([a, b, r]) => [3, 2, 1].forEach((k) => s.ln(ring(P.X(a), P.Y(b), 62 * k * r * 1.3, 62 * k * r * 1.3), "b", 3, { fill: "b", fo: 0.08, o: 0.35 }).in(0.3))); for (let i = -3; i <= 3; i++) for (let j = -2; j <= 2; j++) { const x = i * 1.15, y = j * 1.05; let p = 0, gx = 0, gy = 0; C.forEach(([a, b, r]) => { const w = Math.exp(-((x - a) ** 2 + (y - b) ** 2) / (2 * r)); p += w; gx += w * (a - x) / r; gy += w * (b - y) / r; }); gx /= p; gy /= p; const n = Math.hypot(gx, gy), l = Math.min(0.75, 0.3 * n); if (n > 0.2) P.vec(x, y, x + (gx / n) * l, y + (gy / n) * l, "r", 6).in("b-0.4"); } s.f(1560, 400, R`\nabla_{\p{x}{x}} \log p(x)`, 110).in("c-0.6").hl("x", "d-0.6", "r"); s.t(1560, 580, "by $x$, not $\\theta$", 66, { c: "r" }).in("d"); } },
+{ draw: (s) => { s.f(960, 240, R`p(x) = \frac{1}{\p{z}{Z}}\, e^{-E(x)}`, 120).in(0.4).hl("z", "b-0.6", "r"); s.f(960, 500, R`\log p(x) = -E(x) - \p{z}{\log Z}`, 108).in("2+0.2").hl("z", "d-0.6", "r"); s.f(960, 740, R`\nabla_x \log p(x) = -\nabla_x E(x) - \p{z}{0}`, 108).in("e-1.2").hl("z", "e-0.4", "r"); } },
+{ draw: (s) => { s.f(960, 220, R`x_{k+1} = x_k + \p{s}{\frac{\eta}{2} \nabla_x \log p(x_k)} + \p{n}{\sqrt{\eta}\, z_k}`, 100).in(0.4).hl("s", "a", "r").hl("n", "b-0.4", "g"); const u = s.rng(23), g = () => Math.sqrt(-2 * Math.log(1 - u() * 0.999)) * Math.cos(6.283 * u()); const C = [[-2.6, 0.5], [2.2, 0.8]]; const sc = (x) => { let p = 0, q = 0; C.forEach(([a, r]) => { const w = Math.exp(-((x - a) ** 2) / (2 * r)); p += w; q += w * (a - x) / r; }); return q / p; }; const P = s.plane({ x: [-6, 6], y: [0, 1.1], box: [200, 400, 1520, 420], grid: false, bare: true, names: ["", ""] }); P.seg(-6, 0, 6, 0, "k", 6).in(0.3); P.fn((x) => 0.9 * Math.exp(-((x + 2.6) ** 2) / 1) + 0.9 * Math.exp(-((x - 2.2) ** 2) / 1.6), "b", { w: 7 }).in(0.3); const t0 = s.track(0, ["a", 9, 90]); for (let i = 0; i < 36; i++) { let x = -5.5 + 11 * u(); const path = [x]; for (let k = 0; k < 90; k++) { x += 0.05 * sc(x) + Math.sqrt(0.1) * g() * 0.9; path.push(x); } const y = P.Y(0) - 26 - (i % 6) * 26; const d = s.dot(P.X(path[0]), y, 11, "r"); d.fn((q) => { const t = t0(), k = Math.min(89, Math.floor(t)), f = Math.min(1, t - k); q.x = P.X(path[k] + (path[k + 1] - path[k]) * f); }).in(0.5); } } },
+{ draw: (s) => { s.f(960, 280, R`\nabla_{x_t} \log q(x_t \mid x_0) = -\frac{\p{e}{\varepsilon}}{\p{s}{\sqrt{1 - \bar\alpha_t}}}`, 116).in("a+0.4").hl("e", "b-1.6", "r").hl("s", "b-0.4", "b"); s.f(960, 610, R`s_\theta(x_t, t) = -\frac{\varepsilon_\theta(x_t, t)}{\sigma_t}`, 120).in("2+0.6"); s.t(960, 820, "two languages, one idea", 72, { i: true, c: "e" }).in("d"); s.t(960, 120, "the score is the noise", 54, { c: "q" }).in(0.3); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$\\nabla_x \\big( -\\tfrac{x^2}{2} + c \\big)$", 130, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$-x = -3$", 160, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\nabla_x \\log p(x)$\nmove $x$, not $\\theta$", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: SDEs in papers", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

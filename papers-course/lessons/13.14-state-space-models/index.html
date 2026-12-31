@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>13.14 State space models</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","lines",1],"b":["s0l1","itself",1],"c":["s0l1","it",2],"d":["s0l1","it",3],"e":["s0l2","motors",1]},"1":{"a":["s1l1","smoothly",1],"b":["s1l1","delta",1],"c":["s1l1","a",4],"d":["s1l2","parallel",1],"e":["s1l2","other",1]},"2":{"a":["s2l1","memory",1],"b":["s2l1","k",1],"c":["s2l1","slowly",1],"d":["s2l2","gone",1],"e":["s2l2","success",1]},"3":{"a":["s3l1","same",1],"b":["s3l1","word",2],"c":["s3l1","title",1],"d":["s3l2","memory",1],"e":["s3l2","grows",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="116.11" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="114.91" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "13.14", title: "State space models", label: "How to read the math in ML papers", thumb: {"tex":"h_t = \\p{r}{\\bar A}\\, h_{t-1} + \\p{b}{\\bar B}\\, x_t","words":"From physics to text"}, scenes: [
+{ draw: (s) => { s.f(960, 260, R`h'(t) = \p{a}{A}\, h(t) + \p{b}{B}\, x(t)`, 136).in("a-0.4").hl("a", "b-1.4", "r").hl("b", "c-1", "b"); s.f(960, 480, R`y(t) = \p{c}{C}\, h(t)`, 136).in("d-1.4").hl("c", "d-0.8", "e"); [["$x$", 330, "b"], ["$h$", 960, "g"], ["$y$", 1590, "e"]].forEach(([t, x, c], i) => s.dot(x, 760, 72, c, { t, size: 76 }).in(i === 2 ? "d-0.4" : 0.5)); s.arr(415, 760, 875, 760, "b", 12).in("c-0.6"); s.t(640, 700, "$B$", 72, { c: "b" }).in("c-0.6"); s.arr(1045, 760, 1505, 760, "e", 12).in("d-0.2"); s.t(1270, 700, "$C$", 72, { c: "e" }).in("d-0.2"); s.bend(905, 700, 1015, 700, -150, "r", 10).in("b-1"); s.t(1090, 610, "$A$", 72, { c: "r" }).in("b-1"); } },
+{ draw: (s) => { s.f(960, 230, R`h_t = \p{a}{\bar{A}}\, h_{t-1} + \p{b}{\bar{B}}\, x_t, \quad y_t = C h_t`, 112).in("b+0.4").hl("a b", "b+1.6", "r"); s.f(960, 400, R`\bar{A} = \exp(\p{d}{\Delta} A)`, 104).in("c-2").hl("d", "c-1", "g"); const P = s.plane({ x: [0, 10], y: [0, 1.1], box: [420, 510, 1080, 370], grid: false, bare: true, names: ["", ""] }); P.seg(0, 0, 10, 0, "k", 5).in(0.3); const f = (x) => 0.15 + 0.8 * Math.exp(-((x - 4) ** 2) / 7); P.fn(f, "b", { w: 6 }).in(0.4); for (let i = 0; i <= 10; i++) { P.seg(i, 0, i, f(i), "l", 5).in("b-0.4"); P.dot(i, f(i), 16, "r").in("b-0.4"); } } },
+{ draw: (s) => { const P = s.plane({ x: [0, 100], y: [0, 1.08], box: [200, 190, 1060, 620], step: [50, 1], ticks: true, grid: false, names: ["steps ago", "memory"] }).in(0.2); [[0.99, "e", "b"], [0.93, "b", "b+0.4"], [0.5, "r", "d-1.6"]].forEach(([a, c, r], i) => { P.fn((x) => a ** x, c, { w: 10 }).in(r); s.t(1580, 300 + i * 150, `$${a}^k$`, 92, { c }).in(r); }); s.f(1610, 760, R`y_t = \sum_{k} C \bar{A}^{k} \bar{B}\, x_{t-k}`, 58).in("d+0.8"); } },
+{ draw: (s) => { s.f(960, 230, R`\p{d}{\Delta_t},\; \p{d}{B_t},\; \p{d}{C_t} \;=\; \text{functions of } x_t`, 112).in("b-1.6").hl("d", "b", "r"); s.f(960, 420, R`\bar{A}_t = \exp(\Delta_t A)`, 100).in("c"); s.table(960, 700, [["$\\Delta_t$ large", "$\\bar A_t \\approx 0$", "take in the new word"], ["$\\Delta_t \\approx 0$", "$\\bar A_t \\approx I$", "keep the memory"]], { cw: [360, 400, 700], rh: 130, size: 68 }).in("2+0.4"); s.t(960, 110, "every word gets its own step", 56, { c: "q" }).in(0.3); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$\\bar A = \\exp(0 \\cdot A)$", 150, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$\\bar A = I$", 150, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$A$: memory, $B$: in, $C$: out\nMamba: $\\Delta, B, C$ depend on $x_t$", 88, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Gated and hybrid recurrence", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>7.17 Reading a results table</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","two",1],"b":["s0l1","meanings",1],"c":["s0l2","scatter",1],"d":["s0l2","is",1],"e":["s0l2","careful",1]},"1":{"a":["s1l1","root",1],"b":["s1l1","five",3],"c":["s1l2","smaller",1],"d":["s1l2","certain",1]},"2":{"a":["s2l1","interval",1],"b":["s2l1","studies",1],"c":["s2l1","clear",1],"d":["s2l2","none",1],"e":["s2l2","is",1]},"3":{"a":["s3l1","bold",1],"b":["s3l1","questions",1],"c":["s3l1","minus",1],"d":["s3l2","shown",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="119.52" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="118.32" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "7.17", title: "Reading a results table", label: "How to read the math in ML papers", thumb: {"tex":"94.3 \\;\\p{r}{\\pm}\\; 0.2","words":"Is it really better?"}, scenes: [
+{ draw: (s) => { s.f(960, 230, R`94.3 \;\p{p}{\pm}\; 0.2`, 170).in(0.3).hl("p", "a+0.8", "r"); [["standard deviation", "how much runs scatter", "c-1.6", "b"], ["standard error", "how unsure the average is", "d-1.8", "e"], ["95% interval", "about 2 standard errors", "d+1", "g"]].forEach(([a, b, r, c], i) => { s.t(520, 480 + i * 160, a, 74, { c }).in(r); s.t(1320, 480 + i * 160, b, 62, { c: "q" }).in(`${r}+0.6`); }); } },
+{ draw: (s) => { const L = s.line(93, 96, 420, { l: 260, w: 1400, step: 0.5 }).in(0.2); const v = [93.7, 94.1, 94.3, 94.5, 94.9]; const m = 94.3, sd = 0.447; v.forEach((x, k) => s.dot(260 + ((x - 93) / 3) * 1400, 360, 18, "b").in(0.4 + k * 0.15)); const X = (x) => 260 + ((x - 93) / 3) * 1400; s.ln([[X(m - sd), 260], [X(m + sd), 260]], "b", 12).in("a+1"); s.t(X(m), 195, "scatter: $s = 0.45$", 60, { c: "b" }).in("a+1"); s.ln([[X(m - 0.2), 590], [X(m + 0.2), 590]], "e", 12).in("b-0.6"); s.dot(X(m), 590, 16, "e").in("b-0.8"); s.t(X(m), 670, "average: $\\pm\\, 0.2$", 60, { c: "e" }).in("b"); s.f(960, 850, R`\text{standard error} = \frac{s}{\sqrt{\p{n}{n}}}`, 96).in("b-1").hl("n", "d-0.8", "r"); } },
+{ draw: (s) => { const iv = (x, y, w, c, t, r) => { s.ln([[x - w, y], [x + w, y]], c, 10).in(r); s.ln([[x - w, y - 24], [x - w, y + 24]], c, 8).in(r); s.ln([[x + w, y - 24], [x + w, y + 24]], c, 8).in(r); s.dot(x, y, 17, c).in(r); s.t(x - w - 60, y, t, 62, { c }).in(r); }; iv(500, 220, 160, "b", "A", "a-0.6"); iv(980, 330, 160, "r", "B", "b+1"); s.t(1500, 275, "clear", 72, { c: "e" }).in("b+2.4"); iv(600, 520, 210, "b", "A", "c-2"); iv(740, 630, 210, "r", "B", "c-1.8"); s.t(1500, 575, "not clear", 72, { c: "q" }).in("c-0.4"); s.f(960, 830, R`p = P(\text{a gap like this} \mid \text{no real difference})`, 78).in("2+0.6"); } },
+{ draw: (s) => { s.table(560, 380, [["method", "score"], ["ours", "{r:$\\mathbf{94.3 \\pm 0.5}$}"], ["baseline", "$94.1 \\pm 0.6$"]], { cw: [380, 520], rh: 140, size: 76 }).in(0.3); [["how many runs?", "b"], ["gap or noise?", "b+3"], ["same tuning and compute?", "c+0.6"], ["what was left out?", "2+0.6"]].forEach(([t, r], i) => { s.t(1160, 230 + i * 150, `${i + 1}`, 80, { c: "r" }).in(r); s.t(1230, 230 + i * 150, t, 62, { a: "l" }).in(r); }); s.t(560, 720, "gap $0.2$, noise $0.5$", 72, { i: true, c: "q" }).in("c-0.6"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "A: $81 \\pm 3 \\qquad$ B: $82 \\pm 3$", 120, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "nobody: the gap is\nsmaller than the noise", 86, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\pm$ what? over how many runs?\ngap against noise", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Surprise", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

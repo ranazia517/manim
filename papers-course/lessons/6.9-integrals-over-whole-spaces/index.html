@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>6.9 Integrals over whole spaces</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","field",1],"b":["s0l1","average",1],"c":["s0l1","counts",2],"d":["s0l2","short",2]},"1":{"a":["s1l1","itself",1],"b":["s1l1","one",2],"c":["s1l2","shorter",1],"d":["s1l2","trick",1]},"2":{"a":["s2l1","picture",1],"b":["s2l1","exist",1],"c":["s2l1","speaking",1],"d":["s2l2","samples",1],"e":["s2l2","it",3]},"3":{"a":["s3l1","piece",1],"b":["s3l1","width",1],"c":["s3l1","thinner",1],"d":["s3l1","high",1],"e":["s3l2","flows",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="110.58" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="109.38" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "6.9", title: "Integrals over whole spaces", label: "How to read the math in ML papers", thumb: {"tex":"\\int_{\\p{b}{\\mathbb{R}^d}} \\p{r}{p(x)}\\, f(x)\\, dx","words":"Over everything"}, scenes: [
+{ draw: (s) => { const f = s.f(620, 230, R`\int \p{p}{p(x)}\,\p{f}{f(x)}\,dx`, 130).in(0.3).hl("p", "a+0.4", "b").hl("f", "a+0.8", "r"); const P = s.plane({ x: [-3, 3], y: [0, 2], box: [180, 400, 900, 470], grid: false, names: ["$x$", ""] }).in(0.3), p = (x) => 1.3 * Math.exp(-((x - 0.6) ** 2) / 0.7), g = (x) => 1 + 0.5 * Math.sin(1.8 * x) + 0.1 * x; P.area(p, -3, 3, "b", 0.25).in("a+0.4"); P.fn(p, "b").in("a+0.4"); P.fn(g, "r").in("a+0.8"); s.t(1480, 560, "high $p$: counts a lot", 62, { c: "b" }).in("b+0.8"); s.t(1480, 680, "low $p$: hardly counts", 62, { c: "q" }).in("c-0.6"); s.f(1480, 230, R`= \E_{x \sim p}\big[f(x)\big]`, 100).in("d-1.6"); } },
+{ draw: (s) => { s.f(960, 250, R`\int p(x)\,dx = \p{o}{1}`, 160).in(0.3).hl("o", "b-0.2", "r"); s.f(960, 560, R`\int p(x)\,\big(\p{c}{c} + f(x)\big)\,dx`, 110).in("2").hl("c", "2+0.6", "b"); s.f(960, 800, R`= \p{c}{c} \cdot \p{a}{\int p(x)\,dx} + \int p(x) f(x)\,dx`, 100).in("c-2.6").hl("c", "c-2.6", "b").hl("a", "c-1.4", "r").note("a", "$= 1$", "c-0.6", { size: 60, dy: 60 }); } },
+{ draw: (s) => { s.f(960, 230, R`\int_{\R^{\p{d}{d}}} p(x)\, f(x)\; dx`, 130).in(0.3).hl("d", "a", "r"); const u = s.rng(3); for (let k = 0; k < 5; k++) for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) s.box(270 + k * 290 + j * 34, 470 + i * 34, 32, 32, "k", { o: 0.08 + 0.8 * u(), sw: 0, r: 2 }).in(`a+${(0.2 + k * 0.25).toFixed(2)}`, "fade"); s.f(1720, 555, R`\cdots`, 90).in("b"); s.f(960, 840, R`\approx \frac{1}{N}\sum_{i=1}^{N} f(x_i)`, 110, { c: "e" }).in("d-0.4"); s.t(1480, 840, "samples", 64, { c: "e" }).in("d"); } },
+{ draw: (s) => { const w = s.track(1, ["c-1", 2, 2]); const b = s.ln("", "b", 7, { fill: "b", o: 0.25 }).in(0.4, "fade"); b.p.removeAttribute("stroke-dasharray"); b.draws.push(() => { const W = 230 * w(), H = 330 / w(); b.d(`M${520 - W} 560V${560 - H}H${520 + W}V560Z`); }); s.ln([[60, 560], [980, 560]], "k", 5).in(0.4, "fade"); s.t(520, 640, "same area", 60, { c: "q" }).in("d"); s.f(1480, 330, R`p_x(x) = p_z(z)\, \left|\frac{dz}{dx}\right|`, 92).in("b+0.4"); s.f(960, 830, R`p_x(x) = p_z\big(f(x)\big)\, \p{d}{\left|\det \frac{\partial f}{\partial x}\right|}`, 100).in("2").hl("d", "2+1.4", "r"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$\\int p(x)\\, \\|x\\|^2\\, dx$", 120, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "the average of $\\|x\\|^2$,\nwith $x$ drawn from $p$", 76, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\int p(x) f(x)\\, dx = \\mathbb{E}[f(x)]$\na weighted average", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Taylor, or \"to first order\"", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

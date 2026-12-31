@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>5.9 Special matrices</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","own",1],"b":["s0l1","nothing",1],"c":["s0l2","diagonal",1],"d":["s0l2","number",1]},"1":{"a":["s1l1","ones",1],"b":["s1l1","x",2],"c":["s1l1","not",2],"d":["s1l2","diagonal",1],"e":["s1l2","four",1]},"2":{"a":["s2l1","matrix",1],"b":["s2l1","angle",1],"c":["s2l2","other",1],"d":["s2l2","transpose",1]},"3":{"a":["s3l1","inverse",1],"b":["s3l1","i",1],"c":["s3l2","nothing",1],"d":["s3l3","plus",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="126" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="124.80" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "5.9", title: "Special matrices", label: "How to read the math in ML papers", thumb: {"tex":"A\\,\\p{r}{A^{-1}} = \\p{b}{I}","words":"Letters with a fixed job"}, scenes: [
+{ draw: (s) => { s.f(480, 180, R`I`, 130, { c: "b" }).in(0.3); s.mat(480, 430, [[1, 0, 0], [0, 1, 0], [0, 0, 1]], { cell: [130, 110], size: 78, c: "b" }).in("a"); s.f(480, 740, R`I x = x`, 110).in("b"); s.f(1400, 180, R`\diag(2, 5, 3)`, 110, { c: "r" }).in("2"); s.mat(1400, 430, [[2, 0, 0], [0, 5, 0], [0, 0, 3]], { cell: [130, 110], size: 78, c: "r" }).in("c-0.4"); s.f(1400, 740, R`\diag(g)\,x = g \odot x`, 100).in("d+1"); } },
+{ draw: (s) => { s.f(480, 220, R`\one = (1, 1, \ldots, 1)^\top`, 90).in(0.4); s.f(480, 440, R`\one^\top x = \sum_i x_i`, 100, { c: "b" }).in("b-1.6"); s.f(480, 720, R`\one[\,y = 3\,] \;=\; 1 \text{ or } 0`, 90, { c: "g" }).in("c-2"); const M = s.mat(1400, 420, [[1, 0, 0, 0], [1, 1, 0, 0], [1, 1, 1, 0], [1, 1, 1, 1]], { cell: [130, 110], size: 74 }).in("2"); for (let i = 0; i < 4; i++) for (let j = 0; j <= i; j++) s.box(M.cx(j), M.cy(i), 122, 102, "o", { o: 0.3, sw: 0 }).in("d-0.6"); M.hl("r2", "e-3", "r"); s.t(1400, 760, "word 3 sees 1, 2, 3", 62, { c: "r" }).in("e-2.4"); } },
+{ draw: (s) => { const P = s.plane({ x: [-2, 2], y: [-2, 2], box: [150, 130, 780, 780], step: [1, 1] }).in(0.2); const t = s.track(0, ["a+0.4", 1.4, 0.7], ["2.end", 0.1, 0.7]); [["r", 1.5, 0], ["b", 0, 1.5]].forEach(([c, a, b]) => { const v = P.vec(0, 0, a, b, c, 15).in(0.4); v.fn(() => { const q = t(); v.to = [P.X(0), P.Y(0), P.X(a * Math.cos(q) - b * Math.sin(q)), P.Y(a * Math.sin(q) + b * Math.cos(q))]; }); }); s.f(1400, 330, R`Q^\top Q = I`, 140).in("b+1.4"); s.t(1400, 500, "columns: length 1, right angles", 58, { c: "q" }).in("c-1"); s.f(1400, 720, R`Q^{-1} = Q^\top`, 130, { c: "e" }).in("d-0.6"); } },
+{ draw: (s) => { s.f(960, 230, R`A^{\p{m}{-1}} A = I`, 140).in(0.3).hl("m", "a", "r"); s.t(420, 500, "$x$", 100, { c: "b" }).in("a+0.4"); s.bend(500, 470, 1340, 470, -90, "r", 8).in("a+0.8"); s.t(920, 370, "$A$", 70, { c: "r" }).in("a+0.8"); s.t(1420, 500, "$Ax$", 100, { c: "r" }).in("a+1"); s.bend(1340, 535, 500, 535, -90, "e", 8).in("b-0.4"); s.t(920, 640, "$A^{-1}$", 70, { c: "e" }).in("b-0.4"); s.t(480, 830, "square, loses nothing", 62, { c: "q" }).in("c-0.6"); s.f(1300, 830, R`x^\star = A^{\p{p}{+}} b`, 110).in("3").hl("p", "d", "p"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$W^\\top W = I$", 130, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "its columns have length 1\nand stand at right angles", 76, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$I$ does nothing, diag stretches,\n$Q$ turns, $A^{-1}$ undoes", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Trace, determinant and rank", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

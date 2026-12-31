@@ -1,0 +1,43 @@
+1
+00:00:02,300 --> 00:00:15,932
+The weights of a layer form a matrix. Adam forgets that. It treats them as a long list of numbers. But look at a typical update as a matrix: a few directions are very strong, and the rest are nearly silent.
+
+2
+00:00:16,482 --> 00:00:22,434
+Those silent ones may still matter for learning. The idea of Muon: let every direction speak.
+
+3
+00:00:23,434 --> 00:00:36,789
+Take the matrix apart: U, Sigma, V transpose. Turn, stretch, turn. Sigma holds the strengths. Now replace every strength by one, and put it back together: U times V transpose.
+
+4
+00:00:37,339 --> 00:00:47,515
+The result has the same directions, but all equally strong. It is the closest matrix of this kind. The step is then theta minus eta times this O.
+
+5
+00:00:48,515 --> 00:01:02,232
+But an S V D at every step is slow. So Muon uses a trick from numerics, Newton Schulz: only matrix products. In its simplest form: one and a half X, minus one half X, X transpose, X.
+
+6
+00:01:02,782 --> 00:01:16,926
+What does it do to one strength s? One and a half s, minus one half s cubed. Start at zero point two, and repeat. It climbs to one, and stays there. Muon uses a faster polynomial, but the idea is the same.
+
+7
+00:01:17,926 --> 00:01:31,281
+There is a clean reason behind it. Remember the leash of gradient descent? It measured the length of the step as a list of numbers. Muon measures it with the spectral norm: how much can this matrix stretch any input?
+
+8
+00:01:31,831 --> 00:01:46,252
+The best step under that leash is exactly U V transpose. So Muon is steepest descent, with another ruler. It is used for the hidden matrices only. Embeddings, biases and the last layer usually stay with Adam.
+
+9
+00:01:47,252 --> 00:01:53,439
+Your turn. The strengths of an update are nine, one and zero point one. What are they after Muon?
+
+10
+00:01:58,439 --> 00:02:01,767
+One, one, one. Same directions, equal strength.
+
+11
+00:02:02,667 --> 00:02:06,443
+Adam evens out the numbers. Muon evens out the directions.

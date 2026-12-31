@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>4.10 Epsilon and delta</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","mathematics",1],"b":["s0l1","close",1],"c":["s0l2","game",1],"d":["s0l2","customer",1]},"1":{"a":["s1l1","band",1],"b":["s1l1","strip",1],"c":["s1l1","round",1],"d":["s1l2","smaller",1],"e":["s1l2","continuous",1]},"2":{"a":["s2l1","lose",1],"b":["s2l1","jump",1],"c":["s2l1","outside",1],"d":["s2l2","every",1]},"3":{"a":["s3l1","often",1],"b":["s3l1","be",1],"c":["s3l1","else",1],"d":["s3l2","fail",1],"e":["s3l2","promise",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="108.3" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="107.10" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "4.10", title: "Epsilon and delta", label: "How to read the math in ML papers", thumb: {"tex":"\\forall\\p{r}{\\varepsilon}>0\\;\\exists\\p{b}{\\delta}>0","words":"It is a game"}, scenes: [
+{ draw: (s) => { const f = s.f(960, 330, R`\p{e}{\forall \varepsilon > 0}\;\; \p{d}{\exists \delta > 0} :\;\; |x - a| < \p{d}{\delta} \;\Rightarrow\; |f(x) - f(a)| < \p{e}{\varepsilon}`, 78).in("a-0.4"); f.hl("e", "2+0.6", "r").hl("d", "c+0.6", "b"); s.box(560, 720, 460, 200, "r", { t: "the customer: $\\varepsilon$", size: 62 }).in("d-0.4"); s.box(1360, 720, 460, 200, "b", { t: "you: $\\delta$", size: 62 }).in("c+0.8"); } },
+{ draw: (s) => { const F = (x) => 0.9 + 0.28 * x * x, P = s.plane({ x: [0, 4], y: [0, 5], box: [360, 140, 1200, 780], names: ["$x$", "$f(x)$"], grid: false }).in(0.2); const e = s.track(1.1, ["d-0.2", 1, 0.55], ["d+2.4", 0.8, 0.28]), d = s.track(0.72, ["d+1", 0.8, 0.38], ["d+3.2", 0.6, 0.19]); const a = 2.2, B = s.box(0, 0, 10, 10, "r", { sw: 0, o: 0.22, r: 0 }).in("a-0.4", "fade"), D = s.box(0, 0, 10, 10, "b", { sw: 0, o: 0.22, r: 0 }).in("b-0.4", "fade"); const set = (n, l, t, w, h) => { [["x", l], ["y", t], ["width", w], ["height", h]].forEach(([k, v]) => n.b.setAttribute(k, v.toFixed(1))); }; s.each(() => { set(B, P.X(0), P.Y(F(a) + e()), 1200, P.Y(0) - P.Y(2 * e())); set(D, P.X(a - d()), 140, P.X(2 * d()) - P.X(0), 780); }); P.fn(F, "k", { b: 3.8 }).in(0.5); P.dot(a, F(a), 17, "k").in(0.8); s.t(1690, P.Y(F(a)), R`$\varepsilon$`, 100, { c: "r" }).in("a"); s.t(P.X(a), 985, R`$\delta$`, 90, { c: "b" }).in("b"); } },
+{ draw: (s) => { const P = s.plane({ x: [0, 4], y: [0, 5], box: [360, 140, 1200, 780], names: ["$x$", ""], grid: false }).in(0.2); P.fn((x) => 1.2 + 0.2 * x, "k", { b: 2 }).in(0.5); P.fn((x) => 3 + 0.2 * x, "k", { a: 2 }).in(0.7); P.dot(2, 3.4, 17, "k").in("a+0.8"); P.dot(2, 1.6, 17, "k", { fill: "w", st: "k" }).in("a+0.8"); s.box(960, P.Y(3.4), 1200, 150, "r", { sw: 0, o: 0.22, r: 0 }).in("b-0.4", "fade"); const d = s.track(0.7, ["b+1", 1.4, 0.12]); const D = s.box(0, 0, 10, 10, "b", { sw: 0, o: 0.25, r: 0 }).in("b+0.4", "fade"); s.each(() => { [["x", P.X(2 - d())], ["y", 140], ["width", P.X(2 * d()) - P.X(0)], ["height", 780]].forEach(([k, v]) => D.b.setAttribute(k, v.toFixed(1))); }); s.t(720, 800, "outside!", 80, { c: "r", b: true }).in("c", "pop"); } },
+{ draw: (s) => { s.f(960, 260, R`\max_{\lVert \p{d}{\delta} \rVert \le \p{e}{\varepsilon}} \; \ell\big(f_\theta(x + \p{d}{\delta}),\, y\big)`, 120).in("a").hl("d", "a+1.2", "b").hl("e", "b-1", "r"); s.t(960, 430, "robustness: a small change $\\delta$, not bigger than $\\varepsilon$", 60, { c: "q" }).in("b"); s.f(960, 660, R`P\big(\text{error} \le \p{e}{\varepsilon}\big) \ge 1 - \p{d}{\delta}`, 120).in("2+0.4").hl("e", "2+2", "r").hl("d", "d-0.8", "b"); s.t(960, 830, "learning theory: small error, small chance to fail", 60, { c: "q" }).in("d"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$\\forall \\varepsilon > 0 \\;\\; \\exists \\delta > 0$", 130, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "first $\\varepsilon$, then $\\delta$", 92, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\varepsilon$ is the wish,\n$\\delta$ is your answer.", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: x ∈ ℝᵈ", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

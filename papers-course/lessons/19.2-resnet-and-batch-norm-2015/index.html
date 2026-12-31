@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>19.2 ResNet and batch norm (2015)</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","picture",1],"b":["s0l1","training",1],"c":["s0l2","layers",1],"d":["s0l2","it",4]},"1":{"a":["s1l1","one",1],"b":["s1l1","input",1],"c":["s1l2","layers",1],"d":["s1l2","zero",1],"e":["s1l2","time",1]},"2":{"a":["s2l1","problem",1],"b":["s2l1","size",2],"c":["s2l1","symbol",1],"d":["s2l2","layers",1],"e":["s2l2","transformer",1]},"3":{"a":["s3l1","normalization",1],"b":["s3l1","variance",1],"c":["s3l1","beta",1],"d":["s3l2","training",2],"e":["s3l2","bug",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="128.93" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="127.73" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "19.2", title: "ResNet and batch norm (2015)", label: "How to read the math in ML papers", thumb: {"tex":"\\p{r}{y} = F(x, \\{W_i\\}) + \\p{b}{x}","words":"Read the papers: ResNet, BN"}, scenes: [
+{ draw: (s) => { const P = s.plane({ x: [0, 10], y: [0, 1.05], box: [280, 170, 1000, 620], grid: false, bare: true, names: ["", ""] }); P.seg(0, 0, 10, 0, "k", 6).in(0.2); P.seg(0, 0, 0, 1.05, "k", 6).in(0.2); const u = s.rng(5), n = [...Array(121)].map(() => 0.03 * (u() - 0.5)); const f = (l, b) => (x) => b + (0.95 - b) * Math.exp(-x / l) + n[Math.round(x * 12)] * Math.exp(-x / 14); P.fn(f(1.6, 0.18), "b", { w: 9 }).in("a+0.6", "draw", 2); P.fn(f(2.1, 0.33), "r", { w: 9 }).in("a+0.2", "draw", 2); s.t(1560, 480, "{r:56 layers}", 70).in("a+1"); s.t(1560, 620, "{b:20 layers}", 70).in("a+1.6"); s.t(780, 860, "training error over time", 58, { c: "q" }).in(0.5); } },
+{ draw: (s) => { s.f(960, 240, R`y = \p{f}{\mathcal{F}(x, \{W_i\})} + \p{x}{x}`, 132).in(0.4).hl("f", "a+1.6", "r").hl("x", "a+2.4", "b"); s.f(960, 450, R`\mathcal{F}(x) := \mathcal{H}(x) - x`, 104).in("b-1"); s.arr(340, 700, 600, 700, "k", 10).in("2"); s.box(740, 700, 260, 140, "r", { t: "$W_1$", size: 68, o: 0.14 }).in("2+0.2"); s.arr(880, 700, 980, 700, "k", 10).in("2+0.2"); s.box(1120, 700, 260, 140, "r", { t: "$W_2$", size: 68, o: 0.14 }).in("2+0.4"); s.arr(1260, 700, 1390, 700, "k", 10).in("2+0.4"); s.dot(1440, 700, 46, "b", { t: "+", size: 66 }).in("2+0.6"); s.arr(1490, 700, 1640, 700, "k", 10).in("2+0.6"); s.ln([[440, 700], [440, 860], [1440, 860], [1440, 752]], "b", 11).in("2+0.8"); s.t(300, 640, "$x$", 66).in("2"); } },
+{ draw: (s) => { s.f(960, 250, R`y = \mathcal{F}(x, \{W_i\}) + \p{w}{W_s}\, x`, 132).in(0.4).hl("w", "b-1.4", "g"); s.f(960, 470, R`\R^{256} = \R^{256} + \p{w}{\R^{256 \times 64}}\, \R^{64}`, 96).in("b").hl("w", "b+0.4", "g"); s.bars(560, 830, [20 / 152, 56 / 152, 110 / 152, 1], { w: 130, gap: 130, h: 230, vals: false, c: ["b", "b", "b", "r"], labels: ["20", "56", "110", "152"], ls: 52 }).in("d-1.6"); s.t(1620, 720, "layers", 58, { c: "q" }).in("d-1.6"); } },
+{ draw: (s) => { [[R`\mu_B = \frac{1}{m} \sum_{i=1}^{m} x_i`, "a", 480, 230], [R`\sigma_B^2 = \frac{1}{m} \sum_{i=1}^{m} (x_i - \mu_B)^2`, "b-0.4", 1360, 230], [R`\hat{x}_i = \frac{x_i - \mu_B}{\sqrt{\sigma_B^2 + \epsilon}}`, "b+0.6", 480, 560]].forEach(([f, r, x, y]) => s.f(x, y, f, 88).in(r === "a" ? 0.4 : r)); s.f(1360, 560, R`y_i = \p{g}{\gamma}\, \hat{x}_i + \p{b}{\beta}`, 104).in("c-1.4").hl("g", "c-0.6", "r").hl("b", "c", "b"); s.t(960, 820, "after training: stored averages, not the batch", 62, { i: true, c: "g" }).in("d-1.6"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$\\mathcal{F}(x) = 0$", 170, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$y = x$", 210, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$y = \\mathcal{F}(x) + x$\n$y_i = \\gamma \\hat{x}_i + \\beta$", 110, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Attention Is All You Need, part one (2017)", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

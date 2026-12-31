@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>19.13 Flow Matching (2022)</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","t",1],"b":["s0l1","arrows",2],"c":["s0l1","time",2],"d":["s0l2","is",2],"e":["s0l2","point",2]},"1":{"a":["s1l1","loss",1],"b":["s1l1","u",2],"c":["s1l2","picture",2],"d":["s1l2","q",1]},"2":{"a":["s2l1","there",1],"b":["s2l1","arrows",1],"c":["s2l2","one",1],"d":["s2l2","way",1],"e":["s2l2","large",1]},"3":{"a":["s3l1","beautiful",1],"b":["s3l1","same",1],"c":["s3l2","noise",1],"d":["s3l2","this",1],"e":["s3l2","code",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="139.09" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="137.89" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "19.13", title: "Flow Matching (2022)", label: "How to read the math in ML papers", thumb: {"tex":"\\norm{\\p{b}{v_t}(x_t) - (\\p{r}{x_1} - x_0)}^2","words":"Read the paper: flow matching"}, scenes: [
+{ draw: (s) => { s.f(960, 200, R`\frac{d}{dt} \p{p}{\phi_t}(x) = \p{v}{v_t}(\p{p}{\phi_t}(x)), \qquad \p{c}{p_t} = [\p{p}{\phi_t}]_* p_0`, 88).in(0.4).hl("v", "a+0.6", "b").hl("p", "b-1", "r").hl("c", "b+0.4", "e"); for (let i = 0; i < 9; i++) for (let j = 0; j < 3; j++) { const x = 380 + i * 145, y = 480 + j * 150, a = 0.35 * Math.sin(i * 0.7 + j); s.arr(x - 38 * Math.cos(a), y - 38 * Math.sin(a), x + 42 * Math.cos(a), y + 42 * Math.sin(a), "b", 6).in("a+0.8"); } const u = s.track(0, ["b-1.4", 5, 1]); s.ln([[330, 640], [900, 640]], "n", 1); for (let k = 0; k < 7; k++) s.dot(330, 500 + k * 45, 15, "r").fn((q) => { const t = u(); q.x = 330 + 1200 * t; q.y = 500 + k * 45 + 60 * Math.sin(t * 5 + k * 0.2) * t; }).in(k === 3 ? "b-1.4" : "b+0.6"); } },
+{ draw: (s) => { s.f(960, 230, R`\L_{FM} = \E_{t,\, p_t(x)} \norm{ v_t(x) - \p{u}{u_t(x)} }^2`, 100).in(0.4).hl("u", "b-1.6", "r"); s.t(1240, 370, "unknown!", 62, { i: true, c: "r" }).in("b-0.4"); s.f(960, 560, R`\p{m}{p_t(x)} = \int \p{c}{p_t(x | x_1)}\, q(x_1)\, dx_1`, 104).in("c+1").hl("c", "c+1.4", "b").hl("m", "d", "e"); s.t(660, 760, "{e:marginal}: all pictures", 62).in("d"); s.t(1290, 760, "{b:conditional}: one picture", 62).in("c+1.6"); } },
+{ draw: (s) => { s.f(960, 220, R`\p{m}{u_t(x)} = \int \p{c}{u_t(x|x_1)}\, \p{w}{\frac{p_t(x|x_1)\, q(x_1)}{p_t(x)}}\, dx_1`, 88).in(0.4).hl("m", "b-1.4", "e").hl("c", "a+1", "b").hl("w", "2", "r"); s.arr(640, 640, 1120, 480, "b", 9).in("a+0.8"); s.arr(640, 640, 1120, 800, "b", 9).in("a+1.8"); s.arr(640, 640, 1090, 600, "e", 15).in("b"); s.dot(640, 640, 24, "k").in("a-0.8"); s.t(560, 640, "$x$", 72).in("a-0.8"); s.t(1240, 470, "cat", 70, { c: "b" }).in("a+0.8"); s.t(1240, 810, "dog", 70, { c: "b" }).in("a+1.8"); s.t(1330, 610, "the average", 66, { c: "e" }).in("b"); } },
+{ draw: (s) => { s.f(960, 230, R`\nabla_\theta \E \norm{ v_t(x) - \p{m}{u_t(x)} }^2 = \nabla_\theta \E \norm{ v_t(x) - \p{c}{u_t(x | x_1)} }^2`, 76).in(0.4).hl("m", "a+1.6", "e").hl("c", "a+3", "b"); s.f(960, 470, R`x_t = (1 - t)\, x_0 + t\, x_1`, 108).in("2"); s.f(960, 680, R`\text{target} = \p{x}{x_1 - x_0}`, 120).in("2+2").hl("x", "2+2.4", "r"); s.t(960, 860, "for $\\sigma_{\\min} = 0$; in the paper: $x_1 - (1 - \\sigma_{\\min})\\, x_0$", 54, { c: "q" }).in("d-2.6"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$x_0 = 2, \\quad x_1 = 6, \\quad t = 0.25$", 120, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$x_t = 3$, target $4$", 170, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\norm{v_\\theta(x_t, t) - (x_1 - x_0)}^2$\ntheorem 2", 96, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Muon (2024)", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

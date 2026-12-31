@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>4.9 Big O and its family</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","long",2],"b":["s0l1","rest",1],"c":["s0l2","seven",1],"d":["s0l2","dust",1],"e":["s0l2","squared",2]},"1":{"a":["s1l1","ceiling",1],"b":["s1l1","brackets",1],"c":["s1l2","at",1],"d":["s1l2","slower",1],"e":["s1l2","too",1]},"2":{"a":["s2l1","suspects",1],"b":["s2l1","work",1],"c":["s2l1","hopeless",1],"d":["s2l2","squared",1],"e":["s2l2","thousand",3]},"3":{"a":["s3l1","fine",1],"b":["s3l1","thousand",1],"c":["s3l2","fixed",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="114.25" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="113.05" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "4.9", title: "Big O and its family", label: "How to read the math in ML papers", thumb: {"tex":"\\p{r}{O}(n^2)","words":"What is hidden?"}, scenes: [
+{ draw: (s) => { const f = s.f(960, 260, R`\p{a}{3}\p{n}{n^2} \p{b}{\,+\, 5n + 7}`, 160).in(0.4); f.hl("b", "d-0.6", "l").hl("a", "e-2.4", "l").hl("n", "e-1", "r"); s.f(960, 480, R`= O(\p{n}{n^2})`, 160).in("e-0.8").hl("n", "e", "r"); s.table(960, 780, [["$n$", "$3n^2$", "$5n + 7$"], ["$10$", "$300$", "$57$"], ["$1000$", "$3\\,000\\,000$", "$5007$"]], { cw: [300, 460, 400], rh: 105, size: 68, in: ["c", "c+0.6", "d-1"] }); } },
+{ draw: (s) => { const P = s.plane({ x: [0, 10], y: [0, 10], box: [140, 190, 820, 700], names: ["$n$", ""], grid: false }).in(0.2); P.fn((x) => 0.055 * x * x + 0.6 * Math.sin(1.7 * x) + 1.6, "b").in(0.5); P.fn((x) => 0.095 * x * x, "r", { b: 10 }).in("b-1"); P.t(7.3, 7.9, R`$C\,g(n)$`, 66, { c: "r" }).in("b-0.6"); P.t(8.9, 4.2, "$f(n)$", 66, { c: "b" }).in("a"); P.seg(5.8, 0, 5.8, 10, "q", 4, { dash: "12 14" }).in("b", "fade"); s.table(1420, 540, [["$O(g)$", "at most like $g$"], [R`$\Omega(g)$`, "at least like $g$"], [R`$\Theta(g)$`, "exactly like $g$"], ["$o(g)$", "much slower than $g$"], [R`$\tilde{O}(g)$`, "at most, logs hidden"]], { cw: [260, 520], rh: 130, size: 66, head: false, in: ["a", "c-0.6", "c+1.4", "d-1.4", "e-1.8"] }); } },
+{ draw: (s) => { const P = s.plane({ x: [0, 10], y: [0, 50], box: [160, 170, 900, 720], names: ["$n$", "steps"], grid: false }).in(0.2); [[(x) => 2, "q", R`O(1)`, 10.9, 1.5, "a+0.8"], [(x) => 4 * Math.log2(x + 1), "e", R`O(\log n)`, 11.4, 14, "a+2.4"], [(x) => 2.6 * x, "b", "O(n)", 11, 27, "b-1.4"], [(x) => x * x, "g", "O(n^2)", 8.3, 46, "b+0.6"], [(x) => 2 ** x, "r", "O(2^n)", 4.2, 46, "c-1"]].forEach(([F, c, t, x, y, r]) => { P.fn(F, c).in(r); s.f(P.X(x), P.Y(y), t, 62, { c }).in(r); }); for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) s.box(1450 + j * 50, 300 + i * 50, 42, 42, "g", { o: 0.35, sw: 0, r: 5 }).in(`d+${((i * 8 + j) * 0.015).toFixed(3)}`); s.t(1625, 760, "attention:\nevery token with\nevery token", 56, { c: "g" }).in("d"); } },
+{ draw: (s) => { const P = s.plane({ x: [0, 2000], y: [0, 4000000], box: [200, 190, 1000, 700], names: ["$n$", "steps"], grid: false }).in(0.2); P.fn((x) => 1000 * x, "b").in("a+1"); P.fn((x) => x * x, "r").in("a+2"); s.f(1400, 480, R`1000\,n`, 90, { c: "b" }).in("a+1"); s.f(1400, 250, R`n^2`, 100, { c: "r" }).in("a+2"); P.dot(1000, 1000000, 18, "k").in("b"); P.t(1000, 420000, "$n = 1000$", 60).in("b"); s.t(1520, 780, "$O$ in what?\nwhat is fixed?", 72, { i: true }).in("c-2"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$2n^3 + 100n^2 + n\\log n$", 130, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$O(n^3)$", 92, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$O(\\cdot)$ keeps the growth\nand hides the constant.", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Epsilon and delta", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+{
+ "title": "6.14 Stop the gradient",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "sg[·], detach and Straight-Through: Stopping the Gradient | ML Paper Math 6.14",
+  "about": "Some papers write sg around a term. Its value is used as normal, but no gradient flows back through it. This lesson shows what that means, where it is used, and the straight-through trick for steps that have no slope.",
+  "learn": [
+   "What sg does forwards and backwards",
+   "Targets, teachers and codebooks",
+   "The straight-through trick"
+  ],
+  "references": [
+   "text: van den Oord et al., Neural Discrete Representation Learning, https://arxiv.org/abs/1711.00937",
+   "text: Bengio et al., Estimating or Propagating Gradients Through Stochastic Neurons, https://arxiv.org/abs/1308.3432",
+   "text: Chen and He, Exploring Simple Siamese Representation Learning, https://arxiv.org/abs/2011.10566"
+  ],
+  "tags": [
+   "stop gradient",
+   "straight-through estimator",
+   "detach"
+  ],
+  "next": "7.1 P, p, Pr"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "s g, with brackets. Stop gradient. Forwards, it does nothing: the value goes through as it is. Backwards, it is a wall. No slope comes through.",
+   "pause": 0.55,
+   "chapter": "One way only"
+  },
+  {
+   "id": "s0l2",
+   "text": "So for training, the thing inside is treated like a plain number. In code it is called detach, or stop gradient.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Why would anybody want that? Think of a student and a teacher. The student should move towards the teacher. The teacher should not come to meet the student.",
+   "pause": 0.55,
+   "chapter": "Why do that"
+  },
+  {
+   "id": "s1l2",
+   "text": "So the loss is: student minus s g of teacher, squared. Only the student is pulled. You find this in self-supervised learning, in reinforcement learning, and in distillation.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "A famous example is from V Q V A E. A vector z is replaced by its nearest entry e in a codebook. The loss has two halves, that look almost the same.",
+   "pause": 0.55,
+   "chapter": "Two halves"
+  },
+  {
+   "id": "s2l2",
+   "text": "First: s g of z, minus e. Only the codebook moves. Second: z minus s g of e. Only the encoder moves. With s g, one distance becomes two forces, and each gets its own strength: beta.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "And now the other way round. Rounding has no useful slope: it is a staircase. Flat, then a jump. Nothing can be learned through it.",
+   "pause": 0.55,
+   "chapter": "Straight through"
+  },
+  {
+   "id": "s3l2",
+   "text": "So people cheat. Forwards: round. Backwards: pretend you did not. The straight-through estimator. In a formula: z plus s g, of round z minus z. The value is round z. The slope is that of z.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. Who gets a gradient here, a or b?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "Only b. a is treated like a fixed number.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "s g: the value goes through, the slope does not.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

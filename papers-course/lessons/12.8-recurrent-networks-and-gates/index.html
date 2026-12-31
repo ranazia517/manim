@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>12.8 Recurrent networks and gates</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","other",1],"b":["s0l1","one",2],"c":["s0l1","t",4],"d":["s0l2","network",1],"e":["s0l2","gone",1]},"1":{"a":["s1l1","gates",1],"b":["s1l1","sigmoid",1],"c":["s1l1","open",1],"d":["s1l2","itself",1],"e":["s1l2","different",1]},"2":{"a":["s2l1","of",1],"b":["s2l1","forget",1],"c":["s2l1","take",1],"d":["s2l1","output",1],"e":["s2l2","part",2]},"3":{"a":["s3l1","line",1],"b":["s3l1","change",1],"c":["s3l1","time",1],"d":["s3l2","gate",1],"e":["s3l2","z",2]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="114.47" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="113.27" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "12.8", title: "Recurrent networks and gates", label: "How to read the math in ML papers", thumb: {"tex":"c_t = \\p{r}{f_t} \\odot c_{t-1} + \\p{b}{i_t} \\odot \\tilde c_t","words":"Three gates, one memory"}, scenes: [
+{ draw: (s) => { s.f(960, 220, R`h_t = \tanh\big(\p{w}{W} x_t + \p{u}{U} h_{t-1} + b\big)`, 120).in("a").hl("u", "b-0.6", "r").hl("w", "2", "b"); for (let i = 0; i < 5; i++) { const x = 300 + i * 330, r = `a+${(i * 0.5).toFixed(1)}`; s.box(x, 560, 180, 130, "e", { t: i === 4 ? "$h_t$" : `$h_{${i + 1}}$`, size: 62, o: 0.15 }).in(r); s.dot(x, 800, 52, "b", { t: i === 4 ? "$x_t$" : `$x_{${i + 1}}$`, size: 46 }).in(r); s.arr(x, 740, x, 635, "b", 9).in(r); if (i) s.arr(x - 235, 560, x - 97, 560, "r", 9).in(r); } } },
+{ draw: (s) => { s.f(960, 230, R`\p{g}{g} = \p{s}{\sigma}(W x_t + U h_{t-1} + b)`, 124).in("a+0.2").hl("s", "b-0.4", "r"); const v = [0.9, 0.7, 1.1, 0.8], g = [1, 0, 0.5, 1]; v.forEach((a, i) => { const x = 510 + i * 300; s.t(x, 470, `$${a}$`, 72).in("b+0.4"); s.t(x, 600, `$\\times\\, ${g[i]}$`, 72, { c: g[i] === 0 ? "r" : g[i] === 1 ? "e" : "g" }).in(`c+${(-0.8 + i * 0.2).toFixed(1)}`); s.t(x, 760, `$${+(a * g[i]).toFixed(2)}$`, 78, { c: "b" }).in(`c+${(i * 0.2).toFixed(1)}`); }); s.ln([[420, 680], [1500, 680]], "k", 5).in("c-0.4"); } },
+{ draw: (s) => { [["$f_t = \\sigma(W_f x_t + U_f h_{t-1} + b_f)$", "forget", "r", "b-1"], ["$i_t = \\sigma(W_i x_t + U_i h_{t-1} + b_i)$", "take in", "b", "c-1"], ["$o_t = \\sigma(W_o x_t + U_o h_{t-1} + b_o)$", "show", "e", "d-1"]].forEach(([f, t, c, r], i) => { s.t(740, 190 + i * 125, f, 72, { c }).in(i ? r : 0.5); s.t(1580, 190 + i * 125, t, 64, { i: true, c }).in(r); }); s.f(960, 690, R`c_t = \p{f}{f_t} \odot \p{o}{c_{t-1}} + \p{i}{i_t} \odot \p{n}{\tilde{c}_t}`, 140).in("2+0.6").hl("f", "2+3", "r").hl("i", "e-2.4", "b"); s.t(960, 870, "keep a part, add a part", 64, { i: true }).in("e-0.8"); } },
+{ draw: (s) => { s.ln([[160, 240], [1760, 240]], "g", 18).in(0.3); s.t(960, 160, "memory $c$", 62, { c: "g" }).in(0.4); s.dot(620, 240, 42, "r", { t: "$\\times$", tc: "w", size: 62 }).in("a+0.6"); s.t(620, 340, "$f_t$", 66, { c: "r" }).in("a+0.6"); s.dot(1240, 240, 42, "b", { t: "$+$", tc: "w", size: 62 }).in("a+1"); s.t(1240, 340, "$i_t \\odot \\tilde c_t$", 66, { c: "b" }).in("a+1"); s.f(960, 520, R`h_t = \p{o}{o_t} \odot \tanh(c_t)`, 104).in("d-1.6").hl("o", "d-0.4", "e"); s.f(960, 760, R`\text{GRU:} \;\; h_t = (1 - \p{z}{z_t}) \odot h_{t-1} + \p{z}{z_t} \odot \tilde{h}_t`, 100).in("e-3").hl("z", "e-0.8", "r"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$f_t = 1, \\; i_t = 0, \\quad c_t = \\;?$", 110, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$c_t = c_{t-1}$", 140, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$c_t = f_t \\odot c_{t-1} + i_t \\odot \\tilde c_t$\nkeep a part, add a part", 92, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Graph networks", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>4.4 Datasets, tuples and sequences</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","this",1],"b":["s0l1","outside",1],"c":["s0l2","label",1],"d":["s0l3","counter",1]},"1":{"a":["s1l1","order",1],"b":["s1l1","pair",1],"c":["s1l2","order",1],"d":["s1l2","fine",1]},"2":{"a":["s2l1","forms",1],"b":["s2l1","t",2],"c":["s2l2","before",1],"d":["s2l2","before",2]},"3":{"a":["s3l1","from",1],"b":["s3l1","other",1],"c":["s3l2","test",1],"d":["s3l2","numbers",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="109.92" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="108.72" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "4.4", title: "Datasets, tuples and sequences", label: "How to read the math in ML papers", thumb: {"tex":"\\mathcal{D}=\\{(\\p{r}{x_i},\\p{b}{y_i})\\}_{i=1}^{\\p{g}{N}}","words":"What is a dataset?"}, scenes: [
+{ draw: (s) => { const f = s.f(960, 290, R`\mathcal{D} = \{\, \p{p}{(\p{x}{x_i}, \p{y}{y_i})} \,\}_{\p{c}{i=1}}^{\p{c}{N}}`, 170).in("a-0.4"); f.hl("x", "2+1", "r").hl("y", "c-0.8", "b").hl("c", "d-0.4", "g"); [0, 1, 2, 3].forEach((i) => { const x = 420 + i * 360; s.box(x, 700, 300, 280, "q", { o: 0.05, sw: 3 }).in(`2+${0.6 + i * 0.3}`); if (i < 3) { s.dot(x - 60, 660, 50, ["r", "e", "b"][i]).in(`2+${0.8 + i * 0.3}`); s.ln([[x + 5, 700], [x + 55, 610], [x + 105, 700]], "o", 9, { close: 1 }).in(`2+${0.8 + i * 0.3}`, "fade"); s.t(x, 790, ["“cat”", "“dog”", "“cat”"][i], 58, { c: "b" }).in("c-0.4"); s.f(x, 910, `i = ${i + 1}`, 56, { c: "g" }).in("d"); } else { s.t(x, 690, R`$\cdots$`, 100).in("d"); s.f(x, 910, `i = N`, 56, { c: "g" }).in("d+0.6"); } }); } },
+{ draw: (s) => { s.f(960, 280, R`(3,\, 5) \;\p{n}{\neq}\; (5,\, 3)`, 150).in("a-0.4").hl("n", "a+0.4", "r"); s.f(960, 540, R`\{3,\, 5\} \;\p{n}{=}\; \{5,\, 3\}`, 150).in("2+0.2").hl("n", "c-0.6", "e"); s.t(520, 830, "(the, cat, sat)\norder matters", 66, { c: "r" }).in("c+0.8"); s.t(1400, 830, "{i:a batch of examples}\nany order", 66, { c: "e" }).in("d-1.6"); } },
+{ draw: (s) => { const w = ["The", "cat", "sat", "on", "the", "mat"]; w.forEach((q, i) => { const x = 360 + i * 240; s.box(x, 640, 210, 130, "q", { t: q, size: 64, o: 0.05, tc: "k" }).in(0.3 + i * 0.1); s.f(x, 760, `x_${i + 1}`, 60, { c: "q" }).in(0.3 + i * 0.1); }); s.f(560, 280, R`x_{1:t} = (x_1, \ldots, x_t)`, 88, { c: "b" }).in("a+0.4"); s.f(1400, 280, R`x_{<t} = (x_1, \ldots, x_{t-1})`, 88, { c: "r" }).in("2"); s.box(720, 640, 950, 160, "b", { o: 0.18 }).in("b").out("2"); s.box(720, 640, 950, 160, "r", { o: 0.18 }).in("c-0.4"); s.box(1320, 640, 226, 146, "g", { o: 0.25 }).in("d-1.4"); s.t(1320, 860, "guess $x_t$, here $t = 5$", 56, { c: "g" }).in("d-1.2"); s.t(720, 860, "$t = 4$: the first four", 56, { c: "b" }).in("b").out("2"); } },
+{ draw: (s) => { s.f(960, 300, R`(x_i, y_i) \;\p{w}{\sim}\; p_{\text{data}}`, 150).in("a-0.4").hl("w", "a+0.4", "r"); s.f(960, 440, R`\text{(i.i.d.)}`, 76, { c: "q" }).in("b"); const D = [[R`\mathcal D_{\text{train}}`, 960, "b", "learn here"], [R`\mathcal D_{\text{val}}`, 230, "g", "choose"], [R`\mathcal D_{\text{test}}`, 230, "r", "report"]]; let x = 240; D.forEach(([t, w, c, u], i) => { s.box(x + w / 2, 690, w - 14, 180, c, { o: 0.15 }).in(`c-${(2.2 - i * 0.9).toFixed(1)}`); s.f(x + w / 2, 690, t, 84, { c }).in(`c-${(2.2 - i * 0.9).toFixed(1)}`); s.t(x + w / 2, 830, u, 54, { c: "q" }).in(`c-${(2 - i * 0.9).toFixed(1)}`); x += w; }); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$\\mathcal D = \\{(x_i, y_i, z_i)\\}_{i=1}^{500}$", 130, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "500 triples", 92, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$\\{(x_i, y_i)\\}_{i=1}^{N}$\n$N$ pairs, one after another", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: For all, there exists", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

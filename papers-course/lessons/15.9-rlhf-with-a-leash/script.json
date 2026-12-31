@@ -1,0 +1,89 @@
+{
+ "title": "15.9 RLHF with a leash",
+ "voice": "af_heart",
+ "speed": 0.92,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "RLHF with a Leash: Reward − β KL | ML Paper Math 15.9",
+  "about": "The RLHF objective in one line: get reward, but don't run away from the reference model. This lesson reads both terms, the token-level KL, and the best possible answer in closed form.",
+  "learn": [
+   "π_ref: the frozen start",
+   "What β does",
+   "The solution π_ref · exp(r/β)"
+  ],
+  "references": [
+   "Ziegler et al., Fine-Tuning Language Models from Human Preferences: https://arxiv.org/abs/1909.08593",
+   "Ouyang et al., Training language models to follow instructions with human feedback: https://arxiv.org/abs/2203.02155"
+  ],
+  "tags": [
+   "RLHF",
+   "KL penalty",
+   "alignment"
+  ],
+  "next": "15.10 DPO"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "The model should please the reward model. But it should not run away from what it learned: from good language, from knowledge. So there are two wishes, in one line.",
+   "pause": 0.55,
+   "chapter": "Two wishes"
+  },
+  {
+   "id": "s0l2",
+   "text": "The expected reward, minus beta times the distance to the start model. pi ref is a frozen copy. Beta is the leash: large beta, short leash.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Look at the order in the K L: pi theta stands first. So the average is over the model's own answers. It is the backward K L, from module eight. It says: do not say things that the old model would never say.",
+   "pause": 0.55,
+   "chapter": "Which way round"
+  },
+  {
+   "id": "s1l2",
+   "text": "For text, it is a sum over all tokens: log pi theta minus log pi ref. In code just two lists of log probabilities, subtracted.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Something beautiful: this goal has an exact solution. Take the old model, and multiply each answer by e to the reward over beta. Then make it sum to one.",
+   "pause": 0.55,
+   "chapter": "The perfect answer"
+  },
+  {
+   "id": "s2l2",
+   "text": "Reward zero: the answer keeps its chance. High reward: it is lifted. An answer that was impossible before stays impossible. Keep this formula. The next lesson is built on it.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Beta small: e to r over beta explodes, and only the best answer remains. Beta large: the exponent is nearly zero, and nothing changes. It is a temperature!",
+   "pause": 0.55,
+   "chapter": "Read beta"
+  },
+  {
+   "id": "s3l2",
+   "text": "So in a results table, never look at the reward alone. Ask: at which K L? A fair plot has the K L below and the reward above. The better method is the one whose curve is higher.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Your turn. Beta goes to infinity. Which model do you get?",
+   "pause": 5,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s4l2",
+   "text": "The old one. The factor becomes one for every answer.",
+   "pause": 0.9
+  },
+  {
+   "id": "s5l1",
+   "text": "Get the reward, but pay for the way you go.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

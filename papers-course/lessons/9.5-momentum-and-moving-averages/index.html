@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>9.5 Momentum and moving averages</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","one",1],"b":["s0l1","value",1],"c":["s0l2","signal",1],"d":["s0l2","late",1],"e":["s0l2","later",1]},"1":{"a":["s1l1","again",2],"b":["s1l1","one",1],"c":["s1l1","more",1],"d":["s1l2","fades",1],"e":["s1l2","thousand",1]},"2":{"a":["s2l1","step",1],"b":["s2l1","average",1],"c":["s2l1","up",1],"d":["s2l2","do",1],"e":["s2l2","else",1]},"3":{"a":["s3l1","themselves",1],"b":["s3l1","one",1],"c":["s3l1","copy",2],"d":["s3l2","teacher",1],"e":["s3l2","follower",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="114.47" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="113.27" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "9.5", title: "Momentum and moving averages", label: "How to read the math in ML papers", thumb: {"tex":"m_t = \\p{r}{\\beta}\\, m_{t-1} + (1-\\p{r}{\\beta})\\, g_t","words":"A fading memory"}, scenes: [
+{ draw: (s) => { s.f(960, 200, R`m_t = \p{o}{\beta}\, m_{t-1} + \p{n}{(1 - \beta)}\, g_t`, 118).in(0.3).hl("o", "a-0.4", "r").hl("n", "b-0.6", "b"); const P = s.plane({ x: [0, 100], y: [-1.6, 1.8], box: [200, 340, 1060, 540], grid: false, names: ["$t$", ""] }).in("b"); const u = s.rng(21), g = []; for (let i = 0; i <= 100; i++) g.push((i > 20 ? 0.9 : -0.6) + (u() - 0.5) * 1.3); const run = (b) => { let m = g[0]; return g.map((v, i) => { m = b * m + (1 - b) * v; return [P.X(i), P.Y(m)]; }); }; s.ln(g.map((v, i) => [P.X(i), P.Y(v)]), "l", 4).in("c-0.8", "draw", 1.4); s.ln(run(0.8), "b", 9).in("c", "draw", 1.6); s.ln(run(0.95), "r", 9).in("e-1.8", "draw", 1.4); s.t(1540, 520, "$\\beta = 0.8$", 76, { c: "b" }).in("c+0.4"); s.t(1540, 650, "$\\beta = 0.95$", 76, { c: "r" }).in("e-1.6"); } },
+{ draw: (s) => { s.f(960, 210, R`m_t = (1-\beta)\big(g_t + \beta g_{t-1} + \beta^2 g_{t-2} + \cdots\big)`, 92).in(0.3); const v = Array.from({ length: 24 }, (_, i) => 0.1 * 0.9 ** i); s.bars(190, 720, v, { w: 32, gap: 12, h: 3400, vals: false, c: "b" }).in("a"); s.t(240, 790, "now", 54, { c: "q" }).in("a+0.4"); s.t(1080, 790, "long ago", 54, { c: "q" }).in("c"); s.f(1560, 450, R`\frac{1}{1 - \beta}`, 116, { c: "r" }).in("d+0.4"); s.t(1560, 620, "steps of memory", 60, { c: "r" }).in("d+0.8"); s.t(1560, 760, "$0.9 \\to 10$\n$0.999 \\to 1000$", 64).in("e-2.8"); } },
+{ draw: (s) => { s.f(960, 210, R`\theta_{t+1} = \theta_t - \eta\, \p{m}{m_t}`, 124).in(0.3).hl("m", "a", "r"); const z = [[260, 620]], u = [[260, 620]]; for (let i = 1; i <= 14; i++) { z.push([260 + i * 34, 620 + (i % 2 ? -110 : 110) * (1 - i * 0.02)]); u.push([260 + i * 62, 620 + (i % 2 ? -36 : 30) * Math.exp(-i * 0.3)]); } s.ln(z, "l", 6).in("b-0.4", "draw", 1.4); s.ln(u, "r", 9).in("c-1", "draw", 1.6); s.f(1540, 540, R`m \leftarrow \beta m + (1-\beta) g`, 74, { c: "b" }).in("2"); s.f(1540, 700, R`m \leftarrow \beta m + g`, 74, { c: "e" }).in("d-1"); s.t(1540, 830, "two spellings", 56, { c: "q" }).in("2+0.6"); } },
+{ draw: (s) => { s.f(960, 230, R`\p{b}{\bar\theta} \leftarrow \beta\, \p{c}{\bar\theta} + (1-\beta)\, \theta`, 128).in(0.3).hl("b c", "a+0.6", "r"); const f = [], g = []; const u = s.rng(6); let m = 640; for (let i = 0; i <= 60; i++) { const v = 640 - 170 * (1 - Math.exp(-i / 18)) + (u() - 0.5) * 120; m = i ? 0.88 * m + 0.12 * v : v; f.push([240 + i * 16, v]); g.push([240 + i * 16, m]); } s.ln(f, "b", 5).in("a+0.4", "draw", 2); s.ln(g, "r", 10).in("b-0.6", "draw", 2); [["$\\theta$ fast", "b", "a+0.6"], ["$\\bar\\theta$ slow", "r", "b-0.4"]].forEach(([t, c, r], i) => s.t(1500, 500 + i * 120, t, 76, { c }).in(r)); s.t(960, 850, "sampling copy, target network, teacher", 68, { i: true }).in("d-0.6"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$\\dfrac{1}{1 - 0.99} = \\;?$", 120, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$100$", 140, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$m \\leftarrow \\beta m + (1-\\beta) g$\na fading memory", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Adam, line by line", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>3.10 From formula to code</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","error",1],"b":["s0l1","body",1],"c":["s0l1","sigma",1],"d":["s0l1","n",1],"e":["s0l2","code",1]},"1":{"a":["s1l1","though",1],"b":["s1l1","once",1],"c":["s1l1","divides",1],"d":["s1l2","vanished",1]},"2":{"a":["s2l1","one",1],"b":["s2l1","zero",1],"c":["s2l1","one",4],"d":["s2l2","steps",1]},"3":{"a":["s3l1","code",1],"b":["s3l1","one",1],"c":["s3l1","disappear",1],"d":["s3l2","squared",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="101.13" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="99.93" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "3.10", title: "From formula to code", label: "How to read the math in ML papers", thumb: {"tex":"\\p{r}{\\sum} \\to \\p{b}{\\texttt{for}}","words":"Formula to code"}, scenes: [
+{ draw: (s) => { const f = s.f(960, 260, R`\p{n}{\frac{1}{n}} \p{s}{\sum_{i=1}^{n}} \p{b}{(y_i - \hat{y}_i)^2}`, 115).in(0.3); f.hl("b", "b-0.2", "e").hl("s", "c-0.2", "r").hl("n", "d-0.2", "b"); s.code(420, 560, [["{r:total = 0}", "c"], ["{r:for i in range(n):}", "c+0.4"], ["    total += {e:(y[i] - p[i]) ** 2}", "b+0.2"], ["mse = {b:total / n}", "d"]], 60); } },
+{ draw: (s) => { s.code(470, 250, [["mse = {b:(}{e:(y - p) ** 2}{b:).mean()}", "b-1.4"]], 76); const cols = [["y", ["3", "5", "2"], "b-0.4"], ["p", ["2", "5", "4"], "b"], ["y - p", ["1", "0", "-2"], "b+0.8"], ["** 2", ["1", "0", "4"], "b+3"], ["mean", ["1.67"], "c"]]; cols.forEach(([h, v, r], k) => { const x = 440 + k * 260; s.t(x, 440, h, 56, { cls: "code", c: "q" }).in(r); v.forEach((q, i) => s.t(x, 560 + i * 110, `$${q}$`, 84, { c: k === 4 ? "b" : k > 1 ? "e" : "k" }).in(r)); }); } },
+{ draw: (s) => { const v = ["$3$", "$1$", "$4$", "$1$", "$5$"]; const M = s.mat(1000, 480, [v], { cell: [230, 160], size: 96, grid: true }); M.in(0.3); [0, 1, 2, 3, 4].forEach((k) => { s.f(M.cx(k), 320, `x_${k + 1}`, 84, { c: "r" }).in(`a+${k * 0.12}`); s.t(M.cx(k), 640, `x[${k}]`, 64, { cls: "code", c: "b" }).in(`b+${k * 0.12}`); }); s.t(230, 320, "paper", 66, { c: "r" }).in("a"); s.t(230, 640, "code", 66, { c: "b" }).in("b"); s.t(960, 860, R`$i = 1, \ldots, n \quad\longleftrightarrow\quad$ range(n) $= 0, \ldots, n-1$`, 66).in("2+0.4"); } },
+{ draw: (s) => { s.code(620, 230, [["r = (X ** 2).sum(axis={b:1})", "a-1"]], 70); const M = s.mat(620, 560, [["$1$", "$2$", "$2$"], ["$0$", "$3$", "$4$"]], { cell: [150, 140], size: 88 }); M.in("a+0.6"); M.hl("r0", "b+1", "o"); M.hl("r1", "b+1.4", "o"); s.arr(900, 560, 1060, 560, "q").in("c-0.6"); s.mat(1200, 560, [["$9$"], ["$25$"]], { cell: [150, 140], size: 88, c: "r" }).in("c"); s.f(960, 880, R`r_{\p{i}{i}} = \sum_{\p{j}{j}} X_{\p{i}{i}\p{j}{j}}^2`, 105).in("2").hl("i", "2+0.6", "r").hl("j", "2+1", "b"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "total = 1\nfor x in xs:\n    total = total * x", 72, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$\\prod_i x_i$", 92, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "Inside first, then outside.\nPapers start at 1, code at 0.", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Sets", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

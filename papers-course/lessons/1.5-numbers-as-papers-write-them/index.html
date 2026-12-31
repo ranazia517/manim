@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>1.5 Numbers as papers write them</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","thousand",1],"b":["s0l1","billion",1],"c":["s0l2","thousandth",1],"d":["s0l2","small",1]},"1":{"a":["s1l1","four",1],"b":["s1l2","left",1],"c":["s1l2","three",3],"d":["s1l3","keyboard",1]},"2":{"a":["s2l1","letter",1],"b":["s2l2","years",1],"c":["s2l3","twenty-four",1]},"3":{"a":["s3l1","better",1],"b":["s3l2","points",1],"c":["s3l2","percent",1],"d":["s3l3","means",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="111.12" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="109.92" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "1.5", title: "Numbers as papers write them", label: "How to read the math in ML papers", thumb: {"tex":"\\p{r}{3\\text{e-}4} = \\p{b}{0.0003}","words":"3e-4 means what?"}, scenes: [
+{ draw: (s) => { s.f(960, 200, R`10^{\p{e}{3}} = 1\underbrace{000}_{3}`, 100).in("a-0.6").hl("e", "a", "r"); s.f(960, 430, R`10^{\p{e}{9}} = 1\underbrace{000\,000\,000}_{9}`, 100).in("b-0.6").hl("e", "b", "r"); s.f(960, 700, R`10^{\p{e}{-3}} = \frac{1}{1000} = 0.001`, 100).in("c-1.2").hl("e", "c", "b"); s.t(960, 890, "minus above means small, not negative", 64, { c: "b", i: true }).in("d-0.4"); } },
+{ draw: (s) => { const f = s.f(960, 250, R`\p{m}{3}\p{e}{\text{e}}\p{x}{\text{-}4}`, 190).in("a-1"); f.hl("e", "a+0.8", "r"); s.f(960, 470, R`3 \p{e}{\times 10}^{-4}`, 130).in("2").hl("e", "2+0.8", "r"); const digits = s.f(960, 720, R`0.0003`, 150, { c: "b" }).in("c-0.6"); for (let i = 0; i < 4; i++) s.bend(1150 - i * 77, 630, 1080 - i * 77, 630, 60, "r", 5).in(`b-${(1.2 - i * 0.35).toFixed(2)}`); s.t(960, 910, "not the number $e = 2.718\\ldots$", 60, { c: "q" }).in("d-3"); } },
+{ draw: (s) => { [["K", "thousand", "10^3"], ["M", "million", "10^6"], ["B", "billion", "10^9"], ["T", "trillion", "10^{12}"]].forEach(([k, w, p], i) => { const x = 360 + i * 400; s.box(x, 330, 320, 330, ["r", "b", "e", "p"][i]).in(`a+${0.4 + i * 1.1}`); s.t(x, 240, k, 130, { c: ["r", "b", "e", "p"][i] }).in(`a+${0.4 + i * 1.1}`); s.t(x, 350, w, 54).in(`a+${0.4 + i * 1.1}`); s.f(x, 435, p, 60, { c: "q" }).in(`a+${0.4 + i * 1.1}`); }); s.f(960, 640, R`175\text{B} = 175\,000\,000\,000`, 100).in("2"); s.t(960, 770, "one a second: more than 5,500 years", 62, { c: "r", i: true }).in("b-2.4"); s.t(960, 920, "memory: 1 K may be $2^{10} = 1024$", 56, { c: "q" }).in("c-1.5"); } },
+{ draw: (s) => { const b = s.bars(420, 860, [50, 55], { h: 10, w: 190, gap: 90, c: ["b", "r"], f: (v) => v.toFixed(0) + "%", size: 60, labels: ["before", "after"], ls: 52 }).in(0.2); s.f(1330, 330, R`55 - 50 = 5`, 100, { c: "r" }).in("b-0.3"); s.t(1330, 430, "percentage points", 60).in("b"); s.f(1330, 630, R`\frac{55-50}{50} = 10\%`, 100, { c: "p" }).in("c-1.6"); s.t(1330, 780, "relative improvement", 60).in("c"); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$2\\text{e-}3 = \\;?$", 88, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "$0.002$", 92, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "e-4: move the point\n4 places to the left", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Brackets and hidden multiplication", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

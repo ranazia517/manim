@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>12.10 Embeddings and lookup</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","numbers",1],"b":["s0l1","e",1],"c":["s0l1","vector",1],"d":["s0l2","model",1],"e":["s0l2","learned",1]},"1":{"a":["s1l1","instead",1],"b":["s1l1","vector",1],"c":["s1l1","place",1],"d":["s1l2","row",1],"e":["s1l2","lookup",1]},"2":{"a":["s2l1","together",1],"b":["s2l1","meaning",1],"c":["s2l1","queen",1],"d":["s2l2","literally",1],"e":["s2l2","everything",1]},"3":{"a":["s3l1","word",1],"b":["s3l1","row",1],"c":["s3l1","logits",1],"d":["s3l2","end",1],"e":["s3l2","unembedding",1]},"4":{},"5":{}};</script>
+<script src="../../shared/paper.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="113.19" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="111.99" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "12.10", title: "Embeddings and lookup", label: "How to read the math in ML papers", thumb: {"tex":"\\p{r}{e_i}^\\top \\p{b}{E} = \\text{row } i","words":"A table of meanings"}, scenes: [
+{ draw: (s) => { const u = s.rng(12), W = ["the", "cat", "dog", "tree", "seven"]; const m = W.map(() => [...Array(6)].map(() => +(u() * 2 - 1).toFixed(1))); s.mat(870, 470, m, { cell: [150, 110], heat: "b", size: 46 }).in("b-0.6"); W.forEach((w, i) => s.t(280, 250 + i * 110, w, 64).in(0.3 + i * 0.1)); s.box(870, 360, 906, 112, "r", { o: 0, sw: 12 }).in("c-1").out("2+0.6"); s.f(1600, 380, R`E \in \R^{\p{v}{V} \times \p{d}{d}}`, 104).in("2").hl("v", "2+0.6", "g").hl("d", "d-1", "e"); s.t(870, 830, "$d$: the width of the model", 62, { c: "e" }).in("d-0.6"); } },
+{ draw: (s) => { const m = [[2, 1, 4], [7, 3, 5], [0, 6, 1], [8, 2, 2]]; s.mat(480, 360, [[0, 1, 0, 0]], { cell: [120, 110], size: 64, br: true, c: "r" }).in("b-0.4"); s.mat(1060, 360, m, { cell: [130, 105], size: 60, br: true }).in("a"); s.box(1060, 307, 400, 104, "r", { o: 0.12, sw: 8 }).in("2+1.6"); s.t(1330, 360, "$=$", 90).in("d-1.4"); s.mat(1600, 360, [m[1]], { cell: [130, 110], size: 60, br: true, c: "r" }).in("d-0.6"); s.f(960, 760, R`\p{e}{e_2}^\top E = \text{row } 2 \text{ of } E`, 116).in("d").hl("e", "d+0.4", "r"); } },
+{ draw: (s) => { const P = s.plane({ x: [0, 10], y: [0, 6], box: [260, 170, 1080, 670], grid: false, bare: true, names: ["", ""] }); [["man", 1.6, 1.4, "b"], ["woman", 4.6, 0.9, "b"], ["king", 3, 4.6, "r"], ["queen", 6, 4.1, "r"], ["cat", 8.2, 2.2, "e"], ["dog", 8.9, 2.9, "e"], ["tiger", 8.1, 3.5, "e"]].forEach(([w, x, y, c], i) => { P.dot(x, y, 18, c).in(0.3 + i * 0.1); P.t(x, y - 0.5, w, 58, { c }).in(0.3 + i * 0.1); }); P.vec(1.6, 1.4, 4.6, 0.9, "g", 11).in("b+1.6"); P.vec(3, 4.6, 6, 4.1, "g", 11).in("c-0.6"); s.t(1620, 440, "king\n$-$ man\n$+$ woman\n$\\approx$ queen", 70).in("b+1.8"); } },
+{ draw: (s) => { s.f(960, 260, R`p = \softmax\big(\p{e}{E}\, \p{h}{h}\big)`, 150).in("b-1").hl("h", "b-0.4", "r").hl("e", "b+0.4", "b"); s.bars(430, 800, [0.9, 3.1, 1.6, 0.5, 0.3, 0.7], { w: 130, gap: 82, h: 85, vals: true, dp: 1, c: "b", labels: ["the", "cat", "dog", "tree", "seven", "on"], ls: 54, ly: 52 }).in("b+1.4"); s.t(1650, 480, "tied: the same $E$", 58, { c: "q" }).in("d-0.2"); s.t(1650, 600, "or a second, $W_U$", 58, { c: "q" }).in("e-0.8"); s.t(960, 110, "from a vector to a word", 56, { c: "q" }).in(0.3); } },
+{ draw: (s) => { s.t(960, 220, "Your turn", 60, { c: "r" }); s.t(960, 440, "$e_i \\in \\{0, 1\\}^{50\\,000}$", 130, { w: 1640 }).in(0.5); const a = s.R("1.end"), b = s.R("2"), n = s.box(960, 660, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("1.end-0.2", "fade").out("2-0.1"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); s.t(960, 720, "one", 150, { c: "b", w: 1640 }).in("2"); } },
+{ draw: (s) => { s.t(960, 470, "$e_i^\\top E = $ row $i$\na lookup, written as a product", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Symmetry and equivariance", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>
