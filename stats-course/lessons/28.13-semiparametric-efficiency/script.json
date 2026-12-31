@@ -1,0 +1,179 @@
+{
+ "title": "28.13 Semiparametric efficiency",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Double Machine Learning and the Efficient Influence Function | Statistics 28.13",
+  "about": "You want one number, but the world around it is infinitely complicated. Let machine learning handle the complicated part, and protect your number with orthogonality, two chances and cross-fitting.",
+  "learn": [
+   "One number, a complicated world",
+   "Why plugging in goes wrong",
+   "Errors that multiply",
+   "Two chances",
+   "Cross-fitting",
+   "The end of the module"
+  ],
+  "references": [
+   "Chernozhukov and others, 2018: https://doi.org/10.1111/ectj.12097",
+   "Van der Laan and Rubin, 2006: https://doi.org/10.2202/1557-4679.1043",
+   "Robins, Rotnitzky and Zhao, 1994: https://doi.org/10.1080/01621459.1994.10476818",
+   "Robinson, 1988: https://doi.org/10.2307/1912705"
+  ],
+  "tags": [
+   "double machine learning",
+   "semiparametric efficiency",
+   "targeted learning",
+   "doubly robust",
+   "cross-fitting",
+   "causal inference"
+  ],
+  "next": "29.1 The Neyman-Pearson lemma"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "In America, some companies offer a pension account with tax benefits. Do people save more because of it? Families whose company offers it own nineteen thousand five hundred dollars more, on average. But they also earn more, are older, and better educated. You want one single number: the effect.",
+   "pause": 0.55,
+   "chapter": "One number"
+  },
+  {
+   "id": "s0l2",
+   "text": "But for that, you have to know how wealth depends on income, age, education, family. Is that a straight line? Certainly not. Nobody knows the shape. So the model's got two parts: one number that you care about, and an infinitely complicated rest that you don't. The rest's called a nuisance. Models like this are called semiparametric.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "In the past, people wrote down a linear model for the rest, and hoped. Today, there are random forests, boosting and neural networks that find the shape by themselves. Can you simply use them? Yes, but not simply. There's a trap, and there's a beautiful theory that gets you out of it. It brings together nearly everything from this module: influence functions, efficiency, bias, and the sandwich.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The obvious idea: teach a forest to predict the rest, subtract it, and estimate theta from what's left. Let's simulate that, a thousand times, with a true effect of one. This is what comes out. A neat bell, but standing in the wrong place!",
+   "pause": 0.55,
+   "chapter": "Plug in"
+  },
+  {
+   "id": "s1l2",
+   "text": "Why? Machine learning shrinks. We've just praised that for two lessons: a little bias, much less variance. For predictions, that's wonderful. But what the method has left out of the rest now sits in what's left over. And since the rest is connected to the treatment, your effect picks it up.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "And more data only help slowly. The bias of a flexible method shrinks more slowly than one over root n. But your standard error does shrink like that. So the interval gets narrower and narrower, around the wrong value. With a million data, you'd be extremely sure, and wrong. That's the trap: a good prediction isn't automatically a good estimate.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "The way out has two steps, and you've known it since regression. Predict the wealth from the rest, and keep the residuals. Predict the treatment from the rest, too, and keep those residuals. Then regress residual on residual. That's what Frisch and Waugh did with straight lines. Here, any machine may do the predicting.",
+   "pause": 0.55,
+   "chapter": "Orthogonal"
+  },
+  {
+   "id": "s2l2",
+   "text": "And what does it bring? In the picture's the same simulation once more, the same machine, equally imperfect. But now the bell stands where it should! Because the two errors don't add up any more. They get multiplied. Ten percent wrong here, ten percent there: that makes one percent.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "That's called orthogonal. The estimating equation's flat in the direction of the rest: small errors there make no difference to a first approximation. It's as with a seesaw's pivot: wiggle it a little, and hardly anything moves. That's why it's enough if both machines are reasonably good, better than n to the minus one quarter, say the theorists. Then theta behaves as if you'd known the whole rest exactly.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Where does such an equation come from? From the influence function! For every target quantity, there's one that has the smallest variance, among all that work without assumptions about the rest. It's the efficient influence function. And its variance is the wall: the Cramér-Rao bound for a world with infinitely many parameters.",
+   "pause": 0.55,
+   "chapter": "Two chances"
+  },
+  {
+   "id": "s3l2",
+   "text": "For the average effect of a treatment, it looks like this. A prediction of the outcome, with and without treatment. Plus a correction: the residual, weighted by the propensity score. You know it from module nineteen, as the doubly robust estimator. If the outcome model's right, then the correction's zero on average. If the propensity's right, then the correction repairs the prediction.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "So two chances. One of them has to work. And if both are nearly right, then it's the best there is: no method without further assumptions is more precise. Jamie Robins and his colleagues found that in the nineties. Mark van der Laan builds the correction directly into the model instead, so that no impossible values can come out: that's targeted learning. The two are siblings. Same influence function, the same wall, a different way of getting there.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "One detail's missing, and it's important. If the forest has seen a person, then it knows them a little by heart. Their residual's too small. So never predict anyone with a machine that's trained on them! Cut the data into five parts. Train on four, predict the fifth. And go round, until everyone's had their turn.",
+   "pause": 0.55,
+   "chapter": "Cross-fitting"
+  },
+  {
+   "id": "s4l2",
+   "text": "That's cross-fitting. You know it from module twenty-four as cross-validation, only here it's not for choosing a model, but for protecting the estimate. Nothing's thrown away, everybody counts in the end. In software, it's three lines: choose a machine for the outcome, one for the treatment, off you go.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And the pension accounts? With income, age and education taken into account, the nineteen and a half thousand turn into about seven thousand seven hundred. And whether it was a forest, boosting or a network hardly made a difference. That's a good sign. But one thing no machine can do for you: if an important cause wasn't measured, then it's missing here, too. The assumptions from module nineteen stay. Only the shape is now free.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "That was the theory of estimation. Look back for a moment. Sufficiency: what the data know. Fisher information: how much. The Cramér-Rao wall: how good you can get. Maximum likelihood: how to get there. The sandwich: what if the model's wrong.",
+   "pause": 0.55,
+   "chapter": "End"
+  },
+  {
+   "id": "s5l2",
+   "text": "M-estimators: choose for yourself what an error costs. The influence function: what one point can do. Decision theory: what does good mean. James-Stein and empirical Bayes: many problems help each other. And today: one number, protected from an infinitely complicated world.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "One thread runs through all of it: an estimate's an average of influences. Whoever understands this sentence can read almost any modern paper on methods. Take this with you: predict with machines, but estimate with orthogonality. Two errors, multiplied, are small. In the next module, we do the same for testing: what's the best test there can be? And we begin with a lemma that fits in a single line.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Both machines are twenty percent off. How large is the leftover error, roughly?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Why do you predict each part with a machine trained on the other parts?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. A very important cause wasn't measured. Does double machine learning help?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: four percent.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: because otherwise, it knows the people by heart.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Let machines predict, but protect your number: residuals on residuals. Two errors, multiplied, are small.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

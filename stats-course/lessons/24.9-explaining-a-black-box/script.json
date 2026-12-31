@@ -1,0 +1,178 @@
+{
+ "title": "24.9 Explaining a black box",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Opening the Black Box: Permutation, Partial Dependence and SHAP | Statistics 24.9",
+  "about": "Boosting forecasts better than your regression, but it won't tell you why. So we question it: what if we shuffle this column? What if every house were bigger? And who's to blame for this one price? Three tools, and the traps in each of them.",
+  "learn": [
+   "Which variables count?",
+   "The twin trap",
+   "What does it do?",
+   "One single house",
+   "Don't believe everything",
+   "Explain or simplify?"
+  ],
+  "references": [
+   "Fisher, Rudin and Dominici, All models are wrong, but many are useful, 2019: https://arxiv.org/abs/1801.01489",
+   "Lundberg and Lee, A unified approach to interpreting model predictions, 2017: https://arxiv.org/abs/1705.07874",
+   "Molnar, Interpretable Machine Learning: https://christophm.github.io/interpretable-ml-book/"
+  ],
+  "tags": [
+   "interpretable machine learning",
+   "SHAP",
+   "permutation importance",
+   "partial dependence",
+   "explainable AI",
+   "black box"
+  ],
+  "next": "24.10 Conformal prediction"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Our boosting model's got five hundred trees. Nobody can read that. But you can question it like a witness! First question: which variables do you really need? The trick's wonderfully simple. Take the test houses, and shuffle one column. The living areas, say, are dealt out at random like cards. Everything else stays as it is.",
+   "pause": 0.55,
+   "chapter": "Which count?"
+  },
+  {
+   "id": "s0l2",
+   "text": "Now the model forecasts with false living areas. How much worse does it get? If it gets a lot worse, it was relying on them. If nothing happens, it didn't need the column at all. That's called permutation importance. You know the shuffling from the permutation tests in module eight.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "The living area: twenty-four thousand dollars worse. The year of building: thirteen. The cellar: twelve. Then the garage, and a long tail of small stuff. Do it on test data, not on learning data. Otherwise you'll also be praising what's only been learned by heart. And shuffle several times, and take the average, because each time's a bit different.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Look at the very bottom. Bathrooms: zero! So do bathrooms not matter for the price? In the regression, they did. The answer: they've got twins. A house with three bathrooms is large and new. If you shuffle the bathrooms, the model still knows the area and the year, and hardly notices anything.",
+   "pause": 0.55,
+   "chapter": "Twins"
+  },
+  {
+   "id": "s1l2",
+   "text": "Two variables that say the same thing share the importance. Or one of them gets it all, and the other one goes away empty-handed. That's the multicollinearity from module eleven in a new coat. So never say: this variable's unimportant. Say: the model doesn't need it, as long as it has the others.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "And something else goes wrong. By shuffling, you make houses that don't exist. Three hundred square metres, and one single bedroom. Fifty square metres with four bathrooms! The model's never seen anything like that, and has to guess there. So the number may be measuring nonsense. What helps? Shuffle whole groups of related variables together. Or leave the column out altogether, learn anew, and look how much is lost. That costs time, but it's an honest answer.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Second question: what does the model do with the living area? Take all the houses, and pretend that each of them has sixty square metres. Forecast, average. Then eighty square metres, a hundred, and so on. The curve that comes out's called partial dependence. From sixty to a hundred eighty, it climbs nicely. Then come a few steps, and at the top there's not much data left. The marks at the bottom show where the houses are.",
+   "pause": 0.55,
+   "chapter": "What does it do?"
+  },
+  {
+   "id": "s2l2",
+   "text": "For the year of building, you see something that no line would've found. Until nineteen eighty, it goes up slowly. Then, in the nineties, a jump. New houses are a class of their own.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "But an average can hide a lot. So also draw the curve for every single house. Those are called ICE curves. If they all run in parallel, everything's fine. If some climb steeply and others stay flat, there's an interaction. Look at the one at the bottom: for this house, more space hardly brings anything. An old, run-down house doesn't get valuable by being larger. The average would never have told you.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Third question, and that's the one people really ask: why this forecast for my house? Here's one. A hundred fourteen square metres, built in nineteen eighteen, in very good condition. The model says a hundred forty-seven thousand. The average of all houses is a hundred eighty-four. So where do the missing thirty-seven thousand come from?",
+   "pause": 0.55,
+   "chapter": "One house"
+  },
+  {
+   "id": "s3l2",
+   "text": "You share it out among the variables. The age: minus nineteen. The small cellar: minus eighteen. The area: minus sixteen. The good condition: plus fourteen! The little garage: minus eight and a half. The location: plus twelve. And a few small bits. If you add it all up, you get exactly from the average to the forecast. Nothing left over. That's the beauty of it.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "They're called SHAP values, after Lloyd Shapley, a game theorist. His question from nineteen fifty-three: several players win a prize together. What's a fair share for each one? His answer: let them come into the room in every possible order, look at how much each one adds on arrival, and take the average. Here, the players are the variables, and the prize is the forecast. It costs a lot of computing, but for trees there's a fast way. It actually sold for a hundred thirty-seven, by the way.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Now be careful, this is where it gets dangerous. These numbers explain the model. Not the world! Minus nineteen for the year nineteen eighteen doesn't mean that your house would be worth nineteen thousand more if it were newer. It only means that the model's subtracted that. If the model relies on umbrellas, SHAP will tell you quite correctly: the umbrella added thirty percent rain.",
+   "pause": 0.55,
+   "chapter": "Don't believe"
+  },
+  {
+   "id": "s4l2",
+   "text": "Whoever turns that into advice, such as add a bathroom, and you'll get so much more, is making exactly the mistake from the first lesson of this module. For that, you need a causal question, and module twenty-one.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Second trap: the reference. Compared with what? With the average house, or with houses of the same age? Change the comparison, and all the shares change. Third: twins. They share the blame, and nobody knows whether it's fair. And fourth: two models that forecast equally well can give very different reasons. If you only ever show one, you're telling one story among many. So check: does the explanation stay the same with another model, with another seed, with another half of the data?",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So when do you explain a black box, and when do you do without one? First, always look at the gap. Regression: twenty-nine. Boosting: twenty-one and a half. If the gap's small, take the simple model. It doesn't need any explaining, you can simply read it.",
+   "pause": 0.55,
+   "chapter": "Simpler?"
+  },
+  {
+   "id": "s5l2",
+   "text": "Second, use the black box as a teacher. It shows you a jump in the nineties, and that space is worth more in a new house than in an old one. We put both into the regression, a handful of extra columns: twenty-six instead of twenty-nine! Forty percent of the gap's gone. And you've still got a model that you can read, with standard errors that you can stand behind.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Third, it depends on what's at stake. For a film recommendation, no one needs a reason. For a loan, for a prison sentence, or for a diagnosis, people have a right to one. And there, the statistician Cynthia Rudin says: don't explain black boxes afterwards. Build models from the start that you can understand. An explanation that's only nearly right is no comfort to someone who's been turned down. The common mistake? To put a colourful SHAP picture into the report, and believe that the thinking's been done.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. You shuffle a column, and the test mistake stays the same. What does that mean?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Average one hundred eighty, SHAP values plus twenty, minus five, minus fifteen. Forecast?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. SHAP says that a second bathroom adds eight thousand. Will you build one?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: the model doesn't need it, as long as it has the others.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: one hundred eighty. They cancel out.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: not for that reason. It explains the model, not the world.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "You can question a black box. But it only ever tells you about itself, and not about the world.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

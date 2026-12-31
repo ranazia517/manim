@@ -1,0 +1,178 @@
+{
+ "title": "16.8 Mixed models for yes or no and counts",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "GLMMs: Mixed Models for Yes/No Data and Counts | Statistics 16.8",
+  "about": "Fifty children, tested again and again: are the bacteria still there, yes or no? We put random effects into a logistic regression and meet a surprise: the effect for one person is larger than the effect for the population. Then we look at how such models are calculated, and at counts.",
+  "learn": [
+   "Yes or no, five times",
+   "The model",
+   "The average is flatter",
+   "Two honest answers",
+   "How it's calculated",
+   "Counts and practice"
+  ],
+  "references": [
+   "Breslow and Clayton, Approximate inference in generalized linear mixed models, 1993: https://doi.org/10.1080/01621459.1993.10594284",
+   "Bolker and colleagues, Generalized linear mixed models: a practical guide, 2009: https://doi.org/10.1016/j.tree.2008.10.008",
+   "Bacteria data, R package MASS: https://vincentarelbundock.github.io/Rdatasets/doc/MASS/bacteria.html"
+  ],
+  "tags": [
+   "glmm",
+   "generalized linear mixed model",
+   "mixed logistic regression",
+   "conditional",
+   "marginal",
+   "glmer"
+  ],
+  "next": "16.9 Generalised estimating equations"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Fifty children with an ear infection. Some get a drug, the others a placebo. And up to five times in eleven weeks, a test: are the bacteria still there, yes or no?",
+   "pause": 0.55,
+   "chapter": "Five tests each"
+  },
+  {
+   "id": "s0l2",
+   "text": "Two hundred twenty tests, from fifty children. With placebo, the test's positive in eighty-eight percent of the cases. With the drug, in seventy-five. An ordinary logistic regression says: an odds ratio of zero point four, and significant.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "But look at the rows. This child is positive five times. That one, almost never. The tests of a child belong together, so they aren't two hundred twenty independent proofs. We need both: the logistic curve from module thirteen, and the random levels from this one. Together they're called a generalized linear mixed model, or GLMM.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The model's quickly written down. On the left, the log odds that child i is positive at visit j. On the right, the drug, the time, and u i: how stubborn is this child's infection?",
+   "pause": 0.55,
+   "chapter": "The model"
+  },
+  {
+   "id": "s1l2",
+   "text": "u i again comes from a bell curve. Its standard deviation is one point three five, but on the scale of the log odds. Is that a lot? For a child one standard deviation above, the odds are almost four times as high as for the middle one.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "In R, it's glmer, with a g, and family binomial. And there's no residual sigma any more: in a yes-or-no model, the scatter's already given by the probability. If you still want an ICC, take pi squared over three for the residual variance. Here, that gives zero point three six.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "And now for the surprise. Think of many children, each with their own curve. All have exactly the same steepness, but each is shifted to the left or to the right.",
+   "pause": 0.55,
+   "chapter": "Flatter"
+  },
+  {
+   "id": "s2l2",
+   "text": "Now take the mean over all of them at every point. What do you expect? The same curve? Watch. It's flatter! Because where some have long arrived at the top, others are still at the bottom.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "So there are two slopes. The steep one's the effect for one person. The flat one's the effect on the average of the population. With a straight line, both would be the same, because the average of parallel lines is a parallel line. With curves, they aren't. And the more different the people are, the flatter the average becomes. Nobody's calculated wrongly: they're answers to two questions.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "In our data, it looks like this. The GLMM says: an odds ratio of zero point three four. That's conditional, for one and the same child: with the drug, instead of without.",
+   "pause": 0.55,
+   "chapter": "Two answers"
+  },
+  {
+   "id": "s3l2",
+   "text": "And if you calculate the mean over all the children, it's about zero point four two. That's marginal: for the whole population. Both are correct, and neither's the better one.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "The mother asks: what does it do for my child? Conditional. The health ministry asks: how many cases fewer in the country? Marginal. The usual rule of thumb: divide by the square root of one plus zero point three five times the variance. Here, that's a factor of about zero point eight. And always say which one you mean. Otherwise, two studies seem to contradict each other, and only their questions are different. The good part: probabilities are easy to compare. Report those, too.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "How does the computer calculate that? There's a problem. Nobody knows the level of each child. So for each one, you've got to average the likelihood over all possible levels, weighted with the bell curve. That's an integral, and it has no formula.",
+   "pause": 0.55,
+   "chapter": "How?"
+  },
+  {
+   "id": "s4l2",
+   "text": "So it's approximated. The quick way is called Laplace: replace the hill under the integral by a bell curve that has the same peak. Usually very good. More accurate is the quadrature: calculate it at several points, and add up.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "With only one random intercept, take ten or twenty-five points. It costs almost nothing. For complicated models, only Laplace remains, or Bayesian simulation. Beware of the old method PQL. With yes-or-no data and small groups, it pulls the effects towards zero.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "The same thing works for counts. Ticks on birds, accidents per crossing, seizures per patient. The Poisson model from module thirteen gets a random level for each group.",
+   "pause": 0.55,
+   "chapter": "Practice"
+  },
+  {
+   "id": "s5l2",
+   "text": "There's a pretty trick for overdispersion: give every single row its own random effect. That catches the additional scatter that a Poisson can't explain. Or you take the negative binomial.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Three rules from practice. First: check the overdispersion, as always. Second: rare events in small groups give you hardly any information. Fifty children sound like a lot, but only the ones that change say something about time. And third: for very large data, start with a simple model and build it up slowly. Such a model may take hours. And if you only want the average for the population? Then there's an easier way. Next lesson.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The conditional odds ratio is three. Is the marginal one larger or smaller?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The variance of the levels is zero. What then?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. A city plans a vaccination. Conditional or marginal?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: smaller. Closer to one.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: both are the same.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: marginal.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "One person's effect and the population's effect are two different numbers.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

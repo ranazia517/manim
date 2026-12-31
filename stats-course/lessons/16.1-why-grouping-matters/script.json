@@ -1,0 +1,178 @@
+{
+ "title": "16.1 Why grouping matters",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Grouped Data and the Intraclass Correlation (ICC) Explained | Statistics 16.1",
+  "about": "4,059 pupils in 65 schools sound like a lot of information. But pupils of one school resemble each other, and so the data are worth only about 358 independent ones. We measure this resemblance with the intraclass correlation, compute the design effect, and see a standard error grow threefold.",
+  "learn": [
+   "Rows that know each other",
+   "The intraclass correlation",
+   "How much is my data worth?",
+   "False certainty",
+   "Two bad ways out",
+   "The way out"
+  ],
+  "references": [
+   "Bates and colleagues, Fitting linear mixed-effects models using lme4, 2015: https://doi.org/10.18637/jss.v067.i01",
+   "Exam data, R package mlmRev: https://vincentarelbundock.github.io/Rdatasets/doc/mlmRev/Exam.html",
+   "Diez, Cetinkaya-Rundel and Barr, OpenIntro Statistics (free): https://www.openintro.org/book/os/"
+  ],
+  "tags": [
+   "intraclass correlation",
+   "icc",
+   "multilevel model",
+   "mixed model",
+   "design effect",
+   "clustered data"
+  ],
+  "next": "16.2 Random intercepts"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Sixty-five schools in London, four thousand fifty-nine pupils, and one exam at sixteen. A large study! Every row's a pupil. And so far, we've always assumed that every row stands for itself.",
+   "pause": 0.55,
+   "chapter": "They know each other"
+  },
+  {
+   "id": "s0l2",
+   "text": "But two pupils of the same school have the same teachers, the same rooms, similar neighbours. If you know how one did, you can already guess a little about the other. The rows know each other.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "That's everywhere. Patients in a hospital. Trees in a forest. Workers in a company. And the most common kind: the same person, measured many times. Whoever ignores that makes the most expensive mistake in applied statistics. And nobody warns you: the computer calculates without a word.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "How strongly do they resemble each other? Split the variation into two parts. Between the schools: how far apart are their means? And within the schools: how far do the pupils scatter around their own mean?",
+   "pause": 0.55,
+   "chapter": "The ICC"
+  },
+  {
+   "id": "s1l2",
+   "text": "The share of the first in the whole is called the intraclass correlation, ICC for short. If it's zero, the schools are only randomly drawn heaps. If it's one, all the pupils of a school are identical.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Here, it's zero point one seven. So a sixth of all the differences lies between the schools, and five sixths within. That number has a second meaning, too: it's the correlation of two random pupils from the same school. Sounds small. Don't let it fool you.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Because now comes the number that surprises everyone: the design effect. One plus, the group size minus one, times the ICC.",
+   "pause": 0.55,
+   "chapter": "What is it worth?"
+  },
+  {
+   "id": "s2l2",
+   "text": "On average, there are about sixty-two pupils in a school. Sixty-one times zero point one seven, plus one: eleven! The variance of the mean is eleven times as large as with independent pupils. So four thousand fifty-nine pupils are worth as much as about three hundred sixty independent ones.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "That's why a small correlation is so dangerous: it's multiplied by the size of the group. And look at the limit. If you ask more and more pupils in the same schools, it helps less and less. The value never climbs above a wall: the number of schools, divided by the ICC. Here: three hundred eighty-seven. So it's better to have more schools than more pupils.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "What does that do to a regression? A question about the schools themselves: are pupils better in girls' schools? Twenty of the sixty-five are girls' schools.",
+   "pause": 0.55,
+   "chapter": "False certainty"
+  },
+  {
+   "id": "s3l2",
+   "text": "The ordinary regression says: yes, by zero point two one standard deviations, with a standard error of zero point zero two six. Eight standard errors! Overwhelming.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "But the truth: we don't have four thousand girls and boys to compare here. We have sixty-five schools. Honestly calculated, the standard error is zero point zero eight. More than three times as large. It's still there, but clearly less certain. With many small effects, this difference decides everything. And it's worst for variables that belong to the group: a school type, a law in a country, a treatment for a whole ward.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "How do you get out of this? There are two quick ways. One: take the mean of each school, and calculate with sixty-five rows. That's honest, and for simple questions quite okay.",
+   "pause": 0.55,
+   "chapter": "Bad ways out"
+  },
+  {
+   "id": "s4l2",
+   "text": "But you lose everything that happens inside the schools. And a school with two pupils counts as much as one with a hundred ninety-eight. Two: give every school its own switch, sixty-four dummy variables. That removes all the differences between the schools.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Then the slopes inside are clean. But you can't ask about girls' schools any more: that's already in the switches. And for a school with two pupils, the estimate jumps around wildly. The first way pretends that the pupils don't exist. The second, that the schools have nothing to do with each other.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "There's a third way, in the middle, and it's one of the best ideas in statistics. Every school gets its own level. But these levels aren't completely free: they come from a common distribution.",
+   "pause": 0.55,
+   "chapter": "The way out"
+  },
+  {
+   "id": "s5l2",
+   "text": "So the schools are different, but they're all schools. What you learn about sixty of them helps you with the sixty-first. That's called a mixed model, or a multilevel model.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "It knows both levels at the same time. It asks questions about pupils and about schools, and gives each the right number of degrees of freedom. The whole module is about it. And because the best example isn't a school, but tired lorry drivers, we'll go into a sleep laboratory in the next lesson. Until then, look at your own data: which rows know each other?",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Ten patients per ward, ICC zero point one. How large is the design effect?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. One thousand measurements of the same ten people. How many people do you have?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. The ICC is zero. What's the design effect?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: one point nine.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: ten.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: one. Nothing is lost.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Count the groups, not only the rows.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

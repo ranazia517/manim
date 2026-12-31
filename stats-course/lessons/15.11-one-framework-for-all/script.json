@@ -1,0 +1,178 @@
+{
+ "title": "15.11 One framework for all",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Generalized Linear Models: The One Framework Behind Them All | Statistics 15.11",
+  "about": "Linear, logistic, Poisson, gamma: four names, one machine. We open it up: the exponential family, the variance function, the canonical link, and the one algorithm that fits them all by asking for weighted least squares again and again. Then a map for choosing, and what the framework still cannot do.",
+  "learn": [
+   "Three choices",
+   "The exponential family",
+   "The variance function",
+   "The natural link",
+   "One algorithm",
+   "A map, and its edge"
+  ],
+  "references": [
+   "Nelder and Wedderburn, Generalized Linear Models, 1972: https://doi.org/10.2307/2344614",
+   "Jørgensen, Exponential dispersion models and extensions, 1992: https://doi.org/10.2307/1403498",
+   "Cetinkaya-Rundel and Hardin, Introduction to Modern Statistics (free): https://openintro-ims.netlify.app/"
+  ],
+  "tags": [
+   "generalized linear models",
+   "exponential family",
+   "link function",
+   "variance function",
+   "irls",
+   "canonical link"
+  ],
+  "next": "16.1 Why grouping matters"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Here's the whole module on one page. Every model we've built has the same three parts. The line: all your variables, with their slopes. The link: the bridge to the mean. And the distribution: how the values scatter around this mean.",
+   "pause": 0.55,
+   "chapter": "Three choices"
+  },
+  {
+   "id": "s0l2",
+   "text": "Turn the dials. Identity and normal: linear regression. Logit and binomial: logistic. Log and Poisson: counts. Log and gamma: money. And you may mix, too. Log with binomial: risk ratios instead of odds ratios. Identity with Poisson: additional cases instead of factors.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "So you no longer ask: what's the name of the test that I need? You ask three questions. What does my answer look like? On which scale do the effects add up? What belongs in the line?",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Why does that work with these distributions, and not with any? Because they're relatives. They can all be written in the same form. It's called the exponential family.",
+   "pause": 0.55,
+   "chapter": "The family"
+  },
+  {
+   "id": "s1l2",
+   "text": "It looks unfriendly, but there's only one idea in it: the data y and the parameter theta meet at a single place, as a simple product. Everything else is only packaging. Take Poisson, take its logarithm: y times log of mu, minus mu. There it is: theta is the logarithm of mu.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "And then something wonderful happens. This function b knows everything. Take its first derivative, and you get the mean. Take the second, and you get the variance. That's why, in this family, the mean and the variance are tied together. Once you've chosen the one, you know the other.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "This tie has a name: the variance function. It says how the spread grows with the mean. And it's the true fingerprint of each distribution.",
+   "pause": 0.55,
+   "chapter": "Variance function"
+  },
+  {
+   "id": "s2l2",
+   "text": "Normal: always the same, a flat line. Poisson: equal to the mean. Gamma: the mean squared. Binomial: a hill, largest at fifty percent. And the negative binomial begins like Poisson, and then rises like gamma.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Now comes the surprise. For the slopes, the method needs only this function, and not the whole distribution. In nineteen seventy-four, Wedderburn noticed that. So you may invent a variance function yourself, without having any distribution for it. That's called quasi-likelihood. You've already used it: quasi-Poisson.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "And why the logit, of all things? Because it's the natural one. If the line is exactly the theta of the family, the link is called canonical. For the binomial, that's the logit. For Poisson, the logarithm. For the normal distribution, no link at all.",
+   "pause": 0.55,
+   "chapter": "The natural link"
+  },
+  {
+   "id": "s3l2",
+   "text": "This has beautiful consequences. The hill of the likelihood has only one summit. And the predictions add up exactly to the observations: if thirty people were ill, the predicted probabilities add up to thirty, in every group in your model.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "But it's no duty. For gamma, the canonical link would be one over the mean, and nobody can interpret that. So everyone takes the logarithm. Choose the link by what people understand, and by what fits. Statistics is allowed to be practical.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "And one single algorithm fits them all. Start with a rough guess. Then pretend that the problem's a straight line: put each point onto the line's scale, and give it a weight. Certain points a lot, uncertain ones little.",
+   "pause": 0.55,
+   "chapter": "One algorithm"
+  },
+  {
+   "id": "s4l2",
+   "text": "Now simply do the least squares that you've known since module twelve. That gives a new line. With it, new weights. And again. And again. After a few rounds, nothing moves any more.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "It's called iteratively reweighted least squares. So the old straight line lives inside each of these models. And everything you've learned about it still holds: leverage, splines, interactions, robust standard errors, ridge and lasso. You don't have to learn it again.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So here's your map. Yes or no: logistic. Several boxes: multinomial, or ordinal if there's an order. Counts: Poisson, and if they vary too much, negative binomial. Amounts: gamma. Zeros and amounts: Tweedie, or two parts.",
+   "pause": 0.55,
+   "chapter": "A map"
+  },
+  {
+   "id": "s5l2",
+   "text": "And then always the same four steps: draw it, fit it, check it, and say it in plain numbers. Not log-odds, but: of a hundred people, twelve instead of seven.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "One thing, though, this whole family can't do. It assumes that each row stands for itself. But pupils sit in classes. Patients lie in hospitals. And the same person comes back five times. Rows like that know each other. If you ignore it, you'll be much too sure. That's what the next module's about: data in groups.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Which link and distribution does ordinary linear regression have?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The variance grows with the square of the mean. Which distribution?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. You only know the mean and the variance function. Can you estimate the slopes?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: identity, and normal.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: gamma.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: yes. Quasi-likelihood.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Not ten models, but three choices: the line, the link, and the distribution.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

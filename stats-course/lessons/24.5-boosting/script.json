@@ -1,0 +1,178 @@
+{
+ "title": "24.5 Boosting",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Boosting: Learning from Mistakes | Statistics 24.5",
+  "about": "A forest asks everybody at once. Boosting asks one after the other, and everyone only repairs what the ones before have got wrong. Small steps, tiny trees, and a brake: that's how the method works that has won so many forecasting competitions on tables.",
+  "learn": [
+   "One repairs the other",
+   "Small steps",
+   "How deep?",
+   "Stop in time",
+   "Any loss you like",
+   "Forest or boosting?"
+  ],
+  "references": [
+   "Friedman, Greedy function approximation: a gradient boosting machine, 2001: https://doi.org/10.1214/aos/1013203451",
+   "Hastie, Tibshirani and Friedman, The Elements of Statistical Learning: https://hastie.su.domains/ElemStatLearn/",
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/"
+  ],
+  "tags": [
+   "boosting",
+   "gradient boosting",
+   "xgboost",
+   "lightgbm",
+   "machine learning",
+   "early stopping"
+  ],
+  "next": "24.6 Nearest neighbours and kernels"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "How do you play golf? The first shot goes roughly in the right direction. The second one starts from where the ball's lying. Each shot only has to deal with the distance that's left. That's boosting! We start with the average. Then we look at the residuals, what's left over. And a tiny tree tries to guess exactly these residuals.",
+   "pause": 0.55,
+   "chapter": "Repair"
+  },
+  {
+   "id": "s0l2",
+   "text": "It may ask only one question, so it's got a single step. We add it, but not all of it, only a part. Then we look at what's left now, and the next little tree takes care of that. After five trees, it's still clumsy. After twenty, you can see the shape. After a hundred and fifty, it fits.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Every single tree's laughably weak. One question! But one after the other, each of them repairing the rest, they get strong. That's exactly the other way round from the forest. There: strong, nervous trees, all at the same time, averaged. Here: weak, stiff trees, one after the other, added up. The forest fights variance. Boosting fights bias.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Only add part of it. How large a part? That's called the learning rate, and it's the most important screw. Let's try it with our houses. Rate one: each tree repairs as much as it can. After two trees, it's as good as it'll ever be, with a mistake of thirty-five. After that, it gets worse! It overcorrects, runs after the noise, and never comes back.",
+   "pause": 0.55,
+   "chapter": "Small steps"
+  },
+  {
+   "id": "s1l2",
+   "text": "With zero point three, it's twenty-five. With zero point zero five, only a twentieth each time, it goes slowly. After fifty trees, still at twenty-five. After five hundred, at twenty-one and a half. The slowest gets the furthest!",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Why? With small steps, many different trees have a say on the same spot. If one of them's running after a stupid outlier, it doesn't do much damage, and the next can put it right. It's like parking: many small movements of the wheel instead of one big jerk. It costs computing time, nothing else. The rule: make the rate as small as your patience allows, say zero point zero five, and find the number of trees by checking on held-out data.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "How large may the little trees be? With just one question each, they're called stumps. Then each tree uses only one variable, and the whole thing's a sum: something for the area, plus something for the year, plus something for the garage. An additive model, like in module thirteen. Interactions? Not possible.",
+   "pause": 0.55,
+   "chapter": "How deep?"
+  },
+  {
+   "id": "s2l2",
+   "text": "With the houses, the stumps get to twenty-six. Better than the regression, because they can bend. With two questions in a row, a tree can say: large and new. That's an interaction between two. Twenty-two. With four levels: twenty-one. Beyond that, there's rarely much to gain. Between two and eight's the usual range.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "So the depth isn't just a number you try out. It says what kind of world you believe in. How many things have to come together at the same time, for something to happen? If the stumps are already as good as the deep ones, you've found out something wonderful: there are no important interactions. Then you may as well take the additive model. And that one can be drawn.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "In the forest, you couldn't have too many trees. With boosting, you can! Each new tree makes the model more flexible. At some point there's nothing left to learn, and it starts to learn the noise by heart. The mistake on the learning data goes on falling, the one on new data turns round. With large steps, quickly. With small ones, slowly, but it does.",
+   "pause": 0.55,
+   "chapter": "Stop!"
+  },
+  {
+   "id": "s3l2",
+   "text": "So you need someone to call stop. Put aside a few of the learning houses, a validation set. After each tree, look at how good it is on those. If nothing's got any better for fifty trees, stop, and go back to the best place. That's called early stopping. It's a brake, just like the penalty in ridge regression, only on the time axis.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "But watch out for a trap. The data that tells you when to stop has helped to build the model. So it's no longer an honest judge! For the final mark, you need a third pile that nobody's ever touched. Learn, choose, judge: three piles. I've sinned a little here myself: the curves you saw were drawn on the test houses. For showing you, that's fine. For a report, it'd be cheating.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Why's it called gradient boosting? With squared mistakes, what's left is simply the residual: truth minus forecast. Now look at it differently. The squared mistake's a hill, and the residual's precisely the direction in which it goes downhill fastest. The negative gradient. So each tree takes one step downhill, not with a few numbers as in ordinary optimisation, but with a whole function.",
+   "pause": 0.55,
+   "chapter": "Any loss"
+  },
+  {
+   "id": "s4l2",
+   "text": "That was Jerome Friedman's idea, and it's got a big consequence. You may put in any loss you like! Absolute mistakes, if outliers bother you. Then the tree only learns the sign: too high, or too low. For yes and no: the logistic loss. What's left then is simply truth minus probability. For counts: Poisson. For survival times: the Cox model. For quantiles, too, and we'll need that for intervals.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "So boosting isn't a rival to everything you've learned in this course. It takes over the likelihood from your favourite model, and only replaces the straight line by something flexible. If you've understood generalized linear models, you've understood gradient boosting as well. Same loss, same link, only that eta is now a sum of little trees.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Forest or boosting? The forest: hardly any screws, hard to break, works at once. Boosting: more screws, needs care, but usually a bit better. With our houses, twenty-one and a half against twenty-three. Look at how small this difference is, compared with what the good variables brought.",
+   "pause": 0.55,
+   "chapter": "Which one?"
+  },
+  {
+   "id": "s5l2",
+   "text": "You'll come across the names X G Boost, LightGBM and CatBoost. They're all the same idea, built very fast, and with extra brakes: they shrink the leaves, and each tree only gets to see part of the rows and columns. The bit of chance from the forest, borrowed. For ordinary tables with rows and columns, they're often still among the best, even next to huge neural networks. For pictures and language, it's a different story.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "The common mistake? To turn the screws for days, until the last tenth's been squeezed out, and to forget what for. Nobody will notice a hundred dollars. But everybody'll notice if the forecast's nonsense for a house by the river, because you had only three of those. Look at the worst mistakes, one by one! You'll learn more from that than from the next thousand trees.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Truth's two hundred, forecast so far one sixty, learning rate point one. The next tree's perfect. New forecast?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Can you have too many trees in boosting?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Stumps are as good as deep trees. What does that tell you?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: one hundred sixty-four. A tenth of forty.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: yes. In a forest you can't, here you can.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: there are no important interactions.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Boosting means: look at what's left, repair a little of it, and stop in time.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

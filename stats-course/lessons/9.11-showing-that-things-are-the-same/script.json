@@ -1,0 +1,177 @@
+{
+ "title": "9.11 Showing that things are the same",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Equivalence Tests: How to Show That Two Things Are the Same | Statistics 9.11",
+  "about": "Sometimes you want to show that there is no difference: the cheaper medicine works just as well, the new machine is just as exact. A large p-value cannot show that. You need a margin, and an interval that fits inside it. We go through equivalence, the two one-sided tests, and non-inferiority.",
+  "learn": [
+   "When the same is good news",
+   "Why a large p is not enough",
+   "The margin",
+   "Does the interval fit?",
+   "Two one-sided tests",
+   "Not worse: non-inferiority"
+  ],
+  "references": [
+   "Daniel Lakens, Equivalence Tests: A Practical Primer, 2017: https://doi.org/10.1177/1948550617697177",
+   "FDA, Statistical Approaches to Establishing Bioequivalence: https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/FDA/Statistical-Approaches-to-Establishing-Bioequivalence.pdf",
+   "statsmodels, ttost_ind: https://www.statsmodels.org/stable/generated/statsmodels.stats.weightstats.ttost_ind.html"
+  ],
+  "tags": [
+   "equivalence test",
+   "tost",
+   "non-inferiority",
+   "bioequivalence",
+   "confidence interval"
+  ],
+  "next": "9.12 Many tests at once"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Two pills lie in front of you. One is expensive. The other has the same substance, and costs a quarter. Does it work just as well?",
+   "pause": 0.55,
+   "chapter": "When the same is good"
+  },
+  {
+   "id": "s0l2",
+   "text": "Here, you hope for no difference. That is new! All our tests so far were made to find a difference. A cheaper battery, a shorter course, a new sensor instead of the old one: very often, the good news is: it is the same.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "But how do you prove that two things are equal? Strictly speaking: you can't. They are never equal down to the last digit. But you can show something that is just as useful: the difference is too small to matter.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The obvious way is wrong. You do a normal test. P is zero point five, no significant difference. So you write: both work equally well. Stop!",
+   "pause": 0.55,
+   "chapter": "Large p is not enough"
+  },
+  {
+   "id": "s1l2",
+   "text": "You know this mistake: absence of evidence. And here, it is even dangerous. Because then the worst study would be the best. Take five patients, measure badly, and almost surely, p is large.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "So whoever does sloppy work would be rewarded! We need the opposite. The null hypothesis must now be: they differ. And the study must work hard to reject that. So we turn the burden of proof around.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "First, you must say what you mean by the same. How large may the difference be, so that it still doesn't matter? This border is called the equivalence margin.",
+   "pause": 0.55,
+   "chapter": "The margin"
+  },
+  {
+   "id": "s2l2",
+   "text": "Say, the pills lower the blood pressure. Doctors decide: three points up or down, nobody would notice. So the margin is three, on both sides. Everything in between counts as the same.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Choose this margin before the study, and with people who know the matter. This is the heart of the whole method. With a very wide margin, everything is equal. A bicycle and a car then need the same time to the bakery, give or take one hour.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "And now the test is only a look. Calculate the interval of the difference, and ask: does it lie completely between the two margins?",
+   "pause": 0.55,
+   "chapter": "Does it fit?"
+  },
+  {
+   "id": "s3l2",
+   "text": "Study A: from minus one point two to one point eight. Completely inside. So the pills are equivalent. Study B: from minus two to four. It sticks out. So: not shown. Maybe they are the same, maybe not.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Study C is funny: from zero point four to two point two. Zero is outside, so there is a significant difference! And still, everything lies inside the margins. So: different, but irrelevant. And study D lies completely beyond the margin. This one is really better. One picture, and you understand all cases.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "The official name is: two one-sided tests. The first one asks: is the difference surely above minus three? The second one: is it surely below plus three? Only if both say yes, you have shown equivalence.",
+   "pause": 0.55,
+   "chapter": "Two tests"
+  },
+  {
+   "id": "s4l2",
+   "text": "And here is a small surprise. Each of these tests uses five percent on one side. So the interval that fits is the ninety percent interval, and not the ninety-five.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "This is exactly how cheaper copies of medicines are approved. The amount in the blood is compared as a ratio. The ninety percent interval must lie between eighty and one hundred twenty-five percent. Why not one hundred twenty? Because on the logarithm, eighty and one hundred twenty-five are equally far from one. Four fifths, and five fourths.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Often, one side is enough. A new treatment has fewer side effects. It need not be better, it only must not be much worse. This is called non-inferiority.",
+   "pause": 0.55,
+   "chapter": "Not worse"
+  },
+  {
+   "id": "s5l2",
+   "text": "Then there is only one margin, on the bad side. The interval must stay to the right of it. How far it goes on the good side doesn't matter.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "In Python, there is a function for equivalence. You give it the two groups, and the two margins. And plan enough people: to show equality, you often need more than to show a difference. So the next time someone says that two things are the same, ask two questions. Within which margin? And where is the interval?",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The margin is plus or minus five. The ninety percent interval goes from minus two to four. What do you conclude?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The same margin, but the interval goes from minus one to seven?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Someone writes: p equals zero point six, so both are equal. What is missing?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: equivalent. It lies completely inside.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: not shown. It sticks out.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: a margin, and the interval.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "To show that two things are the same, the whole interval must fit between the margins.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

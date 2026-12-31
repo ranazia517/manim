@@ -1,0 +1,460 @@
+1
+00:00:02,300 --> 00:00:05,990
+Up to now, you could've shuffled
+our data like a pack of cards.
+
+2
+00:00:06,070 --> 00:00:10,000
+Person seventeen before person
+three: it didn't matter.
+
+3
+00:00:10,080 --> 00:00:13,329
+Nothing changes in the mean,
+nothing in the regression.
+
+4
+00:00:13,879 --> 00:00:17,790
+Now that's over. In a time series,
+the order's everything.
+
+5
+00:00:17,870 --> 00:00:19,910
+Here are twelve numbers, shuffled.
+
+6
+00:00:19,990 --> 00:00:24,700
+Not very exciting. And now in their
+real order: there's a story in it.
+
+7
+00:00:24,780 --> 00:00:26,950
+Every value knows its neighbours.
+
+8
+00:00:27,030 --> 00:00:31,543
+Today's similar to yesterday,
+and this July's similar to last July.
+
+9
+00:00:32,093 --> 00:00:36,160
+The data remember. That's a curse,
+because almost every formula
+
+10
+00:00:36,240 --> 00:00:40,330
+so far assumed that the observations
+are independent of each other.
+
+11
+00:00:40,410 --> 00:00:44,000
+If you use them anyway,
+your errors are much too small.
+
+12
+00:00:44,080 --> 00:00:47,430
+But it's also a gift: if the
+past's stuck in the present,
+
+13
+00:00:47,510 --> 00:00:50,200
+then the present tells us
+something about the future.
+
+14
+00:00:50,280 --> 00:00:55,091
+We can forecast! This module's
+about both: the curse and the gift.
+
+15
+00:00:56,091 --> 00:00:59,070
+Here's the most famous
+curve in the business.
+
+16
+00:00:59,150 --> 00:01:01,390
+Airline passengers around the world,
+
+17
+00:01:01,470 --> 00:01:06,070
+in thousands per month, from nineteen
+forty-nine to nineteen sixty.
+
+18
+00:01:06,150 --> 00:01:10,213
+It starts at a hundred and twelve
+and ends at four hundred thirty-two.
+
+19
+00:01:10,763 --> 00:01:16,710
+Take your time and describe it. First: it
+goes up. Long, steadily, without a break.
+
+20
+00:01:16,790 --> 00:01:22,750
+That's the trend. Second: it swings. Every
+summer a peak, every November a valley.
+
+21
+00:01:22,830 --> 00:01:26,315
+Always the same, year after
+year. That's the season.
+
+22
+00:01:26,865 --> 00:01:30,880
+Third: it trembles a little.
+That's the rest, the noise.
+
+23
+00:01:30,960 --> 00:01:34,490
+And did you notice a fourth thing?
+The swings are getting larger.
+
+24
+00:01:34,570 --> 00:01:38,370
+In the first year, there were forty-four
+thousand between valley and peak.
+
+25
+00:01:38,450 --> 00:01:41,600
+In the last one,
+two hundred thirty-two thousand.
+
+26
+00:01:41,680 --> 00:01:44,660
+That'll matter in a moment.
+So always draw first. Before any formula,
+
+27
+00:01:44,740 --> 00:01:49,393
+ask four questions: trend, season,
+noise, and does the swing grow?
+
+28
+00:01:50,393 --> 00:01:52,100
+How do we get hold of the trend?
+
+29
+00:01:52,180 --> 00:01:57,190
+With a sliding mean. Put a window
+over twelve months and take the mean.
+
+30
+00:01:57,270 --> 00:02:01,770
+In it, there's exactly one of each
+month: one July, one November.
+
+31
+00:02:01,850 --> 00:02:03,812
+The season cancels itself out.
+
+32
+00:02:04,362 --> 00:02:09,710
+Now slide the window along, month by
+month. The mean draws a smooth line.
+
+33
+00:02:09,790 --> 00:02:15,080
+A small subtlety: twelve's an even number,
+so the middle lies between two months.
+
+34
+00:02:15,160 --> 00:02:19,189
+That's why you take thirteen,
+and count the two at the edges only half.
+
+35
+00:02:19,739 --> 00:02:24,120
+Here's the trend: from a hundred
+twenty-seven to four hundred seventy-five.
+
+36
+00:02:24,200 --> 00:02:27,300
+The price: at both ends,
+six months are missing,
+
+37
+00:02:27,380 --> 00:02:30,090
+because the window
+sticks out over the edge.
+
+38
+00:02:30,170 --> 00:02:33,810
+And right there, at the end,
+is where we're most curious.
+
+39
+00:02:33,890 --> 00:02:38,880
+Modern methods like S T L use local
+smoothing instead, as in module fourteen.
+
+40
+00:02:38,960 --> 00:02:42,590
+They get to the edge, and aren't
+upset by a single wild month.
+
+41
+00:02:42,670 --> 00:02:44,208
+But the idea's the same.
+
+42
+00:02:45,208 --> 00:02:49,570
+Now remove the trend. Divide
+every month by the trend value.
+
+43
+00:02:49,650 --> 00:02:51,780
+What's left swings around one.
+
+44
+00:02:51,860 --> 00:02:57,300
+Then collect all the Januaries and take
+their mean, all the Februaries, and so on.
+
+45
+00:02:57,380 --> 00:02:59,779
+Twelve numbers: the seasonal pattern.
+
+46
+00:03:00,329 --> 00:03:02,620
+July: one point two three.
+
+47
+00:03:02,700 --> 00:03:07,100
+So in July, there are twenty-three
+percent more passengers than the trend.
+
+48
+00:03:07,180 --> 00:03:12,390
+August nearly as many. November zero
+point eight: twenty percent fewer.
+
+49
+00:03:12,470 --> 00:03:15,795
+And in March there's a
+little bump. Easter, perhaps?
+
+50
+00:03:16,345 --> 00:03:19,270
+What's that good for?
+For seasonal adjustment.
+
+51
+00:03:19,350 --> 00:03:23,300
+If the number of unemployed
+rises in January, that's no news.
+
+52
+00:03:23,380 --> 00:03:27,680
+It does that every year. So statistical
+offices divide the season out,
+
+53
+00:03:27,760 --> 00:03:31,190
+and what you read in the
+newspaper is the adjusted value.
+
+54
+00:03:31,270 --> 00:03:34,330
+Only then can you compare
+January with December.
+
+55
+00:03:34,410 --> 00:03:40,040
+But careful: if the season itself changes
+slowly, one fixed pattern isn't enough.
+
+56
+00:03:40,120 --> 00:03:42,351
+Then S T L lets it wander, too.
+
+57
+00:03:43,351 --> 00:03:47,150
+There are two recipes for
+putting the parts together.
+
+58
+00:03:47,230 --> 00:03:49,550
+Add: trend plus season plus noise.
+
+59
+00:03:49,630 --> 00:03:53,210
+Then every summer brings the
+same number of extra passengers,
+
+60
+00:03:53,290 --> 00:03:59,800
+for example fifty thousand. Or multiply:
+trend times season times noise.
+
+61
+00:03:59,880 --> 00:04:02,508
+Then every summer brings
+the same percentage.
+
+62
+00:04:03,058 --> 00:04:06,900
+Which one's right? You've seen it:
+the swing grew with the level.
+
+63
+00:04:06,980 --> 00:04:12,210
+Forty-four at the start, two hundred
+thirty-two at the end. So multiply.
+
+64
+00:04:12,290 --> 00:04:16,580
+And there's a nice trick for that,
+from module eight: take the logarithm.
+
+65
+00:04:16,660 --> 00:04:18,397
+It turns times into plus.
+
+66
+00:04:18,947 --> 00:04:23,980
+Look at what happens to the curve. The
+growing swings become equally high waves,
+
+67
+00:04:24,060 --> 00:04:26,760
+and the bent trend
+becomes nearly straight.
+
+68
+00:04:26,840 --> 00:04:29,510
+On this scale, all the simple tools work,
+
+69
+00:04:29,590 --> 00:04:33,860
+and that's why nearly everybody
+takes logs first with this data set.
+
+70
+00:04:33,940 --> 00:04:37,520
+At the end, you go back with
+the exponential function.
+
+71
+00:04:37,600 --> 00:04:42,349
+If the swing stays the same size even
+at high levels, leave it as it is.
+
+72
+00:04:43,349 --> 00:04:47,510
+So let's lay the parts under
+each other. The data. The trend.
+
+73
+00:04:47,590 --> 00:04:53,740
+The season. And at the bottom, the rest:
+what neither trend nor season can explain.
+
+74
+00:04:53,820 --> 00:04:56,917
+It's got a standard deviation
+of only three percent.
+
+75
+00:04:57,467 --> 00:05:00,130
+This rest is the most interesting part.
+
+76
+00:05:00,210 --> 00:05:03,880
+If it looks like pure noise,
+then we've got everything out.
+
+77
+00:05:03,960 --> 00:05:07,360
+If there's still a pattern in it,
+then we've overlooked something.
+
+78
+00:05:07,440 --> 00:05:09,100
+And if a single month sticks out,
+
+79
+00:05:09,180 --> 00:05:13,318
+that's news: a strike,
+a storm, a mistake in the file.
+
+80
+00:05:13,868 --> 00:05:18,230
+With these data, a strong pattern really
+is left: at the beginning and the end,
+
+81
+00:05:18,310 --> 00:05:22,380
+the rest swings, because the season's
+changed a little over the years.
+
+82
+00:05:22,460 --> 00:05:24,840
+One fixed pattern didn't quite fit.
+
+83
+00:05:24,920 --> 00:05:29,610
+So decomposing is a pair of glasses,
+not a model. It shows you what's there.
+
+84
+00:05:29,690 --> 00:05:33,220
+But it can't tell you how the next
+value depends on the last one.
+
+85
+00:05:33,300 --> 00:05:35,600
+For that, we need to measure memory.
+
+86
+00:05:35,680 --> 00:05:38,764
+How? With a correlation
+of the series with itself.
+
+87
+00:05:39,764 --> 00:05:41,940
+Your turn. Here are three problems.
+
+88
+00:05:42,490 --> 00:05:46,266
+One. Weekly pattern in daily data.
+How wide is your window?
+
+89
+00:05:47,066 --> 00:05:51,080
+Two. Trend two hundred,
+July factor one point two three.
+
+90
+00:05:51,160 --> 00:05:52,698
+What do you expect in July?
+
+91
+00:05:53,498 --> 00:05:58,750
+Three. In December, twenty thousand extra
+guests, every year, whatever the level.
+
+92
+00:05:58,830 --> 00:06:00,346
+Add or multiply?
+
+93
+00:06:01,046 --> 00:06:02,838
+Stop the video, and try them.
+
+94
+00:06:08,838 --> 00:06:10,225
+One: seven days.
+
+95
+00:06:10,925 --> 00:06:12,802
+Two: two hundred forty-six.
+
+96
+00:06:13,502 --> 00:06:14,702
+Three: add.
+
+97
+00:06:15,669 --> 00:06:19,914
+Draw first. Then take it apart:
+trend, season, and what's left.

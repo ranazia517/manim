@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>3.1 Scatter plots</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","two",1],"b":["s0l1","temperature",1],"c":["s0l2","cones",1],"d":["s0l2","dot",1],"e":["s0l2","one",3],"f":["s0l3","plot",1],"g":["s0l3","you",2]},"1":{"z":["s1l1","words",1],"a":["s1l1","positive",1],"b":["s1l2","price",1],"c":["s1l2","negative",1],"d":["s1l3","all",1],"e":["s1l3","nothing",1]},"2":{"z":["s2l1","form",1],"a":["s2l1","line",1],"b":["s2l2","curve",1],"c":["s2l2","again",1],"d":["s2l3","groups",1],"e":["s2l3","yet",1],"f":["s2l3","again",1]},"3":{"z":["s3l1","strength",1],"a":["s3l1","strong",1],"b":["s3l1","weak",1],"c":["s3l2","steep",1],"d":["s3l2","away",1],"e":["s3l2","it",3],"f":["s3l3","units",1],"g":["s3l3","same",1]},"4":{"z":["s4l1","points",1],"a":["s4l1","dangerous",1],"b":["s4l2","upwards",1],"c":["s4l2","right",1],"d":["s4l3","pattern",1],"e":["s4l3","fit",1],"f":["s4l3","story",1]},"5":{"z":["s5l1","problem",1],"a":["s5l1","blob",1],"b":["s5l1","many",1],"c":["s5l2","help",1],"d":["s5l2","transparent",1],"e":["s5l2","jitter",1],"f":["s5l2","count",1],"g":["s5l3","points",1],"h":["s5l3","with",1]},"6":{},"7":{}};</script>
+<script src="../../shared/paper.js"></script>
+<script src="../../shared/stats.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="266.37" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="265.17" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "3.1", title: "Scatter plots", label: "Statistics for data analysis, from zero to expert", thumb: {"scene":0,"at":"e+0.6","words":"One dot, one day","c":"b","view":[200,130,1600]}, scenes: [
+{ name: "One dot, one day", draw: (s) => {
+        const P = s.plane({ x: [10, 36], y: [0, 260], box: [330, 190, 1260, 640], step: [5, 50], ticks: true, names: ["temperature, °C", "cones sold"], nx: -170, ny: 60 }).in("b-0.6"); s.t(960, 420, "a hot day, more ice cream?", 96, { i: true, c: "o" }).in(0.4).out("b-0.9"); s.people(s.rows(960, 640, 7, 1, 150), 120, "b").in(0.8, 1.2).out("b-0.9");
+        const D = s.pairs(12, 60, 0.9).map(([x, y]) => [23 + x * 4.6, 128 + y * 40]).filter(([x, y]) => x > 11 && x < 35.5 && y > 5 && y < 250); s.ln([[P.X(20), P.Y(0)], [P.X(20), P.Y(100)]], "o", 7).in("c-1").out("3-0.2"); s.ln([[P.X(10), P.Y(100)], [P.X(20), P.Y(100)]], "o", 7).in("c-0.2").out("3-0.2"); P.dot(20, 100, 20, "o").in("d-0.6");
+        s.t(P.X(20) + 30, P.Y(100) + 44, "20 °C, 100 cones", 52, { c: "o", a: "l" }).in("d-0.4").out("e-1"); s.pops(D.map(([x, y]) => [P.X(x), P.Y(y)]), "b", 13, "e-0.8", 3.6); s.t(560, 250, "scatter plot", 88, { c: "e" }).in("f-0.6"); s.t(560, 345, "one dot = one day", 60, { i: true }).in("f+0.8");
+      } },
+{ name: "Direction", draw: (s) => {
+        [["positive", 0.88, "e", 0.3, "a", "temperature", "cones", 380], ["negative", -0.88, "r", "2+0.1", "c", "age of the car", "price", 960], ["none", 0, "q", "3+0.1", "d", "last digit", "height", 1540]].forEach(([w, r, c, m, k, X, Y, x], i) => { const y = 480; s.ln([[x - 230, y - 230], [x - 230, y + 230], [x + 250, y + 230]], "k", 5).in(m); s.pops(s.pairs(20 + i, 55, r).filter((p) => Math.abs(p[0]) < 2.4 && Math.abs(p[1]) < 2.4).map(([a, b]) => [x + a * 90, y - b * 85]), c === "q" ? "p" : c, 11, m, 1.4); s.t(x, y + 285, X, 50, { c: "q" }).in(m); s.t(x - 160, y - 275, Y, 50, { c: "q" }).in(m); s.t(x, 890, w, 90, { c: c === "q" ? "p" : c }).in(`${k}-0.5`); if (r) s.arr(x - 170, y + 160 * Math.sign(r), x + 190, y - 170 * Math.sign(r), "o", 14).in(`${k}-0.3`); }); s.t(960, 1000, "1. direction", 64, { i: true }).in("z+0.6");
+      } },
+{ name: "Form", draw: (s) => {
+        const u = s.rng(31), W = [380, 960, 1540], y = 480, M = ["a-1.4", "2+0.1", "3+0.1"]; W.forEach((x, i) => s.ln([[x - 230, y - 230], [x - 230, y + 230], [x + 250, y + 230]], "k", 5).in(M[i]));
+        s.pops(s.pairs(33, 50, 0.95).filter((p) => Math.abs(p[0]) < 2.3).map(([a, b]) => [W[0] + a * 90, y - b * 82]), "b", 11, M[0], 1.2); s.ln([[W[0] - 200, y + 180], [W[0] + 215, y - 195]], "o", 8).in("a");
+        const C = Array.from({ length: 50 }, (_, i) => { const t = i / 49; return [W[1] - 200 + t * 420, y + 170 - 330 * (1 - (2 * t - 1.02) ** 2) + u.g() * 22]; }); s.pops(C, "e", 11, M[1], 1.2); s.ln("M" + Array.from({ length: 41 }, (_, i) => { const t = i / 40; return `${W[1] - 200 + t * 420} ${y + 170 - 330 * (1 - (2 * t - 1.02) ** 2)}`; }).join("L"), "o", 8).in("c-1.4"); s.t(W[1], y + 285, "water", 50, { c: "q" }).in(M[1]);
+        const G = Array.from({ length: 56 }, (_, i) => (i % 2 ? [W[2] - 100 + u.g() * 42, y + 90 + u.g() * 42] : [W[2] + 120 + u.g() * 40, y - 100 + u.g() * 42])); const A = s.pops(G, "q", 11, M[2], 1.2); s.cloud(G.filter((_, i) => i % 2), "p", 13, 1).in("f-1.4"); s.cloud(G.filter((_, i) => i % 2 === 0), "o", 13, 1).in("f-1.4"); s.t(W[2] - 100, y + 285, "cats", 56, { c: "p" }).in("f-1.4"); s.t(W[2] + 120, y + 285, "dogs", 56, { c: "o" }).in("f-1.4");
+        ["line", "curve", "groups"].forEach((w, i) => s.t(W[i], 890, w, 90, { c: "bep"[i] }).in(["a-0.4", "b-0.4", "d-0.4"][i])); s.t(960, 1000, "2. form", 64, { i: true }).in("z-0.2");
+      } },
+{ name: "Strength is not steepness", draw: (s) => {
+        const o = (n) => n.out("2-0.1"), f = (x, y, seed, r, sl, c, m, cb) => { cb(s.ln([[x - 330, y - 260], [x - 330, y + 260], [x + 330, y + 260]], "k", 5).in(m)); s.pairs(seed, 70, r).filter((p) => Math.abs(p[0]) < 2.4 && Math.abs(p[1]) < 2.3).forEach(([a, b], i) => cb(s.dot(x + a * 125, y - b * sl, 12, c).in(typeof m === "number" ? m + i * 0.015 : `${m}+${(i * 0.015).toFixed(2)}`))); };
+        f(520, 500, 41, 0.97, 100, "e", 0.3, o); f(1400, 500, 42, 0.45, 100, "r", 0.5, o); o(s.t(520, 850, "strong", 90, { c: "e" }).in("a-0.4")); o(s.t(1400, 850, "weak", 90, { c: "r" }).in("b-0.4")); o(s.t(960, 980, "3. strength", 64, { i: true }).in("z"));
+        const k = (n) => n; f(520, 480, 43, 0.62, 108, "r", "2+0.1", k); s.ln([[520 - 220, 480 + 215], [520 + 220, 480 - 215]], "o", 8).in("d-1.4"); f(1400, 480, 44, 0.97, 30, "e", "2+0.1", k); s.ln([[1400 - 290, 480 + 68], [1400 + 290, 480 - 68]], "o", 8).in("e-1.6"); s.t(520, 820, "steep, but weak", 76, { c: "r" }).in("d-0.4"); s.t(1400, 820, "flat, but strong", 76, { c: "e" }).in("e+0.6"); s.t(960, 960, "new units change the {o:slope}, never the {e:strength}", 72).in("f-0.4");
+      } },
+{ name: "Odd points", draw: (s) => {
+        const P = s.plane({ x: [8, 44], y: [0, 280], box: [330, 190, 1260, 620], step: [0, 0], grid: false, names: ["temperature", "cones sold"], nx: -130, ny: 60 }).in(0.1), D = s.pairs(52, 40, 0.93).map(([x, y]) => [20 + x * 3.6, 105 + y * 32]); s.pops(D.map(([x, y]) => [P.X(x), P.Y(y)]), "b", 13, 0.2, 1.2);
+        const [a, b] = s.fit(D), hot = [41, 48], [a2, b2] = s.fit([...D, hot, hot]), k = s.track(0, ["e-0.2", 1.6, 1]); P.live((x) => s.mix(a, a2, k()) + s.mix(b, b2, k()) * x, "e", { a: 11, b: 38 }).in("a-0.6");
+        P.dot(16, 240, 20, "o").in("b-0.4").out("3+0.4"); s.t(P.X(16) + 40, P.Y(240), "a festival?", 56, { c: "o", a: "l" }).in("b+1.6").out("3+0.4"); const y1 = a + b * 38; P.dot(38, y1, 20, "p").in("c-0.2").out("3+0.4"); s.t(P.X(38) + 34, P.Y(y1) + 40, "far, but it fits", 56, { c: "p", a: "l" }).in("c+1.6").out("3+0.4");
+        P.dot(...hot, 24, "r").in("d-1.2"); s.t(P.X(39), P.Y(hot[1]) + 70, "far, and off the pattern", 56, { c: "r" }).in("d-0.4"); s.t(960, 1000, "4. odd points: one dot can turn the line", 66, { i: true }).in("f-0.6");
+      } },
+{ name: "Too many dots", draw: (s) => {
+        const D = s.pairs(61, 6000, 0.7), px = (x, k = 1) => ([a, b]) => [x + a * 82 * k, 480 - b * 78 * k], o = (n) => n.out("3-0.1"); o(s.cloud(D.map(px(960, 1.25)), "b", 15, 1).in(0.2)).out("c-0.8"); s.t(960, 950, "where are many?", 76, { i: true, c: "r" }).in("b-0.8").out("c-0.8");
+        o(s.cloud(D.map(px(380)), "b", 4, 0.14).in("d-1.2")); o(s.t(380, 860, "small, transparent", 64, { c: "b" }).in("d-0.8"));
+        const u = s.rng(5), R0 = Array.from({ length: 170 }, () => { const a = 1 + Math.floor(u() * 5), b = Math.max(1, Math.min(5, a + Math.round(u.g() * 0.9))); return [a, b, (u() - 0.5) * 50, (u() - 0.5) * 50]; }), j = s.track(0, ["e-0.6", 1.2, 1]); R0.forEach(([a, b, dx, dy]) => o(s.dot(0, 0, 8, "e", { o: 0.8 }).in("e-3.4").fn((v) => { v.x = 960 + (a - 3) * 100 + dx * j(); v.y = 480 - (b - 3) * 100 + dy * j(); }))); o(s.t(960, 860, "jitter", 64, { c: "e" }).in("e-0.4"));
+        const n = {}; D.forEach(([a, b]) => { const k = `${Math.round(a * 2.2)},${Math.round(b * 2.2)}`; n[k] = (n[k] || 0) + 1; }); const top = Math.max(...Object.values(n)); Object.entries(n).forEach(([k, v]) => { const [a, b] = k.split(",").map(Number); if (Math.abs(a) < 7 && Math.abs(b) < 7) o(s.box(1540 + a * 37, 480 - b * 37, 34, 34, "o", { fill: "o", o: 0.08 + 0.92 * (v / top), sw: 0, r: 3 }).in("f-1.8", "fade")); }); o(s.t(1540, 860, "count in tiles", 64, { c: "o" }).in("f-0.8"));
+        [["direction", "e"], ["form", "b"], ["strength", "o"], ["odd points", "r"]].forEach(([w, c], i) => { const x = 300 + i * 440; s.box(x, 480, 390, 300, c, { fill: "w", r: 30, sw: 6 }).in(`3+${(1.4 + i * 0.8).toFixed(1)}`); s.t(x, 420, String(i + 1), 110, { c }).in(`3+${(1.4 + i * 0.8).toFixed(1)}`); s.t(x, 540, w, 72).in(`3+${(1.4 + i * 0.8).toFixed(1)}`); }); s.t(960, 800, "first draw the dots, then calculate", 80, { i: true }).in("3+0.2");
+      } },
+{ name: "Your turn", draw: (s) => { const Q = [["More training, fewer mistakes. What is the direction?","Negative"],["All dots on a line that rises only a little. Strong or weak?","Very strong: close, not steep"],["The cloud falls into two groups. What next?","Find the third variable, and colour by it"]], C = ["e", "b", "r"]; s.t(960, 130, "Your turn", 72, { c: "r" }).in(0.1);
+    Q.forEach(([q, a], i) => { const y = 310 + i * 245, m = String(i + 2); s.box(960, y, 1640, 215, "l", { fill: "w", r: 22, sw: 4 }).in(m, "fade"); s.dot(200, y, 46, C[i], { t: String(i + 1), size: 58, tc: "d" }).in(m); s.t(285, y, q, 50, { a: "l", w: 860 }).in(m, "fade"); s.ln([[1190, y - 78], [1190, y + 78]], "l", 4).in(m, "fade"); s.t(1480, y, "?", 110, { c: "l" }).in(m, "fade").out(String(i + 6) + "-0.2"); s.t(1480, y, a, 48, { c: C[i], w: 520 }).in(String(i + 6), "fade"); });
+    const a = s.R("5.end"), b = s.R("6") - 0.2, n = s.box(960, 960, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("5.end-0.2", "fade").out("6-0.2"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); } },
+{ name: "Remember", draw: (s) => { s.t(960, 470, "First {b:draw the dots},\nthen {o:calculate}", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Covariance and correlation", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

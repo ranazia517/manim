@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>1.5 How samples go wrong</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","holes",1],"b":["s0l1","wings",1],"c":["s0l1","engines",1],"d":["s0l2","it",1]},"1":{"a":["s1l1","back",1],"b":["s1l1","everywhere",1],"c":["s1l1","home",1],"d":["s1l1","engines",2],"e":["s1l2","properly",1],"f":["s1l2","bias",1]},"2":{"a":["s2l1","president",1],"b":["s2l1","cards",1],"c":["s2l1","back",1],"d":["s2l1","percent",1],"e":["s2l2","thirty-seven",1],"f":["s2l2","points",1],"g":["s2l2","thousand",1]},"3":{"a":["s3l1","selection",1],"b":["s3l1","non-response",1],"c":["s3l1","not",1],"d":["s3l2","happy",1],"e":["s3l2","fifty",1],"f":["s3l2","hundred",3],"g":["s3l2","happy",3]},"4":{"a":["s4l1","lot",1],"b":["s4l1","percent",1],"c":["s4l1","writes",1],"d":["s4l1","there",1],"e":["s4l2","smaller",1],"f":["s4l2","bias",1],"g":["s4l2","sure",1]},"5":{"z":["s5l1","everywhere",1],"a":["s5l1","convenience",1],"b":["s5l1","school",1],"c":["s5l1","failed",1],"d":["s5l1","furious",1],"e":["s5l2","who",1],"f":["s5l2","answer",1],"g":["s5l2","gone",1]},"6":{},"7":{}};</script>
+<script src="../../shared/paper.js"></script>
+<script src="../../shared/stats.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="252.6" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="251.40" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "1.5", title: "How samples go wrong", label: "Statistics for data analysis, from zero to expert", thumb: {"scene":0,"at":"c-0.3","words":"Where is the armour?","c":"b","view":[350,60,1220]}, scenes: [
+{ name: "Holes in the wings", draw: (s) => {
+        s.aircraft(960, 520, 1.25).in(0.1); const u = s.rng(23), pts = []; while (pts.length < 74) { const w = u(), side = u() < 0.5 ? -1 : 1; let x, y; if (w < 0.62) { x = side * (70 + u() * 440); const k = Math.abs(x) / 550; y = -100 + 75 * k + u() * (165 - 130 * k); if (y < -70 + 62 * k) continue; if ([156, 294].some((q) => Math.abs(Math.abs(x) - q) < 38) && y < -20) continue; } else { x = (u() - 0.5) * 60; y = -200 + u() * 560; } if (pts.every(([a, b]) => Math.hypot(a - x, b - y) > 22)) pts.push([x, y]); }
+        pts.forEach(([x, y], i) => s.dot(960 + x, 520 + y, 10, "r").in(`a+${(i * 0.045).toFixed(2)}`)); [-294, -156, 156, 294].forEach((q, k) => s.ln(ring(960 + q, 388, 46, 72), "o", 7).in(`c+${(-0.5 + k * 0.12).toFixed(2)}`)); s.t(1560, 280, "engines:\nhardly a hole", 66, { c: "o" }).in("c-0.2"); s.t(330, 760, "where is the armour\nneeded most?", 74, { c: "b", i: true }).in("d-0.8");
+      } },
+{ name: "The ones that are missing", draw: (s) => {
+        const X = s.rows(960, 360, 8, 2, 200, 330), u = s.rng(4), eng = new Set([1, 4, 6, 9, 11, 15]); X.forEach(([x, y], i) => { const at = 0.1 + i * 0.05, a = s.aircraft(x, y, 0.21, eng.has(i) ? "r" : "e").in(at), hit = eng.has(i) ? [(i % 2 ? 1 : -1) * 50, -22] : [(u() - 0.5) * 120, (u() - 0.2) * 14], h = s.dot(x + hit[0], y + hit[1], 9, "r").in(`b+${(-0.6 + i * 0.05).toFixed(2)}`); if (eng.has(i)) { a.fn((v, t) => { const k = Math.max(0, Math.min(1, (t - s.R("c") + 0.6) / 1.4)); v.y += 60 * k * k; }).fd("c-0.6", 0.1, 1.4); h.fd("c-0.6", 0.15, 1.4); } });
+        s.t(960, 760, "{e:came back}: what we see", 70).in("a-0.6"); s.t(960, 860, "{r:lost}: what we do not see", 70).in("c-0.2"); s.t(960, 980, "armour the engines", 84, { c: "o" }).in("d-0.8").out("e-1"); s.t(960, 980, "survivorship bias", 92, { c: "b" }).in("f-0.8");
+      } },
+{ name: "Two million answers", draw: (s) => {
+        const N = s.rows(500, 520, 40, 25, 17, 24); s.cloud(N, "l", 7, 1).in(0.5); const back = s.pick(s.rng(6), 1000, 230); s.cloud(back.map((i) => N[i]), "o", 7, 1).in("c-0.8"); s.t(500, 880, "10 million cards sent", 62, { c: "q" }).in("b"); s.t(500, 965, "over 2 million came back", 62, { c: "o" }).in("c-0.4"); s.t(500, 140, "1936: who will win?", 72).in(0.1); s.box(500, 520, 760, 640, "l", { o: 0 }).in(0.3, "fade");
+        const B = s.bars(1200, 790, [0.57, 0.43], { w: 190, gap: 110, h: 850, c: ["r", "b"], labels: ["Landon", "Roosevelt"], ls: 58, ly: 48, f: (v) => `${Math.round(v * 100)}%`, size: 80 }); B.in("d-1.4"); B.to("e-1.6", [0.37, 0.61], 1.4); s.t(1350, 130, "the magazine says", 72, { c: "o" }).in("d-1.4").out("e-2"); s.t(1350, 130, "the election", 72, { c: "e" }).in("e-1.6"); s.t(1350, 965, "Gallup: 50,000 people, right winner", 60, { c: "e" }).in("g-0.6");
+      } },
+{ name: "Two holes in one sample", draw: (s) => {
+        [["everyone", 640, "b", 0.1], ["on the list", 440, "p", "a+0.2"], ["answered", 220, "o", "b+0.2"]].forEach(([w, W, c, m], k) => { const y = 270 + k * 230; s.off("2-0.1", s.box(760, y, W * 1.6, 150, c, { r: 24, o: 0.25, t: w, size: 72 }).in(m, "fade")); if (k) s.off("2-0.1", s.arr(760, y - 148, 760, y - 84, "q", 12).in(m), s.t(1460, y - 115, ["selection", "non-response"][k - 1], 76, { c: "r" }).in(["a-0.3", "b-0.3"][k - 1])); }); s.off("2-0.1", s.t(960, 910, "those who answer are not like the rest", 68, { i: true }).in("c-0.6"));
+        const pts = s.rows(620, 480, 40, 25, 25, 27), ans = new Set([...s.pick(s.rng(2), 500, 50), ...s.pick(s.rng(3), 500, 200).map((i) => i + 500)]); const at = (i) => { const c = i % 40, r = Math.floor(i / 40); return c < 20 ? r * 20 + c : 500 + r * 20 + c - 20; };
+        s.people(pts, 23, (i) => (i % 40 < 20 ? "e" : "r")).in("2+0.1", 1).color("e-1.6", (i) => (i % 40 < 20 ? (ans.has(at(i)) ? "e" : "l") : "r"), 0.6).color("f-1.6", (i) => (ans.has(at(i)) ? (i % 40 < 20 ? "e" : "r") : "l"), 0.6);
+        s.t(370, 880, "happy: 500", 62, { c: "e" }).in("d-0.3"); s.t(870, 880, "unhappy: 500", 62, { c: "r" }).in("d+0.4"); s.t(370, 970, "50 answer", 66, { c: "e" }).in("e-0.4"); s.t(870, 970, "200 answer", 66, { c: "r" }).in("f-0.4");
+        const B = s.bars(1420, 790, [0.5, 0.2], { w: 150, gap: 120, h: 900, c: ["b", "o"], labels: ["truth", "answers"], ls: 58, ly: 48, f: (v) => `${Math.round(v * 100)}%`, size: 80 }); B.in("g-1.4"); s.t(1555, 180, "share of happy", 68, { c: "e" }).in("g-1.4");
+      } },
+{ name: "More does not help", draw: (s) => {
+        const P = s.plane({ x: [0, 1000], y: [0, 0.82], box: [220, 150, 1400, 720], step: [200, 0], ticks: true, grid: false, names: ["number of answers", ""], nx: -200, size: 46 }).in(0.1); [[0.5, "50%", "b"], [0.2, "20%", "r"]].forEach(([v, w, c], k) => { s.t(150, P.Y(v), w, 58, { c }).in(k ? "d-1.6" : "b-0.8"); }); s.ln([[P.X(0), P.Y(0.5)], [P.X(1000), P.Y(0.5)]], "b", 5, { dash: "14 14" }).in("b-0.8");
+        const run = (p, seed) => { const u = s.rng(seed), d = [0]; let k = 0; for (let i = 1; i <= 1000; i++) { k += u() < p; d[i] = k / i; } return d; }, line = (d, c, a, b) => { const t = s.track(5, [a, b, 1000]), n = s.ln("", c, 9); n.kind = "fade"; n.in(a); n.p.removeAttribute("stroke-dasharray"); n.p.removeAttribute("pathLength"); n.draws.push(() => { const m = Math.round(t()); let q = ""; for (let i = 5; i <= m; i += i < 100 ? 1 : 4) q += `${q ? "L" : "M"}${P.X(i).toFixed(1)} ${P.Y(d[i]).toFixed(1)}`; n.d(q || "M0 0"); }); };
+        line(run(0.5, 5), "e", "a-0.2", 5); line(run(0.2, 12), "o", "c-0.4", 5); s.t(1400, P.Y(0.62), "chosen by lot", 64, { c: "e" }).in("a"); s.t(1400, P.Y(0.31), "whoever writes", 64, { c: "o" }).in("c"); s.arr(1690, P.Y(0.49), 1690, P.Y(0.21), "r", 12).in("f-0.4"); s.t(1800, P.Y(0.35), "bias", 72, { c: "r" }).in("f-0.4"); s.t(960, 1010, "large, wrong, and very sure", 68, { c: "r", i: true }).in("g-1.2");
+      } },
+{ name: "Everyday traps", draw: (s) => {
+        s.off("2-0.1", s.box(370, 480, 500, 560, "l", { fill: "w", r: 26, sw: 4 }).in("z-0.4", "fade"), s.people(s.rows(370, 430, 4, 3, 100, 120), 96, "b").in("z", 0.8), s.t(370, 690, "your friends", 62, { c: "b" }).in("a-0.4"), s.box(960, 480, 500, 560, "l", { fill: "w", r: 26, sw: 4 }).in("b-2.2", "fade"), s.people(s.rows(960, 430, 6, 4, 72, 92), 74, (i) => (i === 9 ? "o" : "l")).in("b-1.8", 0.8).color("c-0.6", (i) => (i === 9 ? "o" : "r"), 0.6), s.t(960, 690, "one book, many failures", 50, { c: "o" }).in("c-1"), s.box(1550, 480, 500, 560, "l", { fill: "w", r: 26, sw: 4 }).in("d-3", "fade"));
+        const B = s.bars(1390, 620, [0.45, 0.12, 0.1, 0.18, 0.95], { w: 60, gap: 20, h: 330, c: ["r", "q", "q", "q", "e"], vals: false }); B.in("d-2.6"); B.out("2-0.1"); s.off("2-0.1", s.t(1550, 690, "reviews: 1 to 5 stars", 50, { c: "q" }).in("d-2.4"));
+        [["Who could not be chosen?", "p", "e-0.2"], ["Who did not answer?", "o", "f-0.6"], ["Who has already gone?", "b", "g-0.8"]].forEach(([w, c, m], k) => { s.dot(420, 260 + k * 210, 60, c, { t: String(k + 1), size: 74, tc: "d" }).in(m); s.t(540, 260 + k * 210, w, 96, { a: "l", c }).in(m); }); s.t(960, 900, "choose by lot, ask again, say who is missing", 66, { i: true, c: "e" }).in("g+1");
+      } },
+{ name: "Your turn", draw: (s) => { const Q = [["A gym asks people in the gym how often they train. What goes wrong?","Frequent visitors are there more: too high"],["“Old houses are more beautiful.” Were builders better then?","Ugly ones were torn down: survivorship"],["10,000 asked, 200 reply, 95% of them satisfied. What do you say?","Only 2% replied. What about the other 98%?"]], C = ["e", "b", "r"]; s.t(960, 130, "Your turn", 72, { c: "r" }).in(0.1);
+    Q.forEach(([q, a], i) => { const y = 310 + i * 245, m = String(i + 2); s.box(960, y, 1640, 215, "l", { fill: "w", r: 22, sw: 4 }).in(m, "fade"); s.dot(200, y, 46, C[i], { t: String(i + 1), size: 58, tc: "d" }).in(m); s.t(285, y, q, 50, { a: "l", w: 860 }).in(m, "fade"); s.ln([[1190, y - 78], [1190, y + 78]], "l", 4).in(m, "fade"); s.t(1480, y, "?", 110, { c: "l" }).in(m, "fade").out(String(i + 6) + "-0.2"); s.t(1480, y, a, 48, { c: C[i], w: 520 }).in(String(i + 6), "fade"); });
+    const a = s.R("5.end"), b = s.R("6") - 0.2, n = s.box(960, 960, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("5.end-0.2", "fade").out("6-0.2"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); } },
+{ name: "Remember", draw: (s) => { s.t(960, 470, "Ask {r:who is missing}.\nMore data does not bring them back", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Good and bad measurements", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

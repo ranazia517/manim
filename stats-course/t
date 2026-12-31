@@ -1,0 +1,16 @@
+#!/bin/sh
+# Tools of this course. A lesson is named by its number.
+#   ./t draft 1 1.1 1.2 ...   words, pictures and a guess of the times, then the check
+#   ./t voice 1 1.1 ...       narration, then pictures with the real times, then the check
+#   ./t shots out.jpg 1.1 [n | scene:moment ...]     ./t render 1.1 ...     ./t thumbs 1.1 ...
+#   ./t all 1 1.1 ...         voice, thumbnails, video, copy to the project folder
+#   python3 bare.py 1.1 ...  nearly empty stretches in the finished video
+here=$(cd "$(dirname "$0")" && pwd); cd "$here"; what=$1; shift
+name() { (cd lessons && ls -d "$1"-*); }
+all() { for l in "$@"; do name "$l"; done; }
+case $what in
+  draft) m=$1; shift; node build.mjs $m "$@" && node draft.mjs $(all "$@") && node check.mjs "$@" ;;
+  voice) m=$1; shift; node build.mjs $m "$@" > /dev/null && ${VOICE_PYTHON:-$HOME/studio-venv/bin/python} voice.py $(all "$@") && node build.mjs $m "$@" > /dev/null && node check.mjs "$@" ;;
+  all) m=$1; shift; "$here/t" voice $m "$@" && node thumbs.mjs "$@" && node render.mjs "$@" && python3 finish.py /mnt/project-files/stats-course $(all "$@") ;;
+  *) node $what.mjs "$@" ;;
+esac

@@ -1,0 +1,178 @@
+{
+ "title": "20.1 Data with a memory",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Time Series: Trend, Season and Noise | Statistics 20.1",
+  "about": "Airline passengers, month by month, for twelve years: one of the most famous curves in statistics. It rises, it swings, and it trembles. We take it apart into trend, season and noise, by hand, and find out why you should look at the logarithm first.",
+  "learn": [
+   "The order matters",
+   "Look at the curve",
+   "Smooth out the trend",
+   "The season",
+   "Add or multiply?",
+   "What's left"
+  ],
+  "references": [
+   "Hyndman and Athanasopoulos, Forecasting: Principles and Practice: https://otexts.com/fpp3/",
+   "Cetinkaya-Rundel and Hardin, Introduction to Modern Statistics (free): https://openintro-ims.netlify.app/",
+   "NIST/SEMATECH e-Handbook of Statistical Methods (free): https://www.itl.nist.gov/div898/handbook/"
+  ],
+  "tags": [
+   "time series",
+   "decomposition",
+   "trend and seasonality",
+   "airpassengers",
+   "moving average",
+   "stl"
+  ],
+  "next": "20.2 Autocorrelation"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Up to now, you could've shuffled our data like a pack of cards. Person seventeen before person three: it didn't matter. Nothing changes in the mean, nothing in the regression.",
+   "pause": 0.55,
+   "chapter": "Order"
+  },
+  {
+   "id": "s0l2",
+   "text": "Now that's over. In a time series, the order's everything. Here are twelve numbers, shuffled. Not very exciting. And now in their real order: there's a story in it. Every value knows its neighbours. Today's similar to yesterday, and this July's similar to last July.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "The data remember. That's a curse, because almost every formula so far assumed that the observations are independent of each other. If you use them anyway, your errors are much too small. But it's also a gift: if the past's stuck in the present, then the present tells us something about the future. We can forecast! This module's about both: the curse and the gift.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Here's the most famous curve in the business. Airline passengers around the world, in thousands per month, from nineteen forty-nine to nineteen sixty. It starts at a hundred and twelve and ends at four hundred thirty-two.",
+   "pause": 0.55,
+   "chapter": "Look"
+  },
+  {
+   "id": "s1l2",
+   "text": "Take your time and describe it. First: it goes up. Long, steadily, without a break. That's the trend. Second: it swings. Every summer a peak, every November a valley. Always the same, year after year. That's the season.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Third: it trembles a little. That's the rest, the noise. And did you notice a fourth thing? The swings are getting larger. In the first year, there were forty-four thousand between valley and peak. In the last one, two hundred thirty-two thousand. That'll matter in a moment. So always draw first. Before any formula, ask four questions: trend, season, noise, and does the swing grow?",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "How do we get hold of the trend? With a sliding mean. Put a window over twelve months and take the mean. In it, there's exactly one of each month: one July, one November. The season cancels itself out.",
+   "pause": 0.55,
+   "chapter": "Trend"
+  },
+  {
+   "id": "s2l2",
+   "text": "Now slide the window along, month by month. The mean draws a smooth line. A small subtlety: twelve's an even number, so the middle lies between two months. That's why you take thirteen, and count the two at the edges only half.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Here's the trend: from a hundred twenty-seven to four hundred seventy-five. The price: at both ends, six months are missing, because the window sticks out over the edge. And right there, at the end, is where we're most curious. Modern methods like S T L use local smoothing instead, as in module fourteen. They get to the edge, and aren't upset by a single wild month. But the idea's the same.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Now remove the trend. Divide every month by the trend value. What's left swings around one. Then collect all the Januaries and take their mean, all the Februaries, and so on. Twelve numbers: the seasonal pattern.",
+   "pause": 0.55,
+   "chapter": "Season"
+  },
+  {
+   "id": "s3l2",
+   "text": "July: one point two three. So in July, there are twenty-three percent more passengers than the trend. August nearly as many. November zero point eight: twenty percent fewer. And in March there's a little bump. Easter, perhaps?",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "What's that good for? For seasonal adjustment. If the number of unemployed rises in January, that's no news. It does that every year. So statistical offices divide the season out, and what you read in the newspaper is the adjusted value. Only then can you compare January with December. But careful: if the season itself changes slowly, one fixed pattern isn't enough. Then S T L lets it wander, too.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "There are two recipes for putting the parts together. Add: trend plus season plus noise. Then every summer brings the same number of extra passengers, for example fifty thousand. Or multiply: trend times season times noise. Then every summer brings the same percentage.",
+   "pause": 0.55,
+   "chapter": "Or multiply"
+  },
+  {
+   "id": "s4l2",
+   "text": "Which one's right? You've seen it: the swing grew with the level. Forty-four at the start, two hundred thirty-two at the end. So multiply. And there's a nice trick for that, from module eight: take the logarithm. It turns times into plus.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Look at what happens to the curve. The growing swings become equally high waves, and the bent trend becomes nearly straight. On this scale, all the simple tools work, and that's why nearly everybody takes logs first with this data set. At the end, you go back with the exponential function. If the swing stays the same size even at high levels, leave it as it is.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So let's lay the parts under each other. The data. The trend. The season. And at the bottom, the rest: what neither trend nor season can explain. It's got a standard deviation of only three percent.",
+   "pause": 0.55,
+   "chapter": "The rest"
+  },
+  {
+   "id": "s5l2",
+   "text": "This rest is the most interesting part. If it looks like pure noise, then we've got everything out. If there's still a pattern in it, then we've overlooked something. And if a single month sticks out, that's news: a strike, a storm, a mistake in the file.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "With these data, a strong pattern really is left: at the beginning and the end, the rest swings, because the season's changed a little over the years. One fixed pattern didn't quite fit. So decomposing is a pair of glasses, not a model. It shows you what's there. But it can't tell you how the next value depends on the last one. For that, we need to measure memory. How? With a correlation of the series with itself.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Weekly pattern in daily data. How wide is your window?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Trend two hundred, July factor one point two three. What do you expect in July?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. In December, twenty thousand extra guests, every year, whatever the level. Add or multiply?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: seven days.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: two hundred forty-six.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: add.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Draw first. Then take it apart: trend, season, and what's left.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

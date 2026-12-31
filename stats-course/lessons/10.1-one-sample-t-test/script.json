@@ -1,0 +1,177 @@
+{
+ "title": "10.1 One sample t-test",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "One-Sample t-Test: Is the Claim on the Bag True? | Statistics 10.1",
+  "about": "The bag says five hundred grams. You weigh twelve bags, and the average is a little less. Bad luck, or a broken promise? The one-sample t-test answers this. We calculate it by hand, step by step, read the interval, look at what the test needs, and run it in Python and R.",
+  "learn": [
+   "Twelve bags of coffee",
+   "How far, in standard errors?",
+   "The t curve",
+   "The interval says more",
+   "What the test needs",
+   "In code, and in words"
+  ],
+  "references": [
+   "Diez, Cetinkaya-Rundel and Barr, OpenIntro Statistics (free): https://www.openintro.org/book/os/",
+   "NIST, Do the data support the claim about the mean?: https://www.itl.nist.gov/div898/handbook/prc/section2/prc22.htm",
+   "SciPy, scipy.stats.ttest_1samp: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_1samp.html"
+  ],
+  "tags": [
+   "one sample t-test",
+   "t-test by hand",
+   "t statistic",
+   "confidence interval",
+   "hypothesis test"
+  ],
+  "next": "10.2 Two independent groups"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "On the bag, it says: five hundred grams. You buy twelve bags, and put them on the scale. Four hundred ninety-six. Five hundred one. Four hundred ninety-three. And so on.",
+   "pause": 0.55,
+   "chapter": "Twelve bags"
+  },
+  {
+   "id": "s0l2",
+   "text": "Most of them are a little too light. But not all. The average is four hundred ninety-six point three. So three point seven grams are missing.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Is the company cheating? Or did you simply catch some light bags? Every machine varies a little. You know this question by now: is that more than noise? In this module, we go through the famous tests, one by one. This is the first one.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "We need three numbers. The distance: minus three point seven. The spread of the bags: three point eight seven grams. And the number of bags: twelve.",
+   "pause": 0.55,
+   "chapter": "How far?"
+  },
+  {
+   "id": "s1l2",
+   "text": "From the spread, we get the standard error. Three point eight seven, over the square root of twelve: one point one two. That is how much an average of twelve bags usually wobbles.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "And now we divide. Minus three point seven, over one point one two: minus three point three. So our average lies more than three standard errors below the promise. This number is called t. It is always the same idea: distance, over noise. And with this idea, you already know half of all tests.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now suppose the bag tells the truth. Then t would usually be near zero, and only rarely far away. How rarely? That is what this curve says.",
+   "pause": 0.55,
+   "chapter": "The t curve"
+  },
+  {
+   "id": "s2l2",
+   "text": "It is not quite the normal curve. It is the t curve with eleven degrees of freedom, twelve minus one. Its tails are a little fatter, because we had to estimate the spread from only twelve bags.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Here is our value: minus three point three. The area beyond it, on both sides, is zero point seven percent. So if the promise were true, you would see something like that only once in about one hundred forty tries. The promise doesn't look good.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "P tells you that something is missing. But how much? That is what the interval is for.",
+   "pause": 0.55,
+   "chapter": "The interval"
+  },
+  {
+   "id": "s3l2",
+   "text": "The average, plus or minus the t value times the standard error. For eleven degrees of freedom, the t value is two point two. So: four hundred ninety-six point three, plus or minus two point five. From four hundred ninety-four to four hundred ninety-nine.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "So in truth, between one and six grams are missing per bag. For one coffee, nobody cares. But for a million bags, that is several tons of coffee which were paid, and never delivered. You see: the p-value finds it, but only the interval says whether it matters.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "What does this test need? First: the bags must be independent. If all twelve come from the same hour of the same machine, then you have measured only this hour.",
+   "pause": 0.55,
+   "chapter": "What it needs"
+  },
+  {
+   "id": "s4l2",
+   "text": "Second: roughly normal data, but only if there are few of them. With twelve bags, one single extreme value can ruin everything. So draw the dots before you calculate. From thirty or forty on, the central limit theorem helps you, unless the data is very crooked.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And third, the most important one: the bags must be a fair sample. If you only weigh bags that already looked thin, then no formula in the world will save you. The t-test forgives small sins against the curve. It doesn't forgive a bad choice.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "On the computer, it is one line. In Python: t test, one sample. You give it the data, and the value that was promised. In R: t dot test, with mu equals five hundred.",
+   "pause": 0.55,
+   "chapter": "In code"
+  },
+  {
+   "id": "s5l2",
+   "text": "The program returns t, the degrees of freedom, p, and also the interval.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And how do you write it down? For example: the bags weighed on average three point seven grams less than promised. The ninety-five percent interval goes from one point two to six point one. T of eleven equals minus three point three, p equals zero point zero zero seven. First the effect, then the interval, and p at the end. This order fits every test that is still to come.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The average is fifty-two, the promise is fifty, and the standard error is one. How large is t?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Twenty-five measurements. How many degrees of freedom?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. You weigh four times as many bags. What happens to the standard error?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: two.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: twenty-four.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: it is cut in half.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "The one-sample t-test: the distance from the claim, over the standard error.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

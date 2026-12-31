@@ -1,0 +1,367 @@
+1
+00:00:02,300 --> 00:00:05,250
+You want to know how good
+your model is with new data.
+
+2
+00:00:05,330 --> 00:00:10,577
+But you have no new data. So you pretend:
+before you begin, you put a part away.
+
+3
+00:00:11,127 --> 00:00:15,980
+The large pile is for learning. This is
+where the model gets its coefficients.
+
+4
+00:00:16,060 --> 00:00:21,660
+That's the training set. The second pile
+is for choosing: straight line or curve?
+
+5
+00:00:21,740 --> 00:00:25,229
+With distance, or without?
+That's the validation set.
+
+6
+00:00:25,779 --> 00:00:30,870
+And the third pile goes into the safe. You
+open it a single time, at the very end.
+
+7
+00:00:30,950 --> 00:00:35,190
+That's the test set. It tells you
+what you can really expect out there.
+
+8
+00:00:35,270 --> 00:00:38,400
+Often the split is sixty, twenty, twenty.
+
+9
+00:00:38,480 --> 00:00:41,940
+With millions of rows,
+one percent for the test is enough.
+
+10
+00:00:42,020 --> 00:00:45,917
+Learn, choose, examine:
+three jobs, three piles.
+
+11
+00:00:46,917 --> 00:00:51,390
+Aren't two piles enough? Learn here,
+test there, and take the best one?
+
+12
+00:00:51,470 --> 00:00:57,190
+Let's try. A hundred models. But all of
+them are coins. They guess, nothing else.
+
+13
+00:00:57,270 --> 00:01:00,976
+The truth is: fifty percent
+correct, for every single one.
+
+14
+00:01:01,526 --> 00:01:04,520
+We let them all guess on
+the same hundred cases.
+
+15
+00:01:04,600 --> 00:01:07,540
+Some have forty-five correct,
+some fifty-four.
+
+16
+00:01:07,620 --> 00:01:11,489
+And the best one? About sixty-two!
+Wow, what a model!
+
+17
+00:01:12,039 --> 00:01:14,870
+And when this winner has
+to deal with new cases?
+
+18
+00:01:14,950 --> 00:01:18,280
+Fifty. The winner wasn't good, but lucky.
+
+19
+00:01:18,360 --> 00:01:22,320
+If you choose the maximum of many numbers,
+then you also choose the luck.
+
+20
+00:01:22,400 --> 00:01:27,270
+So the number with which you've chosen
+may never be the number that you report.
+
+21
+00:01:27,350 --> 00:01:29,169
+That's why there's the third pile.
+
+22
+00:01:30,169 --> 00:01:34,580
+The test pile is a seal. If you
+open it, look, improve the model,
+
+23
+00:01:34,660 --> 00:01:39,983
+and look again, then it's no longer a test
+pile. Then it's a second validation pile.
+
+24
+00:01:40,533 --> 00:01:42,700
+But it can also break secretly.
+
+25
+00:01:42,780 --> 00:01:47,220
+Example: you standardise all
+columns with the mean of all rows.
+
+26
+00:01:47,300 --> 00:01:49,660
+Then the test rows have already helped.
+
+27
+00:01:49,740 --> 00:01:52,830
+Or you fill the gaps with
+the average of everyone.
+
+28
+00:01:52,910 --> 00:01:56,597
+Or the same patient is in
+both piles, on different days.
+
+29
+00:01:57,147 --> 00:02:00,680
+That's called leakage:
+the exam questions have leaked out.
+
+30
+00:02:00,760 --> 00:02:05,740
+The rule is simple. First split, and then
+do everything else, really everything,
+
+31
+00:02:05,820 --> 00:02:10,830
+only with the training pile. In Python,
+a pipeline does that for you.
+
+32
+00:02:10,910 --> 00:02:14,619
+And if a result is too good to be
+true, search for the leak first.
+
+33
+00:02:15,619 --> 00:02:19,900
+How do you split? Usually
+by chance. But not blindly.
+
+34
+00:02:19,980 --> 00:02:24,770
+If only five percent are ill, then make
+sure that each pile gets five percent.
+
+35
+00:02:24,850 --> 00:02:26,349
+That's called stratified.
+
+36
+00:02:26,899 --> 00:02:29,120
+If there are several rows per person,
+
+37
+00:02:29,200 --> 00:02:33,910
+then whole people have to move
+into one pile, and not single rows.
+
+38
+00:02:33,990 --> 00:02:37,929
+Otherwise the model recognises
+Ben again, instead of the illness.
+
+39
+00:02:38,479 --> 00:02:40,650
+And with time, chance is forbidden!
+
+40
+00:02:40,730 --> 00:02:44,790
+If you want to predict tomorrow,
+you may only learn from yesterday.
+
+41
+00:02:44,870 --> 00:02:49,000
+So: training, then validation,
+then test, in the order of the calendar.
+
+42
+00:02:49,080 --> 00:02:51,570
+The rule behind it is always the same:
+
+43
+00:02:51,650 --> 00:02:55,200
+the test has to be as strange
+as the real world will be.
+
+44
+00:02:55,280 --> 00:03:01,092
+New patients? Then new patients in the
+test. A new hospital? Then a new hospital.
+
+45
+00:03:02,092 --> 00:03:04,060
+And what do you measure? For numbers,
+
+46
+00:03:04,140 --> 00:03:09,700
+usually the typical error: square the
+misses, take the mean, then the root.
+
+47
+00:03:09,780 --> 00:03:14,721
+It has the same unit as your data:
+euros, degrees. Its name: R M S E.
+
+48
+00:03:15,271 --> 00:03:18,260
+Squares punish large misses very hard.
+
+49
+00:03:18,340 --> 00:03:22,550
+If one miss of a hundred is just as
+bad for you as ten misses of ten,
+
+50
+00:03:22,630 --> 00:03:25,959
+then take the absolute misses: M A E.
+
+51
+00:03:26,509 --> 00:03:31,490
+And always compare with a stupid model!
+It says: tomorrow will be like today.
+
+52
+00:03:31,570 --> 00:03:37,070
+Or: everyone pays the average. If your
+clever model has an error of sixty euros,
+
+53
+00:03:37,150 --> 00:03:41,240
+and the stupid one has one hundred
+eighty, then it's worth something.
+
+54
+00:03:41,320 --> 00:03:46,240
+If the stupid one has sixty-one, then
+you've built a lot of work for one euro.
+
+55
+00:03:46,320 --> 00:03:49,315
+Without this comparison,
+no error says anything.
+
+56
+00:03:50,315 --> 00:03:55,280
+At the end, you open the safe. Once.
+The error there is your promise.
+
+57
+00:03:55,360 --> 00:03:59,140
+It's almost always a little larger
+than on the validation pile.
+
+58
+00:03:59,220 --> 00:04:01,365
+That's not a failure, that's honesty.
+
+59
+00:04:01,915 --> 00:04:05,540
+And this number wobbles,
+too! With twenty test cases,
+
+60
+00:04:05,620 --> 00:04:09,700
+eighty percent correct could be
+anything from fifty-six to ninety-four.
+
+61
+00:04:09,780 --> 00:04:11,537
+So write an interval next to it.
+
+62
+00:04:12,087 --> 00:04:15,810
+Then you may put all the data together,
+and fit the final model once more,
+
+63
+00:04:15,890 --> 00:04:18,980
+with everything.
+The promise stays from the test.
+
+64
+00:04:19,060 --> 00:04:22,430
+And the world changes:
+other customers, other prices.
+
+65
+00:04:22,510 --> 00:04:24,720
+So measure again after some months.
+
+66
+00:04:24,800 --> 00:04:29,150
+But with few data, three piles are
+painful. You give away forty percent!
+
+67
+00:04:29,230 --> 00:04:33,220
+Is there a trick, so that each row
+can do both, learn and examine?
+
+68
+00:04:33,300 --> 00:04:35,340
+Yes. It's the next lesson.
+
+69
+00:04:36,340 --> 00:04:38,516
+Your turn. Here are three problems.
+
+70
+00:04:39,066 --> 00:04:43,540
+One. You've tried forty models on the
+test pile and report the best number.
+
+71
+00:04:43,620 --> 00:04:44,820
+What's wrong?
+
+72
+00:04:45,178 --> 00:04:48,741
+Two. You want to predict next
+month's sales. How do you split?
+
+73
+00:04:49,541 --> 00:04:52,058
+Three. Fill gaps first, or split first?
+
+74
+00:04:52,758 --> 00:04:54,550
+Stop the video, and try them.
+
+75
+00:05:00,550 --> 00:05:03,025
+One: you've chosen with it,
+so it's too good.
+
+76
+00:05:03,725 --> 00:05:04,962
+Two: by time.
+
+77
+00:05:05,662 --> 00:05:07,091
+Three: split first.
+
+78
+00:05:08,191 --> 00:05:12,458
+Learn on one pile, choose on the second,
+and open the third only once.

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>4.5 Joining tables safely</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"z":["s0l1","coffee",1],"a":["s0l1","customers",1],"b":["s0l2","wrong",1],"c":["s0l2","place",1],"d":["s0l3","key",1],"e":["s0l3","once",1],"f":["s0l3","times",1]},"1":{"z":["s1l1","customer",1],"a":["s1l1","again",1],"b":["s1l1","ben",1],"c":["s1l1","nine",2],"d":["s1l2","partner",1],"e":["s1l2","missing",1],"f":["s1l3","anything",1],"g":["s1l3","rows",2],"h":["s1l3","it",1]},"2":{"z":["s2l1","silent",1],"a":["s2l1","seventy",1],"b":["s2l1","all",1],"c":["s2l2","same",1],"d":["s2l2","seven",2],"e":["s2l2","people",1],"f":["s2l3","sample",1],"g":["s2l3","know",1],"h":["s2l3","partner",1]},"3":{"z":["s3l1","opposite",1],"a":["s3l1","customers",1],"b":["s3l1","it",1],"c":["s3l2","twice",1],"d":["s3l2","order",2],"e":["s3l2","rows",1],"f":["s3l3","twenty-three",1],"g":["s3l3","duplicate",1],"h":["s3l3","millions",1]},"4":{"z":["s4l1","accidents",1],"a":["s4l1","in",2],"b":["s4l1","before",2],"c":["s4l2","money",1],"d":["s4l2","change",1],"e":["s4l2","eyes",1],"f":["s4l3","minutes",1],"g":["s4l3","analysis",1]},"5":{"z":["s5l1","code",1],"a":["s5l1","merge",1],"b":["s5l1","join",2],"c":["s5l1","one",1],"d":["s5l1","error",1],"e":["s5l2","found",1],"f":["s5l2","join",1],"g":["s5l2","partner",1],"h":["s5l3","you",1],"i":["s5l3","fine",1]},"6":{},"7":{}};</script>
+<script src="../../shared/paper.js"></script>
+<script src="../../shared/stats.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="271.3" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="270.10" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "4.5", title: "Joining tables safely", label: "Statistics for data analysis, from zero to expert", thumb: {"scene":1,"at":"d","words":"Where did my rows go?","c":"o","view":[150,90,1640],"keep":true}, scenes: [
+{ name: "Two tables, one question", draw: (s) => {
+        const A = s.table(500, 480, [["order", "customer", "euros"], ["501", "1", "3"], ["502", "1", "5"], ["503", "2", "4"], ["504", "9", "3"]], { cw: [230, 280, 210], rh: 112, size: 64 }), B = s.table(1430, 424, [["customer", "name", "city"], ["1", "Ana", "Berlin"], ["2", "Ben", "Paris"], ["3", "Cem", "Rome"]], { cw: [280, 230, 230], rh: 112, size: 64 }); A.in(0.2); B.in("a-1.8"); s.t(500, 140, "orders", 72, { c: "b" }).in(0.2); s.t(1430, 140, "customers", 72, { c: "e" }).in("a-1.6"); s.t(960, 860, "every fact lives in one place", 78, { i: true }).in("c-1.4").out("3-0.1"); s.mark(A, -1, 1, "o", 5).in("d-0.4"); s.mark(B, -1, 0, "o", 4).in("d-0.2"); s.bend(640, 785, 1165, 655, 110, "o", 9).in("d+0.4"); s.t(1170, 860, "once", 70, { c: "e" }).in("e-0.4"); s.t(500, 860, "many times", 70, { c: "b" }).in("f-0.8");
+      } },
+{ name: "Three ways to join", draw: (s) => {
+        const Rw = [["501", "Ana", "Berlin", "3", "z+0.3"], ["502", "Ana", "Berlin", "5", "a-0.8"], ["503", "Ben", "Paris", "4", "b-0.4"], ["504", "NA", "NA", "3", "c-1.4"], ["NA", "Cem", "Rome", "NA", "f-1.6"]], X = [330, 600, 880, 1130], Y = (i) => 300 + i * 118; ["order", "name", "city", "euros"].forEach((w, j) => s.t(X[j], 190, w, 60, { c: "q" }).in(0.2)); s.ln([[210, 236], [1240, 236]], "k", 5).in(0.2); Rw.forEach((r, i) => r.slice(0, 4).forEach((w, j) => { const na = w === "NA", late = i === 3 && na; const n = s.t(X[j], Y(i), w, 64, { c: na ? "o" : "k" }).in(late ? "e-0.6" : r[4]); if (i === 3 && !na) n.fd("d-0.2", 0.25, "e-1"); if (late) s.t(X[j], Y(i), "?", 64, { c: "r" }).in("c-0.6").out("e-0.8"); })); [["inner", 3, "e", "d-1.2", 1330], ["left", 4, "b", "e-2.2", 1500], ["full", 5, "p", "f-2.2", 1670]].forEach(([w, n, c, m, x]) => { s.ln([[x, 255], [x, 255 + n * 118 - 20]], c, 16).in(m); s.t(x, 175, w, 66, { c }).in(m); s.t(x, 255 + n * 118 + 45, String(n), 84, { c }).in(m); }); s.t(960, 990, "most of the time: {b:left}, from the table that has your rows", 70).in("g-1.4");
+      } },
+{ name: "Rows that vanish", draw: (s) => {
+        const u = s.rng(8), shop = (i) => i % 40 >= 34 && Math.floor(i / 40) < 22, gone = Array.from({ length: 1000 }, (_, i) => shop(i)), n0 = gone.filter(Boolean).length; let ex = 130 - n0; for (let i = 0; i < 1000 && ex > 0; i++) if (gone[i] === true) continue; const P = Array.from({ length: 1000 }, (_, i) => [160 + (i % 40) * 26, 210 + Math.floor(i / 40) * 26]); if (ex < 0) for (let i = 999; i >= 0 && ex < 0; i--) if (gone[i]) { gone[i] = false; ex++; } s.cloud(P.filter((_, i) => !gone[i]), "b", 9, 0.9).in(0.3); s.cloud(P.filter((_, i) => gone[i]), "b", 9, 0.9).in(0.3).out("a-0.6"); s.cloud(P.filter((_, i) => gone[i]), "r", 8, 0.7).in("a-0.4"); const k = s.track(1000, ["a-1.2", 1, 870]); s.num(1520, 270, () => Math.round(k()).toLocaleString("en-US"), 150, { c: "b" }).in("z+0.6"); s.t(1520, 380, "rows", 60, { c: "q" }).in("z+0.6"); s.box(1370, 560, 210, 130, "e", { t: "7", size: 90, fill: "w" }).in("d-1.6"); s.t(1520, 560, "≠", 80, { c: "r" }).in("d-0.4"); s.box(1670, 560, 210, 130, "o", { t: "“07”", size: 80, fill: "w" }).in("d-0.4"); s.t(1520, 720, "one whole shop", 66, { c: "r" }).in("f+1.6"); s.t(960, 960, "who found no partner?", 90, { i: true, c: "o" }).in("h-1.8");
+      } },
+{ name: "Rows that multiply", draw: (s) => {
+        const B = s.table(430, 400, [["key", "name"], ["1", "Ana"], ["1", "Anna"], ["2", "Ben"], ["3", "Cem"]], { cw: [220, 300], rh: 108, size: 64 }); B.in(0.2); s.mark(B, 1, -1, "r").in("a-1.2"); s.mark(B, 2, -1, "r").in("a-1"); const X = [860, 1090, 1310], Y = (i) => 285 + i * 94; ["order", "name", "euros"].forEach((w, j) => s.t(X[j], 185, w, 58, { c: "q" }).in("2+0.1")); s.ln([[760, 228], [1410, 228]], "k", 5).in("2+0.1"); [["501", "Ana", "3", "2+0.5", 0], ["501", "Anna", "3", "c-0.6", 1], ["502", "Ana", "5", "d-1", 0], ["502", "Anna", "5", "d-0.5", 1], ["503", "Ben", "4", "e-1.8", 0], ["504", "NA", "3", "e-1.4", 0]].forEach((r, i) => r.slice(0, 3).forEach((w, j) => s.t(X[j], Y(i), w, 62, { c: r[4] ? "r" : "k" }).in(r[3]))); s.t(1650, 280, "before", 60, { c: "q" }).in("3+0.6"); s.t(1650, 370, "15 €", 110, { c: "e" }).in("3+1.4"); s.t(1650, 560, "after", 60, { c: "q" }).in("f-1.4"); s.t(1650, 650, "23 €", 110, { c: "r" }).in("f-0.8"); s.t(960, 940, "one duplicate, and eight euros out of nothing", 74, { i: true }).in("g-2");
+      } },
+{ name: "Four checks", draw: (s) => {
+        [["is the key unique?", "1,000 rows, 1,000 keys", "o", "a-3.2"], ["count the rows", "4 before, 4 after", "b", "b-3.6"], ["add up the money", "15 € before, 15 € after", "e", "2+0.3"], ["read who found no partner", "order 504, customer 9", "r", "e-3.6"]].forEach(([a, b, c, m], i) => { const y = 200 + i * 175; s.box(960, y, 1560, 145, c, { fill: "w", r: 24 }).in(m, "fade"); s.dot(260, y, 48, c, { t: String(i + 1), size: 64, tc: "d" }).in(m); s.t(340, y, a, 72, { a: "l" }).in(m); s.t(1700, y, b, 54, { a: "r", c }).in(m); }); s.t(960, 930, "two minutes, very well spent", 80, { i: true }).in("f-0.8");
+      } },
+{ name: "In Python and R", draw: (s) => {
+        s.t(200, 170, "Python", 64, { a: "l", c: "b" }).in("z+0.2"); s.code(200, 270, [["d = orders.{b:merge}(customers,", "a-1.2"], ["      on=\"customer\", how=\"left\",", "b-1.6"], ["      {o:validate}=\"many_to_one\",", "c-1.2"], ["      {e:indicator}=True)", "2+0.2"]], 50, { w: 1240 }); s.t(1660, 390, "key repeated?\nerror!", 62, { c: "r" }).in("d-0.6"); s.t(200, 640, "R", 64, { a: "l", c: "e" }).in("f-1.4"); s.code(200, 735, [["d <- {b:left_join}(orders, customers, by = \"customer\",", "f-0.8"], ["       {o:relationship} = \"many-to-one\")", "f+0.8"], ["{r:anti_join}(orders, customers, by = \"customer\")", "g-2"]], 50, { w: 1640 });
+      } },
+{ name: "Your turn", draw: (s) => { const Q = [["A left join from 500 rows gives 512 rows. What happened?","The key is repeated in the second table"],["You want all customers, also those without orders. Which table is on the left?","Customers: left keeps all its rows"],["An inner join loses a third of the rows. What first?","Look at the rows without a partner"]], C = ["e", "b", "r"]; s.t(960, 130, "Your turn", 72, { c: "r" }).in(0.1);
+    Q.forEach(([q, a], i) => { const y = 310 + i * 245, m = String(i + 2); s.box(960, y, 1640, 215, "l", { fill: "w", r: 22, sw: 4 }).in(m, "fade"); s.dot(200, y, 46, C[i], { t: String(i + 1), size: 58, tc: "d" }).in(m); s.t(285, y, q, 50, { a: "l", w: 860 }).in(m, "fade"); s.ln([[1190, y - 78], [1190, y + 78]], "l", 4).in(m, "fade"); s.t(1480, y, "?", 110, { c: "l" }).in(m, "fade").out(String(i + 6) + "-0.2"); s.t(1480, y, a, 48, { c: C[i], w: 520 }).in(String(i + 6), "fade"); });
+    const a = s.R("5.end"), b = s.R("6") - 0.2, n = s.box(960, 960, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("5.end-0.2", "fade").out("6-0.2"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); } },
+{ name: "Remember", draw: (s) => { s.t(960, 470, "Before and after every join:\ncount your {b:rows}, and count your {e:money}", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Group, summarise, compare", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

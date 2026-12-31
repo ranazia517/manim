@@ -1,0 +1,178 @@
+{
+ "title": "17.10 Comparing models by prediction",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "WAIC and LOO: Compare Bayesian Models by Prediction | Statistics 17.10",
+  "about": "The best model isn't the one that explains yesterday, but the one that's least surprised by tomorrow. We measure surprise with the log score, leave out one car at a time, see why the parable of ever more complex curves ends badly, and read a comparison table correctly.",
+  "learn": [
+   "How surprised are you?",
+   "Yesterday flatters",
+   "Leave one out",
+   "WAIC",
+   "Reading the table",
+   "Don't choose, mix"
+  ],
+  "references": [
+   "Vehtari, Gelman and Gabry, Practical Bayesian model evaluation, 2017: https://doi.org/10.1007/s11222-016-9696-4",
+   "Bayesian Workflow, 2026: https://doi.org/10.1201/9781003044024",
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/"
+  ],
+  "tags": [
+   "loo",
+   "waic",
+   "elpd",
+   "psis-loo",
+   "bayesian model comparison",
+   "cross validation"
+  ],
+  "next": "17.11 A Bayesian workflow"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Two weather forecasters. One says: seventy percent rain. The other: ninety-nine percent sun. It rains. Who was better? Of course the first one. And the second one wasn't just wrong, but wrong with great conviction.",
+   "pause": 0.55,
+   "chapter": "Surprise"
+  },
+  {
+   "id": "s0l2",
+   "text": "That's how you should measure models: how much probability did you give to what actually happened? And from that, take the logarithm. That's the log score, which you know from module fifteen.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "For a Bayesian model, it's the height of the predictive distribution at the new point. High where the car really stopped: good. Out in the tail: bad, and painfully so. Add that up over all new points, and you've got the expected log predictive density. In short, E L P D. The closer to zero, the less surprised.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The cars from the regression lesson. We fit curves of increasing flexibility: a constant, a straight line, a parabola, up to a curve with seven bends.",
+   "pause": 0.55,
+   "chapter": "It flatters"
+  },
+  {
+   "id": "s1l2",
+   "text": "First, the score on the same fifty cars that the model was fitted with. It gets better and better, and then hardly changes. The complicated ones look great. But that's an exam where you already knew the questions.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "What does it look like with a new car? We don't have any. Splitting the data as in module fourteen? With fifty cars, that hurts. But there's a more thrifty way: every car may be the new one, once.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Take out car number one. Fit the model with the other forty-nine. Then ask: how surprised are you by car one? Put it back, take out number two. Fifty times.",
+   "pause": 0.55,
+   "chapter": "Leave one out"
+  },
+  {
+   "id": "s2l2",
+   "text": "That's leave-one-out, LOO. And look at the green curve. From the constant to the line, it jumps up by twenty-five. After that, nothing more. From five bends on, it goes down! The gap between the two curves is the price of flexibility.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "But fifty fits, when each one takes minutes? There's a brilliant shortcut. You fit only once. Then you change the weights of the draws, as if this one car had never been there. The method's called PSIS-LOO, by Vehtari, Gelman and Gabry. It takes seconds. And it warns you by itself when a single point's so influential that the trick fails: through a number called k. Above zero point seven, look closely.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "You'll often see a second abbreviation: WAIC, by Watanabe. It calculates the same thing in a different way. Score on your own data, minus a punishment for flexibility.",
+   "pause": 0.55,
+   "chapter": "WAIC"
+  },
+  {
+   "id": "s3l2",
+   "text": "The punishment's clever. For each point, look at how strongly its log score jumps around from draw to draw. If it jumps a lot, the model leans heavily on this point. The sum of these variances is called the effective number of parameters.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Effective, because a parameter with a tight prior counts for less than one. In the eight schools, there are ten parameters, but together, they count only for about one. The groups share. This is where AIC, with its two times k, can't keep up. For large data, WAIC and LOO agree. If they don't, trust LOO: it can tell you when something's wrong.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Now the table that the software gives you. At the top's the best model, here the parabola. Next to it the difference, and the standard error of this difference.",
+   "pause": 0.55,
+   "chapter": "The table"
+  },
+  {
+   "id": "s4l2",
+   "text": "The line: only zero point one behind, plus or minus one point seven. So there's no difference at all. The curve with seven bends: four point six behind, plus or minus three. Probably worse, but not proven. The constant: twenty-five behind, plus or minus six and a half. That one's clearly beaten.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "A rule of thumb: differences below four are small. And if the difference isn't at least a few times its standard error, don't celebrate a winner. With a tie, you decide with your head: what does the theory say? Which one can I explain? A stopping distance should grow with the square of the speed. Physics says that, not the table.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "And do you really have to choose one at all? If two models are almost equally good, choosing one throws away knowledge. Better to mix their predictions.",
+   "pause": 0.55,
+   "chapter": "Mix them"
+  },
+  {
+   "id": "s5l2",
+   "text": "That's called stacking. The weights are chosen so that the mixture's least surprised by left-out points. A model that knows something the others don't gets weight, even if it's not the best one alone.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Three warnings to finish. Compare only models for the same data: with one row missing, the numbers mean nothing. If you compare hundreds of models, the best one's lucky again. And: good predictions don't mean that the model's explained the cause. A thermometer predicts the ice cream sales, and doesn't cause them. In the last lesson, we'll put it all together, on a golf course.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. ELPD minus one hundred, or minus ninety. Which is better?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Difference three, standard error four. What do you conclude?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Model A was fitted to a hundred rows, B to ninety-five. Compare the ELPD?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: minus ninety.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: a tie.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. Only with the same rows.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "The best model is the one that's least surprised by new data.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

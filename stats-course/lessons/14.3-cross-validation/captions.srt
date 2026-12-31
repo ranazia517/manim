@@ -1,0 +1,358 @@
+1
+00:00:02,300 --> 00:00:06,040
+You only have a hundred rows.
+Putting forty away would hurt.
+
+2
+00:00:06,120 --> 00:00:10,748
+So let them take turns! Shuffle the
+rows, and cut them into five folds.
+
+3
+00:00:11,298 --> 00:00:15,270
+Round one: the first fold is the
+examiner, the other four learn.
+
+4
+00:00:15,350 --> 00:00:18,320
+Fit the model, measure the
+error on the first fold.
+
+5
+00:00:18,400 --> 00:00:23,479
+Round two: now the second one
+examines. And so on, five times.
+
+6
+00:00:24,029 --> 00:00:29,280
+At the end, every row has examined
+exactly once, and learned four times.
+
+7
+00:00:29,360 --> 00:00:33,070
+And it was always examined by
+a model that had never seen it!
+
+8
+00:00:33,150 --> 00:00:36,020
+The mean of the five
+errors is your estimate.
+
+9
+00:00:36,100 --> 00:00:41,437
+That's called five-fold cross-validation.
+It costs you nothing but computing time.
+
+10
+00:00:42,437 --> 00:00:45,780
+Back to our temperatures:
+which degree is the right one?
+
+11
+00:00:45,860 --> 00:00:50,480
+On the old data, fourteen would win.
+Now cross-validation decides.
+
+12
+00:00:51,030 --> 00:00:54,250
+The straight line:
+one point nine degrees of error.
+
+13
+00:00:54,330 --> 00:00:59,094
+Degree two is no better. And three:
+one point three! That's the bottom.
+
+14
+00:00:59,644 --> 00:01:02,990
+Then it goes up again.
+Five: two point six.
+
+15
+00:01:03,070 --> 00:01:05,630
+And degree six: over six degrees of error!
+
+16
+00:01:05,710 --> 00:01:11,010
+The wild curve gets really embarrassed as
+soon as a point is missing. So three wins.
+
+17
+00:01:11,090 --> 00:01:15,020
+And that's correct, because we drew the
+points from a gentle curve like that.
+
+18
+00:01:15,100 --> 00:01:17,960
+Notice: nobody told the method the truth.
+
+19
+00:01:18,040 --> 00:01:22,599
+It found out from fifteen points alone.
+In code, it's one single line.
+
+20
+00:01:23,599 --> 00:01:28,920
+How many folds? With two, each model
+learns from only half of the rows.
+
+21
+00:01:29,000 --> 00:01:33,284
+Then it's worse than the final one will
+be, and your error is too pessimistic.
+
+22
+00:01:33,834 --> 00:01:38,330
+With as many folds as rows,
+each one learns from almost everything.
+
+23
+00:01:38,410 --> 00:01:43,320
+But then you have to fit the model
+a hundred times, or a million times.
+
+24
+00:01:43,400 --> 00:01:47,893
+Five or ten is a good compromise,
+and that's what almost everyone uses.
+
+25
+00:01:48,443 --> 00:01:51,260
+One more thing: the split is random.
+
+26
+00:01:51,340 --> 00:01:54,620
+Shuffle differently, and you
+get a slightly different error.
+
+27
+00:01:54,700 --> 00:01:58,310
+So repeat the whole thing ten
+times, and take the average.
+
+28
+00:01:58,390 --> 00:02:02,550
+And if two models are almost
+equally good, take the simpler one.
+
+29
+00:02:02,630 --> 00:02:04,280
+A popular rule for it:
+
+30
+00:02:04,360 --> 00:02:08,816
+the simplest model whose error lies
+within one standard error of the best one.
+
+31
+00:02:09,816 --> 00:02:15,340
+The extreme case is called leave-one-out:
+one row examines, all the others learn.
+
+32
+00:02:15,420 --> 00:02:17,859
+With fifteen points,
+that's fifteen curves.
+
+33
+00:02:18,409 --> 00:02:20,590
+For linear models
+there's a little miracle:
+
+34
+00:02:20,670 --> 00:02:23,000
+you don't have to fit
+fifteen times at all!
+
+35
+00:02:23,080 --> 00:02:27,730
+Once is enough. You divide each
+residual by one minus its leverage.
+
+36
+00:02:27,810 --> 00:02:32,275
+That's exactly the miss that the point
+would have had, if it hadn't been there.
+
+37
+00:02:32,825 --> 00:02:37,550
+You remember the leverage: how strongly
+a point pulls the line to itself.
+
+38
+00:02:37,630 --> 00:02:42,090
+A point with a leverage of zero
+point nine has a tiny residual.
+
+39
+00:02:42,170 --> 00:02:45,920
+Divided by zero point one,
+it becomes ten times as large.
+
+40
+00:02:46,000 --> 00:02:51,710
+That's how the trick is exposed! At degree
+fourteen, all the leverages are one,
+
+41
+00:02:51,790 --> 00:02:55,844
+and you'd divide by zero:
+the curve only knows what you've told it.
+
+42
+00:02:56,844 --> 00:03:01,040
+And now the most famous trap.
+Fifty patients, half of them ill.
+
+43
+00:03:01,120 --> 00:03:06,210
+And five thousand genes. But all of it
+is pure noise, we've rolled the dice.
+
+44
+00:03:06,290 --> 00:03:09,665
+The honest answer is:
+fifty percent, like a coin.
+
+45
+00:03:10,215 --> 00:03:12,880
+Now somebody does the following: first,
+
+46
+00:03:12,960 --> 00:03:17,650
+search among all fifty patients for the
+twenty genes that fit the illness best.
+
+47
+00:03:17,730 --> 00:03:21,410
+Then cross-validate,
+very neatly, with these twenty.
+
+48
+00:03:21,490 --> 00:03:25,831
+Result in our simulation:
+ninety-one percent correct! From dice!
+
+49
+00:03:26,381 --> 00:03:27,530
+What went wrong?
+
+50
+00:03:27,570 --> 00:03:32,310
+The choice of the genes had already seen
+all the patients, also the examiners.
+
+51
+00:03:32,390 --> 00:03:37,600
+Done right, you choose the genes again
+in each round, only with the learners.
+
+52
+00:03:37,680 --> 00:03:41,650
+Then: forty-eight percent.
+A coin. In real gene studies,
+
+53
+00:03:41,730 --> 00:03:46,520
+exactly this mistake was found in two
+thousand and two, in published papers.
+
+54
+00:03:47,520 --> 00:03:52,160
+So the rule is: everything that
+looks at the answer belongs inside.
+
+55
+00:03:52,240 --> 00:03:56,430
+Choosing variables, setting a
+parameter, removing outliers.
+
+56
+00:03:56,510 --> 00:03:59,083
+The whole recipe is
+repeated in every round.
+
+57
+00:03:59,633 --> 00:04:02,380
+And if you also choose
+with cross-validation,
+
+58
+00:04:02,460 --> 00:04:07,630
+for example between fifty settings, then
+the winner is again a little bit lucky.
+
+59
+00:04:07,710 --> 00:04:11,100
+For the final number,
+you need another loop around it.
+
+60
+00:04:11,180 --> 00:04:16,422
+Inside you choose, outside you examine.
+That's called nested cross-validation.
+
+61
+00:04:16,972 --> 00:04:21,790
+And again: if rows belong together,
+then whole groups go into one fold.
+
+62
+00:04:21,870 --> 00:04:27,260
+With time, there's a rolling window:
+learn until March, examine April.
+
+63
+00:04:27,340 --> 00:04:28,740
+Learn until April, examine May.
+
+64
+00:04:28,820 --> 00:04:31,740
+Cross-validation doesn't
+make a model better.
+
+65
+00:04:31,820 --> 00:04:36,321
+But it's the most honest mirror that
+you can build from your own data.
+
+66
+00:04:37,321 --> 00:04:39,497
+Your turn. Here are three problems.
+
+67
+00:04:40,047 --> 00:04:45,167
+One. Ten folds, two hundred rows.
+How many rows does each model learn from?
+
+68
+00:04:45,967 --> 00:04:51,215
+Two. A residual is one, the leverage
+zero point five. The leave-one-out miss?
+
+69
+00:04:52,015 --> 00:04:57,093
+Three. You remove outliers from the whole
+table, and then cross-validate. A leak?
+
+70
+00:04:57,793 --> 00:04:59,585
+Stop the video, and try them.
+
+71
+00:05:05,585 --> 00:05:07,419
+One: one hundred and eighty.
+
+72
+00:05:08,119 --> 00:05:09,319
+Two: two.
+
+73
+00:05:09,822 --> 00:05:12,403
+Three: yes, if you've
+looked at the answer.
+
+74
+00:05:13,503 --> 00:05:18,346
+Every row examines once. And everything
+that learns belongs inside the loop.

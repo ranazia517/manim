@@ -1,0 +1,178 @@
+{
+ "title": "27.10 Markov chains",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Markov Chains: Only Today Counts for Tomorrow | Statistics 27.10",
+  "about": "Andrey Markov counted vowels in a poem and invented a new kind of probability. We watch a chain forget its beginning, find the long-run shares, see how Google ranked pages and why seven shuffles are enough.",
+  "learn": [
+   "Vowels in a poem",
+   "Only today counts",
+   "The long run",
+   "When it doesn't work",
+   "Google's surfer",
+   "How long does it take?"
+  ],
+  "references": [
+   "Markov, 1913, in translation: https://doi.org/10.1017/S0269889706001074",
+   "Bayer and Diaconis, 1992: https://doi.org/10.1214/aoap/1177005705",
+   "Levin and Peres, Markov Chains and Mixing Times: https://pages.uoregon.edu/dlevin/MARKOV/"
+  ],
+  "tags": [
+   "markov chain",
+   "stationary distribution",
+   "pagerank",
+   "mixing time",
+   "card shuffling",
+   "transition matrix"
+  ],
+  "next": "27.11 Martingales"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Saint Petersburg, nineteen thirteen. Andrey Markov takes Pushkin's verse novel, Eugene Onegin, and counts. Twenty thousand letters, by hand! Only one question: vowel or consonant? Forty-three percent are vowels. If the letters were independent, then after a vowel, there'd be another vowel forty-three percent of the time.",
+   "pause": 0.55,
+   "chapter": "Poem"
+  },
+  {
+   "id": "s0l2",
+   "text": "But it's only thirteen percent! And after a consonant, it's sixty-six. The letters depend on each other. So why did he do it? Out of anger! A colleague had claimed that the law of large numbers only holds for independent things. Markov wanted to prove him wrong. And he did.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "With that, he'd invented something that's everywhere today. In the weather, in shares, in genes, in queues, in every text on your phone that guesses the next word. A chain, in which each link only knows the one before. All of module sixteen, with its samplers, runs on it. And now you'll see why it works.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Let's take the weather. If it's sunny today, then it'll be sunny tomorrow with eighty percent, and rainy with twenty. If it's raining, it stays rainy with sixty percent. That's all you need. What it was like yesterday or last week doesn't matter: only today counts for tomorrow. That's the Markov property.",
+   "pause": 0.55,
+   "chapter": "Matrix"
+  },
+  {
+   "id": "s1l2",
+   "text": "Write the four numbers into a table, one row per today. That's the transition matrix, P. And the day after tomorrow? There are two ways to get to sunny: sun and sun, or rain and sun. Zero point eight times zero point eight, plus zero point two times zero point four. That's exactly matrix multiplication! P squared.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "So the forecast for n days is P to the power n. Memory isn't completely forbidden, by the way. If two days count, then simply make the pair the state: yesterday sun, today rain. The trick always works, it only makes the table larger. And you estimate it by counting: how often did rain come after sun? Divide each row by its sum. That's already the maximum likelihood.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now let it run for a long time. Start once with sun, and once with rain. After one day, the forecasts are far apart: eighty against forty. After two, closer. After ten days, they're practically the same! The chain has forgotten where it started. Both are at two thirds.",
+   "pause": 0.55,
+   "chapter": "Long run"
+  },
+  {
+   "id": "s2l2",
+   "text": "That's the stationary distribution, pi. If you start with it, it stays: pi times P is pi again. You can work it out without a computer. Every day, as many must go from sun to rain as the other way round. Pi of sun times zero point two equals pi of rain times zero point four. So sun's twice as frequent. Two thirds, one third.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "But careful: it's not that the weather stands still. It goes on jumping, every day. Only the shares stay the same. Look at the crowd: a hundred towns, each one changing its weather all the time, and still, there are always about sixty-seven sunny. And that was Markov's point, against his colleague: if you follow one single town for long enough, then its share of sunny days goes to two thirds as well. The law of large numbers, without independence.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Does a chain always forget? No. There are two ways it can go wrong. First: islands. If you can't get from here to there, then the start decides forever. Think of a game where you're bankrupt or rich at the end. These are absorbing states: once in, never out. The chain has to be able to get everywhere. That's called irreducible.",
+   "pause": 0.55,
+   "chapter": "Broken"
+  },
+  {
+   "id": "s3l2",
+   "text": "Second: a fixed beat. A chain that swings back and forth, left, right, left, right, never settles down. On even days, it's always here. That's called periodic. The remedy's very simple: let it stay where it is, now and then. Even a tiny chance to stay breaks the beat.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "If neither's the case, then the theorem holds: there's exactly one stationary distribution, and every start leads there. There's a wonderful proof for it. Let two chains run at the same time. One starts anywhere, the other one starts in pi. At some point, they meet by chance. And from then on, let them walk together! So the first one's in pi as well. That's called coupling. Two walkers meet, and nobody can tell any longer who came from where.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "The most expensive Markov chain in the world: Google, in nineteen ninety-eight. Which website's important? The one that important websites link to. It sounds like a circle, but it's a stationary distribution. Imagine someone who's bored. They click on a random link, and again, and again. The share of time they spend on a page's its rank.",
+   "pause": 0.55,
+   "chapter": "Surfer"
+  },
+  {
+   "id": "s4l2",
+   "text": "And the two problems? There are pages with no way out, and islands. So with fifteen percent probability, the surfer jumps to any page at all. Then the chain gets everywhere, and there's no beat. Exactly one distribution. In the picture, C wins, because everybody links to it. And A's second, although only a single page links to it. But that page's C!",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "The same idea's in the samplers from module sixteen. Only the other way round. There, you know where you want to go: the posterior. You're looking for a chain that ends up there. The recipe's called detailed balance: on every edge, as much flows there as back. Then pi must be stationary. That's the whole reason why Metropolis works. A chain that you've built to measure.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "And how long does it take to forget? That's the practical question. Take a deck of fifty-two cards. Every riffle shuffle's a step in a Markov chain, on eight times ten to the sixty-seven orders. The stationary distribution: all orders equally likely. How many times do you have to shuffle?",
+   "pause": 0.55,
+   "chapter": "Seven"
+  },
+  {
+   "id": "s5l2",
+   "text": "In nineteen ninety-two, Dave Bayer and Persi Diaconis worked it out. The distance from perfectly mixed stays at one for a long time. After four shuffles, still one hundred percent. After five, ninety-two. And then it falls off a cliff! After seven, it's thirty-three, and from there, it halves with every further shuffle. Seven shuffles are enough. Before that, magicians can use the order.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "The speed depends on the second-largest eigenvalue of the matrix. In our weather, that's zero point four: every day, the distance shrinks to forty percent. If it's close to one, then it takes forever. That's why samplers get stuck between two mountains. So take this with you: only today counts, and still, the long run's fixed. Next, we ask about the opposite: what if tomorrow's, on average, exactly like today? Then you've got a fair game, a martingale.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. From A, you always go to B, and from B, always to A. Does the chain forget its start?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. From sick to healthy: thirty percent. From healthy to sick: ten percent. Long-run share of sick?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. What does stationary mean: does the chain stand still?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: no, it's periodic.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: one quarter.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no, only the shares do.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Only today counts for tomorrow. And if the chain can get everywhere, it forgets where it came from.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

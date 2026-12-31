@@ -1,0 +1,178 @@
+{
+ "title": "13.7 When predictors overlap",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Multicollinearity and VIF: When Predictors Overlap | Statistics 13.7",
+  "about": "Square metres and number of rooms say almost the same. Then the computer can't decide who deserves the credit, the coefficients jump, and one even gets the wrong sign. We see the board wobbling on a row of posts, calculate the VIF, and learn when overlap doesn't matter at all.",
+  "learn": [
+   "Who gets the credit?",
+   "A board on a row of posts",
+   "The VIF",
+   "What does not break",
+   "What helps",
+   "What does not help"
+  ],
+  "references": [
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/",
+   "NIST, What are the typical underlying assumptions in process modeling?: https://www.itl.nist.gov/div898/handbook/pmd/section2/pmd21.htm",
+   "statsmodels, variance_inflation_factor: https://www.statsmodels.org/stable/generated/statsmodels.stats.outliers_influence.variance_inflation_factor.html"
+  ],
+  "tags": [
+   "multicollinearity",
+   "vif",
+   "variance inflation factor",
+   "correlated predictors",
+   "standard error",
+   "regression"
+  ],
+  "next": "13.8 Points that pull the line"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Two people always carry a piano together. Always. Never one of them alone. How strong is each one? You can't know! You only know what they can do as a pair.",
+   "pause": 0.55,
+   "chapter": "Who gets it?"
+  },
+  {
+   "id": "s0l2",
+   "text": "In a regression, the same happens with size and number of rooms. Large flats have many rooms, small ones have few. Correlation: zero point nine five. The two always turn up together.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Then the model can say: it's all thanks to the size. Or: all thanks to the rooms. Or half and half. All these answers fit the data almost equally well. So the coefficients become shaky, and the p-values become large. And then something strange happens: the model as a whole is excellent, but not a single variable is significant.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Think of our board in space again. If the dots are spread out nicely over the floor, it lies on them like a table on four legs. Rock solid.",
+   "pause": 0.55,
+   "chapter": "A wobbly board"
+  },
+  {
+   "id": "s1l2",
+   "text": "But if size and rooms are almost the same, then all the dots stand in one row. Like a fence. Now put a board on a fence. Along the fence, it lies firmly. But sideways, it tips over, at the slightest touch.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "That's exactly multicollinearity. The data say a lot about the direction along the fence: larger flats with more rooms. But hardly anything about the other direction: a large flat with few rooms. Because there are almost none. The model isn't broken. It's simply honest: I know very little about that. The missing thing is information, and not a better formula.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "How bad is it? For that there's a number, the VIF: the variance inflation factor. You predict one x from all the others, and take the R squared. Then: one, over one minus that.",
+   "pause": 0.55,
+   "chapter": "The VIF"
+  },
+  {
+   "id": "s2l2",
+   "text": "For our size: R squared zero point nine zero. One over zero point one: the VIF is about ten. So the variance of the coefficient is ten times as large as it would be without the overlap.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "And the standard error? The root of it: three point two times as large. To make up for that, you'd need ten times as many flats. Many books say: from five or ten on, it's bad. But that's not a law. With a hundred thousand rows, a VIF of ten is harmless. With thirty, a VIF of three can already hurt.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Let's watch it live. We draw thirty flats, again and again, and write down both coefficients. The truth is three and one.",
+   "pause": 0.55,
+   "chapter": "What stays fine"
+  },
+  {
+   "id": "s3l2",
+   "text": "Look: the dots lie on a slanted line. If one coefficient is too large, the other one is too small. In every fifth data set, the second one even gets a wrong sign! Minus, although the truth is plus.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "But now add both up. The sum is always about four, it hardly wobbles at all. So the pair is well known. And that's why the predictions are still just as good. Multicollinearity is a problem for the question: which one of them is it? And not for the question: what will come out?",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "So what do you do? First ask: do I even care about this coefficient? If two helper variables overlap, and your main variable doesn't, then do nothing. Everything's fine.",
+   "pause": 0.55,
+   "chapter": "What helps"
+  },
+  {
+   "id": "s4l2",
+   "text": "Second: collect other data. Look for large flats with few rooms. They break up the fence. In an experiment, you can plan it that way from the start.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Third: ask a better question. Instead of size and number of rooms: size, and square metres per room. Or make one single index out of several similar questions. Fourth: ridge regression. It accepts a small bias, and gets much more calm in return. And fifth, sometimes simply write: these two can't be separated with this data. That's not a failure. That's a result.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "And what's a bad idea? Simply throwing out one variable, just because the VIF is high. Then the other one takes over its effect. The p-value becomes beautiful, and the coefficient wrong. You've swapped wobble for a systematic mistake.",
+   "pause": 0.55,
+   "chapter": "What does not"
+  },
+  {
+   "id": "s5l2",
+   "text": "Also don't be frightened by a high VIF for a square, or for a product with itself. That's normal, and centring makes it disappear. The same for the switches of a category with many groups.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "In code, it's one single function. And look at the simple correlations, too. But careful: three variables can overlap perfectly, although no single pair stands out. Like income, spending, and savings. The third is always the first minus the second. Only the VIF sees that.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The other variables explain eighty percent of x. How large is the VIF?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The VIF is nine. By how much is the standard error larger?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. You only want to predict, for similar flats. Does overlap bother you?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: five.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: by a factor of three.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: hardly at all.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "If two variables always come together, the data can't tell who did it.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

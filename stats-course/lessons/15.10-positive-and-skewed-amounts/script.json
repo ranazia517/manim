@@ -1,0 +1,178 @@
+{
+ "title": "15.10 Positive and skewed amounts",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Gamma Regression and Tweedie: Modelling Costs and Skewed Data | Statistics 15.10",
+  "about": "Real car insurance claims: the median is 762 dollars, the mean 2,014. Half of all the money goes to a tenth of the claims. We see why taking the logarithm gives the wrong average, how gamma regression repairs it, and how one Tweedie model handles many zeros and large amounts at once.",
+  "learn": [
+   "What money looks like",
+   "The trap of the logarithm",
+   "Gamma regression",
+   "Zeros and amounts",
+   "Tweedie",
+   "Practice"
+  ],
+  "references": [
+   "Jørgensen, Exponential dispersion models and extensions, 1992: https://doi.org/10.2307/1403498",
+   "Data dataCar, package insuranceData in R: https://vincentarelbundock.github.io/Rdatasets/doc/insuranceData/dataCar.html",
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/"
+  ],
+  "tags": [
+   "gamma regression",
+   "tweedie",
+   "skewed data",
+   "cost data",
+   "log transformation",
+   "insurance"
+  ],
+  "next": "15.11 One framework for all"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "An insurance company in Australia. Four thousand six hundred twenty-four car accidents, and what each one cost. Most were small: a scratch, a mirror.",
+   "pause": 0.55,
+   "chapter": "Money"
+  },
+  {
+   "id": "s0l2",
+   "text": "The middle claim cost seven hundred sixty-two dollars. The mean: two thousand and fourteen. Almost three times as much! Because on the right, there's a tail that doesn't end. The most expensive one: fifty-six thousand. One tenth of the claims eats half of the money.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Which number does the company need? The mean. Because the mean times the number is the bill. With the median, it would be bankrupt in a year. So we want a regression for the mean, that isn't frightened by such a tail.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The usual advice: take the logarithm. And really, it looks much tamer then: the long tail is gone. An ordinary regression fits. And in the end, you go back with e to the power of.",
+   "pause": 0.55,
+   "chapter": "The logarithm"
+  },
+  {
+   "id": "s1l2",
+   "text": "But what do you get? Not two thousand and fourteen. You get nine hundred seven. Less than half! That's no calculation error. The mean of the logarithms, turned back, isn't the mean. It's the geometric mean, close to the median.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "A tiny example: ten and one thousand. The mean is five hundred five. The logarithms are one and three, their mean is two. Turned back: one hundred. So the logarithm answers a different question. For percentages and medians: great. For the bill: wrong. You can correct it with a factor, here two point two. But there's a better way.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "The better way is: don't touch the money. Put the logarithm on the mean, and not on each single value. That's what the link is for.",
+   "pause": 0.55,
+   "chapter": "Gamma"
+  },
+  {
+   "id": "s2l2",
+   "text": "And as a distribution, we take the gamma. It's never negative, it has a long tail on the right, and its spread grows in proportion to the mean. Twice as expensive, twice the spread. In percent, everything stays the same.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "The slopes are factors again. With our claims: compared with drivers under twenty-five, the claims of those over sixty-five cost zero point seven one times as much. So twenty-nine percent less, on average, in dollars, and not in logarithms. The interval: from zero point five six to zero point nine. And add up the predictions, and you get very nearly the real bill.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "But the most important number is missing. Because most policies don't have any accident at all: sixty-seven thousand eight hundred fifty-six policies, and ninety-three percent cost nothing. Zero. And the gamma doesn't know a zero.",
+   "pause": 0.55,
+   "chapter": "Zeros again"
+  },
+  {
+   "id": "s3l2",
+   "text": "The classical solution of the insurers has two parts. How often does it crash? Poisson, with the time as an offset. And how expensive is it then? Gamma. Multiplied, they give the fair price per year.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "For the youngest drivers: more accidents, and more expensive ones. That makes five hundred dollars a year. For the oldest: two hundred twenty. The factor is zero point six three times zero point seven one, so zero point four four. And you see from which of the two it comes.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Can both be done in a single model? Yes. It's named after Maurice Tweedie, a British statistician. The story: a random number of accidents, each with a random size, and you only see the sum.",
+   "pause": 0.55,
+   "chapter": "Tweedie"
+  },
+  {
+   "id": "s4l2",
+   "text": "What comes out is a distribution that hardly exists elsewhere: a tower exactly at zero, and beside it a smooth hill. Both in one formula. The same thing happens with rain: most days zero millimetres, and otherwise any amount.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And it fits wonderfully into our family. The variance is the mean to the power of p. With p equal to one, it's Poisson. With two, gamma. And in between, the Tweedie: often one point five. One dial, that leads from counting to money.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "What do you use in practice? Skewed, but always positive: gamma with log link. And you'd like percentages or medians: the logarithm, and a clear word about it. Many zeros and amounts: two parts, or Tweedie.",
+   "pause": 0.55,
+   "chapter": "Practice"
+  },
+  {
+   "id": "s5l2",
+   "text": "If you're not sure about the distribution, there's a comforting fact: for the slopes, only the mean has to be right. The variance only makes them more or less precise. With robust standard errors, your intervals are honest even then.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And look at the residuals, best as quantile residuals: they turn every distribution into a bell. And check single giants. One claim of fifty-six thousand dollars can move a whole age group by itself. Now we've collected quite a lot of models. In the last lesson of this module, we'll see that they're really all one.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The values are one, ten and one hundred. How large is the geometric mean?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. In a gamma model with log link, the slope is minus zero point three five. What does it mean?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Millimetres of rain per day. Which distribution?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: ten. The ordinary one is thirty-seven.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: about thirty percent less.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: Tweedie, or two parts.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "For the bill, you need the mean. Put the logarithm on the mean, and not on the money.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

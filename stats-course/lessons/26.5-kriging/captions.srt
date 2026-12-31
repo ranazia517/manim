@@ -1,0 +1,584 @@
+1
+00:00:02,300 --> 00:00:05,590
+The river Meuse, in the
+Netherlands. For a century,
+
+2
+00:00:05,670 --> 00:00:09,790
+it carried down heavy metals from
+the mines and factories upstream.
+
+3
+00:00:09,870 --> 00:00:12,760
+With every flood, some of
+it stayed on the meadows.
+
+4
+00:00:12,840 --> 00:00:16,640
+Here are a hundred and fifty-five
+places where somebody dug up some soil,
+
+5
+00:00:16,720 --> 00:00:20,570
+and measured the zinc. The lowest:
+a hundred and thirteen.
+
+6
+00:00:20,650 --> 00:00:22,890
+The highest: over eighteen hundred.
+
+7
+00:00:22,970 --> 00:00:26,001
+You can see it at once:
+it's bad close to the river.
+
+8
+00:00:26,551 --> 00:00:30,510
+But between the holes?
+Digging everywhere's too expensive.
+
+9
+00:00:30,590 --> 00:00:33,490
+Yet the farmer wants to
+know what's under his field.
+
+10
+00:00:33,570 --> 00:00:36,360
+And the town wants to know
+where children can play.
+
+11
+00:00:36,440 --> 00:00:38,903
+So we need a value for
+every place on the map.
+
+12
+00:00:39,453 --> 00:00:42,100
+The simplest answer:
+take the nearest hole.
+
+13
+00:00:42,180 --> 00:00:44,870
+That gives you a mosaic with hard edges.
+
+14
+00:00:44,950 --> 00:00:48,870
+The second: an average of all the holes,
+with the near ones counting more.
+
+15
+00:00:48,950 --> 00:00:52,680
+Better! But how much more?
+With the distance, or the square?
+
+16
+00:00:52,760 --> 00:00:55,930
+And do two holes that lie right
+next to each other count twice,
+
+17
+00:00:56,010 --> 00:00:57,840
+although they say the same thing?
+
+18
+00:00:57,920 --> 00:01:03,130
+Danie Krige, a mining engineer, had this
+problem with gold in the nineteen fifties.
+
+19
+00:01:03,210 --> 00:01:06,525
+And the mathematician Georges
+Matheron turned it into a theory.
+
+20
+00:01:07,525 --> 00:01:12,100
+The idea: ask the data themselves
+how far the resemblance reaches.
+
+21
+00:01:12,180 --> 00:01:16,990
+Take two holes. How far apart are they?
+And how different are their values?
+
+22
+00:01:17,070 --> 00:01:21,860
+Square the difference, and halve it.
+That's one dot. Do it with every pair.
+
+23
+00:01:21,940 --> 00:01:26,917
+A hundred and fifty-five holes make nearly
+twelve thousand pairs! A terrible cloud.
+
+24
+00:01:27,467 --> 00:01:30,860
+Now put them together in classes
+of distance: all pairs up
+
+25
+00:01:30,940 --> 00:01:35,430
+to a hundred metres, up to two hundred,
+and so on, and take the average.
+
+26
+00:01:35,510 --> 00:01:38,020
+And there it is: the variogram.
+
+27
+00:01:38,100 --> 00:01:41,750
+Pairs that are close together
+are alike, so the value's small.
+
+28
+00:01:41,830 --> 00:01:47,060
+With the distance, it climbs. And from
+about nine hundred metres on, it's flat.
+
+29
+00:01:47,140 --> 00:01:50,635
+Two holes so far apart know
+nothing about each other any more.
+
+30
+00:01:51,185 --> 00:01:55,690
+Three words that you should know. The
+range: how far does the resemblance reach?
+
+31
+00:01:55,770 --> 00:01:59,460
+Here, about nine hundred.
+The sill: how high's the plateau?
+
+32
+00:01:59,540 --> 00:02:03,750
+That's simply the total variance. And
+the nugget: where does the curve start?
+
+33
+00:02:03,830 --> 00:02:06,040
+If it's well above zero
+at the very beginning,
+
+34
+00:02:06,120 --> 00:02:08,880
+then even holes right next
+to each other are different.
+
+35
+00:02:08,960 --> 00:02:12,330
+That's measurement error,
+or something tiny in the ground.
+
+36
+00:02:12,410 --> 00:02:16,743
+The word comes from gold: here's a nugget,
+and ten centimetres further, nothing.
+
+37
+00:02:17,743 --> 00:02:21,460
+Now you need a smooth curve
+through these dots. Why?
+
+38
+00:02:21,540 --> 00:02:25,710
+Because we'll need the value for every
+distance, not only for those fifteen.
+
+39
+00:02:25,790 --> 00:02:30,450
+But you can't take just any curve. It's
+got to belong to a kernel that's possible,
+
+40
+00:02:30,530 --> 00:02:33,190
+otherwise you'd get negative variances.
+
+41
+00:02:33,270 --> 00:02:37,840
+That's why there's a short menu:
+spherical, exponential, Gaussian.
+
+42
+00:02:37,920 --> 00:02:40,230
+Here, the spherical one fits well.
+
+43
+00:02:40,310 --> 00:02:43,876
+It rises, and then goes into
+a perfectly straight plateau.
+
+44
+00:02:44,426 --> 00:02:47,610
+Does it sound familiar?
+The variogram's the kernel
+
+45
+00:02:47,690 --> 00:02:53,530
+from the lesson on Gaussian processes,
+turned upside down. There: how alike?
+
+46
+00:02:53,610 --> 00:02:58,420
+Here: how different? The sum of the
+two is always the total variance.
+
+47
+00:02:58,500 --> 00:03:00,950
+So kriging's a Gaussian process on a map.
+
+48
+00:03:01,030 --> 00:03:06,357
+Two professions invented it twice, and for
+thirty years hardly noticed each other.
+
+49
+00:03:06,907 --> 00:03:09,640
+Take care with two things. Direction:
+
+50
+00:03:09,720 --> 00:03:13,240
+along the river, the resemblance
+may reach further than across it.
+
+51
+00:03:13,320 --> 00:03:16,200
+Then you draw one variogram
+for each direction.
+
+52
+00:03:16,280 --> 00:03:20,930
+And a trend: here, the zinc gets less,
+the further you go from the river.
+
+53
+00:03:21,010 --> 00:03:25,430
+The correlation with the square root of
+the distance is minus zero point eight!
+
+54
+00:03:25,510 --> 00:03:28,210
+So you should put the
+distance in as an explanation,
+
+55
+00:03:28,290 --> 00:03:31,200
+and do the kriging only
+with what's left over.
+
+56
+00:03:31,280 --> 00:03:34,683
+That's called universal kriging,
+or regression kriging.
+
+57
+00:03:35,683 --> 00:03:40,630
+And now for your garden. The prediction's
+a weighted average of the measured holes.
+
+58
+00:03:40,710 --> 00:03:44,100
+The weights come out of the
+variogram, under two conditions:
+
+59
+00:03:44,180 --> 00:03:47,480
+on average, you don't want to
+be wrong in either direction.
+
+60
+00:03:47,560 --> 00:03:50,880
+And the expected error should
+be as small as possible.
+
+61
+00:03:50,960 --> 00:03:54,850
+That gives you a system of
+equations, one line per hole.
+
+62
+00:03:54,930 --> 00:03:58,701
+Krige's weights are the best ones
+there are, if the variogram's right.
+
+63
+00:03:59,251 --> 00:04:01,420
+And look what they do by themselves!
+
+64
+00:04:01,500 --> 00:04:05,330
+Near holes count more.
+If two holes sit close together,
+
+65
+00:04:05,410 --> 00:04:08,920
+they share their weight, because
+they're telling the same story.
+
+66
+00:04:09,000 --> 00:04:12,650
+And one that's hiding behind
+another gets almost nothing.
+
+67
+00:04:12,730 --> 00:04:16,489
+No one's told it to do that.
+It all follows from the resemblance.
+
+68
+00:04:17,039 --> 00:04:19,490
+Then you do it for every
+little square on the map.
+
+69
+00:04:19,570 --> 00:04:21,780
+Seven hundred seventy-seven times.
+
+70
+00:04:21,860 --> 00:04:25,510
+And there it is: a red band along
+the river, and blue behind it.
+
+71
+00:04:25,590 --> 00:04:30,270
+Was it worth it? Leave one hole out,
+predict it, and compare.
+
+72
+00:04:30,350 --> 00:04:33,670
+The nearest hole: an error of zero
+point five seven on the log scale.
+
+73
+00:04:33,750 --> 00:04:36,430
+Distance weights: zero point five one.
+
+74
+00:04:36,510 --> 00:04:42,220
+Kriging: zero point four oh. Without a
+map, just the mean: zero point seven two.
+
+75
+00:04:42,300 --> 00:04:44,452
+So the best is almost half of the worst.
+
+76
+00:04:45,452 --> 00:04:47,350
+And now for the best bit.
+
+77
+00:04:47,430 --> 00:04:51,770
+Kriging gives you a second map as a
+present: how sure is it, and where?
+
+78
+00:04:51,850 --> 00:04:54,370
+Here: the darker, the surer.
+
+79
+00:04:54,450 --> 00:04:59,340
+Around the holes, it's dark.
+At the edges and in the gaps, it's light.
+
+80
+00:04:59,420 --> 00:05:03,940
+Our intervals contain the left-out
+value in ninety-seven percent of cases.
+
+81
+00:05:04,020 --> 00:05:06,209
+That's close to the ninety-five we wanted.
+
+82
+00:05:06,759 --> 00:05:09,680
+What can you do with it?
+Decide where to dig next!
+
+83
+00:05:09,760 --> 00:05:13,370
+There, where it's light.
+And you can ask a better question:
+
+84
+00:05:13,450 --> 00:05:17,690
+not how high's the zinc, but how
+likely is it that it's over the limit?
+
+85
+00:05:17,770 --> 00:05:21,840
+Because a place with a prediction just
+under the limit, and a big uncertainty,
+
+86
+00:05:21,920 --> 00:05:25,938
+isn't safe. That's what a map for the
+children's playground should show.
+
+87
+00:05:26,488 --> 00:05:30,860
+One surprise: the predicted
+map's always calmer than reality.
+
+88
+00:05:30,940 --> 00:05:33,480
+The highest predicted
+value's sixteen hundred,
+
+89
+00:05:33,560 --> 00:05:36,340
+the highest measured one's
+over eighteen hundred.
+
+90
+00:05:36,420 --> 00:05:40,080
+It's an average, after all.
+If you need the wild reality,
+
+91
+00:05:40,160 --> 00:05:44,420
+for instance to calculate where water
+flows, you simulate many possible maps.
+
+92
+00:05:44,500 --> 00:05:48,890
+All of them fit the holes,
+and each has the right roughness.
+
+93
+00:05:48,970 --> 00:05:50,808
+And together they show what might be.
+
+94
+00:05:51,808 --> 00:05:54,900
+The traps. First: where did people dig?
+
+95
+00:05:54,980 --> 00:05:59,590
+Nobody chooses the places at random.
+They look where they suspect something.
+
+96
+00:05:59,670 --> 00:06:04,310
+Then the map's too red on average.
+That's called preferential sampling.
+
+97
+00:06:04,390 --> 00:06:08,600
+Second: far away from all the holes,
+kriging just gives you the mean,
+
+98
+00:06:08,680 --> 00:06:12,373
+with a big uncertainty.
+A pretty colour there isn't knowledge.
+
+99
+00:06:12,923 --> 00:06:17,030
+Third: the skewness.
+Zinc's got a few enormous values.
+
+100
+00:06:17,110 --> 00:06:19,580
+So we've calculated with logarithms.
+
+101
+00:06:19,660 --> 00:06:22,140
+But if you transform back
+with the exponential,
+
+102
+00:06:22,220 --> 00:06:26,560
+you get the median and not the mean.
+You know that from module twelve.
+
+103
+00:06:26,640 --> 00:06:30,680
+Whoever wants to add up tonnes
+has to correct for it. Fourth:
+
+104
+00:06:30,760 --> 00:06:35,046
+with fewer than fifty points or so,
+the variogram's hardly more than a guess.
+
+105
+00:06:35,596 --> 00:06:37,560
+What do people use this for today?
+
+106
+00:06:37,640 --> 00:06:42,580
+Rainfall, air pollution, groundwater,
+fish stocks, mobile phone signals.
+
+107
+00:06:42,660 --> 00:06:46,670
+And if there are hundreds of thousands of
+points, there are quick approximations,
+
+108
+00:06:46,750 --> 00:06:51,350
+for example INLA. The idea's always the
+same: near things resemble each other,
+
+109
+00:06:51,430 --> 00:06:54,560
+and the data themselves tell
+you how far that reaches.
+
+110
+00:06:54,640 --> 00:06:57,480
+But not everything's got
+coordinates in metres.
+
+111
+00:06:57,560 --> 00:06:59,480
+In the next lesson,
+there are only districts.
+
+112
+00:06:59,560 --> 00:07:01,772
+And some of them are very small.
+
+113
+00:07:02,772 --> 00:07:04,948
+Your turn. Here are three problems.
+
+114
+00:07:05,498 --> 00:07:09,658
+One. The variogram's flat from the
+very beginning. What does it tell you?
+
+115
+00:07:10,458 --> 00:07:12,698
+Two. Where's the uncertainty greatest?
+
+116
+00:07:13,498 --> 00:07:17,381
+Three. Predicted: just under the
+limit. Is the playground safe?
+
+117
+00:07:18,081 --> 00:07:19,873
+Stop the video, and try them.
+
+118
+00:07:25,873 --> 00:07:28,838
+One: neighbours aren't alike.
+Kriging won't help.
+
+119
+00:07:29,538 --> 00:07:31,671
+Two: in the gaps and at the edges.
+
+120
+00:07:32,371 --> 00:07:35,017
+Three: ask how likely
+it is that it's over.
+
+121
+00:07:36,117 --> 00:07:39,090
+Ask the data how far resemblance reaches.
+
+122
+00:07:39,170 --> 00:07:41,877
+Then mix the neighbours,
+and show where you don't know.

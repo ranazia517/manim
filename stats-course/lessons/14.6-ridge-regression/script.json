@@ -1,0 +1,178 @@
+{
+ "title": "14.6 Ridge regression",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Ridge Regression: Shrinking to Get Closer to the Truth | Statistics 14.6",
+  "about": "Two variables that say almost the same thing make the coefficients tremble. Ridge regression ties them to zero with a rubber band: a little wrong, on purpose, and much closer to the truth. We watch the cloud of estimates shrink, build the formula, and find the right strength.",
+  "learn": [
+   "Trembling coefficients",
+   "The rubber band",
+   "A little wrong, much better",
+   "The matrix view",
+   "The right strength",
+   "Using it well"
+  ],
+  "references": [
+   "Hoerl and Kennard, Ridge Regression: Biased Estimation for Nonorthogonal Problems, 1970: https://doi.org/10.1080/00401706.1970.10488634",
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/",
+   "scikit-learn, Common pitfalls and recommended practices: https://scikit-learn.org/stable/common_pitfalls.html"
+  ],
+  "tags": [
+   "ridge regression",
+   "regularization",
+   "shrinkage",
+   "bias variance",
+   "multicollinearity",
+   "penalized regression"
+  ],
+  "next": "14.7 Lasso and elastic net"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Two variables that say almost the same: living area, and number of rooms. In truth, the first has an effect of two, and the second of one.",
+   "pause": 0.55,
+   "chapter": "Trembling"
+  },
+  {
+   "id": "s0l2",
+   "text": "You collect thirty rows, and calculate. Then again, thirty new ones. Each dot is one of these studies: to the right the first coefficient, upwards the second. Look how far they're spread! Along a diagonal band.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Once it says: five, and minus two. The next time: minus one, and four. Every fourth time, the second one is even negative, so the wrong way round. On average, it's correct. But you don't do two hundred studies. You do one! And it's probably far away. Can we do better?",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The idea is from nineteen seventy, by Arthur Hoerl and Robert Kennard. The usual regression says: make the misses as small as possible, at any price. Even with huge coefficients.",
+   "pause": 0.55,
+   "chapter": "Rubber band"
+  },
+  {
+   "id": "s1l2",
+   "text": "Ridge says: make the misses small, but large coefficients cost something. You add the squares of the coefficients to the bill, times a number called lambda.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Imagine a rubber band from each coefficient to zero. Lambda is the strength of the band. With zero, there's no band, and you get the usual line. With a huge lambda, everything is pulled to zero. In between, the coefficients only stay large if the data really pull hard. A coefficient that comes from noise can't resist, and shrinks. The intercept has no band, by the way. The average rent is allowed to be large.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now watch the cloud when we tighten the band. Lambda equals zero: the long, wild cloud from before.",
+   "pause": 0.55,
+   "chapter": "Much better"
+  },
+  {
+   "id": "s2l2",
+   "text": "Lambda three. It contracts! And lambda ten: a small, tight group. It's no longer exactly around the truth: on average one point four and one point two, instead of two and one. So we're a little bit wrong, on purpose. But almost every single study is now close to the truth!",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "In numbers: the mean squared distance to the truth falls from four point four to zero point seven. That's less than a sixth! With a lambda of a thousand, everything lies at zero. That's too much, and the error rises again. You know this picture: a bit of bias, paid for with a lot less variance.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "What happens in the formula? You know it: X transpose X, inverted, times X transpose y. If two columns are nearly equal, then the matrix is almost flat. And dividing by almost nothing makes everything huge.",
+   "pause": 0.55,
+   "chapter": "Matrix view"
+  },
+  {
+   "id": "s3l2",
+   "text": "Ridge adds lambda to the diagonal. That's all! Like a ridge along the diagonal, hence the name. Then nothing is flat any more, and you can always invert. Even if you have more variables than rows.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And in which directions does it pull the most? In the ones about which the data say little. A well-measured direction with a strength of fifty-eight keeps eighty-five percent. A weak one with a strength of two keeps only eighteen percent. So ridge trusts the data where they're clear, and is cautious where they're thin.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "How strong should the band be? The data can't say it directly. If you ask them, they always want lambda equals zero, because then the misses are the smallest.",
+   "pause": 0.55,
+   "chapter": "Strength"
+  },
+  {
+   "id": "s4l2",
+   "text": "So you ask cross-validation. Try many values, from very small to very large, each ten times as large as the last. And take the one with the smallest error on the left-out rows.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Here you see all the coefficients on their way: on the left, a strong band, all close to zero. To the right it gets looser, and they fan out. The three green ones are real. The red ones are noise. Notice: with ridge, nobody ever becomes exactly zero. All of them stay in, just smaller. So ridge doesn't choose. If you'd like it to choose, you need the next lesson.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Three rules for practice. First: standardise! Otherwise the penalty depends on whether you measure in metres or centimetres. In metres, the coefficient is a hundred times as large, and would be punished much harder.",
+   "pause": 0.55,
+   "chapter": "Using it"
+  },
+  {
+   "id": "s5l2",
+   "text": "Second: don't read ridge coefficients like ordinary ones. They're too small on purpose. A normal p-value or interval doesn't fit them. Ridge is made for predicting, not for proving.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Third: use it when there are many variables, related variables, or few rows. With ten thousand rows and three variables, it hardly changes anything. And a last, beautiful thought: shrinking means that you bring in knowledge. You say: huge effects are rare. That's a Bayesian idea, and we'll meet it again later. In code: Ridge, with a scaler in front, in one pipeline.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Lambda is zero. Which model do you get?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Two variables have a correlation of zero point nine nine. Does ridge help?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Does ridge throw variables out?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: the ordinary regression.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: yes, a lot.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. It only makes them smaller.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "A little wrong on purpose, and closer to the truth almost every time.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

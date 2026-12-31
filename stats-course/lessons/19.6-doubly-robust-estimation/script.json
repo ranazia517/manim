@@ -1,0 +1,178 @@
+{
+ "title": "19.6 Doubly robust estimation",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Doubly Robust Estimation: Two Chances to Be Right | Statistics 19.6",
+  "about": "One model predicts the outcome, another one predicts who gets treated. Either of them can be wrong. Doubly robust estimation puts them together so that it's enough if one of them is right. We take the formula apart, test it, and see why it's the bridge between statistics and machine learning.",
+  "learn": [
+   "Two different bets",
+   "Predict and correct",
+   "Why one is enough",
+   "LaLonde, third try",
+   "With machine learning",
+   "What it can't do"
+  ],
+  "references": [
+   "Bang and Robins, Doubly Robust Estimation, 2005: https://doi.org/10.1111/j.1541-0420.2005.00377.x",
+   "Chernozhukov and colleagues, Double/Debiased Machine Learning: https://arxiv.org/abs/1608.00060",
+   "Cunningham, The Mixtape: https://mixtape.scunning.com/"
+  ],
+  "tags": [
+   "doubly robust",
+   "aipw",
+   "double machine learning",
+   "g-computation",
+   "causal inference",
+   "cross-fitting"
+  ],
+  "next": "19.7 Difference in differences"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "There are two ways to shut a back door. Way one: a model for the outcome. What would this person earn, given their age, their education, their past? Then predict for every participant what they'd have got without the training, and subtract. That bets on the outcome model being right.",
+   "pause": 0.55,
+   "chapter": "Two bets"
+  },
+  {
+   "id": "s0l2",
+   "text": "Way two: a model for the treatment. The propensity score, from the last lesson. It bets on that one being right. Two completely different bets!",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "And in practice, you never know which one's right. Both are simplifications. If your curve's bent and you draw a straight line, way one's biased. If you've forgotten an interaction in the score, way two's biased. So do we have to choose? No. There's a formula that uses both, and it's right if at least one of them is right. No matter which.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The idea's as simple as good craftsmanship. First predict. Then look at how wrong you were, and correct by that.",
+   "pause": 0.55,
+   "chapter": "Predict, correct"
+  },
+  {
+   "id": "s1l2",
+   "text": "Step one: the outcome model gives a prediction for everybody, once with and once without the treatment. The average difference is the first guess. Step two: for the people we've really seen, we know the error of the prediction, the residual. Average these residuals, weighted with the propensity score. And add that to the first guess.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "This is called the augmented estimator, A I P W. The formula looks bad, but read it in two parts. On the left, the prediction. On the right, the weighted error. If the predictions are perfect, the right part's zero, and there's nothing to correct.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now let's try to break it. Case one: the outcome model's wrong, but the score's right. Then the predictions are off. But the weighted errors measure exactly by how much, because the weights make the treated look like everybody. The correction puts it right.",
+   "pause": 0.55,
+   "chapter": "Two chances"
+  },
+  {
+   "id": "s2l2",
+   "text": "Case two: the score's wrong, but the outcome model's right. Then the residuals are pure chance, with a mean of zero. And if you weight pure chance with wrong weights, zero's still zero. The correction does no harm.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Case three: both are wrong. Then it's wrong, too. Sometimes even worse than either of them alone. So two chances, not a guarantee. In the simulation, you can see it: three mountains sit on the truth, and only the fourth's beside it.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Back to LaLonde. Three estimates for the effect on the participants. The outcome model alone: plus one thousand six hundred forty-eight. The weights alone: one thousand two hundred and fourteen. Doubly robust: one thousand two hundred and thirty-one. The truth, from the experiment: one thousand seven hundred ninety-four.",
+   "pause": 0.55,
+   "chapter": "Third try"
+  },
+  {
+   "id": "s3l2",
+   "text": "All three are miles away from the naive minus six hundred thirty-five. And all are well within their margin of error, which is almost eight hundred dollars. So here, double didn't bring us closer. It's no magic trick for a single data set.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "What it brings is insurance. If both ways give similar answers, you can sleep more peacefully. If they contradict each other wildly, then at least one of the models is wrong, and you should look for the reason. So always report all three.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Doubly robust has a second gift, and today it may be the bigger one. You can use machine learning for both parts! Random forests, boosting, whatever you like, from module fourteen. Because curves and interactions, a machine finds on its own.",
+   "pause": 0.55,
+   "chapter": "With machines"
+  },
+  {
+   "id": "s4l2",
+   "text": "With a single model, that'd be dangerous. These methods shrink, and so they bring a small bias into your effect. In the doubly robust formula, the two errors are multiplied. Ten percent times ten percent makes one percent. So two mediocre models give a good answer.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "There's one more rule: never judge a person with a model that's seen them before. So split the data into five parts. Fit on four, predict for the fifth, and go round. That's called cross-fitting, and the whole thing's called double machine learning. The machine does the boring part, the prediction. The causal question stays with you.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "And what can't it do? A hidden cause remains hidden. Doubly robust means: robust against a wrong shape of the models. Not against missing columns! That's confused all the time.",
+   "pause": 0.55,
+   "chapter": "Its limits"
+  },
+  {
+   "id": "s5l2",
+   "text": "Nor does it help if there's no overlap. If scores close to zero turn up, the weights explode again. And it doesn't tell you which variables are bad controls. Throw a collider into a clever machine, and you'll get a cleverly wrong answer.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "So far in this module, we've always assumed: we've measured all the back doors. That's a brave sentence. Often nobody believes it, not even the author. In the next five lessons, we'll do without it. We'll look for situations in which the world itself has made something like an experiment. A law that applies on one side of a border, and not on the other. A birthday. A drawn number. We start with two states and a hamburger restaurant.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The score model's wrong, the outcome model's right. Is the doubly robust estimate biased?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. You haven't measured motivation. Does doubly robust help?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Why do you predict for people whom the model hasn't seen?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: no.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: no. That's not what it's robust against.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: otherwise, its errors look too small.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Predict the outcome, correct with the weights. Then one right model is enough.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

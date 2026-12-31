@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>2.1 Counts, proportions and rates</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","blue",1],"b":["s0l1","red",1],"c":["s0l2","bicycle",1],"d":["s0l2","missing",1],"e":["s0l2","thousand",2],"f":["s0l3","twenty",1],"g":["s0l3","thirty",2],"h":["s0l3","one",2],"i":["s0l4","did",2],"j":["s0l4","more",1]},"1":{"a":["s1l1","count",1],"b":["s1l1","lot",1],"c":["s1l2","proportion",1],"d":["s1l2","three",1],"e":["s1l2","percentage",1],"f":["s1l3","denominator",1],"g":["s1l3","first",1],"h":["s1l3","ten",2]},"2":{"z":["s2l1","cities",1],"a":["s2l1","bicycles",1],"b":["s2l2","bicycles",1],"c":["s2l2","thousand",2],"d":["s2l3","thousand",2],"e":["s2l3","too",1],"f":["s2l3","same",1],"g":["s2l4","answers",1],"h":["s2l4","hit",1]},"3":{"z":["s3l1","well",1],"a":["s3l1","one",2],"b":["s3l1","year",2],"c":["s3l2","people",2],"d":["s3l2","three",1],"e":["s3l2","five",3],"f":["s3l3","person-years",1],"g":["s3l3","rate",1]},"4":{"z":["s4l1","week",1],"a":["s4l1","hundred",2],"b":["s4l2","points",1],"c":["s4l2","percent",3],"d":["s4l2","true",1],"e":["s4l2","terrible",1],"f":["s4l3","back",1],"g":["s4l3","fifty",2],"h":["s4l3","seventy-five",1]},"5":{"z":["s5l1","trap",1],"a":["s5l1","people",1],"b":["s5l2","truth",1],"c":["s5l2","around",1],"d":["s5l2","three",1],"e":["s5l3","small",1],"f":["s5l3","too",1],"g":["s5l3","small",3]},"6":{},"7":{}};</script>
+<script src="../../shared/paper.js"></script>
+<script src="../../shared/stats.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="323.95" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="322.75" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "2.1", title: "Counts, proportions and rates", label: "Statistics for data analysis, from zero to expert", thumb: {"scene":0,"at":"g+0.6","words":"Which city is safer?","c":"o","view":[120,90,1680]}, scenes: [
+{ name: "Which city is safer?", draw: (s) => {
+        s.city(480, 640, 1.35, "b", 8).in(0.1); s.city(1440, 640, 1.35, "r", 4).in(0.5); s.ln([[130, 642], [1790, 642]], "l", 6).in(0.1);
+        s.bike(480, 165, 0.8, "b").in("a-0.2").out("3-0.2"); s.bike(1440, 165, 0.8, "r").in("b-0.2").out("3-0.2");
+        const u = s.rng(5); s.t(480, 740, "{b:80} stolen", 96).in("a+1").out("3-0.2"); s.t(1440, 740, "{r:30} stolen", 96).in("b+1").out("3-0.2");
+        s.t(960, 900, "count alone: the red city looks safer", 64, { c: "q", i: true }).in("c+0.6").out("d-0.2");
+        s.people(s.rows(480, 895, 20, 2, 40, 74), 58, "b").in("d+1.4", 1.4).out("3-0.2"); s.people(s.rows(1440, 895, 10, 1, 40, 74), 58, "r").in("e-1.6", 0.6).out("3-0.2"); s.t(480, 1005, "400,000 people", 54, { c: "q" }).in("d+1.4").out("3-0.2"); s.t(1440, 1005, "100,000 people", 54, { c: "q" }).in("e-1.6").out("3-0.2");
+        s.t(960, 180, "stolen for each 100,000 people", 72, { c: "o" }).in("3+0.6");
+        s.f(480, 800, R`\frac{80}{4}=\p{a}{20}`, 110).in("f-1.4").hl("a", "f", "b"); s.f(1440, 800, R`\frac{30}{1}=\p{a}{30}`, 110).in("g-1.6").hl("a", "g", "r");
+        s.box(1440, 800, 560, 260, "r", { o: 0.12, r: 26 }).in("h-0.6", "fade"); s.t(960, 1000, "same thefts, another question", 64, { i: true }).in("i-0.3");
+      } },
+{ name: "Count, proportion, percent", draw: (s) => {
+        const tea = new Set(s.pick(s.rng(31), 40, 12)), order = [...Array(40).keys()].sort((a, b) => tea.has(b) - tea.has(a)), rank = []; order.forEach((i, k) => { rank[i] = k; }); const T = s.rows(500, 520, 8, 5, 100, 132);
+        s.people(s.rows(500, 520, 8, 5, 100, 132), 100, "q").in(0.1, 1).color("a+0.6", (i) => (tea.has(i) ? "e" : "q"), 0.8).move("c-0.3", (i) => T[rank[i]], 1.2, 0.4);
+        s.t(500, 930, "{e:12} took tea", 76).in("a+0.8").out("c-0.4"); s.t(500, 930, "{e:12} out of 40", 76).in("c+0.4");
+        s.t(1370, 230, "count", 64, { c: "q" }).in("a-0.2"); s.t(1700, 230, "12", 90, { c: "e" }).in("a+0.8"); s.t(1370, 330, "a lot, or not?", 54, { i: true, c: "r" }).in("b-0.6").out("c-0.4");
+        const F = s.f(1510, 430, R`\frac{12}{\p{d}{40}}=0.3`, 110).in("c+1"); F.hl("d", "f-0.4", "o"); s.t(1080, 430, "proportion", 56, { c: "q" }).in("c-0.2");
+        s.t(1080, 620, "percent", 56, { c: "q" }).in("e-1.2"); s.t(1520, 620, "$0.3\\cdot 100=30\\%$", 80).in("e-0.8");
+        s.t(1390, 790, "denominator: {o:out of what?}", 68).in("f-0.2"); s.box(1390, 940, 900, 130, "r", { t: "“9 out of 10 dentists”: which 10?", size: 56, r: 24 }).in("g+0.8", "fade");
+      } },
+{ name: "Per what?", draw: (s) => {
+        const X = [560, 1360]; s.t(X[0], 190, "blue city", 70, { c: "b" }).in(0.1); s.t(X[1], 190, "red city", 70, { c: "r" }).in(0.1); s.ln([[960, 150], [960, 700]], "l", 4).in(0.1).out("4-0.2");
+        s.people(s.rows(X[0], 330, 8, 1, 62), 74, "b").in(0.2, 0.6).fd("a-0.2", 0.2).out("b-0.6"); s.people(s.rows(X[1], 330, 2, 1, 62), 74, "r").in(0.3, 0.3).fd("a-0.2", 0.2).out("b-0.6"); s.t(960, 640, "what can be stolen?", 80, { c: "o", i: true }).in("a-0.4").out("b-0.8"); s.bike(960, 480, 1.3, "o").in("a-0.2").out("b-0.8");
+        s.rows(X[0], 350, 4, 2, 150, 120).forEach(([x, y], i) => s.bike(x, y, 0.55, "b").in(`b+${(-0.6 + i * 0.09).toFixed(2)}`).out("4-0.2")); s.rows(X[1], 350, 3, 1, 150, 120).forEach(([x, y], i) => s.bike(x, y, 0.55, "r").in(`c+${(-1 + i * 0.09).toFixed(2)}`).out("4-0.2"));
+        s.t(X[0], 490, "200,000 bicycles", 58).in("b-0.2").out("4-0.2"); s.t(X[1], 490, "75,000 bicycles", 58).in("c-0.6").out("4-0.2");
+        s.f(X[0], 680, R`\frac{80}{200{,}000}=\frac{4}{10{,}000}`, 78).in("3+0.6").out("4-0.2"); s.f(X[1], 680, R`\frac{30}{75{,}000}=\frac{4}{10{,}000}`, 78).in("d+0.8").out("4-0.2"); s.t(960, 920, "for one bicycle: the {e:same} risk", 88).in("f-1.4").out("4-0.2");
+        const Y = [330, 510, 690], W = [["per city", "80", "30", "red is safer", "r"], ["per 100,000 people", "20", "30", "blue is safer", "b"], ["per 10,000 bicycles", "4", "4", "the same", "e"]];
+        W.forEach(([w, a, b, r, c], i) => { const m = `4+${(0.3 + i * 0.9).toFixed(1)}`; s.t(960, Y[i], w, 58, { c: "q" }).in(m); s.t(X[0] - 90, Y[i], a, 110, { c: "b" }).in(m); s.t(X[1] + 10, Y[i], b, 110, { c: "r" }).in(m); s.t(1650, Y[i], r, 52, { c, i: true }).in(`4+${(0.6 + i * 0.9).toFixed(1)}`); s.ln([[250, Y[i] + 88], [1840, Y[i] + 88]], "l", 3).in(m); });
+        s.t(960, 910, "divide by {o:whatever could have been hit}", 80).in("h-2.4");
+      } },
+{ name: "Rates over time", draw: (s) => {
+        const L = s.line(0, 2, 520, { l: 420, w: 1080, step: 1, size: 48, f: (v) => (v ? v + (v > 1 ? "\\text{ years}" : "\\text{ year}") : "0") }); L.in(0.1); L.out("2-0.1"); const o = (n) => n.out("2-0.1");
+        o(s.t(250, 330, "machine 1", 58, { c: "b" }).in(0.2)); o(s.t(250, 440, "machine 2", 58, { c: "p" }).in(0.2)); o(s.ln([[420, 330], [1500, 330]], "b", 10).in(0.4)); o(s.ln([[420, 440], [960, 440]], "p", 10).in("a-1.2"));
+        [0.2, 0.55, 0.9, 1.2, 1.55, 1.85].forEach((v, i) => o(s.dot(L.X(v), 330, 26, "r", { t: "×", size: 46 }).in(1 + i * 0.12))); [0.15, 0.4, 0.68, 0.9].forEach((v, i) => o(s.dot(L.X(v), 440, 26, "r", { t: "×", size: 46 }).in(2 + i * 0.12)));
+        o(s.t(620, 760, "$\\dfrac{6}{2}=3$ a year", 92, { c: "b" }).in("a+0.8")); o(s.t(1300, 760, "$\\dfrac{4}{1}=4$ a year", 92, { c: "p" }).in("b-0.8"));
+        const D = [[5, 0], [3, 1], [2, 2], [5, 2], [5, 0]], y = (i) => 210 + i * 108, Z = s.line(0, 5, 760, { l: 420, w: 1080, size: 48 }); Z.in("2+0.1"); s.t(1660, 760, "years", 50, { c: "q" }).in("2+0.1");
+        s.people(D.map((_, i) => [300, y(i)]), 86, "b").in("c-0.4", 0.8).color("d+2", (i) => (i === 2 ? "r" : "b")).color("e-0.2", (i) => (D[i][1] === 2 ? "r" : "b"));
+        D.forEach(([t, k], i) => { s.ln([[420, y(i)], [420 + t * 216, y(i)]], k === 1 ? "q" : "b", 16).in(`c+${(0.4 + i * 0.15).toFixed(2)}`); if (k === 2) s.dot(420 + t * 216, y(i), 26, "r", { t: "×", size: 46 }).in(i === 2 ? "d+2" : "e-0.2"); if (k === 1) s.t(420 + t * 216 + 130, y(i), "moved", 46, { c: "q", i: true }).in("d-0.2"); s.t(1640, y(i), String(t), 72, { c: "o" }).in(`3+${(1.8 + i * 0.55).toFixed(2)}`); });
+        s.t(620, 920, "{o:20} person-years", 80).in("f-0.4"); s.t(1340, 920, "$\\dfrac{2}{20}=\\dfrac{10}{100}$ {r:a rate}", 80).in("f+2.6");
+      } },
+{ name: "Percent and percentage points", draw: (s) => {
+        const o = (n) => n.out("3-0.1"), a = new Set([12, 37, 58, 81]), b = new Set([12, 37, 58, 81, 25, 66]); o(s.t(480, 180, "last year", 60, { c: "q" }).in(0.1)); o(s.t(1440, 180, "this year", 60, { c: "q" }).in("a-1.6"));
+        o(s.people(s.rows(480, 480, 20, 5, 38, 92), 56, (i) => (a.has(i) ? "r" : "l")).in(0.1, 1)); o(s.people(s.rows(1440, 480, 20, 5, 38, 92), 56, (i) => (b.has(i) ? "r" : "l")).in("a-1.6", 1)); o(s.t(480, 780, "4%", 120, { c: "r" }).in(2.6)); o(s.t(1440, 780, "6%", 120, { c: "r" }).in("a-0.2")); o(s.arr(700, 780, 1220, 780, "o", 12).in("2-0.2"));
+        o(s.t(960, 700, "+ 2 percentage points", 62, { c: "o" }).in("b-0.5")); o(s.t(960, 860, "+ 50 percent", 62, { c: "p" }).in("c-0.6")); o(s.t(960, 1000, "both are true", 68, { i: true }).in("d-0.4"));
+        [["3+2", 0], ["g-1.6", 1], ["h-1.4", 2]].forEach(([m, k]) => { const v = [1, 1.5, 0.75][k], c = "brp"[k]; s.box(460 + k * 500, 800 - v * 190, 220, v * 380, c, { fill: c, o: 0.9, sw: 0, r: 8 }).in(m); s.t(460 + k * 500, 750 - v * 380, String(v * 100), 90, { c }).in(m); });
+        s.ln([[260, 802], [1660, 802]], "k", 5).in("3+0.2"); s.t(960, 170, "say from what, to what", 70, { c: "o" }).in("3+0.2").out("f+1"); s.t(710, 890, "+50% {q:of 100}", 58).in("g-1.2"); s.t(1210, 890, "−50% {q:of 150}", 58).in("h-2.2"); s.ln([[350, 420], [1600, 420]], "b", 5, { dash: "14 12" }).in("h-1");
+      } },
+{ name: "Small places, wild rates", draw: (s) => {
+        const P = s.plane({ x: [3, 6], y: [0, 420], box: [240, 150, 1440, 700], step: [0, 100], ticks: true, size: 44, bare: true }).in(0.1); s.ln([[240, 850], [1680, 850]], "k", 5).in(0.1, "fade"); [["1,000", 3], ["10,000", 4], ["100,000", 5], ["1,000,000", 6]].forEach(([w, v]) => s.t(P.X(v), 892, w, 46, { c: "q" }).in(0.1)); s.t(960, 960, "people in the place", 54).in(0.1); s.t(330, 108, "cases for each 100,000", 50, { a: "l" }).in(0.1);
+        const u = s.rng(23), A = [], z = (m) => { if (m > 40) return Math.max(0, Math.round(m + Math.sqrt(m) * u.g())); let k = 0, p = u(), L = Math.exp(-m); while (p > L) { k++; p *= u(); } return k; };
+        for (let i = 0; i < 1000; i++) { const g = 3 + 3 * u(), n = 10 ** g, k = z(n / 1000), r = (k / n) * 1e5; if (r <= 415) A.push([P.X(g), P.Y(r), r, g]); }
+        const f = (t) => A.filter(t).map(([x, y]) => [x, y]); for (let q = 0; q < 6; q++) s.cloud(f((v) => v[3] >= 3 + q / 2 && v[3] < 3.5 + q / 2), "b", 7, 0.65).in(`1+${(1.6 + (5 - q) * 0.4).toFixed(1)}`);
+        s.ln([[240, P.Y(100)], [1680, P.Y(100)]], "o", 7, { dash: "18 14" }).in("a-1.4"); s.t(1500, P.Y(100) - 95, "the truth: 100", 58, { c: "o" }).in("a-0.8");
+        s.cloud(f((v) => v[2] < 12), "e", 10, 1).in("e-0.4"); s.t(P.X(4.3), P.Y(0) - 40, "best: small", 60, { c: "e" }).in("e-0.3"); s.cloud(f((v) => v[2] > 235), "r", 10, 1).in("f-0.4"); s.t(P.X(4.05), P.Y(330), "worst: small too", 60, { c: "r", a: "l" }).in("f-0.3");
+      } },
+{ name: "Your turn", draw: (s) => { const Q = [["2,000 people, 4 burglaries. What is the rate for 100,000 people?","200, but the village is small"],["A party goes from 20% to 25% of the votes. Say it in two ways","+5 percentage points, or +25%"],["“Most car accidents happen close to home.” Is it safer far away?","Divide by the km driven near home, and far away"]], C = ["e", "b", "r"]; s.t(960, 130, "Your turn", 72, { c: "r" }).in(0.1);
+    Q.forEach(([q, a], i) => { const y = 310 + i * 245, m = String(i + 2); s.box(960, y, 1640, 215, "l", { fill: "w", r: 22, sw: 4 }).in(m, "fade"); s.dot(200, y, 46, C[i], { t: String(i + 1), size: 58, tc: "d" }).in(m); s.t(285, y, q, 50, { a: "l", w: 860 }).in(m, "fade"); s.ln([[1190, y - 78], [1190, y + 78]], "l", 4).in(m, "fade"); s.t(1480, y, "?", 110, { c: "l" }).in(m, "fade").out(String(i + 6) + "-0.2"); s.t(1480, y, a, 48, { c: C[i], w: 520 }).in(String(i + 6), "fade"); });
+    const a = s.R("5.end"), b = s.R("6") - 0.2, n = s.box(960, 960, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("5.end-0.2", "fade").out("6-0.2"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); } },
+{ name: "Remember", draw: (s) => { s.t(960, 470, "Behind every count, there is a question:\n{o:out of what?}", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Histograms and the shape of data", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

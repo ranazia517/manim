@@ -1,0 +1,178 @@
+{
+ "title": "22.8 Mixture models",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Mixture Models: Clusters With Probabilities | Statistics 22.8",
+  "about": "k-means says: you belong here, full stop. A mixture model says: eighty percent here, twenty percent there. We watch the EM algorithm learn the two moods of the Old Faithful geyser, choose the number of groups with BIC, and find the penguin species almost without a mistake.",
+  "learn": [
+   "Two kinds of eruptions",
+   "A sum of hills",
+   "The EM algorithm",
+   "How many hills?",
+   "Shapes matter",
+   "Traps"
+  ],
+  "references": [
+   "Dempster, Laird and Rubin, Maximum likelihood from incomplete data via the EM algorithm, 1977: https://doi.org/10.1111/j.2517-6161.1977.tb01600.x",
+   "Fraley and Raftery, Model-based clustering, 2002: https://doi.org/10.1198/016214502760047131",
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/"
+  ],
+  "tags": [
+   "mixture model",
+   "gaussian mixture",
+   "EM algorithm",
+   "old faithful",
+   "BIC",
+   "soft clustering"
+  ],
+  "next": "22.9 Discriminant analysis"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Yellowstone National Park. Old Faithful, a geyser that shoots hot water into the air, about every seventy minutes. Or doesn't it? Here are two hundred seventy-two eruptions. To the right, how long it lasted. Upwards, how long people then waited for the next one.",
+   "pause": 0.55,
+   "chapter": "The geyser"
+  },
+  {
+   "id": "s0l2",
+   "text": "There isn't one cloud, there are two! After a short eruption of two minutes, the next one comes after less than an hour. After a long one of more than four, you wait about eighty minutes. So the average waiting time, seventy-one minutes, hardly ever happens. It lies in the gap between the two.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "k-means would draw a hard border here. Left or right, full stop. But what about this one eruption, two point nine minutes, sitting in the middle? Honest would be: could be either. Eighty percent one, twenty percent the other. We want groups with probabilities. And for that, we need not a rule for sorting, but a model of how the data came about.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The model's a story in two acts. First act: nature tosses a coin, but an unfair one. Sixty-four percent long, thirty-six percent short. Second act: depending on the result, it draws a point from one of the two hills. Each hill's a normal distribution, with its own centre and its own shape.",
+   "pause": 0.55,
+   "chapter": "Sum of hills"
+  },
+  {
+   "id": "s1l2",
+   "text": "The whole density's then a weighted sum: point six four times one hill, plus point three six times the other. That's a mixture distribution. Now you can use it to answer questions. If a point lies somewhere, how likely is it that it came from hill one? You compare the heights. That's Bayes's rule, with the shares as the prior.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "In the middle of a hill, that's nearly one hundred percent. In the valley in between, it's mixed. These probabilities are called responsibilities. How much is each hill responsible for this point? And the best thing: it isn't only good for sorting. You've got a real density for the whole cloud, even if it has two or five humps. You can draw from it, you can spot outliers, and you can compare with other models.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "How do you find the hills? There's a hen and an egg here. If you knew which point belongs to which hill, you could easily compute the centres. If you knew the hills, you could easily assign the points. But you know neither.",
+   "pause": 0.55,
+   "chapter": "EM"
+  },
+  {
+   "id": "s2l2",
+   "text": "The answer: guess, and take turns. Start with any two hills. E step: compute for every point how much each hill's responsible. The colours mix. M step: compute centre, width and share of each hill from the points, with these responsibilities as weights. And again: E. M. E. M. The hills walk to their places by themselves!",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "After about eight rounds, hardly anything moves. And there's a theorem: the likelihood never falls, not in a single step. The algorithm's called E M, from nineteen seventy-seven, and it's far larger than this example. It works whenever something's missing that would make everything easy: missing values, hidden states, unknown groups. Compare with k-means: that's the same dance, only with hard borders. And just like there, you can end up in the wrong hollow. So start it several times.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "How many hills? With k-means, that was a matter of taste. Here, we've got a likelihood, so we've got a real tool: B I C, from module fourteen. Fit, minus a fine for every parameter. A smaller value's better.",
+   "pause": 0.55,
+   "chapter": "How many hills?"
+  },
+  {
+   "id": "s3l2",
+   "text": "Old Faithful: one hill, two thousand six hundred eight. Two hills: two thousand three hundred twenty-two. A huge jump! Three: two thousand three hundred thirty-four. Worse again. So two. The third hill fits a little better, but it isn't worth its price. One hill in two dimensions costs six numbers: a share, two for the centre, three for the shape.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And you can save on the shape. All hills round? All the same? Each as it likes? For every combination, you compute the BIC, and take the best one. That's called model-based clustering. Suddenly, the question of how many groups there are is an ordinary comparison of models. That doesn't make it infallible. BIC looks for the best description by hills. And real groups aren't always hills.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Back to the penguins, and a race. k-means with three groups: twenty-nine of three hundred forty-two wrong. The mixture model with three hills, same data, no labels: five. Why's it so much better?",
+   "pause": 0.55,
+   "chapter": "Shapes matter"
+  },
+  {
+   "id": "s4l2",
+   "text": "Because the clouds aren't round. They're slanted! A larger penguin has a longer bill and a deeper one. k-means measures distance as if every group were a ball, so it cuts off the tips of the long clouds. The mixture gives each hill its own ellipse. It uses the Mahalanobis distance from lesson three. So that's what the whole effort was for.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "In fact, k-means is a special case: all the hills round, all the same size, and hard borders. If that's how your groups are, it's fast and good. BIC chooses three here as well, and nobody'd told it how many species there are. That's as nice as it gets. Don't expect it every time. With real customers or real symptoms, the hills overlap far more. Then the honest answer's a lot of points at fifty-fifty. And that's worth knowing, too.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Three traps. One: the needle. If a hill sits down on a single point and becomes ever narrower, the likelihood shoots up to infinity. The perfect fit, to one data point! Good programs prevent that with a minimum width, or a prior.",
+   "pause": 0.55,
+   "chapter": "Traps"
+  },
+  {
+   "id": "s5l2",
+   "text": "Two: hill isn't the same as group. Incomes are skewed, with a long tail on the right. A mixture will gladly take two or three hills to copy this one skewed shape. And then somebody writes in the newspaper that there are two classes of society. No! There's one distribution, and it's only not a bell curve.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Three: two hills aren't always visible as two humps. If their centres are less than two standard deviations apart, the sum has only one top. Then you need a lot of data, or some knowledge from outside. But used with care, this idea's everywhere. Genes, languages, the sound of voices, faulty measurements: wherever someone says that these data come from several sources. Next: what if we do know the groups, and want to sort new cases?",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. A point lies where both hills are equally high, the shares are fifty-fifty. How responsible is each?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. BIC is nine hundred with three groups and eight hundred ninety with four. Which do you take?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. What does k-means assume that a mixture model doesn't?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: fifty percent each.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: four. Smaller is better, if the groups make sense.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: round groups, the same size, with hard borders.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "A mixture model doesn't sort. It says how likely each group is, for every single point.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

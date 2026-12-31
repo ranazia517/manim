@@ -1,0 +1,178 @@
+{
+ "title": "28.4 Fisher information",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Fisher Information: How Much Can Data Tell You? | Statistics 28.4",
+  "about": "Information has a number. It's the sharpness of the likelihood hill, it adds up with every observation, and it tells you which experiment to run. With one test for 79 people at once.",
+  "learn": [
+   "Two hills",
+   "The score",
+   "Sharpness and wobble are the same",
+   "Where a coin says most",
+   "One test for 79 people",
+   "Several parameters"
+  ],
+  "references": [
+   "Fisher, 1925: https://doi.org/10.1017/S0305004100009580",
+   "Dorfman, 1943, group testing: https://doi.org/10.1214/aoms/1177731363",
+   "Efron and Hastie, Computer Age Statistical Inference: https://doi.org/10.1017/CBO9781316576533"
+  ],
+  "tags": [
+   "fisher information",
+   "score function",
+   "log likelihood",
+   "curvature",
+   "group testing",
+   "optimal design"
+  ],
+  "next": "28.5 The Cramér-Rao bound"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Two people estimate the same coin. One's tossed it ten times, six heads. The other one a hundred times, sixty heads. Both of them say: zero point six. But one of them knows much more! Where do you see that?",
+   "pause": 0.55,
+   "chapter": "Two hills"
+  },
+  {
+   "id": "s0l2",
+   "text": "In the shape of the hill. Here are the two log-likelihoods. Both have their summit at zero point six. But one's a gentle hill: at zero point four, it's hardly lower. The other's steep: step away, and it falls. A sharp summit means that the data rule out nearly everything else.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "And you can measure sharpness: with the second derivative, the curvature at the top. Fisher took exactly this number and called it information. In nineteen twenty-five, more than twenty years before Shannon and his bits. It's a different quantity, too, by the way: not how surprising a message is, but how well the data tell one parameter value from its neighbours. That's the number for this lesson, and the next two will live off it.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Let's look at it more closely. The slope of the log-likelihood has a name of its own: the score. If it's positive, then the data say: go up with theta. If it's negative: down. At the summit, it's zero.",
+   "pause": 0.55,
+   "chapter": "Score"
+  },
+  {
+   "id": "s1l2",
+   "text": "Now the trick. Don't put yourself at the summit, but at the true value. You don't know it in real life, but in a simulation, you do. Draw many samples. Every one's got its own hill, and its own slope at the true value. Sometimes up, sometimes down. On average, zero! The data don't pull you away from the truth systematically. They only jiggle.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "And how strongly they jiggle, that's the information. The variance of the score. It sounds the wrong way round: strong jiggling's supposed to be good? Yes! Because data that say nothing don't push at all. If the likelihood's flat, then the slope's always zero, and you learn nothing. A strong push means that the data really have a view. In module twenty-seven, you'd have said: the score's a martingale.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "So now we've got two definitions. Sharpness: how much the hill bends. And jiggling: how much the slope varies from sample to sample. And they're the same number! That's not obvious, and it only holds if the model's right.",
+   "pause": 0.55,
+   "chapter": "Two ways"
+  },
+  {
+   "id": "s2l2",
+   "text": "Why? Every density sums to one, for each theta. Differentiate that, and you get: the average slope's zero. Differentiate it a second time, and there it is: variance of the slope equals minus the average curvature. Two lines, by swapping derivative and integral. That's what we had the rules for in module twenty-seven.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Try it out with the bell curve. The log-likelihood of one measurement: minus x minus mu squared, over two sigma squared. The slope's x minus mu, over sigma squared. Its variance: one over sigma squared. The curvature: one over sigma squared. The same! And so a measuring device that's twice as precise gives you four times the information. That's exactly the square root law, from the other side.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "How much does one coin toss tell you? The information's one over p times one minus p. Draw it, and you get a surprise: it's smallest in the middle! At one half, it's four. At one percent, it's a hundred and one.",
+   "pause": 0.55,
+   "chapter": "Coin"
+  },
+  {
+   "id": "s3l2",
+   "text": "But isn't a fair coin the most uncertain? Right, and that's why each toss jiggles most there. For a rare event, a hundred tosses pin the share down to within one percentage point, for a fair coin only to five. In absolute terms, rare events are easy. Only in relation to their size, they're hard.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "So information depends on the scale you're asking on. In log odds instead of p, it's p times one minus p: exactly the other way up. That's no contradiction: change the scale, and you multiply by the slope squared. And information adds up. Ten independent tosses give ten times as much. A thousand, a thousand times. That's why everything in statistics gets better with root n: the information grows like n, and the standard error's one over its root.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Now something useful. A disease that two percent have. You want to know the share, but tests are expensive. One test, one person: that gives you fifty-one units of information. What if you mix the samples of several people, and test the mixture? It's positive if at least one's ill.",
+   "pause": 0.55,
+   "chapter": "Pooling"
+  },
+  {
+   "id": "s4l2",
+   "text": "Work out the information per test. Pool two: about a hundred. Pool ten: nearly five hundred. And then? With too many, every pool's positive, and you learn nothing again. The top's at seventy-nine people per test. There, one test gives one thousand six hundred and fifty-three: thirty-two times as much as a single one!",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "The idea goes back to Robert Dorfman, nineteen forty-three, in the army, though he wanted to find the sick people, not only the share. And in the pandemic, it was used all over the world. That's what information's good for before you've got any data: it tells you which experiment's worth it. At which dose do you measure, at which temperature, with which question? Where the hill gets sharpest.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "With several parameters, the information becomes a table, a matrix. On the diagonal, how sharp the hill is in every direction. Next to it, how the directions hang together. Seen from above, the hill's a set of ellipses. Narrow means: well known. Long means: hardly known.",
+   "pause": 0.55,
+   "chapter": "Several"
+  },
+  {
+   "id": "s5l2",
+   "text": "And if the ellipse lies at an angle, then you pay a price. You're interested in only one parameter, but don't know the other one either. Then that costs you information. If they were at right angles, it'd be free. That's why you centre your predictors, and why experiments are balanced: to put the ellipse straight.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "In practice, your computer takes the curvature at the summit, the observed information, turns the matrix over, and reads the standard errors off its diagonal. That's what's behind every table of coefficients. Take this with you: information is the sharpness of the hill, it adds up, and you can plan with it. But how good can an estimator get with a given amount of information? There's a wall. And it's next time.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. One measurement has an information of four. How much do twenty-five give, and what's the standard error?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The likelihood's completely flat. How much information?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. For a fixed number of tests: is it always best to test each person alone, if you only want the share?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: one hundred. The standard error's one tenth.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: none.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. For rare diseases, pools tell you more.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Information is the sharpness of the likelihood hill. It adds up, and it tells you which experiment is worth it.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

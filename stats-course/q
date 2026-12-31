@@ -1,0 +1,4 @@
+#!/bin/sh
+# Puts lessons in line to be narrated and rendered, one group after another: ./q <module> <ids>
+cd "$(dirname "$0")"; mkdir -p /tmp/q; log=/tmp/q/$1-$2.log
+flock /tmp/q/lock ./t all "$@" > "$log" 2>&1; tail -n 3 "$log"; echo "finished $*" >> /tmp/q/done

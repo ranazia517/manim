@@ -1,0 +1,178 @@
+{
+ "title": "20.10 State space models",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "The Kalman Filter: Finding the Hidden Truth | Statistics 20.10",
+  "about": "It steered Apollo to the moon, and it's in every phone: the Kalman filter. Two uncertain pieces of information become a better one, step by step. We build it with a car in fog, then apply it to the Nile, fill in missing years, and see that almost every model of this module was one of these in disguise.",
+  "learn": [
+   "A car in the fog",
+   "Mix two guesses",
+   "The gain",
+   "The Nile again",
+   "Gaps and hindsight",
+   "One for all"
+  ],
+  "references": [
+   "Kalman, 1960: https://doi.org/10.1115/1.3662552",
+   "Hyndman and Athanasopoulos: https://otexts.com/fpp3/",
+   "Cobb, The Problem of the Nile: https://doi.org/10.1093/biomet/65.2.243"
+  ],
+  "tags": [
+   "kalman filter",
+   "state space model",
+   "local level model",
+   "smoothing",
+   "missing data",
+   "apollo"
+  ],
+  "next": "20.11 Cycles and frequencies"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "A car's driving through thick fog. You can't see it. You only get a radio signal every second, with its position. But the signal's bad: sometimes it's fifty metres off, sometimes twenty.",
+   "pause": 0.55,
+   "chapter": "Fog"
+  },
+  {
+   "id": "s0l2",
+   "text": "Now what? Believe the signal? Then the car hops back and forth like a flea. But cars don't hop. You know something about cars: where it was a moment ago, and roughly how fast it drives. From this, you can predict where it should be now.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "So you've got two sources. The prediction from the mechanism, and the measurement. Both uncertain, each in its own way. In nineteen sixty, Rudolf Kalman wrote down how to mix them in the best way. A few months later, NASA was at his door. The Apollo computer had less memory than today's washing machine. And with this filter, it found its way to the moon. The hidden thing's called the state. What we see is only its noisy shadow.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Let's do it with two bells. The prediction says: the car's at a hundred, give or take ten. That's the blue bell. The signal says: a hundred and twenty, give or take ten. The red one. Where's the car?",
+   "pause": 0.55,
+   "chapter": "Mix"
+  },
+  {
+   "id": "s1l2",
+   "text": "Both equally certain, so right in the middle: a hundred and ten. And now the clever part: the new bell's narrower than both of them! Give or take seven. Two uncertain sources together make a more certain one.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "And if the signal's much worse, give or take thirty? Then we trust it less: a hundred and two. The certain source pulls harder. This is Bayes, from module seventeen: a prior, a likelihood, a posterior. The formula: you weight with one over the variance. That's all that happens in the Kalman filter. Predict. Compare. Mix. And then again, and again, a hundred times a second.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Written differently, it looks like an old friend. New estimate: prediction, plus K times the mistake. The mistake's what the measurement says beyond the prediction. And K's the Kalman gain, a number between zero and one: how much do I let myself be impressed?",
+   "pause": 0.55,
+   "chapter": "The gain"
+  },
+  {
+   "id": "s2l2",
+   "text": "That's exponential smoothing! There, the dial was called alpha, and it was fixed. Here, it's recalculated at every step, from the two uncertainties. If I know little, K's large: I listen to every new value. If I'm sure of myself, it's small.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "And that's how it starts with the Nile. First year: K's one, take what comes. Second year: zero point five two. Third: zero point three eight. Then it settles down at zero point two seven. And that's nearly exactly the alpha that we found in lesson four: zero point two five. So it wasn't a trick of the trade. It was the best answer to a precise question: how much of what I see is noise, and how much has really changed?",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Two equations describe the whole thing. The hidden level: it changes a little every year, with a random step. And the measurement: the level plus noise. That's called the local level model, and it's the simplest state space model.",
+   "pause": 0.55,
+   "chapter": "The Nile"
+  },
+  {
+   "id": "s3l2",
+   "text": "How large are the two uncertainties? Maximum likelihood finds them. The noise per year: a hundred twenty-three. The step of the level: only thirty-eight. So the river mostly just seems to change. Here's the filtered level, with its band. It follows calmly.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And look at what happens around eighteen ninety-eight. The level falls, by over two hundred. Before that, the mean was one thousand and ninety-eight, afterwards eight hundred and fifty. Something changed there. Many people think of the first dam at Aswan. But it was only finished in nineteen hundred and two. It was probably less rain in the highlands of Ethiopia. The filter doesn't know why. But it noticed. And it says how sure it is: at the end, seven hundred ninety-eight, give or take sixty-three.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Now two tricks that ordinary methods can't do. First: gaps. Suppose we'd lost all the measurements from eighteen ninety-one to nineteen ten. No problem. No measurement, no correction. The filter just keeps predicting, and its band gets wider and wider: from sixty-three to nearly two hundred. As soon as numbers come again, it closes.",
+   "pause": 0.55,
+   "chapter": "Gaps"
+  },
+  {
+   "id": "s4l2",
+   "text": "Missing values, irregular distances, several sensors at different speeds: all of it's just a step without a correction. And a forecast? That's a gap at the end. Nothing else.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Second: hindsight. The filter only knows the past. But if you look back today, you also know what came after. The smoother runs through the series once more, backwards, and corrects. The curve becomes calmer and the band narrower: forty-eight instead of sixty-three. For steering a rocket, you need the filter, because the future's not there yet. For understanding history, take the smoother.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Now comes the surprise at the end. Nearly everything in this module's a state space model in disguise. Exponential smoothing: a hidden level. Holt: level and slope. Winters: plus twelve seasonal states. And even every ARIMA can be written like that.",
+   "pause": 0.55,
+   "chapter": "One for all"
+  },
+  {
+   "id": "s5l2",
+   "text": "The nice thing about it: one single algorithm for all of them. You put your model together like building blocks. A level, a slope, a season, a regression on the price. The filter calculates the likelihood, and you get estimates, bands and gaps for free. It's called structural time series, and Google's CausalImpact and Facebook's Prophet think in similar blocks.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "The limits: the classical filter wants straight equations and normal shocks. For curves, there's the extended and the unscented Kalman filter. For anything wilder, particle filters: thousands of small guesses that survive or die, like in module seventeen. The filter's in your phone when it shows the blue dot on the map. In aeroplanes, in weather forecasts, in heart monitors. A hidden truth, noisy signals, and a sensible mixture. Next, we'll look at time through quite different glasses: as music.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Prediction fifty, measurement sixty, K equals zero point three. The new estimate?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. A sensor's getting worse and worse. What happens to K?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. A value's missing. What does the filter do?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: fifty-three.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: it gets smaller.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: it only predicts, and its band gets wider.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Predict, compare, mix. And the more certain one pulls harder.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

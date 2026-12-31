@@ -1,0 +1,178 @@
+{
+ "title": "14.4 AIC and BIC",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "AIC and BIC Explained: Paying for Every Parameter | Statistics 14.4",
+  "about": "Without new data and without folds, you can still choose a model: you make it pay for every parameter. We build AIC and BIC piece by piece, choose the model for two hundred flats, see how often useless variables slip through, and learn when the two of them disagree and what to do then.",
+  "learn": [
+   "The price of a parameter",
+   "Building AIC",
+   "The flats decide",
+   "BIC is stricter",
+   "Three traps",
+   "Which one, when?"
+  ],
+  "references": [
+   "Akaike, A new look at the statistical model identification, 1974: https://doi.org/10.1109/tac.1974.1100705",
+   "Schwarz, Estimating the Dimension of a Model, 1978: https://doi.org/10.1214/aos/1176344136",
+   "Burnham and Anderson, Multimodel Inference: Understanding AIC and BIC in Model Selection, 2004: https://doi.org/10.1177/0049124104268644"
+  ],
+  "tags": [
+   "aic",
+   "bic",
+   "aicc",
+   "likelihood",
+   "model selection",
+   "information criterion"
+  ],
+  "next": "14.5 Why stepwise selection misleads"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Every additional parameter makes the fit better. Even if it's nonsense. So let's treat it like a shop: a parameter costs something. And it's only worth buying if it brings more than its price.",
+   "pause": 0.55,
+   "chapter": "The price"
+  },
+  {
+   "id": "s0l2",
+   "text": "We already know how to measure the fit: with the likelihood. How probable are our data, if this model is true? We take the logarithm, so that we can add things up.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "In nineteen seventy-three, the Japanese statistician Hirotugu Akaike asked: how much better does a model look on its own data, than on new ones? And he found an amazingly simple answer. On average, by about the number of its parameters. So exactly this is the price: one point of log-likelihood for each parameter.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Write it down like a bill: number of parameters, minus the log-likelihood. For historical reasons, times two. That's AIC. Smaller is better!",
+   "pause": 0.55,
+   "chapter": "AIC"
+  },
+  {
+   "id": "s1l2",
+   "text": "For the bell curve, it becomes even more tangible: n times the logarithm of the mean squared residual, plus two k. The first part falls with each parameter. The second part rises.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "And together, you get a valley again! Just like with new data, but completely without new data. That's the magic. Only the difference between two models counts. The number itself means nothing: minus three hundred forty-seven is neither good nor bad. As a rule of thumb: a difference of less than two is a tie. More than ten is clear.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Back to the two hundred flats with their balconies. Only the size: AIC minus one hundred seventy-seven. With the distance: minus two hundred forty-five. Much better, because it's more negative!",
+   "pause": 0.55,
+   "chapter": "The flats"
+  },
+  {
+   "id": "s2l2",
+   "text": "With the age: minus three hundred forty-one. With the balcony: minus three hundred forty-seven. So the balcony is worth its price, by six points.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "And now nonsense: the last digit of the phone number. It almost never brings enough. We tried it with two thousand random columns. AIC still lets sixteen percent of them through. So one in six useless variables gets in. That's the character of AIC: it's generous. It would rather take one too many than overlook one.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "In nineteen seventy-eight, Gideon Schwarz came with a different price. Not two per parameter, but the logarithm of n. That's BIC.",
+   "pause": 0.55,
+   "chapter": "BIC"
+  },
+  {
+   "id": "s3l2",
+   "text": "With eight rows, both cost about the same. With two hundred rows, BIC already asks for five point three. With a million: thirteen point eight! The more data, the stricter.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Why? Behind it, there's a different question. BIC asks: which of these models is most probably the true one? Our nonsense columns: with BIC, only two and a half percent get through. The more data, the closer to zero. The balcony? The BIC falls from minus three hundred twenty-four to minus three hundred twenty-seven. So it stays, too. But only just. If both agree, that's reassuring.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Three traps. First: same data, same target. You may not compare the AIC of the rent with the AIC of the logarithm of the rent. And not sixty rows with fifty-two. That's comparing euros with metres.",
+   "pause": 0.55,
+   "chapter": "Traps"
+  },
+  {
+   "id": "s4l2",
+   "text": "Second: few data. Our fifteen temperatures: the ordinary AIC clearly chooses degree eight! Because with so few points, two per parameter is much too cheap. There's a correction for that, AIC c. It chooses three. As long as n isn't at least forty times as large as k, always use AICc.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Third: AIC only ranks. If all your models are bad, then it picks the best bad one. It doesn't sound an alarm! So look at the residuals anyway. And after the choice, the p-values are no longer honest. We'll come to that soon.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Which one do you take now? Ask yourself what you want. To predict? Then AIC, or cross-validation. For large data, AIC and leave-one-out even lead to the same choice.",
+   "pause": 0.55,
+   "chapter": "Which one"
+  },
+  {
+   "id": "s5l2",
+   "text": "Or do you want to know which causes really play a part? Then rather BIC, because it's stricter. But only if the true model is one of your candidates.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And if you have enough data and time: cross-validation. It needs no bell curve, no counting of parameters, and works for every model in the world. For models that aren't nested in each other, all three work, and the F-test doesn't. And if two models are only one point apart? Then say so, and show both. No criterion in the world can replace thinking about the question.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Model A has AIC one hundred, model B has ninety-three. Which one?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. A new parameter raises the log-likelihood by zero point four. Does AIC take it?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. A thousand rows. Which one is stricter, AIC or BIC?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: B. Smaller is better.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: no. It has to bring at least one.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: BIC, with a price of six point nine.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "A parameter has to bring more than it costs. AIC charges two, BIC the logarithm of n.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

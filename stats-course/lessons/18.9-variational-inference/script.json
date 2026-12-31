@@ -1,0 +1,178 @@
+{
+ "title": "18.9 Variational inference",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Variational Inference: Trading Exactness for Speed | Statistics 18.9",
+  "about": "Ten million rows, and the sampler would run for weeks. Variational inference turns the problem around: don't sample the posterior, fit a simple shape to it. We see how that works without knowing the posterior, why the result is usually too confident, and when you can still use it. Then we look back at the whole module.",
+  "learn": [
+   "Fit instead of sample",
+   "The ELBO",
+   "Too narrow",
+   "Only one mountain",
+   "In practice",
+   "Which tool when?"
+  ],
+  "references": [
+   "Blei, Kucukelbir and McAuliffe, Variational Inference: A Review for Statisticians, 2017: https://arxiv.org/abs/1601.00670",
+   "Yao, Vehtari, Simpson and Gelman, Yes, but Did It Work?, 2018: https://arxiv.org/abs/1802.02538",
+   "Bayesian Data Analysis, free online: https://sites.stat.columbia.edu/gelman/book/"
+  ],
+  "tags": [
+   "variational inference",
+   "elbo",
+   "kl divergence",
+   "mean field",
+   "laplace approximation",
+   "advi"
+  ],
+  "next": "19.1 Potential outcomes"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Ten million customers. For each single step, the sampler has to go through all of them. That can take days or weeks. But the boss wants the result by this evening.",
+   "pause": 0.55,
+   "chapter": "Fit it"
+  },
+  {
+   "id": "s0l2",
+   "text": "So another idea. Take a family of simple shapes, for example bells. Move the bell, stretch it, turn it, until it lies as well as possible on the posterior. Then use the bell instead of the real thing.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "A problem of sampling's become a problem of climbing. And climbing's something computers do incredibly fast. That's variational inference. An older relative's the Laplace approximation: go to the summit, measure the curvature, and put a bell there. That's what we did in the first lesson of this module, without calling it that.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "But stop: how do you fit something to a posterior that you can't calculate? You need a distance between the two shapes. It's called the Kullback-Leibler divergence: how surprised would you be if you believed the bell, and the posterior was the truth? Or the other way round.",
+   "pause": 0.55,
+   "chapter": "The ELBO"
+  },
+  {
+   "id": "s1l2",
+   "text": "This distance contains the terrible integral. But look: the logarithm of the integral's the sum of two parts. The distance, and a second thing, called the ELBO, the evidence lower bound. And the sum's fixed! It doesn't depend on the bell.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "So if you make the ELBO larger, the distance must get smaller by just as much. And the ELBO, you can calculate: it only needs prior times likelihood. So push it up as far as it'll go. Do you recognise that trick? It's the hill from below, from the EM algorithm. EM is a special case.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now the catch. To make it really fast, people often assume that all the parameters are independent of each other. That's called mean field. But most posteriors are tilted, like a long ridge.",
+   "pause": 0.55,
+   "chapter": "Too narrow"
+  },
+  {
+   "id": "s2l2",
+   "text": "Look at what happens. The real one: long and diagonal. The approximation: upright, and it isn't allowed to tilt. And because it's punished hard for being where the posterior has nothing, it shrinks, until it fits inside.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "With a correlation of zero point nine five, the spread comes out at only thirty-one percent of the true one! The mean's right. But the intervals are three times too narrow. So variational inference is typically too sure of itself. For a forecast or a recommendation, that may be fine. For the question whether a medicine works, it's dangerous.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "The second weakness follows from the first. If the posterior has two mountains, the bell sits down on one. It'd be punished for the valley between them. So it ignores the other half completely.",
+   "pause": 0.55,
+   "chapter": "One mountain"
+  },
+  {
+   "id": "s3l2",
+   "text": "Which one? That depends on where you started. And the program reports proudly: converged! It did, too. Only to half of the truth.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "If you turn the distance round, you get the opposite: a wide bell, that covers everything, and also the valley where there's nothing. So the choice of the distance decides on the type of error. Too narrow or too wide. There's no free lunch. Richer shapes help: tilted bells, mixtures of bells, or flows, where a neural network bends a simple shape step by step.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "In practice, you don't have to calculate anything by hand. Stan and PyMC have it built in. You write the same model, and press another button. The slope's estimated from a small pile of data, a few hundred of the ten million. That's stochastic gradient descent, from lesson one. That's why it's so fast.",
+   "pause": 0.55,
+   "chapter": "In practice"
+  },
+  {
+   "id": "s4l2",
+   "text": "It's behind a lot of things that you use: topic models, which sort millions of articles. Recommendations. And some of the networks that generate images.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "But check it! First: draw from the bell, and give the draws importance weights, as in lesson four. If a few carry all the weight, the bell doesn't fit. The number k warns you, above zero point seven. Second: run the real sampler on a small part of your data, and compare. And use the bell as a good starting point for the sampler. That's always allowed.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "That was module eighteen. The engine room. For a maximum: Newton, or Fisher scoring. If something's hidden: E M. For one or two unknowns: a grid is enough. If the conditionals are simple: Gibbs. For nearly everything else: the skateboard, H M C. And if there's too much data for it: variational inference, with a check.",
+   "pause": 0.55,
+   "chapter": "Which tool?"
+  },
+  {
+   "id": "s5l2",
+   "text": "Behind all of it are only two ideas. Climb, or wander. Whoever climbs, gets a point and a curvature. Whoever wanders, gets the whole mountain.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "You don't need to program any of this yourself. But now you know what your software's doing when it's running, and what it means when it complains. One thing no computer can do, however fast: tell you whether one thing causes another. For that, you need no more computing power, but a different way of thinking. Module nineteen: cause and effect.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The approximation gives an effect of two, plus or minus zero point one. The real sampler says plus or minus zero point three. Surprised?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The ELBO doesn't rise any more. Is the approximation good?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Two hundred rows, eight parameters. Variational inference or H M C?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: no. Variational inference's typically too narrow.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: not necessarily. It's only the best within its family.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: H M C. It's done in seconds, and it's exact.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Sample when you can. Approximate when you must. And then check.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

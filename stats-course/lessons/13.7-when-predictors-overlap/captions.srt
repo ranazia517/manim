@@ -1,0 +1,357 @@
+1
+00:00:02,300 --> 00:00:07,620
+Two people always carry a piano together.
+Always. Never one of them alone.
+
+2
+00:00:07,700 --> 00:00:12,412
+How strong is each one? You can't know!
+You only know what they can do as a pair.
+
+3
+00:00:12,962 --> 00:00:17,000
+In a regression, the same happens
+with size and number of rooms.
+
+4
+00:00:17,080 --> 00:00:20,790
+Large flats have many rooms,
+small ones have few.
+
+5
+00:00:20,870 --> 00:00:25,741
+Correlation: zero point nine five.
+The two always turn up together.
+
+6
+00:00:26,291 --> 00:00:31,620
+Then the model can say: it's all thanks
+to the size. Or: all thanks to the rooms.
+
+7
+00:00:31,700 --> 00:00:36,720
+Or half and half. All these answers
+fit the data almost equally well.
+
+8
+00:00:36,800 --> 00:00:41,160
+So the coefficients become shaky,
+and the p-values become large.
+
+9
+00:00:41,240 --> 00:00:43,250
+And then something strange happens:
+
+10
+00:00:43,330 --> 00:00:47,837
+the model as a whole is excellent,
+but not a single variable is significant.
+
+11
+00:00:48,837 --> 00:00:53,740
+Think of our board in space again. If the
+dots are spread out nicely over the floor,
+
+12
+00:00:53,820 --> 00:00:58,075
+it lies on them like a table
+on four legs. Rock solid.
+
+13
+00:00:58,625 --> 00:01:03,340
+But if size and rooms are almost the same,
+then all the dots stand in one row.
+
+14
+00:01:03,420 --> 00:01:09,220
+Like a fence. Now put a board on a fence.
+Along the fence, it lies firmly.
+
+15
+00:01:09,300 --> 00:01:12,385
+But sideways, it tips over,
+at the slightest touch.
+
+16
+00:01:12,935 --> 00:01:15,300
+That's exactly multicollinearity.
+
+17
+00:01:15,380 --> 00:01:18,530
+The data say a lot about the
+direction along the fence:
+
+18
+00:01:18,610 --> 00:01:20,510
+larger flats with more rooms.
+
+19
+00:01:20,590 --> 00:01:25,520
+But hardly anything about the other
+direction: a large flat with few rooms.
+
+20
+00:01:25,600 --> 00:01:27,520
+Because there are almost none.
+
+21
+00:01:27,600 --> 00:01:32,370
+The model isn't broken. It's simply
+honest: I know very little about that.
+
+22
+00:01:32,450 --> 00:01:35,697
+The missing thing is information,
+and not a better formula.
+
+23
+00:01:36,697 --> 00:01:41,960
+How bad is it? For that there's a number,
+the VIF: the variance inflation factor.
+
+24
+00:01:42,040 --> 00:01:45,840
+You predict one x from all the
+others, and take the R squared.
+
+25
+00:01:45,920 --> 00:01:48,644
+Then: one, over one minus that.
+
+26
+00:01:49,194 --> 00:01:53,050
+For our size: R squared
+zero point nine zero.
+
+27
+00:01:53,130 --> 00:01:57,590
+One over zero point one:
+the VIF is about ten. So the variance
+
+28
+00:01:57,670 --> 00:02:02,869
+of the coefficient is ten times as large
+as it would be without the overlap.
+
+29
+00:02:03,419 --> 00:02:08,010
+And the standard error? The root of it:
+three point two times as large.
+
+30
+00:02:08,090 --> 00:02:11,460
+To make up for that,
+you'd need ten times as many flats.
+
+31
+00:02:11,540 --> 00:02:15,650
+Many books say:
+from five or ten on, it's bad.
+
+32
+00:02:15,730 --> 00:02:20,420
+But that's not a law. With a hundred
+thousand rows, a VIF of ten is harmless.
+
+33
+00:02:20,500 --> 00:02:23,472
+With thirty, a VIF of
+three can already hurt.
+
+34
+00:02:24,472 --> 00:02:27,200
+Let's watch it live. We draw thirty flats,
+
+35
+00:02:27,280 --> 00:02:32,237
+again and again, and write down both
+coefficients. The truth is three and one.
+
+36
+00:02:32,787 --> 00:02:35,660
+Look: the dots lie on a slanted line.
+
+37
+00:02:35,740 --> 00:02:39,880
+If one coefficient is too large,
+the other one is too small.
+
+38
+00:02:39,960 --> 00:02:44,140
+In every fifth data set,
+the second one even gets a wrong sign!
+
+39
+00:02:44,220 --> 00:02:46,526
+Minus, although the truth is plus.
+
+40
+00:02:47,076 --> 00:02:52,500
+But now add both up. The sum is always
+about four, it hardly wobbles at all.
+
+41
+00:02:52,580 --> 00:02:57,490
+So the pair is well known. And that's why
+the predictions are still just as good.
+
+42
+00:02:57,570 --> 00:03:02,050
+Multicollinearity is a problem for
+the question: which one of them is it?
+
+43
+00:03:02,130 --> 00:03:04,719
+And not for the question:
+what will come out?
+
+44
+00:03:05,719 --> 00:03:10,460
+So what do you do? First ask:
+do I even care about this coefficient?
+
+45
+00:03:10,540 --> 00:03:15,120
+If two helper variables overlap, and your
+main variable doesn't, then do nothing.
+
+46
+00:03:15,200 --> 00:03:16,400
+Everything's fine.
+
+47
+00:03:16,914 --> 00:03:21,290
+Second: collect other data.
+Look for large flats with few rooms.
+
+48
+00:03:21,370 --> 00:03:26,045
+They break up the fence. In an experiment,
+you can plan it that way from the start.
+
+49
+00:03:26,595 --> 00:03:28,680
+Third: ask a better question.
+
+50
+00:03:28,760 --> 00:03:33,240
+Instead of size and number of rooms:
+size, and square metres per room.
+
+51
+00:03:33,320 --> 00:03:37,180
+Or make one single index out
+of several similar questions.
+
+52
+00:03:37,260 --> 00:03:39,490
+Fourth: ridge regression.
+
+53
+00:03:39,570 --> 00:03:43,430
+It accepts a small bias,
+and gets much more calm in return.
+
+54
+00:03:43,510 --> 00:03:48,260
+And fifth, sometimes simply write: these
+two can't be separated with this data.
+
+55
+00:03:48,340 --> 00:03:50,829
+That's not a failure. That's a result.
+
+56
+00:03:51,829 --> 00:03:55,290
+And what's a bad idea?
+Simply throwing out one variable,
+
+57
+00:03:55,370 --> 00:04:00,640
+just because the VIF is high.
+Then the other one takes over its effect.
+
+58
+00:04:00,720 --> 00:04:04,620
+The p-value becomes beautiful,
+and the coefficient wrong.
+
+59
+00:04:04,700 --> 00:04:07,403
+You've swapped wobble
+for a systematic mistake.
+
+60
+00:04:07,953 --> 00:04:13,730
+Also don't be frightened by a high VIF for
+a square, or for a product with itself.
+
+61
+00:04:13,810 --> 00:04:16,850
+That's normal,
+and centring makes it disappear.
+
+62
+00:04:16,930 --> 00:04:20,369
+The same for the switches of
+a category with many groups.
+
+63
+00:04:20,919 --> 00:04:26,300
+In code, it's one single function.
+And look at the simple correlations, too.
+
+64
+00:04:26,380 --> 00:04:29,300
+But careful: three variables
+can overlap perfectly,
+
+65
+00:04:29,380 --> 00:04:34,760
+although no single pair stands out.
+Like income, spending, and savings.
+
+66
+00:04:34,840 --> 00:04:39,649
+The third is always the first minus
+the second. Only the VIF sees that.
+
+67
+00:04:40,649 --> 00:04:42,825
+Your turn. Here are three problems.
+
+68
+00:04:43,375 --> 00:04:48,858
+One. The other variables explain eighty
+percent of x. How large is the VIF?
+
+69
+00:04:49,658 --> 00:04:54,095
+Two. The VIF is nine. By how much
+is the standard error larger?
+
+70
+00:04:54,895 --> 00:04:59,589
+Three. You only want to predict, for
+similar flats. Does overlap bother you?
+
+71
+00:05:00,289 --> 00:05:02,081
+Stop the video, and try them.
+
+72
+00:05:08,081 --> 00:05:09,281
+One: five.
+
+73
+00:05:09,805 --> 00:05:11,533
+Two: by a factor of three.
+
+74
+00:05:12,233 --> 00:05:13,769
+Three: hardly at all.
+
+75
+00:05:14,869 --> 00:05:18,965
+If two variables always come together,
+the data can't tell who did it.

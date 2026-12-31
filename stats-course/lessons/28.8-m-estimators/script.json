@@ -1,0 +1,178 @@
+{
+ "title": "28.8 M-estimators",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "M-Estimators: One Theory for the Mean, the Median and Everything Between | Statistics 28.8",
+  "about": "Mean, median, quantiles, regression, maximum likelihood: all of them solve the same kind of equation. We build them from springs and ropes, and get one standard error for all.",
+  "learn": [
+   "The same pattern",
+   "Springs and ropes",
+   "Huber's compromise",
+   "How the computer does it",
+   "One standard error for all",
+   "Build your own"
+  ],
+  "references": [
+   "Huber, 1964: https://doi.org/10.1214/aoms/1177703732",
+   "Huber and Ronchetti, Robust Statistics: https://doi.org/10.1002/9780470434697",
+   "van der Vaart, Asymptotic Statistics: https://doi.org/10.1017/CBO9780511802256"
+  ],
+  "tags": [
+   "m-estimator",
+   "huber loss",
+   "estimating equations",
+   "robust regression",
+   "quantile regression",
+   "iteratively reweighted least squares"
+  ],
+  "next": "28.9 Influence functions and robustness"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "The mean minimizes the sum of squared distances. The median minimizes the sum of the plain distances. Maximum likelihood minimizes minus the log-likelihood. Regression: squared residuals. Ridge, quantile regression, neural networks: always the same pattern! Add up a loss over all the data, and look for the lowest point.",
+   "pause": 0.55,
+   "chapter": "Pattern"
+  },
+  {
+   "id": "s0l2",
+   "text": "In nineteen sixty-four, Peter Huber gave this pattern a name: M-estimators, M as in maximum likelihood type. The loss is called rho. And its derivative's called psi. At the lowest point, the slope's zero, so the psi's add up to zero. That's all.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Why's that useful? Because you prove everything only once. Does it find a fixed value? Is it normally distributed? What's its standard error? One answer for a hundred methods. And because you may choose rho freely. You don't have to believe in any distribution. You simply say how much an error's supposed to hurt you. And that's a question that every person can answer, even without statistics.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Think of psi as a force. Each data point pulls on the estimate. The estimate comes to rest where all the forces cancel out. For the mean, the force is a spring: twice as far away, twice as strong. So a point far outside pulls like mad.",
+   "pause": 0.55,
+   "chapter": "Springs"
+  },
+  {
+   "id": "s1l2",
+   "text": "For the median, it's a rope with a weight: every point pulls equally hard, no matter how far away it is. Only the direction counts. So as many have to pull to the left as to the right. That's the middle! Now watch: I drag one point outwards. The mean goes with it. The median doesn't care.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Which one's right? That depends on what the point is. If it's a real measurement, then the spring uses all of it. If it's a typing error, the spring's a catastrophe. And quantiles? There, the ropes to the right pull nine times as hard as those to the left. That's the ninety percent quantile. One picture, and suddenly you understand quantile regression.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "The mean's the best with clean data. The median's the safest with dirty data. Huber wanted both. His idea: close by, a spring. From a certain distance on, a rope. So the force grows at first, and then stays constant.",
+   "pause": 0.55,
+   "chapter": "Huber"
+  },
+  {
+   "id": "s2l2",
+   "text": "Where do you put the bend? At one point three four five standard deviations, that's the classic. Then you keep ninety-five percent efficiency with perfect bell-shaped data. You pay five percent as an insurance premium, and in return, one crazy point can't take you down anymore. That's a really good deal!",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Try it out with Newcomb's light from module seventeen: sixty-six measurements, two of them way off. The mean: twenty-six point two. The median: twenty-seven. Huber: twenty-seven point four. There's a stricter version, Tukey's biweight: there, the force goes back down to zero. Whatever's too far away gets ignored completely. That's bold, and it has a price: the loss isn't convex any more, there can be several valleys. So start from a good place.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "How do you work that out? There's a trick that turns every M-estimator into a weighted mean. Force divided by distance: that's a weight. For Huber: one for everything close by, less the further out it is. Start with the median, work out the weights, take the weighted mean. New weights, new mean. After a few rounds, nothing moves any more.",
+   "pause": 0.55,
+   "chapter": "Weights"
+  },
+  {
+   "id": "s3l2",
+   "text": "Iteratively reweighted least squares, it's called. That's precisely the way logistic regression gets computed in your software, too. And there's something you can look at: the final weights. They're a gift! They show you which cases the method didn't trust. Always look at these.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "In regression, it works the same way: the residuals pull on the line. In the picture, ordinary least squares gets twisted by three points. Huber's line stays with the crowd. But careful: that only protects against outliers in y. A point that's far out in x is a lever, and Huber can't defend you against it. For that, you need a different idea. That's in the next lesson.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "And now the reward: a single formula for the standard error. You know it already, from last time! The slope of the summed psi is the bread. The variance of psi is the filling. The sandwich.",
+   "pause": 0.55,
+   "chapter": "One error"
+  },
+  {
+   "id": "s4l2",
+   "text": "Try it on the mean: psi is x minus theta. Slope one, variance sigma squared. Result: sigma squared over n. Right! And the median: psi is plus or minus one, so the variance is one. The slope is twice the density at the middle. That gives one over four n f squared. That's a formula you'd otherwise have to look up. Here, it takes two lines.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "You can even stack several estimates on top of one another. First, estimate a propensity score. Then use it as a weight in a second step. Which standard error's right? Write both equations into one long psi, and the sandwich takes the uncertainty of the first step into the second. That's called stacked estimating equations. Behind many modern methods, from survey weights to causal inference, there's exactly this trick.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So build your own! A bakery: one roll too many costs twenty cents, one too few costs eighty, because a customer goes away. How many should it bake? The loss is lopsided. The forces are twenty to the left and eighty to the right. The answer isn't the average demand, but its eighty percent quantile. Your loss chooses your estimator.",
+   "pause": 0.55,
+   "chapter": "Your own"
+  },
+  {
+   "id": "s5l2",
+   "text": "With a likelihood, the distribution decides about the loss. With M-estimators, you do. Both are fine, but say which one it was. Squared error isn't a law of nature. It's a choice: it says that one error of ten is as bad as a hundred errors of one.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Take this with you: an estimate's a balance of forces. The mean pulls with springs, the median with ropes, and Huber with a spring that turns into a rope. And one sandwich gives the standard error for all of them. We've been asking all along what a single point can do. Next time, we measure that exactly, with the influence function.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Which M-estimator belongs to the loss absolute value of x?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Huber's estimator, with the bend moved out to infinity. What do you get?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Too few costs three times as much as too many. Which quantile do you plan with?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: the median.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: only springs. The mean.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: seventy-five percent.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "An estimate is a balance of forces. You choose how hard an error pulls.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

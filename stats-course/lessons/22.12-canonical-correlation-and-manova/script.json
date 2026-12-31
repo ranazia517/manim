@@ -1,0 +1,178 @@
+{
+ "title": "22.12 Canonical correlation and MANOVA",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Canonical Correlation and MANOVA: Two Sets of Variables | Statistics 22.12",
+  "about": "A correlation connects one variable with one other. But what if there's a whole set on each side? Canonical correlation finds the best pair of mixtures, MANOVA compares groups on many outcomes at once. And at the end, you'll see that half of this course was one single method.",
+  "learn": [
+   "Set against set",
+   "The best pair",
+   "How easily chance wins",
+   "Look inside the groups",
+   "MANOVA",
+   "One big family"
+  ],
+  "references": [
+   "Hotelling, Relations between two sets of variates, 1936: https://doi.org/10.1093/biomet/28.3-4.321",
+   "Palmer penguins data: https://allisonhorst.github.io/palmerpenguins/",
+   "NIST/SEMATECH e-Handbook of Statistical Methods (free): https://www.itl.nist.gov/div898/handbook/"
+  ],
+  "tags": [
+   "canonical correlation",
+   "CCA",
+   "MANOVA",
+   "wilks lambda",
+   "pillai trace",
+   "multivariate statistics"
+  ],
+  "next": "23.1 Three reasons data goes missing"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "On the left, two things about the bill of a penguin: length and depth. On the right, two things about its body: flipper and weight. The question: how strongly does the bill go together with the body? Not the length with the weight. The whole left side with the whole right side.",
+   "pause": 0.55,
+   "chapter": "Two sets"
+  },
+  {
+   "id": "s0l2",
+   "text": "You could write down all four correlations. Zero point six six, zero point six oh, minus zero point five eight, minus zero point four seven. But which one's the answer? None. And with ten variables on each side, there'd be a hundred.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "You run into this everywhere. Ten questions about upbringing, eight about well-being. Fifty genes, five symptoms. What you eat, and what's in your blood. Harold Hotelling had the solution in nineteen thirty-six. Mix the left side into one number, and mix the right side into one number, in such a way that the two correlate as strongly as possible. That's canonical correlation. Canonical simply means: the standard form.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Let's watch. On the left's the bill: every penguin gets a mix of length and depth. On the right the body, a mix of flipper and weight. Down here, one is drawn against the other. Now we turn the weights, and the cloud gets narrower or wider. The computer finds the best place: zero point seven nine. Better than each of the four single ones.",
+   "pause": 0.55,
+   "chapter": "The best pair"
+  },
+  {
+   "id": "s1l2",
+   "text": "And what's in the mix? For the bill: long, minus deep. A long, flat bill gets a high value. For the body: almost only the flipper. The weight adds nothing new. So the sentence would be: penguins with long, flat bills have long wings.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Then there's a second pair. It looks for what's still in there, without any correlation to the first. Here: zero point one oh. Nothing left. There are as many pairs as the smaller side has variables. And for reading, don't use the weights, but the correlations of the original variables with the mix. Weights jump around when the variables resemble each other. You know that from regression.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now the warning, and this one matters. The method looks for the best out of infinitely many mixes. If you search that hard, you'll find something. We tried it: fifty people, ten variables on the left, ten on the right, everything pure chance. No connection at all. How large is the first canonical correlation on average?",
+   "pause": 0.55,
+   "chapter": "Chance"
+  },
+  {
+   "id": "s2l2",
+   "text": "Zero point seven five! Out of nothing. Nearly as large as with the penguins. With five hundred people, it's far less. What counts is the ratio of people to variables. The rule of thumb: at least ten, better twenty people for every variable. Otherwise you're describing your sample, not the world.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "What helps? The same as always. Test it on new people: take the weights from one half, and compute the correlation in the other. Shuffle the rows of one side, a thousand times, and see what comes out by itself. And with more variables than people, as in genetics or brain scans, only use it with a penalty: regularized. There've been famous findings in brain research that didn't survive exactly this test.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "And our nice zero point seven nine? Let's look a bit closer, and colour the dots by species. Look at that! Three clouds. The connection runs from one cloud to the next. But inside the clouds?",
+   "pause": 0.55,
+   "chapter": "Inside"
+  },
+  {
+   "id": "s3l2",
+   "text": "Among the Adélies: zero point zero zero. Among the chinstraps, zero point zero two. Among the Gentoos, zero point one nine. It's practically gone! So the bill doesn't tell you anything about the wings, if you know the species. The whole canonical correlation only said: Gentoos are different from the others.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "That's Simpson's paradox again, in a very elegant suit. The more clever the method, the easier it is to overlook the simplest thing: that there are groups in the data. So first look at pictures, then at groups, and only then compute. And if it's the groups you're interested in, there's a method that's made exactly for that.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "MANOVA. Module eleven had the analysis of variance: three groups, one outcome, spread between against spread within. Now there are four outcomes at once. So the spreads turn into matrices. Within: how the birds spread around the centre of their species. In total: around the centre of all.",
+   "pause": 0.55,
+   "chapter": "MANOVA"
+  },
+  {
+   "id": "s4l2",
+   "text": "The size of a matrix can be measured by its determinant: that's the volume of the cloud, squared. Wilks's lambda's the ratio: within, divided by total. For the penguins: zero point oh one nine. So if you know the species, only two percent of this generalized spread's left. Near one would be: the groups don't matter.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "As an F value, that's five hundred twenty-nine, with eight and six hundred seventy-two degrees of freedom. Clearer than clear. Your program will print three other numbers as well: Pillai, Hotelling-Lawley, and Roy. With two groups, they all agree, and it's Hotelling's test from lesson three. If in doubt, take Pillai's: it copes best when the assumptions wobble. And afterwards comes the real question: where do they differ, and by how much? A discriminant analysis draws you the picture for that.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "To finish the module, something beautiful. Take canonical correlation and put just one variable on one side: that's multiple regression. Put yes-no variables for the groups on one side: that's MANOVA, and discriminant analysis. Groups on one side, and one outcome on the other: analysis of variance. With two groups, it's the t test.",
+   "pause": 0.55,
+   "chapter": "One family"
+  },
+  {
+   "id": "s5l2",
+   "text": "And yes-no variables on both sides, eyes here, hair there: that's correspondence analysis! All of it's one method. Two sets, two mixes, and the angle between them. You've learned half a dozen tests in this course, and they were rooms in the same house.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And the whole module? A cloud with a shape. Measuring in it, taking its shadow, looking for hidden causes, sorting, drawing maps. Always the same matrix at the heart of it. If you take one thing with you: look first. Then ask what you want to know. And only then choose the method. Next, we'll deal with something that's in nearly every table, and that all these methods hate: holes. Missing data.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Four variables on the left, seven on the right. How many canonical pairs are there?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Thirty people, twelve variables on each side, first canonical correlation zero point nine. Impressed?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Wilks's lambda is zero point nine eight. Do the groups differ much?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: four. As many as the smaller side has.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: no. With so few people, chance does that by itself.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: hardly. Nearly all of the spread is within the groups.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Two sets of variables: mix each side into one number, and look how closely they go together. Then look inside the groups.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

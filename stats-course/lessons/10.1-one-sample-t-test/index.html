@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>10.1 One sample t-test</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"z":["s0l1","grams",1],"a":["s0l1","scale",1],"b":["s0l1","on",3],"c":["s0l2","all",1],"d":["s0l2","missing",1],"e":["s0l3","cheating",1],"f":["s0l3","little",1],"g":["s0l3","noise",1],"h":["s0l3","one",3]},"1":{"z":["s1l1","seven",1],"a":["s1l1","grams",1],"b":["s1l1","twelve",1],"c":["s1l2","error",1],"d":["s1l2","wobbles",1],"e":["s1l3","three",3],"f":["s1l3","promise",1],"g":["s1l3","noise",1],"h":["s1l3","tests",1]},"2":{"z":["s2l1","truth",1],"a":["s2l1","away",1],"b":["s2l1","says",1],"c":["s2l2","freedom",1],"d":["s2l2","bags",1],"e":["s2l3","three",2],"f":["s2l3","percent",1],"g":["s2l3","tries",1],"h":["s2l3","good",1]},"3":{"z":["s3l1","missing",1],"a":["s3l1","for",1],"b":["s3l2","two",2],"c":["s3l2","five",1],"d":["s3l2","ninety-nine",1],"e":["s3l3","bag",1],"f":["s3l3","cares",1],"g":["s3l3","delivered",1],"h":["s3l3","matters",1]},"4":{"z":["s4l1","need",1],"a":["s4l1","hour",2],"b":["s4l2","data",1],"c":["s4l2","everything",1],"d":["s4l2","calculate",1],"e":["s4l3","one",1],"f":["s4l3","thin",1],"g":["s4l3","you",2],"h":["s4l3","choice",1]},"5":{"z":["s5l1","line",1],"a":["s5l1","promised",1],"b":["s5l1","hundred",1],"c":["s5l2","interval",1],"d":["s5l3","example",1],"e":["s5l3","one",2],"f":["s5l3","seven",2],"g":["s5l3","end",1],"h":["s5l3","come",1]},"6":{},"7":{}};</script>
+<script src="../../shared/paper.js"></script>
+<script src="../../shared/stats.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="294.4" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="293.20" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "10.1", title: "One sample t-test", label: "Statistics for data analysis, from zero to expert", thumb: {"scene":2,"at":"e","words":"Is 500 g true?","c":"g","view":[90,90,1740]}, scenes: [
+{ name: "Twelve bags", draw: (s) => {
+        const D = [496, 501, 493, 499, 495, 502, 490, 498, 497, 494, 500, 491]; D.forEach((v, i) => { const x = 250 + (i % 6) * 284, y = 250 + Math.floor(i / 6) * 250, m = i < 3 ? `a+${(0.3 + i * 1.6).toFixed(1)}` : `b+${(-0.4 + i * 0.1).toFixed(1)}`; const g = s.ln(`M${x - 62} ${y - 70}L${x + 62} ${y - 70}L${x + 70} ${y + 78}Q${x} ${y + 92} ${x - 70} ${y + 78}Z`, "o", 6); g.p.setAttribute("fill", "#7a4a24"); g.p.setAttribute("fill-opacity", 0.95); g.in(`${i < 6 ? "z" : "z+0.6"}+${((i % 6) * 0.1 - 0.6).toFixed(1).replace("-", "")}`, "fade"); s.t(x, y - 30, "500 g", 40, { c: "q" }).in(`z+${(0.2 + i * 0.05).toFixed(2)}`); s.t(x, y + 36, String(v), 66, { c: v >= 500 ? "e" : "g" }).in(m); }); s.t(960, 715, "average: {g:496.3 g}", 92).in("d-3.6"); s.t(960, 850, "3.7 grams are missing", 78, { c: "r" }).in("d-0.8"); s.t(960, 975, "a broken promise, or noise?", 74, { i: true }).in("g-1.6");
+      } },
+{ name: "How far?", draw: (s) => {
+        [["distance", "−3.7 g", "g", "z-1", 330], ["spread", "s = 3.87 g", "b", "a-1.6", 960], ["number", "n = 12", "p", "b-0.8", 1590]].forEach(([a, b, c, m, x]) => { s.box(x, 260, 560, 220, c, { fill: "w", r: 34, sw: 7 }).in(m); s.t(x, 205, a, 60, { c: "q" }).in(m); s.t(x, 300, b, 88, { c }).in(m); }); s.f(960, 500, R`\text{standard error}=\frac{3.87}{\sqrt{12}}=1.12`, 84).in("c+0.4"); const N = s.f(960, 740, R`t=\p{a}{\frac{\bar x-500}{s/\sqrt n}}=\p{b}{\frac{-3.7}{1.12}}=\p{c}{-3.3}`, 104).in("e-2.6"); N.hl("c", "e-0.4", "r"); s.t(960, 930, "{g:distance} over {b:noise}", 90).in("g-1.2");
+      } },
+{ name: "The t curve", draw: (s) => { s.fill("If the bag is honest", 9.3, 0, 0, { y: 900, dy: -232 });
+        const P = s.plane({ x: [-5, 5], y: [0, 0.42], box: [260, 190, 1400, 500], step: [0, 0], bare: true }), c = Math.exp(s.lgam(6) - s.lgam(5.5)) / Math.sqrt(11 * Math.PI), f = (x) => c * (1 + x * x / 11) ** -6, g = (x) => 0.3989 * Math.exp(-x * x / 2); P.area(f, -5, -3.28, "r", 0.85).in("f-1.4"); P.area(f, 3.28, 5, "r", 0.85).in("f-1"); s.ln([[240, 690], [1680, 690]], "k", 5).in(0.2); [-4, -2, 0, 2, 4].forEach((v) => s.t(P.X(v), 745, String(v).replace("-", "−"), 60, { c: "q" }).in(0.3)); P.fn(g, "q", { w: 5, from: -5, to: 5 }).in("c-1.4"); P.fn(f, "b", { w: 10, from: -5, to: 5 }).in("b-1.2"); s.t(P.X(1.3) + 20, 330, "if the promise is true", 62, { c: "b", a: "l" }).in("b-0.4"); s.t(P.X(1.3) + 20, 410, "t with 11 degrees of freedom", 56, { c: "q", a: "l" }).in("c-0.4"); s.arr(P.X(-3.28), 520, P.X(-3.28), 665, "g", 13).in("e-0.8"); s.t(P.X(-3.28), 475, "−3.3", 80, { c: "g" }).in("e-0.8"); s.t(960, 870, "p = {r:0.007}", 100).in("f-0.4"); s.t(960, 990, "about once in 140 tries", 70, { c: "q", i: true }).in("g-0.8");
+      } },
+{ name: "The interval", draw: (s) => {
+        const X = (v) => 960 + (v - 497) * 120; s.f(960, 215, R`496.3\ \pm\ \p{t}{2.2}\cdot 1.12`, 96).in("b-1.6").hl("t", "b", "b"); s.ln([[X(490), 470], [X(504), 470]], "k", 5).in(0.3); [492, 494, 496, 498, 500, 502].forEach((v) => s.t(X(v), 525, String(v), 58, { c: v === 500 ? "r" : "q" }).in(0.3)); s.ln([[X(500), 340], [X(500), 480]], "r", 8, { dash: "14 10" }).in(0.6); s.t(X(500) + 30, 350, "the promise", 60, { c: "r", a: "l" }).in(0.6); s.dot(X(496.33), 420, 22, "k", { sw: 0 }).in("a-0.4"); s.ln([[X(493.9), 420], [X(498.8), 420]], "e", 26).in("d-1.6"); s.dot(X(496.33), 420, 22, "k", { sw: 0 }).in("d-1.5"); s.t(X(494) - 30, 350, "494", 66, { c: "e" }).in("d-1.2"); s.t(X(498.8), 350, "499", 66, { c: "e" }).in("d-0.2"); s.t(960, 680, "{g:1 to 6 grams} are missing per bag", 86).in("e-1.4"); s.f(960, 830, R`1{,}000{,}000\ \text{bags}\cdot 3.7\ \text{g}=3.7\ \text{tons}`, 78, { c: "o" }).in("g-2.4"); s.t(960, 970, "p finds it, the interval {e:weighs} it", 78).in("h-1.6");
+      } },
+{ name: "What it needs", draw: (s) => {
+        [["1", "independent", "b", "z+1"], ["2", "roughly normal, if n is small", "e", "b-1.6"], ["3", "a fair sample", "g", "e-0.2"]].forEach(([n, t, c, m], i) => { const y = 260 + i * 190; s.dot(150, y, 58, c, { sw: 0 }).in(m); s.t(150, y, n, 78, { c: "d" }).in(m); s.t(240, y, t, 82, { a: "l" }).in(m); }); const u = s.rng(3), X = (v) => 1540 + (v - 497) * 22; s.ln([[1300, 330], [1840, 330]], "k", 5).in("b-0.4"); [496, 501, 493, 499, 495, 502, 490, 498, 497, 494, 500].forEach((v, i) => s.dot(X(v), 304, 12, "e", { st: "k", sw: 3 }).in(`b+${(0 + i * 0.05).toFixed(2)}`)); s.dot(X(509), 304, 15, "r", { st: "k", sw: 4 }).in("c-0.8"); s.t(X(509), 245, "?", 70, { c: "r" }).in("c-0.6"); s.t(1550, 400, "first draw, then calculate", 56, { c: "q", i: true }).in("d-1"); s.t(240, 740, "only the thin bags?", 72, { a: "l", i: true, c: "r" }).in("f-1.4"); s.t(960, 900, "forgives a crooked curve, not a {r:bad choice}", 82).in("h-1.8");
+      } },
+{ name: "In code", draw: (s) => { s.fill("One line", 6, 1);
+        s.t(170, 190, "Python", 56, { c: "b", a: "l" }).in("z+0.4"); s.code(210, 285, [["stats.ttest_1samp(bags, {o:500})", "a-2.4"]], 50, { w: 1540 }); s.t(170, 400, "R", 56, { c: "o", a: "l" }).in("a+0.4"); s.code(210, 495, [["t.test(bags, mu = {o:500})", "b-1.6"]], 50, { w: 1540 }); s.t(960, 610, "t · degrees of freedom · p · interval", 64, { c: "q" }).in("2+0.6"); s.box(960, 800, 1600, 250, "g", { fill: "w", r: 34, sw: 7 }).in("d-0.4"); s.t(960, 745, "{g:3.7 g less than promised} (95% interval: {e:1.2 to 6.1})", 68).in("d+0.4"); s.t(960, 850, "$t(11) = -3.3$, $p = 0.007$", 68, { c: "b" }).in("f-3"); s.t(960, 995, "{g:effect}, {e:interval}, then {b:p}", 76).in("g-1.8");
+      } },
+{ name: "Your turn", draw: (s) => { const Q = [["Average 52, promise 50, standard error 1. How large is t?","$t=\\frac{52-50}{1}=2$"],["25 measurements. How many degrees of freedom?","$25-1=24$"],["Four times as many bags. What happens to the standard error?","It is cut in half"]], C = ["e", "b", "r"]; s.t(960, 130, "Your turn", 72, { c: "r" }).in(0.1);
+    Q.forEach(([q, a], i) => { const y = 310 + i * 245, m = String(i + 2); s.box(960, y, 1640, 215, "l", { fill: "w", r: 22, sw: 4 }).in(m, "fade"); s.dot(200, y, 46, C[i], { t: String(i + 1), size: 58, tc: "d" }).in(m); s.t(285, y, q, 50, { a: "l", w: 860 }).in(m, "fade"); s.ln([[1190, y - 78], [1190, y + 78]], "l", 4).in(m, "fade"); s.t(1480, y, "?", 110, { c: "l" }).in(m, "fade").out(String(i + 6) + "-0.2"); s.t(1480, y, a, 48, { c: C[i], w: 520 }).in(String(i + 6), "fade"); });
+    const a = s.R("5.end"), b = s.R("6") - 0.2, n = s.box(960, 960, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("5.end-0.2", "fade").out("6-0.2"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); } },
+{ name: "Remember", draw: (s) => { s.t(960, 470, "$t$ = {g:distance} from the claim\nover the {b:standard error}", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Two independent groups", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

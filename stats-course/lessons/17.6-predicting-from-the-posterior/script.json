@@ -1,0 +1,177 @@
+{
+ "title": "17.6 Predicting from the posterior",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Posterior Predictive Checks: Predict, Compare, Improve | Statistics 17.6",
+  "about": "A Bayesian model can invent data. That makes honest forecasts possible, and it's also the best test there is: do the invented data look like the real ones? With Newcomb's famous measurement of the speed of light, we see a model fail, and how to repair it.",
+  "learn": [
+   "The next ten patients",
+   "Two kinds of uncertainty",
+   "A model that can dream",
+   "Newcomb's light",
+   "The repair",
+   "What to check"
+  ],
+  "references": [
+   "Gelman and colleagues, Bayesian Data Analysis, free online: https://sites.stat.columbia.edu/gelman/book/",
+   "Newcomb's data, R package MASS: https://vincentarelbundock.github.io/Rdatasets/doc/MASS/newcomb.html",
+   "Bayesian Workflow, 2026: https://doi.org/10.1201/9781003044024"
+  ],
+  "tags": [
+   "posterior predictive check",
+   "bayesian prediction",
+   "newcomb speed of light",
+   "model checking",
+   "bayesian statistics"
+  ],
+  "next": "17.7 Bayesian regression"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Seven of ten patients have recovered. Tomorrow, ten new ones come. How many of them will recover?",
+   "pause": 0.55,
+   "chapter": "The next ten"
+  },
+  {
+   "id": "s0l2",
+   "text": "The quick answer: the rate's seventy percent, so take the binomial with zero point seven. Seven are the most probable, and three or fewer almost impossible: one percent.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "But that pretends that you know the rate exactly. You don't! It could just as well be fifty percent, or eighty-five. So average the forecast over all the rates, weighted with the posterior. The hill gets wider. Three or fewer: suddenly over six percent. That's called the posterior predictive distribution. A forecast that doesn't hide what it doesn't know.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "So two things flow together here. First: I don't know the rate. Second: even if I knew it, chance would still be involved. Ten patients aren't seventy percent of a person.",
+   "pause": 0.55,
+   "chapter": "Two uncertainties"
+  },
+  {
+   "id": "s1l2",
+   "text": "With samples, this is wonderfully easy. Draw a rate from the posterior: zero point six one. Then draw ten patients with that rate: five recover. Next one: zero point eight, nine recover. And again, and again.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "The first uncertainty shrinks with more data. The second stays. Even after a million patients, you won't know who recovers tomorrow. You know this from regression: the narrow band for the line, and the wide one for a single person. Here, you get both from the same samples.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Do you notice what's just happened? The model has invented patients. It can dream up whole data sets, as many as you like. And with that, you can test it.",
+   "pause": 0.55,
+   "chapter": "It can dream"
+  },
+  {
+   "id": "s2l2",
+   "text": "The idea is wonderfully simple. If my model's right, then the real data should look like one of its dreams. So generate twenty invented data sets, and hide the real one among them. Can you find it? If not, the model's done a good job. If you see it at once, something's wrong.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Is it too skewed? Are there gaps? Does the largest value stick out? That's what's called a posterior predictive check. It's not a test with a p-value and a verdict. It's a way of looking, and it shows you where the model's lying.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "A real case. In eighteen eighty-two, Simon Newcomb measured how long light takes for seven and a half kilometres, across Washington and back. Sixty-six times. The numbers are deviations from a round value, in billionths of a second.",
+   "pause": 0.55,
+   "chapter": "Newcomb's light"
+  },
+  {
+   "id": "s3l2",
+   "text": "Most lie nicely between twenty and forty. But two are far away: minus two, and minus forty-four. Now the usual model: a normal distribution. Fit it, and let it dream: twenty times sixty-six measurements.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "What's the smallest value in each dream? Zero, minus three, five. Never anything near minus forty-four! In twenty thousand dreams, not a single one. The model can't imagine what really happened. So it's wrong, exactly at the point that matters.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "What do you do now? You could throw the two values out. But what for? Perhaps the clock slipped. Such things simply happen, and they'll happen again.",
+   "pause": 0.55,
+   "chapter": "The repair"
+  },
+  {
+   "id": "s4l2",
+   "text": "Better to give the model more imagination. Instead of the normal distribution, take a t distribution, with heavier tails. It says: usually everything's close together, but sometimes, something goes very wrong. Let it dream again.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Now the smallest values go down to minus fifty and beyond. Values like Newcomb's are rare, but conceivable. And the centre moves, too: from twenty-six to twenty-seven and a half, because the outliers no longer pull so strongly. The true value, by the way, would be thirty-three on this scale. So the model's better now, but something in the experiment was still off. No model can repair that.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "What should you check? Not the mean. Every model fits that, because it was fitted to it. Look for something that it hasn't been told about explicitly.",
+   "pause": 0.55,
+   "chapter": "What to check"
+  },
+  {
+   "id": "s5l2",
+   "text": "The largest and the smallest value. The number of zeros. The scatter in each group. The longest streak. How similar neighbours are. Whatever would hurt your question if it were wrong.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Then the circle begins: fit, dream, compare, improve. Every failure shows you what's missing. In code, it's one line: in R, p p check. In Python, with ArviZ, it's called plot p p c. And remember: passing a check doesn't mean that the model's true. It only hasn't been caught yet. Next, we'll put all this into a regression.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. After a million patients, how sure are you about the next one?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The model never dreams a zero, but the data have thirty. What now?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. The mean of the dreams fits perfectly. Is the model good?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: still only the rate. Chance stays.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: change the model.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: you don't know yet. Check something else.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Let the model dream. If the real data don't look like its dreams, change it.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

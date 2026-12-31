@@ -1,0 +1,178 @@
+{
+ "title": "24.4 Random forests",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Random Forests: Why Many Weak Trees Win | Statistics 24.4",
+  "about": "One tree is shaky. Four hundred of them, each a bit different, and suddenly you've got one of the best forecasting machines there is. We see why averaging works, why the trees have to be blindfolded, and how a forest checks itself without a test set.",
+  "learn": [
+   "The wisdom of the crowd",
+   "Two tricks for difference",
+   "How many trees?",
+   "The free test",
+   "What a forest can't do",
+   "In practice"
+  ],
+  "references": [
+   "Breiman, Random forests, 2001: https://doi.org/10.1023/A:1010933404324",
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/",
+   "Data: De Cock, Ames, Iowa, 2011: https://doi.org/10.1080/10691898.2011.11889627"
+  ],
+  "tags": [
+   "random forest",
+   "bagging",
+   "out-of-bag error",
+   "ensemble learning",
+   "machine learning",
+   "decision trees"
+  ],
+  "next": "24.5 Boosting"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "A motorcycle crash test. Across, the time in milliseconds. Upwards, how hard the head's being thrown. One tree, grown deep, gives this jagged staircase. It jumps after every few points.",
+   "pause": 0.55,
+   "chapter": "The crowd"
+  },
+  {
+   "id": "s0l2",
+   "text": "Now we draw a new sample from the points, with replacement. The bootstrap, from module eight. A new tree, a new staircase. And another one. And another one. Each of them's jagged, each of them's wrong, but each in a different place! And now we take the average of all of them.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Look at the gold line. The big jumps have gone. It follows the curve, and it's much calmer. Although not one of the trees was calm. That's no magic. It's the law of large numbers, only for forecasts instead of dice. The mistakes that every tree makes for itself cancel each other out. What they've all seen stays. With the houses: a single deep tree's off by thirty-six and a half thousand dollars. Four hundred together: by twenty-three!",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "But averaging only helps if the trees make different mistakes. If you copy the same tree four hundred times, you've gained nothing. So the whole art is: make them different! There's a formula for it. Rho's how similar the mistakes of two trees are. The second part disappears when you take many trees. The first one never does. However many you plant, you're stuck at rho times sigma squared.",
+   "pause": 0.55,
+   "chapter": "Two tricks"
+  },
+  {
+   "id": "s1l2",
+   "text": "Trick one's the bootstrap: every tree sees other houses. That's called bagging. For our houses, the mistakes are then similar at point four five. Trick two's what Leo Breiman added in two thousand and one. At every question, each tree's only allowed to look at a random few of the variables. Four of the twelve, say. Sometimes the best one isn't among them!",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "That sounds crazy. You make each tree worse on purpose! And it's true: the single tree gets worse, from thirty-five to thirty-six and a half. But the similarity falls to point four, and the forest gets better: from twenty-three point five to twenty-three point zero. A team of slightly weaker people who all think differently beats a team of clones.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "How many trees does it take? Here's the mistake on the eight hundred thirteen new houses. One tree: forty. Two: thirty. Five: twenty-six and a half. Ten: twenty-five. Fifty: twenty-three. And after that? Nothing much happens any more. A hundred, two hundred, four hundred: always about twenty-three.",
+   "pause": 0.55,
+   "chapter": "How many?"
+  },
+  {
+   "id": "s2l2",
+   "text": "And here's something that often surprises people. The number of trees isn't a screw for flexibility. Four hundred trees don't overfit more than fifty do! More trees only means a steadier average. The curve doesn't go back up. So there's nothing to tune here. Take as many as your patience allows, and a few hundred are nearly always enough.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "What you can tune is the other two. How many variables may be looked at for each question? For categories, people often take the square root, for numbers, a third. And how small may the boxes get? In a forest, the trees are usually left to grow deep. You remember: deep means little bias, a lot of variance. And the variance is taken care of by the crowd.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "When you draw one thousand six hundred times with replacement, about a third of the houses are never drawn. Thirty-seven percent, you know that from the bootstrap. Each tree has some houses that it's never seen. They're lying around out of the bag. And nobody wastes them!",
+   "pause": 0.55,
+   "chapter": "The free test"
+  },
+  {
+   "id": "s3l2",
+   "text": "For each house, you ask only the trees that haven't seen it. That's about a hundred and fifty of the four hundred. You average their forecasts, and compare with the real price. So you get an honest mistake for every house, without holding back a single one. It's called the out-of-bag error. It's as good as cross-validation, and it costs nothing.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Our forest says: twenty-four and a half. The real test gave twenty-three. Pretty close. But if you ask the forest about houses that it's learned from, it says thirteen. Far too pretty! And that's a very common mistake: people let the forest forecast its own learning data, and are thrilled. So look out: in R, predict without new data gives you the honest one. With the old data put in as new data, the false one.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "What can't a forest do? First, what a tree can't do either: look beyond the edge. We ask for a house that's larger and larger. The regression goes on climbing. The forest stops where its data stop, and from there on always says the same. For prices that rise every year, that's dangerous! The forest's never seen a tomorrow that's more expensive than yesterday.",
+   "pause": 0.55,
+   "chapter": "Limits"
+  },
+  {
+   "id": "s4l2",
+   "text": "Second: it's bad at simple straight things. If the truth's a line, a line beats four hundred staircases, and needs three numbers instead of a hundred thousand.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Third: you can't look into it any more. One tree was easy to read. Four hundred aren't. There are tools for looking inside, that's lesson nine of this module. And fourth: a forest gives you an average, but no honest interval. How sure is it? Lesson ten. For all that, there's a good reason why it's many people's favourite. It works almost without tuning, it doesn't mind outliers in X, twins, or useless variables, and it finds interactions by itself.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "In practice, it goes like this. In R, take the package ranger. In Python, the random forest regressor or classifier. Five hundred trees, and otherwise the default settings. Look at the out-of-bag error. Done! That's your second bar, after the regression.",
+   "pause": 0.55,
+   "chapter": "In practice"
+  },
+  {
+   "id": "s5l2",
+   "text": "Then compare. If the forest's much better than the regression, you've learned something: there are bends or interactions in there that you've missed. Go and look for them! If it's hardly better, then keep the regression. It's easier to explain, and it gives you standard errors.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "For classes, the trees vote. The share of votes looks like a probability, but often isn't a good one: it seldom gets near zero or one. So check it with a calibration curve, from module fourteen. And the common mistake? To read a list of the most important variables, and turn it into a list of causes. The forest's a forecaster. It'll use the umbrella, too. Now, all the trees were planted at the same time, and knew nothing of each other. What if each one learned from the mistakes of the one before?",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. You plant a thousand trees instead of five hundred. Does the forest overfit?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The mistakes of all trees are perfectly alike. What does a forest bring?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Your training error's thirteen, out of bag it's twenty-four. Which one do you report?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: no. The average only gets steadier.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: nothing. Averaging only helps if they differ.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: the twenty-four. Thirteen's learned by heart.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Many shaky trees make one calm forest. But only if they're different.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

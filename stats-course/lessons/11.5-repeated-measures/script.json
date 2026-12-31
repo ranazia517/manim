@@ -1,0 +1,178 @@
+{
+ "title": "11.5 Repeated measures",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Repeated Measures ANOVA and Sphericity, Made Simple | Statistics 11.5",
+  "about": "Six runners, measured three times. Treated like strangers, their progress drowns in noise. Treated as the same people, it jumps out of the data. We take the differences between people out of the noise, meet sphericity without fear, use the Greenhouse-Geisser correction, and watch out for the order of things.",
+  "learn": [
+   "Six runners, three times",
+   "Where the noise comes from",
+   "The person leaves the noise",
+   "Sphericity, a fair word",
+   "The order can cheat",
+   "In code, and when to use mixed models"
+  ],
+  "references": [
+   "Diez, Cetinkaya-Rundel and Barr, OpenIntro Statistics (free): https://www.openintro.org/book/os/",
+   "Greenhouse and Geisser, On Methods in the Analysis of Profile Data, 1959: https://doi.org/10.1007/BF02289823",
+   "statsmodels, AnovaRM: https://www.statsmodels.org/stable/generated/statsmodels.stats.anova.AnovaRM.html"
+  ],
+  "tags": [
+   "repeated measures anova",
+   "sphericity",
+   "greenhouse-geisser",
+   "within-subject design",
+   "carryover",
+   "counterbalancing"
+  ],
+  "next": "11.6 ANCOVA"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Six people start to run. Each one runs five kilometres: before the training, after four weeks, and after eight. Three measurements for every person.",
+   "pause": 0.55,
+   "chapter": "Six runners"
+  },
+  {
+   "id": "s0l2",
+   "text": "The averages: thirty-seven minutes, thirty-four, thirty-one. That looks good. But look at the dots: the fastest one needs twenty-one minutes, the slowest one fifty. What a mess!",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "If you put this into a normal ANOVA, it says: F is zero point six, p is zero point five four. Nothing here. But now we connect the dots which belong to the same person. And suddenly you see it: every single line goes down. Six out of six got faster. The normal ANOVA was blind to that.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Where does all this noise come from? Let's take the whole variation of these eighteen numbers, and cut it into pieces.",
+   "pause": 0.55,
+   "chapter": "Where from?"
+  },
+  {
+   "id": "s1l2",
+   "text": "The largest piece by far: people are different. One is young, one is heavy, one played football for years. That's ninety-one percent of everything. Then the training: eight percent. And what is left over, the true noise: less than one percent.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "The normal ANOVA throws the people and the noise into one pot. Of course it can't see eight percent in there. But we know who is who. We can take the people out.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "The trick is simple. From every person, we subtract their own average. Then the slow ones and the fast ones all move to the same height. Look!",
+   "pause": 0.55,
+   "chapter": "Take them out"
+  },
+  {
+   "id": "s2l2",
+   "text": "What remains is only the change. And now all six lines tell the same story.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Now we calculate again. Training: one hundred eight, over two degrees of freedom, that's fifty-four. The true noise: twelve, over ten degrees of freedom, that's one point two. F equals forty-five. Before, it was zero point six! The same numbers, the same people. We only told the truth about who belongs to whom. You know this trick already. With two measurements, it was the paired t-test.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "One condition has a terrible name: sphericity. But the idea is easy.",
+   "pause": 0.55,
+   "chapter": "Sphericity"
+  },
+  {
+   "id": "s3l2",
+   "text": "Take the differences. From before to four weeks. From four weeks to eight. And from before to eight. Each of the three has its own spread. Sphericity says: these spreads should be about the same. Here they are zero point eight, four point four, and two. Not quite the same.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "What happens then? The p-value gets too small. The remedy: we cut down the degrees of freedom. The factor is called epsilon, and it lies here at zero point five six. One means: everything is fine. With this correction by Greenhouse and Geisser, our p goes up from zero point zero zero zero zero one to zero point zero zero zero six. Still clear. So don't be afraid of the word. Simply always take the correction.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "With repeated measurements, one danger is waiting that strangers don't have: the order. Imagine you compare three energy drinks, and everyone tests all three. The first run is fresh. At the third one, everybody is tired. Then the last drink looks bad, although it's not its fault.",
+   "pause": 0.55,
+   "chapter": "The order"
+  },
+  {
+   "id": "s4l2",
+   "text": "The remedy: not everybody in the same order. Some begin with A, some with B, some with C. Then the tiredness hits all drinks equally. That is called counterbalancing.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And leave enough time in between, so that the first drink is out of the body. With the training, by the way, you can't turn anything around: before is always before. So a control group without training would be needed here, too. Maybe the weather simply got better.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "For the computer, the table must be long: one row for every measurement, with the columns person, time, and minutes. In Python, the function is called AnovaRM. In R, the package afex does it, and it corrects the sphericity by itself.",
+   "pause": 0.55,
+   "chapter": "In code"
+  },
+  {
+   "id": "s5l2",
+   "text": "In words: the running time fell from thirty-seven to thirty-one minutes. F equals forty-five, corrected p equals zero point zero zero zero six.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And what if one person misses one appointment? The classical method throws the whole person away. That hurts. For this reason, many people today take a mixed model right from the start. It can deal with gaps, and with different time points. It gets a whole module of its own. But the idea stays exactly this one: every person is their own comparison.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Ten people try four pillows, everyone tries all four. How should you analyse that?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Epsilon is one. What must be corrected?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Everyone tests drink A first, and drink B second. What's the problem?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: with repeated measures. The same people come back.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: nothing. The spreads of the differences are equal.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: the order. B could look worse, only because people are tired.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "The same people, again and again: take the person out of the noise.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

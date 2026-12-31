@@ -1,0 +1,179 @@
+{
+ "title": "29.5 Exact and conditional tests",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Exact Tests and Permutation Tests: Right at Every Sample Size | Statistics 29.5",
+  "about": "Most p-values are approximations. With eight patients, you can do better: count all the possibilities, and you know the p-value exactly. How that works, what it costs, and what 'exact' doesn't promise.",
+  "learn": [
+   "Counting instead of approximating",
+   "Eight patients, seventy worlds",
+   "Fisher's trick",
+   "The price of being exact",
+   "When there's too much to count",
+   "What exact means"
+  ],
+  "references": [
+   "Barnard, 1947: https://doi.org/10.1093/biomet/34.1-2.123",
+   "Phipson and Smyth, permutation p-values should never be zero: https://doi.org/10.2202/1544-6115.1585",
+   "Agresti and Coull, approximate is better than exact: https://doi.org/10.1080/00031305.1998.10480550",
+   "Lehmann and Romano, Testing Statistical Hypotheses: https://doi.org/10.1007/0-387-27605-X"
+  ],
+  "tags": [
+   "exact test",
+   "permutation test",
+   "fisher exact test",
+   "conditional inference",
+   "mid-p",
+   "monte carlo test"
+  ],
+  "next": "29.6 Pivots and test inversion"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Three tests, one curve, and all three only hold 'for large samples'. How large is large? You never quite know. So let's go back to the simplest thing that you can do with chance: count.",
+   "pause": 0.55,
+   "chapter": "Counting"
+  },
+  {
+   "id": "s0l2",
+   "text": "Twenty throws of a coin. When do you say that it isn't fair? For each number of heads, you can work out the exact probability. Put the two tails together: five or fewer, fifteen or more. That happens to a fair coin in four point one percent of cases. Not five, but four point one, exactly. If you included six and fourteen, it'd be eleven and a half.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "There's nothing in between! Coins come in steps. So an exact test keeps its promise: never more than five percent false alarms. But it usually can't use up the budget completely. Remember this, it'll be important later. The word 'exact' means: the calculation's right for every sample size. No bell curve, no table, no 'approximately'.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Now eight patients. You draw lots: four get the new medicine, four the old one. Hours of sleep gained don't matter here, we've got a score. New: fourteen, eighteen, twenty-one, twenty-five. Old: nine, eleven, twelve, fifteen. Difference of the means: seven point seven five.",
+   "pause": 0.55,
+   "chapter": "Seventy"
+  },
+  {
+   "id": "s1l2",
+   "text": "Chance, or not? If the medicine didn't do anything, everybody would've got the same score anyway, whichever group they'd landed in. Then only the lot decided. And how many ways are there of drawing four out of eight? Seventy! Let's go through them all and work out the difference each time.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Here they are, all seventy worlds. A difference as large as yours, or larger: in two of them. In both directions: four. So p's four in seventy, five point seven percent. No bell curve was needed, no equal variances, no large sample. Only one single assumption, and you've made sure of it yourself: that you really did draw lots. It's Fisher's idea, and perhaps the cleanest one in the whole of statistics.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now a table. Nine out of ten recover with the new medicine, four out of ten with the old one. If both work equally well, there's one common chance of recovery. But we don't know it! And without it, we can't work out the probabilities. Such an unknown that's only in the way is called a nuisance parameter.",
+   "pause": 0.55,
+   "chapter": "Fisher"
+  },
+  {
+   "id": "s2l2",
+   "text": "Fisher's trick: thirteen people recovered altogether. Take this number as given. Then the question is: if thirteen out of twenty recover anyway, how do they spread over the two groups by chance? For that, you only have to count cards. The unknown chance drops out completely!",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Why? Because the total's the sufficient statistic for it. You already know that from the last module. Whoever knows the total learns nothing more about the common chance from the rest. So you condition on the sufficient statistic, and the nuisance is gone. This works in the entire exponential family: exact logistic regression, McNemar, the comparison of two rates. For our table, p comes out as five point seven percent.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "And now the price. Do you remember the steps? With small tables, they're huge. Fisher's test is supposed to raise a false alarm in at most five percent. In fact, with twice ten patients, it's never more than one point three! It's leaving three quarters of the budget unused.",
+   "pause": 0.55,
+   "chapter": "Price"
+  },
+  {
+   "id": "s3l2",
+   "text": "George Barnard proposed a different way in nineteen forty-five: don't condition. Instead, try out every possible common chance, and take the worst case. Boschloo combined the two. For our table, that gives a p-value of two point three percent instead of five point seven. And the power, if the truth's ninety against forty percent: sixty-six percent instead of forty-seven.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Both are exact: both keep to five percent, guaranteed. People have been quarrelling for eighty years about which of them asks the right question. A common compromise: the mid p-value. You count the observed table only half. That gives three percent here. It isn't strictly exact any more, but on average, it's very close to the truth.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Eight patients make seventy worlds. A hundred patients, in two halves, already make a number with twenty-nine zeros. Nobody can count that. But you don't have to visit them all. Draw ten thousand at random!",
+   "pause": 0.55,
+   "chapter": "Too much"
+  },
+  {
+   "id": "s4l2",
+   "text": "That's the permutation test, as you already know it from the bootstrap module. Shuffle the labels, compute, note it down, shuffle again. And the best thing: you can take any measure you like. Difference of medians, trimmed means, the result of a neural network. The p-value's right for each of them. It's only the power that depends on your choice.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "One trap, though: you've shuffled a thousand times, and none of the values was as large as yours. Is p zero? Never! Your own arrangement belongs to it as well. So always add one, above and below: one in a thousand and one. With this little one, the test's exact again, even though you've only drawn a sample of the worlds. In genetics, zeros like that have already produced thousands of false finds.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "What does exact promise, and what doesn't it? It promises: if there's nothing going on, there'll be no more false alarms than announced. It doesn't promise that you find anything. And it doesn't say that the study's any good. An exact test of crooked data is exactly crooked.",
+   "pause": 0.55,
+   "chapter": "Promise"
+  },
+  {
+   "id": "s5l2",
+   "text": "And for permuting, there's a condition: under the hypothesis, the labels have to be interchangeable. If one group has the same mean but a much larger spread, then they aren't, and the test may raise the alarm because of the spread. Also, whoever has pairs or clinics must only shuffle inside them.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Take this with you: where you can count, count. Drawing lots justifies the test, not the bell curve. Condition on the sufficient statistic, and the nuisance disappears. And exact doesn't automatically mean better: sometimes, it's only more cautious. So far, we've been saying yes or no. From every test, you can also build an interval. It's a simple trick, and very powerful.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Three against three patients. What's the smallest one-sided p-value possible?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Nine hundred and ninety-nine shuffles, four of them as large as yours. What's p?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Patients come from five clinics, and lots were drawn in each. May you shuffle everybody?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: one in twenty, five percent.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: five in a thousand.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. Only inside each clinic.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "If you drew lots, then you may count. That's exact, and it doesn't need any bell curve.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

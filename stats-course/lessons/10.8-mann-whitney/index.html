@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>10.8 Mann-Whitney</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"z":["s0l1","answers",1],"a":["s0l1","minutes",1],"b":["s0l1","ninety-five",1],"c":["s0l2","slower",1],"d":["s0l2","two",1],"e":["s0l3","here",1],"f":["s0l3","noise",1],"g":["s0l3","b",3],"h":["s0l3","value",1]},"1":{"z":["s1l1","yourself",1],"a":["s1l1","order",1],"b":["s1l2","twelve",2],"c":["s1l2","ranks",1],"d":["s1l2","twelve",4],"e":["s1l2","tamed",1],"f":["s1l3","twenty-four",1],"g":["s1l3","fifty-four",1],"h":["s1l3","thirty-nine",1]},"2":{"z":["s2l1","it",1],"a":["s2l1","duels",1],"b":["s2l1","longer",1],"c":["s2l2","longer",1],"d":["s2l2","thirty-six",1],"e":["s2l2","u",1],"f":["s2l3","percent",1],"g":["s2l3","b",1],"h":["s2l3","statistics",1]},"3":{"z":["s3l1","p",1],"a":["s3l1","likely",1],"b":["s3l2","ways",1],"c":["s3l2","hill",1],"d":["s3l2","duels",1],"e":["s3l3","ways",1],"f":["s3l3","percent",1],"g":["s3l3","five",2],"h":["s3l3","was",1]},"4":{"z":["s4l1","medians",1],"a":["s4l1","true",1],"b":["s4l2","groups",1],"c":["s4l2","above",3],"d":["s4l2","often",1],"e":["s4l2","equal",1],"f":["s4l3","duels",1],"g":["s4l3","medians",1],"h":["s4l3","answer",1]},"5":{"z":["s5l1","test",1],"a":["s5l1","whitney",2],"b":["s5l2","it",1],"c":["s5l2","much",2],"d":["s5l2","mean",1],"e":["s5l3","costs",1],"f":["s5l3","need",1],"g":["s5l3","percent",1],"h":["s5l3","better",1]},"6":{},"7":{}};</script>
+<script src="../../shared/paper.js"></script>
+<script src="../../shared/stats.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="292.74" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="291.54" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "10.8", title: "Mann-Whitney", label: "Statistics for data analysis, from zero to expert", thumb: {"scene":1,"at":"e","words":"Forget the numbers","c":"p","view":[90,90,1740]}, scenes: [
+{ name: "One wild value", draw: (s) => {
+        const X = (v) => 260 + v * 15.8, A = [2, 3, 5, 6, 8, 11], B = [7, 9, 12, 14, 20, 95]; s.ln([[240, 640], [1800, 640]], "k", 5).in(0.2); [0, 20, 40, 60, 80].forEach((v) => s.t(X(v), 695, String(v), 58, { c: "q" }).in(0.2)); s.t(960, 765, "minutes on the phone", 56, { c: "q" }).in(0.2); s.t(120, 330, "A", 96, { c: "b" }).in("z+0.8"); s.t(120, 520, "B", 96, { c: "o" }).in("z+1"); A.forEach((v, i) => s.dot(X(v), 330, 19, "b", { st: "k", sw: 4 }).in(`a+${(-3 + i * 0.5).toFixed(1)}`)); B.forEach((v, i) => s.dot(X(v), 520, 19, "o", { st: "k", sw: 4 }).in(i < 5 ? `b+${(-3.4 + i * 0.55).toFixed(2)}` : "b-0.3")); s.dot(X(95), 520, 42, "none", { st: "r", sw: 8 }).in("b+0.4"); s.t(X(95), 440, "95", 72, { c: "r" }).in("b-0.2"); s.t(1200, 260, "Welch: p = {r:0.20}", 92).in("d-0.8"); s.t(960, 930, "the wildest proof {r:against} B protects B", 82, { i: true }).in("g-2.2");
+      } },
+{ name: "Ranks", draw: (s) => {
+        const V = [2, 3, 5, 6, 7, 8, 9, 11, 12, 14, 20, 95], G = "AAAABABABBBB"; V.forEach((v, i) => { const x = 190 + i * 140, c = G[i] === "A" ? "b" : "o"; s.dot(x, 330, 56, c, { sw: 0 }).in(`2+${(0.2 + i * 0.12).toFixed(2)}`); s.t(x, 330, String(v), 62, { c: "d" }).in(`2+${(0.3 + i * 0.12).toFixed(2)}`); s.t(x, 480, String(i + 1), 80, { c: "p" }).in(`b+${(-2 + i * 0.17).toFixed(2)}`); }); s.t(960, 210, "minutes, in order", 58, { c: "q" }).in("2+0.4"); s.t(960, 580, "ranks", 64, { c: "p" }).in("c-0.6"); s.ln([[1670, 385], [1790, 385], [1790, 275], [1670, 275], [1670, 385]], "r", 8).in("d-2.6").out("f-3.6", 0.4); s.t(960, 740, "{b:A}: 1 + 2 + 3 + 4 + 6 + 8 = {b:24}", 82).in("f-2.4"); s.t(960, 860, "{o:B}: 5 + 7 + 9 + 10 + 11 + 12 = {o:54}", 82).in("g-1"); s.t(960, 980, "if they were equal: about 39 each", 68, { c: "q", i: true }).in("h-1.6");
+      } },
+{ name: "Duels", draw: (s) => {
+        const A = [2, 3, 5, 6, 8, 11], B = [7, 9, 12, 14, 20, 95]; B.forEach((v, j) => s.t(430 + j * 118, 163, String(v), 62, { c: "o" }).in(`a+${(-2 + j * 0.08).toFixed(2)}`)); A.forEach((v, i) => { s.t(310, 260 + i * 106, String(v), 62, { c: "b" }).in(`a+${(-2.6 + i * 0.08).toFixed(2)}`); B.forEach((w, j) => s.box(430 + j * 118, 260 + i * 106, 108, 96, w > v ? "r" : "b", { fill: w > v ? "r" : "b", o: 0.85, sw: 0, r: 12 }).in(`c+${(-1 + (i * 6 + j) * 0.05).toFixed(2)}`)); }); s.t(220, 175, "A \\ B", 54, { c: "q" }).in("a-2.6"); s.t(1500, 270, "{r:33} of 36", 104).in("d-1.4"); s.f(1500, 420, R`U=54-21=33`, 80, { c: "p" }).in("e-0.4"); s.f(1500, 595, R`\frac{33}{36}=92\%`, 84, { c: "g" }).in("f-1.6"); s.t(1500, 800, "chance that B\ntakes longer", 66, { c: "g" }).in("g-1.4"); s.t(700, 960, "every A against every B", 66, { i: true, c: "q" }).in("a-0.8");
+      } },
+{ name: "Deal the ranks", draw: (s) => {
+        const H = Array(37).fill(0), rec = (i, k, t) => { if (!k) { H[t - 21]++; return; } for (let j = i; j <= 13 - k; j++) rec(j + 1, k - 1, t + j); }; rec(1, 6, 0); const P = s.plane({ x: [-0.8, 36.8], y: [0, 62], box: [240, 190, 1440, 500], step: [0, 0], bare: true }); s.ln([[220, 690], [1700, 690]], "k", 5).in(0.3); [0, 9, 18, 27, 36].forEach((v) => s.t(P.X(v), 745, String(v), 58, { c: "q" }).in(0.3)); H.forEach((n, u) => { const h = 690 - P.Y(n), hot = u >= 33 || u <= 3; s.box(P.X(u), 690 - h / 2, 33, h, "p", { fill: "p", o: 0.8, sw: 0, r: 3 }).in(`c+${(-1.4 + u * 0.05).toFixed(2)}`); if (hot) s.box(P.X(u), 690 - h / 2, 33, h, "r", { fill: "r", o: 1, sw: 0, r: 3 }).in(u >= 33 ? "e-1.6" : "f-1.8"); }); s.f(400, 260, R`\binom{12}{6}=924`, 80).in("b-0.6"); s.arr(P.X(33), 560, P.X(33), 660, "g", 13).in("e-2.4"); s.t(P.X(33), 515, "U = 33", 66, { c: "g" }).in("e-2.4"); s.t(P.X(18), 812, "U, if both are equal", 58, { c: "q" }).in("c-0.4"); s.f(960, 965, R`p=\frac{14}{924}=\p{a}{0.015}`, 80).in("f-0.8").hl("a", "g-0.6", "r");
+      } },
+{ name: "What it tests", draw: (s) => {
+        const u = s.rng(12), X = (v) => 260 + v * 52, mk = (y, c, lo, hi, m, n = 26) => { const L = Array.from({ length: n }, (_, i) => lo[0] + ((lo[1] - lo[0]) * (i + 0.5)) / n), H = Array.from({ length: n }, (_, i) => hi[0] + ((hi[1] - hi[0]) * (i + 0.5)) / n); s.cloud([...L, ...H].map((v) => [X(v), y + (u() - 0.5) * 80]), c, 14, 0.9).in(m); }; s.t(960, 185, "“it compares the medians”", 80, { i: true, c: "q" }).in("z-1.8"); s.ln([[560, 185], [1360, 185]], "r", 11).in("a-0.4"); s.ln([[240, 620], [1760, 620]], "k", 5).in("b-0.6"); [0, 5, 10, 15, 20, 25].forEach((v) => s.t(X(v), 675, String(v), 56, { c: v === 10 ? "g" : "q" }).in("b-0.6")); mk(350, "b", [1, 9.6], [10.2, 12], "b-0.2"); mk(510, "o", [8, 9.7], [10.3, 26], "b+0.2"); s.ln([[X(10), 280], [X(10), 630]], "g", 8, { dash: "14 10" }).in("b+1.6"); s.t(X(10) + 25, 268, "both medians", 60, { c: "g", a: "l" }).in("b+1.6"); s.t(960, 800, "orange wins {o:7 of 10} duels", 82).in("d-0.8"); s.t(960, 945, "does one group win more than {g:half} of the duels?", 82).in("f-2");
+      } },
+{ name: "In code", draw: (s) => {
+        s.code(210, 200, [["stats.mannwhitneyu(a, b)   {e:# Python}", "z-3"], ["wilcox.test(a, b)          {e:# R}", "z-0.8"]], 48, { w: 1540 }); s.t(960, 370, "Wilcoxon 1945 · Mann and Whitney 1947", 60, { c: "q", i: true }).in("a-1.4"); s.box(480, 590, 800, 300, "e", { fill: "w", r: 36, sw: 8 }).in("b-0.6"); s.t(480, 500, "yes", 72, { c: "e" }).in("b-0.4"); s.t(480, 595, "only an order: ★★★☆☆", 62).in("c-1.8"); s.t(480, 685, "crooked, wild values", 62).in("d-2.6"); s.box(1440, 590, 800, 300, "r", { fill: "w", r: 36, sw: 8 }).in("e-1.8"); s.t(1440, 500, "no", 72, { c: "r" }).in("e-1.8"); s.t(1440, 595, "the sum counts: costs", 62).in("e-0.4"); s.t(1440, 685, "then you need the mean", 62).in("f-0.6"); s.t(960, 850, "with normal data: {g:95%} as good as the t-test", 76).in("g-1.8"); s.t(960, 970, "with heavy tails: often {e:better}", 76).in("h-1.4");
+      } },
+{ name: "Your turn", draw: (s) => { const Q = [["Give ranks to 4, 100, 7.","1, 3, 2"],["5 against 4 people. How many duels?","$5\\cdot 4=20$"],["10 against 10 people, equal groups. Which $U$ do you expect?","$\\frac{100}{2}=50$"]], C = ["e", "b", "r"]; s.t(960, 130, "Your turn", 72, { c: "r" }).in(0.1);
+    Q.forEach(([q, a], i) => { const y = 310 + i * 245, m = String(i + 2); s.box(960, y, 1640, 215, "l", { fill: "w", r: 22, sw: 4 }).in(m, "fade"); s.dot(200, y, 46, C[i], { t: String(i + 1), size: 58, tc: "d" }).in(m); s.t(285, y, q, 50, { a: "l", w: 860 }).in(m, "fade"); s.ln([[1190, y - 78], [1190, y + 78]], "l", 4).in(m, "fade"); s.t(1480, y, "?", 110, { c: "l" }).in(m, "fade").out(String(i + 6) + "-0.2"); s.t(1480, y, a, 48, { c: C[i], w: 520 }).in(String(i + 6), "fade"); });
+    const a = s.R("5.end"), b = s.R("6") - 0.2, n = s.box(960, 960, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("5.end-0.2", "fade").out("6-0.2"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); } },
+{ name: "Remember", draw: (s) => { s.t(960, 470, "Everyone {r:duels} with everyone.\nWho wins {g:more than half}?", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Wilcoxon signed-rank and the sign test", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

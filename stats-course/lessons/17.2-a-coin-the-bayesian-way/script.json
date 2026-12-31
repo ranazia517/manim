@@ -1,0 +1,177 @@
+{
+ "title": "17.2 A coin, the Bayesian way",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "The Beta-Binomial Model: Bayesian Inference for a Proportion | Statistics 17.2",
+  "about": "Seven of ten patients recover. How large is the true rate? Every value between zero and one is a possible answer. We meet the beta distribution, find an update that needs nothing but addition, and read probabilities directly from the curve.",
+  "learn": [
+   "Infinitely many bags",
+   "The beta distribution",
+   "Just add",
+   "Read it off",
+   "More data",
+   "In code"
+  ],
+  "references": [
+   "Gelman and colleagues, Bayesian Data Analysis, free online: https://sites.stat.columbia.edu/gelman/book/",
+   "Bayesian Workflow, 2026: https://doi.org/10.1201/9781003044024",
+   "NIST/SEMATECH e-Handbook of Statistical Methods (free): https://www.itl.nist.gov/div898/handbook/"
+  ],
+  "tags": [
+   "beta binomial",
+   "bayesian proportion",
+   "beta distribution",
+   "conjugate prior",
+   "bayesian inference"
+  ],
+  "next": "17.3 Choosing a prior"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "A new treatment. Ten patients, seven recover. How high is the true recovery rate? Not five bags this time. It could be thirty percent, or seventy, or seventy-one point three.",
+   "pause": 0.55,
+   "chapter": "Any value"
+  },
+  {
+   "id": "s0l2",
+   "text": "So take a fine grid: a hundred and one possible rates from zero to one. Each gets the same prior. Then the likelihood: how probable are seven of ten, if this rate were true? And multiply, bar by bar, just like with the bags.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "What comes out is a hill. The peak's at zero point seven, exactly at the share in the data. But fifty percent isn't dead, either. And neither is ninety. If you make the grid finer and finer, the bars become a smooth curve. That already works for every problem with one unknown. You don't even need any formulas for it.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "For such curves between zero and one, there's a ready-made family. You met it in module six: the beta distribution. It has two dials, a and b.",
+   "pause": 0.55,
+   "chapter": "The beta curve"
+  },
+  {
+   "id": "s1l2",
+   "text": "Think of a as the recoveries, and b as the failures. One and one: completely flat, everything's equally possible. Turn a up, and the hill moves to the right. Turn b up, and it goes to the left.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Turn both up, and it gets narrower. The mean is a, divided by a plus b. And a plus b tells you how much you already know, as if you'd already seen that many patients. Two and two: a gentle hill, a vague idea. Twenty and twenty: a firm opinion. Eight and four: that's going to be our patients.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now comes the beautiful part. If your prior's a beta, and your data are yes or no, then the posterior's a beta, too. And you find it by adding.",
+   "pause": 0.55,
+   "chapter": "Just add"
+  },
+  {
+   "id": "s2l2",
+   "text": "Prior: a beta with one and one. Data: seven recovered, three not. Posterior: one plus seven, and one plus three. Beta of eight and four. Done! No integral, no computer.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Why does that work? Prior and likelihood have the same shape: p to a power, times one minus p to another. When you multiply, the exponents add up. Such a pair's called conjugate. And tomorrow, five more patients come, four recover: beta of twelve and five. A whole study is just two numbers that count up.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "What do you get out of this curve? Everything. The mean is eight twelfths, about sixty-seven percent. The most probable value's exactly seventy.",
+   "pause": 0.55,
+   "chapter": "Read it off"
+  },
+  {
+   "id": "s3l2",
+   "text": "And now the question that the doctor really asks. How probable is it that the treatment helps more than half of the patients? Colour everything to the right of zero point five, and measure the area: eighty-nine percent.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Compare that with the p-value. A one-sided test gives zero point one seven. That's the probability of such data or more extreme ones, if the rate were a half. An answer to a question that hardly anybody asks. The posterior answers the question itself: with this data and this prior, it's eighty-nine percent. No detour, no double negation.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Ten patients are few. Let's keep the same share, but take more. Seventy out of a hundred: beta of seventy-one and thirty-one. The hill gets narrow. The interval now goes from sixty to seventy-eight percent.",
+   "pause": 0.55,
+   "chapter": "More data"
+  },
+  {
+   "id": "s4l2",
+   "text": "Seven hundred out of a thousand: a needle, from sixty-seven to seventy-three. And the mean? With ten patients, sixty-six point seven, although the data said seventy. The flat prior still pulls a little towards the middle.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "With a hundred, sixty-nine point six. With a thousand, seventy point zero. The more data, the quieter the prior becomes. That's reassuring: two people with different priors come ever closer together, as long as they see the same data. In the end, the data speak.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "In Python, it's a few lines. From scipy, take the beta distribution with eight and four. The mean, the probability above a half, the ninety-five percent interval.",
+   "pause": 0.55,
+   "chapter": "In code"
+  },
+  {
+   "id": "s5l2",
+   "text": "And there's a second way, which you'll need more often than the first. Draw ten thousand random numbers from the posterior. Then every question becomes counting. How many lie above a half? Take the mean of true and false.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Two treatments? Draw from both, and count how often one's better than the other. Even for complicated things like the ratio of two rates, you don't need a formula. The samples do the work. That's the big trick of modern Bayesian statistics, and the whole next module's about getting such samples.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Prior beta two, two. Data: three yes, five no. The posterior?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. What's the mean of a beta with three and one?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Ten thousand draws, two hundred lie below zero. The probability of a positive value?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: beta five, seven.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: three quarters.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: ninety-eight percent.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "For yes or no: add the successes to a, and the failures to b.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "title": "10.10 Kruskal-Wallis and Friedman",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Kruskal-Wallis and Friedman Tests Explained | Statistics 10.10",
+  "about": "Three fertilisers, fifteen plants. Which one is better? With three or more groups, ranks still work: the Kruskal-Wallis test compares the average ranks. And when the same judges rate every wine, the Friedman test ranks inside each judge. We do both by hand, and then ask who differs from whom.",
+  "learn": [
+   "Three groups",
+   "One row of ranks",
+   "The Kruskal-Wallis number",
+   "Who differs from whom?",
+   "Eight judges, three wines",
+   "Which one when?"
+  ],
+  "references": [
+   "Diez, Cetinkaya-Rundel and Barr, OpenIntro Statistics (free): https://www.openintro.org/book/os/",
+   "NIST, Kruskal-Wallis test: https://www.itl.nist.gov/div898/handbook/prc/section4/prc41.htm",
+   "SciPy, scipy.stats.kruskal: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.kruskal.html",
+   "SciPy, scipy.stats.friedmanchisquare: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.friedmanchisquare.html"
+  ],
+  "tags": [
+   "kruskal-wallis test",
+   "friedman test",
+   "nonparametric anova",
+   "dunn test",
+   "ranks"
+  ],
+  "next": "10.11 Comparing spreads"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Three sorts of fertiliser, five plants each. After six weeks, we measure how much they have grown. The first sort: two to six centimetres. The second: five and a half to ten. The third: six and a half to fourteen.",
+   "pause": 0.55,
+   "chapter": "Three groups"
+  },
+  {
+   "id": "s0l2",
+   "text": "Which one is better? You could do three single tests: one against two, one against three, two against three. But you know the danger. More tests, more false alarms.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "So first, one single question for all of them together: is there any difference at all? With numbers, this is done by the analysis of variance. It comes in the next module. With ranks, it is done by Kruskal and Wallis. The idea is the one you know.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Put all fifteen plants into one row, from the smallest to the tallest. And number them, from one to fifteen. Now send the numbers back to their groups.",
+   "pause": 0.55,
+   "chapter": "One row"
+  },
+  {
+   "id": "s1l2",
+   "text": "The first sort has the ranks one, two, three, four, and six. The average rank: three point two. The second sort: eight point six. The third: twelve point two.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "If the fertiliser made no difference, all groups would have about the same average: eight. That is the middle of one to fifteen. So the question is: how far do the three averages lie from eight? Just by chance, they would never be exactly equal.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "For each group, take the distance from eight, and square it. Weigh it with the number of plants. Add up, and put a fixed factor in front. This number is called H.",
+   "pause": 0.55,
+   "chapter": "The number"
+  },
+  {
+   "id": "s2l2",
+   "text": "It is easy to read: H is large if the average ranks lie far apart. Here: ten point three.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "And the rest you know by heart. If there is no difference, H follows roughly a chi-square curve, with groups minus one degrees of freedom: two. Beyond ten point three lies zero point six percent. P equals zero point zero zero six. So at least one sort is different. But the test doesn't tell you which one.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Now you may look at the pairs. This is called post hoc: afterwards. The usual method for ranks is Dunn's test. It compares the average ranks, two by two, and uses the same common row of ranks.",
+   "pause": 0.55,
+   "chapter": "Who from whom?"
+  },
+  {
+   "id": "s3l2",
+   "text": "And because these are three tests, you correct them, for example with Holm, from module nine.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "The result: one against three is clearly different. The distance is nine ranks. The other two distances, five point four and three point six, are too small for only five plants each. So don't say: two is better than one. Say: three is better than one, and about two, we don't know enough yet. This is not a contradiction. It is just honest.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Now the other case. Eight judges taste three wines. Every judge tastes all of them. So the numbers of one judge belong together. It is like pairs, only with three.",
+   "pause": 0.55,
+   "chapter": "Judges and wines"
+  },
+  {
+   "id": "s4l2",
+   "text": "One judge is strict, another is friendly. We don't care about that. So we rank only inside each judge: which wine is first, second, third? Then we add up for each wine.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Wine A: nine. Wine B: seventeen. Wine C: twenty-two. If all were the same, each would have sixteen. This is the Friedman test. The number is ten point eight, again on the chi-square curve with two degrees of freedom, and p is zero point zero zero five. Milton Friedman, by the way, later won the Nobel Prize, but for economics.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So remember this small square. Two groups, different people: Mann-Whitney. Two groups, the same people: Wilcoxon. More groups, different people: Kruskal-Wallis. More groups, the same people: Friedman.",
+   "pause": 0.55,
+   "chapter": "Which when?"
+  },
+  {
+   "id": "s5l2",
+   "text": "In code, all of them are one line. You give Kruskal the groups, one after the other. For Friedman, one list per wine, with the judges in the same order.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And report not only p. Give the average ranks, or better, the medians and a picture. And if the groups differ in their spread, too, then remember: these tests ask who wins the duels, and not whose median is higher.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Four groups, Kruskal-Wallis. How many degrees of freedom?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Ten people rate four apps each. Which test?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Nine values in a row. What is the average rank?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: three.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: Friedman.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: five.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "More than two groups: rank them all together, or inside each person. And only then look at pairs.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

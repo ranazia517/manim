@@ -1,0 +1,177 @@
+{
+ "title": "9.13 The false discovery rate",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "False Discovery Rate: Benjamini-Hochberg Step by Step | Statistics 9.13",
+  "about": "Ten thousand genes, ten thousand tests. Bonferroni would throw almost everything away. Benjamini and Hochberg made a different promise in 1995: a few false alarms are fine, as long as they are only a small share of what we find. We draw their method as a line, do it by hand, and see why it works.",
+  "learn": [
+   "Ten thousand tests",
+   "Another promise",
+   "Draw the line",
+   "By hand",
+   "Why it works",
+   "Which correction when?"
+  ],
+  "references": [
+   "Yoav Benjamini and Yosef Hochberg, Controlling the False Discovery Rate, 1995: https://doi.org/10.1111/j.2517-6161.1995.tb02031.x",
+   "SciPy, scipy.stats.false_discovery_control: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.false_discovery_control.html",
+   "Cetinkaya-Rundel and Hardin, Introduction to Modern Statistics (free): https://openintro-ims.netlify.app/"
+  ],
+  "tags": [
+   "false discovery rate",
+   "benjamini hochberg",
+   "multiple testing",
+   "genomics",
+   "adjusted p-value"
+  ],
+  "next": "9.14 Forking paths"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "In a lab, ten thousand genes are measured in healthy and in ill cells. For each gene, there is one test. Which genes are different?",
+   "pause": 0.55,
+   "chapter": "Ten thousand tests"
+  },
+  {
+   "id": "s0l2",
+   "text": "Without any correction, you get about five hundred false alarms, just by chance. That is useless. With Bonferroni, the border is five in a million. Then you find almost nothing. Also useless.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "What do the researchers really want? A list of good candidates. They will check these again in the next experiment, anyway. If five of a hundred are wrong, that doesn't hurt. They only don't want a list that is full of rubbish.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "So Benjamini and Hochberg changed the promise. Bonferroni promises: with ninety-five percent, there is no false alarm at all. They promise only: of all that you find, on average at most five percent are false.",
+   "pause": 0.55,
+   "chapter": "Another promise"
+  },
+  {
+   "id": "s1l2",
+   "text": "This is called the false discovery rate. Do you see the difference? Before, the share was counted of all useless tests. Now it is counted of all finds.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "So a hundred finds may contain five wrong ones. A thousand finds, fifty. That is a softer promise, and therefore you find much more. And it is the promise that most people had in mind anyway, when they heard: five percent.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "The method is a picture. Ten tests, ten p-values. Sort them, from the smallest to the largest, and draw them as dots.",
+   "pause": 0.55,
+   "chapter": "Draw the line"
+  },
+  {
+   "id": "s2l2",
+   "text": "Now draw a line from zero. At place one, its height is five percent times one tenth. At place two, two tenths, and so on. At the end, it reaches five percent.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "And now go from the right to the left, and look for the last dot that lies below the line. Here it is number four. This one, and all to the left of it, are your finds. For comparison: Bonferroni is a flat line, very far down. It would have found only the first one.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Let us check it with numbers. Place times five percent, over ten. First: point zero zero one is below point zero zero five. Second: point zero zero eight, below point zero one.",
+   "pause": 0.55,
+   "chapter": "By hand"
+  },
+  {
+   "id": "s3l2",
+   "text": "Third: point zero one two, below point zero one five. Fourth: point zero one nine, below point zero two. Just made it! Fifth: point zero three one, above point zero two five. The sixth is above, too, and so are all the rest.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "So four finds. And careful, there is a trap: you look for the last one that lies below. If the third had been a bit too large, but the fourth lies below, then the third is in as well. The later one pulls it along.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Why does that work? Look at all the p-values as a picture. Useless tests give p-values that are spread evenly. That is this flat floor. The real effects pile up on the left.",
+   "pause": 0.55,
+   "chapter": "Why it works"
+  },
+  {
+   "id": "s4l2",
+   "text": "Now draw a border. Below it, there are finds: false ones from the floor, and real ones from the tower. How many are false? Simply the height of the floor times the width!",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "With ten thousand tests and a border of one percent, you expect at most a hundred false ones. If you find a thousand there, then at most a tenth is false. So move the border until the share is five percent. That is exactly what the line does. The more real effects there are, the more generous the border becomes.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So which correction should you take? If a single false alarm is expensive, then Holm. For example, when a medicine is approved. If you are searching, and will check the finds again: Benjamini-Hochberg.",
+   "pause": 0.55,
+   "chapter": "Which one when?"
+  },
+  {
+   "id": "s5l2",
+   "text": "In Python, SciPy gives you adjusted p-values. Then you simply compare them with five percent, as always. In R, it is called p adjust.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Two warnings. The five percent are an average over the whole list. The last one on your list is much less certain than the first. And: if you pick out later only one group from the list, the promise no longer holds for this group. But as a sieve for ten thousand questions, there is hardly anything better.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Your list has two hundred finds, at a false discovery rate of five percent. How many are probably false?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. A hundred tests, false discovery rate five percent. What is the border at place twenty?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Five main results decide about a new vaccine. Holm, or Benjamini-Hochberg?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: up to about ten.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: twenty over a hundred, times five percent. One percent.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: Holm. Here, one false alarm is expensive.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Benjamini-Hochberg: at most a small share of the finds is false. Sort, draw the line, take all below.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

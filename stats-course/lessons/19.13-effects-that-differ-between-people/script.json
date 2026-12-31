@@ -1,0 +1,178 @@
+{
+ "title": "19.13 Effects that differ between people",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Effects That Differ: Star Signs and Subgroups | Statistics 19.13",
+  "about": "Aspirin saves lives after a heart attack. Unless you're a Gemini or a Libra. That really is in a famous study, printed on purpose. This lesson is about effects that differ between people: how to look for them, how to fool yourself, and how causal forests do it properly.",
+  "learn": [
+   "The mean hides a lot",
+   "The star sign trap",
+   "Compare, don't count",
+   "Ratio or difference?",
+   "Causal forests",
+   "Who should be treated?"
+  ],
+  "references": [
+   "ISIS-2, The Lancet, 1988: https://doi.org/10.1016/S0140-6736(88)92833-4",
+   "Wang and colleagues, Reporting of Subgroup Analyses, 2007: https://doi.org/10.1056/NEJMsr077003",
+   "Wager and Athey, Causal Forests, 2018: https://doi.org/10.1080/01621459.2017.1319839"
+  ],
+  "tags": [
+   "heterogeneous treatment effects",
+   "subgroup analysis",
+   "isis-2 star signs",
+   "causal forest",
+   "interaction",
+   "personalized medicine"
+  ],
+  "next": "20.1 Data with a memory"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "The average effect's plus two. Great! But that may mean: everybody gains two. Or: half of them gain ten, and the other half lose six. The same mean, and a completely different world.",
+   "pause": 0.55,
+   "chapter": "The mean"
+  },
+  {
+   "id": "s0l2",
+   "text": "Doctors want to know: does it help this person in front of me? Companies: whom should I send the voucher to? Politicians: who's left behind? All of that's about effects that differ. In technical language: heterogeneous effects.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "The bad news first. You can't see any single person's effect. You remember: one world's always missing. So you can never say who gains ten. But you can form groups by things that were known before: old and young, severe and mild. And for each group, you can estimate a mean effect. It's called the conditional average treatment effect, C A T E. Known before! Never form groups by something that the treatment's already changed.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Nineteen eighty-eight, a huge study called ISIS two: seventeen thousand patients with a heart attack. With aspirin, nine point four percent died, without it eleven point eight. A clear success. Then the journal wanted results for subgroups: old, young, men, women, everything.",
+   "pause": 0.55,
+   "chapter": "Star signs"
+  },
+  {
+   "id": "s1l2",
+   "text": "The researchers didn't like that. But they agreed, on one condition: that their own subgroup should be printed as well. The star sign. And there it was, in The Lancet. For Gemini and Libra, aspirin's slightly harmful: nine percent more deaths. For all the others, it's wonderfully good.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Of course that's nonsense, and that was the point. If you cut up a large sample twelve times, then in some slice the result will turn round, by chance. With twelve tests at five percent, the probability of at least one false alarm's already forty-six percent. With twenty, sixty-four. Not a single patient's better off if we leave out the Geminis. But if it hadn't said Gemini, but women over seventy: would you have noticed? That's exactly the trap.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "The most common mistake goes like this. In men, the effect's significant. In women, it isn't. So it only works in men! Wrong. Maybe there were simply fewer women, and so a wider interval. The effects could be exactly the same.",
+   "pause": 0.55,
+   "chapter": "Compare"
+  },
+  {
+   "id": "s2l2",
+   "text": "The right question is: is the difference between the two effects larger than chance? That's one single test, for the interaction, from module eight. Not two tests that you put side by side.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "And you need a lot of data for that. To see an interaction that's as large as the effect itself, you need four times as many people. If it's half as large, sixteen times. Most studies are far too small for that. So decide on a handful of subgroups beforehand, with a reason, and write them down. Whatever you find later is an idea for the next study, not a result. And shrink the groups towards the common mean. You know how, from module sixteen: borrow strength.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Here's a question that surprises almost everyone. Does this medicine work the same in both groups? In the young, the risk falls from two to one percent. In the old, from twenty to ten.",
+   "pause": 0.55,
+   "chapter": "Which scale?"
+  },
+  {
+   "id": "s3l2",
+   "text": "As a ratio: halved in both. Exactly the same effect! As a difference: one point in the young, ten points in the old. Ten times as large. So does the effect differ, or doesn't it? Both. It depends on the scale.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "That's not a word game. If the basic risk differs, and the treatment does something at all, then the effect must differ on at least one of the two scales. Which one matters? For a decision, the difference. It says how many people are saved. With the old, you treat ten to save one. With the young, a hundred. The number needed to treat, from module nine. So whenever somebody says, we found no interaction, ask: on which scale?",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "And if you've got no idea beforehand which groups matter? Then you can have a machine search, but an honest one. Do you remember the trees from module fourteen? They look for the cut that predicts the outcome best. A causal tree looks for the cut where the effects on both sides differ most.",
+   "pause": 0.55,
+   "chapter": "Forests"
+  },
+  {
+   "id": "s4l2",
+   "text": "And the honest part: one half of the data decides where to cut. The other half estimates the effect in the leaves. So the tree can't congratulate itself on its own luck. Thousands of such trees make a causal forest. It gives you an estimated effect for every person, with a confidence interval.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "In R, the package's called grf. But don't believe each single number. Rather sort the people by their predicted effect, on fresh data, into five groups. Then check: is the real effect in the top group really larger than at the bottom? If the staircase rises, you've found something. If it's flat, then the forest's been dreaming. And of course, it only works if the treatment was drawn by lot, or the back doors are closed.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "And what's it all for? For a decision. Whom do you treat? Not those with the highest risk! And not those who are likely to buy anyway. But those for whom it makes the largest difference.",
+   "pause": 0.55,
+   "chapter": "Who gets it?"
+  },
+  {
+   "id": "s5l2",
+   "text": "With vouchers, you can see it nicely. Some buy in any case: the voucher's wasted. Some never buy. Some are even annoyed. Only a part can be persuaded. A model that predicts buying finds the first group. A model for the effect finds the last one.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "With that, this module's done. Let's look back. An effect's a comparison between two worlds, and one of them's always missing. Lots replace it best. If you can't draw lots, you need a drawing, and one of these seven tools: matching, weights, two differences, a line, a push, a mixed twin, and an honest question about the hidden cause. None of them's magic. Each one rests on a sentence that you've got to say out loud. In the next module, the data get a new property: they remember. We're coming to time.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Significant in group A, not in group B. Do the effects differ?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The risk falls from four to two percent, and from forty to twenty. The same effect?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Who gets the voucher: the one who'll surely buy, or the one who's wavering?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: you don't know that. Test the difference.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: as a ratio yes, as a difference no.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: the one who's wavering.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Test the difference, not the slices. And treat the people it makes a difference to.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

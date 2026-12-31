@@ -1,0 +1,392 @@
+1
+00:00:02,300 --> 00:00:06,610
+A motorcycle crash,
+simulated in the lab, with a dummy.
+
+2
+00:00:06,690 --> 00:00:11,770
+A sensor measures the acceleration of
+the head, millisecond by millisecond.
+
+3
+00:00:11,850 --> 00:00:13,649
+One hundred thirty-three readings.
+
+4
+00:00:14,199 --> 00:00:18,130
+First nothing happens.
+Then a violent jerk backwards,
+
+5
+00:00:18,210 --> 00:00:22,470
+down to minus one hundred thirty
+times the acceleration of gravity.
+
+6
+00:00:22,550 --> 00:00:24,653
+Then a swing forwards, and rest.
+
+7
+00:00:25,203 --> 00:00:29,430
+Try it with a polynomial.
+Degree three: hopelessly stiff.
+
+8
+00:00:29,510 --> 00:00:34,420
+Degree eight: better, but where it should
+be flat at the beginning, it wobbles.
+
+9
+00:00:34,500 --> 00:00:37,760
+Degree twelve: a little more,
+and the ends start to swing.
+
+10
+00:00:37,840 --> 00:00:41,260
+The problem: a polynomial is one
+single formula for everything.
+
+11
+00:00:41,340 --> 00:00:45,210
+If it bends at one place, it has
+to pay for it at all the others.
+
+12
+00:00:45,290 --> 00:00:49,565
+A change on the left shakes the curve
+on the right. We need something local.
+
+13
+00:00:50,565 --> 00:00:54,480
+The idea comes from shipbuilding.
+To draw a smooth hull,
+
+14
+00:00:54,560 --> 00:00:59,780
+people used to take a long, thin wooden
+strip, and held it in place with weights.
+
+15
+00:00:59,860 --> 00:01:03,350
+The wood bends all by
+itself in the gentlest way.
+
+16
+00:01:03,430 --> 00:01:05,200
+This strip was called a spline.
+
+17
+00:01:05,750 --> 00:01:10,840
+In mathematics, we cut the axis into
+sections. The cuts are called knots.
+
+18
+00:01:10,920 --> 00:01:16,246
+In each section, we take a simple curve:
+a polynomial of degree three. Not more.
+
+19
+00:01:16,796 --> 00:01:20,440
+And at every knot, the two
+neighbours have to join smoothly.
+
+20
+00:01:20,520 --> 00:01:24,900
+Look: with ten knots, the curve
+follows the crash perfectly.
+
+21
+00:01:24,980 --> 00:01:28,650
+Flat at the beginning, down,
+up, and calm at the end.
+
+22
+00:01:28,730 --> 00:01:31,040
+Each piece looks after its own area.
+
+23
+00:01:31,120 --> 00:01:35,441
+And if a point changes on the left,
+then on the right almost nothing happens.
+
+24
+00:01:36,441 --> 00:01:38,680
+How smooth is a joint, exactly?
+
+25
+00:01:38,760 --> 00:01:44,399
+Four steps. No rule at all: the pieces
+jump. That's nonsense, a head can't jump.
+
+26
+00:01:44,949 --> 00:01:49,070
+Rule one: they have to meet.
+Then there's no gap, but still a kink.
+
+27
+00:01:49,150 --> 00:01:52,991
+Rule two: the same slope on
+both sides. The kink's gone.
+
+28
+00:01:53,541 --> 00:01:56,140
+Rule three: also the same curvature.
+
+29
+00:01:56,220 --> 00:01:58,470
+And now your eye can't
+find the joint any more!
+
+30
+00:01:58,550 --> 00:02:01,250
+That's the cubic spline. Let's count.
+
+31
+00:02:01,330 --> 00:02:05,190
+Each piece has four numbers, and each
+inner knot takes three of them away again.
+
+32
+00:02:05,270 --> 00:02:08,150
+So a knot costs you only
+one single parameter.
+
+33
+00:02:08,230 --> 00:02:13,350
+Cheap! And one last rule for the ends:
+outside, it should be a straight line.
+
+34
+00:02:13,430 --> 00:02:15,300
+Because at the edges there are few data,
+
+35
+00:02:15,380 --> 00:02:18,210
+and there the curve would
+otherwise flap in the wind.
+
+36
+00:02:18,290 --> 00:02:20,165
+Then it's called a natural spline.
+
+37
+00:02:21,165 --> 00:02:23,770
+How many knots? Few knots, stiff curve.
+
+38
+00:02:23,850 --> 00:02:26,264
+Many knots, nervous curve.
+You know this game.
+
+39
+00:02:26,814 --> 00:02:31,400
+Let's ask cross-validation. Five knots:
+a typical miss of thirty-six.
+
+40
+00:02:31,480 --> 00:02:34,910
+Eight: twenty-four. Ten: twenty-three.
+
+41
+00:02:34,990 --> 00:02:38,590
+That's the bottom. Thirty:
+twenty-seven, going up again.
+
+42
+00:02:39,140 --> 00:02:41,210
+And look how gentle the valley is!
+
+43
+00:02:41,290 --> 00:02:44,370
+Between eight and twenty,
+it hardly makes a difference.
+
+44
+00:02:44,450 --> 00:02:47,890
+With polynomials, one degree
+too many was a disaster:
+
+45
+00:02:47,970 --> 00:02:50,990
+at sixteen, the miss was
+three hundred seventy.
+
+46
+00:02:51,070 --> 00:02:54,550
+So splines forgive you.
+And where do you put the knots?
+
+47
+00:02:54,630 --> 00:02:58,780
+Simply at the quantiles, so there are
+equally many data in each section.
+
+48
+00:02:58,860 --> 00:03:01,903
+Where there are many points,
+the curve may bend more often.
+
+49
+00:03:02,903 --> 00:03:06,580
+There's an even more elegant way:
+don't count knots at all.
+
+50
+00:03:06,660 --> 00:03:10,604
+Take very many, far too many.
+And then put a brake on the bending.
+
+51
+00:03:11,154 --> 00:03:16,540
+Again a bill with two parts: the misses,
+plus lambda times the total curvature.
+
+52
+00:03:16,620 --> 00:03:20,280
+Lambda zero: the curve
+chases after every point.
+
+53
+00:03:20,360 --> 00:03:24,940
+Lambda huge: it isn't allowed to bend
+at all, and becomes a straight line.
+
+54
+00:03:25,020 --> 00:03:26,813
+In between: just right.
+
+55
+00:03:27,363 --> 00:03:29,270
+That's ridge, only for curves!
+
+56
+00:03:29,350 --> 00:03:33,010
+And cross-validation finds the
+right lambda, all by itself.
+
+57
+00:03:33,090 --> 00:03:38,110
+How complicated is the curve, then? One
+counts its effective degrees of freedom.
+
+58
+00:03:38,190 --> 00:03:42,450
+A straight line has two. A curve
+with eight point three has used about
+
+59
+00:03:42,530 --> 00:03:47,380
+as much freedom as eight parameters would.
+This is called a smoothing spline.
+
+60
+00:03:47,460 --> 00:03:51,405
+You only say: smooth, please.
+And the data decide how much.
+
+61
+00:03:52,405 --> 00:03:54,170
+How do you use it in practice?
+
+62
+00:03:54,250 --> 00:03:58,320
+In a formula, you simply
+replace x by a spline of x.
+
+63
+00:03:58,400 --> 00:04:03,435
+The rest stays an ordinary regression,
+with confidence bands and an F-test.
+
+64
+00:04:03,985 --> 00:04:07,250
+Don't read the single coefficients:
+they mean nothing.
+
+65
+00:04:07,330 --> 00:04:09,210
+Draw the curve, with its band!
+
+66
+00:04:09,290 --> 00:04:14,715
+And say in words what it does: flat until
+fifteen milliseconds, then steeply down.
+
+67
+00:04:15,265 --> 00:04:20,430
+Is the bend real? Compare the model with
+a spline to the one with a straight line.
+
+68
+00:04:20,510 --> 00:04:24,050
+Partial F-test. And don't
+look beyond the last point:
+
+69
+00:04:24,130 --> 00:04:28,020
+a natural spline just goes straight on,
+but nobody knows that.
+
+70
+00:04:28,100 --> 00:04:31,420
+The most important use is
+perhaps the quietest one:
+
+71
+00:04:31,500 --> 00:04:33,430
+if you have to hold age fixed,
+
+72
+00:04:33,510 --> 00:04:38,180
+take a spline with three to five knots,
+instead of cutting it into groups.
+
+73
+00:04:38,260 --> 00:04:42,670
+Whoever cuts age into young and
+old throws away information.
+
+74
+00:04:42,750 --> 00:04:45,958
+A person doesn't change overnight
+on their fiftieth birthday.
+
+75
+00:04:46,958 --> 00:04:49,134
+Your turn. Here are three problems.
+
+76
+00:04:49,684 --> 00:04:54,356
+One. You add one more knot to a cubic
+spline. How many extra parameters?
+
+77
+00:04:55,156 --> 00:04:58,847
+Two. A smoothing spline with a
+huge lambda. What do you see?
+
+78
+00:04:59,647 --> 00:05:03,700
+Three. Someone cuts income into rich
+and poor. What would you suggest?
+
+79
+00:05:04,400 --> 00:05:06,192
+Stop the video, and try them.
+
+80
+00:05:12,192 --> 00:05:13,392
+One: one.
+
+81
+00:05:13,959 --> 00:05:15,452
+Two: a straight line.
+
+82
+00:05:16,152 --> 00:05:18,243
+Three: a spline with a few knots.
+
+83
+00:05:19,343 --> 00:05:23,481
+Simple pieces, joined so smoothly
+that nobody sees the knots.

@@ -1,0 +1,177 @@
+{
+ "title": "6.5 Geometric and negative binomial",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "How Long Until It Works? Geometric and Negative Binomial | Statistics 6.5",
+  "about": "How many rolls until the first six? How many calls until the fifth sale? These waiting times follow the geometric and the negative binomial distribution. We meet a mean that is not the most likely value, a process without memory, a trap that makes R and Python disagree by one, and a second life of the negative binomial: counts that spread too much.",
+  "learn": [
+   "Waiting for the first six",
+   "The geometric formula, and its strange shape",
+   "No memory",
+   "Counting tries or counting failures?",
+   "Waiting for the r-th success",
+   "The second life: counts that spread too much"
+  ],
+  "references": [
+   "Joseph Blitzstein and Jessica Hwang, Introduction to Probability, chapter 4: https://projects.iq.harvard.edu/stat110",
+   "R documentation, Geometric: https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Geometric.html",
+   "SciPy documentation, geom: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.geom.html"
+  ],
+  "tags": [
+   "geometric distribution",
+   "negative binomial",
+   "waiting time",
+   "memoryless",
+   "overdispersion"
+  ],
+  "next": "6.6 Poisson"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "In many board games, you need a six to start. You roll. A two. A five. A one. All the others are already far away. How long can this take?",
+   "pause": 0.55,
+   "chapter": "The first six"
+  },
+  {
+   "id": "s0l2",
+   "text": "With the binomial, the number of tries was fixed, and we counted the successes. Now it is the other way round. The success is fixed, and we count the tries.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Here are twelve players. Each row is one player, and the row ends with the first six. Some of them need one single roll. One of them needs more than fifteen. Nobody did anything wrong. That is simply what this kind of waiting looks like.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The formula is easy. To need exactly k tries, you must first fail k minus one times, and then succeed once.",
+   "pause": 0.55,
+   "chapter": "A shape that only falls"
+  },
+  {
+   "id": "s1l2",
+   "text": "So every bar is five sixths of the bar before. It only goes down. And that means something strange. The most likely number of rolls is one! Every single time.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "But the mean is one divided by p. For the six, that is six. And the median is four. Half of all players are done after four rolls. Three different middles, because the tail is so long. After twenty rolls, about three in a hundred are still waiting.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "You have rolled ten times without a six. Surely, it must come soon? The die has no idea. Your expected wait is still six more rolls.",
+   "pause": 0.55,
+   "chapter": "No memory"
+  },
+  {
+   "id": "s2l2",
+   "text": "Look at the picture. We cut off the first ten bars, because they did not happen. And we blow up the rest, until it adds up to one again. It is exactly the same shape.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "The geometric distribution has no memory. The past does not make the future any shorter. It is the only one with whole numbers that can do this. So if your bus, or your machine, does remember, you need another distribution.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "And now a trap that has cost people whole afternoons. What exactly are we counting? Some books count all tries, with the successful one. Others count only the failures before it.",
+   "pause": 0.55,
+   "chapter": "Off by one"
+  },
+  {
+   "id": "s3l2",
+   "text": "The mean is one over p in the first case. In the second case, it is one less. In R, dgeom counts the failures. In Python, SciPy counts the tries.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "The same question, and two different numbers on the screen. Both are right. So before you use a function, test it on a case that you know. Ask for the chance of an immediate success. It must be exactly p.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Now you call customers. One call in ten brings a sale, and you need five of them. How many calls must you plan?",
+   "pause": 0.55,
+   "chapter": "Five sales"
+  },
+  {
+   "id": "s4l2",
+   "text": "It is five waiting times, one after another. Each takes ten calls on average, so together, fifty. This sum has a name: the negative binomial.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "But don't plan with fifty! In forty-three percent of all weeks, fifty calls are not enough. If you want to be ninety percent sure, you need seventy-eight. A plan that uses only the mean fails almost every second time. Plan with a quantile.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "The negative binomial has a second life, and there it is even more famous. How often does a person go to the doctor in a year? Many people never go. A few go twenty times.",
+   "pause": 0.55,
+   "chapter": "The second life"
+  },
+  {
+   "id": "s5l2",
+   "text": "The simple model for counts will be the Poisson, in the next lesson. It has only one dial, and its variance is always as large as its mean. Real counts are often much wilder.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "The negative binomial has a second dial, for the spread. It is a mixture: every person has a personal rate, and the counts come from that. You will meet it again in genetics, in insurance, and in the regression for counts. Same formula, but nobody is waiting for anything.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. A machine fails with a chance of two percent each day. What is the mean number of days until the first failure?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. It has now run for eighty days. How much longer do you expect, if it has no memory?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. dgeom in R gives you the chance of k equals zero. What does the zero mean?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: one divided by point zero two. Fifty days.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: still fifty days.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: zero failures. The very first try worked.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "The geometric waits for the first success, and never remembers how long it has already waited.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

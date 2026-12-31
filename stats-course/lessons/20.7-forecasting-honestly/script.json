@@ -1,0 +1,178 @@
+{
+ "title": "20.7 Forecasting honestly",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Forecasting Honestly: Beat the Simple Ones First | Statistics 20.7",
+  "about": "Everyone can fit the past. Who can really predict? We send four methods into 49 races, from a trivial rule to ARIMA. We learn why you must never shuffle time series, which error measure is fair, what a band is worth, and what a competition with 100,000 series found out.",
+  "learn": [
+   "The simplest opponents",
+   "Never shuffle",
+   "49 races",
+   "Measure the error",
+   "Is the band honest?",
+   "What competitions teach"
+  ],
+  "references": [
+   "Makridakis and colleagues, The M4 Competition: https://doi.org/10.1016/j.ijforecast.2019.04.014",
+   "Hyndman and Koehler, Forecast accuracy, 2006: https://doi.org/10.1016/j.ijforecast.2006.03.001",
+   "Hyndman and Athanasopoulos: https://otexts.com/fpp3/"
+  ],
+  "tags": [
+   "forecast evaluation",
+   "rolling origin",
+   "time series cross validation",
+   "mase",
+   "m4 competition",
+   "prediction intervals"
+  ],
+  "next": "20.8 Several series together"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Somebody's selling you a forecasting system, with artificial intelligence. Wrong by only nine percent! Is that good? You can't know. You've got to ask: compared with what?",
+   "pause": 0.55,
+   "chapter": "Opponents"
+  },
+  {
+   "id": "s0l2",
+   "text": "There are four opponents that cost nothing. The mean of everything so far. The last value: it stays as it is. The drift: a line from the first to the last value, extended. And the value of the same month last year.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "They sound silly, but they're devilishly hard to beat. For share prices, hardly anybody manages to beat the last value. For electricity, the same hour last week's a strong opponent. Whoever publishes a method without comparing it with these four is hiding something. So this is the first rule of honest forecasting: first the simple one. Then the clever one has to show what it can do better. If it can't, take the simple one. It never breaks down.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "In module fourteen, we shuffled the data and split them into ten parts. With time series, that's forbidden. Look: if the test month's in the middle, then the model knows the month before and the month after. It only has to fill the gap.",
+   "pause": 0.55,
+   "chapter": "Never shuffle"
+  },
+  {
+   "id": "s1l2",
+   "text": "In real life, nobody gives you next month. You're standing at the edge, with the dark in front of you. So the test always has to come after the training. No exceptions.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "And the future creeps in through many small doors. You scale with the mean of the whole series: the future's in there. You smooth with a window that looks to both sides. You fill gaps with the next value. You use a figure that was only published three weeks later. That's called leakage. In the test, it looks brilliant, and on the first day in real life, it collapses. A good test question for every single number: did I already know this on that day?",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "One split's one race. Pure luck can decide it. So we let them run again and again. Take the first seven years, forecast the next twelve months, and note the error. Then one month more, and again. And again. The starting point rolls through the series.",
+   "pause": 0.55,
+   "chapter": "49 races"
+  },
+  {
+   "id": "s2l2",
+   "text": "That's called a rolling origin. With the passengers, we get forty-nine races. Four runners: the last value, the same month last year, Holt Winters, and the ARIMA from the last lesson. In every race, everything's fitted afresh.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "The result: the last value's wrong by sixteen point four percent. Last year's month: nine point two. Holt Winters: six point one. ARIMA: three point nine. Do you remember? In the single split, Holt Winters was ahead. That was luck. And you see something else: one month ahead, ARIMA's error's only two percent. Twelve months ahead, it's five, and there Holt Winters is slightly better. So always ask: how far ahead do you need it? The winner depends on the distance.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "How do you measure an error? The mean absolute error's easy to understand: on average, we're off by twenty guests. The root mean square error punishes large misses more heavily. Which one's right depends on what a large miss costs you.",
+   "pause": 0.55,
+   "chapter": "The error"
+  },
+  {
+   "id": "s3l2",
+   "text": "Percentages seem practical, but they've got pitfalls. If the true value's zero, you divide by zero. And they're unfair: too high can be wrong by five hundred percent, too low only by a hundred. So whoever's judged by percentages forecasts too low.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Rob Hyndman and Anne Koehler suggested something better: divide your error by the error of the simple opponent. It's called the scaled error, MASE. Below one: you're better than the simple rule. Above one: throw it away. In our race: ARIMA's three point nine to last year's nine point two, so zero point four. That's a number you can compare across all series, whether it's cars or croissants. And another thought: whoever optimizes absolute errors forecasts the median. Whoever optimizes squares forecasts the mean.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "A forecast without a band's half a forecast. But is the band honest? You can check that, too. If it says ninety-five percent, then in many races, ninety-five of a hundred real values have to lie inside. That's called calibration.",
+   "pause": 0.55,
+   "chapter": "The band"
+  },
+  {
+   "id": "s4l2",
+   "text": "In practice, it's often only seventy or eighty. Why? The band only knows the shocks. It doesn't know that the dials have been estimated. It doesn't know that perhaps the wrong model was chosen. And it doesn't know that the rules may change. All of that comes on top, so real bands are nearly always too narrow.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "One repair: take the errors from your rolling races, and measure how wide the band would've had to be. That's an honest band out of your own mistakes, conformal prediction, from module fourteen. And for decisions, the whole distribution's often better than the middle. How many croissants do you bake? If a sold one brings two euros and an unsold one costs one, then not the median, but the sixty-seven percent quantile. The best forecast depends on what a mistake costs.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "In twenty eighteen, there was a world championship. The M four competition: a hundred thousand real series, sixty-one methods. Who's best? The pure machine learning entries did surprisingly badly. Of the six, not one beat a simple mixture of classical methods.",
+   "pause": 0.55,
+   "chapter": "Competitions"
+  },
+  {
+   "id": "s5l2",
+   "text": "The winner was a hybrid: exponential smoothing and a neural network, in one. And second place, a clever mixture of many simple methods. That's the most reliable finding in fifty years: the mean of several forecasts beats nearly every single one. Their mistakes partly cancel out.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "In later competitions with thousands of related series, such as the sales of a whole supermarket chain, learning methods then came out on top, because they could learn from all the series at once. So: one short series, a simple method. Thousands of related ones, a learning machine. And always several of them, averaged. Write down your forecast before you see the result, and keep a record. That's uncomfortable. But it's the only way to get better.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. MASE equals one point two. What does that tell you?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. May you shuffle time series for cross validation?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Your ninety-five percent band catches eighty of a hundred values. What's wrong?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: the simple rule would've been better.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: no. The test comes after the training.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: it's too narrow.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "First beat the simple rule. In many races, and only with what you knew on that day.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

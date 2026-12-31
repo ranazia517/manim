@@ -1,0 +1,178 @@
+{
+ "title": "14.8 Splines",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Splines Explained: Smooth Curves Built from Pieces | Statistics 14.8",
+  "about": "Real relationships bend, and polynomials bend badly. Splines put simple pieces together so smoothly that nobody sees the joints. With the famous motorcycle crash data we place knots, count them with cross-validation, tame the ends, and let a penalty choose how wild the curve may be.",
+  "learn": [
+   "Where polynomials fail",
+   "Pieces and joints",
+   "How smooth is a joint?",
+   "How many knots?",
+   "A penalty on bending",
+   "Splines in practice"
+  ],
+  "references": [
+   "Silverman, Some Aspects of the Spline Smoothing Approach to Non-Parametric Regression Curve Fitting, 1985: https://doi.org/10.1111/j.2517-6161.1985.tb01327.x",
+   "Eilers and Marx, Flexible smoothing with B-splines and penalties, 1996: https://doi.org/10.1214/ss/1038425655",
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/"
+  ],
+  "tags": [
+   "splines",
+   "natural cubic spline",
+   "smoothing spline",
+   "knots",
+   "nonlinear regression",
+   "mcycle data"
+  ],
+  "next": "14.9 Generalised additive models"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "A motorcycle crash, simulated in the lab, with a dummy. A sensor measures the acceleration of the head, millisecond by millisecond. One hundred thirty-three readings.",
+   "pause": 0.55,
+   "chapter": "Polynomials fail"
+  },
+  {
+   "id": "s0l2",
+   "text": "First nothing happens. Then a violent jerk backwards, down to minus one hundred thirty times the acceleration of gravity. Then a swing forwards, and rest.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Try it with a polynomial. Degree three: hopelessly stiff. Degree eight: better, but where it should be flat at the beginning, it wobbles. Degree twelve: a little more, and the ends start to swing. The problem: a polynomial is one single formula for everything. If it bends at one place, it has to pay for it at all the others. A change on the left shakes the curve on the right. We need something local.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The idea comes from shipbuilding. To draw a smooth hull, people used to take a long, thin wooden strip, and held it in place with weights. The wood bends all by itself in the gentlest way. This strip was called a spline.",
+   "pause": 0.55,
+   "chapter": "Pieces"
+  },
+  {
+   "id": "s1l2",
+   "text": "In mathematics, we cut the axis into sections. The cuts are called knots. In each section, we take a simple curve: a polynomial of degree three. Not more.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "And at every knot, the two neighbours have to join smoothly. Look: with ten knots, the curve follows the crash perfectly. Flat at the beginning, down, up, and calm at the end. Each piece looks after its own area. And if a point changes on the left, then on the right almost nothing happens.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "How smooth is a joint, exactly? Four steps. No rule at all: the pieces jump. That's nonsense, a head can't jump.",
+   "pause": 0.55,
+   "chapter": "The joints"
+  },
+  {
+   "id": "s2l2",
+   "text": "Rule one: they have to meet. Then there's no gap, but still a kink. Rule two: the same slope on both sides. The kink's gone.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Rule three: also the same curvature. And now your eye can't find the joint any more! That's the cubic spline. Let's count. Each piece has four numbers, and each inner knot takes three of them away again. So a knot costs you only one single parameter. Cheap! And one last rule for the ends: outside, it should be a straight line. Because at the edges there are few data, and there the curve would otherwise flap in the wind. Then it's called a natural spline.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "How many knots? Few knots, stiff curve. Many knots, nervous curve. You know this game.",
+   "pause": 0.55,
+   "chapter": "How many knots"
+  },
+  {
+   "id": "s3l2",
+   "text": "Let's ask cross-validation. Five knots: a typical miss of thirty-six. Eight: twenty-four. Ten: twenty-three. That's the bottom. Thirty: twenty-seven, going up again.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And look how gentle the valley is! Between eight and twenty, it hardly makes a difference. With polynomials, one degree too many was a disaster: at sixteen, the miss was three hundred seventy. So splines forgive you. And where do you put the knots? Simply at the quantiles, so there are equally many data in each section. Where there are many points, the curve may bend more often.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "There's an even more elegant way: don't count knots at all. Take very many, far too many. And then put a brake on the bending.",
+   "pause": 0.55,
+   "chapter": "Penalty"
+  },
+  {
+   "id": "s4l2",
+   "text": "Again a bill with two parts: the misses, plus lambda times the total curvature. Lambda zero: the curve chases after every point. Lambda huge: it isn't allowed to bend at all, and becomes a straight line. In between: just right.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "That's ridge, only for curves! And cross-validation finds the right lambda, all by itself. How complicated is the curve, then? One counts its effective degrees of freedom. A straight line has two. A curve with eight point three has used about as much freedom as eight parameters would. This is called a smoothing spline. You only say: smooth, please. And the data decide how much.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "How do you use it in practice? In a formula, you simply replace x by a spline of x. The rest stays an ordinary regression, with confidence bands and an F-test.",
+   "pause": 0.55,
+   "chapter": "In practice"
+  },
+  {
+   "id": "s5l2",
+   "text": "Don't read the single coefficients: they mean nothing. Draw the curve, with its band! And say in words what it does: flat until fifteen milliseconds, then steeply down.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Is the bend real? Compare the model with a spline to the one with a straight line. Partial F-test. And don't look beyond the last point: a natural spline just goes straight on, but nobody knows that. The most important use is perhaps the quietest one: if you have to hold age fixed, take a spline with three to five knots, instead of cutting it into groups. Whoever cuts age into young and old throws away information. A person doesn't change overnight on their fiftieth birthday.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. You add one more knot to a cubic spline. How many extra parameters?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. A smoothing spline with a huge lambda. What do you see?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Someone cuts income into rich and poor. What would you suggest?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: one.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: a straight line.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: a spline with a few knots.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Simple pieces, joined so smoothly that nobody sees the knots.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

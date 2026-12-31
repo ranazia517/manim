@@ -1,0 +1,178 @@
+{
+ "title": "28.7 When the model is wrong",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "When Your Model Is Wrong: Kullback-Leibler and the Sandwich | Statistics 28.7",
+  "about": "Every model is a little wrong. So what does maximum likelihood estimate then? The closest member of the family, measured by the Kullback-Leibler divergence. And with a sandwich, even the standard errors are right again.",
+  "learn": [
+   "The wrong ruler",
+   "Kullback-Leibler",
+   "The closest line",
+   "The sandwich",
+   "What it can't do",
+   "Where AIC comes from"
+  ],
+  "references": [
+   "Kullback and Leibler, 1951: https://doi.org/10.1214/aoms/1177729694",
+   "White, 1982: https://doi.org/10.2307/1912526",
+   "Freedman, 2006: https://doi.org/10.1198/000313006X152207"
+  ],
+  "tags": [
+   "model misspecification",
+   "kullback-leibler divergence",
+   "sandwich estimator",
+   "robust standard errors",
+   "AIC",
+   "quasi maximum likelihood"
+  ],
+  "next": "28.8 M-estimators"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "All models are wrong, but some are useful. You've heard that sentence from George Box a dozen times by now. Today, we take it seriously, as mathematics. The last lesson ended with three promises, if the model's right. And if it isn't?",
+   "pause": 0.55,
+   "chapter": "Wrong"
+  },
+  {
+   "id": "s0l2",
+   "text": "Look at these waiting times. They're skewed to the right. And somebody lays a bell curve over them. The bell curve isn't in there, no matter how many data come. There's no true mu and no true sigma that maximum likelihood could find. Still, your computer gives you two numbers. With standard errors, neatly, to four decimals.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "What are these numbers? Nonsense? No. They have an exact meaning, and it's a good one. The estimate doesn't run around at random. With more and more data, it settles down, at one fixed place. Only, it's not the truth. It's the member of your family that lies closest to the truth. And for that, we first need to know what close means.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "In nineteen fifty-one, Solomon Kullback and Richard Leibler, two codebreakers, wrote down such a distance. Draw data from the truth. Ask at each point: how many times more probable was it under the truth than under your model? Take the logarithm, and average. That's the divergence.",
+   "pause": 0.55,
+   "chapter": "KL"
+  },
+  {
+   "id": "s1l2",
+   "text": "If both are the same, then it's zero. Otherwise, it's positive, always. We showed that with Jensen. In the picture, I push the model about, and below, you see the divergence. It has a lowest point. And that's exactly where maximum likelihood goes. Because maximizing the average log-likelihood and minimizing the divergence are the same thing!",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "One warning. It isn't a real distance: from A to B isn't the same as from B to A. The truth stands in front, it does the averaging. So the model gets punished horribly if it says impossible to something that does happen. The other way round, if it allows for something that never happens, it's punished only mildly. In machine learning, this quantity's called cross-entropy, up to a constant. It's what neural networks are trained with.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Take the most frequent case: a straight line, but the world's curved. What does the regression estimate? The line that lies closest to the curve, on average. That's a sensible quantity, and it's got a name: the best linear approximation.",
+   "pause": 0.55,
+   "chapter": "Closest line"
+  },
+  {
+   "id": "s2l2",
+   "text": "But there's a catch. Closest where? Where your data are! If you collect them on the left, you get a gentle line. On the right, a steep one. Both people did everything properly, both have tiny standard errors, and they contradict each other. In truth, they've only looked through different windows.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "If the model were right, the window wouldn't matter: every piece of a straight line has the same slope. That's a good test. If your coefficients change with the choice of cases, then that's not bad luck, but a sign that the shape's wrong. And it's the reason why results often don't carry over from one country to the next. The effect's the same, only the window's a different one.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "So the estimate has a meaning. But the standard errors? They came from the information, and there, sharpness and jiggling were the same number. That was only true for the right model! Now they fall apart: let A be the sharpness of the hill, and B the jiggling of the slope.",
+   "pause": 0.55,
+   "chapter": "Sandwich"
+  },
+  {
+   "id": "s3l2",
+   "text": "The error's still push over curvature. Its variance's therefore: B in the middle, one over A on the left and on the right. A inverse, B, A inverse. Bread, filling, bread. It really is called the sandwich! If the model's right, then A equals B, one slice cancels, and one over the information's left, as before.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "An example: number of claims per family, analysed with Poisson. Poisson says that the variance equals the mean. In the data, it's three times as large, because families differ. The average's still estimated correctly. But the normal standard error's too small by a factor of one point seven. The ninety-five percent interval hits in only seventy-four percent of cases! With the sandwich, it's ninety-five again. Peter Huber described this in nineteen sixty-seven, and Halbert White made it popular in economics.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "In software, that's one extra word. In Python: cov type equals H C three. In R, vcov H C from the sandwich package. If the cases hang together in groups, pupils in classes for example, then add up the pushes per group first. That's the cluster version. For many economists, it's the default.",
+   "pause": 0.55,
+   "chapter": "Limits"
+  },
+  {
+   "id": "s4l2",
+   "text": "But listen to David Freedman's objection. If the model's nearly right, you don't need the sandwich. And if it's badly wrong, then you get an honest standard error for the wrong quantity! The sandwich mends the uncertainty. It doesn't mend the bias. An omitted cause stays omitted.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And with few data, it's shaky itself: under forty clusters, it's often too optimistic. So: use it as a seat belt, not as a driving licence. If the robust and the ordinary standard errors lie far apart, don't simply report the larger one. Ask why. The difference is a message: somewhere, your model doesn't fit. Look at the residuals, and find out where.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "And now you can also see where AIC comes from. You have several models, all wrong. Which one's closest to the truth? You'd have to work out the divergence. The truth itself drops out in the comparison, since it's the same for all of them. What's left is: how well does the model predict new data?",
+   "pause": 0.55,
+   "chapter": "AIC"
+  },
+  {
+   "id": "s5l2",
+   "text": "Your log-likelihood is a little too optimistic about that: it's judging the data that it was fitted to. Hirotugu Akaike worked out by how much, in nineteen seventy-three. On average, by the number of parameters. So: log-likelihood minus p. Times minus two, out of habit. That's AIC! And if the model's wrong, then p's replaced by the trace of B times A inverse: the sandwich once more.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Take this with you: with a wrong model, maximum likelihood goes to the closest member of the family. Which one that is depends on where your data lie. And the sandwich gives you honest standard errors for it. But we've noticed something else, too: we never really needed the likelihood. Push over curvature, that was enough. So we could use any function. Exactly that's what we'll do next.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Truth: skewed, with mean five and standard deviation three. You fit a bell curve, with endless data. What comes out?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The robust standard error's twice the ordinary one. What do you do?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. An important cause is missing. Does the sandwich help?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: mean five, standard deviation three.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: find out where the model doesn't fit.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. It mends the uncertainty, not the bias.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "With a wrong model, you get the closest member of the family. And the sandwich gives you honest standard errors for it.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

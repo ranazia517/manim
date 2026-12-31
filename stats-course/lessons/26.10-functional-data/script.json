@@ -1,0 +1,177 @@
+{
+ "title": "26.10 Functional data",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Functional Data: When Each Observation Is a Curve | Statistics 26.10",
+  "about": "A year of temperatures isn't three hundred sixty-five numbers. It's one curve. We learn how to calculate with curves: average, spread and main directions, and why the average growth spurt describes no single child.",
+  "learn": [
+   "One row is a curve",
+   "From dots to a curve",
+   "Main directions",
+   "The average that nobody is",
+   "Straightening time",
+   "Curves in regression"
+  ],
+  "references": [
+   "Ramsay and Silverman, Functional Data Analysis, 2005: https://doi.org/10.1007/b98888",
+   "Data, Canadian weather and Berkeley growth study: https://cran.r-project.org/package=fda"
+  ],
+  "tags": [
+   "functional data analysis",
+   "functional PCA",
+   "curve registration",
+   "growth curves",
+   "berkeley growth study",
+   "time series"
+  ],
+  "next": "27.1 Probability, built properly"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Thirty-five weather stations in Canada, and the temperature on every day of the year. That's a table with three hundred sixty-five columns. But do you see that as three hundred sixty-five variables? Hardly! You see thirty-five curves. Each station's one single observation, and it's a whole curve.",
+   "pause": 0.55,
+   "chapter": "Curve"
+  },
+  {
+   "id": "s0l2",
+   "text": "That's the idea of functional data. The first of July and the second of July aren't two different things. They're neighbours on one and the same smooth line. The order counts, and so does the distance. If you swapped the columns, a normal table wouldn't care. Here, it'd destroy everything.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "And that kind of data's everywhere now. Heart traces, brain waves, the way you walk, the speed of a car, the glucose in your blood, all day long. Sensors don't deliver numbers, they deliver curves. So we ask our old questions again. What's the average? How do they differ? Which ones are unusual? Only this time, for functions.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "In reality, you never get a curve, though. You get dots, with noise, perhaps at different times for everybody. So the first step's always: make a smooth function out of the dots. And you've already got the tool for that: splines, from module seventeen. A sum of little hills, with one weight each.",
+   "pause": 0.55,
+   "chapter": "Dots"
+  },
+  {
+   "id": "s1l2",
+   "text": "How smooth? Same trade-off as always, with a penalty on the bending, and with cross-validation. Afterwards, each curve's only a dozen numbers instead of three hundred sixty-five. And as a present, you get the slope! You can take the derivative of a function. The slope of the temperature says how fast it's getting warmer. The slope of the height says how fast a child's growing.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "That's a real difference from normal tables. The most interesting thing's often not in the curve itself, but in its speed, or even in its acceleration. Now the average's simple: at each point in time, take the average of all the curves. The result's a curve again. And the spread's a band around it. Easy. Or so it seems!",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "How do the thirty-five stations differ? For tables, we had principal components for that. It works for curves, too! Only now, a component isn't a list of weights, but a curve itself. Look: the average, plus and minus the first component. It explains eighty-nine percent. It's simply: cold everywhere, all year round, and the difference's largest in winter.",
+   "pause": 0.55,
+   "chapter": "Directions"
+  },
+  {
+   "id": "s2l2",
+   "text": "Now the second one. It explains eight and a half percent, and it's something quite different. Colder in winter, and warmer in summer. So it's the size of the swing: the prairies against the coast. Winnipeg's at the top, and Prince Rupert by the sea at the bottom.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "So out of three hundred sixty-five numbers, you get two, and there's almost nothing missing. You can draw a map with them! On the right, it's cold. At the top, the seasons are extreme. Vancouver and Victoria on the left, where it's mild. And Resolute, far up in the Arctic, all alone in the corner: always cold, even in July.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "And now for the trap. Fifty-four girls from the Berkeley growth study. We look at their speed: centimetres per year. As little children, they grow fast, then slower and slower. And then comes the growth spurt! Every girl's got one. One at nine, the next one at eleven, another one only at fourteen.",
+   "pause": 0.55,
+   "chapter": "Nobody"
+  },
+  {
+   "id": "s3l2",
+   "text": "Now we take the average at every age. The orange curve. And look: the spurt in the average's much too flat, and much too wide! The average curve peaks at seven point zero centimetres a year. But the girls themselves reach seven point seven, on average. For the boys, it's seven point six against eight point nine.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "So the average describes nobody! No girl grows like that. When one of them's in the middle of her spurt, another one's already through, and so the peaks blur each other. If you gave this curve to a doctor as the normal curve, then every healthy girl would look ill. Each would be too slow at first, and then suddenly too fast.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "What's gone wrong? We've mixed two things. One girl differs from the other in how strong the spurt is. And in when it comes. The strength is up and down. The when is left and right! And the average at a fixed age only knows up and down.",
+   "pause": 0.55,
+   "chapter": "Straighten"
+  },
+  {
+   "id": "s4l2",
+   "text": "The remedy's called registration. You bend the time axis of each girl a little, until the peaks lie on top of each other. The clock on the wall becomes an inner clock. Not: she's eleven. But: she's in the middle of her spurt. And now take the average again. There it is, sharp and high, a curve that looks like a real girl.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Now the information's cleanly separated into two parts. On one hand, the shape. On the other, the bending of time: who's early, and who's late. For the girls, the peak's at eleven and a half on average, with a standard deviation of one year. For the boys, at thirteen point four. The same trick helps with speech, with handwriting, and with footsteps. Everybody says hello at a different speed.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "And of course, you can do regression with curves, too. Say you'd like to predict from the year of temperatures how much it rains. One number comes out, and a curve goes in. In a normal regression, every column gets a weight. Here, there's a weight for every moment in time. So the coefficient's a curve itself!",
+   "pause": 0.55,
+   "chapter": "Regress"
+  },
+  {
+   "id": "s5l2",
+   "text": "And the sum becomes an integral. The curve beta of t tells you which part of the year matters. Is it above zero in winter? Then warm winters go along with much rain. But careful: with thirty-five stations and three hundred sixty-five days, you could fit anything. So beta has to be smooth, or you use the main components. Two or three numbers instead of three hundred sixty-five.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "The other way round works too: a number goes in, and a curve comes out. How does the drug change the course over the whole day? And with that, you're through module twenty-six! Space, networks, extremes, curves: it was always the same idea. The data have got a structure of neighbours, and you have to respect it. From now on, we go down into the engine room: why does all of this work? Next, we build probability once more, from the ground up. Properly, this time.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Forty runners, speed measured a hundred times a second. How many observations have you got?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Everybody has a sharp peak, the average only a flat hill. Why?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. What do you get out of a curve that you can't get out of a table?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: forty curves.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: the peaks come at different times.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: its slope, the speed.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Sometimes one single observation's a whole curve. Straighten the time first, and only then take the average.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

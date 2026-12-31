@@ -1,0 +1,414 @@
+1
+00:00:02,300 --> 00:00:05,600
+Two hundred women from the
+Pima community in Arizona.
+
+2
+00:00:05,680 --> 00:00:08,140
+Everyone had their blood sugar tested.
+
+3
+00:00:08,220 --> 00:00:14,140
+Later, doctors checked who had
+diabetes. On top: yes. Below: no.
+
+4
+00:00:14,690 --> 00:00:19,050
+Which S curve fits best? The square
+of the errors isn't natural here.
+
+5
+00:00:19,130 --> 00:00:23,830
+We ask something else: how probable
+does a curve make exactly what happened?
+
+6
+00:00:23,910 --> 00:00:27,210
+For someone with diabetes,
+take the height of the curve.
+
+7
+00:00:27,290 --> 00:00:29,740
+For someone without, the rest up to one.
+
+8
+00:00:29,820 --> 00:00:33,421
+Multiply all two hundred numbers.
+That's the likelihood.
+
+9
+00:00:33,971 --> 00:00:37,110
+The product is tiny,
+so we take the logarithm.
+
+10
+00:00:37,190 --> 00:00:40,590
+A flat line: minus one hundred
+twenty-eight point two.
+
+11
+00:00:40,670 --> 00:00:43,900
+Now make it steeper.
+Minus one hundred sixteen.
+
+12
+00:00:43,980 --> 00:00:48,050
+Minus one hundred eight. And here,
+at zero point zero three eight,
+
+13
+00:00:48,130 --> 00:00:51,740
+it's largest: minus one
+hundred three point seven.
+
+14
+00:00:51,820 --> 00:00:55,112
+Steeper still, and it falls
+again. So that's our curve.
+
+15
+00:00:56,112 --> 00:00:58,490
+For the straight line,
+there was a formula.
+
+16
+00:00:58,570 --> 00:01:02,832
+Here, there isn't one. The computer
+has to search, and it does it cleverly.
+
+17
+00:01:03,382 --> 00:01:08,090
+The log-likelihood is a hill with a
+single peak. No side peaks, no traps.
+
+18
+00:01:08,170 --> 00:01:12,380
+That's a gift: whoever climbs,
+always arrives at the same summit.
+
+19
+00:01:12,460 --> 00:01:16,850
+At every point, the computer looks
+at the slope and the curvature,
+
+20
+00:01:16,930 --> 00:01:19,870
+lays a parabola on it,
+and jumps to its top.
+
+21
+00:01:19,950 --> 00:01:23,307
+Then again. After four
+or five jumps it's there.
+
+22
+00:01:23,857 --> 00:01:26,280
+This jump is called Newton's method.
+
+23
+00:01:26,360 --> 00:01:31,100
+And the beautiful thing: every jump
+is an ordinary weighted least squares.
+
+24
+00:01:31,180 --> 00:01:34,760
+Points in the middle of the curve get
+a lot of weight, points at the edges,
+
+25
+00:01:34,840 --> 00:01:39,470
+almost none. And how sharp the peak is,
+tells you the standard error.
+
+26
+00:01:39,550 --> 00:01:45,041
+A sharp peak: a sure slope. A flat one:
+many slopes are nearly equally good.
+
+27
+00:01:46,041 --> 00:01:47,870
+How do you compare two models?
+
+28
+00:01:47,950 --> 00:01:53,200
+With the deviance. That's minus two
+times the log-likelihood. So the smaller,
+
+29
+00:01:53,280 --> 00:01:57,689
+the better: it plays the part that the sum
+of squares played for the straight line.
+
+30
+00:01:58,239 --> 00:02:02,030
+Without any variable:
+two hundred fifty-six point four.
+
+31
+00:02:02,110 --> 00:02:06,980
+With glucose: two hundred seven
+point four. With body mass index,
+
+32
+00:02:07,060 --> 00:02:11,381
+family history and age as well:
+one hundred eighty-one point one.
+
+33
+00:02:11,931 --> 00:02:15,460
+And the drops have a famous
+distribution: the chi-square.
+
+34
+00:02:15,540 --> 00:02:18,660
+Three extra variables,
+a drop of twenty-six.
+
+35
+00:02:18,740 --> 00:02:22,880
+By chance alone, you'd expect
+about three. That's clearly more.
+
+36
+00:02:22,960 --> 00:02:26,710
+This is the likelihood ratio test,
+the F test of this world.
+
+37
+00:02:26,790 --> 00:02:31,230
+But careful: the deviance itself,
+one hundred eighty-one, doesn't tell you
+
+38
+00:02:31,310 --> 00:02:35,355
+with yes and no data whether the
+model is good. Only differences count.
+
+39
+00:02:36,355 --> 00:02:40,650
+Now check the model. You plot the
+residuals, as always, and you see:
+
+40
+00:02:40,730 --> 00:02:46,445
+two stripes. Useless. No wonder, because
+the answer can only be zero or one.
+
+41
+00:02:46,995 --> 00:02:50,990
+So group them. Sort everyone
+by their predicted probability,
+
+42
+00:02:51,070 --> 00:02:54,360
+make ten groups of twenty,
+and compare in each:
+
+43
+00:02:54,440 --> 00:02:58,110
+how many did the model promise,
+and how many really had diabetes?
+
+44
+00:02:58,660 --> 00:03:02,150
+If the points lie near the
+diagonal, the model's fine.
+
+45
+00:03:02,230 --> 00:03:05,270
+A little up and down is normal,
+with twenty people per group.
+
+46
+00:03:05,350 --> 00:03:08,750
+But if they form a bend,
+there's a curve missing:
+
+47
+00:03:08,830 --> 00:03:10,980
+then take a spline for that variable.
+
+48
+00:03:11,060 --> 00:03:16,080
+And one check you already know works here,
+too: let the model simulate new data.
+
+49
+00:03:16,160 --> 00:03:19,951
+Do they look like the real ones?
+If not, you see where it's lying.
+
+50
+00:03:20,951 --> 00:03:25,370
+And now something strange.
+Sometimes your data are too good.
+
+51
+00:03:25,450 --> 00:03:28,320
+Imagine a small study,
+with sixteen people.
+
+52
+00:03:28,400 --> 00:03:32,940
+Everyone below a certain value is
+healthy, and everyone above it ill.
+
+53
+00:03:33,020 --> 00:03:34,327
+Perfectly separated.
+
+54
+00:03:34,877 --> 00:03:36,980
+Then the steepest curve is the best.
+
+55
+00:03:37,060 --> 00:03:41,960
+And one even steeper is better still.
+The slope runs off to infinity.
+
+56
+00:03:42,040 --> 00:03:45,310
+The program stops at some point
+and reports something like:
+
+57
+00:03:45,390 --> 00:03:48,820
+slope four hundred,
+standard error ninety thousand.
+
+58
+00:03:48,900 --> 00:03:52,882
+Or it warns: fitted probabilities
+zero or one occurred.
+
+59
+00:03:53,432 --> 00:03:58,780
+That often happens unnoticed with groups:
+in a tiny category, nobody was ill.
+
+60
+00:03:58,860 --> 00:04:00,860
+An odds ratio of zero, or a billion.
+
+61
+00:04:00,940 --> 00:04:05,880
+What do you do? Don't throw the
+variable out: it's a strong one!
+
+62
+00:04:05,960 --> 00:04:10,060
+Take Firth's method, which puts
+a gentle brake on it, or a prior.
+
+63
+00:04:10,140 --> 00:04:13,933
+Then you get a large, but finite
+slope, and an honest interval.
+
+64
+00:04:14,933 --> 00:04:18,940
+How much data do you need?
+What counts isn't the number of people.
+
+65
+00:04:19,020 --> 00:04:21,310
+It's the number of the rarer answer.
+
+66
+00:04:21,390 --> 00:04:25,387
+Ten thousand patients with thirty
+deaths: that's a study with thirty.
+
+67
+00:04:25,937 --> 00:04:30,780
+There's an old rule: at least ten
+events for each parameter. It's rough.
+
+68
+00:04:30,860 --> 00:04:35,520
+Sometimes fewer are enough, for
+predictions you often need twenty or more.
+
+69
+00:04:35,600 --> 00:04:37,750
+But it protects you from the worst:
+
+70
+00:04:37,830 --> 00:04:41,382
+thirty deaths and fifteen variables,
+that's reading tea leaves.
+
+71
+00:04:41,932 --> 00:04:45,260
+In R and Python,
+the whole lesson is one line.
+
+72
+00:04:45,340 --> 00:04:47,810
+And in the output you
+now know every number:
+
+73
+00:04:47,890 --> 00:04:50,900
+slopes on the log-odds scale,
+the null deviance,
+
+74
+00:04:50,980 --> 00:04:55,050
+the residual deviance, and at the
+bottom, the number of iterations.
+
+75
+00:04:55,130 --> 00:04:59,420
+That's how often the computer has jumped.
+If it says twenty-five there,
+
+76
+00:04:59,500 --> 00:05:03,073
+be suspicious: then it's
+probably running to infinity.
+
+77
+00:05:04,073 --> 00:05:06,249
+Your turn. Here are three problems.
+
+78
+00:05:06,799 --> 00:05:09,360
+One. The deviance falls from three hundred
+
+79
+00:05:09,440 --> 00:05:13,306
+to two hundred ninety-nine with
+two extra variables. Worth it?
+
+80
+00:05:14,106 --> 00:05:18,351
+Two. Slope eighteen, standard error
+four thousand. What has happened?
+
+81
+00:05:19,151 --> 00:05:23,717
+Three. Five thousand people,
+sixty events. About how many parameters?
+
+82
+00:05:24,417 --> 00:05:26,209
+Stop the video, and try them.
+
+83
+00:05:32,209 --> 00:05:35,067
+One: no. By chance alone,
+you'd expect two.
+
+84
+00:05:35,767 --> 00:05:37,239
+Two: separation.
+
+85
+00:05:37,939 --> 00:05:39,347
+Three: three to six.
+
+86
+00:05:40,447 --> 00:05:43,733
+The best curve makes what
+happened as probable as possible.

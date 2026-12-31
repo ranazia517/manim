@@ -1,0 +1,179 @@
+{
+ "title": "22.11 t-SNE and UMAP",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "t-SNE and UMAP: What These Maps Can and Cannot Show | Statistics 22.11",
+  "about": "Colourful islands, sharply separated: t-SNE and UMAP make the most beautiful pictures in data analysis. And some of the most misread ones. We let both loose on handwritten digits, look inside, turn the knob, and then feed them pure noise.",
+  "learn": [
+   "Islands of digits",
+   "Keeping the neighbours",
+   "The knob",
+   "Sizes and gaps",
+   "Islands in the noise",
+   "UMAP, and how to use them"
+  ],
+  "references": [
+   "van der Maaten and Hinton, Visualizing data using t-SNE, 2008: https://jmlr.org/papers/v9/vandermaaten08a.html",
+   "McInnes et al., UMAP, 2018: https://arxiv.org/abs/1802.03426",
+   "Wattenberg et al., How to use t-SNE effectively, 2016: https://distill.pub/2016/misread-tsne/",
+   "Chari and Pachter, The specious art of single-cell genomics, 2023: https://doi.org/10.1371/journal.pcbi.1011288"
+  ],
+  "tags": [
+   "t-SNE",
+   "UMAP",
+   "perplexity",
+   "dimension reduction",
+   "embedding",
+   "visualization"
+  ],
+  "next": "22.12 Canonical correlation and MANOVA"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Eight hundred handwritten digits. Each one has sixty-four pixels, so it's a point in sixty-four dimensions. Here's the best flat shadow, from PCA. Each colour's a digit. You can guess at something, but most of it's a big tangle. Two components only hold twenty-nine percent of the spread.",
+   "pause": 0.55,
+   "chapter": "Islands"
+  },
+  {
+   "id": "s0l2",
+   "text": "And now t-SNE. Same data, same screen. Watch what happens. Islands! One for each digit, almost cleanly separated. And the computer never saw the colours. It only knew the pixels.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Let's measure it. For every digit, look at its five nearest neighbours on the map: do they show the same number? On the PCA map, that works for sixty-three percent. On this one, for ninety-seven. Just as good as in all sixty-four dimensions! No wonder that these pictures are everywhere today, in biology, in language models, in every second talk. But a map that's so beautiful asks for a question: what's it leaving out? Because something's always left out.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "How does it work? PCA wants to get the large distances right. t-SNE doesn't care about them. It wants everyone to keep their neighbours. In the original space, each point hands out friendship. A lot to the ones close by, hardly any to those further off, following a bell curve.",
+   "pause": 0.55,
+   "chapter": "Neighbours"
+  },
+  {
+   "id": "s1l2",
+   "text": "Then all the points are thrown onto the plane, and there, too, friendships are measured. Now the pushing and pulling starts. Friends who are too far apart attract each other. Strangers who are too close repel each other. A thousand small steps, until the friendships on the map match the ones in the original as well as they can.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "And the T in the name? In the plane, there isn't enough room. In sixty-four dimensions, a point can have a hundred neighbours, all equally close. In two, they'd have to crush each other. That's why the plane uses a curve with fat tails, Student's t with one degree of freedom. It lets strangers move far apart, and so the islands and the gaps between them come about. Remember that: the gaps are made, to give everyone room. They aren't measured.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "There's a knob that everybody has to set, and hardly anybody mentions: perplexity. Roughly: how many neighbours does each point pay attention to? Here's five. Many small crumbs. Every point only sees its closest friends.",
+   "pause": 0.55,
+   "chapter": "The knob"
+  },
+  {
+   "id": "s2l2",
+   "text": "Thirty, the usual setting. Our islands. And a hundred: the islands move closer, more of the big picture, less detail. Same data! Three quite different pictures.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Which one's right? None of them, and all of them. They're three different questions to the same data. So never show just one. What stays with every setting's worth talking about. What only shows up with one setting is probably a product of the knob. And chance plays along as well: another starting point, and the islands lie somewhere else. So fix the random seed, and start from the PCA. Then at least the rough order isn't made by dice.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Now we test the map with data where we know the truth. Three groups in the plane. A small tight one, a wide one next to it, five times as wide, and a third one, far away. Nine times as far as the first two from each other.",
+   "pause": 0.55,
+   "chapter": "Sizes, gaps"
+  },
+  {
+   "id": "s3l2",
+   "text": "And this is what t-SNE makes of it. Three islands. The wide one isn't wider any more. And the far one isn't further away than its neighbour! Both have disappeared: the size, and the distance. That's no bug. The method gives every point the same number of neighbours, so it blows up tight groups and squeezes wide ones.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "So here are the three sentences you're not allowed to say when looking at a t-SNE map. This group's larger, so it's more varied. No! These two islands lie close to each other, so they're related. No! This point lies between two groups, so it's a transition. Not from the map alone! What you may say: these points here have many neighbours in common. That's all. And that's quite a lot.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "And the hardest test: nothing. Four hundred points of pure chance, in twenty dimensions. One single round cloud. No groups. Perplexity five: and there they are, little clumps, strings, holes! Anyone who wants to can circle three subtypes here, and write a paper.",
+   "pause": 0.55,
+   "chapter": "Noise"
+  },
+  {
+   "id": "s4l2",
+   "text": "With perplexity forty, the same data become a smooth disk. The truth. So that's the simplest test of all: mix up your data. Shuffle every column by itself, so that all the connections are gone, and draw the map again. If the shuffled one looks just as exciting as yours, then your islands are made of air.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "There's been a real argument about that in biology. There, millions of cells are drawn with such maps, and researchers have shown how badly distances and shapes are distorted. The map itself isn't wrong. What's wrong is to calculate with it. Never form clusters from the map's coordinates and then say: look, the clusters are nicely apart! Do your clustering in the original space.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "The younger sister's called UMAP, from twenty eighteen. Here are our digits. It builds a network of the nearest neighbours, and lays this net out in the plane. It's faster, copes with millions of points, and usually packs the islands tighter. It's often said that it keeps the big picture better. That depends mostly on how it's started.",
+   "pause": 0.55,
+   "chapter": "UMAP"
+  },
+  {
+   "id": "s5l2",
+   "text": "Its knobs are called n neighbours and min dist: how many neighbours, and how tightly things may be packed. For the rest, the same applies as before: sizes, gaps and shapes mean little.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "So how do you use them? First PCA, always: it's honest about large distances, and you can read its axes. Then t-SNE or UMAP, to look for groups you hadn't thought of. Several settings. Then back to the original data, and check every island: what do these points have in common? Can you find it in a simple plot? Think of these maps as of a dog with a good nose. It leads you to a place. You've got to dig yourself.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Two islands lie far apart on a t-SNE map. Are the groups very different?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. With perplexity five, you see twenty clumps, with thirty, none. What do you believe?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Where should you do your clustering, on the map or in the original data?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: you can't say. Gaps between islands aren't measured distances.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: most likely, the clumps come from the knob. Only trust what stays.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: in the original data, or in a few principal components.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "On these maps, only the neighbours are true. Sizes, gaps and shapes are made by the method.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

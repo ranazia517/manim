@@ -1,0 +1,177 @@
+{
+ "title": "5.10 Simulation: letting the computer roll",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Monte Carlo Simulation: Let the Computer Roll the Dice | Statistics 5.10",
+  "about": "If a probability is too hard to calculate, play the game ten thousand times and count. That is the Monte Carlo method. We test it on dice, throw darts to find pi, see how large its error is and why it shrinks so slowly, and then answer a question that has no easy formula: how many packets do you need to fill a sticker album?",
+  "learn": [
+   "The idea from a game of cards",
+   "Build, run, count",
+   "Finding pi with darts",
+   "The error, and why it shrinks slowly",
+   "A question without an easy formula",
+   "Five lines in Python and R"
+  ],
+  "references": [
+   "Roger Eckhardt, Stan Ulam, John von Neumann, and the Monte Carlo Method, Los Alamos Science 15, 1987: https://mcnp-green.lanl.gov/pdf_files/Article_1987_LAS_Eckhardt_131--141.pdf",
+   "Los Alamos National Laboratory, Hitting the jackpot: the birth of the Monte Carlo method: https://discover.lanl.gov/publications/actinide-research-quarterly/first-quarter-2023/hitting-the-jackpot-the-birth-of-the-monte-carlo-method/",
+   "NumPy documentation, random Generator: https://numpy.org/doc/stable/reference/random/generator.html"
+  ],
+  "tags": [
+   "monte carlo simulation",
+   "simulation",
+   "estimate pi",
+   "monte carlo error",
+   "numpy random"
+  ],
+  "next": "6.1 Random variables"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Nineteen forty-six. The mathematician Stanislaw Ulam is ill, and he plays solitaire. He asks himself: what is the chance that a game comes out? He tries to calculate it. It is terribly complicated.",
+   "pause": 0.55,
+   "chapter": "A game of cards"
+  },
+  {
+   "id": "s0l2",
+   "text": "And then he thinks: why not simply play a hundred games, and count? Even better, let one of the new electronic computers play them.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "At that time, he was working in Los Alamos, on nuclear physics. The same idea worked for neutrons. It needed a secret name, and they took the one of a casino. Monte Carlo. Today, it is used for weather, for money, for medicine, and for almost everything in statistics.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Every simulation has three steps. Build: write down the rules of one game. Run: play it very many times. Count: how often did it happen?",
+   "pause": 0.55,
+   "chapter": "Build, run, count"
+  },
+  {
+   "id": "s1l2",
+   "text": "We take a question that we can already answer. Four dice, at least one six. The true value is fifty-one point eight percent. Here is one game. And another one. A hundred. A thousand.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "After ten thousand games, we have fifty-one or fifty-two percent. No formula at all. First always test your simulation on something that you know. Only then trust it with something that you do not.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now something that has nothing to do with chance. A square, and a quarter of a circle in it. Throw darts, anywhere, completely blind.",
+   "pause": 0.55,
+   "chapter": "Pi from darts"
+  },
+  {
+   "id": "s2l2",
+   "text": "What share lands inside the circle? As much as its area. Pi over four. So count the darts inside, divide by all, and multiply by four.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Watch the number. Three point two. Three point one. It comes closer. After three thousand darts, we are near three point one four. That is a very slow way to find pi. But the trick is enormous. Areas, volumes, averages: you can find them all by throwing darts. Even in a hundred dimensions, where no other method works well.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Every run gives another answer. So how far off are we? Let us repeat the whole thing. Two hundred simulations, each with a hundred games.",
+   "pause": 0.55,
+   "chapter": "How wrong is it?"
+  },
+  {
+   "id": "s3l2",
+   "text": "They spread widely, by about five points up and down. With ten thousand games each, only by half a point. A hundred times more work, and only ten times more precise.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "That is the price. The error shrinks with the square root of the number of runs. For one more digit, you need a hundred times as many. So always write the error next to a simulated number. This square root will follow us through the whole course.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Now a question where the formula is not obvious. A sticker album has fifty different pictures. In each packet, there is one picture, by chance. How many packets do you need, until the album is full?",
+   "pause": 0.55,
+   "chapter": "How many packets?"
+  },
+  {
+   "id": "s4l2",
+   "text": "We let the computer collect. At the beginning, almost every packet brings something new. At the end, you wait forever for the last one.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And now a thousand albums. The average is about two hundred and twenty-five packets. But look at the tail. One child in twenty needs more than three hundred and forty. A simulation gives you not only the mean. It gives you the whole distribution, for free.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "In Python, the four dice are three lines. Make a random generator, with a seed. Roll a table with a hundred thousand rows and four columns. Then ask: is there any six in the row? And take the mean.",
+   "pause": 0.55,
+   "chapter": "Five lines of code"
+  },
+  {
+   "id": "s5l2",
+   "text": "In R, it fits in one line. Read it from the inside. Take four numbers from one to six. Is any of them a six? Repeat it many times. And the mean of true and false is the share.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "With this, you can check every single answer of this module. And later, when a formula makes promises, you can always ask the computer: is that true? Now we know the rules of chance. In the next module, we meet the shapes that chance likes best.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. A simulation with one hundred runs has an error of about five points. How many runs do you need for one point?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Your simulation gives fifty-two percent, and the formula says fifty-one point eight. Is there a bug?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. The rules in your simulation are wrong. Do a million runs help?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: five times smaller, so twenty-five times as many. Two thousand five hundred.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: probably not. First look at the simulation error.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. You only get the wrong answer very precisely.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "If you cannot calculate it, play it, count it, and write down the error.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

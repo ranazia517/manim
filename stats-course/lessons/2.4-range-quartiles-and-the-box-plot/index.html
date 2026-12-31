@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>2.4 Range, quartiles and the box plot</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","each",1],"b":["s0l1","too",1],"c":["s0l2","deliveries",1],"d":["s0l2","it",1],"e":["s0l2","fifty",1],"f":["s0l3","spread",1]},"1":{"a":["s1l1","range",1],"b":["s1l1","minutes",1],"c":["s1l2","explain",1],"d":["s1l2","others",1],"e":["s1l3","longer",1],"f":["s1l3","possible",1]},"2":{"z":["s2l1","median",1],"a":["s2l1","again",1],"b":["s2l1","quartiles",1],"c":["s2l2","wait",1],"d":["s2l2","three",1],"e":["s2l2","eight",1],"f":["s2l3","range",1],"g":["s2l3","there",1],"h":["s2l3","all",1],"i":["s2l4","percentage",1],"j":["s2l4","percentile",1]},"3":{"z":["s3l1","waits",1],"a":["s3l1","third",1],"b":["s3l1","median",1],"c":["s3l2","whiskers",1],"d":["s3l2","nine",1],"e":["s3l2","point",1],"f":["s3l3","everything",1],"g":["s3l3","tukey",1]},"4":{"z":["s4l1","away",1],"a":["s4l1","five",1],"b":["s4l1","box",2],"c":["s4l1","fence",1],"d":["s4l2","error",1],"e":["s4l2","me",1],"f":["s4l2","fences",1],"g":["s4l3","marked",1],"h":["s4l3","customer",1]},"5":{"z":["s5l1","groups",1],"a":["s5l1","week",1],"b":["s5l1","predictable",1],"c":["s5l2","spot",1],"d":["s5l2","whiskers",1],"e":["s5l2","behind",1],"f":["s5l2","middle",1],"g":["s5l3","themselves",1]},"6":{},"7":{}};</script>
+<script src="../../shared/paper.js"></script>
+<script src="../../shared/stats.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="317.18" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="315.98" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "2.4", title: "Range, quartiles and the box plot", label: "Statistics for data analysis, from zero to expert", thumb: {"scene":3,"at":"e+0.8","words":"How to read this","c":"o","view":[120,110,1680]}, scenes: [
+{ name: "Same average, different days", draw: (s) => {
+        const L = s.line(0, 60, 830, { step: 10, size: 52, l: 300, w: 1400 }); L.in(0.1); s.t(1000, 960, "minutes", 54, { c: "q" }).in(0.1);
+        const A = [27, 28, 28, 29, 29, 29, 30, 30, 30, 30, 30, 30, 30, 30, 31, 31, 31, 32, 32, 33], B = [12, 14, 17, 19, 21, 23, 25, 27, 29, 30, 30, 31, 33, 35, 37, 39, 41, 43, 46, 48], put2 = (V, y, c, at) => { const h = {}; V.forEach((v, i) => { const k = (h[v] = (h[v] || 0) + 1) - 1; s.dot(L.X(v), y - k * 27, 13, c).in(`${at}${i * 0.04 >= 0 ? "+" : ""}${(i * 0.04).toFixed(2)}`); }); s.ln([[270, y + 18], [1730, y + 18]], "l", 4).in(0.1); };
+        s.t(150, 390, "blue", 64, { c: "b" }).in("a-0.6"); s.t(150, 690, "orange", 64, { c: "o" }).in("a+2.4"); put2(A, 420, "b", "c"); put2(B, 720, "o", "e-3"); 
+        s.ln([[L.X(30), 180], [L.X(30), 815]], "r", 6, { dash: "16 12" }).in("a+0.6"); s.t(L.X(30), 140, "average: 30", 70, { c: "r" }).in("a+0.8"); s.t(1380, 330, "always on time", 62, { c: "b", i: true }).in("d-0.6"); s.t(1500, 590, "a lottery", 62, { c: "o", i: true }).in("e+0.2");
+        s.arr(L.X(30) + 30, 520, L.X(48), 520, "o", 10).in("f-0.6"); s.arr(L.X(30) - 30, 520, L.X(12), 520, "o", 10).in("f-0.6"); s.arr(L.X(30) + 14, 232, L.X(33.4), 232, "b", 10).in("f-0.4"); s.arr(L.X(30) - 14, 232, L.X(26.6), 232, "b", 10).in("f-0.4");
+      } },
+{ name: "The range", draw: (s) => {
+        const o = (n) => n.out("3-0.1"), X = (v) => 300 + v * 22; o(s.ln([[270, 620], [1750, 620]], "k", 5).in(0.1)); const B = [12, 14, 17, 19, 21, 23, 25, 27, 29, 30, 30, 31, 33, 35, 37, 39, 41, 43, 46, 48];
+        B.forEach((v, i) => { const e = i === 0 || i === 19, h = i === 10 ? 1 : 0; const d = o(s.dot(X(v), 595 - h * 38, 18, e ? "r" : "o").in(0.2 + i * 0.03)); if (!e) d.fd("d-1.2", 0.2); }); o(s.brace(X(12), X(48), 680, "range: 48 − 12 = 36", "r", { size: 74, dy: 80 }).in("a+0.4")); o(s.t(960, 220, "largest − smallest", 88).in("a-0.4")); o(s.t(960, 340, "blue firm: 33 − 27 = {b:6}", 66).in("b+0.2")); o(s.t(X(30), 470, "nobody listens to us", 56, { c: "q", i: true }).in("d-0.4"));
+        o(s.dot(X(63), 595, 24, "r").in("d+0.9")); o(s.t(X(61), 520, "broken bicycle", 52, { c: "r" }).in("d+0.9"));
+        const u = s.rng(52), D = Array.from({ length: 1000 }, () => 30 + 8 * u.g()), m = s.track(8, ["3+2.4", 9, 1000]), P = s.plane({ x: [0, 62], y: [0, 0.3], box: [260, 200, 1400, 560], step: [10, 0], ticks: true, grid: false, bare: true, size: 50 }).in("3+0.2"); s.ln([[230, 760], [1690, 760]], "k", 5).in("3+0.2");
+        s.hist(P, D, m, { from: 0, w: 2, bins: 31, c: "o" }).in("3+0.3"); const lo = [], hi = []; D.forEach((v, i) => { lo[i] = Math.min(v, lo[i - 1] ?? 99); hi[i] = Math.max(v, hi[i - 1] ?? 0); }); const k = () => Math.round(m()) - 1;
+        [lo, hi].forEach((A) => s.dot(0, 760, 18, "r").in("3+0.4").fn((q) => { q.x = P.X(A[k()]); })); const l = s.ln("", "r", 8); l.kind = "fade"; l.p.removeAttribute("stroke-dasharray"); l.in("3+0.4", "fade"); l.draws.push(() => l.d(`M${P.X(lo[k()])} 890H${P.X(hi[k()])}`));
+        s.num(960, 965, () => `range: {r:${(hi[k()] - lo[k()]).toFixed(0)}}`, 76).in("3+0.6"); s.num(1400, 230, () => `${(k() + 1).toLocaleString("en-US")} deliveries`, 66, { c: "o" }).in("3+0.4");
+      } },
+{ name: "Quartiles", draw: (s) => {
+        const V = [1, 2, 3, 3, 4, 5, 6, 7, 8, 9, 19], X = (i) => 260 + i * 140; s.people(V.map((_, i) => [X(i), 430]), 130, "b").in(0.1, 0.8).color("c+1", (i) => (i === 5 ? "e" : "b")).color("d-0.8", (i) => (i === 5 ? "e" : i === 2 ? "o" : "b")).color("e-0.8", (i) => (i === 5 ? "e" : i === 2 || i === 8 ? "o" : "b"));
+        V.forEach((v, i) => s.t(X(i), 560, String(v), 72, { c: i === 10 ? "r" : "q" }).in(`c+${(-0.6 + i * 0.07).toFixed(2)}`)); s.ln([[180, 512], [1740, 512]], "l", 5).in(0.1);
+        s.arr(X(5), 210, X(5), 340, "e", 11).in("z"); s.t(X(5), 160, "median {e:5}", 68).in("c+1.6"); s.arr(X(2), 210, X(2), 340, "o", 11).in("a-0.4"); s.arr(X(8), 210, X(8), 340, "o", 11).in("a-0.2"); s.t(X(2), 160, "$Q_1$ = {o:3}", 68).in("d-0.4"); s.t(X(8), 160, "$Q_3$ = {o:8}", 68).in("e-0.4"); s.t(960, 700, "three cuts, four quarters", 70, { i: true }).in("b-0.8").out("2-0.1");
+        s.brace(X(2), X(8), 640, "", "o").in("f-1"); s.t(X(5), 730, "interquartile range: 8 − 3 = {o:5}", 72).in("f-0.8"); s.t(X(5), 830, "the middle half lives here", 58, { c: "q", i: true }).in("g-0.8").out("4-0.1"); s.t(X(10), 660, "ignored", 52, { c: "r", i: true }).in("h-0.6");
+        s.t(960, 860, "90th percentile: 90% are below", 66, { c: "p" }).in("i"); s.t(960, 965, "programs differ a little: $Q_3$ = 8, or 7.5", 58, { c: "q" }).in("j+2.4");
+      } },
+{ name: "Building the box plot", draw: (s) => {
+        const V = [1, 2, 3, 3, 4, 5, 6, 7, 8, 9, 19], X = (v) => 260 + v * 72, L = s.line(0, 20, 830, { step: 2, l: 260, w: 1440, size: 50 }); L.in(0.1); s.t(980, 950, "minutes", 54, { c: "q" }).in(0.1); V.forEach((v, i) => s.dot(X(v), 785 - (i === 3 ? 38 : 0), 17, "b").in(0.2 + i * 0.07));
+        s.box((X(3) + X(8)) / 2, 480, X(8) - X(3), 220, "o", { fill: "o", o: 0.28, r: 8, sw: 7 }).in("a-0.8", "fade"); s.ln([[X(5), 370], [X(5), 590]], "e", 12).in("b-0.4"); s.ln([[X(3), 480], [X(1), 480]], "o", 7).in("d-1.6"); s.ln([[X(1), 430], [X(1), 530]], "o", 7).in("d-1.2"); s.ln([[X(8), 480], [X(9), 480]], "o", 7).in("d-0.4"); s.ln([[X(9), 430], [X(9), 530]], "o", 7).in("d"); s.dot(X(19), 480, 19, "r").in("e-0.2");
+        [[3, "a-0.6", 590], [8, "a-0.2", 590], [5, "b-0.3", 590], [1, "d-1.4", 530], [9, "d", 530], [19, "e-0.2", 500]].forEach(([v, m, y]) => s.ln([[X(v), y], [X(v), 755]], "l", 4, { dash: "8 10" }).in(m));
+        s.t(X(3), 320, "$Q_1$", 64, { c: "o" }).in("a"); s.t(X(8), 320, "$Q_3$", 64, { c: "o" }).in("a+0.2"); s.t(X(5), 320, "median", 60, { c: "e" }).in("b"); s.t(X(1), 380, "whisker", 52, { c: "o" }).in("c"); s.t(X(10.6), 400, "whisker", 52, { c: "o" }).in("d+0.2"); s.t(X(19), 410, "far away", 56, { c: "r" }).in("e"); s.t(960, 190, "centre, middle half, reach, strange ones", 70, { i: true }).in("f-0.2");
+      } },
+{ name: "The rule of one and a half", draw: (s) => {
+        const X = (v) => 260 + v * 72, o = (n) => n.out("2-0.1"), L = s.line(0, 20, 760, { step: 2, l: 260, w: 1440, size: 50 }); L.in(0.1); L.out("2-0.1"); o(s.box((X(3) + X(8)) / 2, 500, X(8) - X(3), 180, "o", { fill: "o", o: 0.28, r: 8, sw: 7 }).in(0.1, "fade")); o(s.ln([[X(5), 410], [X(5), 590]], "e", 12).in(0.1)); o(s.ln([[X(3), 500], [X(1), 500]], "o", 7).in(0.1)); o(s.ln([[X(8), 500], [X(9), 500]], "o", 7).in(0.1)); o(s.dot(X(19), 500, 19, "r").in(0.1, "fade"));
+        o(s.brace(X(3), X(8), 385, "5", "o", { up: true, size: 70 }).in("a-0.3")); o(s.arr(X(8), 640, X(15.5), 640, "p", 11).in("b-0.2")); o(s.t(X(11.7), 695, "1.5 · 5 = 7.5", 60, { c: "p" }).in("a+2")); o(s.ln([[X(15.5), 330], [X(15.5), 745]], "p", 7, { dash: "16 12" }).in("c-0.6")); o(s.t(X(15.5), 280, "fence: 15.5", 66, { c: "p" }).in("c-0.4")); o(s.t(X(19), 420, "beyond", 56, { c: "r" }).in("c+1"));
+        const u = s.rng(33), D = Array.from({ length: 1000 }, () => u.g()).sort((a, b) => a - b), q1 = D[249], q3 = D[749], f1 = q1 - 1.5 * (q3 - q1), f2 = q3 + 1.5 * (q3 - q1), Z = (v) => 960 + v * 220, h = {}, inn = [], out = []; D.forEach((v) => { const b = Math.round(v / 0.08), k = (h[b] = (h[b] || 0) + 1); (v < f1 || v > f2 ? out : inn).push([Z(b * 0.08), 700 - k * 13]); });
+        s.cloud(inn, "b", 6, 0.9).in("2+0.2"); s.cloud(out, "b", 6, 0.9).in("2+0.2").out("f-1", 0.2); s.cloud(out, "r", 12, 1).in("f-1"); s.ln([[180, 705], [1740, 705]], "k", 5).in("2+0.2"); s.box((Z(q1) + Z(q3)) / 2, 800, Z(q3) - Z(q1), 100, "o", { fill: "o", o: 0.28, r: 8, sw: 6 }).in("e+1", "fade"); s.ln([[Z(D[499]), 750], [Z(D[499]), 850]], "e", 9).in("e+1"); s.ln([[Z(q1), 800], [Z(f1), 800]], "o", 6).in("e+1"); s.ln([[Z(q3), 800], [Z(f2), 800]], "o", 6).in("e+1");
+        [f1, f2].forEach((f) => s.ln([[Z(f), 420], [Z(f), 860]], "p", 6, { dash: "14 12" }).in("f-1.6")); s.t(420, 250, `${out.length} of 1,000 outside,\\nby luck alone`.replace("\\n", "\n"), 66, { c: "r" }).in("f-0.6"); s.t(1500, 250, "a point says:\nplease look at me", 66, { i: true }).in("e-0.4"); s.t(960, 965, "ask first, and never just delete", 72, { c: "o" }).in("g-0.4");
+      } },
+{ name: "Its strength, and its blind spot", draw: (s) => {
+        const o = (n) => n.out("2-0.1"), D = [["Mon", 1.2, 2.6, 3.4, 4.6, 7.2], ["Tue", 1, 2.4, 3.2, 4.3, 6.8], ["Wed", 1.1, 2.7, 3.6, 4.8, 7.5], ["Thu", 1.2, 2.8, 3.8, 5, 7.9], ["Fri", 1.6, 4, 6.3, 9.2, 14.5]], Y = (v) => 850 - v * 46; o(s.ln([[260, 850], [1700, 850]], "k", 5).in(0.1)); o(s.ln([[260, 850], [260, 150]], "k", 5).in(0.1)); [0, 5, 10, 15].forEach((v) => o(s.t(205, Y(v), String(v), 48, { c: "q" }).in(0.1))); o(s.t(260, 112, "minutes", 48, { c: "q" }).in(0.1));
+        D.forEach(([d, a, q, m, r, z], i) => { const x = 440 + i * 280, c = i === 4 ? "r" : "b", t = `a+${(-1.4 + i * 0.25).toFixed(2)}`; o(s.t(x, 905, d, 60).in(0.1)); o(s.ln([[x, Y(a)], [x, Y(z)]], c, 6).in(t, "fade")); o(s.box(x, (Y(q) + Y(r)) / 2, 150, Y(q) - Y(r), c, { fill: "w", r: 6, sw: 6 }).in(t, "fade")); o(s.box(x, (Y(q) + Y(r)) / 2, 150, Y(q) - Y(r), c, { r: 6, sw: 6, o: 0.3 }).in(t, "fade")); o(s.ln([[x - 75, Y(m)], [x + 75, Y(m)]], "g", 9).in(t, "fade")); }); o(s.t(1060, 220, "Friday: slower, and less predictable", 64, { c: "r" }).in("b-1.2"));
+        const u = s.rng(8), Z = (x, v) => x + (v - 5) * 74, H = [Array.from({ length: 1200 }, () => { for (;;) { const v = 5 + 1.85 * u.g(); if (v > 0.6 && v < 9.4) return v; } }), Array.from({ length: 1200 }, () => { for (;;) { const v = (u() < 0.5 ? 3.55 : 6.45) + 0.85 * u.g() * (u() < 0.25 ? 1.9 : 1); if (v > 0.6 && v < 9.4) return v; } })];
+        [500, 1420].forEach((x, i) => { const c = "bp"[i], b = "2+0.2"; s.ln([[Z(x, 0.6), 830], [Z(x, 9.4), 830]], c, 7).in(b); [0.6, 9.4].forEach((v) => s.ln([[Z(x, v), 800], [Z(x, v), 860]], c, 7).in(b)); s.box(x, 830, 74 * 2.5, 130, c, { fill: "w", r: 6, sw: 7 }).in(b, "fade"); s.ln([[x, 765], [x, 895]], "g", 10).in(b); const P = s.plane({ x: [0, 10], y: [0, 0.2], box: [x - 370, 250, 740, 440], step: [0, 0], grid: false, bare: true }); s.hist(P, H[i], s.track(200, [`e+${i * 1.6}`, 1.4, 1200]), { from: 0, w: 0.5, bins: 20, c }).in(`e+${i * 1.6}`, "fade"); s.ln([[x - 380, 690], [x + 380, 690]], "k", 5).in(`e+${i * 1.6}`); });
+        s.t(960, 170, "the same box", 76, { c: "o" }).in("c+0.6"); s.t(960, 985, "look at the data behind the box", 68, { i: true }).in("g-0.4");
+      } },
+{ name: "Your turn", draw: (s) => { const Q = [["$Q_1=10$, $Q_3=16$. Where is the upper fence?","$16+1.5\\cdot 6=25$"],["You waited longer than 80% of the customers. Your percentile?","The 80th percentile"],["Range: small shop 10 min, large shop 20 min. Is the large one less reliable?","Cannot say: the range grows with the group. Compare the IQR"]], C = ["e", "b", "r"]; s.t(960, 130, "Your turn", 72, { c: "r" }).in(0.1);
+    Q.forEach(([q, a], i) => { const y = 310 + i * 245, m = String(i + 2); s.box(960, y, 1640, 215, "l", { fill: "w", r: 22, sw: 4 }).in(m, "fade"); s.dot(200, y, 46, C[i], { t: String(i + 1), size: 58, tc: "d" }).in(m); s.t(285, y, q, 50, { a: "l", w: 860 }).in(m, "fade"); s.ln([[1190, y - 78], [1190, y + 78]], "l", 4).in(m, "fade"); s.t(1480, y, "?", 110, { c: "l" }).in(m, "fade").out(String(i + 6) + "-0.2"); s.t(1480, y, a, 48, { c: C[i], w: 520 }).in(String(i + 6), "fade"); });
+    const a = s.R("5.end"), b = s.R("6") - 0.2, n = s.box(960, 960, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("5.end-0.2", "fade").out("6-0.2"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); } },
+{ name: "Remember", draw: (s) => { s.t(960, 470, "An {b:average} needs a partner:\nsay how far the data are {o:spread}", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Variance and standard deviation", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

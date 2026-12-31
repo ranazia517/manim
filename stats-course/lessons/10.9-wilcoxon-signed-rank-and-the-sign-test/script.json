@@ -1,0 +1,177 @@
+{
+ "title": "10.9 Wilcoxon signed-rank and the sign test",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Wilcoxon Signed-Rank Test and Sign Test | Statistics 10.9",
+  "about": "Pairs again, but the differences don't look like a bell curve. The sign test only counts plus and minus, like coin flips. Wilcoxon's signed-rank test also looks at how large the differences are. We do both by hand on the same ten people, and see what each one sees and misses.",
+  "learn": [
+   "Ten people, a new pillow",
+   "Only plus or minus",
+   "Signs and ranks",
+   "All thousand possibilities",
+   "What it assumes",
+   "Three tests side by side"
+  ],
+  "references": [
+   "Diez, Cetinkaya-Rundel and Barr, OpenIntro Statistics (free): https://www.openintro.org/book/os/",
+   "SciPy, scipy.stats.wilcoxon: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wilcoxon.html",
+   "Frank Wilcoxon, Individual Comparisons by Ranking Methods, 1945: https://doi.org/10.2307/3001968"
+  ],
+  "tags": [
+   "wilcoxon signed-rank test",
+   "sign test",
+   "paired data",
+   "nonparametric test",
+   "ranks"
+  ],
+  "next": "10.10 Kruskal-Wallis and Friedman"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Does a new pillow make you sleep longer? Ten people sleep one week with the old one, and one week with the new one. For each person, we write down the difference, in minutes.",
+   "pause": 0.55,
+   "chapter": "A new pillow"
+  },
+  {
+   "id": "s0l2",
+   "text": "Plus three, minus one, plus five, plus eight, plus two, plus six, minus four, plus nine, plus seven, plus ten. So these are pairs. We could take the paired t-test.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "But with ten people, it needs differences that are roughly normal. And if you don't trust that, for example because there are wild values, or because people only say better or worse? Then there are two old friends for you. One is very simple. The other one is clever.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The simple one is called the sign test. Forget the minutes. Count only: plus or minus.",
+   "pause": 0.55,
+   "chapter": "The sign test"
+  },
+  {
+   "id": "s1l2",
+   "text": "Eight times plus, two times minus. If the pillow does nothing, then plus and minus are equally likely. A coin, again! Ten flips, at least eight heads: fifty-six of one thousand twenty-four ways. On both sides: eleven percent.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "So p is zero point one one. Not enough. The sign test needs almost no assumptions. It even works if people only say better or worse. But it is a bit blind. For this test, plus one minute is just as good as plus ten.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "The clever one is by Frank Wilcoxon. Look at the differences again. The two minus signs are the small ones! Minus one, and minus four. The large differences are all plus. That should count for something.",
+   "pause": 0.55,
+   "chapter": "Signs and ranks"
+  },
+  {
+   "id": "s2l2",
+   "text": "So first we give ranks to the sizes, without the sign: one for the smallest, ten for the largest. And then we put the signs back on.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "The minus side gets the ranks one and four. Together: five. The plus side gets everything else: fifty. In total, there are always fifty-five. If the pillow did nothing, each side would have about twenty-seven and a half. Five is very little.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "How rare is a five? If the pillow does nothing, then every rank gets its plus or minus from a coin. Ten coins: one thousand twenty-four possibilities.",
+   "pause": 0.55,
+   "chapter": "A thousand ways"
+  },
+  {
+   "id": "s3l2",
+   "text": "We go through all of them, and calculate the sum of the minus ranks each time. This hill comes out. A sum of five or less appears in exactly ten of the one thousand twenty-four cases.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "On both sides: twenty. That makes two percent. So p is zero point zero two. The same ten people! The sign test said eleven percent. Wilcoxon sees more, because it has also looked at the sizes. More information used means more power.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Nothing is quite free. The signed-rank test needs one thing: the differences should be symmetric. The left half should look like the mirror of the right half.",
+   "pause": 0.55,
+   "chapter": "What it assumes"
+  },
+  {
+   "id": "s4l2",
+   "text": "Why? Because plus ten and minus ten must be equally likely, if nothing is going on. If the differences are very crooked, then the test may ring, although the median is zero. In that case, take the sign test, or the bootstrap from module eight.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Two small things. Differences of exactly zero are usually left out. And equal sizes share the average of their ranks. Your program does that by itself. But you should know it when you compare your result with somebody else's.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So for pairs, you have three tools. The sign test uses only the direction. The signed ranks use direction and order. The t-test uses the full numbers.",
+   "pause": 0.55,
+   "chapter": "Side by side"
+  },
+  {
+   "id": "s5l2",
+   "text": "The more they use, the more they see. And the more they trust. The sign test never gets angry. The t-test can be fooled by one wild value. The signed ranks lie in the middle, and are a good choice for small, doubtful data.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "In code: Wilcoxon, with the differences. And for the sign test, simply the binomial test, eight out of ten. But decide before you look! Trying all three and keeping the best is one more forking path.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Seven differences, all plus. How large is the two-sided p of the sign test?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The differences are plus five, minus two, plus nine. Which rank has the minus?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. People only say better or worse. Which test?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: two over one hundred twenty-eight. One point six percent.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: rank one. It is the smallest.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: the sign test.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "For pairs without a bell curve: the sign test counts, and Wilcoxon also weighs by rank.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

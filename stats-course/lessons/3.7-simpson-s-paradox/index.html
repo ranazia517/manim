@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>3.7 Simpson's paradox</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"z":["s0l1","berkeley",1],"a":["s0l1","accepted",1],"b":["s0l1","percent",2],"c":["s0l2","people",1],"d":["s0l2","unfairly",1],"e":["s0l3","it",1],"f":["s0l3","one",2],"g":["s0l3","statistics",1]},"1":{"z":["s1l1","a",1],"a":["s1l1","ahead",1],"b":["s1l2","women",1],"c":["s1l2","seven",1],"d":["s1l3","often",1],"e":["s1l3","them",1],"f":["s1l3","behind",1],"g":["s1l3","possible",1]},"2":{"z":["s2l1","applied",1],"a":["s2l1","three",1],"b":["s2l1","there",1],"c":["s2l2","b",1],"d":["s2l2","easily",1],"e":["s2l3","questions",1],"f":["s2l3","people",1],"g":["s2l3","mean",1],"h":["s2l3","ones",1]},"3":{"z":["s3l1","stones",1],"a":["s3l1","percent",2],"b":["s3l1","b",2],"c":["s3l2","better",1],"d":["s3l2","again",1],"e":["s3l2","total",1],"f":["s3l3","cases",1],"g":["s3l3","ones",1],"h":["s3l3","patients",1]},"4":{"z":["s4l1","lines",1],"a":["s4l1","company",1],"b":["s4l1","training",3],"c":["s4l2","job",1],"d":["s4l2","down",1],"e":["s4l2","mistakes",1],"f":["s4l2","both",1],"g":["s4l3","paradox",1],"h":["s4l3","groups",1]},"5":{"z":["s5l1","data",1],"a":["s5l1","simple",1],"b":["s5l1","first",1],"c":["s5l2","choice",1],"d":["s5l2","groups",1],"e":["s5l2","effect",1],"f":["s5l3","split",2],"g":["s5l3","is",1],"h":["s5l3","world",1],"i":["s5l3","diagrams",1]},"6":{},"7":{}};</script>
+<script src="../../shared/paper.js"></script>
+<script src="../../shared/stats.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="285.29" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="284.09" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "3.7", title: "Simpson's paradox", label: "Statistics for data analysis, from zero to expert", thumb: {"scene":2,"at":"c","words":"Both can't win?!","c":"p","view":[150,110,1620]}, scenes: [
+{ name: "Berkeley, 1973", draw: (s) => {
+        s.people(s.rows(620, 330, 20, 2, 58, 110), 74, "l").in(0.2, 1).color("a-1", (i) => (i % 20 < 9 ? "b" : "l"), 0.6); s.t(620, 185, "men: 2,691", 68, { c: "b" }).in(0.6); s.t(1500, 330, "45%", 150, { c: "b" }).in("a-0.4"); s.people(s.rows(620, 640, 20, 2, 58, 110), 74, "l").in(0.6, 1).color("b-1", (i) => (i % 20 < 6 ? "p" : "l"), 0.6); s.t(620, 495, "women: 1,835", 68, { c: "p" }).in(1); s.t(1500, 640, "30%", 150, { c: "p" }).in("b-0.4"); s.t(1500, 485, "accepted", 56, { c: "q", i: true }).in("a"); s.t(960, 850, "unfair?", 96, { c: "r" }).in("d-1").out("e-1.4"); s.t(960, 850, "which department does it?", 88, { c: "o" }).in("e-1.2"); s.t(960, 970, "six largest departments", 50, { c: "q", i: true }).in("z+1");
+      } },
+{ name: "One by one", draw: (s) => {
+        const B = window.UCB, y0 = 800, h = 640; s.ln([[150, y0], [1390, y0]], "k", 5).in(0.1); B.forEach(([n, m, , w], i) => { const x = 250 + i * 205, t = i === 0 ? 0.6 : `2+${(0.1 + (i - 1) * 2.1).toFixed(1)}`; [[m, "b", -42], [w, "p", 42]].forEach(([v, c, d], k) => { const H = (v / 100) * h; s.box(x + d, y0 - H / 2, 78, H, c, { fill: c, o: 0.85, sw: 0, r: 4 }).in(t, "fade"); s.t(x + d, y0 - H - 34, String(v), 56, { c }).in(t); }); s.t(x, 860, n, 80).in(t); if (w > m) s.t(x, 950, "★", 60, { c: "p" }).in("d-1"); });
+        s.t(260, 150, "{b:men}  {p:women}, percent accepted", 56, { a: "l" }).in(0.3); s.ln([[1430, 200], [1430, 900]], "l", 5).in("f-2"); s.ln([[1470, y0], [1790, y0]], "k", 5).in("f-2"); [[44.5, "b", 1560, "45"], [30.4, "p", 1700, "30"]].forEach(([v, c, x, w]) => { const H = (v / 100) * h; s.box(x, y0 - H / 2, 110, H, c, { fill: c, o: 0.85, sw: 0, r: 4 }).in("f-1.6", "fade"); s.t(x, y0 - H - 40, w, 72, { c }).in("f-1.6"); }); s.t(1630, 860, "total", 72).in("f-1.6"); s.t(1630, 300, "?", 180, { c: "r" }).in("g-0.8");
+      } },
+{ name: "Where did they apply?", draw: (s) => {
+        const B = window.UCB, MX = (i) => 300 + i * 264, big = 260; B.forEach(([n, m, , w], i) => { const e = i < 2, x = MX(i); s.box(x, 280, 200, big, e ? "e" : "r", { fill: "w", r: 100, sw: 7 }).in(0.2 + i * 0.1, "fade"); s.t(x, 250, n, 100, { c: e ? "e" : "r" }).in(0.2 + i * 0.1); s.t(x, 350, e ? "easy" : "hard", 50, { c: "q" }).in(e ? "a-1" : "d-1.6"); });
+        const u = s.rng(6), spread = (col, tot, y, c, t) => { const P = []; B.forEach((d, i) => { const k = Math.round((d[col] / tot) * 100); for (let j = 0; j < k; j++) P.push([MX(i) + ((j % 6) - 2.5) * 38, y + Math.floor(j / 6) * 42]); }); s.people(P, 42, c).in(t, 1.4); }; spread(2, 2691, 480, "b", "b-2.4"); spread(4, 1835, 740, "p", "c-2.2"); s.t(140, 480, "men", 50, { c: "b" }).in("b-2.4"); s.t(140, 740, "women", 50, { c: "p" }).in("c-2.2"); s.t(960, 1010, "the total is a mean with {o:hidden weights}", 68).in("g-1.4");
+      } },
+{ name: "A treatment that wins twice, and loses", draw: (s) => {
+        const row = (y, w, a, b, na, nb, m, win) => { s.t(200, y, w, 66, { a: "l" }).in(m); [[a, "o", 830, na], [b, "b", 1370, nb]].forEach(([v, c, x, n], k) => { s.box(x, y, 460, 140, "l", { fill: "w", r: 18, sw: 3 }).in(m, "fade"); s.t(x - 80, y, `${v}%`, 96, { c }).in(m); s.t(x + 120, y, n, 44, { c: "q" }).in(m); }); s.ln(`M${(win ? 1370 : 830) - 230} ${y - 70}h460v140h-460Z`, "e", 9).in(`${m}+1.6`); }; s.t(830, 150, "treatment A", 72, { c: "o" }).in(0.3); s.t(1370, 150, "treatment B", 72, { c: "b" }).in(0.6); row(720, "all", 78, 83, "273 / 350", "289 / 350", "a-3.6", 1); row(290, "small stones", 93, 87, "81 / 87", "234 / 270", "c-3.4", 0); row(460, "large stones", 73, 69, "192 / 263", "55 / 80", "d-3.6", 0); s.ln([[180, 590], [1620, 590]], "k", 4).in("a-3.6"); s.t(960, 880, "A wins twice, and loses in the total", 80, { i: true, c: "r" }).in("e-1.4").out("3-0.1"); s.t(960, 870, "A got the hard cases: {r:263 large stones}", 68, { c: "o" }).in("f-1"); s.t(960, 970, "B got the easy cases: {e:270 small stones}", 68, { c: "b" }).in("g-0.8");
+      } },
+{ name: "The line can flip, too", draw: (s) => {
+        const G = [[-1.5, -1.15, "e"], [0, 0, "b"], [1.5, 1.15, "p"]].map(([a, b, c], i) => [s.pairs(170 + i, 26, -0.75).map(([x, y]) => [a + x * 0.48, b + y * 0.42]), c]), A = G.flatMap((g) => g[0]), X = (v) => 720 + v * 170, Y = (v) => 500 - v * 165, k = s.track(0, ["c-0.6", 0.6, 1]); s.ln([[230, 130], [230, 880], [1240, 880]], "k", 5).in(0.1); s.t(1080, 935, "training hours", 56, { c: "q" }).in(0.3); s.t(252, 160, "mistakes", 56, { c: "q", a: "l" }).in(0.3); s.pops(A.map(([x, y]) => [X(x), Y(y)]), "k", 13, 0.4, 1.4).forEach((d) => d.out("c-0.4")); G.forEach(([P, c]) => s.cloud(P.map(([x, y]) => [X(x), Y(y)]), c, 14, 1).in("c-0.6")); const [a, b] = s.fit(A); s.ln([[X(-2.5), Y(a - 2.5 * b)], [X(2.5), Y(a + 2.5 * b)]], "r", 11).in("a-0.2").fd("d-1.4", 0.25);
+        G.forEach(([P, c], i) => { const [a, b] = s.fit(P), m = [-1.5, 0, 1.5][i]; s.ln([[X(m - 0.9), Y(a + b * (m - 0.9))], [X(m + 0.9), Y(a + b * (m + 0.9))]], c, 12).in(`d+${(-0.8 + i * 0.4).toFixed(1)}`); s.t(1560, 300 + i * 100, ["easy jobs", "medium jobs", "hard jobs"][i], 70, { c }).in(`c+${(0.4 + i * 0.7).toFixed(1)}`); }); s.t(1560, 680, "Simpson's paradox", 76, { c: "o" }).in("g-0.6"); s.t(1560, 780, "Edward Simpson, 1951", 54, { c: "q" }).in("g+1.6");
+      } },
+{ name: "Which table is right?", draw: (s) => {
+        const card = (y, a, b, c, m, m2, col, last) => { s.box(330, y, 380, 150, a[1], { t: a[0], size: 64, fill: "w" }).in(m); s.box(960, y, 380, 150, b[1], { t: b[0], size: 58, fill: "w" }).in(m); s.box(1590, y, 380, 150, c[1], { t: c[0], size: 64, fill: "w" }).in(m); s.arr(530, y, 760, y, "k", 12).in(`${m}+0.5`); s.arr(1160, y, 1390, y, "k", 12).in(`${m}+0.8`); s.t(960, y + 140, last, 72, { c: col }).in(m2); }; s.t(960, 170, "what comes first?", 88, { i: true, c: "o" }).in("b-0.8"); card(360, ["stone size", "o"], ["treatment", "b"], ["healed", "e"], "2+0.2", "d-1.4", "e", "before the treatment: split"); card(730, ["medicine", "b"], ["blood pressure", "o"], ["healthy", "e"], "d+1.4", "e-0.6", "r", "after the treatment: do not split"); s.bend(420, 280, 1500, 280, -80, "o", 8).in("c-0.4").fn((v) => { v.y = 0; }); s.t(960, 990, "the numbers alone cannot tell you", 68, { i: true }).in("g-1.6");
+      } },
+{ name: "Your turn", draw: (s) => { const Q = [["Hospital A has more deaths than B. What do you ask first?","How ill are the patients when they arrive?"],["Average pay falls in every group, but rises in total. Possible?","Yes: the high-pay groups grew"],["Always trust the split table more than the total?","No: split only by what comes before the cause"]], C = ["e", "b", "r"]; s.t(960, 130, "Your turn", 72, { c: "r" }).in(0.1);
+    Q.forEach(([q, a], i) => { const y = 310 + i * 245, m = String(i + 2); s.box(960, y, 1640, 215, "l", { fill: "w", r: 22, sw: 4 }).in(m, "fade"); s.dot(200, y, 46, C[i], { t: String(i + 1), size: 58, tc: "d" }).in(m); s.t(285, y, q, 50, { a: "l", w: 860 }).in(m, "fade"); s.ln([[1190, y - 78], [1190, y + 78]], "l", 4).in(m, "fade"); s.t(1480, y, "?", 110, { c: "l" }).in(m, "fade").out(String(i + 6) + "-0.2"); s.t(1480, y, a, 48, { c: C[i], w: 520 }).in(String(i + 6), "fade"); });
+    const a = s.R("5.end"), b = s.R("6") - 0.2, n = s.box(960, 960, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("5.end-0.2", "fade").out("6-0.2"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); } },
+{ name: "Remember", draw: (s) => { s.t(960, 470, "Before you trust a {o:total},\nask what is {r:mixed} in it", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Choosing the right chart", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

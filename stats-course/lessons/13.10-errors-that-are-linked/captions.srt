@@ -1,0 +1,366 @@
+1
+00:00:02,300 --> 00:00:05,850
+You ask one person the same
+question a hundred times.
+
+2
+00:00:05,930 --> 00:00:08,720
+Do you then have a hundred opinions? No.
+
+3
+00:00:08,800 --> 00:00:14,545
+One opinion, a hundred times. That sounds
+silly. But it happens in data every day.
+
+4
+00:00:15,095 --> 00:00:17,940
+Temperature: if today
+is warmer than normal,
+
+5
+00:00:18,020 --> 00:00:20,390
+then tomorrow will probably be too.
+
+6
+00:00:20,470 --> 00:00:23,570
+So the misses of a model
+aren't mixed up at random.
+
+7
+00:00:23,650 --> 00:00:29,026
+They come in waves: ten times in a row
+above the line, then ten times below.
+
+8
+00:00:29,576 --> 00:00:34,870
+That's called autocorrelation: the
+residuals are related to their own past.
+
+9
+00:00:34,950 --> 00:00:37,300
+For the line, it's not too bad.
+
+10
+00:00:37,380 --> 00:00:41,920
+But for the standard error,
+it's poison. Because it counts rows.
+
+11
+00:00:42,000 --> 00:00:46,557
+And a hundred related rows don't bring
+as much news as a hundred strange ones.
+
+12
+00:00:47,557 --> 00:00:51,650
+How bad can that get? We let
+two lines wander through time.
+
+13
+00:00:51,730 --> 00:00:54,360
+Each one stays close to its own yesterday.
+
+14
+00:00:54,440 --> 00:00:57,733
+But they have nothing to do
+with each other. Nothing at all!
+
+15
+00:00:58,283 --> 00:01:03,640
+And then we ask the regression: is there
+a connection? A hundred days, one test.
+
+16
+00:01:03,720 --> 00:01:09,700
+Promised: five percent false alarms.
+In our simulation: thirty-four percent.
+
+17
+00:01:09,780 --> 00:01:13,366
+Every third time, the computer
+finds something that doesn't exist.
+
+18
+00:01:13,916 --> 00:01:19,050
+Why? Because two slow waves almost always
+go up or down together for a while.
+
+19
+00:01:19,130 --> 00:01:23,200
+That's how all those funny pictures
+come about: cheese consumption,
+
+20
+00:01:23,280 --> 00:01:28,150
+and the number of doctoral degrees.
+With real trends it gets even worse.
+
+21
+00:01:28,230 --> 00:01:32,270
+Granger and Newbold already warned
+about that in nineteen seventy-four:
+
+22
+00:01:32,350 --> 00:01:33,713
+spurious regression.
+
+23
+00:01:34,713 --> 00:01:39,730
+It's the same without time. Forty school
+classes, twenty-five children each.
+
+24
+00:01:39,810 --> 00:01:44,121
+Half of the classes get a new book.
+That's one thousand children! Or not?
+
+25
+00:01:44,671 --> 00:01:49,040
+Children of one class share the teacher,
+the room, the noisy neighbour.
+
+26
+00:01:49,120 --> 00:01:54,610
+So they resemble each other. How much,
+is measured by the intraclass correlation.
+
+27
+00:01:54,690 --> 00:01:58,111
+Here: zero point two.
+That sounds like little.
+
+28
+00:01:58,661 --> 00:02:02,870
+But look at the design effect:
+one plus group size minus one,
+
+29
+00:02:02,950 --> 00:02:08,560
+times zero point two. Five point eight!
+So your thousand children are worth only
+
+30
+00:02:08,640 --> 00:02:13,310
+as much as one hundred seventy-two
+independent ones. If you ignore that,
+
+31
+00:02:13,390 --> 00:02:17,925
+you get false alarms not in five,
+but in forty-two percent of the cases.
+
+32
+00:02:18,925 --> 00:02:21,600
+The remedy is related to the sandwich.
+
+33
+00:02:21,680 --> 00:02:24,380
+Instead of putting every
+single dot into the filling,
+
+34
+00:02:24,460 --> 00:02:27,430
+you first add up all
+the misses of a class.
+
+35
+00:02:27,510 --> 00:02:32,430
+If they're related, they push in the
+same direction, and the sum gets large.
+
+36
+00:02:32,510 --> 00:02:35,459
+If they're strangers,
+they cancel each other out.
+
+37
+00:02:36,009 --> 00:02:38,300
+These are clustered standard errors.
+
+38
+00:02:38,380 --> 00:02:43,689
+In our simulation, the forty-two percent
+of false alarms become five. Repaired!
+
+39
+00:02:44,239 --> 00:02:46,570
+But now what counts is
+the number of classes,
+
+40
+00:02:46,650 --> 00:02:48,880
+and no longer the number of children.
+
+41
+00:02:48,960 --> 00:02:53,460
+With forty or fifty groups it
+works well. With six, it doesn't.
+
+42
+00:02:53,540 --> 00:02:58,460
+Then you need special corrections, or you
+simply calculate with the six averages.
+
+43
+00:02:58,540 --> 00:03:02,910
+And where do you cluster? On the level
+where the treatment was given out.
+
+44
+00:03:02,990 --> 00:03:05,764
+Whole classes got the book, so: by class.
+
+45
+00:03:06,764 --> 00:03:10,540
+And with time? First a measure:
+the Durbin-Watson number.
+
+46
+00:03:10,620 --> 00:03:15,660
+It compares each residual with the
+one before. Two means: no connection.
+
+47
+00:03:15,740 --> 00:03:20,929
+Far below two: they stick together.
+In our simulation: zero point five.
+
+48
+00:03:21,479 --> 00:03:24,000
+Repair number one: Newey-West.
+
+49
+00:03:24,080 --> 00:03:28,660
+Again a sandwich, which also takes the
+neighbours in time into the filling.
+
+50
+00:03:28,740 --> 00:03:32,450
+The false alarms fall from
+thirty-four to eighteen percent.
+
+51
+00:03:32,530 --> 00:03:37,351
+Better, but not good, because a hundred
+days are few for such slow waves.
+
+52
+00:03:37,901 --> 00:03:41,760
+Repair number two:
+generalised least squares, GLS.
+
+53
+00:03:41,840 --> 00:03:46,290
+You model the memory itself.
+If eighty percent of yesterday remains,
+
+54
+00:03:46,370 --> 00:03:49,990
+then subtract eighty percent
+of yesterday from every value.
+
+55
+00:03:50,070 --> 00:03:54,810
+What's left, is only the news of the day.
+And that's independent again!
+
+56
+00:03:54,890 --> 00:03:59,448
+False alarms: five and a half percent.
+If you know the memory, use it.
+
+57
+00:04:00,448 --> 00:04:03,370
+How do you recognise it?
+Not from the numbers.
+
+58
+00:04:03,450 --> 00:04:05,888
+But with one question:
+how were the data made?
+
+59
+00:04:06,438 --> 00:04:12,130
+Are there several rows per person, class,
+house, or country? Is there a time order?
+
+60
+00:04:12,210 --> 00:04:16,080
+Are places close to each other,
+so that neighbours resemble one another?
+
+61
+00:04:16,160 --> 00:04:19,110
+If one of these is true,
+then your rows are linked.
+
+62
+00:04:19,660 --> 00:04:23,850
+Then you have three ways:
+robust errors for groups or time.
+
+63
+00:04:23,930 --> 00:04:29,500
+A model for the connection itself, as with
+GLS, or mixed models, which come later.
+
+64
+00:04:29,580 --> 00:04:32,020
+Or make it simple: one average per group.
+
+65
+00:04:32,100 --> 00:04:36,250
+That's almost always allowed,
+and everyone understands it.
+
+66
+00:04:36,330 --> 00:04:40,759
+The most dangerous sentence in
+statistics is: I have a lot of rows.
+
+67
+00:04:41,759 --> 00:04:43,935
+Your turn. Here are three problems.
+
+68
+00:04:44,485 --> 00:04:49,320
+One. Twenty children per class,
+intraclass correlation zero point one.
+
+69
+00:04:49,400 --> 00:04:50,600
+The design effect?
+
+70
+00:04:51,365 --> 00:04:54,799
+Two. Durbin-Watson is one
+point nine. Do you worry?
+
+71
+00:04:55,599 --> 00:05:00,520
+Three. Ten villages, half of them get
+a well, a thousand people are asked.
+
+72
+00:05:00,600 --> 00:05:02,255
+On which level do you cluster?
+
+73
+00:05:02,955 --> 00:05:04,747
+Stop the video, and try them.
+
+74
+00:05:10,747 --> 00:05:12,198
+One: two point nine.
+
+75
+00:05:12,898 --> 00:05:15,159
+Two: no. Two means no connection.
+
+76
+00:05:15,859 --> 00:05:18,718
+Three: by village. And ten are really few.
+
+77
+00:05:19,818 --> 00:05:24,447
+Linked rows are fewer than they look.
+Count independent groups, not rows.

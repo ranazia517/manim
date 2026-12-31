@@ -1,0 +1,177 @@
+{
+ "title": "18.4 Importance and rejection sampling",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Rejection and Importance Sampling: Draw From Any Shape | Statistics 18.4",
+  "about": "You know the shape of a distribution, but nobody offers a random generator for it. Two ideas help: draw from something simple and throw a part away, or keep everything and give out weights. We see how both work, how you find a one-in-thirty-thousand event with few draws, and why both fail in many dimensions.",
+  "learn": [
+   "Only a shape",
+   "Rejection: darts under a curve",
+   "What it costs",
+   "Importance: weights",
+   "The rare event",
+   "Where it's used"
+  ],
+  "references": [
+   "Art Owen, Monte Carlo theory, methods and examples: https://artowen.su.domains/mc/",
+   "Vehtari and colleagues, Pareto smoothed importance sampling: https://arxiv.org/abs/1507.02646",
+   "Bayesian Data Analysis, free online: https://sites.stat.columbia.edu/gelman/book/"
+  ],
+  "tags": [
+   "rejection sampling",
+   "importance sampling",
+   "effective sample size",
+   "monte carlo",
+   "rare events"
+  ],
+  "next": "18.5 Metropolis-Hastings"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Prior times likelihood: that's a formula. You can put in any value, and out comes a height. So you know the shape of the mountain, point by point. What you don't know is its total area, because that's the terrible integral.",
+   "pause": 0.55,
+   "chapter": "A shape"
+  },
+  {
+   "id": "s0l2",
+   "text": "And your computer can only do one thing: uniform random numbers between zero and one. For the famous distributions, like the normal, somebody's built a clever converter. For your mountain, nobody has.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "So the question is: how do you get draws that lie exactly like this mountain, many where it's high, few where it's low? If you only know heights, and not even the area? There are two old answers, both from the time around the Second World War. We'll look at them with a mountain that's got two summits.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The first idea is from John von Neumann. Put a box over the mountain. Throw darts into the box, completely at random. If a dart lands under the curve, keep it. If it lands above, throw it away.",
+   "pause": 0.55,
+   "chapter": "Darts"
+  },
+  {
+   "id": "s1l2",
+   "text": "That's all! What remains lies evenly under the mountain. And if you now only look at the horizontal position, you've got draws from exactly this distribution. Not approximately. Exactly. And you've never needed the area.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "In numbers: draw a candidate from the box. Calculate the height of the curve there, divided by the height of the box. That's the probability of keeping it. This is called rejection sampling, or accept-reject. And instead of a box, you can take any roof that you can draw from, as long as it lies above the mountain everywhere.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "What does it cost? The darts that you throw away. The closer the roof fits, the better. With a box over a narrow summit, ninety-five out of a hundred darts can be lost. It's not wrong, only slow.",
+   "pause": 0.55,
+   "chapter": "The cost"
+  },
+  {
+   "id": "s2l2",
+   "text": "But with many dimensions, it becomes hopeless. Say your roof is too wide by only twenty percent in each direction. In one dimension, you keep eighty-three percent. In two: sixty-nine. In ten: sixteen. In fifty: one in nine thousand. In a hundred: one in eighty million!",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Small mistakes multiply. And there's one more danger: if the roof isn't above the mountain somewhere, then you cut off the top there, without any warning. So rejection's a tool for one or two dimensions. There, it's excellent. The function r gamma in your computer works like that.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "The second idea throws nothing away. Draw from something simple, for example from a bell. Of course, the points lie in the wrong places: too many here, too few there. So give each point a weight: the height of the true curve, divided by the height of the curve you've drawn from.",
+   "pause": 0.55,
+   "chapter": "Weights"
+  },
+  {
+   "id": "s3l2",
+   "text": "Where you've drawn too rarely, the weight's large. Where too often, it's small. Then calculate everything with weights: means, shares, quantiles. That's importance sampling. You know the principle from surveys: if too few young people answered, each one of them counts more.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And how good is it? If a few points carry nearly all of the weight, then you really only have a handful. The effective sample size tells you: the sum of the weights, squared, divided by the sum of the squared weights. A thousand draws from a bell that's too wide: worth six hundred fifty-six. Too narrow by half: three hundred fifteen, and with wild jumps. So always draw a bit too wide!",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Weights can even do something that seems like magic. How probable is it that a standard normal value's larger than four? A storm surge, a failing bridge, a bankruptcy: such questions are about the far tail.",
+   "pause": 0.55,
+   "chapter": "The rare event"
+  },
+  {
+   "id": "s4l2",
+   "text": "The truth: about three point two in a hundred thousand. If you simply draw a million values, you'll find about thirty-five hits. That's a wobbly number. Now the trick: move the bell! Draw around four instead of zero. Half of all points are now in the interesting place. And the weights correct the cheating.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "With only ten thousand draws: three point one four in a hundred thousand, plus or minus zero point zero seven. For the same precision, the naive way would've needed seventy million draws. Seven thousand times as many! So: search where it matters, and calculate it back.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "You've already met importance sampling. In the last module: leave one car out, without fitting again. The draws with all fifty cars were given new weights, as if one car had never been there. That was exactly this.",
+   "pause": 0.55,
+   "chapter": "Where it's used"
+  },
+  {
+   "id": "s5l2",
+   "text": "It's also in the particle filter, which finds a robot or a phone: a cloud of guesses, each measurement gives new weights, and then the cloud's drawn anew in proportion to the weights. And in surveys, and in causal inference, in the next module.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "But in many dimensions, this too breaks down: then one single point gets all the weight. Both methods throw blindly, each time from the start, and forget what they've just found. What if a point remembered where it is, and searched from there? A walker, not a dart. That idea changed statistics. It's from nineteen fifty-three, and it's next.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Your roof is twice as high as needed. How many draws do you lose, compared with a perfect roof?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. A thousand draws, one of them has ninety-nine percent of the weight. What's the effective sample size?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Should the simple curve be a bit wider or a bit narrower than the target?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: half of them.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: about one.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: wider.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Draw from what's easy. Then throw away, or give out weights.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

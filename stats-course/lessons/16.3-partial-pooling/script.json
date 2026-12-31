@@ -1,0 +1,178 @@
+{
+ "title": "16.3 Partial pooling",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Partial Pooling and Shrinkage: How Groups Borrow Strength | Statistics 16.3",
+  "about": "Which school is the best? If you just compare the means, the smallest schools land at the top and at the bottom. The mixed model pulls every estimate towards the common mean, small groups strongly, large ones hardly at all. We see why this partial pooling is better, and when it can hurt.",
+  "learn": [
+   "The league table",
+   "Two extremes",
+   "The middle",
+   "The weight",
+   "Is that fair?",
+   "Where you meet it"
+  ],
+  "references": [
+   "Robinson, That BLUP is a good thing: the estimation of random effects, 1991: https://doi.org/10.1214/ss/1177011926",
+   "Exam data, R package mlmRev: https://vincentarelbundock.github.io/Rdatasets/doc/mlmRev/Exam.html",
+   "Bates and colleagues, lme4, 2015: https://doi.org/10.18637/jss.v067.i01"
+  ],
+  "tags": [
+   "partial pooling",
+   "shrinkage",
+   "blup",
+   "mixed model",
+   "borrowing strength",
+   "multilevel model"
+  ],
+  "next": "16.4 Random slopes"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "A newspaper wants a table: which of the sixty-five schools is the best? You take the mean mark of each one, and sort. Easy.",
+   "pause": 0.55,
+   "chapter": "The league table"
+  },
+  {
+   "id": "s0l2",
+   "text": "But the schools aren't equally large. Some have over a hundred pupils in the exam, and one has just two! If those two have a bad day, the whole school slides to the bottom.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "You know this trap already: small groups scatter more. So they're found at the very top and at the very bottom, again and again. Next year, they'll be somewhere else entirely. A table of raw means is partly a table of sizes. How can you do it better?",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "There are two extremes. The first: every school's estimated on its own. That's called no pooling. Each mean is honest, but the small ones are wild.",
+   "pause": 0.55,
+   "chapter": "Two extremes"
+  },
+  {
+   "id": "s1l2",
+   "text": "The second: they're all the same. One single mean for everyone. That's called complete pooling. Very stable, but blind: it denies that schools are different at all.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Now imagine you had to bet on the mark of the next pupil from the school with two pupils. The two scored minus zero point four. Would you really say minus zero point four? Or rather zero, like everyone else? Neither. You'd say something in between. And your feeling's right: that's exactly what the mathematics says.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "The mixed model takes the middle road, partial pooling. Watch closely: on the left are the raw means, and on the right, what the model makes of them.",
+   "pause": 0.55,
+   "chapter": "The middle"
+  },
+  {
+   "id": "s2l2",
+   "text": "All the lines run towards the centre! But not equally strongly. The large schools barely move. The school with eighty pupils goes from zero point nine four to zero point eight nine.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "But the one with two pupils is pulled hard, from minus zero point four to minus zero point one three. Two pupils aren't worth much against the experience of sixty-four other schools. This pulling is called shrinkage. Every group borrows strength from all the others. And the less it knows itself, the more it borrows.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "How far does it pull? The formula's beautiful, because it's so simple. The estimate is a mix of the own mean and the common one, with a weight, lambda.",
+   "pause": 0.55,
+   "chapter": "The weight"
+  },
+  {
+   "id": "s3l2",
+   "text": "Lambda is the between-variance, divided by the between-variance plus the within-variance over n. With many pupils, the last term vanishes: lambda goes to one, and you trust the school. With few, it goes to zero, and you trust the crowd.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "In our data: two pupils give a weight of zero point two nine. Twenty, zero point eight. A hundred, zero point nine five. And there's a second lever: tau. If the schools really differ strongly, less is pulled. If they're all alike, everything collapses to the middle. The model learns from the data itself how much it should borrow.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "But isn't that unfair? The one school's made better than it was, the other one worse. For a single group, the shrunken value is biased, that's true.",
+   "pause": 0.55,
+   "chapter": "Is that fair?"
+  },
+  {
+   "id": "s4l2",
+   "text": "But over all the groups together, the errors become smaller. Test it: simulate schools whose true value you know. The raw means miss by a lot. The shrunken ones come closer. That's the bargain from the ridge lesson: a little bias, for a lot less variance.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Be careful, though, with real outliers. If one group really is completely different, and small, it's pulled back quietly, and you might miss it. And with fewer than five groups, tau can hardly be estimated. Then you don't know how much to pull. Everywhere else, the shrunken estimate's the better bet.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Once you've seen this idea, you'll find it everywhere. A shop shows ratings: one product has five stars from two reviews. Another has four point seven from three thousand. Which would you buy?",
+   "pause": 0.55,
+   "chapter": "Where you meet it"
+  },
+  {
+   "id": "s5l2",
+   "text": "A good ranking pulls the first one towards the average. Hospitals are compared like that, and football players after five games, and the risk of illness in small villages. In animal breeding, it was invented to estimate the value of bulls from their daughters' milk.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "It has several names. Shrinkage. Empirical Bayes. BLUP. It's always the same thing: don't look at a group as if it were alone in the world. In R, you get the shifts with ranef, and the finished levels with coef. And next time, we'll do this with slopes.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Tau squared one, sigma squared four, four measurements. How large is the weight?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Its own mean is ten, the common mean is six. What does the model say?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Which group is pulled the most?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: one half.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: eight.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: the smallest one.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "The less a group knows, the more it borrows from the others.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

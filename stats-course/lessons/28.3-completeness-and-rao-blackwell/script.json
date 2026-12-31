@@ -1,0 +1,178 @@
+{
+ "title": "28.3 Completeness and Rao-Blackwell",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Rao-Blackwell: How to Improve a Silly Estimator | Statistics 28.3",
+  "about": "Take the silliest estimator you can think of, average it over everything that doesn't matter, and it becomes excellent. Rao-Blackwell, completeness, and why unbiased isn't always sensible.",
+  "learn": [
+   "A silly estimator",
+   "Rao and Blackwell's trick",
+   "Why it can't get worse",
+   "Completeness",
+   "The tanks once more",
+   "When unbiased is absurd"
+  ],
+  "references": [
+   "Blackwell, 1947: https://doi.org/10.1214/aoms/1177730497",
+   "Lehmann and Casella, Theory of Point Estimation: https://doi.org/10.1007/b98854",
+   "Stanford Statistics 200, lecture notes: https://web.stanford.edu/class/archive/stats/stats200/stats200.1172/lectures.html"
+  ],
+  "tags": [
+   "rao-blackwell",
+   "completeness",
+   "lehmann-scheffe",
+   "umvu",
+   "unbiased estimator",
+   "basu theorem"
+  ],
+  "next": "28.4 Fisher information"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "An emergency phone line. About two calls come in every night, sometimes none, sometimes five. You've got the numbers of ten nights. You'd like to know: how likely is a night without any call? That matters if you want to plan who sleeps.",
+   "pause": 0.55,
+   "chapter": "Silly"
+  },
+  {
+   "id": "s0l2",
+   "text": "Here's the silliest estimator that I can think of. Look only at the first night. No call? Then my estimate's one. Otherwise zero. I ignore the other nine nights completely! And still, it's unbiased. On average over many repetitions, it's exactly right. Only, it never gives a sensible answer: always nought or one.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Could anyone turn that into something good? Yes! And without thinking about it afresh. There's a machine: you put in any unbiased estimator, and a better one comes out. Calyampudi Rao found it in nineteen forty-five, as a twenty-four-year-old in Calcutta. David Blackwell found it independently, two years later. All it needs is what you know from the last but one lesson: a sufficient statistic.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The sufficient statistic's the total: twenty calls in ten nights. Now imagine all the worlds in which twenty calls came in, too, but were spread differently over the nights. In how many of those was the first night empty? That's what I take the average over.",
+   "pause": 0.55,
+   "chapter": "The trick"
+  },
+  {
+   "id": "s1l2",
+   "text": "Every one of the twenty calls had to miss the first night. Each one does that with nine tenths. So nine tenths to the twenty: zero point one two. That's the new estimator! From nought or one, we've got a sensible number, and it uses all ten nights. For comparison: with exactly two calls a night, the truth would be zero point one three five.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "In formulas: the new estimator's the expected value of the old one, given T. And why can we work that out without knowing the true rate? Because T's sufficient! Given T, nothing depends on the parameter any more. If it weren't, then the unknown would be in the result. That's the whole trick: average over everything that doesn't tell you anything. The noise goes, the information stays.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Does that really get better? Let's try it out. Three thousand times ten nights. Above, the silly estimator: two heaps, at nought and at one. Below, the new one: a narrow heap round the truth. The variance falls from zero point one two to zero point zero zero four. Twenty-nine times smaller!",
+   "pause": 0.55,
+   "chapter": "Never worse"
+  },
+  {
+   "id": "s2l2",
+   "text": "And it can never get worse. That's the law of total variance again, from module six: variance equals the variance between the groups plus the variance within. Averaging removes the part within, completely. What's left is the part between. And the mean stays, so it's still unbiased.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "So Rao and Blackwell say: an estimator that doesn't depend on the sufficient statistic alone is wasting something. You can always repair it. The trick's alive in simulation, too: whatever you can work out exactly, don't roll dice for it. Samplers from module sixteen do that every day. It's called Rao-Blackwellization: a word as long as the idea is short.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Better, fine. But is it the best? Maybe someone else starts with a different silly estimator, and lands somewhere else. That's where the word completeness comes in. A statistic's complete if there's no function of it that's zero on average for every parameter, except zero itself.",
+   "pause": 0.55,
+   "chapter": "Complete"
+  },
+  {
+   "id": "s3l2",
+   "text": "It sounds dry, but the picture's simple. Suppose two different estimators based on T were both unbiased. Then their difference would be zero on average, always. And if T's complete, then the difference is zero. So the two are the same! There's only one. Lehmann and Scheffé: an unbiased estimator that depends only on a complete sufficient statistic is the best unbiased estimator. The one and only.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And what does incomplete look like? Take two measurements of the same thing. Their difference is zero on average, whatever the truth's like. So there's something in the data that's only noise. A complete statistic has no such ballast left. In an exponential family with a full range of parameters, the natural statistic's always complete. So the mean's the best unbiased estimator for the normal distribution's mean, and the total for Poisson.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Do you remember the tanks from module eight? Four serial numbers: nineteen, forty, forty-two, sixty. How many tanks are there? A silly estimator: twice the first number, minus one. Unbiased, since on average, the first number's in the middle. It says thirty-seven. But number sixty's been seen!",
+   "pause": 0.55,
+   "chapter": "Tanks"
+  },
+  {
+   "id": "s4l2",
+   "text": "Now into the machine. The maximum's sufficient: sixty. Given the maximum, the first number's sixty itself with a probability of one quarter. Otherwise, it's any number from one to fifty-nine, thirty on average. That makes thirty-seven and a half. Times two, minus one: seventy-four.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Seventy-four! That's exactly the formula from module eight: the maximum, plus the average gap. Back then, it was a clever idea. Now it's the end of the road: the maximum's complete, so there's no better unbiased estimator. The Allied statisticians were on the optimum. And look at how little cleverness it takes: start with rubbish, average, done. The theory does the thinking.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So is unbiased the goal? Watch out. Same phone line, but only a single night. You want to estimate how likely two empty nights in a row are. The one and only unbiased estimator's this: minus one to the power of the number of calls. No joke!",
+   "pause": 0.55,
+   "chapter": "Absurd"
+  },
+  {
+   "id": "s5l2",
+   "text": "Two calls: the estimate's plus one, so for sure. Three calls: minus one. A negative probability! On average over all nights, that's exactly right. In every single one, it's complete nonsense. The best unbiased estimator can be absurd.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Unbiased is a property of the average over all worlds, but you live in one. Maximum likelihood would have a small bias here, and would always be sensible. So the theory hands you a tool, and a warning. And one more present, Basu's theorem: whatever's complete and sufficient is independent of everything that knows nothing about the parameter. That's why mean and standard deviation are independent for the bell curve, and why the t test works. Take this with you: average over what tells you nothing. And next, we ask how much there is to know at all.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. An estimator uses only half the data. Can Rao-Blackwell help?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. You apply the machine twice with the same T. What happens the second time?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Is the best unbiased estimator always the best estimator?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: yes, take its average given the sufficient statistic.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: nothing more. It already depends only on T.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. A little bias can make it much better.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Average over everything that tells you nothing. The noise goes, the information stays.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

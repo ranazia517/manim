@@ -1,0 +1,178 @@
+{
+ "title": "6.4 Bernoulli and binomial",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "The Binomial Distribution, and Why Airlines Overbook | Statistics 6.4",
+  "about": "Yes or no, repeated n times: how many yeses do you get? That is the binomial distribution. We build it from a quiz that you answer by pure guessing, see its shape move, find its mean and its spread without any long calculation, use it to decide how many tickets an airline can sell, and learn the four conditions that people forget.",
+  "learn": [
+   "Bernoulli: one yes or no",
+   "Guessing in a quiz",
+   "The binomial formula, piece by piece",
+   "Mean np and variance np(1-p)",
+   "How many tickets can an airline sell?",
+   "The four conditions"
+  ],
+  "references": [
+   "Joseph Blitzstein and Jessica Hwang, Introduction to Probability, chapter 3: https://projects.iq.harvard.edu/stat110",
+   "NIST/SEMATECH e-Handbook of Statistical Methods (free): https://www.itl.nist.gov/div898/handbook/",
+   "Diez, Cetinkaya-Rundel and Barr, OpenIntro Statistics (free): https://www.openintro.org/book/os/",
+   "R documentation, Binomial: https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html"
+  ],
+  "tags": [
+   "binomial distribution",
+   "bernoulli",
+   "overbooking",
+   "dbinom",
+   "probability of k successes"
+  ],
+  "next": "6.5 Geometric and negative binomial"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "A click, or no click. A sale, or no sale. Healed, or not healed. The smallest random variable there is: one for yes, and zero for no. It is called a Bernoulli variable.",
+   "pause": 0.55,
+   "chapter": "Yes or no"
+  },
+  {
+   "id": "s0l2",
+   "text": "It has only one dial: p, the chance of a yes. Its expected value is exactly p. A proportion is the mean of zeros and ones. You know that already.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "And its variance is p times one minus p. Turn the dial. At zero and at one, nothing is uncertain. In the middle, at one half, the uncertainty is largest. That is why close elections are so hard to call.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Ten questions, with four answers each. You know nothing, and you only guess. Every question is a Bernoulli variable with a chance of one quarter. How many do you get right?",
+   "pause": 0.55,
+   "chapter": "Guessing in a quiz"
+  },
+  {
+   "id": "s1l2",
+   "text": "Let us take exactly three. One way: the first three are right, and the other seven are wrong. One quarter, three times. Three quarters, seven times. Multiplied, that is only about two in a thousand.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "But the three right ones could be anywhere. How many ways are there? Ten choose three: a hundred and twenty. And a hundred and twenty times this small number makes twenty-five percent.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Do that for every possible number, and you have the binomial distribution. N choose k: the number of ways. P to the k: the yeses. And one minus p, for all the others.",
+   "pause": 0.55,
+   "chapter": "The formula"
+  },
+  {
+   "id": "s2l2",
+   "text": "For our quiz, the most likely result is two. Zero happens in about six percent of all cases. And five or more, only in eight.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Now play with the dials. A larger p moves the hill to the right. At one half, it is symmetric. And with more questions, it becomes smoother and smoother, and it begins to look like a bell. Remember that. It is no accident.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "How many yeses do you expect? You could calculate a terrible sum. Or you remember the hats. The binomial is only a sum of n Bernoulli variables. Each one brings p. So together, n times p.",
+   "pause": 0.55,
+   "chapter": "Mean and spread"
+  },
+  {
+   "id": "s3l2",
+   "text": "Ten questions, one quarter each: two and a half. And because the questions are independent, the variances add up as well. N times p times one minus p.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Try it with a coin and four hundred tosses. The expected number is two hundred. The variance is one hundred, so the standard deviation is ten. Two hundred and seven heads? Completely normal. Two hundred and sixty? That is six standard deviations away. Look at the coin.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "An aeroplane with one hundred seats. The airline knows that about eight percent of the passengers do not come. So why not sell a few tickets more?",
+   "pause": 0.55,
+   "chapter": "105 tickets, 100 seats"
+  },
+  {
+   "id": "s4l2",
+   "text": "It sells a hundred and five. How many people come? Binomial, with n a hundred and five, and p point nine two. The mean is ninety-seven. And the chance that somebody has to stay behind is seven percent.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "With a hundred and eight tickets, it would be thirty-six percent. Now the airline can compare. An empty seat costs something, and so does an angry passenger. But look at the assumption: everyone decides alone. A family of five comes together, or not at all.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Before you use it, ask four questions. Is the number of tries fixed? Are there only two results? Is p always the same? And are the tries independent?",
+   "pause": 0.55,
+   "chapter": "Four conditions"
+  },
+  {
+   "id": "s5l2",
+   "text": "Drawing cards without putting them back? Then p changes. That is another distribution, the hypergeometric. Patients in the same hospital? They are alike. Then the real spread is larger than the formula says.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "In R, you write d binom for one number, and p binom for at most. For five or more, take one, minus at most four. Here, a small mistake of one is the most common mistake of all.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. One in ten visitors buys something. Fifty visitors come. How many buyers do you expect?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. And how large is the standard deviation?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. You ask thirty people from five families. Is the number of yeses binomial?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: fifty times point one. Five.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: fifty times point one times point nine is four point five. The root is about two point one.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: probably not. Families are alike, so the answers are not independent.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "The binomial counts the yeses in n independent tries, each with the same chance p.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

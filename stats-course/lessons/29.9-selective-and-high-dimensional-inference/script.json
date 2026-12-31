@@ -1,0 +1,180 @@
+{
+ "title": "29.9 Selective and high-dimensional inference",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Inference After Selection: Winner's Curse, Debiased Lasso and Knockoffs | Statistics 29.9",
+  "about": "You search a hundred variables for the best ones, and then you test them with the same data. That's what everybody does, and it's wrong. Four ways of doing it honestly, with one simulated example throughout.",
+  "learn": [
+   "The best of twenty",
+   "The winner's curse",
+   "Split, or pay",
+   "The debiased lasso",
+   "Knockoffs",
+   "Which one, when"
+  ],
+  "references": [
+   "Berk et al., Valid post-selection inference: https://doi.org/10.1214/12-AOS1077",
+   "Lee et al., exact inference after the lasso: https://doi.org/10.1214/15-AOS1371",
+   "Zhang and Zhang, 2013: https://doi.org/10.1111/rssb.12026",
+   "Barber and Candès, knockoffs: https://doi.org/10.1214/15-AOS1337",
+   "Candès et al., Panning for gold: https://doi.org/10.1111/rssb.12265"
+  ],
+  "tags": [
+   "selective inference",
+   "winner's curse",
+   "debiased lasso",
+   "knockoffs",
+   "high-dimensional statistics",
+   "data splitting"
+  ],
+  "next": "29.10 U-statistics and rank theory"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "You've got twenty possible causes. You look at all of them, pick the one with the strongest connection, and test this one. P's below five percent. Can you believe it?",
+   "pause": 0.55,
+   "chapter": "Best"
+  },
+  {
+   "id": "s0l2",
+   "text": "Let's try it with pure noise. Twenty variables without any effect. The largest z value among them is two point two on average! And in sixty-four percent of cases, it's 'significant'. Of course it is: you didn't take any variable, you took the one that looked best by chance.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "The formula for the p-value doesn't know that you've been searching. It believes that you'd named this one before you saw the data. That's the core of the whole problem: the question comes from the same data as the answer. Stepwise regression does this automatically, ten times in a row, and then prints beautiful little stars. The p-values in that table mean nothing.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "It gets worse if you look at the size of the effect. Say there really is an effect, of one standard error. You only report it if it's significant. What do you report on average? Two point five! Two and a half times the truth. That's the winner's curse.",
+   "pause": 0.55,
+   "chapter": "Curse"
+  },
+  {
+   "id": "s1l2",
+   "text": "The name comes from oil auctions: whoever wins the auction has usually paid too much, since the winner's the one who overestimated the most. In science, it's the effects in the headlines that shrink when somebody repeats the study. Not because of fraud. Simply because only the lucky ones were picked.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "The interval doesn't help either. If the truth's one, and you only look at the significant ones, the ninety-five percent interval covers it in just eighty-five percent. With a strong effect, there's hardly any problem: at three standard errors, the exaggeration's only nine percent. The curse hits weak studies hardest. So the smaller the study, the less you should believe its spectacular effect.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "The simplest honest way: split the data. Search in the first half, whatever you like, with whatever method, even by eye. Then test in the second half, which has never seen the search. Everything there's valid, with ordinary formulas. The price: half the data for each step.",
+   "pause": 0.55,
+   "chapter": "Split"
+  },
+  {
+   "id": "s2l2",
+   "text": "The second way: pay for the search. Make the intervals so wide that they hold for every model that you could have picked. That's called P O S I, and it's Scheffé's idea, taken further. Very safe, but very wide.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "The third way's more elegant: compute conditionally. 'Given that the lasso chose exactly these variables, how is the coefficient distributed?' That's no longer a bell curve, it's a bell curve that's been cut off at the edges. And that can be computed exactly. That's conditioning again, like Fisher's test. The selection becomes part of the calculation. The intervals are honest, but sometimes enormously long.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Now many variables. Our example: two hundred cases, a hundred variables. The first ten have a real effect, ninety don't. The lasso picks sixteen: all ten real ones, and six false ones. And the coefficients are too small, that's the price of shrinking. One true effect of point three? The lasso says point oh eight.",
+   "pause": 0.55,
+   "chapter": "Debias"
+  },
+  {
+   "id": "s3l2",
+   "text": "Can you get honest intervals from this? In two thousand and fourteen, several groups found the way: put back what the lasso took off. For each variable, you work out how strongly the residuals still point in its direction, cleaned of all the other variables. You add that on.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "The result: an estimate that isn't exactly zero anywhere any longer, but that's unbiased and nearly normally distributed. With a standard error. With an interval. In our example, the intervals cover the truth in ninety-seven of a hundred cases. That's astonishing, because it even works with more variables than cases, as long as only a few of them matter. It's called the debiased, or the desparsified, lasso.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "And now an idea that's so clever, you have to smile. For each of the hundred variables, make a fake. A knockoff: same distribution, same relations to all the others, but certainly without any effect, because you've invented it. Then let the original and the fake compete in the same lasso.",
+   "pause": 0.55,
+   "chapter": "Knockoffs"
+  },
+  {
+   "id": "s4l2",
+   "text": "For each pair, look at who wins. If the variable's really important, the original beats its fake clearly. If it's worthless, it's a coin toss: sometimes one's ahead, sometimes the other. So the fakes that win show you how many of the winning originals are only lucky ones!",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Look at our example. To the right: the originals that won. To the left: the fakes. Move the limit until the estimated share of false ones is ten percent. Eleven variables remain: all ten real ones, and a single false one. No p-values, no bell curve for the coefficients, and it also works with random forests or neural networks instead of the lasso. The only thing you need to know is how the variables themselves are distributed.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Which way's the right one? If you've got lots of data: split. Nothing's simpler, and everybody understands it. If you want an interval for one certain variable that you'd named beforehand, with a hundred others in the background: the debiased lasso.",
+   "pause": 0.55,
+   "chapter": "When"
+  },
+  {
+   "id": "s5l2",
+   "text": "If you want a list with a guarantee, not more than ten percent false: knockoffs. And if you've already chosen, and there isn't any new data: conditional inference. And always, even without mathematics: write down how many things you tried. 'We looked at forty variables and report three' is an honest sentence that readers can work with.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Take this with you: whoever searches and tests with the same data is fooling themselves. The winner's too good to be true. Split, pay, condition, or put up fakes as guards. And the best of all is still a second study, with a question written down beforehand. One thing's still missing in this module: where do the rank tests come from, and why are they so astonishingly good?",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. You search in the first half and test in the second. Do you have to correct for the search?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. A small study finds an enormous effect, p's point oh four. What do you expect from the repetition?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. In a knockoff analysis, forty originals win and forty fakes. What do you conclude?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: no.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: a much smaller effect.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: nothing's been found.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "If the data chose the question, they mustn't answer it as if nothing had happened.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

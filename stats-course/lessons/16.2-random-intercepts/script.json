@@ -1,0 +1,178 @@
+{
+ "title": "16.2 Random intercepts",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Random Intercepts: Your First Mixed Model, Step by Step | Statistics 16.2",
+  "about": "Eighteen drivers, ten days, hardly any sleep. Every day their reaction gets slower, but each one starts from a different level. We build the random intercept model from this picture, read its output line by line, and understand why the effect of the days suddenly becomes more certain, not less.",
+  "learn": [
+   "The sleep laboratory",
+   "Everyone has a level",
+   "The model",
+   "What does random mean?",
+   "Reading the output",
+   "Why it became more certain"
+  ],
+  "references": [
+   "Laird and Ware, Random-effects models for longitudinal data, 1982: https://doi.org/10.2307/2529876",
+   "Sleep study data, R package lme4: https://vincentarelbundock.github.io/Rdatasets/doc/lme4/sleepstudy.html",
+   "Bates and colleagues, lme4, 2015: https://doi.org/10.18637/jss.v067.i01"
+  ],
+  "tags": [
+   "random intercept",
+   "mixed model",
+   "lme4",
+   "sleep study",
+   "random effects",
+   "repeated measures"
+  ],
+  "next": "16.3 Partial pooling"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Eighteen lorry drivers come to a sleep laboratory. Night after night, they may only sleep three hours. And every day, their reaction time is measured.",
+   "pause": 0.55,
+   "chapter": "The sleep lab"
+  },
+  {
+   "id": "s0l2",
+   "text": "One hundred eighty points. You draw one line through it: each day, the reaction gets ten and a half milliseconds slower. The scatter around it is enormous, forty-eight milliseconds.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "But now give each driver a colour. Then you see it: this one's always fast. That one's always slow. The points of a driver stay together. This huge scatter isn't really chance: most of it is simply, who is it? The one line treats everyone like the average. And nobody is the average.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "So give everyone their own level. Here are nine of the eighteen, each one in a small picture.",
+   "pause": 0.55,
+   "chapter": "A level each"
+  },
+  {
+   "id": "s1l2",
+   "text": "The simple idea: all the lines have the same slope, but each may be shifted up or down. The slope says: what does a night without sleep do? The shift says: who are you?",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Three hundred nine is far below, three hundred thirty-seven far above. And already, the scatter around the lines falls from forty-eight to thirty-one milliseconds. Eighteen parallel lines through one cloud.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "As a formula, it looks like this. The reaction of driver j on day i: a common level, plus the common slope times the day. Plus u j: the shift of this driver. Plus the rest, epsilon: this one measurement.",
+   "pause": 0.55,
+   "chapter": "The model"
+  },
+  {
+   "id": "s2l2",
+   "text": "And now the decisive line. The eighteen shifts aren't eighteen separate unknown numbers. They come from a bell curve around zero, with a standard deviation of its own: tau.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "So the model estimates one number for the differences between people, tau, and one for the scatter within a person, sigma. Two sources of randomness, two levels. The common part is called fixed effects. The shifts are the random effects. And because both are in it, it's called a mixed model.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "The word random confuses almost everyone. The drivers aren't random. They're eighteen real people. What it means is: they stand for a larger population.",
+   "pause": 0.55,
+   "chapter": "Random?"
+  },
+  {
+   "id": "s3l2",
+   "text": "You don't really want to know anything about driver three hundred nine. You want to know how much people differ. Tomorrow a nineteenth could come, and the model has an answer for them: somewhere around the mean, plus or minus thirty-seven.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "A rule of thumb: random, if the groups could be exchanged for others, and if there are enough of them. Five is little, ten is better. Fixed, if you're interested in exactly these groups. Drug A against placebo: fixed. Man or woman: fixed. Hospitals, schools, people, days: usually random. If you're in doubt, ask: would I want to say something about new ones?",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "In R, it's one line. After the ordinary formula comes a bracket: one, vertical bar, subject. The one stands for the level. Behind the bar: who the groups are.",
+   "pause": 0.55,
+   "chapter": "The output"
+  },
+  {
+   "id": "s4l2",
+   "text": "The output has two parts. First, the random effects: subject, standard deviation thirty-seven. Residual: thirty-one. From the two, you can calculate the ICC: thirty-seven squared, divided by the sum of both squares: zero point five nine. So once the days are accounted for, almost sixty percent of the variance is: who is it?",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Then the fixed effects, and you read them like any regression. Two hundred fifty-one milliseconds at the beginning. Ten point five more per day, with a standard error of zero point eight. In Python, statsmodels calls this mixed L M, and the groups have their own argument.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "And did you notice something odd? In the last lesson, respecting the groups made the standard error larger. Here it's become smaller: from one point two four to zero point eight. Why?",
+   "pause": 0.55,
+   "chapter": "More certain?"
+  },
+  {
+   "id": "s5l2",
+   "text": "Because the question's a different one. The girls' schools were a difference between the groups. The day is a difference within each person. Every driver is their own comparison. Whether they're generally fast or slow drops out.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "It's the paired t-test, only grown up! So remember: grouping costs you certainty with questions between the groups, and gives you certainty with questions within them. But one thing's still wrong here. Do all the drivers really tire equally fast? Look at the pictures once more. That's the lesson after next.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Subject standard deviation three, residual four. How large is the ICC?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Twelve hospitals from a whole country. Random or fixed?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Each patient gets both creams, one per arm. Does the grouping help or cost?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: nine of twenty-five, zero point three six.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: random.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: it helps. It's within the patient.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Everyone has their own level, and all the levels come from one distribution.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

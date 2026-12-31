@@ -1,0 +1,178 @@
+{
+ "title": "15.7 Poisson regression",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Poisson Regression Explained: Counts, Rates and Offsets | Statistics 15.7",
+  "about": "How do you compare counts from groups of different sizes, watched for different lengths of time? With the famous study of British doctors who smoked, we build a Poisson regression, turn slopes into rate ratios, use the offset for person-years, and find an interaction that the average hides.",
+  "learn": [
+   "A line for counts",
+   "Rates, not counts",
+   "The offset",
+   "British doctors",
+   "The effect changes with age",
+   "Checking and using it"
+  ],
+  "references": [
+   "Doll and Hill, Mortality in relation to smoking: ten years' observations of British doctors, 1964: https://doi.org/10.1136/bmj.1.5395.1399",
+   "Breslow data, package boot in R: https://vincentarelbundock.github.io/Rdatasets/doc/boot/breslow.html",
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/"
+  ],
+  "tags": [
+   "poisson regression",
+   "count data",
+   "rate ratio",
+   "offset",
+   "person-years",
+   "smoking"
+  ],
+  "next": "15.8 Counts that vary too much"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "How many accidents, how many emails, how many deaths? You already know the Poisson distribution: things that happen independently of each other, and that you count. One number is enough for it: the mean.",
+   "pause": 0.55,
+   "chapter": "A line for counts"
+  },
+  {
+   "id": "s0l2",
+   "text": "Poisson regression lets this mean depend on something. The logarithm of the mean is a straight line. So the mean itself is an exponential curve. It's never negative. And the spread grows with it, exactly as counting demands.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Reading the slope: e to the power of it, and you have a factor. If the slope is zero point three, then each step multiplies the mean by one point three five. Plus thirty-five percent. We call that a rate ratio. No odds, no detours. It says exactly what people understand.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Nineteen fifty-one. Richard Doll and Bradford Hill write to all the doctors in Britain: do you smoke? Then they wait, and count for ten years who dies of heart disease.",
+   "pause": 0.55,
+   "chapter": "Rates"
+  },
+  {
+   "id": "s1l2",
+   "text": "Smokers: six hundred thirty deaths. Non-smokers: one hundred one. Six times as many! But stop. There were many more smokers. You have to ask: how many were being watched, and for how long?",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "For that, there's a wonderful unit: the person-year. One person for one year. Ten people for ten years: a hundred person-years. The smokers came to one hundred forty-two thousand, the others to thirty-nine thousand. So per thousand years: four point four against two point six. That's a rate. The ratio: one point seven, not six.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "How does the time get into the model? You could divide the counts by the years, and take the rate as the answer. But then the model no longer knows how sure each number is. Two deaths in a thousand years and two hundred in a hundred thousand: the same rate, but not the same knowledge.",
+   "pause": 0.55,
+   "chapter": "The offset"
+  },
+  {
+   "id": "s2l2",
+   "text": "So leave the count as it is, and put the time on the other side. The expected number is the rate times the time. In logarithms, times becomes plus: the logarithm of the time is simply added. With no slope of its own, it's fixed at one.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "This piece is called the offset. It's the fair starting line: twice the time, twice the expected deaths, before anyone talks about smoking. In R, you write offset of log years. And don't forget the logarithm! That's the most common mistake here. Offsets fit everywhere: per inhabitant, per kilometre, per page.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "One thing is missing: age. Smokers and non-smokers weren't equally old. And with age, the rate rises enormously. So age goes into the model, in five groups.",
+   "pause": 0.55,
+   "chapter": "The doctors"
+  },
+  {
+   "id": "s3l2",
+   "text": "The result: at the same age, smokers die of heart disease one point four three times as often. The interval goes from one point one five to one point seven six. So of the one point seven from before, a part was simply age.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And age itself? Compared with the youngest: four times, fourteen times, twenty-nine times, forty times. An exponential function: no problem for this model. That was one of the great studies of the last century. For lung cancer, the ratio was even far larger. And it began with a letter and a lot of patient counting.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "But is the one point four three true for everyone? Let's draw the rates for each age group, on a logarithmic scale. If the model's right, the two lines should be parallel.",
+   "pause": 0.55,
+   "chapter": "Look closer"
+  },
+  {
+   "id": "s4l2",
+   "text": "They aren't. Among the youngest, smokers die more than five times as often. Then twice, one and a half times, one point four. And among those over seventy-five: zero point nine. The lines meet.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "The model had warned us: the deviance is twelve, with four degrees of freedom. It should be about four. So there's an interaction. The relative effect shrinks with age, because in old age, many other things kill you as well. In extra deaths per year, though, the difference grows for a long time. Both are true. So never report just one single ratio, if the picture shows five.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Three checks before you trust a Poisson regression. One: is the deviance about as large as the degrees of freedom? If it's much larger, the counts vary too much. That's the next lesson.",
+   "pause": 0.55,
+   "chapter": "Using it"
+  },
+  {
+   "id": "s5l2",
+   "text": "Two: are the events really independent? Infections aren't: one person infects the next. Three: is a straight line on the logarithmic scale right? Look at the residuals, take a spline if you need one.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And two extras. First, it also works for tables. The chi-square test on a cross table is secretly a small Poisson regression. Second, a trick: with yes or no answers, it gives you risk ratios directly, instead of odds ratios. Only the standard errors have to be robust then. Many medical journals like to see that. So count, divide by the time, and look at every group separately.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The slope is zero point seven. By what factor does the mean change per step?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Twenty accidents in five years, thirty in ten. Which street is more dangerous?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. What goes into the offset?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: about two.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: the first. Four a year against three.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: the logarithm of the time, or of the size.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Count, but compare rates: the time goes in as an offset.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

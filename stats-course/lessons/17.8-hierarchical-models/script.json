@@ -1,0 +1,178 @@
+{
+ "title": "17.8 Hierarchical models",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Bayesian Hierarchical Models: The Eight Schools Example | Statistics 17.8",
+  "about": "Eight schools test the same coaching programme, and one reports a gain of 28 points. Is it a miracle? The most famous example in Bayesian statistics shows how groups learn from each other, what a prior on a prior is, and why the winner shrinks.",
+  "learn": [
+   "Eight schools",
+   "A prior for the priors",
+   "The middle again",
+   "How much to pull?",
+   "Who's the best?",
+   "Layers everywhere"
+  ],
+  "references": [
+   "Gelman and colleagues, Bayesian Data Analysis, chapter 5, free online: https://sites.stat.columbia.edu/gelman/book/",
+   "Gelman, Prior distributions for variance parameters, 2006: https://doi.org/10.1214/06-ba117a",
+   "Robinson, That BLUP is a good thing, 1991: https://doi.org/10.1214/ss/1177011926"
+  ],
+  "tags": [
+   "eight schools",
+   "hierarchical model",
+   "bayesian multilevel",
+   "partial pooling",
+   "shrinkage",
+   "hyperprior"
+  ],
+  "next": "17.9 Bayes factors"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "In the late nineteen seventies, eight American schools tested a coaching programme for the college entrance exam. Each one ran its own experiment, and reported by how many points the pupils improved.",
+   "pause": 0.55,
+   "chapter": "Eight schools"
+  },
+  {
+   "id": "s0l2",
+   "text": "School A: twenty-eight points. That's a lot! School C: minus three. But look at the standard errors: between nine and eighteen points. Not a single one is clearly different from zero.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "So what do you tell the head of school A? That the programme brings twenty-eight points? Or nearly eight, like the average of all? You know both extremes from the last module, and you know that both are wrong. Now we'll solve it the Bayesian way, with full uncertainty. This example's in every textbook, because everything's in it.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Build a model with two storeys. At the bottom are the data: every school's measured value scatters around its true effect, theta. We know that scatter: it's the standard error.",
+   "pause": 0.55,
+   "chapter": "Two storeys"
+  },
+  {
+   "id": "s1l2",
+   "text": "On the upper storey: the eight true effects come from a common distribution, with a mean mu and a spread tau. How different are such schools, really?",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "And now comes the Bayesian step. We don't know mu and tau, either. So they get priors, too. A prior for the parameters of a prior: that's called a hyperprior. Sounds like an endless ladder, but two storeys are usually enough. Then everything flows together: the data of all eight schools say something about mu and tau. And mu and tau say something about each school.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "And what comes out? The twenty-eight points of school A become eleven. The minus three of school C become plus six.",
+   "pause": 0.55,
+   "chapter": "The middle"
+  },
+  {
+   "id": "s2l2",
+   "text": "All of them move closer together, between five and eleven. That's shrinkage. The data simply don't give any more differences than that. But look: the intervals are still wide. School A could have a real effect of thirty, or none.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "So the honest message for the head: your programme probably brings something, around eleven points. Perhaps less, perhaps more. Don't expect twenty-eight. If you had to bet on next year's result, you'd win with the eleven. The Bayesian hill already contains the disappointment that usually comes the year after.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "How does the model know how strongly to pull? That depends on tau, the true spread of the schools. If tau's zero, they're all the same, and everything collapses into one point. If tau's huge, every school stays alone.",
+   "pause": 0.55,
+   "chapter": "How much?"
+  },
+  {
+   "id": "s3l2",
+   "text": "Turn the dial and watch the eight effects. At zero, all of them are at seven point seven. Then they spread out like a fan. Which tau is right? We don't know! The data say: probably small, but five or ten are quite possible, too.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And that's the difference to the classical mixed model. It picks one single tau, the best one. Here, that would be zero, and then all the schools would be exactly the same. Absurd! The Bayesian way averages over all taus, each with its probability. That's why it's so good when there are only a few groups.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Now the parents ask: so is school A the best one? With the raw numbers, it seems obvious. But ask the draws. In each one, look: who's at the top?",
+   "pause": 0.55,
+   "chapter": "Who's best?"
+  },
+  {
+   "id": "s4l2",
+   "text": "In only a quarter of them, it's school A. It's still the favourite, but it's far from certain. And is A better than C, twenty-eight against minus three? In sixty-eight percent of the draws. Hardly more than two to one!",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And did you notice something? We've compared eight schools with each other, and didn't have to correct for multiple testing anywhere. The shrinkage has already done it. The more the noise dominates, the closer everything moves together, and false winners disappear by themselves. For Gelman and others, that's the best answer to the problem of many comparisons.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "This way of building works everywhere. Pupils in classes in schools: three storeys. Players in teams. Patients in clinics in countries. Products in categories in shops.",
+   "pause": 0.55,
+   "chapter": "Everywhere"
+  },
+  {
+   "id": "s5l2",
+   "text": "And also meta-analysis: every study's a school. In module twenty-four, you'll see the same eight lines again under another name. One practical tip: such models can be hard for the sampler. If tau's small, the space gets as narrow as a funnel. Then you write the model a little differently: theta is mu, plus tau times a standard normal value. That's called non-centred. In brms, it happens automatically.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And the most important thing: don't ask whether you should use a hierarchical model. Ask what reason you'd have not to. Now, how do you compare two models, or two hypotheses? That's the next lesson, and it's a minefield.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The spread tau is very large. How much do the schools borrow?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. A school with a tiny standard error. Is it pulled a lot?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Twenty studies on one drug. What are the schools here?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: hardly anything.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: no. It speaks for itself.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: the studies.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Give the groups a common prior, and let the data say how alike they are.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "title": "13.5 Curves with a linear model",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Polynomial Regression: Curves With a Linear Model | Statistics 13.5",
+  "about": "New houses are expensive, old ones too, and the ones from the seventies are cheap. One extra column with the squares, and the linear model follows the curve. We read the turning point, clean up the numbers by centring, and see why a polynomial of degree ten is a bad friend.",
+  "learn": [
+   "The truth has a bend",
+   "Linear in what?",
+   "Reading a curve",
+   "Centring",
+   "Too much bending",
+   "A calm recipe"
+  ],
+  "references": [
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/",
+   "Cetinkaya-Rundel and Hardin, Introduction to Modern Statistics (free): https://openintro-ims.netlify.app/",
+   "NIST, Linear Least Squares Regression: https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm"
+  ],
+  "tags": [
+   "polynomial regression",
+   "quadratic term",
+   "centering",
+   "overfitting",
+   "turning point",
+   "nonlinear"
+  ],
+  "next": "13.6 Logs in a regression"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "How does the age of a house change the rent? New houses are expensive. The ones from the seventies are cheap. And beautiful old ones, with high ceilings, are expensive again.",
+   "pause": 0.55,
+   "chapter": "A bend"
+  },
+  {
+   "id": "s0l2",
+   "text": "A straight line through it is almost flat. It says: the age hardly matters. What nonsense!",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "So we give the model one more column: age squared. Nothing else. And look what happens: the line bends, and lies down in the middle of the dots. A linear model has just drawn a curve.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "But why is it still called a linear model? Because linear isn't about the x. It's about the betas. Each beta is simply multiplied by a column, and everything is added up.",
+   "pause": 0.55,
+   "chapter": "Linear in what?"
+  },
+  {
+   "id": "s1l2",
+   "text": "What's in the column, the model doesn't care. It can be age, or age squared, or the square root, or the cosine. For the matrix, it's just numbers. The same formula, the same shadow, the same standard errors.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "What would not be linear any more? If a beta were in the exponent, or inside a fraction. Then there's no simple formula any more, and the computer has to search step by step.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Our result: sixteen, minus zero point two times age, plus zero point zero zero two times age squared. How do you read that? Never piece by piece! You can't change the age, and hold the age squared fixed at the same time.",
+   "pause": 0.55,
+   "chapter": "Reading a curve"
+  },
+  {
+   "id": "s2l2",
+   "text": "Look at the slope instead. It's different everywhere: minus zero point two, plus zero point zero zero four times age. At ten years, the rent still falls, by sixteen cents per year. At eighty years, it rises, by twelve cents.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "And in between is the turning point. Minus b, over two c: zero point two, over zero point zero zero four. Fifty years. There the house is at its cheapest. But please check whether the turning point lies in the middle of your data. If not, then it's not a turning point, just the end of a bend.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Age, and age squared, run almost in step. Correlation: zero point nine seven. If one is large, so is the other. That makes the single numbers shaky, and their standard errors huge.",
+   "pause": 0.55,
+   "chapter": "Centring"
+  },
+  {
+   "id": "s3l2",
+   "text": "The trick again: first subtract the average, and then square. Now minus forty and plus forty have the same square. The connection forms a parabola, and the correlation falls to zero.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "The curve itself doesn't change by a hair. Same predictions, same R squared. But now the coefficient of age means something: the slope for a house of average age. And one more tip: calculate in decades instead of years. Then you don't have to count zeros behind the point.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "If a square helps, does a tenth power help even more? Let's try it. With fifteen dots. Degree one: too stiff. Degree two: good. Degree five: hmm, a bit nervous. Degree ten: now the curve goes through almost every dot!",
+   "pause": 0.55,
+   "chapter": "Too much"
+  },
+  {
+   "id": "s4l2",
+   "text": "R squared goes up and up. But between the dots, the curve swings wildly. And at the edges, it shoots off to the ceiling, or into the cellar. For a house of one hundred and ten years, it would predict complete nonsense.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "High powers have a second problem: one single dot on the left moves the curve on the far right. So more than three is almost never a good idea. For really complicated bends there's something better: splines, small pieces of curve, neatly joined. That's in the next module.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So here's the calm recipe. Draw first. Do you see a bend in the residuals, or do you expect one? Then centre, and add the square.",
+   "pause": 0.55,
+   "chapter": "Recipe"
+  },
+  {
+   "id": "s5l2",
+   "text": "Always keep the lower powers in the model, even if their p-value is ugly. Without the simple x, you'd force the turning point to sit exactly at zero. And test the curve as a whole: is the model with a square better than without it?",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Then draw the curve, with its band, only as far as your data goes. A picture says more here than three coefficients. In the code, you write a capital I around the square. That tells the computer: calculate this, please, before you do the regression.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Ten minus six x, plus x squared. Where is the turning point?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Is y equals a plus b times the logarithm of x a linear model?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Degree ten gives the largest R squared. Do you take it?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: at three.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: yes, it's linear in a and b.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. It also learns the noise.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Linear means linear in the betas. The columns may be as curved as you like.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

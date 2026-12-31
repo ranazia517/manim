@@ -1,0 +1,436 @@
+1
+00:00:02,300 --> 00:00:05,290
+Prior times likelihood: that's a formula.
+
+2
+00:00:05,370 --> 00:00:08,300
+You can put in any value,
+and out comes a height.
+
+3
+00:00:08,380 --> 00:00:11,760
+So you know the shape of the
+mountain, point by point.
+
+4
+00:00:11,840 --> 00:00:15,761
+What you don't know is its total area,
+because that's the terrible integral.
+
+5
+00:00:16,311 --> 00:00:18,730
+And your computer can only do one thing:
+
+6
+00:00:18,810 --> 00:00:24,060
+uniform random numbers between zero
+and one. For the famous distributions,
+
+7
+00:00:24,140 --> 00:00:29,901
+like the normal, somebody's built a clever
+converter. For your mountain, nobody has.
+
+8
+00:00:30,451 --> 00:00:35,170
+So the question is: how do you get draws
+that lie exactly like this mountain,
+
+9
+00:00:35,250 --> 00:00:38,020
+many where it's high, few where it's low?
+
+10
+00:00:38,100 --> 00:00:40,660
+If you only know heights,
+and not even the area?
+
+11
+00:00:40,740 --> 00:00:45,150
+There are two old answers, both from
+the time around the Second World War.
+
+12
+00:00:45,230 --> 00:00:48,136
+We'll look at them with a
+mountain that's got two summits.
+
+13
+00:00:49,136 --> 00:00:52,020
+The first idea is from John von Neumann.
+
+14
+00:00:52,100 --> 00:00:57,120
+Put a box over the mountain. Throw darts
+into the box, completely at random.
+
+15
+00:00:57,200 --> 00:01:01,872
+If a dart lands under the curve, keep it.
+If it lands above, throw it away.
+
+16
+00:01:02,422 --> 00:01:06,060
+That's all! What remains lies
+evenly under the mountain.
+
+17
+00:01:06,140 --> 00:01:09,070
+And if you now only look
+at the horizontal position,
+
+18
+00:01:09,150 --> 00:01:12,330
+you've got draws from
+exactly this distribution.
+
+19
+00:01:12,410 --> 00:01:16,737
+Not approximately. Exactly.
+And you've never needed the area.
+
+20
+00:01:17,287 --> 00:01:20,450
+In numbers: draw a candidate from the box.
+
+21
+00:01:20,530 --> 00:01:24,990
+Calculate the height of the curve there,
+divided by the height of the box.
+
+22
+00:01:25,070 --> 00:01:27,260
+That's the probability of keeping it.
+
+23
+00:01:27,340 --> 00:01:30,320
+This is called rejection
+sampling, or accept-reject.
+
+24
+00:01:30,400 --> 00:01:34,890
+And instead of a box, you can take
+any roof that you can draw from,
+
+25
+00:01:34,970 --> 00:01:37,553
+as long as it lies above
+the mountain everywhere.
+
+26
+00:01:38,553 --> 00:01:41,680
+What does it cost?
+The darts that you throw away.
+
+27
+00:01:41,760 --> 00:01:46,010
+The closer the roof fits, the better.
+With a box over a narrow summit,
+
+28
+00:01:46,090 --> 00:01:51,183
+ninety-five out of a hundred darts can
+be lost. It's not wrong, only slow.
+
+29
+00:01:51,733 --> 00:01:54,520
+But with many dimensions,
+it becomes hopeless.
+
+30
+00:01:54,600 --> 00:01:58,900
+Say your roof is too wide by only
+twenty percent in each direction.
+
+31
+00:01:58,980 --> 00:02:01,920
+In one dimension,
+you keep eighty-three percent.
+
+32
+00:02:02,000 --> 00:02:05,660
+In two: sixty-nine. In ten: sixteen.
+
+33
+00:02:05,740 --> 00:02:10,677
+In fifty: one in nine thousand.
+In a hundred: one in eighty million!
+
+34
+00:02:11,227 --> 00:02:13,440
+Small mistakes multiply.
+
+35
+00:02:13,520 --> 00:02:17,610
+And there's one more danger: if the
+roof isn't above the mountain somewhere,
+
+36
+00:02:17,690 --> 00:02:20,780
+then you cut off the top there,
+without any warning.
+
+37
+00:02:20,860 --> 00:02:24,180
+So rejection's a tool for
+one or two dimensions.
+
+38
+00:02:24,260 --> 00:02:29,253
+There, it's excellent. The function r
+gamma in your computer works like that.
+
+39
+00:02:30,253 --> 00:02:32,820
+The second idea throws nothing away.
+
+40
+00:02:32,900 --> 00:02:36,170
+Draw from something simple,
+for example from a bell.
+
+41
+00:02:36,250 --> 00:02:41,340
+Of course, the points lie in the wrong
+places: too many here, too few there.
+
+42
+00:02:41,420 --> 00:02:43,190
+So give each point a weight:
+
+43
+00:02:43,270 --> 00:02:47,747
+the height of the true curve, divided by
+the height of the curve you've drawn from.
+
+44
+00:02:48,297 --> 00:02:51,270
+Where you've drawn too rarely,
+the weight's large.
+
+45
+00:02:51,350 --> 00:02:53,300
+Where too often, it's small.
+
+46
+00:02:53,380 --> 00:02:57,990
+Then calculate everything with weights:
+means, shares, quantiles.
+
+47
+00:02:58,070 --> 00:03:01,900
+That's importance sampling.
+You know the principle from surveys:
+
+48
+00:03:01,980 --> 00:03:05,449
+if too few young people answered,
+each one of them counts more.
+
+49
+00:03:05,999 --> 00:03:09,440
+And how good is it? If a few points
+carry nearly all of the weight,
+
+50
+00:03:09,520 --> 00:03:14,070
+then you really only have a handful.
+The effective sample size tells you:
+
+51
+00:03:14,150 --> 00:03:18,360
+the sum of the weights, squared,
+divided by the sum of the squared weights.
+
+52
+00:03:18,440 --> 00:03:23,390
+A thousand draws from a bell that's
+too wide: worth six hundred fifty-six.
+
+53
+00:03:23,470 --> 00:03:27,640
+Too narrow by half: three hundred
+fifteen, and with wild jumps.
+
+54
+00:03:27,720 --> 00:03:29,679
+So always draw a bit too wide!
+
+55
+00:03:30,679 --> 00:03:34,090
+Weights can even do something
+that seems like magic.
+
+56
+00:03:34,170 --> 00:03:39,740
+How probable is it that a standard normal
+value's larger than four? A storm surge,
+
+57
+00:03:39,820 --> 00:03:44,481
+a failing bridge, a bankruptcy:
+such questions are about the far tail.
+
+58
+00:03:45,031 --> 00:03:48,530
+The truth: about three point
+two in a hundred thousand.
+
+59
+00:03:48,610 --> 00:03:52,840
+If you simply draw a million values,
+you'll find about thirty-five hits.
+
+60
+00:03:52,920 --> 00:03:56,640
+That's a wobbly number.
+Now the trick: move the bell!
+
+61
+00:03:56,720 --> 00:03:59,200
+Draw around four instead of zero.
+
+62
+00:03:59,280 --> 00:04:02,270
+Half of all points are now
+in the interesting place.
+
+63
+00:04:02,350 --> 00:04:04,039
+And the weights correct the cheating.
+
+64
+00:04:04,589 --> 00:04:09,140
+With only ten thousand draws: three
+point one four in a hundred thousand,
+
+65
+00:04:09,220 --> 00:04:12,050
+plus or minus zero point zero seven.
+
+66
+00:04:12,130 --> 00:04:17,350
+For the same precision, the naive way
+would've needed seventy million draws.
+
+67
+00:04:17,430 --> 00:04:22,979
+Seven thousand times as many! So: search
+where it matters, and calculate it back.
+
+68
+00:04:23,979 --> 00:04:26,380
+You've already met importance sampling.
+
+69
+00:04:26,460 --> 00:04:30,970
+In the last module: leave one
+car out, without fitting again.
+
+70
+00:04:31,050 --> 00:04:34,010
+The draws with all fifty
+cars were given new weights,
+
+71
+00:04:34,090 --> 00:04:37,824
+as if one car had never been
+there. That was exactly this.
+
+72
+00:04:38,374 --> 00:04:42,890
+It's also in the particle filter,
+which finds a robot or a phone:
+
+73
+00:04:42,970 --> 00:04:46,320
+a cloud of guesses,
+each measurement gives new weights,
+
+74
+00:04:46,400 --> 00:04:49,900
+and then the cloud's drawn anew
+in proportion to the weights.
+
+75
+00:04:49,980 --> 00:04:53,670
+And in surveys, and in causal
+inference, in the next module.
+
+76
+00:04:54,220 --> 00:04:56,960
+But in many dimensions,
+this too breaks down:
+
+77
+00:04:57,040 --> 00:05:01,810
+then one single point gets all the
+weight. Both methods throw blindly,
+
+78
+00:05:01,890 --> 00:05:05,550
+each time from the start,
+and forget what they've just found.
+
+79
+00:05:05,630 --> 00:05:08,880
+What if a point remembered where
+it is, and searched from there?
+
+80
+00:05:08,960 --> 00:05:13,170
+A walker, not a dart.
+That idea changed statistics.
+
+81
+00:05:13,250 --> 00:05:15,831
+It's from nineteen fifty-three,
+and it's next.
+
+82
+00:05:16,831 --> 00:05:19,007
+Your turn. Here are three problems.
+
+83
+00:05:19,557 --> 00:05:22,680
+One. Your roof is twice as high as needed.
+
+84
+00:05:22,760 --> 00:05:26,021
+How many draws do you lose,
+compared with a perfect roof?
+
+85
+00:05:26,821 --> 00:05:31,330
+Two. A thousand draws, one of them
+has ninety-nine percent of the weight.
+
+86
+00:05:31,410 --> 00:05:33,391
+What's the effective sample size?
+
+87
+00:05:34,191 --> 00:05:38,757
+Three. Should the simple curve be a bit
+wider or a bit narrower than the target?
+
+88
+00:05:39,457 --> 00:05:41,249
+Stop the video, and try them.
+
+89
+00:05:47,249 --> 00:05:48,550
+One: half of them.
+
+90
+00:05:49,250 --> 00:05:50,450
+Two: about one.
+
+91
+00:05:51,123 --> 00:05:52,425
+Three: wider.
+
+92
+00:05:53,525 --> 00:05:57,173
+Draw from what's easy.
+Then throw away, or give out weights.

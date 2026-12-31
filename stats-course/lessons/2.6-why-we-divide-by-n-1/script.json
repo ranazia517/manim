@@ -1,0 +1,177 @@
+{
+ "title": "2.6 Why we divide by n − 1",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Why Divide by n − 1? Bessel's Correction by Simulation | Statistics 2.6",
+  "about": "The same eight numbers, and two programs give two different standard deviations. Neither is wrong. We build a world where the true variance is known, take thousands of small samples, and watch: dividing by n gives too little, and dividing by n minus one repairs it. Then we see why, and what degrees of freedom are.",
+  "learn": [
+   "Why programs give two different standard deviations",
+   "How a simulation shows that dividing by n is too small",
+   "Why the sample mean sits too close to its own data",
+   "What degrees of freedom are",
+   "When n is right, and when n − 1 is right"
+  ],
+  "references": [
+   "Diez, Cetinkaya-Rundel and Barr, OpenIntro Statistics (free): https://www.openintro.org/book/os/",
+   "NIST/SEMATECH e-Handbook of Statistical Methods (free): https://www.itl.nist.gov/div898/handbook/",
+   "NumPy documentation, numpy.std and its argument ddof: https://numpy.org/doc/stable/reference/generated/numpy.std.html",
+   "pandas documentation, Series.std: https://pandas.pydata.org/docs/reference/api/pandas.Series.std.html"
+  ],
+  "tags": [
+   "n-1",
+   "bessel's correction",
+   "degrees of freedom",
+   "sample variance",
+   "unbiased estimator"
+  ],
+  "next": "2.7 Z-scores and percentiles"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Take our eight waits from the last lesson, and ask Python for the standard deviation. Using NumPy, you get exactly two. Now ask pandas, which is also Python. Two point one four. R agrees with pandas.",
+   "pause": 0.55,
+   "chapter": "Two programs, two answers"
+  },
+  {
+   "id": "s0l2",
+   "text": "Is one of them broken? No. NumPy divides by n, by eight. Pandas and R divide by n minus one, by seven. And spreadsheets have two functions, one for each.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "So who took away the one? And why? This little question confuses students all over the world. We will not prove it. We will watch it.",
+   "pause": 1.2
+  },
+  {
+   "id": "s1l1",
+   "text": "In real life, nobody knows the true variance. So we build a world of our own. A huge population, with a variance of exactly four. Now we play the poor researcher, who only sees five people.",
+   "pause": 0.55,
+   "chapter": "A world where we know the truth"
+  },
+  {
+   "id": "s1l2",
+   "text": "Take five, calculate their mean, and their variance, dividing by five. We get two point something, or five, or one. It jumps. That is normal. Samples jump. The question is: where does it land on average?",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "So we do it again and again, and keep the average of all results. After ten samples it is still nervous. After hundreds, it calms down. But look where it goes. Not to four. It settles near three point two. We are too low, and more samples do not help. This is a bias.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Why too low? Because the researcher does not know the true mean. They use the mean of the sample. And the sample mean has a special talent. It sits right in the middle of its own data.",
+   "pause": 0.55,
+   "chapter": "Too close to its own data"
+  },
+  {
+   "id": "s2l2",
+   "text": "Try it. Here are five values, and we slide a centre along the line. For every place, we add up the squares. The sum is smallest exactly at the sample mean. Everywhere else, it is larger. Also at the true mean.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "So the sample always looks a little calmer than it is. It measures the distances from its own centre, and not from the true one. It is like letting pupils mark their own exam. The result is a bit too friendly.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "And why exactly one? Look at the distances of five values from their own mean. They must add up to zero. So choose the first four as you like. Minus three, one, two, minus one. The last one has no choice. It must be plus one.",
+   "pause": 0.55,
+   "chapter": "Degrees of freedom"
+  },
+  {
+   "id": "s3l2",
+   "text": "Five numbers, but only four of them are free. We say: there are four degrees of freedom. One was used up, when we calculated the mean from the same data.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "So the sum of squares carries the information of four free values, and not of five. And it is fair to share it among four. That is n minus one.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Does it really work? Back to our world, with the true variance of four. The same samples of five. The orange line divides by five. The green line divides by four. And the green line finds the truth.",
+   "pause": 0.55,
+   "chapter": "The repair works"
+  },
+  {
+   "id": "s4l2",
+   "text": "How much does it matter? With two values, dividing by n finds only half of the variance. With five, eighty percent. With thirty, ninety-seven. With a thousand, nobody will ever see the difference.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "This repair is called Bessel's correction. So the little one matters in small samples, and it fades away in large ones.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So here is the rule. Do you have everybody, the whole population? Then the mean is the true mean, and you divide by n. Do you have a sample, and you want to speak about the population? Divide by n minus one. That is the usual case, and so most programs do it by default.",
+   "pause": 0.55,
+   "chapter": "When to use which"
+  },
+  {
+   "id": "s5l2",
+   "text": "Two honest footnotes. First, the repair makes the variance right on average. The standard deviation, its root, still comes out a tiny bit too small. In practice, hardly anybody corrects that.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Second, right on average does not mean right this time. With five people, your estimate jumps, whatever you divide by. Only more data cures that.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. You have the ages of all thirty people in your team, and only the team interests you. Do you divide by n, or by n minus one?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The distances of four values from their mean are two, minus five, one, and a fourth. Which one?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. NumPy says the variance of ten values is nine. What does pandas say?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: by n. You have everybody, so nothing has to be estimated.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: plus two. All four must add up to zero.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: ten. The sum of squares is ninety, and ninety divided by nine is ten.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "A sample sits too close to its own mean. Dividing by n minus one makes up for it.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

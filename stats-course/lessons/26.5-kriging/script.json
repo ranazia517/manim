@@ -1,0 +1,178 @@
+{
+ "title": "26.5 Kriging",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Kriging: Predicting Where Nobody Measured | Statistics 26.5",
+  "about": "A river in the Netherlands, 155 soil samples, and zinc in the ground. What's the value under your garden, where nobody has drilled? Kriging draws the whole map, and a second one that shows how much it can be trusted.",
+  "learn": [
+   "155 holes",
+   "The variogram",
+   "Fitting it",
+   "The best mixture",
+   "The second map",
+   "Traps"
+  ],
+  "references": [
+   "Matheron, 1963: https://doi.org/10.2113/gsecongeo.58.8.1246",
+   "Data, the river Meuse: https://rsbivand.github.io/sp/reference/meuse.html",
+   "Pebesma and Bivand, Spatial Data Science (free book): https://r-spatial.org/book/"
+  ],
+  "tags": [
+   "kriging",
+   "variogram",
+   "geostatistics",
+   "spatial interpolation",
+   "meuse",
+   "gaussian process"
+  ],
+  "next": "26.6 Area data"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "The river Meuse, in the Netherlands. For a century, it carried down heavy metals from the mines and factories upstream. With every flood, some of it stayed on the meadows. Here are a hundred and fifty-five places where somebody dug up some soil, and measured the zinc. The lowest: a hundred and thirteen. The highest: over eighteen hundred. You can see it at once: it's bad close to the river.",
+   "pause": 0.55,
+   "chapter": "Holes"
+  },
+  {
+   "id": "s0l2",
+   "text": "But between the holes? Digging everywhere's too expensive. Yet the farmer wants to know what's under his field. And the town wants to know where children can play. So we need a value for every place on the map.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "The simplest answer: take the nearest hole. That gives you a mosaic with hard edges. The second: an average of all the holes, with the near ones counting more. Better! But how much more? With the distance, or the square? And do two holes that lie right next to each other count twice, although they say the same thing? Danie Krige, a mining engineer, had this problem with gold in the nineteen fifties. And the mathematician Georges Matheron turned it into a theory.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The idea: ask the data themselves how far the resemblance reaches. Take two holes. How far apart are they? And how different are their values? Square the difference, and halve it. That's one dot. Do it with every pair. A hundred and fifty-five holes make nearly twelve thousand pairs! A terrible cloud.",
+   "pause": 0.55,
+   "chapter": "Variogram"
+  },
+  {
+   "id": "s1l2",
+   "text": "Now put them together in classes of distance: all pairs up to a hundred metres, up to two hundred, and so on, and take the average. And there it is: the variogram. Pairs that are close together are alike, so the value's small. With the distance, it climbs. And from about nine hundred metres on, it's flat. Two holes so far apart know nothing about each other any more.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Three words that you should know. The range: how far does the resemblance reach? Here, about nine hundred. The sill: how high's the plateau? That's simply the total variance. And the nugget: where does the curve start? If it's well above zero at the very beginning, then even holes right next to each other are different. That's measurement error, or something tiny in the ground. The word comes from gold: here's a nugget, and ten centimetres further, nothing.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now you need a smooth curve through these dots. Why? Because we'll need the value for every distance, not only for those fifteen. But you can't take just any curve. It's got to belong to a kernel that's possible, otherwise you'd get negative variances. That's why there's a short menu: spherical, exponential, Gaussian. Here, the spherical one fits well. It rises, and then goes into a perfectly straight plateau.",
+   "pause": 0.55,
+   "chapter": "Fitting"
+  },
+  {
+   "id": "s2l2",
+   "text": "Does it sound familiar? The variogram's the kernel from the lesson on Gaussian processes, turned upside down. There: how alike? Here: how different? The sum of the two is always the total variance. So kriging's a Gaussian process on a map. Two professions invented it twice, and for thirty years hardly noticed each other.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Take care with two things. Direction: along the river, the resemblance may reach further than across it. Then you draw one variogram for each direction. And a trend: here, the zinc gets less, the further you go from the river. The correlation with the square root of the distance is minus zero point eight! So you should put the distance in as an explanation, and do the kriging only with what's left over. That's called universal kriging, or regression kriging.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "And now for your garden. The prediction's a weighted average of the measured holes. The weights come out of the variogram, under two conditions: on average, you don't want to be wrong in either direction. And the expected error should be as small as possible. That gives you a system of equations, one line per hole. Krige's weights are the best ones there are, if the variogram's right.",
+   "pause": 0.55,
+   "chapter": "Mixture"
+  },
+  {
+   "id": "s3l2",
+   "text": "And look what they do by themselves! Near holes count more. If two holes sit close together, they share their weight, because they're telling the same story. And one that's hiding behind another gets almost nothing. No one's told it to do that. It all follows from the resemblance.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Then you do it for every little square on the map. Seven hundred seventy-seven times. And there it is: a red band along the river, and blue behind it. Was it worth it? Leave one hole out, predict it, and compare. The nearest hole: an error of zero point five seven on the log scale. Distance weights: zero point five one. Kriging: zero point four oh. Without a map, just the mean: zero point seven two. So the best is almost half of the worst.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "And now for the best bit. Kriging gives you a second map as a present: how sure is it, and where? Here: the darker, the surer. Around the holes, it's dark. At the edges and in the gaps, it's light. Our intervals contain the left-out value in ninety-seven percent of cases. That's close to the ninety-five we wanted.",
+   "pause": 0.55,
+   "chapter": "Second map"
+  },
+  {
+   "id": "s4l2",
+   "text": "What can you do with it? Decide where to dig next! There, where it's light. And you can ask a better question: not how high's the zinc, but how likely is it that it's over the limit? Because a place with a prediction just under the limit, and a big uncertainty, isn't safe. That's what a map for the children's playground should show.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "One surprise: the predicted map's always calmer than reality. The highest predicted value's sixteen hundred, the highest measured one's over eighteen hundred. It's an average, after all. If you need the wild reality, for instance to calculate where water flows, you simulate many possible maps. All of them fit the holes, and each has the right roughness. And together they show what might be.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "The traps. First: where did people dig? Nobody chooses the places at random. They look where they suspect something. Then the map's too red on average. That's called preferential sampling. Second: far away from all the holes, kriging just gives you the mean, with a big uncertainty. A pretty colour there isn't knowledge.",
+   "pause": 0.55,
+   "chapter": "Traps"
+  },
+  {
+   "id": "s5l2",
+   "text": "Third: the skewness. Zinc's got a few enormous values. So we've calculated with logarithms. But if you transform back with the exponential, you get the median and not the mean. You know that from module twelve. Whoever wants to add up tonnes has to correct for it. Fourth: with fewer than fifty points or so, the variogram's hardly more than a guess.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "What do people use this for today? Rainfall, air pollution, groundwater, fish stocks, mobile phone signals. And if there are hundreds of thousands of points, there are quick approximations, for example INLA. The idea's always the same: near things resemble each other, and the data themselves tell you how far that reaches. But not everything's got coordinates in metres. In the next lesson, there are only districts. And some of them are very small.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The variogram's flat from the very beginning. What does it tell you?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Where's the uncertainty greatest?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Predicted: just under the limit. Is the playground safe?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: neighbours aren't alike. Kriging won't help.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: in the gaps and at the edges.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: ask how likely it is that it's over.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Ask the data how far resemblance reaches. Then mix the neighbours, and show where you don't know.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

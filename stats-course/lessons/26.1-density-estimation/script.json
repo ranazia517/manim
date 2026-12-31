@@ -1,0 +1,178 @@
+{
+ "title": "26.1 Density estimation",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Density Estimation: Kernels, Bandwidth and Hidden Bumps | Statistics 26.1",
+  "about": "A histogram depends on where the boxes start. There's a smoother way: put a small hill on every point, and add them up. But how wide should the hills be? With 82 galaxies, that question decides how the universe is built.",
+  "learn": [
+   "The trouble with boxes",
+   "A hill for every point",
+   "How wide?",
+   "Letting the data choose",
+   "Edges and two dimensions",
+   "Use it with care"
+  ],
+  "references": [
+   "Data, 82 galaxies: https://vincentarelbundock.github.io/Rdatasets/doc/MASS/galaxies.html",
+   "Roeder, 1990: https://doi.org/10.1080/01621459.1990.10474918",
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/"
+  ],
+  "tags": [
+   "density estimation",
+   "kernel density",
+   "bandwidth",
+   "KDE",
+   "galaxies data",
+   "cross-validation"
+  ],
+  "next": "26.2 Local regression"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "In module two, we drew histograms. And we noticed: move the boxes a little, and the picture changes. Here are eighty-two galaxies. For each one, astronomers measured how fast it's moving away from us, in thousands of kilometres a second. The faster, the further. If the galaxies are spread evenly, there should be one single mountain. If they sit in clumps, with empty space in between, then you'd see several.",
+   "pause": 0.55,
+   "chapter": "Boxes"
+  },
+  {
+   "id": "s0l2",
+   "text": "Let's draw boxes. Three bumps? Now we shift only the starting point, by half a box. The data are exactly the same. And suddenly it looks quite different! With narrower boxes: a comb. With wider ones: a single block.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "So what's the truth? A histogram has two arbitrary choices, the width and the start. We can get rid of one of them at once: the start. And the ugly steps as well, because in nature, nothing jumps at exactly twenty. The idea's from the nineteen fifties, by Murray Rosenblatt and Emanuel Parzen. And it's so simple that you could explain it with a handful of sand.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Put a small hill on every single galaxy. All of them are the same shape and the same width. Then add up all the hills. Where many points are close together, they pile up. Where there's nothing, it stays flat. That's the kernel density estimate. Kernel, that's the name of the small hill.",
+   "pause": 0.55,
+   "chapter": "Hills"
+  },
+  {
+   "id": "s1l2",
+   "text": "In the formula: at the place x, look at every data point. How far away is it? Divide by the width h. Look up the height in the kernel. Then the average over all n, divided by h. So that the total area's one again.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Which shape should the hill have? A bell, a parabola, a triangle? It hardly matters! The best possible one, by Epanechnikov, is only about five percent better than the bell. All that care's wasted there. What matters is the other thing. Have a look at what happens when we change the width of the hills.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Back to the galaxies. Very narrow hills: zero point two. Sixteen bumps! Every small coincidence gets its own peak. That's much too nervous, high variance. Now wider: a half, seven bumps. One: three. Three: two. Four: a single smooth hill that's swallowed everything. That's high bias. It's the trade-off from module fourteen, once more.",
+   "pause": 0.55,
+   "chapter": "Width"
+  },
+  {
+   "id": "s2l2",
+   "text": "So how many clumps are there, really? Between one and two, it stays at three: a small one on the left, a large one in the middle, a tiny one on the right. This can be made into a test, too: how wide do you have to make the hills until only one's left? The wider, the more serious the bumps.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "And in fact, astronomers do see it today: galaxies sit in walls and threads, and in between there are enormous empty spaces. The best way of showing it isn't one curve at all. Show several, from narrow to wide. The bumps that survive over a long stretch are the ones you may talk about.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Can't the data choose the width themselves? There are three ways. The rule of thumb, by Bernard Silverman: take the spread, times zero point nine, divided by the fifth root of n. For our galaxies: one point zero. It's quick, and it's the standard in R. But it's tuned to a single bell, so with several bumps, it tends to blur.",
+   "pause": 0.55,
+   "chapter": "Choosing"
+  },
+  {
+   "id": "s3l2",
+   "text": "The second way: cross-validation. Leave out one galaxy, draw the curve with the rest, and see how high the curve is at the place that's been left out. Do it with every one of them. That gives us here zero point six: seven bumps. It follows the data closely, but it wobbles a lot from sample to sample. The third's a plug-in, by Sheather and Jones. It's considered the best standard today.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And why the fifth root? Because density estimation learns slowly. If you want half the error, you don't need four times as much data, as with a mean. You need nearly six times as much. That's the price for not assuming any shape. The mean asks one question. The curve asks one at every single place.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "The method's got its weak spots. Look at waiting times: they can't be negative. But the hill next to zero doesn't know that. Half of it sticks out over the edge! So the curve says that there are people who've waited minus two minutes. And at zero itself, it sags. What helps: fold back the part that sticks out, or calculate on the log scale.",
+   "pause": 0.55,
+   "chapter": "Edges"
+  },
+  {
+   "id": "s4l2",
+   "text": "And it works in two dimensions as well. Here's the geyser Old Faithful: how long's the eruption, how long the wait? Put a round hill on every point, and you'll get a landscape. Two mountains, and a pass between them. The lines join up places with equal height, like on a hiking map.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "With three dimensions, it's still all right. With ten, it's hopeless. The space is so large that every point's lonely. That's the curse of dimensionality, you know it from module twenty-three. For high dimensions, you need other ideas: mixtures of bells, or networks. For one or two, there's hardly anything nicer.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "How do you use it? First, always show the points as well, as little lines at the bottom. Then everybody can see how much there is under each hill. With twenty points, a smooth curve's pure showing off. Second, write down the bandwidth. A density without its bandwidth's like a map without a scale.",
+   "pause": 0.55,
+   "chapter": "Care"
+  },
+  {
+   "id": "s5l2",
+   "text": "The violin plot's nothing else but a density curve, mirrored. It has the same weaknesses: it's happy to draw a pretty shape out of five points. And if you compare groups, use the same width for all of them. Otherwise, you're comparing your settings and not the groups.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "A last word on reading it. The height isn't a probability! The area is. Between twenty and twenty-two lie so and so many percent. The height may even be greater than one. And don't believe in every bump. Ask: is it still there with a wider hill? Is it still there in a second sample? In the next lesson, we use the same trick, the moving window, for something new: not for how many, but for how high.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. You double the bandwidth. More bumps, or fewer?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The curve's as high as one point eight at one place. Is that a mistake?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Which matters more: the shape of the hill, or its width?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: fewer. It's getting smoother.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: no. Only the area has to be one.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: the width.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "A small hill on every point, and add them up. The width decides what you'll see.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

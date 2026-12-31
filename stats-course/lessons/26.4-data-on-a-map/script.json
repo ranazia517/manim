@@ -1,0 +1,178 @@
+{
+ "title": "26.4 Data on a map",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Data on a Map: Spatial Autocorrelation and Moran's I | Statistics 26.4",
+  "about": "A map with red spots, and everyone asks: is there something there? Our eyes see clusters even in pure chance. With a hundred counties in North Carolina and a famous data set on sudden infant deaths, we learn to measure whether neighbours really are alike.",
+  "learn": [
+   "The eye sees clusters",
+   "Who's a neighbour?",
+   "Moran's I",
+   "Shuffling the map",
+   "Hot spots",
+   "What it does to regressions"
+  ],
+  "references": [
+   "Moran, 1950: https://doi.org/10.1093/biomet/37.1-2.17",
+   "Anselin, 1995, local indicators: https://doi.org/10.1111/j.1538-4632.1995.tb00338.x",
+   "Data, North Carolina: https://r-spatial.github.io/spdep/articles/sids.html"
+  ],
+  "tags": [
+   "spatial statistics",
+   "moran's I",
+   "autocorrelation",
+   "choropleth",
+   "cluster map",
+   "permutation test"
+  ],
+  "next": "26.5 Kriging"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "North Carolina, one hundred counties. Between nineteen seventy-four and seventy-eight, six hundred sixty-seven babies died there from sudden infant death, out of three hundred thirty thousand births. Two in a thousand. Here's the rate for each county: the redder, the higher. Do you see the red patch at the bottom in the middle? And the one at the top right? Is there something there? Something in the water?",
+   "pause": 0.55,
+   "chapter": "The eye"
+  },
+  {
+   "id": "s0l2",
+   "text": "Careful. Now I'll show you four maps. In one of them are the real values. In the other three, I've shuffled the same hundred numbers at random over the counties. Which one's real? Everywhere you see patches! Our eye's made for finding patterns. For our ancestors, it was better to see a tiger too many than one too few.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "It's the one at the top left. Did you get it? And even if you did: how sure were you? So we need a number that says how much alike neighbours are. There's a sentence by the geographer Waldo Tobler that every map lives by. Everything's related to everything else, but near things are more related than distant ones.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "First we've got to say who's a neighbour of whom. The simplest rule: whoever shares a border. So in our map, every county's got about five neighbours. Two hundred forty-five pairs in all. It's a network! You could also say: all within fifty kilometres. Or: the four nearest ones. Or: whoever's connected by many commuters.",
+   "pause": 0.55,
+   "chapter": "Neighbours"
+  },
+  {
+   "id": "s1l2",
+   "text": "You write this down in a big table, one hundred by one hundred. Zero, if they aren't neighbours. And for the neighbours one divided by their number, so that every row adds up to one. That's the weight matrix, W. With it, you can work out in one go what's the average among my neighbours?",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "This choice isn't an unimportant detail. It's an assumption, just like the kernel in the last lesson. If the result only shows up with one single definition of neighbour, then it's shaky. So decide beforehand what makes sense for the subject. An infection needs contact. Soil needs distance. Prices need commuting. And then test a second one, to be on the safe side.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now the measure, by Patrick Moran, from nineteen fifty. Draw a scatter plot. Across: the county's own value. Upwards: the average of its neighbours. If neighbours are alike, then the cloud rises. High ones are next to high ones, low ones next to low ones. And the slope of the line through it is Moran's I.",
+   "pause": 0.55,
+   "chapter": "Moran"
+  },
+  {
+   "id": "s2l2",
+   "text": "It's really just a correlation, but with the neighbours. If it's near one: big, connected patches. Near zero: a wild mixture. Negative: like a chessboard, everyone's the opposite of his neighbour. For our hundred counties: zero point two three. Is that a lot?",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "For comparison: another map, the share of births to mothers who weren't white. There, it's zero point seven two! Because where people live has a long history: plantations, poverty, segregation. By the way, the expected value without any pattern isn't exactly zero, but minus one divided by n minus one. So minus zero point zero one. That's hardly ever important. But how far do you get by pure chance?",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "You know how to find out: shuffle! From module ten. If the place doesn't matter, then you may spread the hundred numbers over the map in any way. Do it, and calculate Moran's I. Zero point zero three. Again. Minus zero point zero five. Again. Ten thousand times. That's the mountain of chance: it lies around zero, mostly between minus zero point one and plus one.",
+   "pause": 0.55,
+   "chapter": "Shuffle"
+  },
+  {
+   "id": "s3l2",
+   "text": "And ours, zero point two three, is far out on the right. Only three out of ten thousand shuffles got that far. So p's about zero point zero zero zero three. The neighbours really are alike. The map's got a pattern that isn't just your eye.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "But what does it mean? It doesn't say why. It could be infection: one place affects the next. Or it could be something shared: neighbouring counties have the same poverty, the same doctors, the same climate. Moran can't tell these two apart. And if the county sizes are very unequal, then small counties will jump around wildly, only because of their size. For that, we'll need another idea, in the lesson after next.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Moran's I is one number for the whole map. But you want to know where. For this, Luc Anselin split it up into its hundred parts. Every county gets its own little Moran: its own value times the average of its neighbours. Then we shuffle again, for each one. Red: high among high. Blue: low among low. And there are outliers as well: a high one in the middle of low ones.",
+   "pause": 0.55,
+   "chapter": "Hot spots"
+  },
+  {
+   "id": "s4l2",
+   "text": "In the north-east and in the south, there are real hot spots. In the west, a cold one. But count: we've just done a hundred tests! Five of them would be coloured in by chance alone. You know that from module ten: multiple testing. So use a correction, or at least take a stricter border.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And a famous trap. If somebody sees a cluster in the news, and only then draws a circle around it, and then tests: that's the Texas sharpshooter. First shoot at the barn, then paint the target around the holes. Almost all of the cancer clusters that people report turn out to be chance, or can't be explained. The honest way is to scan the whole map with circles, and to shuffle that whole search.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Why should you care, if you only want to do a normal regression? Because of this: a hundred counties aren't a hundred independent witnesses. If neighbours are alike, they're telling you the same story twice. It's as if you only had sixty, or thirty. The standard errors turn out too small, and the p-values too lovely. You know it from the time series in module sixteen.",
+   "pause": 0.55,
+   "chapter": "Regression"
+  },
+  {
+   "id": "s5l2",
+   "text": "So: do your regression, put the residuals on the map, and calculate Moran's I of them. If there's still a pattern, something's missing. Often it's a variable. Sometimes, it's enough to put it in. If it's still there, there are two models. Either the errors hang together. Or the value of the neighbour itself has got an effect.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And a last warning about maps. Move the borders, and the result can change! With large districts, the correlations are often stronger than with small ones. That's got a name: the modifiable areal unit problem. Whoever draws the borders, draws the result. Politicians know that, too. If you can, use the points themselves, and not the areas. And this brings us to the next question: what's the value in a place where nobody's measured?",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Moran's I is minus point six. What does the map look like?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. One hundred local tests at five percent, and four red counties. Excited?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. The residuals of your regression have I equals point four. What do you do?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: like a chessboard.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: no. Five would be normal.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: look for a missing variable, or use a spatial model.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Your eye sees clusters everywhere. Shuffle the map, and you'll know.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

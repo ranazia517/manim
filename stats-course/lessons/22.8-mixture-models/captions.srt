@@ -1,0 +1,537 @@
+1
+00:00:02,300 --> 00:00:04,530
+Yellowstone National Park. Old Faithful,
+
+2
+00:00:04,610 --> 00:00:10,120
+a geyser that shoots hot water into
+the air, about every seventy minutes.
+
+3
+00:00:10,200 --> 00:00:14,080
+Or doesn't it? Here are two
+hundred seventy-two eruptions.
+
+4
+00:00:14,160 --> 00:00:16,600
+To the right, how long it lasted.
+
+5
+00:00:16,680 --> 00:00:19,857
+Upwards, how long people
+then waited for the next one.
+
+6
+00:00:20,407 --> 00:00:22,800
+There isn't one cloud, there are two!
+
+7
+00:00:22,880 --> 00:00:27,780
+After a short eruption of two minutes, the
+next one comes after less than an hour.
+
+8
+00:00:27,860 --> 00:00:31,920
+After a long one of more than four,
+you wait about eighty minutes.
+
+9
+00:00:32,000 --> 00:00:36,460
+So the average waiting time,
+seventy-one minutes, hardly ever happens.
+
+10
+00:00:36,540 --> 00:00:38,519
+It lies in the gap between the two.
+
+11
+00:00:39,069 --> 00:00:43,010
+k-means would draw a hard border
+here. Left or right, full stop.
+
+12
+00:00:43,090 --> 00:00:47,600
+But what about this one eruption, two
+point nine minutes, sitting in the middle?
+
+13
+00:00:47,680 --> 00:00:52,980
+Honest would be: could be either. Eighty
+percent one, twenty percent the other.
+
+14
+00:00:53,060 --> 00:00:55,880
+We want groups with
+probabilities. And for that,
+
+15
+00:00:55,960 --> 00:01:00,040
+we need not a rule for sorting,
+but a model of how the data came about.
+
+16
+00:01:01,040 --> 00:01:03,430
+The model's a story in two acts.
+
+17
+00:01:03,510 --> 00:01:07,430
+First act: nature tosses
+a coin, but an unfair one.
+
+18
+00:01:07,510 --> 00:01:10,410
+Sixty-four percent long,
+thirty-six percent short.
+
+19
+00:01:10,490 --> 00:01:16,190
+Second act: depending on the result, it
+draws a point from one of the two hills.
+
+20
+00:01:16,270 --> 00:01:20,645
+Each hill's a normal distribution,
+with its own centre and its own shape.
+
+21
+00:01:21,195 --> 00:01:23,600
+The whole density's then a weighted sum:
+
+22
+00:01:23,680 --> 00:01:28,470
+point six four times one hill,
+plus point three six times the other.
+
+23
+00:01:28,550 --> 00:01:33,040
+That's a mixture distribution.
+Now you can use it to answer questions.
+
+24
+00:01:33,120 --> 00:01:37,150
+If a point lies somewhere, how likely
+is it that it came from hill one?
+
+25
+00:01:37,230 --> 00:01:41,931
+You compare the heights. That's Bayes's
+rule, with the shares as the prior.
+
+26
+00:01:42,481 --> 00:01:45,760
+In the middle of a hill,
+that's nearly one hundred percent.
+
+27
+00:01:45,840 --> 00:01:48,300
+In the valley in between, it's mixed.
+
+28
+00:01:48,380 --> 00:01:51,400
+These probabilities are
+called responsibilities.
+
+29
+00:01:51,480 --> 00:01:54,400
+How much is each hill
+responsible for this point?
+
+30
+00:01:54,480 --> 00:01:57,560
+And the best thing:
+it isn't only good for sorting.
+
+31
+00:01:57,640 --> 00:02:02,680
+You've got a real density for the whole
+cloud, even if it has two or five humps.
+
+32
+00:02:02,760 --> 00:02:05,480
+You can draw from it,
+you can spot outliers,
+
+33
+00:02:05,560 --> 00:02:07,356
+and you can compare with other models.
+
+34
+00:02:08,356 --> 00:02:11,950
+How do you find the hills?
+There's a hen and an egg here.
+
+35
+00:02:12,030 --> 00:02:14,360
+If you knew which point
+belongs to which hill,
+
+36
+00:02:14,440 --> 00:02:16,870
+you could easily compute the centres.
+
+37
+00:02:16,950 --> 00:02:21,284
+If you knew the hills, you could easily
+assign the points. But you know neither.
+
+38
+00:02:21,834 --> 00:02:26,050
+The answer: guess, and take turns.
+Start with any two hills.
+
+39
+00:02:26,130 --> 00:02:31,750
+E step: compute for every point how much
+each hill's responsible. The colours mix.
+
+40
+00:02:31,830 --> 00:02:35,680
+M step: compute centre, width and
+share of each hill from the points,
+
+41
+00:02:35,760 --> 00:02:38,480
+with these responsibilities as weights.
+
+42
+00:02:38,560 --> 00:02:43,359
+And again: E. M. E. M. The hills
+walk to their places by themselves!
+
+43
+00:02:43,909 --> 00:02:47,190
+After about eight rounds,
+hardly anything moves.
+
+44
+00:02:47,270 --> 00:02:51,800
+And there's a theorem: the likelihood
+never falls, not in a single step.
+
+45
+00:02:51,880 --> 00:02:55,520
+The algorithm's called E M,
+from nineteen seventy-seven,
+
+46
+00:02:55,600 --> 00:02:58,140
+and it's far larger than this example.
+
+47
+00:02:58,220 --> 00:03:02,630
+It works whenever something's missing
+that would make everything easy:
+
+48
+00:03:02,710 --> 00:03:06,150
+missing values, hidden
+states, unknown groups.
+
+49
+00:03:06,230 --> 00:03:10,140
+Compare with k-means: that's the
+same dance, only with hard borders.
+
+50
+00:03:10,220 --> 00:03:15,882
+And just like there, you can end up in the
+wrong hollow. So start it several times.
+
+51
+00:03:16,882 --> 00:03:20,670
+How many hills? With k-means,
+that was a matter of taste.
+
+52
+00:03:20,750 --> 00:03:26,650
+Here, we've got a likelihood, so we've got
+a real tool: B I C, from module fourteen.
+
+53
+00:03:26,730 --> 00:03:31,282
+Fit, minus a fine for every parameter.
+A smaller value's better.
+
+54
+00:03:31,832 --> 00:03:35,190
+Old Faithful: one hill,
+two thousand six hundred eight.
+
+55
+00:03:35,270 --> 00:03:38,100
+Two hills: two thousand
+three hundred twenty-two.
+
+56
+00:03:38,180 --> 00:03:42,810
+A huge jump! Three: two thousand three
+hundred thirty-four. Worse again.
+
+57
+00:03:42,890 --> 00:03:47,670
+So two. The third hill fits a little
+better, but it isn't worth its price.
+
+58
+00:03:47,750 --> 00:03:50,670
+One hill in two dimensions
+costs six numbers:
+
+59
+00:03:50,750 --> 00:03:53,464
+a share, two for the centre,
+three for the shape.
+
+60
+00:03:54,014 --> 00:03:59,610
+And you can save on the shape. All hills
+round? All the same? Each as it likes?
+
+61
+00:03:59,690 --> 00:04:03,760
+For every combination, you compute
+the BIC, and take the best one.
+
+62
+00:04:03,840 --> 00:04:06,870
+That's called model-based
+clustering. Suddenly,
+
+63
+00:04:06,950 --> 00:04:11,300
+the question of how many groups there
+are is an ordinary comparison of models.
+
+64
+00:04:11,380 --> 00:04:16,540
+That doesn't make it infallible. BIC
+looks for the best description by hills.
+
+65
+00:04:16,620 --> 00:04:18,654
+And real groups aren't always hills.
+
+66
+00:04:19,654 --> 00:04:21,960
+Back to the penguins, and a race.
+
+67
+00:04:22,040 --> 00:04:26,650
+k-means with three groups: twenty-nine
+of three hundred forty-two wrong.
+
+68
+00:04:26,730 --> 00:04:31,110
+The mixture model with three hills,
+same data, no labels: five.
+
+69
+00:04:31,190 --> 00:04:32,433
+Why's it so much better?
+
+70
+00:04:32,983 --> 00:04:34,920
+Because the clouds aren't round.
+
+71
+00:04:35,000 --> 00:04:39,910
+They're slanted! A larger penguin
+has a longer bill and a deeper one.
+
+72
+00:04:39,990 --> 00:04:43,420
+k-means measures distance as
+if every group were a ball,
+
+73
+00:04:43,500 --> 00:04:46,350
+so it cuts off the tips
+of the long clouds.
+
+74
+00:04:46,430 --> 00:04:48,550
+The mixture gives each
+hill its own ellipse.
+
+75
+00:04:48,630 --> 00:04:52,420
+It uses the Mahalanobis
+distance from lesson three.
+
+76
+00:04:52,500 --> 00:04:54,572
+So that's what the whole effort was for.
+
+77
+00:04:55,122 --> 00:04:57,460
+In fact, k-means is a special case:
+
+78
+00:04:57,540 --> 00:05:01,190
+all the hills round, all the
+same size, and hard borders.
+
+79
+00:05:01,270 --> 00:05:05,960
+If that's how your groups are, it's fast
+and good. BIC chooses three here as well,
+
+80
+00:05:06,040 --> 00:05:08,970
+and nobody'd told it how
+many species there are.
+
+81
+00:05:09,050 --> 00:05:12,600
+That's as nice as it gets.
+Don't expect it every time.
+
+82
+00:05:12,680 --> 00:05:16,880
+With real customers or real symptoms,
+the hills overlap far more.
+
+83
+00:05:16,960 --> 00:05:20,270
+Then the honest answer's a
+lot of points at fifty-fifty.
+
+84
+00:05:20,350 --> 00:05:21,810
+And that's worth knowing, too.
+
+85
+00:05:22,810 --> 00:05:25,440
+Three traps. One: the needle.
+
+86
+00:05:25,520 --> 00:05:29,130
+If a hill sits down on a single
+point and becomes ever narrower,
+
+87
+00:05:29,210 --> 00:05:34,560
+the likelihood shoots up to infinity.
+The perfect fit, to one data point!
+
+88
+00:05:34,640 --> 00:05:38,213
+Good programs prevent that with
+a minimum width, or a prior.
+
+89
+00:05:38,763 --> 00:05:41,310
+Two: hill isn't the same as group.
+
+90
+00:05:41,390 --> 00:05:45,030
+Incomes are skewed,
+with a long tail on the right.
+
+91
+00:05:45,110 --> 00:05:49,370
+A mixture will gladly take two or three
+hills to copy this one skewed shape.
+
+92
+00:05:49,450 --> 00:05:54,500
+And then somebody writes in the newspaper
+that there are two classes of society.
+
+93
+00:05:54,580 --> 00:05:58,773
+No! There's one distribution,
+and it's only not a bell curve.
+
+94
+00:05:59,323 --> 00:06:02,570
+Three: two hills aren't
+always visible as two humps.
+
+95
+00:06:02,650 --> 00:06:05,780
+If their centres are less than
+two standard deviations apart,
+
+96
+00:06:05,860 --> 00:06:07,810
+the sum has only one top.
+
+97
+00:06:07,890 --> 00:06:11,150
+Then you need a lot of data,
+or some knowledge from outside.
+
+98
+00:06:11,230 --> 00:06:14,100
+But used with care,
+this idea's everywhere.
+
+99
+00:06:14,180 --> 00:06:18,140
+Genes, languages, the sound of
+voices, faulty measurements:
+
+100
+00:06:18,220 --> 00:06:22,010
+wherever someone says that these
+data come from several sources.
+
+101
+00:06:22,090 --> 00:06:25,883
+Next: what if we do know the groups,
+and want to sort new cases?
+
+102
+00:06:26,883 --> 00:06:29,059
+Your turn. Here are three problems.
+
+103
+00:06:29,609 --> 00:06:34,980
+One. A point lies where both hills are
+equally high, the shares are fifty-fifty.
+
+104
+00:06:35,060 --> 00:06:36,649
+How responsible is each?
+
+105
+00:06:37,449 --> 00:06:42,520
+Two. BIC is nine hundred with three
+groups and eight hundred ninety with four.
+
+106
+00:06:42,600 --> 00:06:43,800
+Which do you take?
+
+107
+00:06:44,308 --> 00:06:47,679
+Three. What does k-means assume
+that a mixture model doesn't?
+
+108
+00:06:48,379 --> 00:06:50,171
+Stop the video, and try them.
+
+109
+00:06:56,171 --> 00:06:57,792
+One: fifty percent each.
+
+110
+00:06:58,492 --> 00:07:01,905
+Two: four. Smaller is better,
+if the groups make sense.
+
+111
+00:07:02,605 --> 00:07:06,211
+Three: round groups,
+the same size, with hard borders.
+
+112
+00:07:07,311 --> 00:07:09,330
+A mixture model doesn't sort.
+
+113
+00:07:09,410 --> 00:07:12,857
+It says how likely each group is,
+for every single point.

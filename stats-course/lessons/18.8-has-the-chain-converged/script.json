@@ -1,0 +1,178 @@
+{
+ "title": "18.8 Has the chain converged?",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "R-hat, Effective Sample Size, Divergences: Has the Chain Converged? | Statistics 18.8",
+  "about": "The sampler always gives you numbers, even when they're nonsense. Before you read a single result, look at four things: the trace plot, R-hat, the effective sample size and the divergences. We learn what each one shows, build R-hat ourselves, and make a plan for when the alarm goes off.",
+  "learn": [
+   "You can't prove it",
+   "Four hikers",
+   "R-hat",
+   "How many real draws?",
+   "Red dots in the neck",
+   "The routine"
+  ],
+  "references": [
+   "Vehtari, Gelman, Simpson, Carpenter and Bürkner, An improved R-hat: https://arxiv.org/abs/1903.08008",
+   "Stan reference manual, posterior analysis: https://mc-stan.org/docs/reference-manual/",
+   "Betancourt, A Conceptual Introduction to Hamiltonian Monte Carlo: https://arxiv.org/abs/1701.02434"
+  ],
+  "tags": [
+   "r-hat",
+   "effective sample size",
+   "trace plot",
+   "divergent transitions",
+   "mcmc diagnostics",
+   "convergence"
+  ],
+  "next": "18.9 Variational inference"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "A sampler has no finish line. It never says: done. You stop it, and get four thousand numbers. Whether they come from the posterior or from some corner of it, you can't see from the numbers themselves.",
+   "pause": 0.55,
+   "chapter": "No proof"
+  },
+  {
+   "id": "s0l2",
+   "text": "Look at this chain. It's calm, it wobbles around one value, everything looks fine. And then, after a thousand steps: a jump! There was a second mountain, and the chain hadn't found it. If you'd stopped a little earlier, you'd never have known.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "So the honest sentence is: you can never prove that a chain's converged. You can only look for signs that it hasn't. Like a doctor, who can find illnesses, but can't prove health. For this search, there are four good instruments.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Instrument number one: don't send one hiker. Send four, from four places that lie far apart. If they all end up in the same area, and move through it in the same way, that's a good sign. If one's stuck in another valley, you'll see it at once.",
+   "pause": 0.55,
+   "chapter": "Four hikers"
+  },
+  {
+   "id": "s1l2",
+   "text": "Draw the four paths on top of each other. That's the trace plot. Healthy looks like a fuzzy caterpillar: dense, flat, all the colours mixed. You can't tell who's who any more.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Sick looks like this: long waves, because the steps are too small. Or parallel lines, because everyone's sitting in their own valley. Or flat pieces, like a staircase, because nothing's being accepted. Your eye's very good at this. But with three hundred parameters, you can't look at three hundred pictures. So we need a number.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "This number's called R-hat. And you can build it yourself, because it's analysis of variance from module ten. How much does each hiker wander around their own mean? That's the variance within. And how far apart are the four means? That's the variance between.",
+   "pause": 0.55,
+   "chapter": "R-hat"
+  },
+  {
+   "id": "s2l2",
+   "text": "If all four are in the same place, both views give the same answer, and the ratio's one. If they're still apart, R-hat's larger than one. Look: four hikers from far away. After fifty steps: one point eight. After a hundred: one point four. After four thousand: one point zero zero three.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "The old rule was: below one point one. Today, we know that's too generous. The new one: below one point zero one, for every parameter. And the modern version cuts each chain in half, so that slow drifts are found as well. If the value's larger, don't read any result. Not even carefully.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Number three: how many draws have you really got? Each one resembles the one before it. So look at how fast the similarity dies away: that's the autocorrelation. If it's gone after two steps, great. If it lasts for a hundred, your chain's mostly repeating itself.",
+   "pause": 0.55,
+   "chapter": "Real draws"
+  },
+  {
+   "id": "s3l2",
+   "text": "From that, you calculate the effective sample size. Four thousand draws could be worth three thousand, or only thirty. The rule: at least four hundred, that's a hundred per chain. And please, check it separately for the centre and for the tails. Because the ends of an interval lie in the tails, and they're harder to reach.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And then the error of the computer: standard deviation of the posterior, divided by the root of the effective size. With four hundred, that's one twentieth. So don't write three point four four nine two seven, when only three point four is steady. And what doesn't help is thinning: throwing away draws only loses information.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Number four only exists with the skateboard: the divergences. If a ride explodes, the program marks the starting point. Draw these points in red, in a picture of two parameters. If they're scattered everywhere, the step size is simply a bit too big. If they gather in one corner, there's a hole.",
+   "pause": 0.55,
+   "chapter": "Red dots"
+  },
+  {
+   "id": "s4l2",
+   "text": "In the hierarchical model, they gather in the neck of the funnel, where the spread between the groups gets close to zero. Behind them lies an area that the chain can't enter. And the average of what it hasn't seen is missing in your result.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "What helps? First: smaller steps, in Stan that's called adapt delta, from zero point eight up to zero point nine nine. If that isn't enough: rewrite the model, the non-centered form from module seventeen. That makes a round hill out of the funnel. And often, an honest prior for the spread's enough. Even a few divergences are worth a look.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So here's your routine, before every result. Four chains from different starts. Warm-up removed. R-hat below one point zero one, for all parameters. Effective size above four hundred, in the centre and the tails. No divergences. And look at the worst parameter's trace plot.",
+   "pause": 0.55,
+   "chapter": "The routine"
+  },
+  {
+   "id": "s5l2",
+   "text": "If the alarm goes off, don't just let it run ten times longer. That's rarely the cure. Gelman calls it the folk theorem: when you have computational problems, often there's a problem with your model. Two parameters that say the same thing. A prior that allows nonsense. Too little data for so many groups.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "So start with the simple model, and test it with made-up data where you know the answer. That's the workflow from the last module. And when it takes too long, although it's healthy? Then there's one more way: give up some accuracy for speed. That's the last lesson of this module.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. R-hat is one point zero six. May you read the results?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Four thousand draws, effective size sixty. What's a likely reason?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. All four instruments are fine. Is the model right?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: no.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: strongly tied parameters, or steps that are too small.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no idea. The computing's right. The model needs its own checks.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "First ask the chains, then the results.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

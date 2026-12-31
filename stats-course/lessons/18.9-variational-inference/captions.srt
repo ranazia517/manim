@@ -1,0 +1,412 @@
+1
+00:00:02,300 --> 00:00:04,060
+Ten million customers.
+
+2
+00:00:04,140 --> 00:00:08,100
+For each single step, the sampler
+has to go through all of them.
+
+3
+00:00:08,180 --> 00:00:13,159
+That can take days or weeks. But the
+boss wants the result by this evening.
+
+4
+00:00:13,709 --> 00:00:19,630
+So another idea. Take a family of simple
+shapes, for example bells. Move the bell,
+
+5
+00:00:19,710 --> 00:00:24,760
+stretch it, turn it, until it lies
+as well as possible on the posterior.
+
+6
+00:00:24,840 --> 00:00:27,426
+Then use the bell instead
+of the real thing.
+
+7
+00:00:27,976 --> 00:00:31,170
+A problem of sampling's
+become a problem of climbing.
+
+8
+00:00:31,250 --> 00:00:34,850
+And climbing's something
+computers do incredibly fast.
+
+9
+00:00:34,930 --> 00:00:39,340
+That's variational inference. An older
+relative's the Laplace approximation:
+
+10
+00:00:39,420 --> 00:00:44,140
+go to the summit, measure the
+curvature, and put a bell there.
+
+11
+00:00:44,220 --> 00:00:48,499
+That's what we did in the first lesson
+of this module, without calling it that.
+
+12
+00:00:49,499 --> 00:00:54,230
+But stop: how do you fit something to
+a posterior that you can't calculate?
+
+13
+00:00:54,310 --> 00:00:56,800
+You need a distance
+between the two shapes.
+
+14
+00:00:56,880 --> 00:00:59,520
+It's called the
+Kullback-Leibler divergence:
+
+15
+00:00:59,600 --> 00:01:02,580
+how surprised would you be
+if you believed the bell,
+
+16
+00:01:02,660 --> 00:01:06,096
+and the posterior was the truth?
+Or the other way round.
+
+17
+00:01:06,646 --> 00:01:09,540
+This distance contains
+the terrible integral.
+
+18
+00:01:09,620 --> 00:01:13,120
+But look: the logarithm of the
+integral's the sum of two parts.
+
+19
+00:01:13,200 --> 00:01:18,700
+The distance, and a second thing,
+called the ELBO, the evidence lower bound.
+
+20
+00:01:18,780 --> 00:01:21,835
+And the sum's fixed!
+It doesn't depend on the bell.
+
+21
+00:01:22,385 --> 00:01:27,330
+So if you make the ELBO larger, the
+distance must get smaller by just as much.
+
+22
+00:01:27,410 --> 00:01:31,780
+And the ELBO, you can calculate:
+it only needs prior times likelihood.
+
+23
+00:01:31,860 --> 00:01:35,850
+So push it up as far as it'll go.
+Do you recognise that trick?
+
+24
+00:01:35,930 --> 00:01:41,244
+It's the hill from below, from the
+EM algorithm. EM is a special case.
+
+25
+00:01:42,244 --> 00:01:45,060
+Now the catch. To make it really fast,
+
+26
+00:01:45,140 --> 00:01:49,500
+people often assume that all the
+parameters are independent of each other.
+
+27
+00:01:49,580 --> 00:01:54,937
+That's called mean field. But most
+posteriors are tilted, like a long ridge.
+
+28
+00:01:55,487 --> 00:01:59,840
+Look at what happens.
+The real one: long and diagonal.
+
+29
+00:01:59,920 --> 00:02:03,950
+The approximation: upright,
+and it isn't allowed to tilt.
+
+30
+00:02:04,030 --> 00:02:07,510
+And because it's punished hard for
+being where the posterior has nothing,
+
+31
+00:02:07,590 --> 00:02:09,866
+it shrinks, until it fits inside.
+
+32
+00:02:10,416 --> 00:02:13,180
+With a correlation of
+zero point nine five,
+
+33
+00:02:13,260 --> 00:02:17,010
+the spread comes out at only
+thirty-one percent of the true one!
+
+34
+00:02:17,090 --> 00:02:21,200
+The mean's right. But the intervals
+are three times too narrow.
+
+35
+00:02:21,280 --> 00:02:25,200
+So variational inference is
+typically too sure of itself.
+
+36
+00:02:25,280 --> 00:02:29,060
+For a forecast or a recommendation,
+that may be fine.
+
+37
+00:02:29,140 --> 00:02:32,603
+For the question whether a
+medicine works, it's dangerous.
+
+38
+00:02:33,603 --> 00:02:36,340
+The second weakness
+follows from the first.
+
+39
+00:02:36,420 --> 00:02:40,710
+If the posterior has two mountains,
+the bell sits down on one.
+
+40
+00:02:40,790 --> 00:02:43,110
+It'd be punished for
+the valley between them.
+
+41
+00:02:43,190 --> 00:02:45,613
+So it ignores the other half completely.
+
+42
+00:02:46,163 --> 00:02:48,610
+Which one? That depends
+on where you started.
+
+43
+00:02:48,690 --> 00:02:51,770
+And the program reports
+proudly: converged!
+
+44
+00:02:51,850 --> 00:02:54,526
+It did, too. Only to half of the truth.
+
+45
+00:02:55,076 --> 00:02:57,840
+If you turn the distance round,
+you get the opposite:
+
+46
+00:02:57,920 --> 00:03:02,680
+a wide bell, that covers everything,
+and also the valley where there's nothing.
+
+47
+00:03:02,760 --> 00:03:07,730
+So the choice of the distance decides on
+the type of error. Too narrow or too wide.
+
+48
+00:03:07,810 --> 00:03:13,170
+There's no free lunch. Richer shapes help:
+tilted bells, mixtures of bells,
+
+49
+00:03:13,250 --> 00:03:17,305
+or flows, where a neural network
+bends a simple shape step by step.
+
+50
+00:03:18,305 --> 00:03:21,820
+In practice, you don't have
+to calculate anything by hand.
+
+51
+00:03:21,900 --> 00:03:27,620
+Stan and PyMC have it built in. You write
+the same model, and press another button.
+
+52
+00:03:27,700 --> 00:03:32,930
+The slope's estimated from a small pile
+of data, a few hundred of the ten million.
+
+53
+00:03:33,010 --> 00:03:38,124
+That's stochastic gradient descent,
+from lesson one. That's why it's so fast.
+
+54
+00:03:38,674 --> 00:03:41,110
+It's behind a lot of things that you use:
+
+55
+00:03:41,190 --> 00:03:44,510
+topic models, which sort
+millions of articles.
+
+56
+00:03:44,590 --> 00:03:48,679
+Recommendations. And some of the
+networks that generate images.
+
+57
+00:03:49,229 --> 00:03:53,780
+But check it! First: draw from the bell,
+and give the draws importance weights,
+
+58
+00:03:53,860 --> 00:03:58,450
+as in lesson four. If a few carry
+all the weight, the bell doesn't fit.
+
+59
+00:03:58,530 --> 00:04:01,990
+The number k warns you,
+above zero point seven.
+
+60
+00:04:02,070 --> 00:04:06,700
+Second: run the real sampler on a
+small part of your data, and compare.
+
+61
+00:04:06,780 --> 00:04:11,395
+And use the bell as a good starting point
+for the sampler. That's always allowed.
+
+62
+00:04:12,395 --> 00:04:15,540
+That was module eighteen. The engine room.
+
+63
+00:04:15,620 --> 00:04:20,610
+For a maximum: Newton, or Fisher scoring.
+If something's hidden: E M.
+
+64
+00:04:20,690 --> 00:04:26,350
+For one or two unknowns: a grid is enough.
+If the conditionals are simple: Gibbs.
+
+65
+00:04:26,430 --> 00:04:29,970
+For nearly everything else:
+the skateboard, H M C.
+
+66
+00:04:30,050 --> 00:04:34,133
+And if there's too much data for it:
+variational inference, with a check.
+
+67
+00:04:34,683 --> 00:04:37,440
+Behind all of it are only two ideas.
+
+68
+00:04:37,520 --> 00:04:42,080
+Climb, or wander. Whoever climbs,
+gets a point and a curvature.
+
+69
+00:04:42,160 --> 00:04:44,475
+Whoever wanders, gets the whole mountain.
+
+70
+00:04:45,025 --> 00:04:47,510
+You don't need to program
+any of this yourself.
+
+71
+00:04:47,590 --> 00:04:50,480
+But now you know what your
+software's doing when it's running,
+
+72
+00:04:50,560 --> 00:04:55,640
+and what it means when it complains.
+One thing no computer can do,
+
+73
+00:04:55,720 --> 00:04:58,820
+however fast: tell you whether
+one thing causes another.
+
+74
+00:04:58,900 --> 00:05:02,750
+For that, you need no more computing
+power, but a different way of thinking.
+
+75
+00:05:02,830 --> 00:05:05,569
+Module nineteen: cause and effect.
+
+76
+00:05:06,569 --> 00:05:08,745
+Your turn. Here are three problems.
+
+77
+00:05:09,295 --> 00:05:14,830
+One. The approximation gives an effect
+of two, plus or minus zero point one.
+
+78
+00:05:14,910 --> 00:05:19,621
+The real sampler says plus or
+minus zero point three. Surprised?
+
+79
+00:05:20,421 --> 00:05:24,538
+Two. The ELBO doesn't rise any more.
+Is the approximation good?
+
+80
+00:05:25,338 --> 00:05:30,842
+Three. Two hundred rows, eight parameters.
+Variational inference or H M C?
+
+81
+00:05:31,542 --> 00:05:33,334
+Stop the video, and try them.
+
+82
+00:05:39,334 --> 00:05:42,854
+One: no. Variational inference's
+typically too narrow.
+
+83
+00:05:43,554 --> 00:05:47,394
+Two: not necessarily.
+It's only the best within its family.
+
+84
+00:05:48,094 --> 00:05:51,827
+Three: H M C. It's done in
+seconds, and it's exact.
+
+85
+00:05:52,927 --> 00:05:56,554
+Sample when you can. Approximate
+when you must. And then check.

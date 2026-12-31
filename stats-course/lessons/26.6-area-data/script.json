@@ -1,0 +1,178 @@
+{
+ "title": "26.6 Area data",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Disease Maps and Small Numbers: Why the Extremes Are Always Small | Statistics 26.6",
+  "about": "Which counties have the highest rate? The small ones. And the lowest? Also the small ones! We find out why, put it right with a pinch of borrowed strength, and check with later data whether it really works.",
+  "learn": [
+   "Worst and best",
+   "The funnel",
+   "Borrowing",
+   "Did it work?",
+   "Asking the neighbours",
+   "An honest map"
+  ],
+  "references": [
+   "Clayton and Kaldor, 1987: https://doi.org/10.2307/2532003",
+   "Besag, York and Mollié, 1991: https://doi.org/10.1007/BF00116466",
+   "Data, North Carolina: https://r-spatial.github.io/spdep/articles/sids.html"
+  ],
+  "tags": [
+   "disease mapping",
+   "small area",
+   "empirical bayes",
+   "shrinkage",
+   "funnel",
+   "besag york mollie"
+  ],
+  "next": "26.7 Point patterns"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Back to North Carolina, and to the sudden infant deaths. The highest rate's in Anson County: nine point six per thousand. Nearly five times the average! What's going on there? Now the lowest. There are thirteen counties without a single death. Paradise? Should everyone move there?",
+   "pause": 0.55,
+   "chapter": "Worst, best"
+  },
+  {
+   "id": "s0l2",
+   "text": "Look at how many babies were born. Anson: one thousand five hundred seventy. In the counties with zero: often only a few hundred. And in Mecklenburg, the biggest one, with twenty-one thousand: almost exactly the average. The most extreme counties are the small ones. At the top and at the bottom!",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "It has to be like that. In a county with two hundred and fifty births, you expect half a death. So it's either zero, or one, and that's four per thousand already. One single tragedy turns paradise into a disaster area. You know why: small groups jump around more than large ones. People once built small schools for a lot of money, because the best schools were small. The worst ones were, too.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Draw it like this. Across: how many births. Upwards: the rate. And there's the funnel! On the left, with the small counties, everything's scattered. On the right, it's narrow. The lines show what you'd expect from pure chance, if every county had the same risk. Most of the points lie inside. So for them, you can't say that they're better or worse.",
+   "pause": 0.55,
+   "chapter": "Funnel"
+  },
+  {
+   "id": "s1l2",
+   "text": "A few are outside: Anson, for example, far above. There's something that chance doesn't explain. But how much of the nine point six is real, and how much is bad luck? If you're picking out the very worst one, then it's almost certainly had bad luck as well. Regression to the mean, once more.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "So the coloured map from the beginning's not wrong, but it's misleading. It mostly shows where few people live. And because small counties in the country often have large areas, the eye sees them first. There are two ways out. You can leave out the small ones. Then you've lost half the state. Or you can give them some help from the others.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "The help works like this. Every county's got its own rate. And there's the average of the whole state. Now mix the two. Whoever's got many births relies mainly on himself. Whoever's got few leans on the state. You know it from module fifteen: partial pooling. And from the Bayes module: a prior, here estimated from the data. Empirical Bayes.",
+   "pause": 0.55,
+   "chapter": "Borrowing"
+  },
+  {
+   "id": "s2l2",
+   "text": "In the formula: deaths plus a, divided by expected plus a. And a says how strong the state is. The data themselves tell us: about six. As if every county had six extra expected deaths, with exactly the average rate. For Mecklenburg with its forty-four expected, that's a drop in the ocean. For a tiny county with half a one, it's nearly everything.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "And now watch the arrows! Anson falls from nine point six to four point five. The zeros rise to between one and two. The big ones stay where they are. In the corrected list, second place goes to Halifax, with eighteen deaths and three thousand six hundred births, ahead of places with a higher raw rate, but with less behind it. No information's been invented. It's only been spread more sensibly.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "It sounds reasonable. But is it better? This time we can really test it! Because there are data from the following years, nineteen seventy-nine to eighty-four. So: which map from the first period predicts the second one best? The raw rates, or the borrowed ones?",
+   "pause": 0.55,
+   "chapter": "Worked?"
+  },
+  {
+   "id": "s3l2",
+   "text": "Anson. Raw: nine point six. Borrowed: four point five. What really came afterwards? Two point one! An ordinary county. Northampton: six point three, then one point nine. Washington: five point one, and then zero. If someone had set up an expensive programme there, they'd have celebrated a great success.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Over all one hundred counties: the raw rates miss by one point seven four on average. The borrowed ones by one point two oh. That's a third better, for free. And to be quite honest: if you'd simply predicted the state average for everybody, you'd have been just as good, one point two one. So the differences between the counties didn't last. The map from the beginning, with all of its red spots, was mostly noise. And how many decisions have been made with maps like that?",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Can we do even better? So far, everyone borrows from the whole state. But you know from Moran: neighbours are alike. So borrow from the neighbours! That's the famous model by Besag, York and Mollié, from nineteen ninety-one. Every county's got two extras: one that it shares with its neighbours, and one that's all its own. The data decide how much of each.",
+   "pause": 0.55,
+   "chapter": "Neighbours"
+  },
+  {
+   "id": "s4l2",
+   "text": "The result's a smooth map, on which you can see large regions, instead of a patchwork. In practice, it's calculated with MCMC or with INLA. For cancer atlases, it's been the standard for thirty years. But it isn't magic. With our data, a simple version that borrows from the neighbours predicts the later years a little worse than the plain one: one point three seven, instead of one point two. The pattern in the first years just didn't last.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And there's a danger. If you smooth too much, you'll wipe out the one county that's really got a poisoned well. A smooth map calms people down, a raw one alarms them. Both can be wrong. That's why it's good to know beforehand what you're looking for: large regions, or single outliers.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "How do you draw an honest map? First: don't show only the rate. Show how sure you are as well. For example: how likely is it that the county's above the average? Only colour in those where it's more than ninety percent. Suddenly there are only a few left, and they've earned it.",
+   "pause": 0.55,
+   "chapter": "Honest map"
+  },
+  {
+   "id": "s5l2",
+   "text": "Second: the colours. Choose the classes before you look, and the same ones for every year. With clever class borders, you can make any map red or blue. Third: adjust for age. Otherwise you'll discover that people die more often in places with retirement homes. You learned that in the last module.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And the most important question: what'll be decided with it? If money's being given out, then you'd rather know where most cases are, and that's in the big cities. If you're looking for causes, you want the rates, properly corrected. If you're writing for a newspaper, then please, never a ranking of the smallest places. All this holds for hospitals, schools and football teams, too. Whoever's got few cases always lands at the edge.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The village with the lowest cancer rate has ninety inhabitants. Do you move there?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Three deaths, expected one, and a is six. The corrected ratio?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. After an expensive programme, the worst county gets better. A success?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: no. It's small, so it lands at the edge.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: nine over seven, so one point three.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: perhaps. But it would've probably got better anyway.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Small places have the most extreme rates, at both ends. Let them borrow some strength.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

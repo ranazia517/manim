@@ -1,0 +1,178 @@
+{
+ "title": "19.4 Matching",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Matching: Finding Comparable People | Statistics 19.4",
+  "about": "185 men took part in a training programme. Did it raise their pay? We know the answer from a real experiment: 1,794 dollars. Now we hide the experiment, compare them with strangers from a survey, and get minus 635. Can matching repair that? A famous test, with real data.",
+  "learn": [
+   "A test with a solution",
+   "Apples and pears",
+   "Find the twin",
+   "The balance table",
+   "What came out",
+   "Rules for matching"
+  ],
+  "references": [
+   "LaLonde's data after Dehejia and Wahba, 1999: https://doi.org/10.1080/01621459.1999.10473858",
+   "Stuart, Matching Methods for Causal Inference, 2010: https://doi.org/10.1214/09-STS313",
+   "Rubin, Matched Sampling, 1973: https://doi.org/10.2307/2529685"
+  ],
+  "tags": [
+   "matching",
+   "lalonde",
+   "nearest neighbor matching",
+   "standardized mean difference",
+   "covariate balance",
+   "matchit"
+  ],
+  "next": "19.5 Propensity scores"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "In the nineteen seventies, there was a programme in the United States for people without work. Training, for a year or so. And the places were given out by lot. So we know the truth: the earnings afterwards were one thousand seven hundred ninety-four dollars higher per year.",
+   "pause": 0.55,
+   "chapter": "A test"
+  },
+  {
+   "id": "s0l2",
+   "text": "Then Robert LaLonde had a nasty idea. Throw away the group that lost the draw. Take strangers from an ordinary survey instead, and act as if there'd never been an experiment. That's what most researchers have to do anyway.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "The result: the participants earned six hundred thirty-five dollars less. Not a bit wrong, but the wrong sign! That was an earthquake in nineteen eighty-six. Since then, this data set's been the test track for every new method. In the next three lessons, we'll try to find our way back to one thousand seven hundred ninety-four.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Why did it go so wrong? Look at who's in the groups. Of the participants, nineteen percent are married. Of the strangers, fifty-one. Two years before, the participants earned two thousand dollars, the strangers five and a half thousand. Eighty-four percent of the participants were black, and twenty percent of the strangers.",
+   "pause": 0.55,
+   "chapter": "Apples, pears"
+  },
+  {
+   "id": "s1l2",
+   "text": "Those are different people with different chances on the labour market. We're comparing apples and pears. The strangers would've earned more anyway.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Now for the idea. We've got four hundred twenty-nine strangers, and we don't have to use them all! Look for one in there for each participant who looks as similar as possible: the same age, the same education, the same earnings before. A twin. Then compare only within the pairs. The rest stay at home. That's matching.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "How do you find a twin? With one characteristic, it's easy. With eight, hardly anybody's exactly the same. This is the curse of dimensionality again. So you need a distance, a single number for how different two people are.",
+   "pause": 0.55,
+   "chapter": "Distance"
+  },
+  {
+   "id": "s2l2",
+   "text": "The Mahalanobis distance, for example: it adds up the differences, each one measured in standard deviations, and takes care of the correlations. Or you use the propensity score: the probability of taking part, which we'll build in the next lesson. Then you only need to compare one number.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "And then come the decisions. Is a stranger allowed to be a twin several times? Then the pairs are better, but fewer people carry the result. How far away may a twin be? A maximum distance is called a caliper. Whoever finds nobody within it drops out. But careful: then you're no longer answering the question for all participants, only for those who've got a twin.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "How do you know whether it's worked? Not by the result! But by whether the groups now look alike. For each characteristic: the difference of the means, divided by the standard deviation. That's the standardized mean difference. Zero's perfect, under zero point one is good.",
+   "pause": 0.55,
+   "chapter": "Balance"
+  },
+  {
+   "id": "s3l2",
+   "text": "Before matching, it's terrible. Black: one point eight. Married: minus zero point eight. Earnings before: minus zero point seven. After matching, where every stranger could be used several times, nearly everything shrinks towards zero. This picture's called a love plot, after a colleague called Thomas Love.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Two are still outside: age, and married. So try again: another distance, a caliper. And you may do that as often as you like, because you haven't looked at the earnings yet! First the design, then the outcome. Just as in an experiment. No p-values here, please: they only get large because the sample's become small. And balance shows only what you've measured. What's missing in the table stays invisible.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Now we may look. Each participant minus their twin: on average, plus one thousand nine hundred sixty-eight dollars. So close to the truth! From minus six hundred thirty-five to plus two thousand, just by choosing comparable people.",
+   "pause": 0.55,
+   "chapter": "The result"
+  },
+  {
+   "id": "s4l2",
+   "text": "But let's be honest. If every stranger can be used only once, we get plus eight hundred ninety-four. That's because there aren't enough similar strangers: a hundred eighty-five participants, but few black strangers without work. The balance was bad there, and the table had warned us.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "And the uncertainty's huge: plus or minus seven hundred and more. The method with repetition rests on only eighty different strangers. LaLonde's critics and friends are still arguing today. Matching isn't a machine for truth. It's as good as the list of characteristics, and as good as the overlap.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So here's the recipe. First: the drawing. Which back doors are there? These things belong in the matching, and nothing that comes afterwards. Second: match, without looking at the outcome.",
+   "pause": 0.55,
+   "chapter": "The rules"
+  },
+  {
+   "id": "s5l2",
+   "text": "Third: check the balance, improve, check again. Fourth: only then, the effect. And it's best with a regression on top, within the matched data: it cleans up the small remaining differences. Fifth: standard errors that know about the pairs. And say who's dropped out.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "In R, there's the package MatchIt, two lines. Compared to a pure regression, matching has a big advantage: it shows you when there's nobody to compare with. A regression would simply draw its straight line across the gap, and say nothing. But one thing neither of them can do: fix a door that you haven't measured. Next, we'll turn eight characteristics into one single number.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. After matching, what do you look at first: the effect or the balance?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. For fifty of two hundred participants, there's no twin. What changes?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. All the standardized differences are zero. Is the estimate free of bias?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: the balance.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: the question. The effect's now only for those who've got one.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: only if nothing important's missing in the list.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Compare like with like. And check that they're alike, before you look at the outcome.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

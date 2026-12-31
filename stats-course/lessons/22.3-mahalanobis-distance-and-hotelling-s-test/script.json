@@ -1,0 +1,178 @@
+{
+ "title": "22.3 Mahalanobis distance and Hotelling's test",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Mahalanobis Distance and Hotelling's Test | Statistics 22.3",
+  "about": "Two points, equally far from the centre. One's perfectly normal, the other's a forgery. A ruler alone can't tell them apart, you need one that knows the shape of the cloud. With two hundred Swiss banknotes we catch counterfeits, and test six averages with one single test.",
+  "learn": [
+   "The ruler is wrong",
+   "Making the cloud round",
+   "Six measurements, one number",
+   "Hotelling's test",
+   "Why not six t-tests?",
+   "Outliers that hide themselves"
+  ],
+  "references": [
+   "Hotelling, The generalization of Student's ratio, 1931: https://doi.org/10.1214/aoms/1177732979",
+   "Swiss banknote data (Flury and Riedwyl, 1988), R package mclust: https://cran.r-project.org/package=mclust",
+   "NIST/SEMATECH e-Handbook of Statistical Methods (free): https://www.itl.nist.gov/div898/handbook/"
+  ],
+  "tags": [
+   "mahalanobis distance",
+   "hotelling t squared",
+   "outlier detection",
+   "banknotes",
+   "multivariate test",
+   "masking"
+  ],
+  "next": "22.4 Principal component analysis"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Old Swiss banknotes, a hundred of them, all genuine. Two measurements on each: the width of the white margin at the bottom, and at the top. If the margin at the bottom's wide, it's narrow at the top. Of course! The picture has just slipped a little on the paper when it was cut.",
+   "pause": 0.55,
+   "chapter": "Wrong ruler"
+  },
+  {
+   "id": "s0l2",
+   "text": "Now you're given two new notes. Both are exactly one point three millimetres away from the centre of the cloud. With the ruler, they're equally suspicious. But look. The first one lies along the cloud. Lots of genuine notes are out there.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "The second one lies across it. Bottom wide and top wide: that means the picture itself is too small. No genuine note does that. So the distance on paper isn't what counts. What counts is how unusual the point is for this cloud. We need a ruler that's long along the cloud and short across it. An Indian statistician called Mahalanobis built it, in nineteen thirty-six.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "How do you build such a ruler? In one dimension, you've known it for a long time. You divide by the standard deviation, and get a z value. Two standard deviations away's two, whether it's grams or dollars.",
+   "pause": 0.55,
+   "chapter": "Make it round"
+  },
+  {
+   "id": "s1l2",
+   "text": "In more dimensions, it's the same idea. We turn and stretch the whole picture until the cloud's round. The long side gets shorter, the short side gets longer. And now, the ordinary ruler's fair. The green one's one point six away from the centre. The red one three point three!",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "In the formula, the dividing's done by the inverse of the covariance matrix. Difference, times inverse, times difference. That gives the squared distance. If the variables aren't correlated, it's simply the sum of the squared z values. If they are, it takes that into account. It doesn't count the same thing twice. And it doesn't care about units. Millimetres or inches: the same number comes out.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "On these notes, not two but six things were measured. Length, left edge, right edge, bottom margin, top margin, and the diagonal of the picture. Six dimensions! Nobody can draw that. But the distance's still one single number. One number for each note.",
+   "pause": 0.55,
+   "chapter": "Six at once"
+  },
+  {
+   "id": "s2l2",
+   "text": "Here are the hundred genuine ones. If the cloud's normal, the squared distances follow a chi-squared distribution with six degrees of freedom. On average, six. And only one in a hundred should be above sixteen point eight. Now come a hundred counterfeits. They were caught in circulation. Where do they land?",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Every one of them is beyond the line. All hundred! And of the genuine ones, four are over it as well. That's more than one. Perhaps genuine notes aren't quite normal, perhaps the printing varied. So the line's a warning, not a verdict. This is how machines are watched, and networks, and payments. You learn what's normal, and you ring the bell when somebody's too far out. You don't even need examples of the bad ones.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Now a different question. Not: is this one note strange? But: do two groups differ on average? For one variable, there's the t test. For six at once, there's its big brother, from Harold Hotelling, nineteen thirty-one.",
+   "pause": 0.55,
+   "chapter": "Hotelling"
+  },
+  {
+   "id": "s3l2",
+   "text": "The idea's the same. How far apart are the two centres, measured in noise? Only that the distance is now the Mahalanobis distance between the two mean points. Then there's a factor for the number of notes. That's T squared. If there's only one variable, it's exactly the square of the t value.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "For the banknotes, T squared's two thousand four hundred twelve. You turn that into an F value: three hundred ninety-two, with six and a hundred ninety-three degrees of freedom. By chance, it'd be about one. No doubt at all: they come from different presses. And the test's already found the best mix by itself. T squared is the largest squared t value that you could get from any weighted sum of the six measurements. All possible t tests, in one go.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Couldn't you simply do six t tests? You can. Here, five of the six are clear anyway. But there are two reasons against it. The first you know from module ten: six tests at five percent, and chance has six tries. Up to twenty-six percent false alarms.",
+   "pause": 0.55,
+   "chapter": "Why not six?"
+  },
+  {
+   "id": "s4l2",
+   "text": "The second's more interesting. Look at these two groups. To the right, they overlap almost completely. Upwards, too. Each t test on its own says: nothing to see. But in the plane, they lie side by side, like two slices of bread. Clearly separate! The difference is in the combination, and only the joint test sees it.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "The reverse exists as well. With twenty useless variables and one good one, the joint test gets blurred, because it spreads its strength over twenty-one directions. So don't throw everything in. Choose what belongs together. And if the test says yes, you still don't know where. Then look at the single variables, with intervals that take the number of comparisons into account.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "One warning at the end. You look for strange points by their distance from the cloud. But who's computed the centre and the shape of the cloud? All the points, also the strange ones. A group of outliers pulls the mean towards itself, and blows up the ellipse. And then it hides inside it. That's called masking.",
+   "pause": 0.55,
+   "chapter": "Hidden outliers"
+  },
+  {
+   "id": "s5l2",
+   "text": "Here are sixty normal points and twelve intruders. The ordinary ellipse swallows them. Their squared distance is only about five, not at all remarkable. Now the robust way: look for the calmest part of the data, compute the ellipse only from that, and measure everything with it.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Suddenly, the twelve are at fifty to sixty. Caught! The method's called minimum covariance determinant, and every statistics program has it. Then there are the usual conditions. You need clearly more rows than variables, otherwise the inverse doesn't exist. And the test assumes that both groups have the same shape. In the banknotes, that's not quite true, but with a difference that big, nobody cares. Now we know how to measure in a cloud. Next: how to look at it from the best side.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Two uncorrelated variables, z values three and four. What's the Mahalanobis distance?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. No single t test is significant, but Hotelling's test is. Is that possible?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Your outlier check finds nothing, although the picture shows a strange group. What do you do?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: five. The root of nine plus sixteen.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: yes. The difference lies in the combination.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: use a robust centre and shape. The group has masked itself.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Don't measure distance with a ruler. Measure it with the shape of the cloud.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

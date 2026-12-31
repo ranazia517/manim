@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>2.2 Histograms and the shape of data</title>
+<link rel="stylesheet" href="../../shared/vendor/katex.min.css" />
+<link rel="stylesheet" href="../../shared/vendor/text.css" />
+<link rel="stylesheet" href="../../shared/paper.css" />
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/katex.min.js"></script>
+<script src="assets/cues.js"></script>
+<script>window.MARKS = {"0":{"a":["s0l1","café",1],"b":["s0l1","rare",1],"c":["s0l1","it",1],"d":["s0l2","drop",1],"e":["s0l2","up",1],"f":["s0l3","long",1],"g":["s0l3","ten",1],"h":["s0l3","it",2]},"1":{"z":["s1l1","waits",1],"a":["s1l1","bins",1],"b":["s1l2","bin",1],"c":["s1l2","zero",1],"d":["s1l3","bar",1],"e":["s1l3","gaps",1],"f":["s1l3","percent",1]},"2":{"z":["s2l1","bins",1],"a":["s2l1","minute",1],"b":["s2l2","wide",1],"c":["s2l2","hidden",1],"d":["s2l2","seconds",1],"e":["s2l2","noise",1],"f":["s2l3","them",1],"g":["s2l3","real",1]},"3":{"a":["s3l1","symmetric",1],"b":["s3l1","this",1],"c":["s3l2","skewed",1],"d":["s3l2","right",2],"e":["s3l2","ceiling",1],"f":["s3l2","left",2],"g":["s3l3","uniform",1],"h":["s3l3","example",1]},"4":{"z":["s4l1","up",1],"a":["s4l1","peaks",1],"b":["s4l1","anybody",1],"c":["s4l2","groups",1],"d":["s4l2","down",1],"e":["s4l2","something",1],"f":["s4l3","ask",1]},"5":{"z":["s5l1","for",1],"a":["s5l1","gap",1],"b":["s5l1","value",1],"c":["s5l1","spike",1],"d":["s5l2","runners",1],"e":["s5l2","people",1],"f":["s5l3","itself",1],"g":["s5l3","it",1]},"6":{},"7":{}};</script>
+<script src="../../shared/paper.js"></script>
+<script src="../../shared/stats.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="290.2" data-width="1920" data-height="1080">
+<audio id="voice" class="clip" data-start="0" data-duration="289.00" data-track-index="1" data-volume="1" src="assets/voice.wav"></audio>
+</div>
+<script>
+film({ id: "2.2", title: "Histograms and the shape of data", label: "Statistics for data analysis, from zero to expert", thumb: {"scene":4,"at":"d+0.6","words":"Two groups in one","c":"o","view":[140,80,1640]}, scenes: [
+{ name: "A list nobody can read", draw: (s) => {
+        const u = s.rng(77), D = Array.from({ length: 160 }, () => { let g = 0; for (let k = 0; k < 5; k++) g -= Math.log(1 - u()) * 0.8; return Math.min(12.9, g); });
+        s.rows(960, 540, 16, 10, 108, 84).forEach(([x, y], i) => { s.t(x, y, D[i].toFixed(1), 46, { kind: "fade", c: "q" }).in(0.1 + i * 0.008, "fade", 0.3).out(`d+${(-0.4 + i * 0.006).toFixed(2)}`, 0.3); });
+        const P = s.plane({ x: [0, 13], y: [0, 40], box: [260, 150, 1400, 700], step: [1, 0], ticks: true, grid: false, bare: true, size: 48, names: ["minutes", ""], nx: -100 }); P.in("d+0.7"); s.ln([[230, 850], [1690, 850]], "k", 5).in("d+0.7");
+        s.drops(P, D, { from: 0, w: 0.5, r: 13, c: "o", at: "d+0.9", d: 4.2 }); s.brace(P.X(2), P.X(5), 965, "", "e").in("3+1.6"); s.t(P.X(3.5), 1025, "most", 56, { c: "e" }).in("3+1.8"); s.arr(P.X(6.25), 460, P.X(6.25), 640, "b", 10).in("f-0.7"); s.t(P.X(6.25), 410, "6: a bit long", 58, { c: "b" }).in("f-0.5"); s.arr(P.X(10.25), 630, P.X(10.25), 780, "r", 10).in("g-1.4"); s.t(P.X(10.25), 580, "more than 10: one", 58, { c: "r" }).in("g-1.2");
+      } },
+{ name: "Building a histogram", draw: (s) => {
+        const V = [1.2, 2.3, 2.8, 3.1, 3.4, 3.9, 4.0, 4.6, 5.3, 6.4, 7.1, 9.2], P = s.plane({ x: [0, 10], y: [0, 6], box: [260, 150, 1400, 660], step: [2, 0], ticks: true, grid: false, bare: true, size: 52 }).in(0.1), c = [0, 0, 0, 0, 0], n = [1, 5, 3, 2, 1]; s.ln([[230, 810], [1690, 810]], "k", 5).in(0.1); s.t(960, 930, "minutes", 54, { c: "q" }).in(0.1);
+        for (let k = 0; k <= 5; k++) s.ln([[P.X(k * 2), 150], [P.X(k * 2), 810]], "b", 4, { dash: "12 12" }).in(`a+${(-0.8 + k * 0.12).toFixed(2)}`); s.brace(P.X(0) + 6, P.X(2) - 6, 975, "a bin", "b", { size: 54, dy: 50 }).in("a").out("3-0.2");
+        V.forEach((v, i) => { const b = Math.floor(v / 2), k = c[b]++, sp = v === 4, d = s.dot(P.X(v), 780, 22, sp ? "r" : "o").in(0.3 + i * 0.1), at = sp ? "c+3" : `b+${(-0.4 + i * 0.08).toFixed(2)}`; d.mv(at, P.X(b * 2 + 1), 810 - (k + 0.5) * 110, 0.8).fd("d-0.2", 0.35); });
+        s.t(P.X(4), 725, "4.0", 60, { c: "r" }).in("c-0.4").out("c+2.8"); s.t(P.X(7.6), 260, "on the border: to the right", 58, { c: "r", i: true }).in("c+0.8").out("d-0.4");
+        n.forEach((m, k) => { s.box(P.X(k * 2 + 1), 810 - m * 55, 272, m * 110, "o", { o: 0.45, r: 4, sw: 5 }).in(`d+${(-0.4 + k * 0.14).toFixed(2)}`, "fade"); s.t(P.X(k * 2 + 1), 770 - m * 110, String(m), 66, { c: "g" }).in(`d+${(-0.2 + k * 0.14).toFixed(2)}`).out("f-3"); s.t(P.X(k * 2 + 1), 770 - m * 110, `${Math.round((m / 12) * 100)}%`, 66, { c: "e" }).in("f-2.5"); });
+        s.t(P.X(7.6), 260, "counts, or shares", 64, { c: "e", i: true }).in("f-2.3");
+      } },
+{ name: "How wide is a bin?", draw: (s) => {
+        const u = s.rng(9), D = Array.from({ length: 400 }, () => { let g = 0; for (let k = 0; k < 5; k++) g -= Math.log(1 - u()) * 0.78; return Math.min(14.9, g); }), all = () => 400;
+        const mk = (w, bins, ymax, c, a, b) => { const P = s.plane({ x: [0, 15], y: [0, ymax], box: [260, 200, 1400, 620], step: [0, 0], grid: false, bare: true }), h = s.hist(P, D, all, { from: 0, w, bins, c, gap: w < 0.3 ? 1 : 3 }); h.in(a, "fade"); if (b) h.out(b, 0.25); return P; };
+        const P = mk(1, 15, 0.27, "o", 0.1, "b-0.7"); s.ln([[230, 820], [1690, 820]], "k", 5).in(0.1).out("3-0.1"); [0, 5, 10, 15].forEach((v) => s.t(P.X(v), 865, String(v), 50, { c: "q" }).in(0.1).out("3-0.1"));
+        mk(5, 3, 0.85, "p", "b-0.4", "d-0.7"); mk(0.1, 150, 0.05, "b", "d-0.4", "3-0.1"); s.t(1250, 260, "bins of 1 minute", 72, { c: "o" }).in("a-0.6").out("b-0.7"); s.t(1250, 260, "bins of 5 minutes", 72, { c: "p" }).in("b-0.4").out("d-0.7"); s.t(1250, 350, "too wide: hidden", 60, { i: true }).in("c-0.4").out("d-0.7"); s.t(1250, 260, "bins of 6 seconds", 72, { c: "b" }).in("d-0.4").out("3-0.1"); s.t(1250, 350, "too narrow: noise", 60, { i: true }).in("e-0.8").out("3-0.1");
+        [[0.5, 30, 0.16, 340, 330, "½ minute"], [1, 15, 0.27, 1210, 330, "1 minute"], [1.5, 10, 0.4, 340, 740, "1½ minutes"], [2, 8, 0.5, 1210, 740, "2 minutes"]].forEach(([w, b, ym, x, y, t], i) => { const Q = s.plane({ x: [0, 15], y: [0, ym], box: [x - 200, y - 150, 760, 280], step: [0, 0], grid: false, bare: true }); s.hist(Q, D, all, { from: 0, w, bins: b, c: "eobp"[i] }).in(`3+${(0.2 + i * 0.4).toFixed(1)}`, "fade"); s.ln([[x - 210, y + 131], [x + 570, y + 131]], "k", 4).in(`3+${(0.2 + i * 0.4).toFixed(1)}`); s.t(x + 390, y - 90, t, 54, { c: "eobp"[i] }).in(`3+${(0.2 + i * 0.4).toFixed(1)}`); });
+        s.t(960, 965, "in all four: {e:one peak, tail to the right}", 66).in("g-1.6");
+      } },
+{ name: "Names for shapes", draw: (s) => {
+        const u = s.rng(41), mk = (f) => Array.from({ length: 1500 }, f), G5 = (q) => { let g = 0; for (let k = 0; k < 3; k++) g -= Math.log(1 - u()) * q; return g; };
+        [[510, 330, "symmetric", "b", mk(() => 5 + 1.45 * u.g()), "a-1.2", "adult heights, one sex", "b-0.8", 0.2], [1410, 330, "skewed to the right", "o", mk(() => Math.min(9.95, G5(1.0))), "d-1.6", "incomes, waits, prices", "d+0.2", 0.21], [510, 770, "skewed to the left", "p", mk(() => Math.max(0.05, 10 - G5(0.95))), "f-1.6", "an easy exam", "f+0.4", 0.21], [1410, 770, "uniform", "e", mk(() => 10 * u()), "g-1.2", "last digits of numbers", "h-1.6", 0.17]].forEach(([x, y, t, c, D, m, w, m2, ym]) => {
+          const P = s.plane({ x: [0, 10], y: [0, ym], box: [x - 350, y - 130, 700, 260], step: [0, 0], grid: false, bare: true }), n = s.track(250, [m, 1.6, 1500]); s.hist(P, D, n, { from: 0, w: c === "e" ? 1 : 0.625, bins: c === "e" ? 10 : 16, c }).in(m, "fade"); s.ln([[x - 365, y + 131], [x + 365, y + 131]], "k", 5).in(m); s.t(x, y - 185, t, 64, { c }).in(m); s.t(x, y + 172, w, 48, { c: "q", i: true }).in(m2); });
+        s.arr(1480, 400, 1740, 400, "r", 10).in("d-0.2"); s.t(1620, 352, "tail", 52, { c: "r" }).in("d"); s.arr(440, 780, 180, 780, "r", 10).in("f-0.2"); s.t(300, 732, "tail", 52, { c: "r" }).in("f");
+      } },
+{ name: "Two peaks", draw: (s) => {
+        const u = s.rng(6), A = Array.from({ length: 700 }, () => Math.max(0.6, 5.5 + 2.1 * u.g())), B = Array.from({ length: 640 }, () => Math.min(69, 40 + 8.5 * u.g())), P = s.plane({ x: [0, 70], y: [0, 360], box: [220, 170, 1480, 680], step: [10, 0], ticks: true, grid: false, bare: true, size: 50, names: ["minutes in the café", ""], nx: -220 }).in(0.1); s.ln([[190, 850], [1730, 850]], "k", 5).in(0.1);
+        const all = s.pick(u, 1340, 1340).map((i) => (i < 700 ? A[i] : B[i - 700])), n = s.track(40, [0.3, 3, 1340]); s.hist(P, all, n, { from: 0, w: 2.5, bins: 28, c: "q", count: true }).in(0.2).out("d-1.2");
+        const m = all.reduce((a, b) => a + b) / 1340; s.ln([[P.X(m), 330], [P.X(m), 850]], "r", 7, { dash: "16 12" }).in("b-3.4").out("d-1.2"); s.t(P.X(m), 280, `average: ${m.toFixed(0)}`, 62, { c: "r" }).in("b-3.2").out("d-1.2"); s.t(P.X(m), 200, "nobody is here", 56, { i: true, c: "r" }).in("b-0.2").out("c-0.6");
+        s.t(960, 180, "two peaks: two groups?", 76, { c: "o" }).in("c-0.4").out("d-1.2");
+        s.hist(P, A, () => 700, { from: 0, w: 2.5, bins: 28, c: "o", count: true }).in("d-1.4"); s.hist(P, B, () => 640, { from: 0, w: 2.5, bins: 28, c: "b", count: true }).in("d-1.4"); s.t(P.X(16.5), 330, "takes it away", 66, { c: "o", a: "l" }).in("d-1"); s.cup(P.X(12), 330, 0.8, "o").in("d-1"); s.t(P.X(53.5), 640, "sits down", 66, { c: "b", a: "l" }).in("d-0.2"); s.cup(P.X(49), 640, 0.8, "b").in("d-0.2");
+        const mA = A.reduce((a, b) => a + b) / 700, mB = B.reduce((a, b) => a + b) / 640; s.ln([[P.X(mA), 200], [P.X(mA), 850]], "k", 6, { dash: "16 12" }).in("e-1.4"); s.ln([[P.X(mB), 560], [P.X(mB), 850]], "k", 6, { dash: "16 12" }).in("e-1.4"); s.t(P.X(mA), 150, `average ${mA.toFixed(0)}`, 56).in("e-1.2"); s.t(P.X(mB), 510, `average ${mB.toFixed(0)}`, 56).in("e-1.2");
+        s.t(1200, 230, "which groups are hiding here?", 66, { c: "r", i: true }).in("f");
+      } },
+{ name: "Gaps, spikes and lone values", draw: (s) => {
+        const o = (n) => n.out("2-0.1"), u = s.rng(15), D = Array.from({ length: 900 }, () => 5 + 1.5 * u.g()), c = new Array(24).fill(0); D.forEach((v) => { const k = Math.floor(v * 2); if (k >= 0 && k < 20) c[k]++; });
+        const three = [[380, "a gap", "r", "a", (k, v) => (k === 11 || k === 12 ? 0 : v)], [960, "a lone value", "p", "b", (k, v) => (k >= 15 ? (k === 19 ? 22 : 0) : v)], [1540, "a spike", "o", "c", (k, v) => (k === 10 ? 235 : v)]];
+        three.forEach(([x, t, cc, m, f], i) => { o(s.ln([[x - 260, 700], [x + 260, 700]], "k", 5).in(0.2 + i * 0.2)); for (let k = 2; k < 20; k++) { const v = f(k, c[k]), hot = (i === 1 && k === 19) || (i === 2 && k === 10), q = i === 0 && (k === 11 || k === 12); if (v > 1) o(s.box(x - 250 + (k - 1.5) * 27, 700 - v, 24, v * 2, hot ? cc : "b", { fill: hot ? cc : "b", o: hot ? 1 : 0.75, sw: 0, r: 2 }).in(0.3 + i * 0.2, "fade")); if (q && k === 11) o(s.box(x - 250 + 10 * 27, 560, 60, 260, "r", { sw: 5, o: 0.12, r: 10 }).in(`${m}-0.3`, "fade")); } o(s.t(x, 800, t, 72, { c: cc }).in(`${m}-0.2`)); });
+        o(s.t(960, 930, "ask where each one comes from", 64, { i: true }).in("c+2"));
+        const P = s.plane({ x: [2, 6.5], y: [0, 1.25], box: [220, 200, 1480, 640], step: [0, 0], grid: false, bare: true }); s.ln([[190, 840], [1730, 840]], "k", 5).in("2+0.2"); [3, 4, 5, 6].forEach((h) => { s.t(P.X(h), 890, `${h} hours`, 52, { c: "q" }).in("2+0.2"); s.ln([[P.X(h), 840], [P.X(h), 862]], "k", 4).in("2+0.2"); });
+        const hill = (x) => Math.exp(-0.5 * ((Math.log(x - 1.2) - Math.log(3.05)) / 0.29) ** 2), kick = (x) => [[3, 0.55], [4, 0.24], [5, 0.12]].reduce((a, [h, z]) => { const d = x - h; return a * (d < 0 && d > -0.17 ? 1 + z * (1 + d / 0.17) : d >= 0 && d < 0.14 ? 1 - z * 0.75 * (1 - d / 0.14) : 1); }, 1);
+        for (let k = 0; k < 90; k++) { const x = 2 + (k + 0.5) * 0.05, v = hill(x) * kick(x) * 640 * 0.8, hot = [3, 4].some((h) => x < h && x > h - 0.16); const q = (n) => n.in(`d+${(-1.6 + k * 0.012).toFixed(2)}`, "fade"); q(s.box(P.X(x), 840 - v / 2, 14, v, "b", { fill: "b", o: 0.8, sw: 0, r: 2 })); if (hot) s.box(P.X(x), 840 - v / 2, 14, v, "o", { fill: "o", o: 1, sw: 0, r: 2 }).in("e-0.6", "fade"); }
+        s.t(960, 990, "a sketch of the pattern, not the real counts", 46, { c: "q", i: true }).in("2+0.6"); s.arr(P.X(3) - 90, 420, P.X(3) - 24, 600, "o", 10).in("e-0.5"); s.t(P.X(3) - 120, 370, "just under 3", 58, { c: "o" }).in("e-0.5"); s.arr(P.X(4) + 90, 210, P.X(4) - 10, 240, "o", 10).in("e-0.2"); s.t(P.X(4) + 120, 200, "just under 4", 58, { c: "o", a: "l" }).in("e-0.2"); s.t(1560, 340, "a goal in the head\nmakes a spike", 66, { i: true }).in("g-0.8");
+      } },
+{ name: "Your turn", draw: (s) => { const Q = [["Two histograms of the same data look different. How can that be?","The bins differ: another width or start"],["A few houses are extremely expensive. Skewed to which side?","To the right: the name follows the tail"],["A histogram of body heights has two peaks. What do you check first?","Are two groups mixed, such as children and adults?"]], C = ["e", "b", "r"]; s.t(960, 130, "Your turn", 72, { c: "r" }).in(0.1);
+    Q.forEach(([q, a], i) => { const y = 310 + i * 245, m = String(i + 2); s.box(960, y, 1640, 215, "l", { fill: "w", r: 22, sw: 4 }).in(m, "fade"); s.dot(200, y, 46, C[i], { t: String(i + 1), size: 58, tc: "d" }).in(m); s.t(285, y, q, 50, { a: "l", w: 860 }).in(m, "fade"); s.ln([[1190, y - 78], [1190, y + 78]], "l", 4).in(m, "fade"); s.t(1480, y, "?", 110, { c: "l" }).in(m, "fade").out(String(i + 6) + "-0.2"); s.t(1480, y, a, 48, { c: C[i], w: 520 }).in(String(i + 6), "fade"); });
+    const a = s.R("5.end"), b = s.R("6") - 0.2, n = s.box(960, 960, 900, 14, "o", { fill: "o", r: 7, sw: 0 }).in("5.end-0.2", "fade").out("6-0.2"); s.each(() => { const k = s.clamp((s.now() - a) / (b - a)); n.b.setAttribute("width", (900 * (1 - k)).toFixed(0)); n.b.setAttribute("x", (-450 * (1 - k)).toFixed(0)); }); } },
+{ name: "Remember", draw: (s) => { s.t(960, 470, "{o:Draw the shape} first,\nand calculate later", 100, { w: 1500 }).in(0.1); s.t(960, 850, "Next: Mean, median and mode", 50, { c: "q" }).in("1.end-0.6"); } }
+] });
+</script>
+</body>
+</html>

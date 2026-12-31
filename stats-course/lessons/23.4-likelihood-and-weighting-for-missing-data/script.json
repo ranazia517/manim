@@ -1,0 +1,178 @@
+{
+ "title": "23.4 Likelihood and weighting for missing data",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Missing Data Without Filling In: Likelihood and Weights | Statistics 23.4",
+  "about": "You don't have to fill holes at all. Maximum likelihood lets every person say as much as they can. Weighting lets those who stayed speak for those who left. Two roads that lead to nearly the same number, and a combination that forgives you one mistake.",
+  "learn": [
+   "Say what you know",
+   "How it borrows strength",
+   "Speaking for the missing",
+   "When weights explode",
+   "Two chances to be right",
+   "Which one when?"
+  ],
+  "references": [
+   "Schafer and Graham, 2002: https://doi.org/10.1037/1082-989X.7.2.147",
+   "Bang and Robins, Doubly robust estimation, 2005: https://doi.org/10.1111/j.1541-0420.2005.00377.x",
+   "Dempster, Laird and Rubin, 1977: https://doi.org/10.1111/j.2517-6161.1977.tb01600.x"
+  ],
+  "tags": [
+   "FIML",
+   "maximum likelihood",
+   "inverse probability weighting",
+   "doubly robust",
+   "missing data",
+   "EM algorithm"
+  ],
+  "next": "23.5 When missing depends on the missing value"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Think of a jury. One witness has seen everything: the height and the weight. Another one's only seen the height. Do you send the second one home? Of course not. They say what they know, and keep quiet about the rest.",
+   "pause": 0.55,
+   "chapter": "What you know"
+  },
+  {
+   "id": "s0l2",
+   "text": "That's exactly how maximum likelihood deals with holes. For a complete person, their contribution's the height of the hill at this point, in both directions. For someone without a weight, it's the height of the shadow, only in the direction of body height. You know that from module twenty-two: slices and shadows. Nothing's filled in, nothing's thrown away.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Then you multiply all the contributions, and look for the hill that makes everything together as likely as possible. That's called full information maximum likelihood, F I M L for short. And here comes the nice part. Rubin showed that if the holes are missing at random, you don't even need to know how they came about. You can simply ignore that part. That's where the odd word ignorable comes from. It isn't the holes that can be ignored, but the mechanism behind them.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "Does that really give you anything? If someone only tells me their height, what do I learn about the average weight? More than you'd think. From the incomplete ones, I learn that there are many more tall people than among the complete ones. And from the complete ones, I know that tall people are heavier. Together: the average weight must be higher.",
+   "pause": 0.55,
+   "chapter": "Borrowing"
+  },
+  {
+   "id": "s1l2",
+   "text": "The result: seventy-seven point four instead of seventy-four point four. That's practically the same number as with multiple imputation. No wonder: both use the same information, under the same assumption. Only that one does it with many tables, and the other in one go.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "How does the computer find the top? Often with the E M algorithm, from module twenty-two. And you've used it before without knowing. Mixed models from module sixteen, with people who miss a few visits: that's maximum likelihood! A mixed model copes with drop-outs by itself, as long as what you've already seen explains the leaving. That's why it's replaced the carrying forward of the last value in most drug studies. In structural equation models, it's a single switch in the software.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now a completely different road, and you know it from surveys. You don't look at the missing ones at all. You ask the ones who are there to speak for them. An example. Of four tall people, only one's still there. Of four small ones, three are.",
+   "pause": 0.55,
+   "chapter": "Speaking for"
+  },
+  {
+   "id": "s2l2",
+   "text": "So this one tall person has to stand for four. They get the weight four. The small ones only four thirds each. Now the balance is right again! The rule: weight's one divided by the probability of being there. That's inverse probability weighting. You've seen it twice already: with surveys in module seventeen, and with causes in module nineteen.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Where does the probability come from? From a logistic regression. There or not there, explained by height, and by everything else you know. With our people, it looks like this. The bigger the circle, the more people this one speaks for. The tall ones become giants. Weighted average: seventy-seven point five. The same goal, from the other side. Before, we modelled the weight. Now we've modelled the leaving.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "There's a catch, and you can see it in the picture already. This one very tall man here's the only one left of his kind. He speaks for thirty-three people. If he happens to be light, the whole average tips. Everything hangs on a few.",
+   "pause": 0.55,
+   "chapter": "Explosions"
+  },
+  {
+   "id": "s3l2",
+   "text": "You can calculate how much that costs. We've got seven hundred fifty-one people. But with those weights, they're only worth as much as three hundred sixty-three equal ones. That's called the effective sample size. So always look at the weights: the largest one, and the histogram.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "What helps? Trim them: whatever's above a limit gets cut off. That brings a little bias, and takes away a lot of trembling. Your old friend again. Or stabilize them. And if someone had practically no chance of being there, then there's nobody who can speak for them. No weight can help you with that. You'd be making statements about people whom you've never seen. That's not a technical problem. It's a limit of what you can know.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "One road models the weight, the other models the leaving. Each has to be right. What if you get one of them wrong? Then combine them. Take the forecast for everybody, from the line. And then correct it, with the weighted mistakes of those who are there.",
+   "pause": 0.55,
+   "chapter": "Two chances"
+  },
+  {
+   "id": "s4l2",
+   "text": "If the line's right, the mistakes cancel each other out, and the weights don't matter. If the line's wrong, but the weights are right, the correction repairs exactly what the line's done wrong. So you've got two chances, and only one has to be right. That's why it's called doubly robust. Here: seventy-seven point six.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "That's an idea with a big career. It's behind modern methods for causes, where machine learning takes over both jobs, and it still comes out with an honest standard error. But let's stay modest. Two chances aren't a guarantee. If both models are a little wrong, it can even get worse. And none of it helps in the third world, where the reason's hidden in the hole. There, both chances are wrong.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Three good methods, then. Which one when? Multiple imputation: when there are holes in many columns, when several people work with the same table, or when you've got good helpers that don't belong in your final model. It's the all-rounder.",
+   "pause": 0.55,
+   "chapter": "Which one?"
+  },
+  {
+   "id": "s5l2",
+   "text": "Likelihood: when your model's a mixed model or a structural equation model anyway. One run, no chance involved, always the same result. Weighting: when whole people are missing, not single boxes. Someone who hasn't filled in anything at all can't be filled in. But you can speak for them.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And all of them share the same foundation: M A R. The holes are explained by what you've measured. If that's true, they agree, as they did here: seventy-seven point four, five, six. If they disagree widely, one of the models is off, and that's useful to know. But agreement doesn't prove that they're right. They could all be wrong together. How do you deal with that? With courage, and with an if. That's the next lesson.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Someone had a chance of one in five of answering, and did. How many people do they speak for?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Whole households never answered your survey. Weighting or imputation?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Your largest weight is four hundred. What do you do?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: five.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: weighting. There's nothing in the row to start from.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: be alarmed. Look at that person, trim, and check the model.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "You can let everyone say what they know, or let those who stayed speak for those who left. Both need the same assumption.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

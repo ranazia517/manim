@@ -1,0 +1,178 @@
+{
+ "title": "23.9 Item response theory",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Item Response Theory: Rasch and 2PL Explained | Statistics 23.9",
+  "about": "Is a person bad at the test, or was the test hard? Item response theory puts people and questions on the same ruler. With 1,000 people and five questions from a law school test, up to the exam on the computer that adapts to you.",
+  "learn": [
+   "The trouble with points",
+   "The curve of a question",
+   "One ruler for both",
+   "How able is this person?",
+   "Sharp and dull questions",
+   "Tests that adapt"
+  ],
+  "references": [
+   "Bock and Aitkin, Marginal maximum likelihood estimation of item parameters, 1981: https://doi.org/10.1007/BF02293801",
+   "Data: Law School Admission Test, section 6 (LSAT), R package ltm: https://cran.r-project.org/package=ltm",
+   "NIST/SEMATECH e-Handbook of Statistical Methods (free): https://www.itl.nist.gov/div898/handbook/"
+  ],
+  "tags": [
+   "item response theory",
+   "rasch model",
+   "2PL",
+   "IRT",
+   "adaptive testing",
+   "psychometrics"
+  ],
+  "next": "24.1 Prediction or explanation?"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Anna got eight out of ten. Ben got five out of ten. Who's better? Easy, you think. But Anna had an easy test, and Ben a hard one. Now you don't know any more. That's the trouble with points: they mix up two things. How able the person is, and how hard the questions were.",
+   "pause": 0.55,
+   "chapter": "Points"
+  },
+  {
+   "id": "s0l2",
+   "text": "And it's no better the other way round. A question's solved by ninety percent. Is it easy? Or were only top students asked? The person depends on the test, and the test on the people. Everything's sitting on everything else.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "It'd be nice to have something like with the high jump. The bar has a height, the jumper has an ability, both in centimetres. Whether they get over it depends on the difference. That's precisely what item response theory does. Each person gets a number, each question gets a number, on the same ruler. It's behind the large international school tests, the entrance exams of many universities, and language tests on the computer.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "One question, many people. Those with little ability nearly always get it wrong. Those with a lot nearly always get it right. In between, the probability rises, in an S. You know this curve! It's logistic regression, from module fourteen. With only one difference: the X, the ability, nobody's ever seen.",
+   "pause": 0.55,
+   "chapter": "The curve"
+  },
+  {
+   "id": "s1l2",
+   "text": "The place where the chance is exactly one half is the difficulty of the question. An easy question has its curve further left, a hard one further right. Same shape, just pushed along. In a formula: the probability depends only on ability, minus difficulty.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "That's the Rasch model, after the Danish mathematician Georg Rasch. A lovely property follows from it: for the ability, only the number of right answers counts, not which ones. The sum of points is all you need, but turned into a proper ruler. And if you compare two people, it doesn't matter which questions you use for it. That's exactly the independence that we were missing before. The price: all curves must be equally steep. We'll see whether that's true.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Real data: a thousand people, five questions from the law school admission test, the famous L S A T. How many got each one right? Ninety-two percent, seventy-one, fifty-five, seventy-six, eighty-seven. Question three's the hardest.",
+   "pause": 0.55,
+   "chapter": "One ruler"
+  },
+  {
+   "id": "s2l2",
+   "text": "Now we fit the Rasch model. Nobody's ability is known, so the computer adds up over all possible ones. You know that trick from mixed models: ability's a random effect! And out comes this ruler. On the bottom, the questions with their difficulty. From minus three point six for the first, to minus zero point three for the third. On top, the people, with an average of zero.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Look at the picture for a moment. It's called a Wright map, and it tells you more than any alpha. Most people stand further right than all the questions! The test's much too easy for this group. Three hundred of the thousand got everything right. How good are they? No idea. It's like a high jump competition in which the bar's never higher than one metre. So this test can tell weak people apart, but not the strong ones.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "How able's one single person? Someone's got questions one, two, four and five right, and three wrong. For each ability, we ask: how likely would that be? Every right answer pushes the estimate to the right. Every wrong one pushes it to the left. You multiply all five curves, and you get a hill. The likelihood, once again!",
+   "pause": 0.55,
+   "chapter": "How able?"
+  },
+  {
+   "id": "s3l2",
+   "text": "With four right answers, the ability's about zero point one. With three, minus zero point four. With none, minus one point nine. And with all five? Then nothing pushes back from the right. The hill never goes down. The estimate runs off to infinity! That's why you add a prior: most people are near the average. Bayes, module twenty. Then it's zero point six.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And now for the honest part. Every one of these estimates has a standard error of zero point eight or more. The whole range from zero to five points only covers two and a half. So this test can hardly tell two single people apart. That's no surprise with five questions. But now you know it, and for each person separately. Points don't tell you that.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Are all questions equally good? Some separate the able from the less able like a knife. With others, it's nearly random. That's the steepness of the curve: discrimination. If every question may have its own, that's the two-parameter model, two P L for short. With our five questions, the steepness lies between point six six and point eight nine. Does the model get better? The likelihood grows by zero point three. For four extra numbers, that's nothing. So Rasch is enough here.",
+   "pause": 0.55,
+   "chapter": "Sharp or dull"
+  },
+  {
+   "id": "s4l2",
+   "text": "And where's a question useful? Not everywhere. If a question's far too easy for you, everyone knows the result beforehand. It tells you the most where the chance is one half. That's called information. You add up the information of all the questions, and you see where the test sees sharply. Ours is sharpest at minus two, and nearly blind at plus two.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Multiple choice has another trick: you can guess. With four options, nobody falls below about a quarter. That's the third parameter, but you need thousands of people for it. For answers from never to always, there's the graded model: one curve for each step. The idea always stays the same.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "What do you get out of all this? First: tests of different difficulty on the same ruler. Two versions of an exam, with a few questions in common, and you can compare the results. That's how school studies compare years and countries. Second: you find unfair questions. If a boy and a girl have the same ability, but one question's easier for him than for her, then the question's biased. That's called D I F, differential item functioning.",
+   "pause": 0.55,
+   "chapter": "Adaptive"
+  },
+  {
+   "id": "s5l2",
+   "text": "And third, the best one: the test that adapts to you. The computer starts in the middle. Right? Then the next one's harder. Wrong? Then an easier one. Always where the chance is about one half, because that's where you learn most. After each answer, your interval gets narrower. When it's narrow enough, the test's over. Often with half the questions! And nobody gets bored, and nobody despairs.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "With that, this module comes to an end. Holes, mistakes, disagreement, things you can't see: data's never clean. But every one of these problems has the same answer. Write down how your numbers came about, and let the uncertainty show. In the next module, we meet the machines that learn, and look at them through the eyes of a statistician.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. A person's ability is equal to the difficulty of the question. Chance of a right answer?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Someone solves every question. What can you say about their ability?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Which question tells you the most about a strong person?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: one half.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: that it's high. How high, this test can't tell.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: a hard one, where they've got a chance of about one half.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Put people and questions on the same ruler. Then the result no longer depends on which test you happened to get.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

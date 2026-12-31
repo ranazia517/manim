@@ -1,0 +1,177 @@
+{
+ "title": "10.8 Mann-Whitney",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Mann-Whitney U Test: Comparing Groups by Ranks | Statistics 10.8",
+  "about": "One customer waited ninety-five minutes, and the t-test goes blind. Replace the numbers by their ranks, and everything is clear again. We calculate U as a series of duels, shuffle the ranks to get p, and look closely at what the Mann-Whitney test really says. It is not the median.",
+  "learn": [
+   "One wild value",
+   "Ranks instead of numbers",
+   "A series of duels",
+   "All ways to deal the ranks",
+   "What it truly tests",
+   "In code, and in words"
+  ],
+  "references": [
+   "Diez, Cetinkaya-Rundel and Barr, OpenIntro Statistics (free): https://www.openintro.org/book/os/",
+   "SciPy, scipy.stats.mannwhitneyu: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html",
+   "Divine and others, The Wilcoxon-Mann-Whitney Procedure Fails as a Test of Medians, 2018: https://doi.org/10.1080/00031305.2017.1305291"
+  ],
+  "tags": [
+   "mann-whitney u test",
+   "wilcoxon rank sum",
+   "nonparametric test",
+   "ranks",
+   "probability of superiority"
+  ],
+  "next": "10.9 Wilcoxon signed-rank and the sign test"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "How long do you wait on the phone, until somebody answers? Two companies, six calls each. Company A: two, three, five, six, eight, eleven minutes. Company B: seven, nine, twelve, fourteen, twenty. And ninety-five!",
+   "pause": 0.55,
+   "chapter": "One wild value"
+  },
+  {
+   "id": "s0l2",
+   "text": "Every child can see that B is slower. But Welch's test says: p equals zero point two. Nothing.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "What is going on here? The ninety-five is a real call, not a mistake. But it blows up the spread of B so much that everything drowns in noise. The most extreme proof against company B has saved company B! We need a test that is not frightened by a single wild value.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The idea is so simple that you could have had it yourself. Forget the numbers. Keep only the order!",
+   "pause": 0.55,
+   "chapter": "Ranks"
+  },
+  {
+   "id": "s1l2",
+   "text": "All twelve calls in one row, from the shortest to the longest. And then we number them: one, two, three, up to twelve. These are the ranks. The ninety-five simply becomes twelve. It could also be one thousand: still twelve. The wild value is tamed.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Now we add up. The ranks of A: one, two, three, four, six, eight. That makes twenty-four. The ranks of B: fifty-four. If both companies were equal, each would have about thirty-nine.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "There is an even more beautiful way to see it. Let every call of A fight against every call of B. Six times six: thirty-six duels. Who waited longer?",
+   "pause": 0.55,
+   "chapter": "Duels"
+  },
+  {
+   "id": "s2l2",
+   "text": "A red field means: B took longer. A blue one: A took longer. Now count the red ones: thirty-three of thirty-six! This number is called U. And it is exactly what you get from the ranks: fifty-four, minus twenty-one.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Thirty-three over thirty-six is ninety-two percent. So take one random call from each company. With ninety-two percent, you wait longer with B. This is an effect size that every person understands, without any statistics.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "How do we get p? By shuffling, of course. Suppose both companies are equal. Then every way to deal out the ranks is equally likely.",
+   "pause": 0.55,
+   "chapter": "Deal the ranks"
+  },
+  {
+   "id": "s3l2",
+   "text": "Six of twelve ranks for company B: nine hundred twenty-four ways. For each one, we calculate U. And we get this beautiful hill, with its centre at eighteen, exactly half of the duels.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "A U of thirty-three or more comes in only seven of the nine hundred twenty-four ways. On both sides, fourteen. That is one point five percent. So p is zero point zero one five. No normal curve needed. The ranks from one to twelve are always the same, no matter how crooked the original data was.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "In many books, you can read: Mann-Whitney compares the medians. That is not true!",
+   "pause": 0.55,
+   "chapter": "What it tests"
+  },
+  {
+   "id": "s4l2",
+   "text": "Look at these two groups. Both have the same median: ten. But the blue ones above ten are only just above, and the orange ones are far above. If they duel, orange wins clearly more often. And Mann-Whitney rings, although the medians are equal.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "What it really tests is: does one group win more than half of the duels? Only if both groups have the same shape, just shifted, does this say something about the medians. So report the share of the duels that were won. It is always the right answer to this test.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "In Python: mann whitney u. In R, confusingly: Wilcox dot test. Because Wilcoxon had the same idea in nineteen forty-five, two years before Mann and Whitney.",
+   "pause": 0.55,
+   "chapter": "In code"
+  },
+  {
+   "id": "s5l2",
+   "text": "When should you take it? When you only have an order. Marks, stars, a little, much, very much. Or when the data is crooked and has wild values, and you are not interested in the mean.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "But if you do care about the mean, for example because somebody must pay the sum of all costs, then ranks throw away exactly what you need. And don't be afraid of losing power: even with perfectly normal data, Mann-Whitney is almost as good as the t-test, about ninety-five percent. With heavy tails, it is often much better.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Give ranks to these numbers: four, one hundred, seven.",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Five against four people. How many duels?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Which U would you expect from ten against ten people, if the groups are equal?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: one, three, two.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: twenty.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: half of a hundred. Fifty.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Mann-Whitney lets every one duel with every other one. It asks: who wins more than half?",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

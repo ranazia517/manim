@@ -1,0 +1,406 @@
+1
+00:00:02,300 --> 00:00:04,900
+Fifty children with an ear infection.
+
+2
+00:00:04,980 --> 00:00:10,210
+Some get a drug, the others a placebo.
+And up to five times in eleven weeks,
+
+3
+00:00:10,290 --> 00:00:13,585
+a test: are the bacteria
+still there, yes or no?
+
+4
+00:00:14,135 --> 00:00:17,210
+Two hundred twenty tests,
+from fifty children.
+
+5
+00:00:17,290 --> 00:00:21,930
+With placebo, the test's positive in
+eighty-eight percent of the cases.
+
+6
+00:00:22,010 --> 00:00:27,240
+With the drug, in seventy-five.
+An ordinary logistic regression says:
+
+7
+00:00:27,320 --> 00:00:30,903
+an odds ratio of zero point
+four, and significant.
+
+8
+00:00:31,453 --> 00:00:35,610
+But look at the rows.
+This child is positive five times.
+
+9
+00:00:35,690 --> 00:00:39,520
+That one, almost never.
+The tests of a child belong together,
+
+10
+00:00:39,600 --> 00:00:44,010
+so they aren't two hundred twenty
+independent proofs. We need both:
+
+11
+00:00:44,090 --> 00:00:48,820
+the logistic curve from module thirteen,
+and the random levels from this one.
+
+12
+00:00:48,900 --> 00:00:53,597
+Together they're called a generalized
+linear mixed model, or GLMM.
+
+13
+00:00:54,597 --> 00:00:56,770
+The model's quickly written down.
+
+14
+00:00:56,850 --> 00:01:01,650
+On the left, the log odds that
+child i is positive at visit j.
+
+15
+00:01:01,730 --> 00:01:07,205
+On the right, the drug, the time, and u i:
+how stubborn is this child's infection?
+
+16
+00:01:07,755 --> 00:01:10,540
+u i again comes from a bell curve.
+
+17
+00:01:10,620 --> 00:01:16,310
+Its standard deviation is one point three
+five, but on the scale of the log odds.
+
+18
+00:01:16,390 --> 00:01:20,530
+Is that a lot? For a child
+one standard deviation above,
+
+19
+00:01:20,610 --> 00:01:24,182
+the odds are almost four times
+as high as for the middle one.
+
+20
+00:01:24,732 --> 00:01:29,080
+In R, it's glmer, with a g,
+and family binomial.
+
+21
+00:01:29,160 --> 00:01:31,600
+And there's no residual sigma any more:
+
+22
+00:01:31,680 --> 00:01:36,090
+in a yes-or-no model, the scatter's
+already given by the probability.
+
+23
+00:01:36,170 --> 00:01:41,560
+If you still want an ICC, take pi squared
+over three for the residual variance.
+
+24
+00:01:41,640 --> 00:01:44,423
+Here, that gives zero point three six.
+
+25
+00:01:45,423 --> 00:01:50,510
+And now for the surprise. Think of many
+children, each with their own curve.
+
+26
+00:01:50,590 --> 00:01:52,860
+All have exactly the same steepness,
+
+27
+00:01:52,940 --> 00:01:55,535
+but each is shifted to
+the left or to the right.
+
+28
+00:01:56,085 --> 00:01:59,010
+Now take the mean over all
+of them at every point.
+
+29
+00:01:59,090 --> 00:02:03,520
+What do you expect? The same
+curve? Watch. It's flatter!
+
+30
+00:02:03,600 --> 00:02:07,626
+Because where some have long arrived at
+the top, others are still at the bottom.
+
+31
+00:02:08,176 --> 00:02:12,470
+So there are two slopes. The steep
+one's the effect for one person.
+
+32
+00:02:12,550 --> 00:02:16,380
+The flat one's the effect on
+the average of the population.
+
+33
+00:02:16,460 --> 00:02:18,930
+With a straight line,
+both would be the same,
+
+34
+00:02:19,010 --> 00:02:24,570
+because the average of parallel lines is
+a parallel line. With curves, they aren't.
+
+35
+00:02:24,650 --> 00:02:28,570
+And the more different the people are,
+the flatter the average becomes.
+
+36
+00:02:28,650 --> 00:02:32,624
+Nobody's calculated wrongly:
+they're answers to two questions.
+
+37
+00:02:33,624 --> 00:02:35,880
+In our data, it looks like this.
+
+38
+00:02:35,960 --> 00:02:39,680
+The GLMM says: an odds ratio
+of zero point three four.
+
+39
+00:02:39,760 --> 00:02:45,485
+That's conditional, for one and the same
+child: with the drug, instead of without.
+
+40
+00:02:46,035 --> 00:02:51,420
+And if you calculate the mean over all the
+children, it's about zero point four two.
+
+41
+00:02:51,500 --> 00:02:54,360
+That's marginal: for the whole population.
+
+42
+00:02:54,440 --> 00:02:57,107
+Both are correct,
+and neither's the better one.
+
+43
+00:02:57,657 --> 00:03:00,720
+The mother asks:
+what does it do for my child?
+
+44
+00:03:00,800 --> 00:03:06,000
+Conditional. The health ministry asks:
+how many cases fewer in the country?
+
+45
+00:03:06,080 --> 00:03:09,030
+Marginal. The usual rule of thumb:
+
+46
+00:03:09,110 --> 00:03:13,860
+divide by the square root of one plus
+zero point three five times the variance.
+
+47
+00:03:13,940 --> 00:03:17,370
+Here, that's a factor of
+about zero point eight.
+
+48
+00:03:17,450 --> 00:03:20,470
+And always say which
+one you mean. Otherwise,
+
+49
+00:03:20,550 --> 00:03:25,080
+two studies seem to contradict each other,
+and only their questions are different.
+
+50
+00:03:25,160 --> 00:03:30,355
+The good part: probabilities are
+easy to compare. Report those, too.
+
+51
+00:03:31,355 --> 00:03:33,460
+How does the computer calculate that?
+
+52
+00:03:33,540 --> 00:03:37,360
+There's a problem. Nobody
+knows the level of each child.
+
+53
+00:03:37,440 --> 00:03:42,030
+So for each one, you've got to average
+the likelihood over all possible levels,
+
+54
+00:03:42,110 --> 00:03:46,673
+weighted with the bell curve.
+That's an integral, and it has no formula.
+
+55
+00:03:47,223 --> 00:03:51,040
+So it's approximated.
+The quick way is called Laplace:
+
+56
+00:03:51,120 --> 00:03:55,650
+replace the hill under the integral by
+a bell curve that has the same peak.
+
+57
+00:03:55,730 --> 00:03:57,350
+Usually very good.
+
+58
+00:03:57,430 --> 00:04:02,220
+More accurate is the quadrature: calculate
+it at several points, and add up.
+
+59
+00:04:02,770 --> 00:04:07,360
+With only one random intercept,
+take ten or twenty-five points.
+
+60
+00:04:07,440 --> 00:04:09,390
+It costs almost nothing.
+
+61
+00:04:09,470 --> 00:04:14,720
+For complicated models, only Laplace
+remains, or Bayesian simulation.
+
+62
+00:04:14,800 --> 00:04:16,120
+Beware of the old method PQL.
+
+63
+00:04:16,200 --> 00:04:21,949
+With yes-or-no data and small groups,
+it pulls the effects towards zero.
+
+64
+00:04:22,949 --> 00:04:25,040
+The same thing works for counts.
+
+65
+00:04:25,120 --> 00:04:29,750
+Ticks on birds, accidents per
+crossing, seizures per patient.
+
+66
+00:04:29,830 --> 00:04:34,170
+The Poisson model from module thirteen
+gets a random level for each group.
+
+67
+00:04:34,720 --> 00:04:37,240
+There's a pretty trick for overdispersion:
+
+68
+00:04:37,320 --> 00:04:40,640
+give every single row
+its own random effect.
+
+69
+00:04:40,720 --> 00:04:44,620
+That catches the additional scatter
+that a Poisson can't explain.
+
+70
+00:04:44,700 --> 00:04:46,901
+Or you take the negative binomial.
+
+71
+00:04:47,451 --> 00:04:52,310
+Three rules from practice. First:
+check the overdispersion, as always.
+
+72
+00:04:52,390 --> 00:04:56,900
+Second: rare events in small groups
+give you hardly any information.
+
+73
+00:04:56,980 --> 00:04:58,580
+Fifty children sound like a lot,
+
+74
+00:04:58,660 --> 00:05:01,450
+but only the ones that change
+say something about time.
+
+75
+00:05:01,530 --> 00:05:06,460
+And third: for very large data, start with
+a simple model and build it up slowly.
+
+76
+00:05:06,540 --> 00:05:11,220
+Such a model may take hours. And if you
+only want the average for the population?
+
+77
+00:05:11,300 --> 00:05:14,203
+Then there's an easier way. Next lesson.
+
+78
+00:05:15,203 --> 00:05:17,379
+Your turn. Here are three problems.
+
+79
+00:05:17,929 --> 00:05:23,476
+One. The conditional odds ratio is three.
+Is the marginal one larger or smaller?
+
+80
+00:05:24,276 --> 00:05:27,455
+Two. The variance of the
+levels is zero. What then?
+
+81
+00:05:28,255 --> 00:05:32,564
+Three. A city plans a vaccination.
+Conditional or marginal?
+
+82
+00:05:33,264 --> 00:05:35,056
+Stop the video, and try them.
+
+83
+00:05:41,056 --> 00:05:43,083
+One: smaller. Closer to one.
+
+84
+00:05:43,783 --> 00:05:45,255
+Two: both are the same.
+
+85
+00:05:45,955 --> 00:05:47,320
+Three: marginal.
+
+86
+00:05:48,420 --> 00:05:52,921
+One person's effect and the population's
+effect are two different numbers.

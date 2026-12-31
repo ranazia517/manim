@@ -1,0 +1,178 @@
+{
+ "title": "15.4 Fitting and checking a logistic model",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Fitting Logistic Regression: Likelihood, Deviance and Separation | Statistics 15.4",
+  "about": "There's no least squares here. We fit a logistic curve to 200 real glucose tests by climbing the likelihood, compare models with the deviance, look at residuals that seem useless until you group them, and meet the strange case in which the data are too good and the slope runs off to infinity.",
+  "learn": [
+   "What makes a curve good",
+   "Climbing the hill",
+   "Deviance",
+   "Checking the fit",
+   "Separation",
+   "How much data?"
+  ],
+  "references": [
+   "Firth, Bias reduction of maximum likelihood estimates, 1993: https://doi.org/10.1093/biomet/80.1.27",
+   "Pima data, MASS package in R: https://vincentarelbundock.github.io/Rdatasets/doc/MASS/Pima.tr.html",
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/"
+  ],
+  "tags": [
+   "maximum likelihood",
+   "deviance",
+   "separation",
+   "logistic regression",
+   "model checking",
+   "newton raphson"
+  ],
+  "next": "15.5 Judging a classifier"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Two hundred women from the Pima community in Arizona. Everyone had their blood sugar tested. Later, doctors checked who had diabetes. On top: yes. Below: no.",
+   "pause": 0.55,
+   "chapter": "What is good?"
+  },
+  {
+   "id": "s0l2",
+   "text": "Which S curve fits best? The square of the errors isn't natural here. We ask something else: how probable does a curve make exactly what happened? For someone with diabetes, take the height of the curve. For someone without, the rest up to one. Multiply all two hundred numbers. That's the likelihood.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "The product is tiny, so we take the logarithm. A flat line: minus one hundred twenty-eight point two. Now make it steeper. Minus one hundred sixteen. Minus one hundred eight. And here, at zero point zero three eight, it's largest: minus one hundred three point seven. Steeper still, and it falls again. So that's our curve.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "For the straight line, there was a formula. Here, there isn't one. The computer has to search, and it does it cleverly.",
+   "pause": 0.55,
+   "chapter": "Climbing"
+  },
+  {
+   "id": "s1l2",
+   "text": "The log-likelihood is a hill with a single peak. No side peaks, no traps. That's a gift: whoever climbs, always arrives at the same summit. At every point, the computer looks at the slope and the curvature, lays a parabola on it, and jumps to its top. Then again. After four or five jumps it's there.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "This jump is called Newton's method. And the beautiful thing: every jump is an ordinary weighted least squares. Points in the middle of the curve get a lot of weight, points at the edges, almost none. And how sharp the peak is, tells you the standard error. A sharp peak: a sure slope. A flat one: many slopes are nearly equally good.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "How do you compare two models? With the deviance. That's minus two times the log-likelihood. So the smaller, the better: it plays the part that the sum of squares played for the straight line.",
+   "pause": 0.55,
+   "chapter": "Deviance"
+  },
+  {
+   "id": "s2l2",
+   "text": "Without any variable: two hundred fifty-six point four. With glucose: two hundred seven point four. With body mass index, family history and age as well: one hundred eighty-one point one.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "And the drops have a famous distribution: the chi-square. Three extra variables, a drop of twenty-six. By chance alone, you'd expect about three. That's clearly more. This is the likelihood ratio test, the F test of this world. But careful: the deviance itself, one hundred eighty-one, doesn't tell you with yes and no data whether the model is good. Only differences count.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Now check the model. You plot the residuals, as always, and you see: two stripes. Useless. No wonder, because the answer can only be zero or one.",
+   "pause": 0.55,
+   "chapter": "Checking"
+  },
+  {
+   "id": "s3l2",
+   "text": "So group them. Sort everyone by their predicted probability, make ten groups of twenty, and compare in each: how many did the model promise, and how many really had diabetes?",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "If the points lie near the diagonal, the model's fine. A little up and down is normal, with twenty people per group. But if they form a bend, there's a curve missing: then take a spline for that variable. And one check you already know works here, too: let the model simulate new data. Do they look like the real ones? If not, you see where it's lying.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "And now something strange. Sometimes your data are too good. Imagine a small study, with sixteen people. Everyone below a certain value is healthy, and everyone above it ill. Perfectly separated.",
+   "pause": 0.55,
+   "chapter": "Separation"
+  },
+  {
+   "id": "s4l2",
+   "text": "Then the steepest curve is the best. And one even steeper is better still. The slope runs off to infinity. The program stops at some point and reports something like: slope four hundred, standard error ninety thousand. Or it warns: fitted probabilities zero or one occurred.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "That often happens unnoticed with groups: in a tiny category, nobody was ill. An odds ratio of zero, or a billion. What do you do? Don't throw the variable out: it's a strong one! Take Firth's method, which puts a gentle brake on it, or a prior. Then you get a large, but finite slope, and an honest interval.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "How much data do you need? What counts isn't the number of people. It's the number of the rarer answer. Ten thousand patients with thirty deaths: that's a study with thirty.",
+   "pause": 0.55,
+   "chapter": "How much data?"
+  },
+  {
+   "id": "s5l2",
+   "text": "There's an old rule: at least ten events for each parameter. It's rough. Sometimes fewer are enough, for predictions you often need twenty or more. But it protects you from the worst: thirty deaths and fifteen variables, that's reading tea leaves.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "In R and Python, the whole lesson is one line. And in the output you now know every number: slopes on the log-odds scale, the null deviance, the residual deviance, and at the bottom, the number of iterations. That's how often the computer has jumped. If it says twenty-five there, be suspicious: then it's probably running to infinity.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The deviance falls from three hundred to two hundred ninety-nine with two extra variables. Worth it?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Slope eighteen, standard error four thousand. What has happened?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Five thousand people, sixty events. About how many parameters?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: no. By chance alone, you'd expect two.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: separation.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: three to six.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "The best curve makes what happened as probable as possible.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

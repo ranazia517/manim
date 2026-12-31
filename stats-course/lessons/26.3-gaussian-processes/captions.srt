@@ -1,0 +1,544 @@
+1
+00:00:02,300 --> 00:00:07,130
+Five measurements. In between,
+nothing. Which curve runs through them?
+
+2
+00:00:07,210 --> 00:00:11,720
+You could draw this one. Or that one.
+Or a third. They all fit!
+
+3
+00:00:11,800 --> 00:00:16,120
+LOESS and splines would choose one of
+them, and keep quiet about the rest.
+
+4
+00:00:16,200 --> 00:00:17,468
+But what if we keep them all?
+
+5
+00:00:18,018 --> 00:00:20,190
+Then something wonderful happens.
+
+6
+00:00:20,270 --> 00:00:23,460
+Close to the measurements,
+all the curves are near one another.
+
+7
+00:00:23,540 --> 00:00:25,180
+They have to go through there.
+
+8
+00:00:25,260 --> 00:00:30,400
+In the gaps, they fan out. And the spread
+of the fan is exactly what we don't know.
+
+9
+00:00:30,480 --> 00:00:32,226
+Uncertainty that you can see!
+
+10
+00:00:32,776 --> 00:00:37,120
+Imagine a mathematical urn, but instead
+of balls, there are whole curves in it.
+
+11
+00:00:37,200 --> 00:00:40,480
+Smooth ones, wild ones,
+high ones, low ones.
+
+12
+00:00:40,560 --> 00:00:43,490
+You draw a few. Then you
+get the five measurements,
+
+13
+00:00:43,570 --> 00:00:46,250
+and throw away all the curves
+that don't pass through.
+
+14
+00:00:46,330 --> 00:00:49,940
+What's left is your knowledge.
+That's a Gaussian process.
+
+15
+00:00:50,020 --> 00:00:52,900
+It sounds difficult, but you
+know everything that you need:
+
+16
+00:00:52,980 --> 00:00:56,691
+the bell curve, the correlation,
+and Bayes. Let's build it.
+
+17
+00:00:57,691 --> 00:00:59,500
+How do you put curves into an urn?
+
+18
+00:00:59,580 --> 00:01:03,060
+Look only at two places on
+the axis, near to each other.
+
+19
+00:01:03,140 --> 00:01:07,080
+The two heights belong together:
+if one's high, the other is as well.
+
+20
+00:01:07,160 --> 00:01:10,310
+That's a bell in two dimensions,
+with a strong correlation.
+
+21
+00:01:10,390 --> 00:01:14,270
+For two places that are far apart,
+the correlation's near zero.
+
+22
+00:01:14,350 --> 00:01:17,310
+Three places: a bell in three dimensions.
+
+23
+00:01:17,390 --> 00:01:21,320
+A hundred places: a hundred dimensions.
+That's the definition:
+
+24
+00:01:21,400 --> 00:01:25,851
+no matter which places you choose, their
+heights are always a multivariate normal.
+
+25
+00:01:26,401 --> 00:01:29,240
+And now comes the trick from module five.
+
+26
+00:01:29,320 --> 00:01:33,250
+If you know one of the two values,
+you cut a slice through the bell.
+
+27
+00:01:33,330 --> 00:01:37,030
+What's left is again a bell,
+only shifted, and narrower.
+
+28
+00:01:37,110 --> 00:01:39,790
+That's exactly what
+happens when we measure!
+
+29
+00:01:39,870 --> 00:01:41,889
+Each measurement cuts
+through the big bell.
+
+30
+00:01:42,439 --> 00:01:45,120
+And that's why there's a
+formula for everything.
+
+31
+00:01:45,200 --> 00:01:48,240
+The new mean: a weighted
+sum of the measurements.
+
+32
+00:01:48,320 --> 00:01:51,770
+The new width: the old one,
+minus what we've learned.
+
+33
+00:01:51,850 --> 00:01:54,940
+No simulation's needed,
+only a matrix. And look:
+
+34
+00:01:55,020 --> 00:01:59,930
+the width depends on where you've
+measured, but not on what you've measured.
+
+35
+00:02:00,010 --> 00:02:03,708
+So you can plan beforehand where the next
+measurement would teach you the most.
+
+36
+00:02:04,708 --> 00:02:08,880
+Everything hangs on one question:
+how similar are two places?
+
+37
+00:02:08,960 --> 00:02:13,630
+That's told by a function, the kernel. The
+best known one's a bell of the distance.
+
+38
+00:02:13,710 --> 00:02:16,910
+Close together: one. Far apart: zero.
+
+39
+00:02:16,990 --> 00:02:22,050
+And it's got two knobs. The first: the
+length. How far does the similarity reach?
+
+40
+00:02:22,130 --> 00:02:26,255
+Short: the curves tremble.
+Long: they swing slowly.
+
+41
+00:02:26,805 --> 00:02:30,930
+The second knob's the height:
+how far do the curves go up and down?
+
+42
+00:02:31,010 --> 00:02:33,610
+And with the kernel,
+you're putting in what you know.
+
+43
+00:02:33,690 --> 00:02:37,790
+If you know there's a yearly
+rhythm, take one that repeats.
+
+44
+00:02:37,870 --> 00:02:41,990
+If you know that things get rougher,
+take the one by Matérn, which has corners.
+
+45
+00:02:42,070 --> 00:02:47,007
+For a straight line: also a kernel!
+Ordinary regression's a special case.
+
+46
+00:02:47,557 --> 00:02:51,140
+And the best thing:
+you can add and multiply kernels.
+
+47
+00:02:51,220 --> 00:02:54,940
+A slow rise plus a yearly
+wave plus a bit of noise.
+
+48
+00:02:55,020 --> 00:02:59,370
+Like building bricks. This is a
+completely different way of modelling.
+
+49
+00:02:59,450 --> 00:03:02,700
+You no longer say:
+the curve has this formula.
+
+50
+00:03:02,780 --> 00:03:05,264
+You say: the curve has this character.
+
+51
+00:03:06,264 --> 00:03:09,590
+Who turns the knobs?
+The data. For each setting,
+
+52
+00:03:09,670 --> 00:03:12,990
+you can work out how probable the
+five measurements would've been.
+
+53
+00:03:13,070 --> 00:03:15,370
+That's called the marginal likelihood.
+
+54
+00:03:15,450 --> 00:03:20,040
+Too short a length: any data would be
+possible, so these are nothing special.
+
+55
+00:03:20,120 --> 00:03:23,420
+Too long: so stiff that
+they're hardly possible.
+
+56
+00:03:23,500 --> 00:03:25,272
+In the middle, there's a best one.
+
+57
+00:03:25,822 --> 00:03:29,270
+Here, with our five points,
+it's at about one point three.
+
+58
+00:03:29,350 --> 00:03:32,150
+You don't even need
+cross-validation for that.
+
+59
+00:03:32,230 --> 00:03:35,070
+The formula has a built-in
+brake on complexity:
+
+60
+00:03:35,150 --> 00:03:39,600
+whoever could explain everything,
+gets few points for explaining this.
+
+61
+00:03:39,680 --> 00:03:42,761
+You know it as Occam's razor,
+from module eighteen.
+
+62
+00:03:43,311 --> 00:03:48,130
+And there's a third knob: the noise. If
+the measurements themselves are uncertain,
+
+63
+00:03:48,210 --> 00:03:50,730
+the curve doesn't have
+to go right through them.
+
+64
+00:03:50,810 --> 00:03:54,680
+Then you get smoothing
+instead of threading a needle.
+
+65
+00:03:54,760 --> 00:03:56,860
+But with few data,
+there may be two explanations:
+
+66
+00:03:56,940 --> 00:04:01,030
+a calm curve with much noise,
+or a lively one with little.
+
+67
+00:04:01,110 --> 00:04:03,340
+Then it's best to be fully Bayesian,
+
+68
+00:04:03,420 --> 00:04:06,713
+and average over all the settings,
+instead of betting on one.
+
+69
+00:04:07,713 --> 00:04:10,980
+And now something big.
+On a volcano in Hawaii,
+
+70
+00:04:11,060 --> 00:04:15,530
+the carbon dioxide in the air's been
+measured since nineteen fifty-eight.
+
+71
+00:04:15,610 --> 00:04:18,360
+A slow rise, and on top
+of it a yearly breathing:
+
+72
+00:04:18,440 --> 00:04:23,010
+in summer, the plants take it in.
+Exactly our building bricks!
+
+73
+00:04:23,090 --> 00:04:26,450
+With the settings from the most
+famous textbook on the subject,
+
+74
+00:04:26,530 --> 00:04:30,210
+we let the process learn everything
+up to the end of twenty ten.
+
+75
+00:04:30,290 --> 00:04:32,161
+And then we say: carry on!
+
+76
+00:04:32,711 --> 00:04:35,230
+Look how beautifully
+it continues the wave.
+
+77
+00:04:35,310 --> 00:04:39,870
+Even the rhythm's right. And for the
+first three years, it's off by one unit.
+
+78
+00:04:39,950 --> 00:04:44,970
+Terrific! But then reality climbs away.
+At the end of twenty twenty-six,
+
+79
+00:04:45,050 --> 00:04:49,220
+it says four hundred eighteen,
+plus or minus five and a half.
+
+80
+00:04:49,300 --> 00:04:52,690
+Measured: four hundred twenty-nine.
+Of all the months,
+
+81
+00:04:52,770 --> 00:04:56,071
+only twenty-eight percent lie
+in the ninety-five percent band!
+
+82
+00:04:56,621 --> 00:04:59,790
+What's gone wrong?
+Nothing in the calculation.
+
+83
+00:04:59,870 --> 00:05:04,770
+Far away from the data, a process with
+a bell kernel drifts back to its mean.
+
+84
+00:05:04,850 --> 00:05:07,510
+It doesn't know that people
+keep on burning more.
+
+85
+00:05:07,590 --> 00:05:12,370
+And its band only says:
+if my kernel's right, then I'm this sure.
+
+86
+00:05:12,450 --> 00:05:15,290
+It's the same with every
+model. The uncertainty
+
+87
+00:05:15,370 --> 00:05:19,235
+that you can calculate never includes
+your doubt about the model itself.
+
+88
+00:05:20,235 --> 00:05:22,300
+When do you take a Gaussian process?
+
+89
+00:05:22,380 --> 00:05:27,820
+When you've got few, expensive data, and
+need to know how sure you are. A classic:
+
+90
+00:05:27,900 --> 00:05:32,170
+finding the best setting for something
+with as few experiments as possible.
+
+91
+00:05:32,250 --> 00:05:35,710
+The process says where it could be
+good, and where it knows little.
+
+92
+00:05:35,790 --> 00:05:39,250
+That's where you try next.
+Bayesian optimisation.
+
+93
+00:05:39,330 --> 00:05:43,147
+In many laboratories, and for tuning
+big models, that's daily work.
+
+94
+00:05:43,697 --> 00:05:45,780
+And the drawback? The matrix.
+
+95
+00:05:45,860 --> 00:05:49,430
+With n measurements, the effort
+grows with the third power.
+
+96
+00:05:49,510 --> 00:05:55,120
+A thousand points: easy. A hundred
+thousand: a million times as much.
+
+97
+00:05:55,200 --> 00:05:59,300
+For that, there are approximations,
+with a few hundred support points.
+
+98
+00:05:59,380 --> 00:06:02,961
+And with twenty variables,
+distance no longer means very much.
+
+99
+00:06:03,511 --> 00:06:07,340
+And something you already know
+in disguise. In module fourteen,
+
+100
+00:06:07,420 --> 00:06:12,000
+the smoothing spline: it's a Gaussian
+process with a special kernel.
+
+101
+00:06:12,080 --> 00:06:15,680
+The random effects from
+module fifteen: also one.
+
+102
+00:06:15,760 --> 00:06:20,200
+And in the lessons to come,
+we take the axis and turn it into a map.
+
+103
+00:06:20,280 --> 00:06:22,750
+Then the same idea's called kriging,
+
+104
+00:06:22,830 --> 00:06:27,660
+and it was invented by a mining engineer
+in South Africa, who was looking for gold.
+
+105
+00:06:28,660 --> 00:06:30,836
+Your turn. Here are three problems.
+
+106
+00:06:31,386 --> 00:06:35,055
+One. Where's the band narrowest,
+near a measurement or far away?
+
+107
+00:06:35,855 --> 00:06:39,823
+Two. Short length in the kernel.
+Calm curves, or restless ones?
+
+108
+00:06:40,623 --> 00:06:44,357
+Three. Ten years beyond the last
+point. Do you trust the band?
+
+109
+00:06:45,057 --> 00:06:46,849
+Stop the video, and try them.
+
+110
+00:06:52,849 --> 00:06:54,385
+One: near a measurement.
+
+111
+00:06:55,085 --> 00:06:56,343
+Two: restless.
+
+112
+00:06:57,043 --> 00:06:59,582
+Three: only as far as
+you trust the kernel.
+
+113
+00:07:00,682 --> 00:07:04,223
+Keep all the curves that fit.
+Where they fan out, you know little.

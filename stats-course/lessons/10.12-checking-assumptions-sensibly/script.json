@@ -1,0 +1,177 @@
+{
+ "title": "10.12 Checking assumptions sensibly",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Checking Test Assumptions the Sensible Way | Statistics 10.12",
+  "about": "Many people run a normality test before every t-test. It is the wrong check, at the wrong place. We see what a QQ plot shows, why the Shapiro test sleeps when you need it and screams when you don't, how much the t-test really forgives, and which assumption truly breaks everything.",
+  "learn": [
+   "What must be normal?",
+   "The QQ plot",
+   "Why testing normality misleads",
+   "How much is forgiven?",
+   "The one that breaks everything",
+   "A sensible checklist"
+  ],
+  "references": [
+   "Diez, Cetinkaya-Rundel and Barr, OpenIntro Statistics (free): https://www.openintro.org/book/os/",
+   "NIST, Normal probability plot: https://www.itl.nist.gov/div898/handbook/eda/section3/normprpl.htm",
+   "Lumley and others, The Importance of the Normality Assumption in Large Public Health Data Sets, 2002: https://doi.org/10.1146/annurev.publhealth.23.100901.140546"
+  ],
+  "tags": [
+   "test assumptions",
+   "qq plot",
+   "shapiro-wilk",
+   "robustness",
+   "independence"
+  ],
+  "next": "10.13 Which test do I need?"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Every test has its small print. The t-test, for example, says: normal. But what exactly must be normal? All your data? No!",
+   "pause": 0.55,
+   "chapter": "What must be normal?"
+  },
+  {
+   "id": "s0l2",
+   "text": "Here are the heights of men and women, in one heap. Two hills, not normal at all. And that is fine. Because the test looks at each group separately.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "And strictly speaking, not even the groups must be normal. The mean must be. You remember the central limit theorem: means become normal by themselves, even if the data isn't. So the honest question is not: is my data normal? It never is. The question is: is it so bad that my p-value gets wrong?",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The best check is a picture. Sort your data. On the bottom, write where the points of a perfect normal curve would be. On the side, your own values. This is the QQ plot.",
+   "pause": 0.55,
+   "chapter": "The QQ plot"
+  },
+  {
+   "id": "s1l2",
+   "text": "If the data is normal, the points lie on a straight line. They always wobble a bit at the ends. That is allowed.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "If they bend like a banana, the data is crooked. If both ends turn away, like an S, then the tails are too heavy. And one single point, far away: that is an extreme value. Go and look at it! With a little practice, you see all this in two seconds. And you see something that no test tells you: what kind of problem it is.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "There are also tests for it. Shapiro and Wilk, for example. The null hypothesis: the data is normal. That sounds practical. But think it through.",
+   "pause": 0.55,
+   "chapter": "Testing normality"
+  },
+  {
+   "id": "s2l2",
+   "text": "With ten values, the test is nearly blind. It lets almost everything pass. But with ten values, the shape would really be important!",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "With five thousand values, it sees the smallest bend, and screams. But with five thousand values, the mean is normal anyway, and the bend doesn't matter at all. So it sleeps when you need it, and it screams when you don't. It answers the wrong question. Not: how bad is it? But only: have I noticed something?",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "So how much does the t-test really forgive? Let us try it. We take very crooked data, like waiting times, and make sure that there is no difference. Then five percent should ring.",
+   "pause": 0.55,
+   "chapter": "Forgiven?"
+  },
+  {
+   "id": "s3l2",
+   "text": "Two groups with ten values each: four percent. With thirty: five percent. Wonderful! If both groups are equally crooked, the errors cancel each other out.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "But one single group against a fixed value: with ten values, ten percent. Twice as many as promised. With thirty, still seven and a half. Only with one hundred is it almost right. So the rule of thirty is only a rule of thumb. For one very crooked group, take the logarithm, or the bootstrap. For two similar groups, you can sleep well.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "And now the assumption that hardly anybody checks. The one that really breaks everything: independence.",
+   "pause": 0.55,
+   "chapter": "What breaks it"
+  },
+  {
+   "id": "s4l2",
+   "text": "Ten people per group. Each one is measured ten times. Somebody puts all these numbers into one long column, and tests one hundred against one hundred values. But the ten values of one person are similar. They are not a hundred pieces of information.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "How many false alarms? Not five percent. Forty-one percent! And no QQ plot in the world shows you this. You cannot see it in the numbers. You only see it if you know how the data was made. The cure for now: one average per person. Later you will learn mixed models, which do it even better.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "So here is a sensible list, in the order of importance. First: is every row independent of the others? Second: is it a fair sample?",
+   "pause": 0.55,
+   "chapter": "A checklist"
+  },
+  {
+   "id": "s5l2",
+   "text": "Third: draw the data. Are there wild values? Are they mistakes, or real? Fourth: are the groups small and very crooked? Then use ranks, the logarithm, or the bootstrap. And fifth: different spreads? You take Welch anyway.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And decide the plan before you see the results. Do not try one test after the other until it fits. If you are unsure, do it in two ways, and report both. If they agree, everything is fine. If not, then exactly that is your most interesting finding.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Ten thousand values, and the Shapiro test says: not normal. Panic?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. The points in the QQ plot bend like a banana. What does it mean?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Five classes, twenty children each. Whole classes were assigned. How many independent pieces?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: no. The mean is normal anyway. Look at the plot.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: the data is skewed.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: closer to five than to one hundred.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Draw before you test. And above all, ask how the data was made: independence matters most.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "title": "18.7 Hamiltonian Monte Carlo",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Hamiltonian Monte Carlo: Sliding Over the Posterior | Statistics 18.7",
+  "about": "In a hundred dimensions, a blind walker hardly gets anywhere. So give the walker a skateboard and a push, and let physics do the rest. Hamiltonian Monte Carlo is what runs inside Stan and PyMC. We see how it works, why it needs the slope, and where even this one falls into a hole.",
+  "learn": [
+   "Lost in 100 dimensions",
+   "Turn the hill over",
+   "Leapfrog",
+   "What you gain",
+   "When to turn back",
+   "Where it fails"
+  ],
+  "references": [
+   "Betancourt, A Conceptual Introduction to Hamiltonian Monte Carlo: https://arxiv.org/abs/1701.02434",
+   "Hoffman and Gelman, The No-U-Turn Sampler: https://arxiv.org/abs/1111.4246",
+   "Duane, Kennedy, Pendleton and Roweth, Hybrid Monte Carlo, 1987: https://doi.org/10.1016/0370-2693(87)91197-X"
+  ],
+  "tags": [
+   "hamiltonian monte carlo",
+   "nuts",
+   "stan",
+   "pymc",
+   "leapfrog",
+   "mcmc",
+   "bayesian computation"
+  ],
+  "next": "18.8 Has the chain converged?"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "A model with a hundred parameters isn't unusual. A hierarchical model with fifty clinics has that quickly. What does our blind walker do there? It proposes a step in a random direction. But in a hundred dimensions, nearly every random direction leads down.",
+   "pause": 0.55,
+   "chapter": "Lost"
+  },
+  {
+   "id": "s0l2",
+   "text": "So it has to make tiny steps. We tried it: a hundred parameters, two of them strongly tied. Twenty-four thousand steps, with the best step size that we found. The yield for the hardest parameter: thirty-seven real draws. Thirty-seven, out of twenty-four thousand!",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "It's the walk of a drunk: after a hundred steps, you're only ten steps away. Because you forget each time where you've just been going. What we need is momentum. And a feeling for which way the valley runs.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The idea comes from physics. Turn the mountain upside down. The summit becomes the lowest point of a bowl, and steep slopes become steep walls. Exactly: minus the logarithm of the posterior.",
+   "pause": 0.55,
+   "chapter": "The bowl"
+  },
+  {
+   "id": "s1l2",
+   "text": "Now put a skateboarder in, and give a random push. Any direction, any strength. Then let them roll for a while. They swing through the valley, up the other side, and round the curve. The bowl steers them, all by itself. After some time, say stop, and write down the place.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "New push. Roll. Stop. Write down. Each time, they end up far away from where they started, and still in the good region. No friction, so no energy's lost. The push isn't part of the answer. It's only borrowed, and it's forgotten after each ride.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "The computer can't roll smoothly. It calculates in small steps. Half a kick, a glide, a whole kick, a glide. That's called the leapfrog method. Each kick needs the slope at the place where you're standing, the gradient. So we're back to the arrow from lesson one.",
+   "pause": 0.55,
+   "chapter": "Leapfrog"
+  },
+  {
+   "id": "s2l2",
+   "text": "And the slope for a hundred parameters? The computer finds it itself, by automatic differentiation. That's the same technique that trains neural networks. You only write down the model.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Because of the steps, there's a small error in the energy. So at the end of the ride, the old Metropolis rule comes back: accept, with a probability that depends on the energy error. If the steps are small enough, nearly everything's accepted, eighty to ninety-five percent. And if the energy explodes, that's an alarm: a divergence. We'll need it in the next lesson.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Is the effort worth it? Same problem, a hundred parameters. Two thousand rides, of twelve steps each. That's again twenty-four thousand slopes. But a slope costs more than a height, perhaps two to four times as much.",
+   "pause": 0.55,
+   "chapter": "The gain"
+  },
+  {
+   "id": "s3l2",
+   "text": "The yield: twelve hundred real draws for the hardest parameter, instead of thirty-seven. Thirty times as many! For the others, practically each ride's an independent draw.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And the lead grows with the number of parameters. With the walker, the work per real draw grows about like d. With the skateboard, only like the fourth root of d. That's why models with thousands of parameters are possible today. Models that Gelfand and Smith could only dream of. The method's from nineteen eighty-seven, from particle physics. It reached statistics with the program Stan, in twenty twelve.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "How long should a ride be? Too short, and it's a blind walker again. Too long, and the skateboarder comes back in a circle, and all the calculation was for nothing.",
+   "pause": 0.55,
+   "chapter": "Turning back"
+  },
+  {
+   "id": "s4l2",
+   "text": "Hoffman and Gelman had a lovely idea: let them ride until they turn round. As soon as the distance from the start would shrink again, stop. The No-U-Turn sampler, NUTS for short. It's the default in Stan, in PyMC, and in brms.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Two other settings are found by the program during warm-up. The step size, so that about eighty percent's accepted, and the shape of the valley, so that long directions get long steps. That's what the first thousand iterations are for, and why you mustn't use them. So in the end, there's nothing left for you to turn. You write the model, press start, and read the warnings.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Where does it fail? First: with discrete unknowns, like the year in the coal mines. There's no slope there. You have to sum them out.",
+   "pause": 0.55,
+   "chapter": "The hole"
+  },
+  {
+   "id": "s5l2",
+   "text": "Second: with several separate mountains. No push is strong enough to get over the plain between. And third: the funnel, which we know from the hierarchical model. At the top, wide and gentle. At the bottom, narrow and steep. A step size that suits the top is far too big for the neck.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "The skateboarder flies off the track. We tried it: about nine percent of the true distribution lies deep in the neck. The sampler only finds six to seven percent. And the effect of the clinics that hardly differ is underestimated, without any visible mistake. Except for one: the divergences. So this method tells you when it's failing. That's perhaps its greatest quality. How do you recognise all this? That's the next lesson.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. What does the skateboard need that the blind walker doesn't?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Your model has a discrete unknown, and Stan refuses. What do you do?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. Four thousand rides, thirty divergences. Can you just ignore them?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: the slope, the gradient.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: sum over all its values.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. A part of the posterior's being missed.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Don't stumble. Take a push, follow the slope, and get far in one ride.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

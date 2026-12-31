@@ -1,0 +1,178 @@
+{
+ "title": "14.7 Lasso and elastic net",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Lasso and Elastic Net: Regression That Chooses Variables | Statistics 14.7",
+  "about": "Change one small detail in ridge, the square into an absolute value, and the model starts to choose: useless coefficients become exactly zero. We see why, with a diamond and a circle, follow the variables as they enter one by one, meet the elastic net, and learn what a lasso result does not mean.",
+  "learn": [
+   "One small change",
+   "Diamond and circle",
+   "The path",
+   "Does it pay?",
+   "Elastic net",
+   "What it doesn't mean"
+  ],
+  "references": [
+   "Tibshirani, Regression Shrinkage and Selection Via the Lasso, 1996: https://doi.org/10.1111/j.2517-6161.1996.tb02080.x",
+   "Zou and Hastie, Regularization and Variable Selection Via the Elastic Net, 2005: https://doi.org/10.1111/j.1467-9868.2005.00503.x",
+   "James, Witten, Hastie, Tibshirani and Taylor, An Introduction to Statistical Learning (free): https://www.statlearning.com/"
+  ],
+  "tags": [
+   "lasso",
+   "elastic net",
+   "regularization",
+   "variable selection",
+   "sparse regression",
+   "soft thresholding"
+  ],
+  "next": "14.8 Splines"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Ridge makes all coefficients smaller, but none of them zero. With two hundred variables, you get two hundred small numbers. Nobody wants to read that!",
+   "pause": 0.55,
+   "chapter": "One change"
+  },
+  {
+   "id": "s0l2",
+   "text": "In nineteen ninety-six, Robert Tibshirani changed one little thing. Not the square of the coefficients costs something, but their absolute value. That's the lasso.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "What's the difference? With the square, a tiny coefficient costs almost nothing: zero point one squared is zero point zero one. So why should it go away? With the absolute value, even the last step to zero still saves something. Every step saves the same. So a weak coefficient goes all the way, and stays at exactly zero. It's out of the model. The lasso shrinks and chooses at the same time.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The most famous picture for this has two coefficients: one to the right, one upwards. The best fit is over there. Around it are rings: the further out, the larger the misses.",
+   "pause": 0.55,
+   "chapter": "The diamond"
+  },
+  {
+   "id": "s1l2",
+   "text": "The penalty says: stay within a budget. With ridge, the budget is a circle, because the squares are added up. With the lasso, it's a diamond, standing on its corner.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Now the ring grows, until it touches the budget for the first time. That's the solution. On the circle, it touches somewhere on the side: both coefficients are there. But the diamond has corners that stick out. And the ring nearly always hits a corner first! And at the corner, one of the two is exactly zero.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Now we let the penalty get weaker, slowly, and watch who comes in. Twelve variables, eighty rows. Three of them are real: three, minus two, and one point five.",
+   "pause": 0.55,
+   "chapter": "The path"
+  },
+  {
+   "id": "s2l2",
+   "text": "First, everyone is at zero. Then the strongest enters. Then the second, and the third. And only when the penalty is weak, the noise comes crawling in.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Where do we stop? Cross-validation says: here. And look who's in at this point: exactly the three real ones! Their values are a bit too small: two point nine, minus one point eight, one point four. That's the price of the penalty. It doesn't always work out this nicely. Usually, the lasso with the best prediction takes a few too many. If you want to be strict, use the rule with one standard error.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Does it pay off? A test: fifty rows, forty variables, only five of them real. We measure the squared error on new data. Nobody can get below nine, that's the pure noise.",
+   "pause": 0.55,
+   "chapter": "Does it pay"
+  },
+  {
+   "id": "s3l2",
+   "text": "The ordinary regression: forty-nine! It's worse than the stupid model, which always says only the average: twenty-two.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "Ridge: sixteen. And lasso: thirteen. It wins here, because only a few variables are real, and that's exactly its world. If instead all forty had a small effect, then ridge would usually win. Because then the lasso throws out things that are needed. So: few strong causes, lasso. Many small ones, ridge. And if you don't know it? Cross-validation will tell you.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "The lasso has a weakness: twins. If two variables are nearly the same, then it takes one of them, almost by chance, and throws out the other. With new data, it's the other way round.",
+   "pause": 0.55,
+   "chapter": "Elastic net"
+  },
+  {
+   "id": "s4l2",
+   "text": "Ridge does the opposite: it shares fairly between both. In two thousand and five, Hui Zou and Trevor Hastie mixed the two: a bit of diamond, a bit of circle. That's called elastic net.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "The shape has corners, so it still chooses. But its sides are round, so twins come in together. You then have two settings: how strong, and how much of each. Both are chosen by cross-validation. With genes or words, where many are related, that's often the best choice.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "And now the warnings, because the lasso is often misread. It threw out the variable, so it has no effect? No! Perhaps only a twin was already in there.",
+   "pause": 0.55,
+   "chapter": "What it is not"
+  },
+  {
+   "id": "s5l2",
+   "text": "It took it in, so it's a cause? No! It only helps to predict. The number of umbrellas predicts the rain very well. And confounders that you need for an effect can simply fall out. For causes, thinking stays your job.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Can you take the chosen ones, put them into an ordinary regression, and read the p-values? No! That's stepwise selection in new clothes. Here, too: chosen with the data, not proven with the data. Standardise first, choose lambda with cross-validation, and test on new data. Then the lasso is one of the most useful tools that statistics has.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Which one sets coefficients to exactly zero, ridge or lasso?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Hundreds of tiny effects. Which one probably predicts better?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. The lasso drops income. May you write that income has no effect?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: the lasso.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: ridge.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: no. It only wasn't needed for the prediction.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "The diamond has corners. That's why the lasso can choose.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

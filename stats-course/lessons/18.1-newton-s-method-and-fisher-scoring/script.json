@@ -1,0 +1,178 @@
+{
+ "title": "18.1 Newton's method and Fisher scoring",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Newton's Method and Fisher Scoring: How glm() Finds the Answer | Statistics 18.1",
+  "about": "What happens between pressing enter and reading the regression table? The computer climbs a hill in the fog. We follow it step by step with a real data set from 1935, compare small steps with Newton's jumps, meet Fisher scoring, and see how the climb can end in disaster.",
+  "learn": [
+   "A hill with two directions",
+   "Follow the slope",
+   "Newton jumps",
+   "Fisher scoring",
+   "When it crashes",
+   "The whole family"
+  ],
+  "references": [
+   "Bliss, The Calculation of the Dosage-Mortality Curve, 1935: https://doi.org/10.1111/j.1744-7348.1935.tb07713.x",
+   "Chambers, Fitting nonlinear models: numerical techniques, 1973: https://doi.org/10.1093/biomet/60.1.1",
+   "Hastie, Tibshirani and Friedman, Elements of Statistical Learning, free online: https://hastie.su.domains/ElemStatLearn/"
+  ],
+  "tags": [
+   "newton raphson",
+   "fisher scoring",
+   "irls",
+   "maximum likelihood",
+   "logistic regression",
+   "optimization"
+  ],
+  "next": "18.2 The EM algorithm"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "In nineteen thirty-five, Chester Bliss published an experiment with four hundred and eighty-one beetles. Eight groups, eight doses of a poison gas. At the lowest dose, six of fifty-nine died. At the highest, all sixty.",
+   "pause": 0.55,
+   "chapter": "The hill"
+  },
+  {
+   "id": "s0l2",
+   "text": "We want the curve through these points: a logistic regression, with two unknown numbers, an intercept and a slope. Every pair of numbers gives one curve. And every curve explains the data better or worse.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "So there's a landscape. Left to right: the intercept. Bottom to top: the slope. And the height is the log-likelihood. We're looking for the summit. In this lesson, we'll watch how the software finds it, with no map, and in thick fog.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "The simplest idea: feel with your foot in which direction it goes up most steeply. Take a small step. Feel again. That's gradient ascent. The arrow's called the gradient: the two slopes, one for each parameter.",
+   "pause": 0.55,
+   "chapter": "The slope"
+  },
+  {
+   "id": "s1l2",
+   "text": "Here, it's got a simple meaning: dead beetles counted, minus dead beetles predicted. At the summit, the two are equal. It works. But how large should the step be? If it's too small, you'll walk for ages. If it's too big, you'll jump over the ridge.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "And if the hill's a long narrow ridge, the walker zigzags from one side to the other. For our beetles, with a good step size, it takes eighty-one steps to four correct digits. For two numbers, that's nothing. For two thousand, it's a lot. Can't we do better?",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "Newton uses one more piece of information: how the ground bends. Slope and curvature together give a parabola, in two dimensions a dome. And you don't have to walk up a dome. You know where its top is, so you jump.",
+   "pause": 0.55,
+   "chapter": "Newton"
+  },
+  {
+   "id": "s2l2",
+   "text": "In formulas: the step's the curvature matrix, inverted, times the slope. This matrix is called the Hessian. It knows how long and how narrow the ridge is, and turns the step into the right direction.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Look at the heights. Start: minus three hundred thirty-three. First jump: minus two hundred. Second: minus one hundred eighty-seven. Third: one eighty-six point two five. After five jumps, six digits are right! Near the top, the number of correct digits doubles with every jump. That's why your software only needs a blink.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Ronald Fisher made a small change, and it's in every program for generalized linear models. The curvature depends on the data, and it can be wild. Fisher took instead the curvature that you'd expect on average. That's the Fisher information.",
+   "pause": 0.55,
+   "chapter": "Fisher scoring"
+  },
+  {
+   "id": "s3l2",
+   "text": "For the logistic regression, both are the same. For other models, Fisher's version is often more stable. And something wonderful happens: every step's an ordinary weighted regression! That's a thing we've known since module twelve.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "The weights say how much each dose tells us. In the middle, where half of the beetles die, a lot. At the edge, where nearly all of them die, little. Fit the line, calculate new weights, fit again. It's called iteratively reweighted least squares. So the great g l m is just a regression, repeated four or five times.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "It sounds perfect. But Newton trusts his dome blindly. And far from the top, the dome can be totally wrong. We start on purpose in a bad place: intercept zero, slope six.",
+   "pause": 0.55,
+   "chapter": "The crash"
+  },
+  {
+   "id": "s4l2",
+   "text": "First jump: slope minus one point four. So past the summit, to the other side. Then seven point eight. Then minus twenty-five. Then four thousand! The walker's been thrown out into space. The repair's simple: if a jump doesn't lead upwards, take half of it. Then half again.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "Two other cases aren't the climber's fault. If a dose separates the living and the dead perfectly, then the hill rises to infinity, and has no top. You'll recognise it by giant standard errors. And with several summits, you'll land on the nearest one. So with difficult models: start from several places. And always read the warnings.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "Newton's got a price. With a thousand parameters, the curvature matrix has a million entries. So there's a whole family of climbers. Quasi-Newton methods, such as B F G S, don't calculate the curvature. They guess it from the last few slopes. They're the default in many programs.",
+   "pause": 0.55,
+   "chapter": "The family"
+  },
+  {
+   "id": "s5l2",
+   "text": "And at the other end, neural networks: millions of parameters. There, nobody calculates curvature. They take small noisy steps with the slope, from a handful of data each time. That's stochastic gradient descent.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "And there's a gift at the end of the climb. The curvature at the top gives you the standard errors, for free. Our slope: three point four three, plus or minus zero point two nine. And the dose that kills half of the beetles: one point seven seven. So a regression table's a report from a mountain hike. Next: what do you do when a part of the data's hidden?",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. The software writes: did not converge. Can you use the coefficients?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Newton needs five steps, gradient ascent eighty-one. What does Newton know in addition?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. A coefficient of thirty with a standard error of five thousand. What happened?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: no. The climber's still lost in the fog.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: the curvature.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: perfect separation. The hill has no top.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Slope tells you the direction. Curvature tells you how far to jump, and how sure you can be.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

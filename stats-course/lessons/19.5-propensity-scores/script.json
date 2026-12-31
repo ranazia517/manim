@@ -1,0 +1,178 @@
+{
+ "title": "19.5 Propensity scores",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Propensity Scores: Weighting and Overlap | Statistics 19.5",
+  "about": "How likely was it that this person would take part? This one number can stand in for a whole list of characteristics. We calculate it for LaLonde's data, use it as a weight, look at where the two groups overlap, and learn how a single person can suddenly count for a thousand.",
+  "learn": [
+   "One number for all",
+   "Calculate it",
+   "Weights build a new world",
+   "Overlap",
+   "Extreme weights",
+   "The routine"
+  ],
+  "references": [
+   "Rosenbaum and Rubin, The Central Role of the Propensity Score, 1983: https://doi.org/10.1093/biomet/70.1.41",
+   "Dehejia and Wahba, 2002: https://doi.org/10.1162/003465302317331982",
+   "Cunningham, The Mixtape: https://mixtape.scunning.com/"
+  ],
+  "tags": [
+   "propensity score",
+   "inverse probability weighting",
+   "ipw",
+   "overlap",
+   "positivity",
+   "causal inference"
+  ],
+  "next": "19.6 Doubly robust estimation"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "Eight characteristics, and we need people who are the same in all of them. In nineteen eighty-three, Rosenbaum and Rubin found a way out. You don't have to compare all eight. One number's enough: the probability that somebody with these characteristics gets the treatment. The propensity score.",
+   "pause": 0.55,
+   "chapter": "One number"
+  },
+  {
+   "id": "s0l2",
+   "text": "Why's that enough? Imagine all the people for whom this probability's thirty percent. Some are old, some are young. Some took part, others didn't. But within this group, it was like a lottery: everyone had the same thirty percent. So who was drawn's got nothing to do with age any more.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "So within one score, both groups look alike. In all eight characteristics! That's a proven theorem. The number balances. An experiment has a known score: a half for everybody. In an observation, we have to estimate it.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "How do you estimate a probability? You've been able to do that since module thirteen: with logistic regression. The outcome's not the earnings, but: took part, yes or no. The predictors are all the characteristics behind the back doors.",
+   "pause": 0.55,
+   "chapter": "Calculate"
+  },
+  {
+   "id": "s1l2",
+   "text": "Out comes a number between zero and one for each person. Here are the participants, on top: most of them have a high score. And below, the four hundred twenty-nine strangers: most of them close to zero. They were never candidates for such a programme.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "Careful with one mistake: the aim isn't to predict participation as well as possible! A perfect prediction would mean that the groups have nothing in common. So no hunting for a high area under the curve, and nothing that only influences participation. The only test is: does the score balance the characteristics? If not, add a square, or an interaction.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "You can use the score for matching. Or for weighting, which wastes nobody. Take somebody with a score of twenty percent who took part. For each one like this, there are four similar ones who didn't. So this one person has to stand for five: one divided by zero point two.",
+   "pause": 0.55,
+   "chapter": "Weights"
+  },
+  {
+   "id": "s2l2",
+   "text": "And somebody with eighty percent who took part: one divided by zero point eight, one and a quarter. For those who didn't take part, it's one divided by one minus the score. That way, both groups are blown up to the size of everyone. It's called inverse probability weighting.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "It creates a made-up population where participation has nothing to do with the characteristics any more. Exactly like an experiment. If you only want the effect on the participants, then they count once, and the strangers get score divided by one minus the score. With LaLonde: plus one thousand two hundred and fourteen dollars. The balance was good, all differences around zero point one or less.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "Now the most important picture in this whole method. Both groups, over the score. Where both have people, you can compare. Where there's only one group, you can't. That's called overlap, or positivity: everybody must have had a chance of both.",
+   "pause": 0.55,
+   "chapter": "Overlap"
+  },
+  {
+   "id": "s3l2",
+   "text": "On the left, there are two hundred sixty-three strangers with a score of less than ten percent. Hardly any participants. For these people, the data say nothing about what the training would've done to them. On the right, it's getting thin, too.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "A regression wouldn't have shown you this. It'd have calculated a number, by extending its line. Here, you see the hole. And what now? You can change the question: the effect for those in the area of overlap. That's honest, if you say so. What you can't do is conjure information out of a place where nobody's standing.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "The weak point's close by. If somebody has a score of one in a thousand, and took part anyway, then their weight's a thousand. One single person speaks for a thousand others. If they happened to win the lottery that year, your result's ruined.",
+   "pause": 0.55,
+   "chapter": "Extreme"
+  },
+  {
+   "id": "s4l2",
+   "text": "So always look at the weights: the largest one, and the effective size, which we know from module eighteen. In our case, the largest is three point seven. That's harmless. But four hundred twenty-nine strangers are worth only a hundred now.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "What helps? Cut off the extreme weights, for example at the ninety-ninth percent. That brings in a little bias, and saves a lot of variance. Or stabilized weights. Or the overlap weights: each person counts with the probability of being in the other group. Then nobody can become giant, and those in the middle count most. But again, the question changes: it's then the effect for the undecided ones.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "In short: draw the diagram, choose the back doors. Estimate the score. Look at the overlap. Weight or match. Check the balance. Look at the weights. And only at the end, the outcome, with robust standard errors.",
+   "pause": 0.55,
+   "chapter": "The routine"
+  },
+  {
+   "id": "s5l2",
+   "text": "And then the big caveat, in capital letters. The score only balances what's in it. In an experiment, the coin also balances what nobody's ever thought of. Motivation, for example. Did the participants perhaps want a job more badly? It's not in the file. No weight in the world can help there.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "So this method doesn't turn an observation into an experiment. It makes it into the best comparison that your columns allow. And one more worry: what if the logistic regression for the score's simply wrong? Then the weights are wrong. Isn't there a safety net? Yes. You can be right twice. That's next.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Score zero point two five, took part. The weight for the average effect?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. Your score predicts participation perfectly. Great?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. After weighting, age is still out of balance by zero point three. What do you do?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: four.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: no. There's no overlap at all.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: change the model for the score, for example with age squared.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "One number balances many. But only those that you've put in.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

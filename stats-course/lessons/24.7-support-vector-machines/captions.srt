@@ -1,0 +1,539 @@
+1
+00:00:02,300 --> 00:00:06,730
+One hundred fifty-one Adelie penguins
+and one hundred twenty-three Gentoos.
+
+2
+00:00:06,810 --> 00:00:09,040
+Across, the length of the bill.
+
+3
+00:00:09,120 --> 00:00:13,230
+Upwards, its depth. You can
+separate the two with a ruler.
+
+4
+00:00:13,310 --> 00:00:16,440
+But where do you put it?
+Like this? Or like this?
+
+5
+00:00:16,520 --> 00:00:21,415
+All these lines make zero mistakes.
+On this data, they're all equally good.
+
+6
+00:00:21,965 --> 00:00:26,960
+But not for the next penguin. A line
+that almost touches a point is risky.
+
+7
+00:00:27,040 --> 00:00:31,870
+The next one only has to be a tiny bit
+different, and it's on the wrong side.
+
+8
+00:00:31,950 --> 00:00:35,870
+So the idea is: put down
+not a line, but a street.
+
+9
+00:00:35,950 --> 00:00:40,226
+And make it as wide as you can,
+until it touches penguins on both sides.
+
+10
+00:00:40,776 --> 00:00:44,650
+There's exactly one widest street.
+Its middle line's the border.
+
+11
+00:00:44,730 --> 00:00:49,110
+That's the maximum margin classifier,
+by Vladimir Vapnik and others.
+
+12
+00:00:49,190 --> 00:00:53,630
+In a formula: the line's where
+w times x plus b is zero.
+
+13
+00:00:53,710 --> 00:00:56,920
+On the kerbs, it's plus one and minus one.
+
+14
+00:00:57,000 --> 00:01:00,380
+The width of the street's two
+divided by the length of w.
+
+15
+00:01:00,460 --> 00:01:03,900
+So the widest street's simply
+the one with the smallest w.
+
+16
+00:01:03,980 --> 00:01:07,100
+And that's a problem that a
+computer can solve exactly,
+
+17
+00:01:07,180 --> 00:01:08,957
+with one single best answer.
+
+18
+00:01:09,957 --> 00:01:13,160
+Look at who's touching the
+street. Three penguins!
+
+19
+00:01:13,240 --> 00:01:18,800
+Two on one side, one on the other. They
+hold the street in place like tent pegs.
+
+20
+00:01:18,880 --> 00:01:23,110
+They're called support vectors,
+and that's where the method gets its name.
+
+21
+00:01:23,190 --> 00:01:27,090
+The other two hundred seventy-one
+could waddle around as they please,
+
+22
+00:01:27,170 --> 00:01:28,987
+as long as they stay off the street.
+
+23
+00:01:29,537 --> 00:01:33,210
+Take them all away: the line
+doesn't move a millimetre.
+
+24
+00:01:33,290 --> 00:01:35,030
+That's quite unlike a regression,
+
+25
+00:01:35,110 --> 00:01:39,210
+where every point has a say,
+and the far away ones in particular.
+
+26
+00:01:39,290 --> 00:01:43,330
+Here, the opposite's true:
+the clear cases don't count.
+
+27
+00:01:43,410 --> 00:01:45,281
+Only the difficult ones at the border.
+
+28
+00:01:45,831 --> 00:01:50,340
+Is that good? It makes the method
+insensitive to what's going on far away.
+
+29
+00:01:50,420 --> 00:01:55,480
+And it's thrifty: for the forecast,
+you only need to remember three penguins.
+
+30
+00:01:55,560 --> 00:01:58,130
+But it also makes it touchy at the border.
+
+31
+00:01:58,210 --> 00:02:03,150
+One single odd bird right in between,
+and the street becomes a narrow path,
+
+32
+00:02:03,230 --> 00:02:08,807
+or disappears entirely. And that brings us
+to the real world, where groups overlap.
+
+33
+00:02:09,807 --> 00:02:13,610
+Adelie and Chinstrap.
+These two are mixed up at the edge.
+
+34
+00:02:13,690 --> 00:02:16,400
+No line can separate
+them without a mistake.
+
+35
+00:02:16,480 --> 00:02:19,720
+So we allow some,
+but each one costs a fine.
+
+36
+00:02:19,800 --> 00:02:22,340
+Whoever's standing in
+the street pays a bit.
+
+37
+00:02:22,420 --> 00:02:26,200
+Whoever's on the wrong side pays
+more, the further in, the more.
+
+38
+00:02:26,280 --> 00:02:30,308
+The computer looks for the balance:
+a wide street, small fines.
+
+39
+00:02:30,858 --> 00:02:35,460
+How expensive the fines are is
+set with a screw called C. High C:
+
+40
+00:02:35,540 --> 00:02:40,630
+mistakes are expensive, the street gets
+narrow, and it bends to every single case.
+
+41
+00:02:40,710 --> 00:02:44,330
+Low C: relaxed, a wide street,
+and many points on it.
+
+42
+00:02:44,410 --> 00:02:46,690
+Here with one:
+twenty-three support vectors,
+
+43
+00:02:46,770 --> 00:02:51,420
+seven mistakes in two hundred nineteen.
+With zero point zero five:
+
+44
+00:02:51,500 --> 00:02:55,839
+a wide street, sixty-eight support
+vectors, and still only seven mistakes.
+
+45
+00:02:56,389 --> 00:02:59,640
+There it is again, the screw
+between nervous and stiff.
+
+46
+00:02:59,720 --> 00:03:03,390
+And if you look at the fines more
+closely, you'll have an aha moment.
+
+47
+00:03:03,470 --> 00:03:07,950
+It's called the hinge loss: zero,
+if you're far enough on the right side,
+
+48
+00:03:08,030 --> 00:03:13,460
+and then a straight line upwards. Next
+to it, the loss of logistic regression:
+
+49
+00:03:13,540 --> 00:03:18,640
+nearly the same shape, only rounded. Plus
+a penalty on the size of w: that's ridge!
+
+50
+00:03:18,720 --> 00:03:22,949
+So a support vector machine's a close
+cousin of logistic regression with ridge.
+
+51
+00:03:23,949 --> 00:03:28,330
+And now for the famous trick.
+Blue in the middle, orange around it.
+
+52
+00:03:28,410 --> 00:03:31,980
+No line in the world can
+separate that. So is it over?
+
+53
+00:03:32,060 --> 00:03:37,670
+No. We give each point a third coordinate:
+how far it's from the centre, squared.
+
+54
+00:03:37,750 --> 00:03:40,210
+The orange ones are far
+away, so they go up.
+
+55
+00:03:40,290 --> 00:03:43,320
+The blue ones are near,
+and stay at the bottom.
+
+56
+00:03:43,870 --> 00:03:45,880
+Now we look at it from the side.
+
+57
+00:03:45,960 --> 00:03:51,370
+And there's a gap! A flat sheet, simply
+pushed in between, and they're separated.
+
+58
+00:03:51,450 --> 00:03:54,450
+A straight cut, up there
+in the third dimension.
+
+59
+00:03:54,530 --> 00:03:57,929
+If you look at it from above again,
+the sheet has cut out a circle.
+
+60
+00:03:58,479 --> 00:04:02,190
+So curved borders are straight
+borders in a larger space.
+
+61
+00:04:02,270 --> 00:04:03,930
+You know this from regression:
+
+62
+00:04:04,010 --> 00:04:08,190
+put x squared into the formula,
+and the line becomes a parabola.
+
+63
+00:04:08,270 --> 00:04:13,340
+The formula's still linear. Support
+vector machines take that to the extreme.
+
+64
+00:04:13,420 --> 00:04:16,480
+They go into spaces with
+thousands of dimensions.
+
+65
+00:04:16,560 --> 00:04:21,028
+Or with infinitely many! How's anyone
+supposed to calculate in there?
+
+66
+00:04:22,028 --> 00:04:24,180
+The trick: you never have to go there.
+
+67
+00:04:24,260 --> 00:04:28,130
+If you write the solution down,
+the points only ever appear in pairs,
+
+68
+00:04:28,210 --> 00:04:33,200
+as a product of two. And such a product
+in the large space can often be worked out
+
+69
+00:04:33,280 --> 00:04:38,440
+with a small formula down here.
+That small formula's called a kernel.
+
+70
+00:04:38,520 --> 00:04:43,233
+K of x and x prime. You can read it
+simply as: how similar are these two?
+
+71
+00:04:43,783 --> 00:04:48,120
+The most popular one's the bell.
+Two points close together: one.
+
+72
+00:04:48,200 --> 00:04:52,220
+Far apart: zero. That's the
+kernel from the last lesson!
+
+73
+00:04:52,300 --> 00:04:56,170
+And it corresponds to a space
+with infinitely many dimensions.
+
+74
+00:04:56,250 --> 00:04:59,840
+The forecast's then very simple: each
+support vector calls out plus or minus,
+
+75
+00:04:59,920 --> 00:05:02,870
+and the nearer it is,
+the louder you hear it.
+
+76
+00:05:02,950 --> 00:05:07,037
+Eighteen of a hundred twenty
+points are enough for this border.
+
+77
+00:05:07,587 --> 00:05:10,290
+So the machine's a clever
+form of neighbours.
+
+78
+00:05:10,370 --> 00:05:13,090
+It doesn't ask everyone,
+only the ones at the border,
+
+79
+00:05:13,170 --> 00:05:16,140
+and it's worked out itself how
+much each voice should count.
+
+80
+00:05:16,220 --> 00:05:20,040
+How wide's the bell?
+The second screw, gamma.
+
+81
+00:05:20,120 --> 00:05:24,940
+Narrow bells: every point builds its own
+island. Wide ones: nearly a straight line.
+
+82
+00:05:25,020 --> 00:05:27,580
+And because all you need is
+similarity, it even works
+
+83
+00:05:27,660 --> 00:05:32,077
+for things without coordinates:
+for texts, for genes, for molecules.
+
+84
+00:05:33,077 --> 00:05:38,970
+In the nineties, support vector machines
+were the stars. Handwriting, faces, genes.
+
+85
+00:05:39,050 --> 00:05:42,600
+What's left of that?
+For medium-sized tables with many columns,
+
+86
+00:05:42,680 --> 00:05:45,430
+few rows and a clear border,
+they're still strong.
+
+87
+00:05:45,510 --> 00:05:50,443
+With texts and genes, for example,
+where a straight one's often enough.
+
+88
+00:05:50,993 --> 00:05:55,800
+But compare it with logistic regression.
+There, you get a probability.
+
+89
+00:05:55,880 --> 00:06:00,570
+The support vector machine only says
+which side, and how far from the street.
+
+90
+00:06:00,650 --> 00:06:02,630
+Seventy percent or ninety-nine?
+
+91
+00:06:02,710 --> 00:06:07,200
+It doesn't know. You can calibrate it
+afterwards, but it's not made for that.
+
+92
+00:06:07,280 --> 00:06:10,310
+If costs are at stake,
+you want probabilities.
+
+93
+00:06:10,390 --> 00:06:12,497
+That's the last lesson of this module.
+
+94
+00:06:13,047 --> 00:06:15,790
+And with a hundred thousand
+rows, kernels get slow,
+
+95
+00:06:15,870 --> 00:06:20,920
+because every pair has to be compared.
+Forests and boosting manage that easily.
+
+96
+00:06:21,000 --> 00:06:24,280
+The common mistakes: not scaling,
+as with the neighbours.
+
+97
+00:06:24,360 --> 00:06:27,000
+Leaving C and gamma at the default values.
+
+98
+00:06:27,080 --> 00:06:30,820
+And believing that a border drawn
+by a machine's a law of nature.
+
+99
+00:06:30,900 --> 00:06:34,000
+What remains are the ideas: a wide margin,
+
+100
+00:06:34,080 --> 00:06:38,230
+a penalty instead of a ban,
+and similarity instead of coordinates.
+
+101
+00:06:38,310 --> 00:06:41,740
+They live on in many modern
+methods. Even in the next one.
+
+102
+00:06:42,740 --> 00:06:44,916
+Your turn. Here are three problems.
+
+103
+00:06:45,466 --> 00:06:50,095
+One. You take away a penguin that's far
+from the street. What happens to the line?
+
+104
+00:06:50,895 --> 00:06:54,522
+Two. You make C very large.
+Is the street wide or narrow?
+
+105
+00:06:55,322 --> 00:06:58,580
+Three. You need the probability
+that a patient's ill.
+
+106
+00:06:58,660 --> 00:07:00,997
+Is a support vector
+machine the first choice?
+
+107
+00:07:01,697 --> 00:07:03,489
+Stop the video, and try them.
+
+108
+00:07:09,489 --> 00:07:12,113
+One: nothing. It's not a support vector.
+
+109
+00:07:12,813 --> 00:07:15,223
+Two: narrow. Mistakes are expensive.
+
+110
+00:07:15,923 --> 00:07:18,611
+Three: no. Better a logistic regression.
+
+111
+00:07:19,711 --> 00:07:22,190
+Lay the widest street between the groups.
+
+112
+00:07:22,270 --> 00:07:24,981
+Only those at its edge
+decide where it runs.

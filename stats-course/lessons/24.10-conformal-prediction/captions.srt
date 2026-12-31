@@ -1,0 +1,556 @@
+1
+00:00:02,300 --> 00:00:06,420
+The model says: this house will
+bring two hundred thousand dollars.
+
+2
+00:00:06,500 --> 00:00:10,950
+And you ask: give or take what?
+Five thousand, or fifty?
+
+3
+00:00:11,030 --> 00:00:14,490
+Without an answer,
+the number's only worth half as much.
+
+4
+00:00:14,570 --> 00:00:18,680
+In regression, you had the prediction
+interval, from module eleven.
+
+5
+00:00:18,760 --> 00:00:20,910
+But that relied on normal errors,
+
+6
+00:00:20,990 --> 00:00:24,231
+with the same spread everywhere,
+and on the model being right.
+
+7
+00:00:24,781 --> 00:00:28,910
+Boosting has none of that.
+No formula, no standard error.
+
+8
+00:00:28,990 --> 00:00:31,960
+It throws out a number,
+and leaves you alone with it.
+
+9
+00:00:32,040 --> 00:00:35,149
+The same goes for the forest,
+and for the neural network.
+
+10
+00:00:35,699 --> 00:00:38,000
+So we want something almost cheeky.
+
+11
+00:00:38,080 --> 00:00:42,040
+An interval that contains the truth
+in ninety percent of all cases.
+
+12
+00:00:42,120 --> 00:00:45,390
+For any model whatsoever.
+Even for a bad one!
+
+13
+00:00:45,470 --> 00:00:49,810
+Without assuming a normal distribution,
+and also with small samples.
+
+14
+00:00:49,890 --> 00:00:53,480
+It sounds impossible, but it's
+been around since the nineties:
+
+15
+00:00:53,560 --> 00:00:57,200
+conformal prediction,
+by Vladimir Vovk and his colleagues.
+
+16
+00:00:57,280 --> 00:01:00,573
+And you'll be able to do it
+yourself in about four minutes.
+
+17
+00:01:01,573 --> 00:01:06,510
+It goes like this. First, you put some
+of the houses aside, before the learning.
+
+18
+00:01:06,590 --> 00:01:10,150
+We learn boosting on eleven hundred,
+and keep five hundred.
+
+19
+00:01:10,230 --> 00:01:12,490
+Those are the calibration houses.
+
+20
+00:01:12,570 --> 00:01:16,630
+The model's never seen them. Then you
+let it forecast these five hundred,
+
+21
+00:01:16,710 --> 00:01:19,590
+and write down how far
+off it was each time.
+
+22
+00:01:19,670 --> 00:01:22,885
+Without the sign.
+Five hundred honest mistakes.
+
+23
+00:01:23,435 --> 00:01:26,010
+Now sort them, from small to large.
+
+24
+00:01:26,090 --> 00:01:29,900
+And then count: up to which
+mistake do you get ninety percent?
+
+25
+00:01:29,980 --> 00:01:32,380
+That's the four hundred and fifty-first.
+
+26
+00:01:32,460 --> 00:01:35,910
+It's nearly thirty-three
+thousand dollars. Done!
+
+27
+00:01:35,990 --> 00:01:41,014
+The interval for each new house: forecast,
+plus or minus thirty-three thousand.
+
+28
+00:01:41,564 --> 00:01:45,030
+Why the four hundred fifty-first,
+and not the four hundred fiftieth?
+
+29
+00:01:45,110 --> 00:01:48,580
+You take n plus one,
+times ninety percent, and round up.
+
+30
+00:01:48,660 --> 00:01:52,610
+That's the little extra for the new house
+itself, and we'll see in a moment why.
+
+31
+00:01:52,690 --> 00:01:58,120
+For eighty percent, it's twenty-two
+thousand. For ninety-five: forty-nine.
+
+32
+00:01:58,200 --> 00:02:00,490
+And does it work? On eight
+hundred thirteen new houses,
+
+33
+00:02:00,570 --> 00:02:05,300
+the interval contains the real price in
+eighty-nine point seven percent of them.
+
+34
+00:02:05,380 --> 00:02:07,292
+No formula, only sorting!
+
+35
+00:02:08,292 --> 00:02:11,290
+Why does it work, without
+knowing anything about the model?
+
+36
+00:02:11,370 --> 00:02:16,240
+Imagine the five hundred calibration
+houses and the new house in one bag.
+
+37
+00:02:16,320 --> 00:02:21,090
+All five hundred and one come from the
+same town, and none of them's special.
+
+38
+00:02:21,170 --> 00:02:25,110
+Each one has a mistake. Where in
+the ranking will the new one land?
+
+39
+00:02:25,190 --> 00:02:28,004
+Anywhere! Every place is equally likely.
+
+40
+00:02:28,554 --> 00:02:33,040
+So the chance that it lands among the
+smallest ninety percent is ninety percent.
+
+41
+00:02:33,120 --> 00:02:34,550
+That's the whole proof!
+
+42
+00:02:34,630 --> 00:02:39,070
+No normal distribution,
+no large sample, no correct model.
+
+43
+00:02:39,150 --> 00:02:41,920
+Only one thing: the order mustn't matter.
+
+44
+00:02:42,000 --> 00:02:46,120
+That's called exchangeability,
+and it's a little less than independent.
+
+45
+00:02:46,200 --> 00:02:48,671
+You know the thinking
+from the permutation test.
+
+46
+00:02:49,221 --> 00:02:50,860
+And what if the model's bad?
+
+47
+00:02:50,940 --> 00:02:54,690
+Then its mistakes are large,
+and so the interval gets wide.
+
+48
+00:02:54,770 --> 00:03:00,890
+With boosting: thirty-three. The forest:
+thirty-six. The plain regression: forty.
+
+49
+00:03:00,970 --> 00:03:04,850
+All three keep their promise,
+more or less: ninety, ninety-one,
+
+50
+00:03:04,930 --> 00:03:09,420
+and eighty-seven percent. The guarantee's
+about the average over many runs,
+
+51
+00:03:09,500 --> 00:03:12,070
+so a few points up or down are normal.
+
+52
+00:03:12,150 --> 00:03:15,260
+So the interval's honest
+about the model's quality.
+
+53
+00:03:15,340 --> 00:03:18,100
+A good model doesn't get
+you a better guarantee.
+
+54
+00:03:18,180 --> 00:03:19,957
+It gets you a narrower interval.
+
+55
+00:03:20,957 --> 00:03:23,600
+But look more closely,
+and you'll find a snag.
+
+56
+00:03:23,680 --> 00:03:28,820
+Ninety percent on average. And for whom?
+For cheap houses, ninety-nine percent.
+
+57
+00:03:28,900 --> 00:03:33,620
+For the expensive ones, over two
+hundred twenty thousand: only sixty-six!
+
+58
+00:03:33,700 --> 00:03:37,200
+One interval with the same width
+for everyone is too wide for some,
+
+59
+00:03:37,280 --> 00:03:42,480
+and far too narrow for others.
+Statisticians call that marginal coverage.
+
+60
+00:03:42,560 --> 00:03:45,319
+It holds over everybody,
+but not for each group.
+
+61
+00:03:45,869 --> 00:03:50,370
+The remedy: teach a second model
+how large the mistakes usually are.
+
+62
+00:03:50,450 --> 00:03:55,030
+For a house like this, probably small,
+for a villa, probably large.
+
+63
+00:03:55,110 --> 00:03:59,420
+Then divide each calibration
+mistake by this expectation, sort,
+
+64
+00:03:59,500 --> 00:04:04,920
+count, and multiply back again at the end.
+Now every house gets its own width.
+
+65
+00:04:05,000 --> 00:04:09,059
+Twenty thousand for an ordinary one,
+over fifty for an unusual one.
+
+66
+00:04:09,609 --> 00:04:14,490
+The coverage: ninety-seven, ninety-four,
+ninety-two, and eighty percent.
+
+67
+00:04:14,570 --> 00:04:18,340
+Better, although for the expensive
+ones it's still not good.
+
+68
+00:04:18,420 --> 00:04:20,340
+Exactly ninety for every single house?
+
+69
+00:04:20,420 --> 00:04:24,170
+That can't be guaranteed by anybody
+without assumptions, that's been proven.
+
+70
+00:04:24,250 --> 00:04:28,810
+But you should always check it
+for the groups that matter to you.
+
+71
+00:04:28,890 --> 00:04:32,947
+An average can be right, and a whole
+group can still be left out in the rain.
+
+72
+00:04:33,947 --> 00:04:38,840
+It works with classes, too. There,
+you don't get an interval, but a set.
+
+73
+00:04:38,920 --> 00:04:43,110
+Which species of penguin's this?
+For a clear case, the answer's: Adelie.
+
+74
+00:04:43,190 --> 00:04:46,820
+Only that. For a tricky one:
+Adelie or Chinstrap.
+
+75
+00:04:46,900 --> 00:04:50,630
+The machine's saying openly:
+I'm not sure, but it's one of these two.
+
+76
+00:04:51,180 --> 00:04:54,570
+The recipe's the same.
+For each calibration case,
+
+77
+00:04:54,650 --> 00:04:58,410
+you note how much probability the
+model gave to the right class.
+
+78
+00:04:58,490 --> 00:05:03,300
+One minus that's the mistake. Sort,
+count, and you've got a threshold.
+
+79
+00:05:03,380 --> 00:05:06,900
+Then every class above the
+threshold goes into the set.
+
+80
+00:05:06,980 --> 00:05:09,719
+In ninety percent of cases,
+the truth's in there.
+
+81
+00:05:10,269 --> 00:05:13,800
+What a relief for practice!
+A doctor gets: harmless.
+
+82
+00:05:13,880 --> 00:05:17,340
+Or: harmless or a tumour,
+please take a second look.
+
+83
+00:05:17,420 --> 00:05:20,420
+The size of the set tells
+you how hard the case is.
+
+84
+00:05:20,500 --> 00:05:23,560
+And you decide in advance
+how often you may be wrong.
+
+85
+00:05:23,640 --> 00:05:28,430
+That beats a machine that always names
+one single answer with great conviction.
+
+86
+00:05:28,510 --> 00:05:33,420
+Sometimes a set's empty. That means:
+I've never seen anything like this.
+
+87
+00:05:33,500 --> 00:05:35,805
+And that, too, is valuable information.
+
+88
+00:05:36,805 --> 00:05:40,720
+When does the guarantee break? When the
+new ones don't belong to the same bag.
+
+89
+00:05:40,800 --> 00:05:46,320
+We test it: only new houses, built in two
+thousand five or later. Eighty of them.
+
+90
+00:05:46,400 --> 00:05:50,570
+The coverage falls to seventy-eight
+percent. New estates are different.
+
+91
+00:05:50,650 --> 00:05:53,990
+And if you'd calibrated in quiet
+years, and then a crash comes,
+
+92
+00:05:54,070 --> 00:05:58,150
+you'll have the same problem.
+With time series, the order matters.
+
+93
+00:05:58,230 --> 00:06:01,466
+There are extensions for it,
+but the simple version doesn't hold.
+
+94
+00:06:02,016 --> 00:06:05,460
+The second mistake:
+calibrating with the learning data.
+
+95
+00:06:05,540 --> 00:06:09,230
+Those mistakes are too small,
+the interval's too narrow.
+
+96
+00:06:09,310 --> 00:06:12,260
+The third: calibrating with twenty cases.
+
+97
+00:06:12,340 --> 00:06:16,587
+It's still valid, but it's shaky,
+and wide. A few hundred would be good.
+
+98
+00:06:17,137 --> 00:06:20,360
+And now I'd like you to
+appreciate how much is in this.
+
+99
+00:06:20,440 --> 00:06:25,950
+Rank, shuffle, count. Those are the
+oldest and simplest ideas in statistics,
+
+100
+00:06:26,030 --> 00:06:28,140
+from the module on nonparametric methods.
+
+101
+00:06:28,220 --> 00:06:33,800
+And with them, you give the most modern
+black boxes what they lack: honesty.
+
+102
+00:06:33,880 --> 00:06:37,390
+So never again hand over a
+forecast without its give or take.
+
+103
+00:06:37,470 --> 00:06:39,660
+There's one last question to answer:
+
+104
+00:06:39,740 --> 00:06:43,803
+what do you do with a forecast,
+when mistakes aren't equally expensive?
+
+105
+00:06:44,803 --> 00:06:46,979
+Your turn. Here are three problems.
+
+106
+00:06:47,529 --> 00:06:52,550
+One. You've got ninety-nine calibration
+mistakes, and you want ninety percent.
+
+107
+00:06:52,630 --> 00:06:53,830
+Which one do you take?
+
+108
+00:06:54,516 --> 00:06:57,951
+Two. Your model's poor.
+Is the conformal interval wrong?
+
+109
+00:06:58,751 --> 00:07:02,880
+Three. Calibrated on last
+year's data, used after a crash.
+
+110
+00:07:02,960 --> 00:07:04,319
+Does the guarantee hold?
+
+111
+00:07:05,019 --> 00:07:06,811
+Stop the video, and try them.
+
+112
+00:07:12,811 --> 00:07:16,501
+One: the ninetieth.
+A hundred times zero point nine.
+
+113
+00:07:17,201 --> 00:07:18,737
+Two: no, it's only wide.
+
+114
+00:07:19,437 --> 00:07:22,104
+Three: no. It's not the same bag any more.
+
+115
+00:07:23,204 --> 00:07:27,400
+Put data aside, sort the mistakes,
+count to ninety percent.
+
+116
+00:07:27,480 --> 00:07:29,988
+That's how any model
+gets an honest interval.

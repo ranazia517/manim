@@ -1,0 +1,177 @@
+{
+ "title": "8.6 Intervals for a mean",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead_in": 2.3,
+ "tail": 1.2,
+ "youtube": {
+  "title": "Confidence Interval for a Mean: z or t? | Statistics 8.6",
+  "about": "The interval for a mean, step by step, on real looking data: mean, standard deviation, standard error, t value, limits. You see why t takes the place of z, what the assumptions are and which of them really matter, how to do it in Python and R, and why the interval for the next single value is something completely different.",
+  "learn": [
+   "A calculation in four steps",
+   "Why t and not z",
+   "The assumptions, sorted by danger",
+   "In Python and in R",
+   "Mean or next customer? The prediction interval",
+   "Skewed data: what to do"
+  ],
+  "references": [
+   "Diez, Cetinkaya-Rundel and Barr, OpenIntro Statistics (free): https://www.openintro.org/book/os/",
+   "NIST/SEMATECH e-Handbook, confidence limits for the mean: https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm",
+   "SciPy documentation, Student's t: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.t.html"
+  ],
+  "tags": [
+   "confidence interval for the mean",
+   "t interval",
+   "prediction interval",
+   "scipy",
+   "standard error"
+  ],
+  "next": "8.7 Intervals for a proportion"
+ },
+ "lines": [
+  {
+   "id": "s0l1",
+   "text": "How long do people wait in the café? Sixteen customers, sixteen times. The mean is five point two minutes, and the standard deviation one point six.",
+   "pause": 0.55,
+   "chapter": "Four steps"
+  },
+  {
+   "id": "s0l2",
+   "text": "Step one: the standard error. One point six, divided by the root of sixteen. Zero point four. Step two: how many standard errors do we need? We have fifteen degrees of freedom, and the t table says two point one three.",
+   "pause": 0.55
+  },
+  {
+   "id": "s0l3",
+   "text": "Step three: multiply. Zero point eight five. This is the margin. Step four: go to the left and to the right. Four point three five, up to six point oh five. That is the interval. Estimate, plus or minus t times the standard error. You will use this pattern a thousand times, for means, differences, and slopes. Only the standard error changes.",
+   "pause": 1
+  },
+  {
+   "id": "s1l1",
+   "text": "In old books, you find one point nine six, the number of the bell. That would be right if somebody told you sigma. But nobody does. You took s from the same sixteen people, and s wobbles, too.",
+   "pause": 0.55,
+   "chapter": "Why t?"
+  },
+  {
+   "id": "s1l2",
+   "text": "The t value pays for this. With five values, you need two point seven eight. With sixteen: two point one three. With a hundred: one point nine eight. Then you hardly see a difference.",
+   "pause": 0.55
+  },
+  {
+   "id": "s1l3",
+   "text": "What happens if you use one point nine six with only five values? Your interval says ninety-five percent, but it catches the truth in only eighty-eight. More than twice as many errors as you promise. So the rule is simple: for means, always take t. If n is large, it does no harm. If n is small, it saves you.",
+   "pause": 1
+  },
+  {
+   "id": "s2l1",
+   "text": "What must be true, so that the ninety-five percent hold? First, and by far the most important: a random sample, with independent values. If this breaks, no formula can help you.",
+   "pause": 0.55,
+   "chapter": "Which assumptions matter"
+  },
+  {
+   "id": "s2l2",
+   "text": "Second: the mean must be roughly normal. Not the data! With fifteen or more values, and no wild outliers, this is usually good enough. With forty, even clear skewness is mostly fine. These are rules of thumb, no laws.",
+   "pause": 0.55
+  },
+  {
+   "id": "s2l3",
+   "text": "Third, for tiny samples: here the data themselves should look roughly like a bell. But with five values, you can hardly check that. Then only knowledge helps. Do such things usually look like a bell? Notice the order. People test for normality for hours, and forget to ask how the sample was chosen.",
+   "pause": 1
+  },
+  {
+   "id": "s3l1",
+   "text": "In Python, you need the library sci pi. From it, you take the statistics part. You give it the confidence, the degrees of freedom, the mean, and the standard error. Out come the two limits.",
+   "pause": 0.55,
+   "chapter": "Two lines of code"
+  },
+  {
+   "id": "s3l2",
+   "text": "In R, it is even shorter: t dot test, and the name of your data. It prints more than you asked for, but the interval is in the middle of the output.",
+   "pause": 0.55
+  },
+  {
+   "id": "s3l3",
+   "text": "And always do one check in your head. Two standard errors, to both sides of the mean. Five point two, plus or minus zero point eight. If the computer says something completely different, you have typed something wrong. This little habit will save you from very embarrassing mistakes.",
+   "pause": 1
+  },
+  {
+   "id": "s4l1",
+   "text": "Now a trap that costs companies money. The interval says: four point three five to six point oh five. A customer comes in and asks: how long will I wait? Do you give them this interval?",
+   "pause": 0.55,
+   "chapter": "The next customer"
+  },
+  {
+   "id": "s4l2",
+   "text": "No! It is about the mean of all customers. This one person can wait far shorter, or far longer. For a single value, you need a prediction interval. It has two parts: the mean is not exactly known, and the person is spread around the mean.",
+   "pause": 0.55
+  },
+  {
+   "id": "s4l3",
+   "text": "So there is an extra one under the root. And the result: one point seven to eight point seven minutes. Four times as wide. And with a million data, the interval for the mean shrinks to a point, but this one never gets smaller than the people are.",
+   "pause": 1
+  },
+  {
+   "id": "s5l1",
+   "text": "And what if your sixteen waiting times are strongly skewed? One person waited forty minutes. You remember the lesson about the broken theorem: then ninety-five percent can really be eighty-five.",
+   "pause": 0.55,
+   "chapter": "When the data are skewed"
+  },
+  {
+   "id": "s5l2",
+   "text": "You have three good ways. Take the logarithm, make the interval there, and go back. Then you have an interval for the typical value, the median, not for the mean. Or use the bootstrap, which comes in three lessons, and which allows different lengths to the left and the right.",
+   "pause": 0.55
+  },
+  {
+   "id": "s5l3",
+   "text": "Or ask whether you really want the mean. If one customer waits forty minutes, perhaps the median tells the better story. The method follows the question, never the other way round.",
+   "pause": 1
+  },
+  {
+   "id": "s6l1",
+   "text": "Your turn. Here are three problems.",
+   "pause": 0.55,
+   "chapter": "Your turn"
+  },
+  {
+   "id": "s6l2",
+   "text": "One. Mean twenty, s is ten, n is one hundred. The interval, roughly, in your head?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l3",
+   "text": "Two. A delivery service promises a time to one customer. Which interval does it need?",
+   "pause": 0.8
+  },
+  {
+   "id": "s6l4",
+   "text": "Three. How many degrees of freedom has the t for twelve values?",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l5",
+   "text": "Stop the video, and try them.",
+   "pause": 6
+  },
+  {
+   "id": "s6l6",
+   "text": "One: standard error one. So eighteen to twenty-two.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l7",
+   "text": "Two: the prediction interval.",
+   "pause": 0.7
+  },
+  {
+   "id": "s6l8",
+   "text": "Three: eleven.",
+   "pause": 1.1
+  },
+  {
+   "id": "s7l1",
+   "text": "Estimate, plus or minus t times the standard error. And ask first how the sample was chosen.",
+   "pause": 1.8,
+   "chapter": "Remember"
+  }
+ ]
+}

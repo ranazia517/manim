@@ -1,0 +1,435 @@
+1
+00:00:02,300 --> 00:00:03,780
+In nineteen thirty-five,
+
+2
+00:00:03,860 --> 00:00:08,400
+Chester Bliss published an experiment
+with four hundred and eighty-one beetles.
+
+3
+00:00:08,480 --> 00:00:11,750
+Eight groups, eight doses of a poison gas.
+
+4
+00:00:11,830 --> 00:00:16,977
+At the lowest dose, six of fifty-nine
+died. At the highest, all sixty.
+
+5
+00:00:17,527 --> 00:00:19,700
+We want the curve through these points:
+
+6
+00:00:19,780 --> 00:00:25,130
+a logistic regression, with two unknown
+numbers, an intercept and a slope.
+
+7
+00:00:25,210 --> 00:00:27,670
+Every pair of numbers gives one curve.
+
+8
+00:00:27,750 --> 00:00:30,839
+And every curve explains
+the data better or worse.
+
+9
+00:00:31,389 --> 00:00:35,300
+So there's a landscape.
+Left to right: the intercept.
+
+10
+00:00:35,380 --> 00:00:39,650
+Bottom to top: the slope.
+And the height is the log-likelihood.
+
+11
+00:00:39,730 --> 00:00:42,300
+We're looking for the
+summit. In this lesson,
+
+12
+00:00:42,380 --> 00:00:46,280
+we'll watch how the software finds it,
+with no map, and in thick fog.
+
+13
+00:00:47,280 --> 00:00:52,470
+The simplest idea: feel with your foot in
+which direction it goes up most steeply.
+
+14
+00:00:52,550 --> 00:00:56,920
+Take a small step. Feel again.
+That's gradient ascent.
+
+15
+00:00:57,000 --> 00:01:01,147
+The arrow's called the gradient:
+the two slopes, one for each parameter.
+
+16
+00:01:01,697 --> 00:01:04,930
+Here, it's got a simple meaning:
+dead beetles counted,
+
+17
+00:01:05,010 --> 00:01:10,300
+minus dead beetles predicted. At the
+summit, the two are equal. It works.
+
+18
+00:01:10,380 --> 00:01:15,080
+But how large should the step be?
+If it's too small, you'll walk for ages.
+
+19
+00:01:15,160 --> 00:01:17,398
+If it's too big,
+you'll jump over the ridge.
+
+20
+00:01:17,948 --> 00:01:20,340
+And if the hill's a long narrow ridge,
+
+21
+00:01:20,420 --> 00:01:24,560
+the walker zigzags from one side
+to the other. For our beetles,
+
+22
+00:01:24,640 --> 00:01:28,510
+with a good step size, it takes
+eighty-one steps to four correct digits.
+
+23
+00:01:28,590 --> 00:01:34,503
+For two numbers, that's nothing. For two
+thousand, it's a lot. Can't we do better?
+
+24
+00:01:35,503 --> 00:01:40,220
+Newton uses one more piece of
+information: how the ground bends.
+
+25
+00:01:40,300 --> 00:01:44,560
+Slope and curvature together give a
+parabola, in two dimensions a dome.
+
+26
+00:01:44,640 --> 00:01:49,305
+And you don't have to walk up a dome.
+You know where its top is, so you jump.
+
+27
+00:01:49,855 --> 00:01:54,550
+In formulas: the step's the curvature
+matrix, inverted, times the slope.
+
+28
+00:01:54,630 --> 00:01:57,600
+This matrix is called the Hessian.
+
+29
+00:01:57,680 --> 00:02:00,070
+It knows how long and
+how narrow the ridge is,
+
+30
+00:02:00,150 --> 00:02:02,719
+and turns the step into
+the right direction.
+
+31
+00:02:03,269 --> 00:02:06,980
+Look at the heights. Start:
+minus three hundred thirty-three.
+
+32
+00:02:07,060 --> 00:02:12,430
+First jump: minus two hundred. Second:
+minus one hundred eighty-seven.
+
+33
+00:02:12,510 --> 00:02:17,810
+Third: one eighty-six point two five.
+After five jumps, six digits are right!
+
+34
+00:02:17,890 --> 00:02:21,830
+Near the top, the number of correct
+digits doubles with every jump.
+
+35
+00:02:21,910 --> 00:02:24,197
+That's why your software
+only needs a blink.
+
+36
+00:02:25,197 --> 00:02:27,710
+Ronald Fisher made a small change,
+
+37
+00:02:27,790 --> 00:02:31,330
+and it's in every program for
+generalized linear models.
+
+38
+00:02:31,410 --> 00:02:35,020
+The curvature depends on the
+data, and it can be wild.
+
+39
+00:02:35,100 --> 00:02:39,070
+Fisher took instead the curvature
+that you'd expect on average.
+
+40
+00:02:39,150 --> 00:02:40,685
+That's the Fisher information.
+
+41
+00:02:41,235 --> 00:02:44,290
+For the logistic regression,
+both are the same.
+
+42
+00:02:44,370 --> 00:02:48,080
+For other models, Fisher's
+version is often more stable.
+
+43
+00:02:48,160 --> 00:02:53,040
+And something wonderful happens: every
+step's an ordinary weighted regression!
+
+44
+00:02:53,120 --> 00:02:55,550
+That's a thing we've
+known since module twelve.
+
+45
+00:02:56,100 --> 00:02:58,770
+The weights say how
+much each dose tells us.
+
+46
+00:02:58,850 --> 00:03:02,610
+In the middle, where half
+of the beetles die, a lot.
+
+47
+00:03:02,690 --> 00:03:05,910
+At the edge, where nearly
+all of them die, little.
+
+48
+00:03:05,990 --> 00:03:08,860
+Fit the line, calculate
+new weights, fit again.
+
+49
+00:03:08,940 --> 00:03:11,200
+It's called iteratively
+reweighted least squares.
+
+50
+00:03:11,280 --> 00:03:16,239
+So the great g l m is just a regression,
+repeated four or five times.
+
+51
+00:03:17,239 --> 00:03:21,050
+It sounds perfect.
+But Newton trusts his dome blindly.
+
+52
+00:03:21,130 --> 00:03:24,380
+And far from the top,
+the dome can be totally wrong.
+
+53
+00:03:24,460 --> 00:03:29,015
+We start on purpose in a bad place:
+intercept zero, slope six.
+
+54
+00:03:29,565 --> 00:03:35,100
+First jump: slope minus one point four.
+So past the summit, to the other side.
+
+55
+00:03:35,180 --> 00:03:40,230
+Then seven point eight. Then minus
+twenty-five. Then four thousand!
+
+56
+00:03:40,310 --> 00:03:44,430
+The walker's been thrown out
+into space. The repair's simple:
+
+57
+00:03:44,510 --> 00:03:48,423
+if a jump doesn't lead upwards,
+take half of it. Then half again.
+
+58
+00:03:48,973 --> 00:03:51,490
+Two other cases aren't
+the climber's fault.
+
+59
+00:03:51,570 --> 00:03:54,860
+If a dose separates the
+living and the dead perfectly,
+
+60
+00:03:54,940 --> 00:03:57,980
+then the hill rises to
+infinity, and has no top.
+
+61
+00:03:58,060 --> 00:04:01,690
+You'll recognise it by
+giant standard errors.
+
+62
+00:04:01,770 --> 00:04:05,040
+And with several summits,
+you'll land on the nearest one.
+
+63
+00:04:05,120 --> 00:04:08,770
+So with difficult models:
+start from several places.
+
+64
+00:04:08,850 --> 00:04:10,520
+And always read the warnings.
+
+65
+00:04:11,520 --> 00:04:13,260
+Newton's got a price.
+
+66
+00:04:13,340 --> 00:04:17,610
+With a thousand parameters, the
+curvature matrix has a million entries.
+
+67
+00:04:17,690 --> 00:04:20,380
+So there's a whole family of climbers.
+
+68
+00:04:20,460 --> 00:04:25,380
+Quasi-Newton methods, such as B F G S,
+don't calculate the curvature.
+
+69
+00:04:25,460 --> 00:04:30,507
+They guess it from the last few slopes.
+They're the default in many programs.
+
+70
+00:04:31,057 --> 00:04:35,180
+And at the other end, neural networks:
+millions of parameters.
+
+71
+00:04:35,260 --> 00:04:37,990
+There, nobody calculates curvature.
+
+72
+00:04:38,070 --> 00:04:43,170
+They take small noisy steps with the
+slope, from a handful of data each time.
+
+73
+00:04:43,250 --> 00:04:45,478
+That's stochastic gradient descent.
+
+74
+00:04:46,028 --> 00:04:48,270
+And there's a gift at
+the end of the climb.
+
+75
+00:04:48,350 --> 00:04:52,390
+The curvature at the top gives
+you the standard errors, for free.
+
+76
+00:04:52,470 --> 00:04:57,070
+Our slope: three point four three,
+plus or minus zero point two nine.
+
+77
+00:04:57,150 --> 00:05:01,440
+And the dose that kills half of
+the beetles: one point seven seven.
+
+78
+00:05:01,520 --> 00:05:05,020
+So a regression table's a
+report from a mountain hike.
+
+79
+00:05:05,100 --> 00:05:08,001
+Next: what do you do when a
+part of the data's hidden?
+
+80
+00:05:09,001 --> 00:05:11,177
+Your turn. Here are three problems.
+
+81
+00:05:11,727 --> 00:05:16,271
+One. The software writes: did not
+converge. Can you use the coefficients?
+
+82
+00:05:17,071 --> 00:05:21,240
+Two. Newton needs five steps,
+gradient ascent eighty-one.
+
+83
+00:05:21,320 --> 00:05:22,981
+What does Newton know in addition?
+
+84
+00:05:23,781 --> 00:05:28,120
+Three. A coefficient of thirty with
+a standard error of five thousand.
+
+85
+00:05:28,200 --> 00:05:29,400
+What happened?
+
+86
+00:05:29,643 --> 00:05:31,435
+Stop the video, and try them.
+
+87
+00:05:37,435 --> 00:05:40,337
+One: no. The climber's
+still lost in the fog.
+
+88
+00:05:41,037 --> 00:05:42,402
+Two: the curvature.
+
+89
+00:05:43,102 --> 00:05:46,345
+Three: perfect separation.
+The hill has no top.
+
+90
+00:05:47,445 --> 00:05:49,380
+Slope tells you the direction.
+
+91
+00:05:49,460 --> 00:05:52,927
+Curvature tells you how far to
+jump, and how sure you can be.
