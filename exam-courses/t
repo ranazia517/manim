@@ -1,0 +1,14 @@
+#!/bin/sh
+# Tools of the exam courses. A lesson is named by its number, like AM1.1.
+#   ./t look AM1.1 [out.jpg]   builds with guessed times, checks for overlaps and empty pages, makes contact sheets
+#   ./t shots AM1.1 out.jpg s1l2.end 35.5 ...   pictures of chosen moments
+#   ./t thumbs AM1.1 AM1.2 ...   thumbnails again (no new video) and a sheet of them, /tmp/thumbs/sheet*.jpg: look at it
+#   ./t make AM1.1 OM1.1 ...   voice, final build, check, video, thumbnail, copy to $OUT (one line per lesson)
+cd "$(dirname "$0")"; what=$1; shift
+slug() { basename "$(ls -d lessons/"$1"-* | head -1)"; }
+case $what in
+  look) node build.mjs "$1" >/dev/null && node draft.mjs "$(slug "$1")" && node build.mjs "$1" && node check.mjs "$(slug "$1")"; rm -f "${2:-/tmp/look-$1}"*.jpg; node shots.mjs "$1" "${2:-/tmp/look-$1.jpg}" ;;
+  thumbs) printf "%s\n" "$@" | xargs -P 3 -n 6 node thumbs.mjs && mkdir -p /tmp/thumbs && rm -f /tmp/thumbs/* && for l in "$@"; do cp lessons/"$l"-*/thumbnail.png /tmp/thumbs/"$l".png; done && montage $(printf "/tmp/thumbs/%s.png " "$@") -geometry 480x270+5+5 -tile 4x4 /tmp/thumbs/sheet.jpg && ls /tmp/thumbs/sheet* ;;
+  shots) node shots.mjs "$@" ;;
+  make) for l in "$@"; do flock /tmp/exam-voice.lock python3 voice.py "$l" && node build.mjs "$l" && node check.mjs "$(slug "$l")" && node thumbs.mjs "$l" && flock /tmp/exam-render.lock node render.mjs "$l" && python3 finish.py "$l" || echo "$l FAILED"; done ;;
+esac
