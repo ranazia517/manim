@@ -146,27 +146,27 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 139 The mud swimming championship, Llanwrtyd Wells, since 1985. Verdict "Swimmingly". `7xB3hq4aEEw`, 2 Jan 14:00
 - 140 The man who smells things for space, NASA. Verdict "Makes scents". `M-0hbQurlJI`, 2 Jan 16:00
 - 141 The cat that is the author of a physics paper, Michigan, 1975. Verdict "Fur real". `NyEC0qb8s8k`, 2 Jan 18:00
+- 142 The hotel that fired its robots, Nagasaki, 2019. Verdict "Checked out". `1k3TLX4go-0`, 2 Jan 20:00
+- 143 The animal that makes square poo, Australia. Verdict "Fair & square". `ySFKig9Pg6E`, 2 Jan 22:00
+- 144 Golf on the Moon, Apollo 14, 1971. Verdict "Moonshot". `M2bAvmQpbJ4`, 3 Jan 00:00
+- 145 The birds that made Big Ben late, London, 1949. Verdict "Late birds". `BffH2NTgJxk`, 3 Jan 02:00
+- 146 The library of dough, St. Vith, Belgium. Verdict "On the rise". `WyxCK9AmKVc`, 3 Jan 04:00
+- 147 The village called Hell that freezes, Norway. Verdict "Hot spot". `ceupTwLiwAc`, 3 Jan 06:00
+- 148 The toe wrestling championship, Derbyshire, since 1976. Verdict "Best foot". `J7XrviJmysk`, 3 Jan 08:00
+- 149 The racehorse called Potoooooooo, England, 1773. Verdict "Hot potato". `FCZTn3MObrk`, 3 Jan 10:00
+- 150 The shortest street in the world, Wick, Scotland. Verdict "Short cut". `Oyw5mFJWtic`, 3 Jan 12:00
+- 151 The ferret in the particle accelerator, near Chicago, 1971. Verdict "Clean run". `-jioSUfSTro`, 3 Jan 14:00
+- 152 The country on a sea fort, Sealand, since 1967. Verdict "All at sea". `QFTVIVu9Qdc`, 3 Jan 16:00
+- 153 The train that barks like a dog, Japan, tests to 2018. Verdict "Good boy". `ufkaCTZkU4w`, 3 Jan 18:00
+- 154 The upside-down traffic light, Syracuse, 1928. Verdict "Green light". `VWIp3StBafA`, 3 Jan 20:00
+- 155 The wedding ring on a carrot, Sweden, 2011. Verdict "24 carrot". `AsIgypOKwWM`, 3 Jan 22:00
+- 156 The secret sandwich in space, Gemini 3, 1965. Verdict "Crumby idea". `I3rrH6ChSRI`, 4 Jan 00:00
+- 157 The tree under arrest, Landi Kotal, since 1898. Verdict "Not guilty". `-gNiSQheC6w`, 4 Jan 02:00
+- 158 The post office under the sea, Vanuatu, since 2003. Verdict "Sea mail". `PFtDen0PFTc`, 4 Jan 04:00
+- 159 The postman's palace, Hauterives, 1879 to 1912. Verdict "Rock solid". `niTyfts4IAg`, 4 Jan 06:00
+- 160 The road across a runway, Gibraltar. Verdict "All clear". `VoeEfBW00gE`, 4 Jan 08:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
-- 142 The hotel that fired its robots, Nagasaki, 2019. Verdict "Checked out". For 2 Jan 20:00 UTC.
-- 143 The animal that makes square poo, Australia. Verdict "Fair & square". For 2 Jan 22:00 UTC.
-- 144 Golf on the Moon, Apollo 14, 1971. Verdict "Moonshot". For 3 Jan 00:00 UTC.
-- 145 The birds that made Big Ben late, London, 1949. Verdict "Late birds". For 3 Jan 02:00 UTC.
-- 146 The library of dough, St. Vith, Belgium. Verdict "On the rise". For 3 Jan 04:00 UTC.
-- 147 The village called Hell that freezes, Norway. Verdict "Hot spot". For 3 Jan 06:00 UTC.
-- 148 The toe wrestling championship, Derbyshire, since 1976. Verdict "Best foot". For 3 Jan 08:00 UTC.
-- 149 The racehorse called Potoooooooo, England, 1773. Verdict "Hot potato". For 3 Jan 10:00 UTC.
-- 150 The shortest street in the world, Wick, Scotland. Verdict "Short cut". For 3 Jan 12:00 UTC.
-- 151 The ferret in the particle accelerator, near Chicago, 1971. Verdict "Clean run". For 3 Jan 14:00 UTC.
-- 152 The country on a sea fort, Sealand, since 1967. Verdict "All at sea". For 3 Jan 16:00 UTC.
-- 153 The train that barks like a dog, Japan, tests to 2018. Verdict "Good boy". For 3 Jan 18:00 UTC.
-- 154 The upside-down traffic light, Syracuse, 1928. Verdict "Green light". For 3 Jan 20:00 UTC.
-- 155 The wedding ring on a carrot, Sweden, 2011. Verdict "24 carrot". For 3 Jan 22:00 UTC.
-- 156 The secret sandwich in space, Gemini 3, 1965. Verdict "Crumby idea". For 4 Jan 00:00 UTC.
-- 157 The tree under arrest, Landi Kotal, since 1898. Verdict "Not guilty". For 4 Jan 02:00 UTC.
-- 158 The post office under the sea, Vanuatu, since 2003. Verdict "Sea mail". For 4 Jan 04:00 UTC.
-- 159 The postman's palace, Hauterives, 1879 to 1912. Verdict "Rock solid". For 4 Jan 06:00 UTC.
-- 160 The road across a runway, Gibraltar. Verdict "All clear". For 4 Jan 08:00 UTC.
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
