@@ -13,7 +13,7 @@ Each episode is a page whose picture depends only on the time, like the lessons 
 5. `scenes.js`: characters, props and scenes, then `episode({ no, quiet, chipOff, scenes })`. Draw crowds with `lite()`, or frames become very slow.
 6. `node shots.mjs NNN-name sheet.jpg a1+.3 g3:14 stamp+1.6 ...`: look at every scene. Text must fit its sign, captions must not hide the joke, nothing may be cut off.
 7. `node render.mjs NNN-name` (about four minutes, in the background), then check the MP4: length, decoding, about -15 LUFS, one frame a second.
-8. Publish `meta.json`: Zapier "Make API Mutating Request", POST to `https://www.googleapis.com/upload/youtube/v3/videos` (`uploadType=resumable`, `part=snippet,status`, `notifySubscribers=false`), then `curl -X PUT` the file to the returned address. Add it to playlist `PLU1DA4Qr3EJc` (`playlistItems`), send `captions.srt` the same way (`captions`), and confirm it is processed and scheduled for its own hour (see Rules). List the story in `backlog.md` with its video id.
+8. Publish `meta.json`: Zapier "Make API Mutating Request", POST to `https://www.googleapis.com/upload/youtube/v3/videos` (`uploadType=resumable`, `part=snippet,status`, `notifySubscribers=false`), then `curl -X PUT` the file to the returned address. Add it to playlist `PLU1DA4Qr3EJc` (`playlistItems`; for several videos use one call: POST `https://www.googleapis.com/batch/youtube/v3` with `Content-Type: multipart/mixed; boundary=cdbatch` and one `application/http` part per video; uploads cannot be batched), send `captions.srt` the same way (`captions`), and confirm it is processed and scheduled for its own hour (see Rules). List the story in `backlog.md` with its video id.
 
 ## Rules
 
