@@ -170,20 +170,20 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 163 The six birds that clean a park, Puy du Fou, 2018. Verdict "Good caws". `i1X3R0O-Wc8`, 4 Jan 14:00
 - 164 The island that talks in whistles, La Gomera. Verdict "Noteworthy". `S7tjS0rLiVA`, 4 Jan 16:00
 - 165 The robot vacuum that ran away from a hotel, Cambridge, 2022. Verdict "Clean break". `OcGY5eXjVfw`, 4 Jan 18:00
+- 166 Beavers Finished a Government Project for Free. Verdict "Dam good". `rdOPBMmQCDI`, 4 Jan 20:00
+- 167 They Scored an Own Goal to Win the Match. Verdict "Own goal". `Ax2PXaW9f7M`, 4 Jan 22:00
+- 168 A Pigeon Beat the Internet in a Real Race. Verdict "Winged it". `ar2BKPOHsRU`, 5 Jan 00:00
+- 169 A City Hired Mimes to Control the Traffic. Verdict "No words". `P1YSHw5RkMA`, 5 Jan 02:00
+- 170 Glasgow's Statue Wears a Traffic Cone. Verdict "Hats off". `S0-mRdmd0W0`, 5 Jan 04:00
+- 171 There Is a World Championship for Snails. Verdict "Slow clap". `4Ki99wNZ6vM`, 5 Jan 06:00
+- 172 This Road Plays Music When You Drive on It. Verdict "Off key". `aBXITaCvweI`, 5 Jan 08:00
+- 173 A Giant Penguin Fooled Florida for 40 Years. Verdict "Cold feet". `jaerlilF_oU`, 5 Jan 10:00
+- 174 A London Bus Jumped over Tower Bridge. Verdict "Leap of faith". `Jm_fwkDPE6c`, 5 Jan 12:00
+- 175 Sweden Once Had a 30th of February. Verdict "Days numbered". `r3g0rgECU1A`, 5 Jan 14:00
+- 176 This Horse Could Do Maths, or Could He?. Verdict "Horse sense". `kaxLvdwmjyE`, 5 Jan 16:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
-- 166 Beavers Finished a Government Project for Free (true story) #shorts. Verdict "Dam good". For 4 Jan 20:00 UTC.
-- 167 They Scored an Own Goal to Win the Match (true story) #shorts. Verdict "Own goal". For 4 Jan 22:00 UTC.
-- 168 A Pigeon Beat the Internet in a Real Race (true story) #shorts. Verdict "Winged it". For 5 Jan 00:00 UTC.
-- 169 A City Hired Mimes to Control the Traffic (true story) #shorts. Verdict "No words". For 5 Jan 02:00 UTC.
-- 170 Glasgow's Statue Wears a Traffic Cone (true story) #shorts. Verdict "Hats off". For 5 Jan 04:00 UTC.
-- 171 There Is a World Championship for Snails (true story) #shorts. Verdict "Slow clap". For 5 Jan 06:00 UTC.
-- 172 This Road Plays Music When You Drive on It (true story) #shorts. Verdict "Off key". For 5 Jan 08:00 UTC.
-- 173 A Giant Penguin Fooled Florida for 40 Years (true story) #shorts. Verdict "Cold feet". For 5 Jan 10:00 UTC.
-- 174 A London Bus Jumped over Tower Bridge (true story) #shorts. Verdict "Leap of faith". For 5 Jan 12:00 UTC.
-- 175 Sweden Once Had a 30th of February (true story) #shorts. Verdict "Days numbered". For 5 Jan 14:00 UTC.
-- 176 This Horse Could Do Maths, or Could He? (true story) #shorts. Verdict "Horse sense". For 5 Jan 16:00 UTC.
 
 ## Next
 - 016 The Great Molasses Flood: people died. Skip unless it can be told kindly.
