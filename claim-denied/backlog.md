@@ -169,10 +169,10 @@ Before starting a story, search this whole file for it: 031 repeated 013.
 - 162 Bubble wrap was born as wallpaper, New Jersey, 1957. Verdict "Pop star". `TEitZlkjc3I`, 4 Jan 12:00
 - 163 The six birds that clean a park, Puy du Fou, 2018. Verdict "Good caws". `i1X3R0O-Wc8`, 4 Jan 14:00
 - 164 The island that talks in whistles, La Gomera. Verdict "Noteworthy". `S7tjS0rLiVA`, 4 Jan 16:00
+- 165 The robot vacuum that ran away from a hotel, Cambridge, 2022. Verdict "Clean break". `OcGY5eXjVfw`, 4 Jan 18:00
 
 ## Finished, waiting to be uploaded (do these first, one public hour each)
 
-- 165 A Robot Vacuum Cleaner Ran Away from a Hotel (true story) #shorts. Verdict "Clean break". For 4 Jan 18:00 UTC.
 - 166 Beavers Finished a Government Project for Free (true story) #shorts. Verdict "Dam good". For 4 Jan 20:00 UTC.
 - 167 They Scored an Own Goal to Win the Match (true story) #shorts. Verdict "Own goal". For 4 Jan 22:00 UTC.
 - 168 A Pigeon Beat the Internet in a Real Race (true story) #shorts. Verdict "Winged it". For 5 Jan 00:00 UTC.
