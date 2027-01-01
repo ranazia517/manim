@@ -1,0 +1,20 @@
+// Bartholomew and Cirulli (2014): 328 people, a 3-minute video of yawns, 222 (68%) yawned at least once. Empathy (202 people) made no difference once age was counted; age explained about 8%.
+// 129 people did it again about 74 to 86 days later: 78% stayed a yawner or a non-yawner. 94% had said they usually, often or sometimes catch yawns.
+C.bg = "#BCC8F2";
+const G = "#0E7A4C", P = "#7A3FF2", O = "#E8590C", N = "#C0762B";
+// A face whose mouth opens from 0 to 1.
+const yawner = (x, y, s, c, open, hair = C.ink) => { student(x, y, s, c, { hair, smile: 0 }); about(x, y, s, () => { if (open < 0.05) return; box(-42, -12, 84, 34, 8, "#FFE3C4"); for (const k of [-1, 1]) { g.beginPath(); g.lineWidth = 6; g.lineCap = "round"; g.strokeStyle = C.ink; g.moveTo(k * 36, 8); g.quadraticCurveTo(k * 25, 8 + 10 * open, k * 14, 8); g.stroke(); } g.beginPath(); g.ellipse(0, 36, 15 + 9 * open, 27 * open + 2, 0, 0, 7); g.fillStyle = "#7B1E2B"; g.fill(); g.stroke(); }); };
+const wave = (p, d = 3.2) => clamp(Math.sin(((now + p) % d) / d * 3.14) * 1.5 - 0.4);
+const heart = (x, y, s, c) => about(x, y, s, () => { g.beginPath(); g.moveTo(0, 50); g.bezierCurveTo(-90, -10, -50, -75, 0, -28); g.bezierCurveTo(50, -75, 90, -10, 0, 50); g.fillStyle = c; g.fill(); g.lineWidth = 8; g.strokeStyle = C.ink; g.stroke(); });
+
+function scene() {
+  if (during("hook", "a")) { yawner(505, 640, 2.9, C.b, wave(0.6)); if (during("hook:care-0.3")) { heart(200, 480, 1.3 * pop("hook:care-0.3"), C.a); heart(820, 480, 1.3 * pop("hook:care-0.1"), C.a); } }
+  if (during("a", "b")) { box(190, 400, 630, 430, 30, C.ink, 10); box(215, 425, 580, 380, 14, "#DDE6FF"); yawner(505, 595, 1.05, O, wave(0), N); text("3 minutes of yawns", 505, 930, 86, P); [0, 1, 2, 3].forEach((i) => dot(190 + i * 210, 1080, 62, C.ink)); source("328 people. Bartholomew & Cirulli, 2014", 1215); }
+  if (during("b", "ask")) { text("“Do you feel", 505, 440, 92); text("with others?”", 505, 545, 92); ["not me", "a bit", "very much"].forEach((w, i) => about(505, 690 + i * 165, pop(["b+0.5", "b+0.8", "b+1.1"][i]), () => { box(-350, -68, 700, 136, 68, C.paper, 8); dot(-270, 0, 34, i === 2 && during("b:feel") ? C.a : C.paper, 8); text(w, 30, 27, 78); })); source("Bartholomew & Cirulli, 2014", 1170); }
+  if (during("ask", "res")) { yawner(280, 620, 1.5, C.a, wave(1)); heart(280, 1010, 1, C.a); yawner(730, 620, 1.5, C.grey, wave(2.4), N); text("?", 730, 1050, 130, C.grey); text("more yawns?", 505, 430, 100); countdown("ask.end", 3, 505, 1120, 90); }
+  if (during("res", "but")) { [0, 1, 2].forEach((i) => yawner(215 + i * 290, 560, 1.25, [C.b, G, O][i], i < 2 ? go("res:two-0.2") * (0.6 + 0.4 * wave(i)) : 0, [C.ink, N, C.ink][i])); text("2 in 3 yawned", 505, 930, 116, C.b); if (during("res:caring-0.3")) about(505, 1080, pop("res:caring-0.3"), () => { heart(-360, 0, 1, C.a); text("no clear difference", 45, 25, 72); }); source("Bartholomew & Cirulli, 2014", 1215); }
+  if (during("but", "why")) { text("Age", 505, 440, 150, O); [["20", 1, C.ink], ["40", 0.55, N], ["60", 0.15, "#C9C9D6"]].forEach(([w, o, h], i) => { yawner(215 + i * 290, 690, 1.25, [G, C.b, P][i], during("but:age-0.3") ? o : 0, h); text(w, 215 + i * 290, 1020, 90, [G, C.b, P][i]); }); source("Age explained only about 8%", 1150); }
+  if (during("why", "verdict")) { [["first time", 280], ["2 months later", 735]].forEach(([w, x], i) => { if (i && !during("why:two-0.3")) return; box(x - 205, 420, 410, 540, 30, C.paper, 9); yawner(x, 535, 0.85, C.b, 1); yawner(x, 802, 0.72, O, 0, N); text(w, x, 1030, 56, P); }); text("About 8 in 10 stayed the same", 505, 1130, 58); source("129 people did it twice", 1210); }
+  if (during("verdict", "you")) verdict("NOT A KINDNESS TEST", [["verdict:smaller-0.3", "Smaller studies", "Some did find a link.", O], ["verdict:friend-0.3", "No yawn back?", "They can still like you.", G]]);
+  if (during("you")) { yourTurn(["What made yawns a", "little harder to catch?"], "? ?", "Age", O, "So, did you yawn?"); if (during("end")) yawner(505, 1120, 0.75, C.b, wave(0)); }
+}

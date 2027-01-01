@@ -1,0 +1,20 @@
+// Hirsch, Koch and Karbach (2019): 48 women and 48 men, about 24 years old. Letters (vowel or not) and digits (odd or even), one task, switching, or two overlapping. Ten measures of cost, no significant gender difference.
+// Reaction time, single task 749 ms, switching 889 ms (both groups together). Stoet 2013 found women ahead, Mäntylä 2013 men.
+C.bg = "#C4E4F7";
+const G = "#0E7A4C", P = "#7A3FF2", O = "#E8590C", N = "#8A4B1F";
+const her = (x, y, s, o) => { about(x, y, s, () => { for (const k of [-1, 1]) box(k * 62 - 24, -50, 48, 140, 24, N, 6); }); student(x, y, s, O, { hair: N, ...o }); };
+const him = (x, y, s, o) => student(x, y, s, G, o);
+const pan = (x, y, s) => about(x, y, s, () => { box(60, -14, 170, 28, 14, C.ink); dot(0, 0, 78, C.ink); g.beginPath(); g.ellipse(-4, 4, 50, 42, 0.3, 0, 7); g.fillStyle = C.paper; g.fill(); dot(-8, 2, 19, "#FFC93C", 5); });
+const phone = (x, y, s) => about(x, y, s, () => { box(-50, -95, 100, 190, 18, C.ink, 6); box(-38, -72, 76, 136, 6, "#BFE3FF"); });
+
+function scene() {
+  if (during("hook", "a")) { her(505, 640, 2.1); const w = 0.15 * Math.sin(now * 4); about(195, 830, 1, () => pan(0, 0, 1.0), w); about(820, 820, 1, () => phone(0, 0, 1.3), 0.2 - w); if (during("hook:better-0.3")) tag("hook:better-0.3", "“better at it”", 505, 1140, 84, C.a, -0.03); }
+  if (during("a", "b")) { for (let i = 0; i < 12; i++) { if (now < at("a") + i * 0.08) break; const x = 200 + (i % 3) * 105, y = 490 + Math.floor(i / 3) * 135; her(x, y, 0.42); him(x + 405, y, 0.42); } text("48", 305, 1122, 150, O); text("48", 710, 1122, 150, G); source("Hirsch, Koch & Karbach, 2019", 1205); }
+  if (during("b", "ask")) { const both = during("b:both-0.3"), m = during("b:number-0.5"), one = during("b:one-0.3") && !both; box(90, 410, 830, 500, 30, C.ink, 9); const f = Math.floor(now * 2) % 2; if (!m || both || (one && !f)) { text("A", 300, 740, 260, "#FFCB2E"); } if (m && !one || both || (one && f)) text("7", 710, 740, 260, "#5AC8FA"); text("+", 505, 690, 90, C.paper); text("vowel?", 300, 1020, 84, O); if (m) text("odd?", 710, 1020, 84, C.b); source("Hirsch, Koch & Karbach, 2019", 1160); }
+  if (during("ask", "res")) { her(270, 620, 1.5, { smile: 0 }); him(740, 620, 1.5, { smile: 0 }); text("slower?", 270, 1000, 84, O); text("slower?", 740, 1000, 84, G); countdown("ask.end", 3, 505, 1130, 92); }
+  if (during("res", "but")) { text("Time lost", 505, 430, 120); [[290, O, "women"], [720, G, "men"]].forEach(([x, c, w]) => { const h1 = 300, h2 = 300 + 150 * go("res:slower-0.3", 0.8); box(x - 150, 1010 - h1, 135, h1, 14, C.paper, 8); box(x + 15, 1010 - h2, 135, h2, 14, c, 8); text("one", x - 82, 975, 48); text("mixed", x + 83, 975, 44, C.paper); text(w, x, 1090, 84, c); }); if (during("res:same-0.3")) tag("res:same-0.3", "=", 505, 700, 130, C.ink); source("A sketch: no clear difference", 1185); }
+  if (during("but", "why")) { text("Ten ways", 505, 440, 130, P); for (let i = 0; i < 10; i++) { const x = 165 + (i % 5) * 170, y = 620 + Math.floor(i / 5) * 210; box(x - 72, y - 80, 144, 160, 24, C.paper, 8); if (now > at("but:ten#2-0.2") + i * 0.1) text("=", x, y + 36, 120, P); } source("No clear difference, ten times", 1060); source("Hirsch, Koch & Karbach, 2019", 1120); }
+  if (during("why", "verdict")) { text("Other studies", 505, 450, 116); if (during("why:women-0.3")) about(285, 760, pop("why:women-0.3"), () => { box(-195, -210, 390, 470, 36, C.paper, 9); text("2013", 0, -120, 76); her(0, 0, 0.9); text("ahead", 0, 236, 64, O); }); if (during("why:men-0.3")) about(725, 760, pop("why:men-0.3"), () => { box(-195, -210, 390, 470, 36, C.paper, 9); text("2013", 0, -120, 76); him(0, 0, 0.9); text("ahead", 0, 236, 64, G); }); source("Stoet and others; Mäntylä", 1120); }
+  if (during("verdict", "you")) verdict("IT'S A DRAW", [["verdict:two-0.3", "Two at once", "It slows you down.", O], ["verdict:hard-0.3", "All of us", "Women and men alike.", G]]);
+  if (during("you")) yourTurn(["Ten ways to measure:", "how many clear winners?"], "? ?", "None", P, "So, no excuses.");
+}
