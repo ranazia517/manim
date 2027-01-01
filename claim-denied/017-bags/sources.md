@@ -1,0 +1,5 @@
+- https://content.time.com/time/magazine/article/0,9171,980741,00.html (TIME, 1994: 4,000 carts, 22 miles of track; in the first extensive test carts crashed into one another, "disgorging clothes from suitcases"; the mayor's indefinite delay)
+- https://calleam.com/WTPF/wp-content/uploads/Denver-International-Airport-Baggage-System-Case-Study_V2.0.pdf (the media demonstration, crushed bags, missed opening dates, 16 months late, given up in 2005 for tugs and trolleys)
+- https://en.wikipedia.org/wiki/Denver_International_Airport (reporters invited in April 1994, clothing scattered beneath the tracks, opened 28 February 1995, ended September 2005)
+- https://www.nbcnews.com/news/amp/wbna8975649 (shut off after ten years, back to tugs and carts)
+- The system never talked and was not one robot. The conversation, the adjuster's shirt and the "soon" board are made up. Costs are left out: sources disagree.

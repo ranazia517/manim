@@ -1,0 +1,3 @@
+- https://en.wikipedia.org/wiki/Kentucky_meat_shower (making soap, 3 March 1876, several minutes, two men judged it lamb or deer, vultures follow when one is sick, sample kept at Transylvania University, cause still uncertain)
+- https://blogs.scientificamerican.com/running-ponies/the-great-kentucky-meat-shower-mystery-unwound-by-projectile-vulture-vomit/ (clear sky, two gentlemen tasted it: venison or mutton; lung, muscle and cartilage; Kastenbine's vulture explanation)
+- The cause is not proven, so the film says "probably". One early report compared the lung tissue to a human infant's; left out of the film.

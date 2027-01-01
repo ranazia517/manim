@@ -1,0 +1,3 @@
+- https://en.wikipedia.org/wiki/Dagen_H (stop at 04:50, change sides, stop again, go at 05:00; 83 percent voted no in 1955; logo on milk cartons and underwear; 125 accidents on the Monday against 130 to 198 on earlier Mondays)
+- https://www.bbc.com/worklife/article/20180417-a-thrilling-mission-to-get-the-swedish-to-change-overnight (5am after a radio countdown, slightly fewer accidents than a typical Monday, nobody died)
+- The accident rate was back to its old level by 1969, so the film only claims the first Monday.

@@ -1,0 +1,4 @@
+- https://en.wikipedia.org/wiki/Mars_Climate_Orbiter (pound-force seconds against newton-seconds, factor 4.45; planned 226 km, real about 57 km, so about 170 km too low; two navigators' concerns dismissed because they "did not follow the rules about filling out form")
+- https://science.nasa.gov/mission/mars-climate-orbiter/ (ground software in English units, metric expected, too close to Mars)
+- https://spectrum.ieee.org/why-the-mars-probe-went-off-course ($125 million, warnings ignored for weeks, factor 4.45)
+- The number ten is an example, and the description says so. No company is named. "Lost" covers both burning up and flying on.

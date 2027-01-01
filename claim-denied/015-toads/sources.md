@@ -1,0 +1,5 @@
+- https://en.wikipedia.org/wiki/Cane_toads_in_Australia and https://en.wikipedia.org/wiki/Cane_toad (102 toads from Hawaii in June 1935, one died on the way; over 200 million by 2011; larger legs at the front; beetles live at the tops of the cane and toads climb badly)
+- https://www.natureworldnews.com/articles/74141/20261127/how-cane-toads-became-one-australias-most-destructive-invaders.htm (adult beetles up on the cane, out of reach; longer legs at the invasion front)
+- https://ebsco.com/research-starters/zoology/cane-toads-australia (greyback beetles rarely touched the ground)
+- https://a-z-animals.com/articles/2400-cane-toads-were-release-to-save-australias-cropsnow-200-million-of-them-are-an-unstoppable-disaster/ (quotes the National Museum of Australia: nobody had checked that the toad would eat the beetles)
+- https://australian.museum/learn/animals/frogs/cane-toad/ (about 100 toads, bred near Cairns)

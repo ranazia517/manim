@@ -1,0 +1,3 @@
+- https://www.vasamuseet.se/en/explore/history-of-the-ship-vasa/the-inquest (thirty men, test stopped, each witness and his answer, king approved the dimensions, nobody punished)
+- https://www.vasamuseet.se/en/explore/history-of-the-ship-vasa/the-accident (gusts, masts above the water, about thirty dead)
+- https://en.wikipedia.org/wiki/Vasa_(ship) (light breeze and gusts, 1,300 m, "Only God knows", builder died in spring 1627)

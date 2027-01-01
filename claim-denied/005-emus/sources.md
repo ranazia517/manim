@@ -1,0 +1,2 @@
+- https://www.scientificamerican.com/blog/running-ponies/the-great-emu-war-in-which-some-large-flightless-birds-unwittingly-foiled-the-australian-army/ (20,000 emus, ambush of 1,000, jammed gun, truck that wrecked a fence, medals for the emus who "have won every round so far")
+- https://en.wikipedia.org/wiki/Emu_War (two Lewis guns, 10,000 rounds, scattering, jam, withdrawal on 8 November, second attempt, fences later)

@@ -1,0 +1,2 @@
+- https://en.wikipedia.org/wiki/Exploding_whale
+- Offbeat Oregon, KATU and Jalopnik (quoting the 2008 Register-Guard interview): the car owner gave the warning and the state paid him

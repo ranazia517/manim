@@ -1,0 +1,46 @@
+const BG = ["#3a5a8a", "#456698"];
+const E = EV;
+const tag = (x, y, k, r, w, c, s, size, f = "#fff") => k > .01 ? g(x, y, k, r, cut(box(-w / 2, -size * .85, w, size * 1.7, c, 12), "big") + txt(s, 0, size * .36, size, f)) : "";
+const note = (t, a, b) => { const k = go(t, E.last + 1.9, .3, back); return k > .01 ? g(540, mix(2100, 1760, k), 1, 1, cut(box(-460, -120, 920, 240, INK, 10) + txt(a, 0, -28, 54, "#fff") + txt(b, 0, 56, 54, MUST), "big")) : ""; };
+const close = (t, o, c = BG) => plain(...c) + g(540, 2010, 1.72, sway(.5), adjuster(o));
+const ask = (id, o) => [at(id, -.12), (t) => close(t, { ...o, blink: blinkAt(end(id, .06)) })];
+
+
+const GN = "#7fb04a", GD = "#5f8f34", ME = "#aeb8c6";
+const bolt = (x, y) => el(x, y, 11, 11, "#d8dde6") + line(`M${x - 7} ${y}H${x + 7}`, 4, "#6a7486");
+// The robot dinosaur at the front desk, close up: green skin, metal joints, bow tie.
+const dino = (x, y, s, o = {}) => { const m = o.who ? talk(o.who) : 0, L = o.look || 0, A = o.arm || 0; return g(x, y, s, o.r || 0, cut(p("M-170 660Q-230 320 -100 150H100Q230 320 170 660Z", GN), "big") + cut(p("M-90 660Q-120 380 -50 210H50Q120 380 90 660Z", "#dfe6a8")) + cut(box(-110, 130, 220, 44, ME, 14)) + bolt(-70, 152) + bolt(70, 152)
+  + [-1, 1].map((q) => g(q * 128, 330, [q, 1], -A, cut(box(-10, -20, 90, 40, GD, 18)) + cut(el(84, 0, 26, 24, ME)) + line("M84 0L112 -26M84 0L120 2M84 0L110 28", 11, "#f4f2ea"))).join("")
+  + cut(p("M-70 212L0 246L-70 286ZM70 212L0 246L70 286Z", RED)) + el(0, 248, 18, 20, "#a82a2a")
+  + cut(p("M-200 -120Q-190 -290 0 -300Q190 -290 200 -120Q250 60 150 130Q0 170 -150 130Q-250 60 -200 -120Z", GN), "big") + lite(() => [-80, 0, 80].map((a) => p(`M${a - 30} -286L${a} -350L${a + 30} -286Z`, GD)).join("")) + el(-46, -30, 13, 9, GD) + el(46, -30, 13, 9, GD)
+  + (o.blink ? line("M-166 -150H-74M74 -150H166", 12) : cut(el(-120, -150, 60, 58, "#fff3a8") + el(120, -150, 60, 58, "#fff3a8")) + el(-120 + 18 * L, -146, 13, 34, INK) + el(120 + 18 * L, -146, 13, 34, INK)) + (o.lid ? p("M-184 -156A64 62 0 0 1 -56 -156Z", GD) + p("M56 -156A64 62 0 0 1 184 -156Z", GD) : "")
+  + cut(p(`M-170 ${34}Q0 80 170 34Q150 ${70 + 60 * m} 0 ${84 + 64 * m}Q-150 ${70 + 60 * m} -170 34Z`, "#6a2430")) + lite(() => [-130, -86, -42, 0, 42, 86, 130].map((a) => p(`M${a - 16} ${56 - Math.abs(a) * .13}h32l-16 30Z`, "#fff")).join("")) + bolt(-204, 20) + bolt(204, 20)
+  + (o.hat === 0 ? "" : g(0, -306, 1, 0, cut(box(-100, -70, 200, 84, "#a8324a", 14), "big") + box(-100, -14, 200, 22, MUST, 4)))); };
+const bot = (x, y, s, o = {}) => g(x, y, s, o.r || 0, line("M0 -250V-300", 8) + el(0, -306, 16, 16, RED) + cut(box(-92, -250, 184, 140, "#f4f2ea", 34), "big") + (o.off ? line("M-54 -200L-24 -170M-24 -200L-54 -170M24 -200L54 -170M54 -200L24 -170", 9) : el(-40, -186, 17, 20, o.c || "#3b8fb0") + el(40, -186, 17, 20, o.c || "#3b8fb0")) + line(o.off ? "M-24 -134Q0 -148 24 -134" : "M-24 -144Q0 -126 24 -144", 7) + cut(p("M-80 -100H80L100 10H-100Z", "#e58fb0")) + el(0, -46, 20, 20, "#fff"));
+const lug = (x, y, s, q, t) => g(x, y, [q * s, s], 0, cut(box(-130, -90, 260, 80, ME, 18), "big") + el(-80, 0, 32, 32, INK) + el(80, 0, 32, 32, INK) + cut(box(90, -230, 30, 160, "#6a7486", 6)) + cut(box(60, -300, 120, 90, "#f4f2ea", 20)) + el(140, -256, 14, 17, RED) + cut(box(-110, -230, 170, 140, "#8a5a3c", 12), "big") + `<path d="M-60 -230v-30h70v30" fill="none" stroke="#54341d" stroke-width="12"/>` + (Math.floor(t * 6) % 2 ? el(120, -316, 14, 14, MUST) : el(120, -316, 14, 14, "#a87a10")));
+const lobby = () => box(-20, -20, 1120, 1960, "#e6d6b8", 0) + lite(() => Array.from({ length: 7 }, (_, i) => box(30 + i * 170, 260, 60, 900, "#dccaa6", 0)).join("")) + box(-20, 1240, 1120, 720, "#a8604a", 0) + cut(el(300, 520, 74, 74, "#fff"), "big") + line("M300 520V474M300 520L330 540", 8) + cut(box(470, 270, 480, 100, "#a8324a", 8), "big") + txt("HOTEL", 710, 346, 78, "#fff");
+const desk = (y = 1230) => cut(box(430, y, 640, 220, "#6d4527", 10), "big") + cut(box(410, y - 26, 680, 44, "#8a5a3c", 8)) + g(1000, y - 26, 1, 0, cut(p("M-34 0Q-34 -44 0 -44Q34 -44 34 0Z", MUST)) + el(0, -50, 8, 8, INK));
+const boss = (o = {}) => person({ who: "P", skin: "#e8bc94", shirt: "#2f3f5f", trousers: "#2a2f45", hat: "bun", hatColor: "#1f1a24", deco: p("M-34 -494L0 -400L34 -494Z", "#fff") + box(40, -400, 70, 30, MUST, 4), ...o });
+const M = (o = {}) => g(200, 1990, 1.14, sway(1.3), boss({ look: .6, armL: 14, ...o }));
+const B1 = () => plain("#8a5a7a", "#966686");
+const D = (o) => dino(540, 930, 1.12, { who: "C", ...o });
+episode({ no: "142", scenes: [
+  [0, (t) => { const k = t > .8; return lobby() + [0, 1, 2].map((i) => bot(520 + i * 200, 1260 + (i % 2) * 50 - (k ? 0 : 14 * Math.abs(Math.sin(t * 9 + i))), .95, { off: k, r: k ? (i - 1) * 9 : 0 })).join("") + tag(720, 720, go(t, .75, .2, back), -4, 420, RED, "FIRED!", 128) + M({ mood: -.5, armR: 100, blink: blinkAt(1.4) }); }],
+  ask("a1", { look: .2, lid: .2, brow: .9 }),
+  [at("p2", -.2), (t) => { const s = t > E.snore, w = t > E.snore + 1.0; return box(-20, -20, 1120, 1960, "#2a3560", 0) + cut(box(760, 300, 220, 260, "#141a38", 6), "big") + el(900, 390, 40, 40, "#fff3c0") + box(-20, 1240, 1120, 720, "#3a3050", 0) + cut(box(400, 1060, 660, 200, "#6d4527", 12), "big") + g(520, 1000, 1, w ? -14 : -80, el(0, -20, 78, 84, "#e8bc94") + (w ? el(-26, -30, 17, 19, "#fff") + el(26, -30, 17, 19, "#fff") + el(-26, -30, 7, 8, INK) + el(26, -30, 7, 8, INK) + line("M-20 20Q0 6 20 20", 7) : line("M-42 -30H-12M12 -30H42", 8) + el(0, 20, 16, s ? 18 : 8, "#6d1f2c")) + p("M-80 -40Q-60 -120 0 -116Q60 -120 80 -40Q0 -80 -80 -40Z", INK)) + cut(p("M600 960Q820 900 1060 980V1180H560Z", TEAL), "big") + (s && !w ? [0, 1, 2].map((i) => txt("Z", 560 + i * 70, 880 - i * 70 - 10 * Math.sin(t * 6), 70 + i * 22, "#fff")).join("") : "") + g(940, 960, .62, 0, bot(0, 0, 1, { c: w ? RED : "#3b8fb0" })) + tag(740, 660, go(t, E.snore + 1.0, .2, back), -4, 520, "#7a5ac0", "PARDON?", 116) + M({ mood: w ? -.6 : .6, armR: 60, blink: blinkAt(at("p2", 1.0)) }); }],
+  [at("c1", -.35), (t) => B1() + D({ look: .4, blink: blinkAt(end("c1", .1)) })],
+  ask("a2", { look: -.3, lid: .1, brow: 1 }),
+  [at("p3", -.2), (t) => { const k = t > E.copy; return lobby() + dino(590, 960, .5, { look: k ? .7 : 0, arm: k ? 20 * Math.sin(t * 9) : 0 }) + dino(890, 960, .5, { look: k ? -.7 : 0, arm: k ? 20 * Math.sin(t * 9 + 1) : 0 }) + desk() + (k ? g(740, 1150, 1.0, 8, cut(box(-60, -80, 120, 150, "#7a2a3a", 8), "big") + el(0, -14, 30, 30, MUST) + box(-34, 34, 68, 10, MUST, 3)) + tag(740, 560, go(t, E.copy, .2, back), -4, 480, RED, "NO COPY", 112) : "") + M({ mood: -.3, armR: 100, blink: blinkAt(at("p3", 1.2)) }); }],
+  [at("c2", -.3), (t) => B1() + D({ look: 0, lid: 1, arm: 26 * Math.sin(t * 6), blink: blinkAt(end("c2", .1)) })],
+  ask("a3", { look: 0, lid: .4, brow: .4 }),
+  [at("p4", -.2), (t) => { const q = clamp((t - at("p4") + .2) / (E.stuck - at("p4") + .2)), b = t > E.stuck ? 6 * Math.sin(t * 24) : 0; return lobby() + lug(mix(300, 560, q) + b, 1300, .84, 1, t) + lug(mix(1240, 900, q) - b, 1300, .84, -1, t) + tag(740, 700, go(t, E.stuck, .2, back), -4, 400, RED, "STUCK", 126) + M({ mood: -.6, armR: 128, blink: blinkAt(at("p4", 1.7)) }); }],
+  [at("c3", -.3), (t) => B1() + D({ look: Math.floor((t - at("c3")) / .9) % 2 ? -.9 : .9, arm: 14, blink: blinkAt(end("c3", .1)) })],
+  ask("a4", { look: .3, lid: .4, brow: .4 }),
+  [at("p5", -.2), (t) => lobby() + g(620, 1400, .82, 0, person({ who: "", skin: "#e8bc94", shirt: "#e8863a", trousers: "#3f5fa8", hat: "cap", hatColor: "#e8863a", look: .8, mood: -.8, armR: 80 + 24 * Math.sin(t * 9), holdR: g(0, 0, 1, 0, line("M0 40V-110", 20, "#8d93a5") + line("M-26 -150L0 -110L26 -150", 18, "#8d93a5")) })) + bot(920, 1330, 1.15, { off: 1, r: 14 }) + (Math.floor(t * 9) % 3 === 0 ? line("M820 1030l-30 -30M850 1010l0 -44M880 1030l28 -30", 9, MUST) : "") + tag(740, 560, go(t, E.extra, .2, back), -4, 570, INK, "OVERTIME", 108) + M({ mood: -.4, armR: 60, blink: blinkAt(at("p5", 1.0)) })],
+  [at("c4", -.35), (t) => B1() + D({ look: 0, blink: blinkAt(end("c4", .1)) }) + [0, 1, 2, 3].map((i) => el(140 + i * 260, 480 + (i % 2) * 60 + 10 * Math.sin(t * 5 + i), 12, 12, MUST)).join("")],
+  [at("a5", -.45), (t) => claimForm(t, { no: "142", rows: [["STAFF", "243 robots"], ["SNORING", "A question"], ["ARMS", "Too short"], ["STARS", "One, maybe"]], verdict: "CHECKED OUT", ok: false, foot: ["True story.", "Nagasaki, Japan, 2019."], bg: BG })],
+  [E.ring - .1, (t) => { const a = t - E.last, z = t > at("a6", -.1);
+    if (a > .5) { const r = a > 1 && a < 2.6 ? 6 + 10 * Math.abs(Math.sin((a - 1) / .45 * Math.PI)) : 0, f = clamp((a - 2.6) / .35), dn = a > 2.95;
+      return lobby() + (f < 1 ? dino(760 + 60 * f, 900 + 60 * f, .72, { look: 1, arm: 16 * Math.sin(t * 14), r: r + 60 * f }) : "") + desk() + (dn ? g(900, 1200 + 14 * Math.abs(Math.sin(a * 6)) * Math.exp(-(a - 2.95) * 3), .5, 100, dino(0, 0, .8, { lid: 1, hat: 0 })) : "") + g(230, 1700, 1.0, 0, adjuster({ look: .9, lid: a > 3.2 ? .5 : .15, brow: dn ? 1 : .3, arm: 30, blink: blinkAt(E.last + 3.6) })) + note(t, "243 robots. More than", "half of them had to go."); }
+    return lobby() + dino(290, 1020, .74, { who: "C", look: .8, blink: blinkAt(at("c5", 1)) }) + g(820, 1990, 1.14, sway(.7), adjuster({ look: -.7, lid: z ? .5 : .2, brow: z ? .3 : .6, blink: blinkAt(at("c5", .7)) })); }],
+] });

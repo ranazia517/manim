@@ -1,0 +1,2 @@
+- https://www.airandspaceforces.com/article/1090bats/ (dentist, White House proposal, ice cube trays, thousands of bats, open door, hangar and a general's car, $2 million)
+- https://en.wikipedia.org/wiki/Bat_bomb ("This man is not a nut", Carlsbad, May 1943, $2 million)
