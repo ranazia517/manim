@@ -1,0 +1,18 @@
+// Nestojko, Bui, Kornell and Bjork (2014), experiment 1: 56 students read a history text for ten minutes, expecting to teach it or to be tested. All were tested, none taught.
+// Free recall: 17% of the ideas when expecting to teach, 13% when expecting a test. Experiment 2: no clear overall difference, a benefit mainly for main points.
+C.bg = "#F7B0A1";
+const G = "#0E7A4C", P = "#7A3FF2", O = "#E8590C", W = "#C0762B";
+const slate = (x, y, w, h, draw) => { box(x - w / 2, y - h / 2, w, h, 20, "#1F5B47", 14); draw(); };
+const book = (x, y, s) => about(x, y, s, () => { for (const k of [-1, 1]) { g.beginPath(); g.moveTo(0, -90); g.quadraticCurveTo(k * 90, -140, k * 190, -100); g.lineTo(k * 190, 100); g.quadraticCurveTo(k * 90, 60, 0, 110); g.closePath(); g.fillStyle = C.paper; g.fill(); g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = C.ink; g.stroke(); for (let i = 0; i < 4; i++) box(k > 0 ? 35 : -160, -60 + i * 36, 125, 10, 5, C.grey); } });
+
+function scene() {
+  if (during("hook", "a")) { book(505, 590, 1.7); text("10:00", 505, 960, 150, C.a); if (during("hook:teach-0.3")) tag("hook:teach-0.3", "then TEACH it", 505, 1100, 104, G, -0.03); }
+  if (during("a", "b")) { text("56 students", 505, 430, 130, P); student(300, 700, 1.6, C.b, { look: 0.4 }); book(300, 1000, 0.85); if (during("a:half-0.2")) about(720, 700, pop("a:half-0.2"), () => { sheet(0, 40, 300, 360, 4, C.a); }); if (during("a:test-0.3")) text("“a test”", 720, 1030, 96, C.a); source("Nestojko and others, 2014", 1225); }
+  if (during("b", "ask")) { text("The other half", 505, 430, 108, P); slate(640, 690, 520, 380, () => text("teach!", 640, 725, 130, C.paper)); student(240, 720, 1.5, G); if (during("b:never-0.3")) { box(450, 930, 380, 200, 24, "#FFD9D0", 8); text("nobody came", 640, 1050, 54, C.a); } source("Nestojko and others, 2014", 1225); }
+  if (during("ask", "res")) { student(270, 610, 1.5, C.b); student(740, 610, 1.5, G, { hair: W }); text("test", 270, 985, 90, C.b); text("teach", 740, 985, 90, G); countdown("ask.end", 3, 505, 1130, 96); }
+  if (during("res", "but")) { text("Ideas remembered", 505, 420, 96); [["res:thirteen-0.4", 13, "test", C.b], ["res:seventeen-0.4", 17, "teach", G]].forEach(([ref, v, w, c], i) => { const x = 280 + i * 450, k = go(ref, 0.7); for (let j = 0; j < 20; j++) box(x - 170 + (j % 4) * 87, 990 - Math.floor(j / 4) * 100, 76, 88, 14, j < Math.round(v * k) ? c : "#FFD9D0", 6); text(w + (during(ref) ? " " + v + "%" : ""), x, 1155, 84, c); }); source("One block = 1 in 100 ideas", 1230); }
+  if (during("but", "why")) { text("Better in order", 505, 430, 120, G); const k = go("but:order-0.3", 0.9); [2, 4, 1, 3].forEach((n, i) => { const x0 = 175 + i * 220, x1 = 175 + (n - 1) * 220; about(x0 + (x1 - x0) * k, 760 - 120 * Math.sin(k * 3.14) * (i % 2 ? 1 : -1), 1, () => { box(-95, -125, 190, 250, 26, C.paper, 9); text(n, 0, 45, 150, [O, P, C.b, G][n - 1]); }, 0.12 * (1 - k) * (i % 2 ? 1 : -1)); }); source("Nestojko and others, 2014", 1130); }
+  if (during("why", "verdict")) { text("Test number 2", 505, 440, 112, O); [["why:harder-0.3", "All the answers", "no clear difference", C.a, 640], ["why:main-0.3", "The main points", "a little help", G, 920]].forEach(([ref, a, b, c, y]) => about(505, y, pop(ref), () => { box(-425, -120, 850, 240, 40, C.paper, 9); text(a, -380, -12, 84, C.ink, "left"); text(b, -380, 76, 74, c, "left"); })); source("Nestojko and others, 2014", 1150); }
+  if (during("verdict", "you")) verdict("WORTH A TRY", [["verdict:read-0.3", "While you read", "How would I explain this?", G], ["verdict:explain-0.1", "It costs nothing", "Same text, same time.", O]]);
+  if (during("you")) yourTurn(["How many of them", "really had to teach?"], "? ?", "Nobody", O, "Now explain this to a friend.");
+}
